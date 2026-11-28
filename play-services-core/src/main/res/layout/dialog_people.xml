@@ -102,9 +102,7 @@
             android:layout_height="match_parent"
             android:clipToPadding="false"
             android:paddingStart="16dp"
-            android:paddingEnd="16dp"
-            android:scrollbarStyle="outsideOverlay"
-            android:scrollbars="vertical" />
+            android:paddingEnd="16dp" />
 
         <com.google.android.material.progressindicator.CircularProgressIndicator
             android:id="@+id/people_loading"

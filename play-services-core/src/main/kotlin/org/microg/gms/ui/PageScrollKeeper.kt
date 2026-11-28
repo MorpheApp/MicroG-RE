@@ -20,11 +20,13 @@ import android.os.Bundle
 import android.view.View
 import android.view.ViewGroup
 import android.view.ViewTreeObserver
+import androidx.core.view.NestedScrollingChild2
 import androidx.core.view.ViewCompat
 import androidx.core.widget.NestedScrollView
 import androidx.fragment.app.Fragment
 import androidx.navigation.NavController
 import androidx.navigation.NavDestination
+import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.appbar.AppBarLayout
 
 /**
@@ -47,6 +49,7 @@ class PageScrollKeeper(
     private var currentId: String? = null
     private var appBarOffset = 0
     private var pending: ViewTreeObserver.OnPreDrawListener? = null
+    private val overScrollMode = scrollView.overScrollMode
 
     init {
         appBar.addOnOffsetChangedListener { _, offset -> appBarOffset = offset }
@@ -65,9 +68,23 @@ class PageScrollKeeper(
         val container = navHost.view as? ViewGroup
         pending?.let { container?.viewTreeObserver?.removeOnPreDrawListener(it) }
         pending = null
-        // Stops a fling still running, which would otherwise carry on into the incoming page
-        scrollView.smoothScrollBy(0, 0)
+        // Ends a scroll the outgoing page's lists still run. Their fling would otherwise carry on
+        // into the incoming page through the shared scroll view, and a list taken away mid-fling
+        // never tells that view it stopped: it would go on taking the list for one scrolling it,
+        // and leave every drag after to it, which a page without a list of its own (Self-Check)
+        // never takes up. Whatever claim is left is cleared too.
+        container?.let { stopNestedScrolls(it) }
+        scrollView.onStopNestedScroll(scrollView, ViewCompat.TYPE_TOUCH)
+        scrollView.onStopNestedScroll(scrollView, ViewCompat.TYPE_NON_TOUCH)
+        // Stops a fling of the shared scroll view itself, for the same reason
+        scrollView.fling(0)
+        // Until the incoming page is laid out, the scroll view still has the outgoing one's height.
+        // A drag under way meanwhile would pull its edge at that page's end, and the edge, left
+        // stretched once the new page opens at its top, would take every drag after it. Pages
+        // built slowly while the finger is down (Self-Check) met it. No pull until the page is in.
+        scrollView.overScrollMode = View.OVER_SCROLL_NEVER
         if (container == null) {
+            scrollView.overScrollMode = overScrollMode
             scrollView.scrollTo(0, target.scrollY)
             appBar.setExpanded(!target.collapsed, false)
             return
@@ -87,11 +104,12 @@ class PageScrollKeeper(
                 // still on its way out, when going back interrupted its exit: then it is the
                 // incoming page as well, not one to hold.
                 val incoming = navHost.childFragmentManager.findFragmentByTag(entryId)?.view
-                    ?.takeIf { it.parent === container && ViewCompat.isLaidOut(it) }
+                    ?.takeIf { it.parent === container && it.isLaidOut }
                 val done = incoming != null || ++frames >= MAX_WAIT_FRAMES
                 if (done) {
                     container.viewTreeObserver.removeOnPreDrawListener(this)
                     if (pending === this) pending = null
+                    scrollView.overScrollMode = overScrollMode
                     // Its height now allows the scroll
                     if (incoming != null) scrollView.scrollTo(0, target.scrollY)
                 }
@@ -108,6 +126,17 @@ class PageScrollKeeper(
         }
         pending = listener
         container.viewTreeObserver.addOnPreDrawListener(listener)
+    }
+
+    private fun stopNestedScrolls(view: View) {
+        if (view is RecyclerView) view.stopScroll()
+        if (view is NestedScrollingChild2) {
+            view.stopNestedScroll(ViewCompat.TYPE_NON_TOUCH)
+            view.stopNestedScroll(ViewCompat.TYPE_TOUCH)
+        }
+        if (view is ViewGroup) {
+            for (i in 0 until view.childCount) stopNestedScrolls(view.getChildAt(i))
+        }
     }
 
     private fun screenY(view: View): Int {
