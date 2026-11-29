@@ -52,6 +52,7 @@ class HasCapabilitiesHandler(private val context: Context) {
         if (!state.isValidCache) {
             if (syncOnce(account)) state = CapabilityStore.read(am, account)
             if (!state.isValidCache) {
+                // RE changes start
                 // Chrome asks whether a restriction applies. An allowed result asserts parental
                 // controls are active. Preserve unknown here and keep the existing fallback for
                 // other requests, including YouTube's service eligibility checks.
@@ -62,6 +63,7 @@ class HasCapabilitiesHandler(private val context: Context) {
                 }
                 Log.w(TAG, "handle: no account state, returning fallback result $result")
                 return result
+                // RE changes end
             }
         }
 
