@@ -21,7 +21,7 @@
 
     <PreferenceCategory
         android:key="prefcat_app_settings_general"
-        android:layout="@layout/preference_material_category"
+        android:layout="@layout/preference_material_category_small"
         android:title="@string/prefcat_app_settings_general"
         app:allowDividerAbove="false">
         <!-- Picked from a bottom sheet (see AppSettingsFragment), not the ListPreference dialog. -->

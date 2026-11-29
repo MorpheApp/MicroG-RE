@@ -10,12 +10,16 @@ import android.os.Bundle
 import android.view.Menu
 import android.view.MenuInflater
 import android.view.MenuItem
+import android.view.View
+import androidx.core.view.MenuProvider
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import androidx.preference.Preference
 import androidx.preference.PreferenceFragmentCompat
 import androidx.preference.TwoStatePreference
 import com.google.android.gms.R
+import kotlinx.coroutines.launch
 import org.microg.gms.vending.VendingPreferences
 
 class VendingFragment : PreferenceFragmentCompat() {
@@ -35,7 +39,7 @@ class VendingFragment : PreferenceFragmentCompat() {
         licensingEnabled = preferenceScreen.findPreference(PREF_LICENSING_ENABLED) ?: licensingEnabled
         licensingEnabled.onPreferenceChangeListener = Preference.OnPreferenceChangeListener { _, newValue ->
             val appContext = requireContext().applicationContext
-            lifecycleScope.launchWhenResumed {
+            lifecycleScope.launch {
                 if (newValue is Boolean) {
                     VendingPreferences.setLicensingEnabled(appContext, newValue)
                 }
@@ -47,7 +51,7 @@ class VendingFragment : PreferenceFragmentCompat() {
         licensingPurchaseFreeAppsEnabled = preferenceScreen.findPreference(PREF_LICENSING_PURCHASE_FREE_APPS_ENABLED) ?: licensingPurchaseFreeAppsEnabled
         licensingPurchaseFreeAppsEnabled.onPreferenceChangeListener = Preference.OnPreferenceChangeListener { _, newValue ->
             val appContext = requireContext().applicationContext
-            lifecycleScope.launchWhenResumed {
+            lifecycleScope.launch {
                 if (newValue is Boolean) {
                     VendingPreferences.setLicensingPurchaseFreeAppsEnabled(appContext, newValue)
                 }
@@ -59,7 +63,7 @@ class VendingFragment : PreferenceFragmentCompat() {
         licensingSplitInstallEnabled = preferenceScreen.findPreference(PREF_SPLIT_INSTALL_ENABLED) ?: licensingSplitInstallEnabled
         licensingSplitInstallEnabled.onPreferenceChangeListener = Preference.OnPreferenceChangeListener { _, newValue ->
             val appContext = requireContext().applicationContext
-            lifecycleScope.launchWhenResumed {
+            lifecycleScope.launch {
                 if (newValue is Boolean) {
                     VendingPreferences.setSplitInstallEnabled(appContext, newValue)
                 }
@@ -71,7 +75,7 @@ class VendingFragment : PreferenceFragmentCompat() {
         iapEnable = preferenceScreen.findPreference(PREF_IAP_ENABLED) ?: iapEnable
         iapEnable.onPreferenceChangeListener = Preference.OnPreferenceChangeListener { _, newValue ->
             val appContext = requireContext().applicationContext
-            lifecycleScope.launchWhenResumed {
+            lifecycleScope.launch {
                 if (newValue is Boolean) {
                     VendingPreferences.setBillingEnabled(appContext, newValue)
                 }
@@ -83,7 +87,7 @@ class VendingFragment : PreferenceFragmentCompat() {
         assetDeliveryEnabled = preferenceScreen.findPreference(PREF_ASSET_DELIVERY_ENABLED) ?: assetDeliveryEnabled
         assetDeliveryEnabled.onPreferenceChangeListener = Preference.OnPreferenceChangeListener { _, newValue ->
             val appContext = requireContext().applicationContext
-            lifecycleScope.launchWhenResumed {
+            lifecycleScope.launch {
                 if (newValue is Boolean) {
                     VendingPreferences.setAssetDeliveryEnabled(appContext, newValue)
                 }
@@ -95,7 +99,7 @@ class VendingFragment : PreferenceFragmentCompat() {
         deviceSyncEnabled = preferenceScreen.findPreference(PREF_DEVICE_SYNC_ENABLED) ?: deviceSyncEnabled
         deviceSyncEnabled.onPreferenceChangeListener = Preference.OnPreferenceChangeListener { _, newValue ->
             val appContext = requireContext().applicationContext
-            lifecycleScope.launchWhenResumed {
+            lifecycleScope.launch {
                 if (newValue is Boolean) {
                     VendingPreferences.setDeviceSyncEnabled(appContext, newValue)
                 }
@@ -112,7 +116,7 @@ class VendingFragment : PreferenceFragmentCompat() {
 
     private fun updateContent() {
         val appContext = requireContext().applicationContext
-        lifecycleScope.launchWhenResumed {
+        lifecycleScope.launch {
             licensingEnabled.isChecked = VendingPreferences.isLicensingEnabled(appContext)
             licensingPurchaseFreeAppsEnabled.isChecked = VendingPreferences.isLicensingPurchaseFreeAppsEnabled(appContext)
             licensingSplitInstallEnabled.isChecked = VendingPreferences.isLicensingSplitInstallEnabled(appContext)
@@ -122,25 +126,29 @@ class VendingFragment : PreferenceFragmentCompat() {
         }
     }
 
-    init {
-        setHasOptionsMenu(true)
-    }
+    private val menuProvider = object : MenuProvider {
+        override fun onCreateMenu(menu: Menu, menuInflater: MenuInflater) {
+            menu.add(0, MENU_INSTALL_MANAGED, 0, R.string.pref_app_install_settings_title)
+        }
 
-    override fun onCreateOptionsMenu(menu: Menu, inflater: MenuInflater) {
-        menu.add(0, MENU_INSTALL_MANAGED, 0, R.string.pref_app_install_settings_title)
-        super.onCreateOptionsMenu(menu, inflater)
-    }
+        override fun onMenuItemSelected(menuItem: MenuItem): Boolean {
+            return when (menuItem.itemId) {
+                MENU_INSTALL_MANAGED -> {
+                    findNavController().navigate(requireContext(), R.id.openVendingInstallSettings)
+                    true
+                }
 
-    override fun onOptionsItemSelected(item: MenuItem): Boolean {
-        return when (item.itemId) {
-            MENU_INSTALL_MANAGED -> {
-                findNavController().navigate(requireContext(), R.id.openVendingInstallSettings)
-                true
+                else -> false
             }
-
-            else -> super.onOptionsItemSelected(item)
         }
     }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        // In the app bar while the page is the one shown
+        requireActivity().addMenuProvider(menuProvider, viewLifecycleOwner, Lifecycle.State.RESUMED)
+    }
+
     companion object {
         private const val MENU_INSTALL_MANAGED = Menu.FIRST
         const val PREF_LICENSING_ENABLED = "vending_licensing"

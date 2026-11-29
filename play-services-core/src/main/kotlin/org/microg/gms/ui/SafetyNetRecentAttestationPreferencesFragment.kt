@@ -7,6 +7,7 @@ import android.content.Context
 import android.os.Bundle
 import android.text.format.DateUtils
 import android.widget.Toast
+import androidx.core.os.BundleCompat
 import androidx.preference.Preference
 import androidx.preference.PreferenceFragmentCompat
 import com.google.android.gms.R
@@ -23,9 +24,10 @@ class SafetyNetRecentAttestationPreferencesFragment : PreferenceFragmentCompat()
 
     override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
         addPreferencesFromResource(R.xml.preferences_snet_recent_attestation)
-        snetSummary = arguments?.get("summary") as SafetyNetSummary
+        snetSummary = BundleCompat.getParcelable(requireArguments(), "summary", SafetyNetSummary::class.java)!!
     }
 
+    @Suppress("UsePropertyAccessSyntax")
     @SuppressLint("RestrictedApi")
     override fun onBindPreferences() {
         val requestType: Preference = preferenceScreen.findPreference("pref_request_type")!!

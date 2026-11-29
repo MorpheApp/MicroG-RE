@@ -3,6 +3,7 @@ package org.microg.gms.ui
 import android.annotation.SuppressLint
 import android.os.Bundle
 import android.text.format.DateUtils
+import androidx.core.os.BundleCompat
 import androidx.preference.Preference
 import androidx.preference.PreferenceFragmentCompat
 import com.google.android.gms.R
@@ -15,7 +16,7 @@ class SafetyNetRecentRecaptchaEnterprisePreferencesFragment : PreferenceFragment
 
     override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
         addPreferencesFromResource(R.xml.preferences_snet_recent_recaptcha)
-        snetSummary = arguments?.get("summary") as SafetyNetSummary
+        snetSummary = BundleCompat.getParcelable(requireArguments(), "summary", SafetyNetSummary::class.java)!!
     }
 
     @SuppressLint("RestrictedApi")

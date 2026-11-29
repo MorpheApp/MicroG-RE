@@ -17,6 +17,7 @@
 
 package org.microg.tools.ui;
 
+import android.annotation.SuppressLint;
 import android.content.Context;
 import android.os.Parcel;
 import android.os.Parcelable;
@@ -31,16 +32,15 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
+
 import com.google.android.material.switchmaterial.SwitchMaterial;
 
 import java.util.ArrayList;
 
-import static android.os.Build.VERSION.SDK_INT;
-
 public class SwitchBar extends LinearLayout implements CompoundButton.OnCheckedChangeListener,
         View.OnClickListener {
 
-    public static interface OnSwitchChangeListener {
+    public interface OnSwitchChangeListener {
         /**
          * Called when the checked state of the Switch has changed.
          *
@@ -52,45 +52,36 @@ public class SwitchBar extends LinearLayout implements CompoundButton.OnCheckedC
 
     private final TextAppearanceSpan mSummarySpan;
 
-    private ToggleSwitch mSwitch;
-    private TextView mTextView;
+    private final ToggleSwitch mSwitch;
+    private final TextView mTextView;
     private String mLabel;
     private String mSummary;
 
-    private ArrayList<OnSwitchChangeListener> mSwitchChangeListeners =
-            new ArrayList<OnSwitchChangeListener>();
+    private final ArrayList<OnSwitchChangeListener> mSwitchChangeListeners = new ArrayList<>();
 
     public SwitchBar(Context context) {
         this(context, null);
     }
 
+    @SuppressLint("PrivateResource")
     public SwitchBar(Context context, AttributeSet attrs) {
         super(context, attrs);
 
         LayoutInflater.from(context).inflate(R.layout.switch_bar, this);
 
-        mTextView = (TextView) findViewById(R.id.switch_text);
-        if (SDK_INT > 16) {
-            mTextView.setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO);
-        }
+        mTextView = findViewById(R.id.switch_text);
+        mTextView.setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO);
         mLabel = getResources().getString(androidx.appcompat.R.string.abc_capital_off);
         mSummarySpan = new TextAppearanceSpan(context, androidx.appcompat.R.style.TextAppearance_AppCompat_Widget_Switch);
         updateText();
 
-        mSwitch = (ToggleSwitch) findViewById(R.id.switch_widget);
+        mSwitch = findViewById(R.id.switch_widget);
         // Prevent onSaveInstanceState() to be called as we are managing the state of the Switch
         // on our own
         mSwitch.setSaveEnabled(false);
-        if (SDK_INT >= 16) {
-            mSwitch.setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO);
-        }
+        mSwitch.setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO);
 
-        addOnSwitchChangeListener(new OnSwitchChangeListener() {
-            @Override
-            public void onSwitchChanged(SwitchMaterial switchView, boolean isChecked) {
-                setTextViewLabel(isChecked);
-            }
-        });
+        addOnSwitchChangeListener((switchView, isChecked) -> setTextViewLabel(isChecked));
 
         setOnClickListener(this);
 
@@ -98,6 +89,7 @@ public class SwitchBar extends LinearLayout implements CompoundButton.OnCheckedC
         setVisibility(View.GONE);
     }
 
+    @SuppressLint("PrivateResource")
     public void setTextViewLabel(boolean isChecked) {
         mLabel = getResources()
                 .getString(isChecked ? androidx.appcompat.R.string.abc_capital_on : androidx.appcompat.R.string.abc_capital_off);
@@ -124,11 +116,6 @@ public class SwitchBar extends LinearLayout implements CompoundButton.OnCheckedC
     public void setChecked(boolean checked) {
         setTextViewLabel(checked);
         mSwitch.setChecked(checked);
-    }
-
-    public void setCheckedInternal(boolean checked) {
-        setTextViewLabel(checked);
-        mSwitch.setCheckedInternal(checked);
     }
 
     public boolean isChecked() {
@@ -164,7 +151,7 @@ public class SwitchBar extends LinearLayout implements CompoundButton.OnCheckedC
     }
 
     @Override
-    public void onClick(View v) {
+    public void onClick(@NonNull View v) {
         final boolean isChecked = !mSwitch.isChecked();
         setChecked(isChecked);
     }
@@ -177,7 +164,7 @@ public class SwitchBar extends LinearLayout implements CompoundButton.OnCheckedC
     }
 
     @Override
-    public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
+    public void onCheckedChanged(@NonNull CompoundButton buttonView, boolean isChecked) {
         propagateChecked(isChecked);
     }
 
@@ -186,13 +173,6 @@ public class SwitchBar extends LinearLayout implements CompoundButton.OnCheckedC
             throw new IllegalStateException("Cannot add twice the same OnSwitchChangeListener");
         }
         mSwitchChangeListeners.add(listener);
-    }
-
-    public void removeOnSwitchChangeListener(OnSwitchChangeListener listener) {
-        if (!mSwitchChangeListeners.contains(listener)) {
-            throw new IllegalStateException("Cannot remove OnSwitchChangeListener");
-        }
-        mSwitchChangeListeners.remove(listener);
     }
 
     static class SavedState extends BaseSavedState {
@@ -208,17 +188,18 @@ public class SwitchBar extends LinearLayout implements CompoundButton.OnCheckedC
          */
         private SavedState(Parcel in) {
             super(in);
-            checked = (Boolean) in.readValue(Boolean.class.getClassLoader());
-            visible = (Boolean) in.readValue(Boolean.class.getClassLoader());
+            checked = in.readInt() != 0;
+            visible = in.readInt() != 0;
         }
 
         @Override
-        public void writeToParcel(Parcel out, int flags) {
+        public void writeToParcel(@NonNull Parcel out, int flags) {
             super.writeToParcel(out, flags);
-            out.writeValue(checked);
-            out.writeValue(visible);
+            out.writeInt(checked ? 1 : 0);
+            out.writeInt(visible ? 1 : 0);
         }
 
+        @NonNull
         @Override
         public String toString() {
             return "SwitchBar.SavedState{"

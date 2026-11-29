@@ -8,7 +8,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto">
     <PreferenceCategory
         android:key="prefcat_location_apps"
-        android:layout="@layout/preference_material_category"
+        android:layout="@layout/preference_material_category_small"
         android:title="@string/prefcat_location_apps_title"
         app:allowDividerAbove="false">
         <Preference

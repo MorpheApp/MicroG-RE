@@ -16,6 +16,7 @@
 
 package org.microg.gms.ui
 
+import android.annotation.SuppressLint
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -152,6 +153,7 @@ class AppSettingsFragment : ResourceSettingsFragment() {
         }
     }
 
+    @SuppressLint("InflateParams")
     private fun showLanguageSheet(preference: ListPreference) {
         val values = preference.entryValues?.map { it.toString() } ?: return
         val names = preference.entries?.map { it.toString() } ?: return

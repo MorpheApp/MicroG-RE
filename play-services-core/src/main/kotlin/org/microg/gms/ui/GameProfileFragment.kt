@@ -13,6 +13,7 @@ import androidx.preference.Preference
 import androidx.preference.PreferenceFragmentCompat
 import androidx.preference.SwitchPreferenceCompat
 import com.google.android.gms.R
+import kotlinx.coroutines.launch
 import org.microg.gms.auth.AuthConstants
 import org.microg.gms.games.GameProfileSettings
 import org.microg.gms.games.GamesConfigurationService
@@ -35,7 +36,7 @@ class GameProfileFragment : PreferenceFragmentCompat() {
 
         autoCreatePlayerEnabled = preferenceScreen.findPreference(SettingsContract.GameProfile.ALLOW_CREATE_PLAYER) ?: autoCreatePlayerEnabled
         autoCreatePlayerEnabled.onPreferenceChangeListener = Preference.OnPreferenceChangeListener { _, newValue ->
-            lifecycleScope.launchWhenResumed {
+            lifecycleScope.launch {
                 if (newValue is Boolean) {
                     GameProfileSettings.setAllowCreatePlayer(requireContext(), newValue)
                 }
@@ -46,7 +47,7 @@ class GameProfileFragment : PreferenceFragmentCompat() {
 
         allowUploadGamePlayed = preferenceScreen.findPreference(SettingsContract.GameProfile.ALLOW_UPLOAD_GAME_PLAYED) ?: allowUploadGamePlayed
         allowUploadGamePlayed.onPreferenceChangeListener = Preference.OnPreferenceChangeListener { _, newValue ->
-            lifecycleScope.launchWhenResumed {
+            lifecycleScope.launch {
                 if (newValue is Boolean) {
                     GameProfileSettings.setAllowUploadGamePlayed(requireContext(), newValue)
                 }
@@ -76,7 +77,7 @@ class GameProfileFragment : PreferenceFragmentCompat() {
     }
 
     private fun updateContent() {
-        lifecycleScope.launchWhenResumed {
+        lifecycleScope.launch {
             autoCreatePlayerEnabled.isChecked = GameProfileSettings.getAllowCreatePlayer(requireContext())
             allowUploadGamePlayed.isChecked = GameProfileSettings.getAllowUploadGamePlayed(requireContext())
 

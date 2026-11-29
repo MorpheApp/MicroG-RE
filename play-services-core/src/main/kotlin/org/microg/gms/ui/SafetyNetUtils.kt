@@ -41,13 +41,13 @@ fun formatSummaryForSafetyNetResult(context: Context, result: String?, status: S
                     context.getString(R.string.pref_safetynet_test_invalid_json)
                 ) to ContextCompat.getDrawable(context, R.drawable.ic_circle_error)
             }
-            val adviceText = if (advice == "") "" else "\n" + advice.split(",").map {
+            val adviceText = if (advice == "") "" else "\n" + advice.split(",").joinToString("\n") {
                 when (it) {
                     "LOCK_BOOTLOADER" -> "Bootloader is not locked"
                     "RESTORE_TO_FACTORY_ROM" -> "ROM is not clean"
                     else -> it
                 }
-            }.joinToString("\n")
+            }
             return when {
                 basicIntegrity && ctsProfileMatch -> {
                     context.getString(R.string.pref_test_summary_passed) to ContextCompat.getDrawable(context, R.drawable.ic_circle_check)
@@ -76,8 +76,8 @@ fun formatSummaryForSafetyNetResult(context: Context, result: String?, status: S
                         ContextCompat.getDrawable(context, R.drawable.ic_circle_warn)
             }
             val (success, errorCodes) = try {
-                JSONObject(result).let {
-                        it.optBoolean("success", false) to
+                JSONObject(result).let { it ->
+                    it.optBoolean("success", false) to
                         it.optJSONArray("error-codes")?.map { getString(it) }.orEmpty()
                 }
             } catch (e: Exception) {

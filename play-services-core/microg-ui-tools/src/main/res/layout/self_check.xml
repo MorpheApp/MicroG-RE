@@ -16,14 +16,16 @@
 
 <!-- The page scrolls in its host's NestedScrollView (the settings activity, or
      SelfCheckFragment.AsActivity). A scroll view of its own here could never scroll, and
-     kept the host from drawing its overscroll stretch at either end. -->
+     kept the host from drawing its overscroll stretch at either end.
+     Full height and padded rather than inset, so the page's background covers the one it
+     slides over from edge to edge, while the results are still being checked as well. -->
 <androidx.appcompat.widget.LinearLayoutCompat xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:layout_marginStart="?attr/listPreferredItemPaddingStart"
-    android:layout_marginEnd="?attr/listPreferredItemPaddingEnd"
+    android:layout_height="match_parent"
+    android:paddingStart="?attr/listPreferredItemPaddingStart"
+    android:paddingEnd="?attr/listPreferredItemPaddingEnd"
     android:orientation="vertical">
 
     <com.google.android.material.card.MaterialCardView

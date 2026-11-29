@@ -5,7 +5,7 @@
 
 <ripple xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
-    android:color="@color/m3_card_ripple_color"
+    android:color="@color/preference_ripple_color"
     tools:ignore="PrivateResource">
     <item>
         <shape android:shape="rectangle">

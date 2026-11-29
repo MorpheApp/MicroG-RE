@@ -17,6 +17,7 @@
 package org.microg.gms.ui
 
 import android.animation.ValueAnimator
+import android.annotation.SuppressLint
 import android.app.Dialog
 import android.content.Context
 import android.content.Intent
@@ -25,7 +26,6 @@ import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.drawable.GradientDrawable
-import android.net.Uri
 import android.os.Build
 import android.util.AttributeSet
 import android.util.Log
@@ -42,6 +42,7 @@ import android.widget.TextView
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.core.content.ContextCompat
+import androidx.core.net.toUri
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
@@ -91,12 +92,13 @@ object PeopleSheet {
         Project("ReVanced", "ReVanced", "https://github.com/ReVanced/GmsCore/graphs/contributors"),
     )
 
-    private enum class Period(@StringRes val label: Int, val contributors: (People) -> List<Person>) {
+    private enum class Period(@param:StringRes val label: Int, val contributors: (People) -> List<Person>) {
         ALL_TIME(R.string.people_all_time, People::contributors),
         SIX_MONTHS(R.string.people_6_months, People::contributors6Months),
         THREE_MONTHS(R.string.people_3_months, People::contributors3Months),
     }
 
+    @SuppressLint("InflateParams")
     fun show(activity: FragmentActivity, list: PeopleList) {
         val context: Context = activity
         val dialog = Dialog(context, R.style.ThemeOverlay_MicroG_PeoplePage)
@@ -283,7 +285,7 @@ object PeopleSheet {
 
     private fun openUrl(context: Context, url: String) {
         try {
-            context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+            context.startActivity(Intent(Intent.ACTION_VIEW, url.toUri()))
         } catch (e: Exception) {
             Log.w(TAG, "Failed to open $url", e)
         }
@@ -291,13 +293,13 @@ object PeopleSheet {
 
     private sealed class Item(val key: String) {
         class PersonItem(key: String, val person: Person) : Item(key)
-        class Section(key: String, @StringRes val title: Int, @DrawableRes val icon: Int) : Item(key)
+        class Section(key: String, @param:StringRes val title: Int, @param:DrawableRes val icon: Int) : Item(key)
         class Row(
             key: String,
             val title: String,
             val subtitle: String? = null,
             val initial: String? = null,
-            @DrawableRes val icon: Int = 0,
+            @param:DrawableRes val icon: Int = 0,
             val url: String?,
             val position: Int = 0,
             val count: Int = 1,
@@ -307,12 +309,14 @@ object PeopleSheet {
     private class PeopleAdapter(private val onOpen: (String) -> Unit) :
         ListAdapter<Item, RecyclerView.ViewHolder>(object : DiffUtil.ItemCallback<Item>() {
             override fun areItemsTheSame(oldItem: Item, newItem: Item) = oldItem.key == newItem.key
-            override fun areContentsTheSame(oldItem: Item, newItem: Item) = when {
-                oldItem is Item.PersonItem && newItem is Item.PersonItem -> oldItem.person == newItem.person
-                oldItem is Item.Row && newItem is Item.Row -> oldItem.title == newItem.title &&
+            override fun areContentsTheSame(oldItem: Item, newItem: Item) = when (oldItem) {
+                is Item.PersonItem if newItem is Item.PersonItem -> oldItem.person == newItem.person
+                is Item.Row if newItem is Item.Row -> oldItem.title == newItem.title &&
                         oldItem.position == newItem.position && oldItem.count == newItem.count
-                oldItem is Item.Section && newItem is Item.Section -> oldItem.title == newItem.title &&
+
+                is Item.Section if newItem is Item.Section -> oldItem.title == newItem.title &&
                         oldItem.icon == newItem.icon
+
                 else -> false
             }
         }) {

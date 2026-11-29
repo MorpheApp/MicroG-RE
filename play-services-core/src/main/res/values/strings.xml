@@ -269,6 +269,7 @@ Please set up a password, PIN, or pattern lock screen."</string>
     <string name="pref_about_summary" translatable="false">Version information and used libraries</string>
 
     <string name="update_available_title">Update available</string>
+    <string name="update_version_tag" translatable="false">v%1$s</string>
     <string name="update_available_prerelease_title">Update available (pre-release)</string>
     <string name="update_available_message">New v%1$s is available. You have version v%2$s installed. Download and install the update?</string>
     <string name="update_now">Update</string>
