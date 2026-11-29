@@ -617,4 +617,8 @@ Install the ARMv7 or Universal APK instead."</string>
     <string name="abi_mismatch_download_armv7">Download ARMv7 APK</string>
     <string name="abi_mismatch_downloading_title">Downloading correct variant…</string>
 
+    <!-- Toast shown after a crash log file is written -->
+    <string name="crash_log_saved_documents">MicroG crash log saved to user documents: %s</string>
+    <string name="crash_log_saved">MicroG crash log saved: %s</string>
+
 </resources>
