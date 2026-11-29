@@ -25,7 +25,9 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.content.res.AppCompatResources
 import androidx.core.graphics.drawable.RoundedBitmapDrawableFactory
 import androidx.core.net.toUri
+import androidx.core.view.MenuProvider
 import androidx.core.widget.NestedScrollView
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import androidx.preference.Preference
@@ -51,7 +53,8 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
-const val PREFCAT_ACCOUNTS = "prefcat_current_accounts"
+private const val KEY_CURRENT_ACCOUNTS = "prefcat_current_accounts"
+private const val KEY_ACCOUNT_SETTINGS = "prefcat_account_settings"
 const val PREF_PRIVACY = "pref_privacy"
 const val PREF_MANAGE_ACCOUNTS = "pref_manage_accounts"
 
@@ -61,6 +64,7 @@ class AccountsFragment : PreferenceFragmentCompat() {
     private lateinit var fab: ExtendedFloatingActionButton
     private lateinit var exportAccountsLauncher: ActivityResultLauncher<String>
     private lateinit var importAccountsLauncher: ActivityResultLauncher<Array<String>>
+    private var shownAccounts: List<String>? = null
 
     private fun getDisplayName(account: Account): String? =
         PeopleManager.getDisplayName(requireContext(), account.name)?.takeIf { it.isNotBlank() }
@@ -86,10 +90,15 @@ class AccountsFragment : PreferenceFragmentCompat() {
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        // Before super, which makes the list: the accounts are in its first frame. Added once the
+        // page was drawn, they slid in with everything below them moving down.
+        updateSettings()
         super.onViewCreated(view, savedInstanceState)
         view.setBackgroundColor(MaterialColors.getColor(view, android.R.attr.colorBackground))
         addAccountFab()
         setupPreferenceListeners()
+        // In the app bar while the page is the one shown
+        requireActivity().addMenuProvider(menuProvider, viewLifecycleOwner, Lifecycle.State.RESUMED)
     }
 
     override fun onStart() {
@@ -189,8 +198,17 @@ class AccountsFragment : PreferenceFragmentCompat() {
         val accountManager = AccountManager.get(context)
         val accounts = accountManager.getAccountsByType(AuthConstants.DEFAULT_ACCOUNT_TYPE).toList()
 
-        val category = findPreference<PreferenceCategory>(PREFCAT_ACCOUNTS) ?: return
+        val category = findPreference<PreferenceCategory>(KEY_CURRENT_ACCOUNTS) ?: return
+        // Rebuilt only when they changed: rebuilt the same, the list still faded the rows out and in
+        val names = accounts.map { it.name }
+        if (names == shownAccounts) return
+        shownAccounts = names
         category.removeAll()
+        // Without accounts, the settings head the page: right under the title, as the accounts
+        // would be, without the space that sets a section apart from the one above. Set before
+        // the visibility, whose change has the list take it up.
+        findPreference<PreferenceCategory>(KEY_ACCOUNT_SETTINGS)?.layoutResource =
+            if (accounts.isEmpty()) R.layout.preference_material_category_small else R.layout.preference_material_category
         category.isVisible = accounts.isNotEmpty()
 
         accounts.forEachIndexed { index, account ->
@@ -205,8 +223,7 @@ class AccountsFragment : PreferenceFragmentCompat() {
                 // accounts in the same sequence they are iterated here. With an equal
                 // order for every account, PreferenceGroup's binarySearch insertion
                 // scrambles the display order, which then mismatches the position used
-                // for the chained card corners (round-top first, flat middle, round-
-                // bottom last).
+                // for the chained card corners (round-top first, flat middle, round-bottom last).
                 order = index
                 position = index
                 itemCount = accounts.size
@@ -216,8 +233,9 @@ class AccountsFragment : PreferenceFragmentCompat() {
             }
             category.addPreference(preference)
 
-            if (photo == null && view != null) {
-                viewLifecycleOwner.lifecycleScope.launch {
+            // On the fragment's lifecycle: the rows outlive the page's view while it is away
+            if (photo == null) {
+                lifecycleScope.launch {
                     val hdPhoto = withContext(Dispatchers.IO) {
                         PeopleManager.getOwnerAvatarBitmap(context, account.name, true)
                     }
@@ -300,13 +318,11 @@ class AccountsFragment : PreferenceFragmentCompat() {
             startActivity(Intent(requireContext(), LoginActivity::class.java))
         }
         val nestedScrollView = requireActivity().findViewById<NestedScrollView>(R.id.nested_scroll_view)
-        nestedScrollView.setOnScrollChangeListener(object : NestedScrollView.OnScrollChangeListener {
-            override fun onScrollChange(v: NestedScrollView, scrollX: Int, scrollY: Int, oldScrollX: Int, oldScrollY: Int) {
-                if (scrollY > oldScrollY) {
-                    fab.shrink()
-                } else if (scrollY < oldScrollY) {
-                    fab.extend()
-                }
+        nestedScrollView.setOnScrollChangeListener(NestedScrollView.OnScrollChangeListener { _, _, scrollY, _, oldScrollY ->
+            if (scrollY > oldScrollY) {
+                fab.shrink()
+            } else if (scrollY < oldScrollY) {
+                fab.extend()
             }
         })
     }
@@ -319,29 +335,26 @@ class AccountsFragment : PreferenceFragmentCompat() {
         }
     }
 
-    init {
-        setHasOptionsMenu(true)
-    }
+    private val menuProvider = object : MenuProvider {
+        override fun onCreateMenu(menu: Menu, menuInflater: MenuInflater) {
+            menu.add(0, MENU_GAMES_MANAGED, 0, org.microg.gms.base.core.R.string.menu_game_managed)
+            menu.add(0, MENU_PASSKEY_MANAGER, 1, R.string.pref_passkey_manager_title)
+        }
 
-    override fun onCreateOptionsMenu(menu: Menu, inflater: MenuInflater) {
-        menu.add(0, MENU_GAMES_MANAGED, 0, org.microg.gms.base.core.R.string.menu_game_managed)
-        menu.add(0, MENU_PASSKEY_MANAGER, 1, R.string.pref_passkey_manager_title)
-        super.onCreateOptionsMenu(menu, inflater)
-    }
+        override fun onMenuItemSelected(menuItem: MenuItem): Boolean {
+            return when (menuItem.itemId) {
+                MENU_GAMES_MANAGED -> {
+                    findNavController().navigate(requireContext(), R.id.openGameManagerSettings)
+                    true
+                }
 
-    override fun onOptionsItemSelected(item: MenuItem): Boolean {
-        return when (item.itemId) {
-            MENU_GAMES_MANAGED -> {
-                findNavController().navigate(requireContext(), R.id.openGameManagerSettings)
-                true
+                MENU_PASSKEY_MANAGER -> {
+                    findNavController().navigate(requireContext(), R.id.openPasskeyManagerSettings)
+                    true
+                }
+
+                else -> false
             }
-
-            MENU_PASSKEY_MANAGER -> {
-                findNavController().navigate(requireContext(), R.id.openPasskeyManagerSettings)
-                true
-            }
-
-            else -> super.onOptionsItemSelected(item)
         }
     }
 

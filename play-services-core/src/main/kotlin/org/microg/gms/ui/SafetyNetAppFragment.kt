@@ -14,8 +14,8 @@ import androidx.preference.Preference
 import androidx.preference.PreferenceCategory
 import androidx.preference.PreferenceFragmentCompat
 import androidx.preference.SwitchPreferenceCompat
-import androidx.preference.isEmpty
 import com.google.android.gms.R
+import kotlinx.coroutines.launch
 import org.microg.gms.safetynet.SafetyNetDatabase
 import org.microg.gms.safetynet.SafetyNetRequestType.ATTESTATION
 import org.microg.gms.safetynet.SafetyNetRequestType.RECAPTCHA
@@ -63,16 +63,14 @@ class SafetyNetAppFragment : PreferenceFragmentCompat() {
     }
 
     fun updateContent() {
-        lifecycleScope.launchWhenResumed {
+        lifecycleScope.launch {
             appHeadingPreference.packageName = packageName
             val context = requireContext()
             val summaries =
                 packageName?.let { packageName ->
                     val db = SafetyNetDatabase(context)
-                    try {
+                    db.use { db ->
                         db.getRecentRequests(packageName)
-                    } finally {
-                        db.close()
                     }
                 }.orEmpty()
             recents.removeAll()
@@ -82,7 +80,7 @@ class SafetyNetAppFragment : PreferenceFragmentCompat() {
                 preference.onPreferenceClickListener = Preference.OnPreferenceClickListener {
                     SafetyNetRecentDialogFragment().apply {
                         arguments = Bundle().apply { putParcelable("summary", summary) }
-                    }.show(requireFragmentManager(), null)
+                    }.show(parentFragmentManager, null)
                     true
                 }
                 val date = DateUtils.getRelativeDateTimeString(

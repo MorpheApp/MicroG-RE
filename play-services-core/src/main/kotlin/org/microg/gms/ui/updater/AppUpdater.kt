@@ -17,6 +17,7 @@
 package org.microg.gms.ui.updater
 
 import android.Manifest
+import android.annotation.SuppressLint
 import android.app.Activity
 import android.app.Application
 import android.app.NotificationChannel
@@ -39,6 +40,7 @@ import androidx.core.app.ActivityCompat
 import androidx.core.app.NotificationCompat
 import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
+import androidx.core.content.edit
 import androidx.core.net.toUri
 import androidx.core.text.HtmlCompat
 import com.google.android.gms.BuildConfig
@@ -172,7 +174,7 @@ object AppUpdater {
                 { conn -> activeConnection = conn },
                 dialog::onProgress
             )
-            runOnUiThread(activity) {
+            runOnUiThread {
                 dialog.dismiss()
                 isDownloadInProgress = false
                 if (isCancelled) return@runOnUiThread
@@ -250,7 +252,7 @@ object AppUpdater {
                 }
             }
 
-            runOnUiThread(activity) {
+            runOnUiThread {
                 dialog.dismiss()
                 isDownloadInProgress = false
                 if (isCancelled) return@runOnUiThread
@@ -318,10 +320,10 @@ object AppUpdater {
      */
     @JvmStatic
     fun rememberLatest(context: Context, update: UpdateInfo?, includePrerelease: Boolean) {
-        prefs(context).edit()
-            .putString(PREFS_LATEST_SEEN, update?.version)
-            .putBoolean(PREFS_LATEST_SEEN_PRERELEASE, includePrerelease)
-            .apply()
+        prefs(context).edit {
+            putString(PREFS_LATEST_SEEN, update?.version)
+            putBoolean(PREFS_LATEST_SEEN_PRERELEASE, includePrerelease)
+        }
     }
 
     /** The latest release the last check of the chosen channel found, or null before one or after a failed one. */
@@ -338,7 +340,7 @@ object AppUpdater {
 
     private fun check(activity: Activity, force: Boolean, manual: Boolean = false) {
         if (!force) {
-            prefs(activity).edit().putLong(PREFS_LAST_CHECK, System.currentTimeMillis()).apply()
+            prefs(activity).edit { putLong(PREFS_LAST_CHECK, System.currentTimeMillis()) }
         }
         Thread {
             val update = fetchLatestUpdate(
@@ -346,7 +348,7 @@ object AppUpdater {
                 includePrerelease(activity)
             )
             rememberLatest(activity, update, includePrerelease(activity))
-            runOnUiThread(activity) {
+            runOnUiThread {
                 if (update == null) {
                     if (manual) toast(activity, R.string.update_check_failed)
                     return@runOnUiThread
@@ -366,6 +368,7 @@ object AppUpdater {
         }.start()
     }
 
+    @SuppressLint("InflateParams")
     private fun showUpdateDialog(activity: Activity, update: UpdateInfo) {
         if (isUpdateDialogShowing || isDownloadInProgress || isAbiWarningShowing) return
         isUpdateDialogShowing = true
@@ -392,8 +395,8 @@ object AppUpdater {
 
         fun refreshDialog(u: UpdateInfo) {
             badge.visibility = if (u.prerelease) android.view.View.VISIBLE else android.view.View.GONE
-            versionFrom.text = "v" + BuildConfig.VERSION_NAME
-            versionTo.text = "v" + u.version
+            versionFrom.text = activity.getString(R.string.update_version_tag, BuildConfig.VERSION_NAME)
+            versionTo.text = activity.getString(R.string.update_version_tag, u.version)
             val hasSize = u.assetSize > 0
             sizeView.visibility = if (hasSize) android.view.View.VISIBLE else android.view.View.GONE
             sizeDivider.visibility = sizeView.visibility
@@ -429,7 +432,7 @@ object AppUpdater {
             }
         view.findViewById<com.google.android.material.button.MaterialButton>(R.id.update_action_ignore)
             .setOnClickListener {
-                prefs(activity).edit().putString(PREFS_IGNORED_VERSION, current.version).apply()
+                prefs(activity).edit { putString(PREFS_IGNORED_VERSION, current.version) }
                 dismissUpdateNotification(activity)
                 sheet.dismiss()
             }
@@ -452,7 +455,7 @@ object AppUpdater {
                     activity.resources.getBoolean(R.bool.hide_launcher_icon_available),
                     checked
                 )
-                runOnUiThread(activity) {
+                runOnUiThread {
                     if (candidate == null || !isNewerThanInstalled(candidate)) {
                         // Nothing newer on the newly selected channel. If the user turned the
                         // toggle off, the pre-release offer no longer applies: dismiss it.
@@ -468,7 +471,7 @@ object AppUpdater {
     }
 
     /**
-     * Renders GitHub-style markdown release notes into HTML for the dialog via a real
+     * Renders GitHub-style Markdown release notes into HTML for the dialog via a real
      * CommonMark parser, turning headings, lists, code blocks, emphasis and links into
      * clickable [android.text.style.URLSpan]s through [HtmlCompat]. Instead of the old
      * hand-rolled regex "sanitizer" that mangled bullets and code blocks.
@@ -481,8 +484,8 @@ object AppUpdater {
         val parser = org.commonmark.parser.Parser.builder().build()
         val renderer = org.commonmark.renderer.html.HtmlRenderer.builder().build()
         var html = renderer.render(parser.parse(s))
-        // Bare URLs (not inside markdown links) aren't auto-linked by plain CommonMark,
-        // so wrap the remaining ones that aren't already inside an href attribute.
+        // Bare URLs (not inside Markdown links) aren't auto-linked by plain CommonMark,
+        // so wrap the remaining ones that aren't already a link's href.
         // GitHub links get short labels ("#371", "7.4.0...7.4.1") like on github.com, so the
         // generated release notes are not dominated by long wrapped URLs.
         html = html.replace(
@@ -499,7 +502,7 @@ object AppUpdater {
             Regex("""<code[^>]*>""", RegexOption.IGNORE_CASE),
             """<font face="monospace">"""
         ).replace("</code>", "</font>")
-        // Android's Html only draws list bullets in the margin right next to the text with
+        // Android's HTML only draws list bullets in the margin right next to the text with
         // no gap, so turn <li> into explicit "• " text with a line break instead.
         html = html.replace("<li>", "\u2022 ")
             .replace("</li>", "<br>")
@@ -548,6 +551,8 @@ object AppUpdater {
             builder.show()
             return
         }
+        // The dialog's whole content: no parent to inflate it in
+        @SuppressLint("InflateParams")
         val view = activity.layoutInflater.inflate(R.layout.dialog_up_to_date, null)
         val dialog = builder.setView(view).create()
         // Let an up-to-date stable user opt into the dev channel right here: flipping the
@@ -564,7 +569,7 @@ object AppUpdater {
                     activity.resources.getBoolean(R.bool.hide_launcher_icon_available),
                     includePrerelease = true
                 )
-                runOnUiThread(activity) {
+                runOnUiThread {
                     // Nothing newer found: leave the dialog as-is, it already states that
                     // the installed version is the latest. On fetch failure the same holds
                     // for the stable line, so stay silent there too.
@@ -664,11 +669,7 @@ object AppUpdater {
         val installedSignatures = getSignatures(pm, context.packageName, null)
         val apkSignatures = getSignatures(pm, null, apkFile.absolutePath)
 
-        if (installedSignatures.isEmpty() || apkSignatures.isEmpty()) {
-            return true
-        }
-
-        return apkSignatures.any { apkSig ->
+        return installedSignatures.isEmpty() || apkSignatures.isEmpty() || apkSignatures.any { apkSig ->
             installedSignatures.any { installedSig ->
                 apkSig.toByteArray().contentEquals(installedSig.toByteArray())
             }
@@ -769,7 +770,7 @@ object AppUpdater {
                 }
 
                 return if (target.length() > 0L && !isCancelled()) target else null
-            } catch (e: Exception) {
+            } catch (_: Exception) {
                 target.delete()
                 return null
             }
@@ -806,13 +807,9 @@ object AppUpdater {
                     }
             } else {
                 val text = httpGet(UPDATE_URL) ?: return null
-                parseReleaseObject(
-                    Gson().fromJson(text, JsonObject::class.java) ?: return null,
-                    noiconVariant,
-                    strictVariantMatch
-                )
+                parseReleaseObject(Gson().fromJson(text, JsonObject::class.java) ?: return null, noiconVariant)
             }
-        } catch (e: Exception) {
+        } catch (_: Exception) {
             null
         }
     }
@@ -835,7 +832,7 @@ object AppUpdater {
                 assetSize = asset.get("size")?.asLong ?: 0
                 prerelease = root.get("prerelease")?.asBoolean ?: false
             }
-        } catch (e: Exception) {
+        } catch (_: Exception) {
             null
         }
     }
@@ -882,7 +879,7 @@ object AppUpdater {
             val text = conn.inputStream.bufferedReader().use { it.readText() }
             conn.disconnect()
             text
-        } catch (e: Exception) {
+        } catch (_: Exception) {
             null
         }
     }
@@ -950,7 +947,7 @@ object AppUpdater {
                 prefsDefault(context).getBoolean(PREFS_INCLUDE_PRERELEASE, false)
 
     /**
-     * Records that this install is on the dev channel.
+     * Records that this installation is on the dev channel.
      *
      * Without this, the automatic dev opt-in (version-name based) would silently vanish
      * when the user upgrades in place to a later stable release, and they would have to
@@ -962,12 +959,12 @@ object AppUpdater {
         if (!BuildConfig.VERSION_NAME.contains("dev", ignoreCase = true)) return
         val prefs = prefsDefault(context)
         if (!prefs.contains(PREFS_INCLUDE_PRERELEASE)) {
-            prefs.edit().putBoolean(PREFS_INCLUDE_PRERELEASE, true).apply()
+            prefs.edit { putBoolean(PREFS_INCLUDE_PRERELEASE, true) }
         }
     }
 
     private fun setPrereleasePref(context: Context, value: Boolean) {
-        prefsDefault(context).edit().putBoolean(PREFS_INCLUDE_PRERELEASE, value).apply()
+        prefsDefault(context).edit { putBoolean(PREFS_INCLUDE_PRERELEASE, value) }
     }
 
     private fun prefsDefault(context: Context): SharedPreferences =
@@ -985,7 +982,7 @@ object AppUpdater {
         }.start()
     }
 
-    private fun runOnUiThread(activity: Activity, block: () -> Unit) {
+    private fun runOnUiThread(block: () -> Unit) {
         Handler(Looper.getMainLooper()).post { block() }
     }
 
@@ -1004,8 +1001,7 @@ object AppUpdater {
      */
     @JvmStatic
     fun isArm64OnlyOn32BitProcess(context: Context): Boolean {
-        if (!isProcess32Bit()) return false
-        return isInstalledApkArm64Only(context)
+        return isProcess32Bit() && isInstalledApkArm64Only(context)
     }
 
     private fun isProcess32Bit(): Boolean {
@@ -1017,7 +1013,7 @@ object AppUpdater {
     }
 
     /**
-     * Inspects the installed APK zip entries directly to check if it only contains
+     * Inspects the installed APK's ZIP entries directly to check if it only contains
      * arm64-v8a native libraries without any 32-bit (armeabi/armeabi-v7a) libraries.
      */
     private fun isInstalledApkArm64Only(context: Context): Boolean {
@@ -1039,7 +1035,7 @@ object AppUpdater {
             }
             hasArm64 && !hasArm32
         } catch (e: Exception) {
-            Log.w(TAG, "Failed to inspect APK zip entries", e)
+            Log.w(TAG, "Failed to inspect APK ZIP entries", e)
             try {
                 val libDir = context.applicationInfo.nativeLibraryDir ?: return false
                 val path = libDir.lowercase()
@@ -1091,32 +1087,16 @@ object AppUpdater {
         )
     }
 
-    /** Downloads the universal build and hands it to the system installer. */
-    @JvmStatic
-    fun downloadAndInstallUniversalVariant(activity: Activity) {
-        downloadAndInstallNamedVariant(
-            activity,
-            titleRes = R.string.abi_mismatch_downloading_title,
-            preferredNameContains = emptyList(),
-            preferNoicon = activity.resources.getBoolean(R.bool.hide_launcher_icon_available),
-            directFileNameBuilder = { version, noicon ->
-                if (noicon) "microg-$version-noicon.apk" else "microg-$version.apk"
-            },
-            requireUniversalName = true
-        )
-    }
-
     private fun downloadAndInstallNamedVariant(
         activity: Activity,
         titleRes: Int,
         preferredNameContains: List<String>,
         preferNoicon: Boolean,
-        directFileNameBuilder: (version: String, noicon: Boolean) -> String,
-        requireUniversalName: Boolean = false
+        directFileNameBuilder: (version: String, noicon: Boolean) -> String
     ) {
         if (!ensureInstallPermission(activity) {
             downloadAndInstallNamedVariant(
-                it, titleRes, preferredNameContains, preferNoicon, directFileNameBuilder, requireUniversalName
+                it, titleRes, preferredNameContains, preferNoicon, directFileNameBuilder
             )
         }) return
         // No notification prompt here: settings already asks on launch, and a dialog opened
@@ -1146,13 +1126,7 @@ object AppUpdater {
                             if (!name.endsWith(".apk")) return@firstOrNull false
                             val hasNoicon = name.contains("noicon")
                             if (hasNoicon != preferNoicon) return@firstOrNull false
-                            when {
-                                requireUniversalName ->
-                                    !name.contains("arm64-v8a") && !name.contains("armeabi-v7a")
-                                preferredNameContains.isNotEmpty() ->
-                                    preferredNameContains.any { name.contains(it) }
-                                else -> true
-                            }
+                            preferredNameContains.isEmpty() || preferredNameContains.any { name.contains(it) }
                         }
                         val url = match?.get("browser_download_url")?.asString
                         if (!url.isNullOrEmpty() && !candidateUrls.contains(url)) {
@@ -1185,7 +1159,7 @@ object AppUpdater {
                 }
             }
 
-            runOnUiThread(activity) {
+            runOnUiThread {
                 dialog.dismiss()
                 if (isCancelled) return@runOnUiThread
                 if (downloadedFile == null) {
@@ -1220,7 +1194,7 @@ object AppUpdater {
         when {
             // Never asked before: show the system prompt directly.
             !alreadyAsked -> {
-                prefs.edit().putBoolean(PREFS_NOTIF_ASKED, true).apply()
+                prefs.edit { putBoolean(PREFS_NOTIF_ASKED, true) }
                 ActivityCompat.requestPermissions(
                     activity, arrayOf(permission), REQUEST_NOTIFICATION_PERMISSION
                 )
@@ -1244,8 +1218,8 @@ object AppUpdater {
                 .setPositiveButton(R.string.update_notification_permission_open_settings) { _, _ ->
                     try {
                         activity.startActivity(
-                            Intent(android.provider.Settings.ACTION_APP_NOTIFICATION_SETTINGS)
-                                .putExtra(android.provider.Settings.EXTRA_APP_PACKAGE, activity.packageName)
+                            Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+                                .putExtra(Settings.EXTRA_APP_PACKAGE, activity.packageName)
                         )
                     } catch (e: Exception) {
                         Log.e(TAG, "Opening app notification settings failed", e)

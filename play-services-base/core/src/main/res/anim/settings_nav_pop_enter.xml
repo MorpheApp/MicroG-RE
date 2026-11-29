@@ -1,16 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Shared axis (X) back: the previous page slides back in from the start and fades in. -->
-<set xmlns:android="http://schemas.android.com/apk/res/android"
-    android:shareInterpolator="false">
-    <translate
-        android:duration="@integer/settings_nav_anim_duration"
-        android:fromXDelta="-8%"
-        android:interpolator="@android:interpolator/fast_out_slow_in"
-        android:toXDelta="0%" />
-    <alpha
-        android:duration="@integer/settings_nav_anim_duration"
-        android:fillAfter="true"
-        android:fromAlpha="0.0"
-        android:interpolator="@android:interpolator/linear_out_slow_in"
-        android:toAlpha="1.0" />
-</set>
+<!-- Slide over, back: the page returned to comes forward from a quarter back, under the one leaving. -->
+<translate xmlns:android="http://schemas.android.com/apk/res/android"
+    android:duration="@integer/settings_nav_anim_duration"
+    android:fromXDelta="-25%"
+    android:interpolator="@anim/settings_nav_emphasized"
+    android:toXDelta="0%" />

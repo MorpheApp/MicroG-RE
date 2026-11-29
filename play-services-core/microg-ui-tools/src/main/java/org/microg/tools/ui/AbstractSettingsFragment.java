@@ -27,7 +27,6 @@ import androidx.preference.PreferenceFragmentCompat;
 import com.google.android.material.color.MaterialColors;
 
 public abstract class AbstractSettingsFragment extends PreferenceFragmentCompat {
-    private static final String TAG = AbstractSettingsFragment.class.getSimpleName();
 
     private static final String DIALOG_FRAGMENT_TAG = "androidx.preference.PreferenceFragment.DIALOG";
 
@@ -47,7 +46,7 @@ public abstract class AbstractSettingsFragment extends PreferenceFragmentCompat 
         if (preference instanceof DialogPreference) {
             DialogFragment f = DialogPreference.DialogPreferenceCompatDialogFragment.newInstance(preference.getKey());
             f.setTargetFragment(this, 0);
-            f.show(requireFragmentManager(), DIALOG_FRAGMENT_TAG);
+            f.show(getParentFragmentManager(), DIALOG_FRAGMENT_TAG);
         } else {
             super.onDisplayPreferenceDialog(preference);
         }

@@ -7,7 +7,7 @@ package org.microg.gms.ui
 
 import android.os.Bundle
 import android.text.format.DateUtils
-import androidx.appcompat.content.res.AppCompatResources
+import android.view.View
 import androidx.core.os.bundleOf
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
@@ -16,8 +16,10 @@ import androidx.preference.PreferenceCategory
 import androidx.preference.PreferenceFragmentCompat
 import com.google.android.gms.R
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.microg.gms.gcm.GcmDatabase
+import java.util.concurrent.TimeUnit
 
 class PushNotificationAllAppsFragment : PreferenceFragmentCompat() {
     private lateinit var database: GcmDatabase
@@ -26,10 +28,21 @@ class PushNotificationAllAppsFragment : PreferenceFragmentCompat() {
     private lateinit var registeredNone: Preference
     private lateinit var unregisteredNone: Preference
     private lateinit var progress: Preference
+    private var shownApps: List<String>? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         database = GcmDatabase(context)
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        // Opens once its list is in: it used to open on a progress bar, with the list fading in
+        // once the page had settled. A slow read still lets it open in time, on the progress bar,
+        // and the list then takes its place at once, without its rows fading in.
+        listView.itemAnimator = null
+        postponeEnterTransition(MAX_ENTER_DELAY_MS, TimeUnit.MILLISECONDS)
+        updateContent()
     }
 
     override fun onResume() {
@@ -53,7 +66,8 @@ class PushNotificationAllAppsFragment : PreferenceFragmentCompat() {
 
     private fun updateContent() {
         val context = requireContext()
-        lifecycleScope.launchWhenResumed {
+        // Not held to the resumed state: a page whose entrance waits for its list is not resumed
+        viewLifecycleOwner.lifecycleScope.launch {
             val apps = withContext(Dispatchers.IO) {
                 val res = database.appList.map { app ->
                     val pref = AppIconPreference(context)
@@ -79,6 +93,11 @@ class PushNotificationAllAppsFragment : PreferenceFragmentCompat() {
                 database.close()
                 res
             }
+            // Rebuilt only when it changed: rebuilt the same, the list still faded its rows out and in
+            val shown = apps.map { (pref, registrations) -> "${pref.key} ${registrations.isEmpty()} ${pref.summary}" }
+            if (shown == shownApps) return@launch startEnter()
+            shownApps = shown
+
             registered.removeAll()
             unregistered.removeAll()
 
@@ -114,7 +133,13 @@ class PushNotificationAllAppsFragment : PreferenceFragmentCompat() {
             registered.isVisible = true
             unregistered.isVisible = true
             progress.isVisible = false
+            startEnter()
         }
+    }
+
+    /** Starts the entrance once the list has taken in the change, which it does a step later. */
+    private fun startEnter() {
+        listView.post { startPostponedEnterTransition() }
     }
 
     private fun chooseLayoutForPosition(index: Int, total: Int): Int {
@@ -132,5 +157,9 @@ class PushNotificationAllAppsFragment : PreferenceFragmentCompat() {
                 else -> R.layout.preference_material_secondary_middle
             }
         }
+    }
+
+    private companion object {
+        const val MAX_ENTER_DELAY_MS = 400L
     }
 }

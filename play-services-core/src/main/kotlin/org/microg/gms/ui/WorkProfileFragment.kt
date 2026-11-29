@@ -6,16 +6,14 @@
 package org.microg.gms.ui
 
 import android.annotation.SuppressLint
-import android.content.Intent
 import android.content.pm.CrossProfileApps
 import android.os.Build.VERSION.SDK_INT
 import android.os.Bundle
 import androidx.lifecycle.lifecycleScope
 import androidx.preference.Preference
 import androidx.preference.PreferenceFragmentCompat
-import androidx.preference.TwoStatePreference
 import com.google.android.gms.R
-import org.microg.gms.vending.VendingPreferences
+import kotlinx.coroutines.launch
 import org.microg.gms.workprofile.WorkProfilePreferences
 
 class WorkProfileFragment : PreferenceFragmentCompat() {
@@ -34,7 +32,7 @@ class WorkProfileFragment : PreferenceFragmentCompat() {
 
         workProfileEnabled = preferenceScreen.findPreference(PREF_CREATE_ACCOUNT) ?: workProfileEnabled
         workProfileEnabled.onPreferenceChangeListener = Preference.OnPreferenceChangeListener { _, newValue ->
-            lifecycleScope.launchWhenResumed {
+            lifecycleScope.launch {
                 if (newValue is Boolean) {
                     if (newValue && SDK_INT >= 30) {
                         val crossProfileApps = requireContext().getSystemService(CrossProfileApps::class.java)
@@ -59,7 +57,7 @@ class WorkProfileFragment : PreferenceFragmentCompat() {
     }
 
     private fun updateContent() {
-        lifecycleScope.launchWhenResumed {
+        lifecycleScope.launch {
             workProfileEnabled.isChecked = workProfilePreferences.allowCreateWorkAccount
         }
     }

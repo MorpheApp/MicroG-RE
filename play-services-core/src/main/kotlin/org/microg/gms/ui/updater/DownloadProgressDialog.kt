@@ -16,6 +16,7 @@
 
 package org.microg.gms.ui.updater
 
+import android.annotation.SuppressLint
 import android.app.Activity
 import android.os.Handler
 import android.os.Looper
@@ -48,6 +49,7 @@ internal class DownloadProgressDialog(
     private val expectedSize: Long,
     onCancel: () -> Unit,
 ) {
+    @SuppressLint("InflateParams")
     private val view: View = activity.layoutInflater.inflate(R.layout.dialog_update_progress, null)
     private val bar: LinearProgressIndicator = view.findViewById(R.id.update_progress_bar)
     private val sizeText: TextView = view.findViewById(R.id.update_progress_size)

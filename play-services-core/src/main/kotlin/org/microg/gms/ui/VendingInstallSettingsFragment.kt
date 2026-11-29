@@ -12,6 +12,7 @@ import androidx.preference.PreferenceCategory
 import androidx.preference.PreferenceFragmentCompat
 import androidx.preference.SwitchPreference
 import com.google.android.gms.R
+import kotlinx.coroutines.launch
 import org.microg.gms.utils.getApplicationLabel
 import org.microg.gms.vending.AllowType
 import org.microg.gms.vending.InstallerData
@@ -31,7 +32,7 @@ class VendingInstallSettingsFragment : PreferenceFragmentCompat() {
 
         switchBarPreference.setOnPreferenceChangeListener { _, newValue ->
             val appContext = requireContext().applicationContext
-            lifecycleScope.launchWhenResumed {
+            lifecycleScope.launch {
                 if (newValue is Boolean) {
                     VendingPreferences.setInstallEnabled(appContext, newValue)
                 }
@@ -48,7 +49,7 @@ class VendingInstallSettingsFragment : PreferenceFragmentCompat() {
 
     fun updateContent() {
         val appContext = requireContext().applicationContext
-        lifecycleScope.launchWhenResumed {
+        lifecycleScope.launch {
             installers.isVisible = VendingPreferences.isInstallEnabled(appContext)
             switchBarPreference.isChecked = VendingPreferences.isInstallEnabled(appContext)
             val installerList = VendingPreferences.getInstallerList(appContext)
@@ -61,7 +62,7 @@ class VendingInstallSettingsFragment : PreferenceFragmentCompat() {
                         icon = appContext.packageManager.getApplicationIcon(it.packageName)
                         isChecked = it.allowType == AllowType.ALLOW_ALWAYS.value
                         setOnPreferenceChangeListener { _, newValue ->
-                            lifecycleScope.launchWhenResumed {
+                            lifecycleScope.launch {
                                 if (newValue is Boolean) {
                                     val allowType = if (newValue) AllowType.ALLOW_ALWAYS.value else AllowType.REJECT_ALWAYS.value
                                     val content = InstallerData.updateDataSetString(installerDataSet, it.apply { this.allowType = allowType })

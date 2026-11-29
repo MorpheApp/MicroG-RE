@@ -19,7 +19,7 @@ class GameAccountChangeAdapter(
     private val items: List<GameItem>, private val onChangeClick: (GameItem) -> Unit
 ) : RecyclerView.Adapter<GameAccountChangeAdapter.GameAccountChangeViewHolder>() {
 
-    inner class GameAccountChangeViewHolder(view: View) : RecyclerView.ViewHolder(view) {
+    class GameAccountChangeViewHolder(view: View) : RecyclerView.ViewHolder(view) {
         val icon: ImageView = view.findViewById(R.id.img_game_icon)
         val name: TextView = view.findViewById(R.id.tv_game_name)
         val tips: TextView = view.findViewById(R.id.tv_game_tips)

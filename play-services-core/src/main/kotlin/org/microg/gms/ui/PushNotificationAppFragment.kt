@@ -8,7 +8,6 @@ package org.microg.gms.ui
 import android.annotation.SuppressLint
 import android.os.Bundle
 import android.text.format.DateUtils
-import androidx.appcompat.app.AlertDialog
 import androidx.lifecycle.lifecycleScope
 import androidx.preference.Preference
 import androidx.preference.PreferenceCategory
@@ -16,6 +15,7 @@ import androidx.preference.PreferenceFragmentCompat
 import androidx.preference.TwoStatePreference
 import com.google.android.gms.R
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.microg.gms.gcm.GcmDatabase
 import org.microg.gms.gcm.PushRegisterManager
@@ -80,13 +80,13 @@ class PushNotificationAppFragment : PreferenceFragmentCompat() {
                 .setTitle(getString(R.string.gcm_unregister_confirm_title, applicationInfo?.loadLabel(pm)
                         ?: packageName))
                 .setMessage(unregisterConfirmDesc)
-                .setPositiveButton(android.R.string.yes) { _, _ -> unregister() }
-                .setNegativeButton(android.R.string.no) { _, _ -> }
+                .setPositiveButton(android.R.string.ok) { _, _ -> unregister() }
+                .setNegativeButton(android.R.string.cancel) { _, _ -> }
                 .show()
     }
 
     private fun unregister() {
-        lifecycleScope.launchWhenResumed {
+        lifecycleScope.launch {
             withContext(Dispatchers.IO) {
                 for (registration in database.getRegistrationsByApp(packageName)) {
                     PushRegisterManager.unregister(context, registration.packageName, registration.signature, null, null)
@@ -102,7 +102,7 @@ class PushNotificationAppFragment : PreferenceFragmentCompat() {
     }
 
     private fun updateDetails() {
-        lifecycleScope.launchWhenResumed {
+        lifecycleScope.launch {
             appHeadingPreference.packageName = packageName
             val app = packageName?.let { database.getApp(it) }
             wakeForDelivery.isChecked = app?.wakeForDelivery ?: true
