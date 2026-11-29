@@ -105,8 +105,8 @@ if (!ignoreGit) {
 }
 
 // RE specific version name and code
-def ourGmsVersionCode = 255070324
-def ourGmsVersionName = "7.4.1-dev.5"
+def ourGmsVersionCode = 255070325
+def ourGmsVersionName = "7.4.1-dev.6"
 def ourVendingVersionCode = ourGmsVersionCode
 def ourVendingVersionName = ourGmsVersionName
 
