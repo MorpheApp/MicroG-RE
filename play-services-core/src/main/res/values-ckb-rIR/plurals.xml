@@ -27,4 +27,17 @@
         <item quantity="one">داوای مۆڵەتی ونبوو بکە</item>
         <item quantity="other">داوای مۆڵەتە ونبووەکان بکە</item>
     </plurals>
+    <plurals name="update_download_seconds_left">
+        <item quantity="one">%d چرکە ماوە</item>
+        <item quantity="other">%d چرکە ماوە</item>
+    </plurals>
+    <plurals name="update_download_minutes_left">
+        <item quantity="one">%d خولەک ماوە</item>
+        <item quantity="other">%d خولەک ماوە</item>
+    </plurals>
+    <!-- Under the title of the contributors sheet: how many are listed for the period picked. -->
+    <plurals name="people_contributor_count">
+        <item quantity="one">%s بەکارهێنەر</item>
+        <item quantity="other">%s بەکارهێنەر</item>
+    </plurals>
 </resources>

@@ -181,12 +181,32 @@ Kontuaren konfigurazioa amaitu ondoren, Google-en gailu-erregistroa desaktibaezu
     <string name="pref_about_title">MicroG RE לגanez</string>
     <string name="pref_hide_launcher_icon">Ezkutatu ikona abiarazlean</string>
     <string name="hide_launcher_icon_dialog_message">Aktibatuta badago, MicroG ezkutuko da zure aplikazioen abiatzailean. MicroG zure gailuko sistema-aplikazioen zerrendan dagoen aplikazio-informazioatik ireki daiteke.</string>
+    <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
+    <string name="hide_launcher_icon_switch_title">Aldatu ikonoik gabeko buildera?</string>
+    <string name="hide_launcher_icon_switch_message">Build honek ezin du bere ikonoa ezkutzi. Ezkutzeko, MicroG RE-k deskargatuko du GitHub-tik ikonoik gabeko builda eta honekin ordezkoituko du. Zure kontuak eta konfigurazioak mantenduko dira.\n\nOndoren, ireki MicroG RE zure gailuaren konfigurazioetako App informazio orritik.</string>
+    <string name="hide_launcher_icon_switch_action">Deskargatu eta instalatu</string>
     <string name="hide_launcher_icon_updating_title">Itxaron beharrezkoa aplikazioa eguneratzen ari den bitartean</string>
     <string name="pref_language_title">Hizkuntza</string>
     <string name="pref_language_system_default">Sistemaren lehenetsua</string>
     <string name="pref_github_summary">Iturburu-kodeen biltegia</string>
     <string name="pref_update_title">Egiaztatu eguneratzeak</string>
     <string name="pref_update_summary">Eguneratze berriago bat begiratu GitHub-en.</string>
+    <string name="pref_app_settings_title">Aplikazioaren konfigurazioak</string>
+    <string name="pref_app_settings_summary">Hizkuntza, itxura, launcher-ren ikonoa eta eguneratzeak</string>
+    <string name="prefcat_app_settings_general">Orokorra</string>
+    <string name="prefcat_app_settings_updates">Eguneratzeak</string>
+    <string name="pref_pure_black_title">Beltz hutsa</string>
+    <string name="pref_pure_black_summary">Atzeko plano beltz benetakoak erabiltzen ditu modu ilunean</string>
+    <!-- Contributors and supporters sheets (opened from About), as in Morphe Manager -->
+    <string name="people_all_time">Denbora guztia</string>
+    <string name="people_6_months">6 hilabete</string>
+    <string name="people_3_months">3 hilabete</string>
+    <string name="people_period">Epea</string>
+    <string name="people_supporters_description">Sostengaileak Open Collective-n</string>
+    <string name="people_become_supporter">Bifasi sostengaile</string>
+    <string name="people_more">Eta %s gehiago</string>
+    <string name="people_unavailable">Ezin izan da zerrenda kargatu</string>
+    <string name="people_prior_development">Aurreko garapena</string>
     <string name="update_include_prerelease">Sartu garapen bertsioak</string>
     <string name="update_available_title">Eguneratze bat eskuragarri dago</string>
     <string name="update_available_prerelease_title">Eguneratze bat eskuragarri dago (aurre-kaleratzea)</string>
@@ -194,6 +214,15 @@ Kontuaren konfigurazioa amaitu ondoren, Google-en gailu-erregistroa desaktibaezu
     <string name="update_now">Eguneratu</string>
     <string name="update_whats_new">Zer dago berria</string>
     <string name="update_ignore">Ezaitz</string>
+    <string name="update_later">Geroago</string>
+    <string name="update_prerelease_badge">Aurrebertsioa</string>
+    <string name="update_installed_label">Instalatuta</string>
+    <string name="update_new_label">Berria</string>
+    <string name="update_download_size">Deskargatze tamaina: %s</string>
+    <string name="update_download_connecting">Konektatzen…</string>
+    <string name="update_download_progress">%2$s-tik %1$s</string>
+    <string name="update_download_speed">%s/s</string>
+    <string name="update_download_speed_eta">%1$s/s · %2$s</string>
     <string name="update_downloading_title">Eguneratzea deskargatzen...</string>
     <string name="update_download_failed">Deskarga huts egin du. Egite konexioa eta saiatu berriro.</string>
     <string name="update_signature_mismatch">Aplikazioa ezin da eguneratu, sinatureak desberdinak dira.</string>
@@ -203,12 +232,13 @@ Kontuaren konfigurazioa amaitu ondoren, Google-en gailu-erregistroa desaktibaezu
     <string name="update_open_settings">Konfigurazioa</string>
     <string name="update_check_failed">Eguneratzeak ezin dira egitazi. Egite konexioa eta saiatu berriro.</string>
     <string name="update_up_to_date_title">Eguneratuta zaude</string>
-    <string name="update_up_to_date_message">MicroG-RE v%s bertsio berriena da.</string>
+    <string name="update_up_to_date_message">MicroG RE v%s azken bertsioa da.</string>
+    <string name="about_update_available">Eguneratzea eskuragarri: %s</string>
     <string name="update_notification_title">Eguneratze bat eskuragarri dago</string>
     <string name="update_notification_text">v%s bertsio berria eskuragarri dago, ukitu eguneratzeko</string>
     <string name="update_notification_channel">Eguneratzeak</string>
     <string name="update_notification_permission_title">Jakinarazpenak</string>
-    <string name="update_notification_permission_message">Eguneratze berri bat eskuragarri dagoenean jakinarazteko, MicroG-RE-k jakinarazpenak bidaltzeko baimena behar du. Mesedez, baimendu jakinarazpenak eguneratze-abisuak iritsen daitezen.</string>
+    <string name="update_notification_permission_message">Eguneratze berri bat eskuragarri denean jakinarazteko, MicroG RE-k jakinarazpenak bidaltzeko baimena behar du. Mesedez, onartu jakinarazpenak eguneratze-abisuak iritsan zaizkizun.</string>
     <string name="update_notification_permission_allow">Baimendu</string>
     <string name="update_notification_permission_not_now">Oraren ez</string>
     <string name="update_notification_permission_open_settings">Ireki konfigurazioa</string>
@@ -478,11 +508,14 @@ Batzuetan, ekintza honen ondoren aplikazio batzuk ezin dute berriro izen kaydedu
     <string name="self_check_action_download_morphe">Deskarga tu Morphe</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
     <string name="abi_mismatch_title">Arkitektura bertsio okerra instalatuta</string>
-    <string name="abi_mismatch_message">"MicroG-RE build honek 64-bit (arm64) libregunak soilik ditu, baina gailu honek 32-bit erabiltzaile-espazio bat executoru ditu.
+    <string name="abi_mismatch_message">"MicroG RE build honek 64-bit (arm64) libreriak soilik ditu, baina gaileki honek 32-bit erabiltzaile-espazio bat executeatzen ari da.
 
-Conscrypt behar duten ezaugarriak (kontuan sartzea, streaminga, BotGuard, bideo streamen spoofinga, SponsorBlock, Return YouTube Dislike, etab.) ez dira zuzen funtzionatuko eta erreprodukzio arazoak edo \"Unable to find a default SSL provider\" mezua sor ditzakete.
+Conscrypt behar duten funtzionalitateak (kontuan sartzea, streaminga, BotGuard, bideo-streamingak spoof egitea, SponsorBlock, Return YouTube Dislike, etab.) ez dira zuzen funtzionatuko eta erreprodukzio-arazoak edo \"Unable to find a default SSL provider\" erroreak sor ditzakete.
 
 Instalatu ARMv7 edo Universal APK ordez."</string>
     <string name="abi_mismatch_download_armv7">Deskargatu ARMv7 APK</string>
     <string name="abi_mismatch_downloading_title">Bertsio egokia deskargatzen…</string>
+    <!-- Toast shown after a crash log file is written -->
+    <string name="crash_log_saved_documents">MicroG errore-erregistroa erabiltzailearen dokumentuetan gorde da: %s</string>
+    <string name="crash_log_saved">MicroG errore-erregistroa gorde da: %s</string>
 </resources>

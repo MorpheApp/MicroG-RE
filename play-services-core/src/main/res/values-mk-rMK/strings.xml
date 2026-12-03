@@ -181,12 +181,32 @@
     <string name="pref_about_title">За “MicroG RE„</string>
     <string name="pref_hide_launcher_icon">Сокриј ја иконата во launcher-от</string>
     <string name="hide_launcher_icon_dialog_message">Ако е овозможено, MicroG ќе биде skjалан во вашиот ланчер за апликации. MicroG може да се отвори од информациите за апликацијата што се наоѓаат во листата на системски апликации на вашиот уред.</string>
+    <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
+    <string name="hide_launcher_icon_switch_title">Префрли на верзија без икона?</string>
+    <string name="hide_launcher_icon_switch_message">Оваа верзија не може да ја сокрие својата икона. За да ја сокрие, MicroG RE ќе ја преземе верзијата без икона од GitHub и ќе ја инсталира врз оваа. Вашите сметки и поставки се зачувани.\n\nПотоа, отворете го MicroG RE од страницата за информации за апликацијата во поставките на вашиот уред.</string>
+    <string name="hide_launcher_icon_switch_action">Преземи и инсталирај</string>
     <string name="hide_launcher_icon_updating_title">Ве молиме почекајте додека апликацијата се ажурира</string>
     <string name="pref_language_title">Јазик</string>
     <string name="pref_language_system_default">Системски стандард</string>
     <string name="pref_github_summary">Репозиториум на source code</string>
     <string name="pref_update_title">Провери за ажурирања</string>
     <string name="pref_update_summary">Проверете на GitHub за понова верзија.</string>
+    <string name="pref_app_settings_title">Поставки на апликацијата</string>
+    <string name="pref_app_settings_summary">Јазик, изглед, икона на стартувачот и ажурирања</string>
+    <string name="prefcat_app_settings_general">Општо</string>
+    <string name="prefcat_app_settings_updates">Ажурирања</string>
+    <string name="pref_pure_black_title">Чиста црна</string>
+    <string name="pref_pure_black_summary">Користи вистински црни позадини во темна мода</string>
+    <!-- Contributors and supporters sheets (opened from About), as in Morphe Manager -->
+    <string name="people_all_time">Цело време</string>
+    <string name="people_6_months">6 месеци</string>
+    <string name="people_3_months">3 месеци</string>
+    <string name="people_period">Период</string>
+    <string name="people_supporters_description">Поддржувачи на Open Collective</string>
+    <string name="people_become_supporter">Станете поддржувач</string>
+    <string name="people_more">И уште %s</string>
+    <string name="people_unavailable">Не може да се вчита листата</string>
+    <string name="people_prior_development">Претходен развој</string>
     <string name="update_include_prerelease">Вклучи dev верзии</string>
     <string name="update_available_title">Достапно ажурирање</string>
     <string name="update_available_prerelease_title">Достапно ажурирање (пре-издание)</string>
@@ -194,6 +214,15 @@
     <string name="update_now">Ажурирај</string>
     <string name="update_whats_new">Што е ново</string>
     <string name="update_ignore">Игнорирај</string>
+    <string name="update_later">Подоцна</string>
+    <string name="update_prerelease_badge">Пред-издание</string>
+    <string name="update_installed_label">Инсталиран</string>
+    <string name="update_new_label">Ново</string>
+    <string name="update_download_size">Големина на преземање: %s</string>
+    <string name="update_download_connecting">Поврзување…</string>
+    <string name="update_download_progress">%1$s од %2$s</string>
+    <string name="update_download_speed">%s/s</string>
+    <string name="update_download_speed_eta">%1$s/s · %2$s</string>
     <string name="update_downloading_title">Преземање ажурирање…</string>
     <string name="update_download_failed">Преземањето не успеа. Проверете ја вашата конекција и обидете се повторно.</string>
     <string name="update_signature_mismatch">Апликацијата не може да се ажурира, потписите се различни.</string>
@@ -203,12 +232,13 @@
     <string name="update_open_settings">Поставки</string>
     <string name="update_check_failed">Не може да се провери за ажурирања. Проверете ја вашата конекција и обидете се повторно.</string>
     <string name="update_up_to_date_title">Вашата верзија е најнова</string>
-    <string name="update_up_to_date_message">MicroG-RE v%s е најновата верзија.</string>
+    <string name="update_up_to_date_message">MicroG RE v%s е најновата верзија.</string>
+    <string name="about_update_available">Достапно ажурирање: %s</string>
     <string name="update_notification_title">Достапно е ажурирање</string>
     <string name="update_notification_text">Достапна е нова верзија v%s, допрете за да ажурирате</string>
     <string name="update_notification_channel">Ажурирања</string>
     <string name="update_notification_permission_title">Известувања</string>
-    <string name="update_notification_permission_message">За да ве известиме кога е достапно ново ажурирање, MicroG-RE е потребна дозвола за испраќање известувања. Ве молиме дозволете ги известувањата за да можете да ги добивате известувањата за ажурирање.</string>
+    <string name="update_notification_permission_message">За да ве известиме кога е достапно ново ажурирање, на MicroG RE му е потребна дозвола за испраќање известувања. Ве молиме дозволете ги известувањата за да можете да ги добивате известувањата за ажурирање.</string>
     <string name="update_notification_permission_allow">Дозволи</string>
     <string name="update_notification_permission_not_now">Не сега</string>
     <string name="update_notification_permission_open_settings">Отвори ги поставките</string>
@@ -479,11 +509,14 @@
     <string name="self_check_action_download_morphe">Преземи Morphe</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
     <string name="abi_mismatch_title">Инсталирана е погрешна варијанта на архитектурата</string>
-    <string name="abi_mismatch_message">"Оваа MicroG-RE верзија содржи само 64-битни (arm64) библиотеки, но овој уред користи 32-битен кориснички простор.
+    <string name="abi_mismatch_message">"Оваа MicroG RE верзија содржи само 64-битни (arm64) библиотеки, но овој уред користи 32-битен кориснички простор.
 
-Функциите на кои им е потребен Conscrypt (најава во профил, стриминг, BotGuard, лажирање на видео стримови, SponsorBlock, Return YouTube Dislike итн.) нема да работат правилно и можат да предизвикаат проблеми со репродукцијата или грешка \"Unable to find a default SSL provider\".
+Функциите на кои им е потребен Conscrypt (најава во профил, стриминг, BotGuard, лажирање на видео стримови, SponsorBlock, Return YouTube Dislike итн.) нема да работат правилно и можат да предизвикаат проблеми при репродукцијата или пораката \"Не може да се најде стандарден SSL провајдер\".
 
 Наместо тоа, инсталирајте го ARMv7 или Универзалниот APK."</string>
     <string name="abi_mismatch_download_armv7">Преземете го ARMv7 APK</string>
     <string name="abi_mismatch_downloading_title">Преземање на точната варијанта…</string>
+    <!-- Toast shown after a crash log file is written -->
+    <string name="crash_log_saved_documents">Дневникот за падови на MicroG е зачуван во корисничките документи: %s</string>
+    <string name="crash_log_saved">Дневникот за падови на MicroG е зачуван: %s</string>
 </resources>

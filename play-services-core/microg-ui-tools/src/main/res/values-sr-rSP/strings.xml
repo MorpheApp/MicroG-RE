@@ -32,4 +32,14 @@
     <string name="about_root_libraries">Укључени библиотеке</string>
     <!--Settings About-->
     <string name="about_morphe_description">Morphe је отворени изворни пројекат дизајниран да модификује Андроид апликације кроз патче</string>
+    <string name="about_morphe_links">Званични линкови</string>
+    <string name="about_morphe_donate">Донирај</string>
+    <string name="about_morphe_website">Вебсајт</string>
+    <string name="about_morphe_translations">Преводи</string>
+    <string name="about_morphe_supporters">Подржавачи</string>
+    <string name="about_morphe_contributors">Доприносећи</string>
+    <string name="about_morphe_version">Верзија</string>
+    <string name="about_morphe_prerelease">Пре-релиза</string>
+    <string name="about_morphe_up_to_date">Ажурирано</string>
+    <string name="about_morphe_close">Затвори</string>
 </resources>

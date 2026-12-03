@@ -32,4 +32,14 @@
     <string name="about_root_libraries">ჩართული ბიბლიოთეკები</string>
     <!--Settings About-->
     <string name="about_morphe_description">Morphe არის ღია კოდის პროექტი, რომელიც შექმნილია Android აპლიკაციების პატჩების მეშვეობით модиფიცირებისთვის</string>
+    <string name="about_morphe_links">ოფიციალური ბმულები</string>
+    <string name="about_morphe_donate">დონაცია</string>
+    <string name="about_morphe_website">ვებგვერდი</string>
+    <string name="about_morphe_translations">თარგმანები</string>
+    <string name="about_morphe_supporters">მხარდამჭერები</string>
+    <string name="about_morphe_contributors">კონტრიბუტორები</string>
+    <string name="about_morphe_version">ვერსია</string>
+    <string name="about_morphe_prerelease">წინასწარი რელიზი</string>
+    <string name="about_morphe_up_to_date">განახლებულია</string>
+    <string name="about_morphe_close">დახურვა</string>
 </resources>

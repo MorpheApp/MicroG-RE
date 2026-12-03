@@ -33,4 +33,23 @@
         <item quantity="many">Przyznaj brakujące uprawnienia</item>
         <item quantity="other">Przyznaj brakujące uprawnienia</item>
     </plurals>
+    <plurals name="update_download_seconds_left">
+        <item quantity="one">Pozostała %d sekunda</item>
+        <item quantity="few">Pozostały %d sekundy</item>
+        <item quantity="many">Pozostało %d sekund</item>
+        <item quantity="other">Pozostało %d sekund</item>
+    </plurals>
+    <plurals name="update_download_minutes_left">
+        <item quantity="one">Pozostała %d minuta</item>
+        <item quantity="few">Pozostały %d minuty</item>
+        <item quantity="many">Pozostało %d minut</item>
+        <item quantity="other">Pozostało %d minut</item>
+    </plurals>
+    <!-- Under the title of the contributors sheet: how many are listed for the period picked. -->
+    <plurals name="people_contributor_count">
+        <item quantity="one">%s użytkownik</item>
+        <item quantity="few">%s użytkowników</item>
+        <item quantity="many">%s użytkowników</item>
+        <item quantity="other">%s użytkowników</item>
+    </plurals>
 </resources>

@@ -32,4 +32,14 @@
     <string name="about_root_libraries">포함된 라이브러리</string>
     <!--Settings About-->
     <string name="about_morphe_description">Morphe는 패치를 통해 Android 앱을 수정하도록 설계된 오픈 소스 프로젝트입니다</string>
+    <string name="about_morphe_links">공식 링크</string>
+    <string name="about_morphe_donate">후원하기</string>
+    <string name="about_morphe_website">웹사이트</string>
+    <string name="about_morphe_translations">번역에 도움주기</string>
+    <string name="about_morphe_supporters">후원해 주신 분들</string>
+    <string name="about_morphe_contributors">도움을 주신 분들</string>
+    <string name="about_morphe_version">버전</string>
+    <string name="about_morphe_prerelease">Pre-release</string>
+    <string name="about_morphe_up_to_date">최신 버전</string>
+    <string name="about_morphe_close">닫기</string>
 </resources>

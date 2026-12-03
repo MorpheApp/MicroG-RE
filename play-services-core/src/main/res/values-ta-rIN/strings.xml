@@ -93,14 +93,46 @@
     <string name="auth_add_account">கணக்கைச் சேர்</string>
     <string name="pref_add_account_summary">Google கணக்கைச் சேர்</string>
     <string name="pref_gcm_enable_mcs_summary">Cloud Messaging என்பது பல மூன்றாம் தரப்பு பயன்பாடுகளால் பயன்படுத்தப்படும் ஒரு புஷ் அறிவிப்பு வழங்குநராகும். அதைப் பயன்படுத்த நீங்கள் சாதனப் பதிவைச் செயல்படுத்த வேண்டும்.</string>
+    <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
+    <string name="hide_launcher_icon_switch_title">ஐகான் இல்லாத பதிப்பிற்கு மாற வேண்டுமா?</string>
+    <string name="hide_launcher_icon_switch_message">இந்த பதிப்பால் அதன் ஐகானை மறைக்க முடியாது. அதை மறைக்க, MicroG RE ஐகான் இல்லாத பதிப்பை GitHub-லிருந்து பதிவிறக்கம் செய்து இதன் மேல் நிறுவும். உங்கள் கணக்குகள் மற்றும் அமைப்புகள் அப்படியே இருக்கும்.\n\nஅதன் பிறகு, உங்கள் சாதன அமைப்புகளில் உள்ள ஆப் தகவல் பக்கத்திலிருந்து MicroG RE-ஐத் திறக்கவும்.</string>
+    <string name="hide_launcher_icon_switch_action">பதிவிறக்கம் செய்து நிறுவுங்கள்</string>
     <string name="pref_language_title">மொழி</string>
     <string name="pref_language_system_default">கணினி இயல்புநிலை</string>
     <string name="pref_update_title">புதுப்பிப்புகளைச் சரிபார்க்கவும்</string>
     <string name="pref_update_summary">புதிய பதிப்பிற்கு GitHub-ஐச் சரிபார்க்கவும்.</string>
+    <string name="pref_app_settings_title">ஆப் அமைப்புகள்</string>
+    <string name="pref_app_settings_summary">மொழி, தோற்றம், லான்ச்சர் ஐகான் மற்றும் மேம்படுத்தல்கள்</string>
+    <string name="prefcat_app_settings_general">பொதுவானவை</string>
+    <string name="prefcat_app_settings_updates">மேம்படுத்தல்கள்</string>
+    <string name="pref_pure_black_title">தூய கருப்பு</string>
+    <string name="pref_pure_black_summary">டார்க் மோடில் உண்மையான கருப்பு பின்னணிகளைப் பயன்படுத்துகிறது</string>
+    <!-- Contributors and supporters sheets (opened from About), as in Morphe Manager -->
+    <string name="people_all_time">எல்லா நேரமும்</string>
+    <string name="people_6_months">6 மாதங்கள்</string>
+    <string name="people_3_months">3 மாதங்கள்</string>
+    <string name="people_period">கால அளவு</string>
+    <string name="people_supporters_description">Open Collective-இல் ஆதரவாளர்கள்</string>
+    <string name="people_become_supporter">ஆதரவாளராகுங்கள்</string>
+    <string name="people_more">மற்றும் மேலும் %s பேர்</string>
+    <string name="people_unavailable">பட்டியலை ஏற்ற முடியவில்லை</string>
+    <string name="people_prior_development">முந்தைய மேம்பாடு</string>
     <string name="update_available_title">புதுப்பிப்பு கிடைக்கிறது</string>
     <string name="update_available_prerelease_title">புதுப்பிப்பு கிடைக்கிறது (முன்-வெளியீடு)</string>
     <string name="update_now">புதுப்பி</string>
     <string name="update_whats_new">புதியவை என்ன</string>
+    <string name="update_later">பின்னார்</string>
+    <string name="update_prerelease_badge">வெளியீட்டிற்கு முன்</string>
+    <string name="update_installed_label">நிறுவப்பட்டது</string>
+    <string name="update_new_label">புதியது</string>
+    <string name="update_download_size">பதிவிறக்க அளவு: %s</string>
+    <string name="update_download_connecting">இணைக்கப்படுகிறது…</string>
+    <string name="update_download_progress">%2$s இல் %1$s</string>
+    <string name="update_download_speed">%s/வி</string>
+    <string name="update_download_speed_eta">%1$s/வி · %2$s</string>
+    <string name="update_up_to_date_message">MicroG RE v%s சமீபத்திய பதிப்பாகும்.</string>
+    <string name="about_update_available">புதுப்பிப்பு கிடைக்கிறது: %s</string>
+    <string name="update_notification_permission_message">புதிய மேம்படுத்தல் கிடைக்கும்போது உங்களுக்குத் தெரியப்படுத்த, MicroG RE-க்கு அறிவிப்புகளை அனுப்ப அனுமதி தேவை. மேம்படுத்தல் எச்சரிக்கைகள் உங்களை வந்தடைய அறிவிப்புகளுக்கு அனுமதி வழங்கவும்.</string>
     <string name="gcm_last_message_at">கடைசி செய்தி: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>
     <string name="gcm_registered_since">பதிவு செய்யப்பட்டது: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>
     <string name="gcm_unregister_confirm_title"><xliff:g example="F-Droid">%1$s</xliff:g> பதிவை நீக்க வேண்டுமா?</string>
@@ -312,4 +344,12 @@
     <string name="pref_passkey_manager_credential_id_format_internal">ID: %1$s</string>
     <string name="self_check_resolution_oem_restriction">உங்கள் கணினி பின்னணி செயல்முறைகளைக் கட்டுப்படுத்தலாம். Don\'t Kill My App! தளத்தைத் திறந்து இந்தக் கட்டுப்பாடுகளை எவ்வாறு செயலிழக்கச் செய்வது என்பதை அறிய இங்கே தட்டுங்கள்</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
+    <string name="abi_mismatch_message">"இந்த MicroG RE பதிப்பில் 64-பிட் (arm64) நூலகங்கள் மட்டுமே உள்ளன, ஆனால் இந்த சாதனம் 32-பிட் பயனாளர் இடைமுகத்தில் இயங்குகிறது.
+
+Conscrypt தேவைப்படும் அம்சங்கள் (கணக்கு உள்நுழைவு, ஸ்ட்ரீமிங், BotGuard, வீடியோ ஸ்ட்ரீம்களைப் போல வடிவமைத்தல், SponsorBlock, Return YouTube Dislike போன்றவை) சரியாக வேலை செய்யாது மற்றும் பிளேபேக் சிக்கல்களை அல்லது \"Unable to find a default SSL provider\" என்ற பிழையை ஏற்படுத்தலாம்.
+
+அதற்கு பதிலாக ARMv7 அல்லது Universal APK-வை நிறுவவும்."</string>
+    <!-- Toast shown after a crash log file is written -->
+    <string name="crash_log_saved_documents">MicroG கிராஷ் பதிவு பயனர் ஆவணங்களில் சேமிக்கப்பட்டது: %s</string>
+    <string name="crash_log_saved">MicroG கிராஷ் பதிவு சேமிக்கப்பட்டது: %s</string>
 </resources>

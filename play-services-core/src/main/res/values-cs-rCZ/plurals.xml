@@ -33,4 +33,17 @@
         <item quantity="many">Požadovat chybějící oprávnění</item>
         <item quantity="other">Požadovat chybějící oprávnění</item>
     </plurals>
+    <plurals name="update_download_seconds_left">
+        <item quantity="one">Zbývá %d sekunda</item>
+        <item quantity="few">Zbývá %d sekundy</item>
+        <item quantity="many">Zbývá %d sekund</item>
+        <item quantity="other">Zbývá %d sekundy</item>
+    </plurals>
+    <plurals name="update_download_minutes_left">
+        <item quantity="one">Zbývá %d minuta</item>
+        <item quantity="few">Zbývá %d minuty</item>
+        <item quantity="many">Zbývá %d minut</item>
+        <item quantity="other">Zbývá %d minuty</item>
+    </plurals>
+    <!-- Under the title of the contributors sheet: how many are listed for the period picked. -->
 </resources>

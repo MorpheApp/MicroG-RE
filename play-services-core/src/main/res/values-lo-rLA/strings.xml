@@ -123,11 +123,31 @@
     <string name="pref_gcm_enable_mcs_summary">Cloud Messaging ແມ່ນຜູ້ໃຫ້ບໍລິການການແຈ້ງເຕືອນແບບ push ທີ່ຖືກນຳໃຊ້ໂດຍແອັບພລິເຄຊັນພາຍນອກຫຼາຍຢ່າງ. ເພື່ອໃຊ້ງານມັນ ທ່ານຕ້ອງເປີດໃຊ້ການລົງທະບຽນອຸປະກອນ.</string>
     <string name="pref_hide_launcher_icon">ເຊື່ອງໄອຄອນໃນ launcher</string>
     <string name="hide_launcher_icon_dialog_message">ຖ້າເປີດໃຊ້ງານ, MicroG ຈະຖືກເຊື່ອງໄວ້ໃນຕົວເລືອກແອັບ. MicroG ສາມາດເປີດໄດ້ຈາກຂໍ້ມູນແອັບທີ່ຢູ່ໃນລາຍການແອັບລະບົບຂອງອຸປະກອນຂອງທ່ານ.</string>
+    <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
+    <string name="hide_launcher_icon_switch_title">ປ່ຽນໄປໃຊ້ເວີຊັນທີ່ບໍ່ມີໄອຄອນບໍ?</string>
+    <string name="hide_launcher_icon_switch_message">ເວີຊັນນີ້ບໍ່ສາມາດເຊື່ອງໄອຄອນໄດ້. ເພື່ອເຊື່ອງມັນ, MicroG RE ຈະດາວໂຫຼດເວີຊັນທີ່ບໍ່ມີໄອຄອນຈາກ GitHub ແລະ ຕິດຕັ້ງທັບເວີຊັນນີ້. ບັນຊີ ແລະ ການຕັ້ງຄ່າຂອງທ່ານຈະຖືກເກັບຮັກສາໄວ້.\n\nຫຼັງຈາກນັ້ນ, ເປີດ MicroG RE ຈາກໜ້າຂໍ້ມູນແອັບໃນການຕັ້ງຄ່າອຸປະກອນຂອງທ່ານ.</string>
+    <string name="hide_launcher_icon_switch_action">ດາວໂຫຼດ ແລະ ຕິດຕັ້ງ</string>
     <string name="hide_launcher_icon_updating_title">ກະລຸນາລໍຖ້າໃນຂະນະທີ່ແອັບກຳລັງອັບເດດ</string>
     <string name="pref_language_title">ພາສາ</string>
     <string name="pref_language_system_default">ຄ່າເລີ່ມຕົ້ນຂອງລະບົບ</string>
     <string name="pref_update_title">ກວດສອບການອັບເດດ</string>
     <string name="pref_update_summary">ກວດສອບ GitHub ສຳລັບເວີຊັນໃໝ່ກວ່າ.</string>
+    <string name="pref_app_settings_title">ການຕັ້ງຄ່າແອັບ</string>
+    <string name="pref_app_settings_summary">ພາສາ, ຮູບລັກສະນະ, ໄອຄອນໜ້າຈໍຫຼັກ ແລະ ການອັບເດດ</string>
+    <string name="prefcat_app_settings_general">ທົ່ວໄປ</string>
+    <string name="prefcat_app_settings_updates">ການອັບເດດ</string>
+    <string name="pref_pure_black_title">ສີດຳທຽບ</string>
+    <string name="pref_pure_black_summary">ໃຊ້ພື້ນຫຼັງສີດຳແທ້ໃນໂໝດມືດ</string>
+    <!-- Contributors and supporters sheets (opened from About), as in Morphe Manager -->
+    <string name="people_all_time">ທັງໝົດ</string>
+    <string name="people_6_months">6 ເດືອນ</string>
+    <string name="people_3_months">3 ເດືອນ</string>
+    <string name="people_period">ໄລຍະເວລາ</string>
+    <string name="people_supporters_description">ຜູ້ສະໜັບສະໜູນໃນ Open Collective</string>
+    <string name="people_become_supporter">ກາຍເປັນຜູ້ສະໜັບສະໜູນ</string>
+    <string name="people_more">ແລະ ອີກ %s ຄົນ</string>
+    <string name="people_unavailable">ບໍ່ສາມາດໂຫຼດລາຍການໄດ້</string>
+    <string name="people_prior_development">ການພັດທະນາກ່ອນໜ້ານີ້</string>
     <string name="update_include_prerelease">ລວມເວີຊັນສຳລັບນັກພັດທະນາ</string>
     <string name="update_available_title">ມີການອັບເດດ</string>
     <string name="update_available_prerelease_title">ມີການອັບເດດ (ເວີຊັນກ່ອນປ່ອຍຕົວຈິງ)</string>
@@ -135,6 +155,15 @@
     <string name="update_now">ອັບເດດ</string>
     <string name="update_whats_new">ມີຫຍັງໃໝ່</string>
     <string name="update_ignore">ບໍ່ສົນໃຈ</string>
+    <string name="update_later">ໄວ້ທີຫຼັງ</string>
+    <string name="update_prerelease_badge">ເວີຊັນທົດລອງ</string>
+    <string name="update_installed_label">ຕິດຕັ້ງແລ້ວ</string>
+    <string name="update_new_label">ໃໝ່</string>
+    <string name="update_download_size">ຂະໜາດການດາວໂຫຼດ: %s</string>
+    <string name="update_download_connecting">ກຳລັງເຊື່ອມຕໍ່…</string>
+    <string name="update_download_progress">%1$s ຈາກ %2$s</string>
+    <string name="update_download_speed">%s/ວິນາທີ</string>
+    <string name="update_download_speed_eta">%1$s/ວິນາທີ · %2$s</string>
     <string name="update_downloading_title">ກຳລັງດາວໂຫຼດການອັບເດດ…</string>
     <string name="update_download_failed">ການດາວໂຫຼດລົ້ມເຫຼວ. ກະລຸນາກວດສອບການເຊື່ອມຕໍ່ຂອງທ່ານ ແລະ ລອງໃໝ່ອີກຄັ້ງ.</string>
     <string name="update_signature_mismatch">ບໍ່ສາມາດອັບເດດແອັບໄດ້, ເນື່ອງຈາກລາຍເຊັນບໍ່ຄືກັນ.</string>
@@ -144,12 +173,13 @@
     <string name="update_open_settings">ການຕັ້ງຄ່າ</string>
     <string name="update_check_failed">ບໍ່ສາມາດກວດສອບການອັບເດດໄດ້. ກະລຸນາກວດສອບການເຊື່ອມຕໍ່ຂອງທ່ານ ແລະ ລອງໃໝ່ອີກຄັ້ງ.</string>
     <string name="update_up_to_date_title">ທ່ານໄດ້ຮັບເວີຊັນຫຼ້າສຸດແລ້ວ</string>
-    <string name="update_up_to_date_message">MicroG-RE v%s ແມ່ນເວີຊັນຫຼ້າສຸດ.</string>
+    <string name="update_up_to_date_message">MicroG RE v%s ແມ່ນເວີຊັນຫຼ້າສຸດ.</string>
+    <string name="about_update_available">ມີການອັບເດດ: %s</string>
     <string name="update_notification_title">ມີການອັບເດດໃໝ່</string>
     <string name="update_notification_text">ມີ v%s ໃໝ່ ແຕະເພື່ອອັບເດດ</string>
     <string name="update_notification_channel">ການອັບເດດ</string>
     <string name="update_notification_permission_title">ການແຈ້ງເຕືອນ</string>
-    <string name="update_notification_permission_message">ເພື່ອແຈ້ງໃຫ້ທ່ານຊາບເມື່ອມີການອັບເດດໃໝ່, MicroG-RE ຕ້ອງການການອະນຸຍາດໃນການສົ່ງການແຈ້ງເຕືອນ. ກະລຸນາອະນຸຍາດການແຈ້ງເຕືອນເພື່ອໃຫ້ການແຈ້ງເຕືອນການອັບເດດສົ່ງເຖິງທ່ານ.</string>
+    <string name="update_notification_permission_message">ເພື່ອແຈ້ງໃຫ້ທ່ານຊາບເມື່ອມີການອັບເດດໃໝ່, MicroG RE ຕ້ອງການອະນຸຍາດໃນການສົ່ງການແຈ້ງເຕືອນ. ກະລຸນາອະນຸຍາດການແຈ້ງເຕືອນເພື່ອໃຫ້ທ່ານໄດ້ຮັບການແຈ້ງເຕືອນການອັບເດດ.</string>
     <string name="update_notification_permission_allow">ອະນຸຍາດ</string>
     <string name="update_notification_permission_not_now">ຍັງບໍ່ທັນແມ່ນຕອນນີ້</string>
     <string name="update_notification_permission_open_settings">ເປີດການຕັ້ງຄ່າ</string>
@@ -376,11 +406,14 @@
     <string name="morphe_sign_in_with_google_microg_label">ລົງຊື່ເຂົ້າໃຊ້ດ້ວຍ Google ຜ່ານ MicroG RE</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
     <string name="abi_mismatch_title">ຕິດຕັ້ງເວີຊັນສະຖາປັດຕະຍະກຳທີ່ບໍ່ຖືກຕ້ອງ</string>
-    <string name="abi_mismatch_message">"ການສ້າງ MicroG-RE ນີ້ມີພຽງແຕ່ໄລບຣາຣີ 64-bit (arm64), ແຕ່ອຸປະກອນນີ້ກຳລັງໃຊ້ userspace 32-bit.
+    <string name="abi_mismatch_message">"MicroG RE build ນີ້ມີພຽງແຕ່ library 64-bit (arm64), ແຕ່ອຸປະກອນນີ້ກຳລັງໃຊ້ userspace 32-bit.
 
-ຟີເຈີທີ່ຕ້ອງໃຊ້ Conscrypt (ການເຂົ້າສູ່ລະບົບບັນຊີ, ການສະຕຣີມ, BotGuard, ການ spoof ວິດີໂອສະຕຣີມ, SponsorBlock, Return YouTube Dislike, ແລະ ອື່ນໆ) ຈະບໍ່ເຮັດວຽກຢ່າງຖືກຕ້ອງ ແລະ ອາດເຮັດໃຫ້ເກີດບັນຫາໃນການຫຼິ້ນ ຫຼື \"ບໍ່ສາມາດຊອກຫາ SSL provider ມາດຕະຖານໄດ້\".
+ຄຸນສົມບັດທີ່ຕ້ອງການ Conscrypt (ການເຂົ້າສູ່ລະບົບບັນຊີ, ການສະຕີມມິງ, BotGuard, ການ spoof ວິດີໂອສະຕີມ, SponsorBlock, Return YouTube Dislike, ແລະ ອື່ນໆ) ຈະບໍ່ເຮັດວຽກຢ່າງຖືກຕ້ອງ ແລະ ອາດເຮັດໃຫ້ເກີດບັນຫາໃນການຫຼິ້ນ ຫຼື \"Unable to find a default SSL provider\".
 
 ກະລຸນາຕິດຕັ້ງ ARMv7 ຫຼື Universal APK ແທນ."</string>
     <string name="abi_mismatch_download_armv7">ດາວໂຫຼດ ARMv7 APK</string>
     <string name="abi_mismatch_downloading_title">ກຳລັງດາວໂຫຼດເວີຊັນທີ່ຖືກຕ້ອງ…</string>
+    <!-- Toast shown after a crash log file is written -->
+    <string name="crash_log_saved_documents">ບັນທຶກລາຍງານການຂັດຂ້ອງຂອງ MicroG ໄວ້ໃນເອກະສານຂອງຜູ້ໃຊ້: %s</string>
+    <string name="crash_log_saved">ບັນທຶກລາຍງານການຂັດຂ້ອງຂອງ MicroG ແລ້ວ: %s</string>
 </resources>

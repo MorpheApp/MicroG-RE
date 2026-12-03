@@ -27,4 +27,17 @@
         <item quantity="one">अनुमति की आवश्यकता है</item>
         <item quantity="other">अनुमतियों की आवश्यकता है</item>
     </plurals>
+    <plurals name="update_download_seconds_left">
+        <item quantity="one">%d सेकंड बचा है</item>
+        <item quantity="other">%d सेकंड बचे हैं</item>
+    </plurals>
+    <plurals name="update_download_minutes_left">
+        <item quantity="one">%d मिनट बचा है</item>
+        <item quantity="other">%d मिनट बचे हैं</item>
+    </plurals>
+    <!-- Under the title of the contributors sheet: how many are listed for the period picked. -->
+    <plurals name="people_contributor_count">
+        <item quantity="one">%s उपयोगकर्ता</item>
+        <item quantity="other">%s उपयोगकर्ता</item>
+    </plurals>
 </resources>

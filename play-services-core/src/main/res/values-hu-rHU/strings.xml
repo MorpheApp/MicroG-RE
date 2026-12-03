@@ -17,7 +17,7 @@ Az adatai nem vesznek el"</string>
     <string name="gms_settings_name">MicroG beállítások</string>
     <string name="gms_settings_summary">MicroG szolgáltatások beállítása.</string>
     <string name="just_a_sec">Egy pillanat...</string>
-    <string name="ask_permission_tos">Tovább folytatva lehetővé teszi, hogy ez az alkalmazás és a Google az Ön adatait a saját szolgáltatási feltételeiknek és adatvédelmi irányelveiknek megfelelően használja.</string>
+    <string name="ask_permission_tos">A folytatással lehetővé teszi, hogy ez az alkalmazás és a Google az Ön adatait a saját szolgáltatási feltételeiknek és adatvédelmi irányelveiknek megfelelően használja.</string>
     <string name="ask_scope_permission_title"><xliff:g example="F-Droid">%1$s</xliff:g> a következőket szeretné:</string>
     <string name="ask_service_permission_title"><xliff:g example="F-Droid">%1$s</xliff:g> a következőket szeretné használni:</string>
     <string name="account_manager_title">Google-fiókkezelő</string>
@@ -30,7 +30,7 @@ Az egyik gomb megnyomásával átirányítjuk Önt a fiókjába való bejelentke
 Ez eltarthat néhány másodpercig."</string>
     <string name="no_network_error_desc">"Nincs hálózati kapcsolat.
 
-Ez lehet átmeneti probléma, vagy előfordulhat, hogy az Android-eszköz nincs beállítva adatforgalmi szolgáltatásokhoz. Próbálja újra, ha csatlakozott egy mobilhálózathoz, vagy csatlakozzon Wi-Fi-hálózathoz."</string>
+Ez lehet ideiglenes probléma vagy az Android-eszköz nem rendelkezik adatátviteli szolgáltatásokkal. Próbálja meg újra mobilhálózathoz vagy Wi-Fi-hálózathoz csatlakozva."</string>
     <string name="auth_general_error_desc">"Hiba történt a Google szervereivel való kommunikáció során.
 
 Próbálja újra később."</string>
@@ -183,12 +183,32 @@ A Google-eszközregisztrációt a fiókbeállítás befejezése után letilthatj
     <string name="pref_about_title">A MicroG RE-ről</string>
     <string name="pref_hide_launcher_icon">Ikon elrejtése az indítóban</string>
     <string name="hide_launcher_icon_dialog_message">Ha engedélyezve van, a MicroG elrejtőzik az alkalmazásindítóban. A MicroG az eszköz rendszeralkalmazás-listájában található alkalmazásinformációkból nyitható meg.</string>
+    <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
+    <string name="hide_launcher_icon_switch_title">Átváltsak az ikon nélküli verzióra?</string>
+    <string name="hide_launcher_icon_switch_message">Ez a verzió nem tudja elrejteni az ikonját. A rejteséghez a MicroG RE letölti az ikon nélküli verziót a GitHubról, és ezt telepíti a jelenlegi helyére. A fiókjaid és a beállításaid megmaradnak.\n\nUtána nyisd meg a MicroG RE-t a készüléked beállításainak App info oldalán.</string>
+    <string name="hide_launcher_icon_switch_action">Letöltés és telepítés</string>
     <string name="hide_launcher_icon_updating_title">Kérjük, várj, amíg az alkalmazás frissül</string>
     <string name="pref_language_title">Nyelv</string>
     <string name="pref_language_system_default">Rendszer alapértelmezett</string>
     <string name="pref_github_summary">Forráskód tárolóhely</string>
     <string name="pref_update_title">Frissítések keresése</string>
     <string name="pref_update_summary">Ellenőrizze a GitHubot az újabb verzióért.</string>
+    <string name="pref_app_settings_title">App beállítások</string>
+    <string name="pref_app_settings_summary">Nyelv, megjelenés, indító ikon és frissítések</string>
+    <string name="prefcat_app_settings_general">Általános</string>
+    <string name="prefcat_app_settings_updates">Frissítések</string>
+    <string name="pref_pure_black_title">Tiszta fekete</string>
+    <string name="pref_pure_black_summary">Valódi fekete háttereket használ a sötét módban</string>
+    <!-- Contributors and supporters sheets (opened from About), as in Morphe Manager -->
+    <string name="people_all_time">Összes időszak</string>
+    <string name="people_6_months">6 hónap</string>
+    <string name="people_3_months">3 hónap</string>
+    <string name="people_period">Időszak</string>
+    <string name="people_supporters_description">Támogatók az Open Collective-en</string>
+    <string name="people_become_supporter">Legyen Ön is támogató</string>
+    <string name="people_more">És további %s</string>
+    <string name="people_unavailable">A lista nem tölthető</string>
+    <string name="people_prior_development">Korábbi fejlesztők</string>
     <string name="update_include_prerelease">Fejlesztői buildek belefoglalása</string>
     <string name="update_available_title">Frissítés elérhető</string>
     <string name="update_available_prerelease_title">Frissítés érhető el (előzetes verzió)</string>
@@ -196,6 +216,15 @@ A Google-eszközregisztrációt a fiókbeállítás befejezése után letilthatj
     <string name="update_now">Frissítés</string>
     <string name="update_whats_new">Újdonságok</string>
     <string name="update_ignore">Kihagy</string>
+    <string name="update_later">Később</string>
+    <string name="update_prerelease_badge">Előzetes kiadás</string>
+    <string name="update_installed_label">Telepítve</string>
+    <string name="update_new_label">Új</string>
+    <string name="update_download_size">Letöltési méret: %s</string>
+    <string name="update_download_connecting">Kapcsolódás…</string>
+    <string name="update_download_progress">%1$s a %2$s-ból</string>
+    <string name="update_download_speed">%s/mp</string>
+    <string name="update_download_speed_eta">%1$s/s · %2$s</string>
     <string name="update_downloading_title">Frissítés letöltése…</string>
     <string name="update_download_failed">A letöltés sikertelen. Ellenőrizze a kapcsolatot, és próbálja újra.</string>
     <string name="update_signature_mismatch">Az alkalmazás nem frissíthető, mert az aláírások különböznek.</string>
@@ -205,12 +234,13 @@ A Google-eszközregisztrációt a fiókbeállítás befejezése után letilthatj
     <string name="update_open_settings">Beállítások</string>
     <string name="update_check_failed">Nem sikerült ellenőrizni a frissítéseket. Ellenőrizze a kapcsolatot, és próbálja újra.</string>
     <string name="update_up_to_date_title">Naprakész</string>
-    <string name="update_up_to_date_message">A MicroG-RE v%s a legújabb verzió.</string>
+    <string name="update_up_to_date_message">A MicroG RE v%s a legfrissebb verzió.</string>
+    <string name="about_update_available">Frissítés elérhető: %s</string>
     <string name="update_notification_title">Frissítés elérhető</string>
     <string name="update_notification_text">Új v%s verzió érhető el. Érintse meg a frissítéshez.</string>
     <string name="update_notification_channel">Frissítések</string>
     <string name="update_notification_permission_title">Értesítések</string>
-    <string name="update_notification_permission_message">Hogy értesítse Önt, amikor új frissítés érhető el, a MicroG-RE engedélyt kér az értesítések küldéséhez. Kérjük, engedélyezze az értesítéseket, hogy a frissítési figyelmeztetések eljussanak Önhöz.</string>
+    <string name="update_notification_permission_message">Ahhoz, hogy értesítsük Önt, amikor új frissítés érkezik, a MicroG RE-nek engedélyre van szüksége értesítések küldéséhez. Kérjük, engedélyezze az értesítéseket, hogy a frissítési rippellentők elérjék Önt.</string>
     <string name="update_notification_permission_allow">Engedélyezés</string>
     <string name="update_notification_permission_not_now">Most nem</string>
     <string name="update_notification_permission_open_settings">Beállítások megnyitása</string>
@@ -484,11 +514,14 @@ Egyes alkalmazások nem tudnak újraregisztrálni a műveletet követően. Ezekn
     <string name="self_check_action_download_morphe">Morphe letöltése</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
     <string name="abi_mismatch_title">Nem megfelelő architektúraváltozat van telepítve</string>
-    <string name="abi_mismatch_message">"Ez a MicroG-RE build csak 64 bites (arm64) könyvtárakat tartalmaz, de ez az eszköz 32 bites felhasználói környezetet futtat.
+    <string name="abi_mismatch_message">"Ez a MicroG RE build csak 64 bites (arm64) könyvtárakat tartalmaz, de ez a készülék 32 bites felhasználói területet futtat.
 
-A Conscryptet igénylő funkciók (fiókbejelentkezés, streaming, BotGuard, videostreamek meghamisítása, SponsorBlock, Return YouTube Dislike stb.) nem fognak megfelelően működni, és lejátszási problémákat vagy a \"Unable to find a default SSL provider\" hibaüzenetet okozhatnak.
+Azok a funkciók, amelyeknek Conscryptre szükségük van (fiókbejelentkezés, streaming, BotGuard, videóstreamek spoofolása, SponsorBlock, Return YouTube Dislike stb.), nem lesznek megfelelően működők, és lejátszási problémákat vagy az \"Unable to find a default SSL provider\" hibaüzenetet okozhatnak.
 
-Ehelyett telepítse az ARMv7 vagy a Universal APK-t."</string>
+Telepítse helyette az ARMv7 vagy az Universal APK-t."</string>
     <string name="abi_mismatch_download_armv7">ARMv7 APK letöltése</string>
     <string name="abi_mismatch_downloading_title">A megfelelő változat letöltése…</string>
+    <!-- Toast shown after a crash log file is written -->
+    <string name="crash_log_saved_documents">A MicroG összeomlásnaplót mentve a felhasználói dokumentumokba: %s</string>
+    <string name="crash_log_saved">A MicroG összeomlásnapló mentve: %s</string>
 </resources>

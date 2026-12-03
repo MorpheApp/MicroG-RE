@@ -32,4 +32,14 @@
     <string name="about_root_libraries">包含的库</string>
     <!--Settings About-->
     <string name="about_morphe_description">Morphe 是一个旨在修改 Android 应用程序的开源项目</string>
+    <string name="about_morphe_links">官方链接</string>
+    <string name="about_morphe_donate">捐赠</string>
+    <string name="about_morphe_website">网站</string>
+    <string name="about_morphe_translations">翻译</string>
+    <string name="about_morphe_supporters">支持者</string>
+    <string name="about_morphe_contributors">贡献者</string>
+    <string name="about_morphe_version">版本</string>
+    <string name="about_morphe_prerelease">预发布版本</string>
+    <string name="about_morphe_up_to_date">最新版本</string>
+    <string name="about_morphe_close">关闭</string>
 </resources>

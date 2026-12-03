@@ -25,4 +25,14 @@
     <string name="self_check_resolution_permission">Уруксат берүү үчүн бул жерди басыңыз. Уруксат берилбесе, колдонмолор туура эмес иштеши мүмкүн.</string>
     <string name="about_root_summary">Кыскача маалымат</string>
     <!--Settings About-->
+    <string name="about_morphe_links">Расмий шилтемелер</string>
+    <string name="about_morphe_donate">Донорлук</string>
+    <string name="about_morphe_website">Веб-сайт</string>
+    <string name="about_morphe_translations">Котормолор</string>
+    <string name="about_morphe_supporters">Колдоочулар</string>
+    <string name="about_morphe_contributors">Салым кошкондор</string>
+    <string name="about_morphe_version">Версия</string>
+    <string name="about_morphe_prerelease">Алдын ала чыгарылышы</string>
+    <string name="about_morphe_up_to_date">Актуалдуу</string>
+    <string name="about_morphe_close">Жабуу</string>
 </resources>

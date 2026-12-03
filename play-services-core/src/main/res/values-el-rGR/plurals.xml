@@ -27,4 +27,17 @@
         <item quantity="one">Αίτηση για έλλειψη άδειας</item>
         <item quantity="other">Αίτηση για έλλειψη αδειών</item>
     </plurals>
+    <plurals name="update_download_seconds_left">
+        <item quantity="one">Απομένει %d δευτερόλεπτο</item>
+        <item quantity="other">Απομένουν %d δευτερόλεπτα</item>
+    </plurals>
+    <plurals name="update_download_minutes_left">
+        <item quantity="one">Απομένει %d λεπτό</item>
+        <item quantity="other">Απομένουν %d λεπτά</item>
+    </plurals>
+    <!-- Under the title of the contributors sheet: how many are listed for the period picked. -->
+    <plurals name="people_contributor_count">
+        <item quantity="one">%s χρήστης</item>
+        <item quantity="other">%s χρήστες</item>
+    </plurals>
 </resources>

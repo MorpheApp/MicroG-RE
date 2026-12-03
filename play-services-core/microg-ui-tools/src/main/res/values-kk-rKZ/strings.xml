@@ -25,4 +25,14 @@
     <string name="self_check_resolution_permission">Рұқсат беру үшін осы жерді басыңыз. Рұқсат берілмесе, қосымшалар дұрыс жұмыс істемеуі мүмкін.</string>
     <string name="about_root_summary">Түйіндеме</string>
     <!--Settings About-->
+    <string name="about_morphe_links">Ресми сілтемелер</string>
+    <string name="about_morphe_donate">Қайырымдылық жасау</string>
+    <string name="about_morphe_website">Веб-сайт</string>
+    <string name="about_morphe_translations">Аудармалар</string>
+    <string name="about_morphe_supporters">Қолдаушылар</string>
+    <string name="about_morphe_contributors">Үлес қосқандар</string>
+    <string name="about_morphe_version">Нұсқасы</string>
+    <string name="about_morphe_prerelease">Алдын ала шығарылған нұсқа</string>
+    <string name="about_morphe_up_to_date">Соңғы нұсқасы</string>
+    <string name="about_morphe_close">Жабу</string>
 </resources>

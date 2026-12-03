@@ -27,4 +27,17 @@
         <item quantity="one">Հարցնել բացակայող թույլտվության մասին</item>
         <item quantity="other">Հարցնել բացակայող թույլտվությունների մասին</item>
     </plurals>
+    <plurals name="update_download_seconds_left">
+        <item quantity="one">մնաց %d վայրկյան</item>
+        <item quantity="other">մնաց %d վայրկյան</item>
+    </plurals>
+    <plurals name="update_download_minutes_left">
+        <item quantity="one">մնաց %d րոպե</item>
+        <item quantity="other">մնաց %d րոպե</item>
+    </plurals>
+    <!-- Under the title of the contributors sheet: how many are listed for the period picked. -->
+    <plurals name="people_contributor_count">
+        <item quantity="one">%s օգտատեր</item>
+        <item quantity="other">%s օգտատեր</item>
+    </plurals>
 </resources>

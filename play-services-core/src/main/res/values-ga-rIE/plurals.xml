@@ -36,4 +36,26 @@
         <item quantity="many">Iarr ceadanna atá ar iarraidh</item>
         <item quantity="other">Iarr ceadanna atá ar iarraidh</item>
     </plurals>
+    <plurals name="update_download_seconds_left">
+        <item quantity="one">%d soicind fágtha</item>
+        <item quantity="two">%d soicind fágtha</item>
+        <item quantity="few">%d soicind fágtha</item>
+        <item quantity="many">%d soicind fágtha</item>
+        <item quantity="other">%d soicind fágtha</item>
+    </plurals>
+    <plurals name="update_download_minutes_left">
+        <item quantity="one">%d nóiméad fágtha</item>
+        <item quantity="two">%d nóiméad fágtha</item>
+        <item quantity="few">%d nóiméad fágtha</item>
+        <item quantity="many">%d nóiméad fágtha</item>
+        <item quantity="other">%d nóiméad fágtha</item>
+    </plurals>
+    <!-- Under the title of the contributors sheet: how many are listed for the period picked. -->
+    <plurals name="people_contributor_count">
+        <item quantity="one">%s úsáideoir</item>
+        <item quantity="two">%s úsáideoir</item>
+        <item quantity="few">%s úsáideoir</item>
+        <item quantity="many">%s úsáideoir</item>
+        <item quantity="other">%s úsáideoir</item>
+    </plurals>
 </resources>

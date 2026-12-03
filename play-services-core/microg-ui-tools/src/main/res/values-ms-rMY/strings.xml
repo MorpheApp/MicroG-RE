@@ -25,4 +25,14 @@
     <string name="self_check_resolution_permission">Sentuh di sini untuk memberikan kebenaran. Tidak memberikan kebenaran boleh menyebabkan aplikasi tidak berfungsi dengan betul.</string>
     <string name="about_root_summary">Ringkasan</string>
     <!--Settings About-->
+    <string name="about_morphe_links">Pautan rasmi</string>
+    <string name="about_morphe_donate">Derma</string>
+    <string name="about_morphe_website">Laman web</string>
+    <string name="about_morphe_translations">Terjemahan</string>
+    <string name="about_morphe_supporters">Penyokong</string>
+    <string name="about_morphe_contributors">Penyumbang</string>
+    <string name="about_morphe_version">Versi</string>
+    <string name="about_morphe_prerelease">Pra-rilis</string>
+    <string name="about_morphe_up_to_date">Terkini</string>
+    <string name="about_morphe_close">Tutup</string>
 </resources>

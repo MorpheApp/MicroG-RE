@@ -24,4 +24,14 @@
     <plurals name="cond_perm_action">
         <item quantity="other">请求缺失权限</item>
     </plurals>
+    <plurals name="update_download_seconds_left">
+        <item quantity="other">还剩 %d 秒</item>
+    </plurals>
+    <plurals name="update_download_minutes_left">
+        <item quantity="other">还剩 %d 分钟</item>
+    </plurals>
+    <!-- Under the title of the contributors sheet: how many are listed for the period picked. -->
+    <plurals name="people_contributor_count">
+        <item quantity="other">%s 位用户</item>
+    </plurals>
 </resources>

@@ -32,4 +32,14 @@
     <string name="about_root_libraries">ספריות כלולות</string>
     <!--Settings About-->
     <string name="about_morphe_description">Morphe הוא פרויקט קוד פתוח שנועד לשנות אפליקציות אנדרואיד באמצעות תיקונים</string>
+    <string name="about_morphe_links">קישורים רשמיים</string>
+    <string name="about_morphe_donate">תרומה</string>
+    <string name="about_morphe_website">אתר אינטרנט</string>
+    <string name="about_morphe_translations">תרגומים</string>
+    <string name="about_morphe_supporters">תומכים</string>
+    <string name="about_morphe_contributors">תורמים</string>
+    <string name="about_morphe_version">גרסה</string>
+    <string name="about_morphe_prerelease">גרסת בטא</string>
+    <string name="about_morphe_up_to_date">מעודכן</string>
+    <string name="about_morphe_close">סגור</string>
 </resources>

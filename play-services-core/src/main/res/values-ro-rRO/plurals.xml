@@ -30,4 +30,20 @@
         <item quantity="few">Cerere permisiuni lipsă</item>
         <item quantity="other">Cerere permisiuni lipsă</item>
     </plurals>
+    <plurals name="update_download_seconds_left">
+        <item quantity="one">%d secundă rămasă</item>
+        <item quantity="few">%d secunde rămase</item>
+        <item quantity="other">%d secunde rămase</item>
+    </plurals>
+    <plurals name="update_download_minutes_left">
+        <item quantity="one">%d minut rămas</item>
+        <item quantity="few">%d minute rămase</item>
+        <item quantity="other">%d minute rămase</item>
+    </plurals>
+    <!-- Under the title of the contributors sheet: how many are listed for the period picked. -->
+    <plurals name="people_contributor_count">
+        <item quantity="one">%s utilizator</item>
+        <item quantity="few">%s utilizatori</item>
+        <item quantity="other">%s utilizatori</item>
+    </plurals>
 </resources>

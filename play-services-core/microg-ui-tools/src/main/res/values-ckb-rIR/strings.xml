@@ -32,4 +32,14 @@
     <string name="about_root_libraries">کتێبخانەکانی لەگەڵدایە</string>
     <!--Settings About-->
     <string name="about_morphe_description">Morphe پڕۆژەیەکی سەرچاوە کراوەیە کە دیزاینکراوە بۆ دەستکاریکردنی ئەپەکانی ئەندرۆید بەڕێگەی پینەکردنەکان</string>
+    <string name="about_morphe_links">بەستەرە فەرمییەکان</string>
+    <string name="about_morphe_donate">بەخشین</string>
+    <string name="about_morphe_website">وێبسایت</string>
+    <string name="about_morphe_translations">وەرگێڕانەکان</string>
+    <string name="about_morphe_supporters">پشتگیران</string>
+    <string name="about_morphe_contributors">بەشداریکاران</string>
+    <string name="about_morphe_version">وەشان</string>
+    <string name="about_morphe_prerelease">پێش بڵاوکردنەوە</string>
+    <string name="about_morphe_up_to_date">نوێترین وەشانە</string>
+    <string name="about_morphe_close">داخستن</string>
 </resources>

@@ -182,12 +182,32 @@
     <string name="pref_about_title">เกี่ยวกับ MicroG RE</string>
     <string name="pref_hide_launcher_icon">ซ่อนไอคอนในตัวเรียกใช้งาน</string>
     <string name="hide_launcher_icon_dialog_message">หากเปิดใช้งาน MicroG จะถูกซ่อนในตัวเรียกใช้แอปของคุณ คุณสามารถเปิด MicroG ได้จากข้อมูลแอปพลิเคชันในรายการแอปพลิเคชันระบบของอุปกรณ์</string>
+    <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
+    <string name="hide_launcher_icon_switch_title">สลับไปใช้เวอร์ชันที่ไม่มีไอคอนหรือไม่?</string>
+    <string name="hide_launcher_icon_switch_message">เวอร์ชันนี้ไม่สามารถซ่อนไอคอนได้ ในการซ่อนไอคอน MicroG RE จะดาวน์โหลดเวอร์ชันที่ไม่มีไอคอนจาก GitHub และติดตั้งทับเวอร์ชันนี้ โดยบัญชีและการตั้งค่าของคุณจะยังคงอยู่\n\nหลังจากนั้น ให้เปิด MicroG RE จากหน้าข้อมูลแอปในตั้งค่าอุปกรณ์ของคุณ</string>
+    <string name="hide_launcher_icon_switch_action">ดาวน์โหลดและติดตั้ง</string>
     <string name="hide_launcher_icon_updating_title">กรุณารอสักครู่ขณะกำลังอัปเดตแอป</string>
     <string name="pref_language_title">ภาษา</string>
     <string name="pref_language_system_default">ค่าเริ่มต้นของระบบ</string>
     <string name="pref_github_summary">สำเนาโค้ดต้นฉบับ</string>
     <string name="pref_update_title">ตรวจสอบอัปเดต</string>
     <string name="pref_update_summary">ตรวจสอบ GitHub เพื่อดูเวอร์ชันใหม่</string>
+    <string name="pref_app_settings_title">การตั้งค่าแอป</string>
+    <string name="pref_app_settings_summary">ภาษา, รูปลักษณ์, ไอคอนตัวเรียกใช้งาน และการอัปเดต</string>
+    <string name="prefcat_app_settings_general">ทั่วไป</string>
+    <string name="prefcat_app_settings_updates">อัปเดต</string>
+    <string name="pref_pure_black_title">ดำสนิท</string>
+    <string name="pref_pure_black_summary">ใช้พื้นหลังสีดำสนิทในโหมดมืด</string>
+    <!-- Contributors and supporters sheets (opened from About), as in Morphe Manager -->
+    <string name="people_all_time">ตลอดเวลา</string>
+    <string name="people_6_months">6 เดือน</string>
+    <string name="people_3_months">3 เดือน</string>
+    <string name="people_period">ระยะเวลา</string>
+    <string name="people_supporters_description">ผู้สนับสนุนบน Open Collective</string>
+    <string name="people_become_supporter">ร่วมเป็นผู้สนับสนุน</string>
+    <string name="people_more">และอีก %s คน</string>
+    <string name="people_unavailable">ไม่สามารถโหลดรายการได้</string>
+    <string name="people_prior_development">การพัฒนาที่ผ่านมา</string>
     <string name="update_include_prerelease">รวมบิลด์สำหรับนักพัฒนา</string>
     <string name="update_available_title">มีอัปเดต</string>
     <string name="update_available_prerelease_title">มีอัปเดต (ก่อนวางจำหน่าย)</string>
@@ -195,6 +215,15 @@
     <string name="update_now">อัปเดต</string>
     <string name="update_whats_new">มีอะไรใหม่</string>
     <string name="update_ignore">ไม่สนใจ</string>
+    <string name="update_later">ภายหลัง</string>
+    <string name="update_prerelease_badge">เวอร์ชันก่อนปล่อยตัวจริง</string>
+    <string name="update_installed_label">ติดตั้งแล้ว</string>
+    <string name="update_new_label">ใหม่</string>
+    <string name="update_download_size">ขนาดดาวน์โหลด: %s</string>
+    <string name="update_download_connecting">กำลังเชื่อมต่อ…</string>
+    <string name="update_download_progress">%1$s จาก %2$s</string>
+    <string name="update_download_speed">%s/วินาที</string>
+    <string name="update_download_speed_eta">%1$s/วินาที · %2$s</string>
     <string name="update_downloading_title">กำลังดาวน์โหลดอัปเดต…</string>
     <string name="update_download_failed">ดาวน์โหลดไม่สำเร็จ ตรวจสอบการเชื่อมต่อของคุณแล้วลองอีกครั้ง</string>
     <string name="update_signature_mismatch">ไม่สามารถอัปเดตแอปได้ เนื่องจากลายเซ็นไม่ตรงกัน</string>
@@ -204,12 +233,13 @@
     <string name="update_open_settings">การตั้งค่า</string>
     <string name="update_check_failed">ไม่สามารถตรวจสอบอัปเดตได้ ตรวจสอบการเชื่อมต่อของคุณแล้วลองอีกครั้ง</string>
     <string name="update_up_to_date_title">คุณใช้เวอร์ชันล่าสุดแล้ว</string>
-    <string name="update_up_to_date_message">MicroG-RE v%s เป็นเวอร์ชันล่าสุด</string>
+    <string name="update_up_to_date_message">MicroG RE v%s เป็นเวอร์ชันล่าสุดแล้ว</string>
+    <string name="about_update_available">มีการอัปเดตพร้อมใช้งาน: %s</string>
     <string name="update_notification_title">มีอัปเดต</string>
     <string name="update_notification_text">มีเวอร์ชันใหม่ v%s ให้ใช้งาน แตะเพื่ออัปเดต</string>
     <string name="update_notification_channel">อัปเดต</string>
     <string name="update_notification_permission_title">การแจ้งเตือน</string>
-    <string name="update_notification_permission_message">เพื่อแจ้งให้คุณทราบเมื่อมีการอัปเดตใหม่ MicroG-RE จำเป็นต้องได้รับอนุญาตให้ส่งการแจ้งเตือน โปรดอนุญาตการแจ้งเตือนเพื่อให้การแจ้งเตือนการอัปเดตถึงคุณ</string>
+    <string name="update_notification_permission_message">เพื่อให้คุณทราบเมื่อมีการอัปเดตใหม่ MicroG RE จำเป็นต้องได้รับอนุญาตในการส่งการแจ้งเตือน โปรดอนุญาตการแจ้งเตือนเพื่อให้การแจ้งเตือนการอัปเดตส่งถึงคุณได้</string>
     <string name="update_notification_permission_allow">อนุญาต</string>
     <string name="update_notification_permission_not_now">ไม่ใช่ตอนนี้</string>
     <string name="update_notification_permission_open_settings">เปิดการตั้งค่า</string>
@@ -481,11 +511,14 @@
     <string name="self_check_action_download_morphe">ดาวน์โหลด Morphe</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
     <string name="abi_mismatch_title">ติดตั้งสถาปัตยกรรมรุ่นที่ไม่ถูกต้อง</string>
-    <string name="abi_mismatch_message">"MicroG-RE บิลด์นี้มีเฉพาะไลบรารี 64 บิต (arm64) แต่อุปกรณ์นี้กำลังรัน userspace แบบ 32 บิต
+    <string name="abi_mismatch_message">"MicroG RE เวอร์ชันนี้ประกอบด้วยไลบรารีแบบ 64-bit (arm64) เท่านั้น แต่ตัวเครื่องนี้กำลังทำงานบน userspace แบบ 32-bit
 
-ฟีเจอร์ที่ต้องใช้ Conscrypt (การเข้าสู่ระบบบัญชี, การสตรีม, BotGuard, การปลอมแปลงสตรีมวิดีโอ, SponsorBlock, Return YouTube Dislike ฯลฯ) จะทำงานไม่ถูกต้อง และอาจทำให้เกิดปัญหาการเล่นหรือ \"Unable to find a default SSL provider\"
+ฟีเจอร์ที่ต้องใช้ Conscrypt (การเข้าสู่ระบบบัญชี, การสตรีม, BotGuard, การ spoof วิดีโอสตรีม, SponsorBlock, Return YouTube Dislike และอื่นๆ) จะทำงานไม่ถูกต้องและอาจทำให้เกิดปัญหาในการเล่นหรือพบข้อความ \"Unable to find a default SSL provider\"
 
-ติดตั้ง ARMv7 หรือ Universal APK แทน"</string>
+โปรดติดตั้ง APK แบบ ARMv7 หรือ Universal แทน"</string>
     <string name="abi_mismatch_download_armv7">ดาวน์โหลด ARMv7 APK</string>
     <string name="abi_mismatch_downloading_title">กำลังดาวน์โหลดเวอร์ชันที่ถูกต้อง…</string>
+    <!-- Toast shown after a crash log file is written -->
+    <string name="crash_log_saved_documents">บันทึกปูมการค้างของ MicroG ลงในเอกสารของผู้ใช้แล้ว: %s</string>
+    <string name="crash_log_saved">บันทึกปูมการค้างของ MicroG แล้ว: %s</string>
 </resources>

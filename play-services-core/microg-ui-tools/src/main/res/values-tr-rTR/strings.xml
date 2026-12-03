@@ -32,4 +32,14 @@
     <string name="about_root_libraries">İçerilen kütüphaneler</string>
     <!--Settings About-->
     <string name="about_morphe_description">Morphe, yamalar aracılığıyla Android uygulamalarını değiştirmek için tasarlanmış açık kaynaklı bir projedir</string>
+    <string name="about_morphe_links">Resmî bağlantılar</string>
+    <string name="about_morphe_donate">Bağış</string>
+    <string name="about_morphe_website">Web sitesi</string>
+    <string name="about_morphe_translations">Çeviriler</string>
+    <string name="about_morphe_supporters">Destekçiler</string>
+    <string name="about_morphe_contributors">Katkıda bulunanlar</string>
+    <string name="about_morphe_version">Sürüm</string>
+    <string name="about_morphe_prerelease">Ön sürüm</string>
+    <string name="about_morphe_up_to_date">Güncel</string>
+    <string name="about_morphe_close">Kapat</string>
 </resources>

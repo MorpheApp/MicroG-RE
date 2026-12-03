@@ -183,12 +183,32 @@ other:Buyiselwe ama-akhawunti %1$d</string>
     <string name="pref_about_title">Mayelana ne-MicroG RE</string>
     <string name="pref_hide_launcher_icon">Fihla i-icon ku-launcher</string>
     <string name="hide_launcher_icon_dialog_message">Uma ikhishwe, i-MicroG izofihla ku-app launcher yakho. I-MicroG ingavulwa ku-app info etholakala ohlwini lwe-system app lwedivayisi yakho.</string>
+    <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
+    <string name="hide_launcher_icon_switch_title">Shintshela kuvifakelo okunazo-ayikho-izithombe?</string>
+    <string name="hide_launcher_icon_switch_message">Lolu vakashi alukwazi ukufihla isithombe salo. Ukuze usifihle, iMicroG RE izolandela uvifakelo okunazo-ayikho-izithombe ku-GitHub bese ilufaka phezu kwalolu. Ama-akhawunti akho nezilungiselelo ziyagcinwa.\n\nNgemva kwalokho, vula iMicroG RE ekhasini layo lemininingwane yoHlelo ezilungiselelweni zedivayisi yakho.</string>
+    <string name="hide_launcher_icon_switch_action">Landa ufake</string>
     <string name="hide_launcher_icon_updating_title">Sicela ulinde ngenkathi uhlelo luvuselelwa</string>
     <string name="pref_language_title">Ulimi</string>
     <string name="pref_language_system_default">Okuzungezile kohlelo</string>
     <string name="pref_github_summary">Isimo sokugcina samakhodi omthombo</string>
     <string name="pref_update_title">Hlola imisebenzi emisha</string>
     <string name="pref_update_summary">Hlola ku-GitHub ukuze uthole inguqulo entsha.</string>
+    <string name="pref_app_settings_title">Izilungiselelo zohlelo</string>
+    <string name="pref_app_settings_summary">Ulimi, ukubukeka, isithombe sikhululiwe nokuvutha</string>
+    <string name="prefcat_app_settings_general">Okujwayelekile</string>
+    <string name="prefcat_app_settings_updates">Izivuselelo</string>
+    <string name="pref_pure_black_title">Okumnyama ngokuphelele</string>
+    <string name="pref_pure_black_summary">Isebenzisa izingemuva ezimnyama ngempela emodini emnyama</string>
+    <!-- Contributors and supporters sheets (opened from About), as in Morphe Manager -->
+    <string name="people_all_time">Isikhathi sonke</string>
+    <string name="people_6_months">Izinyanga ezingu-6</string>
+    <string name="people_3_months">Izinyanga ezingu-3</string>
+    <string name="people_period">Isikhathi</string>
+    <string name="people_supporters_description">Abaxhasi ku-Open Collective</string>
+    <string name="people_become_supporter">Ba ba uxhasile</string>
+    <string name="people_more">Kanye nabanye abangu-%s</string>
+    <string name="people_unavailable">Akukwazanga ukulanda uhlu</string>
+    <string name="people_prior_development">Ukuthuthukiswa kwangaphambilini</string>
     <string name="update_include_prerelease">Faka ama-builds okuthuthukiswa</string>
     <string name="update_available_title">Kukhona ukuvuselelwa okutholakalayo</string>
     <string name="update_available_prerelease_title">Kukhona ukuvuselelwa okutholakalayo (pre-release)</string>
@@ -196,6 +216,15 @@ other:Buyiselwe ama-akhawunti %1$d</string>
     <string name="update_now">Vuselela</string>
     <string name="update_whats_new">Yini entsha</string>
     <string name="update_ignore">Ngeka</string>
+    <string name="update_later">Emva kwesikhathi</string>
+    <string name="update_prerelease_badge">Inguqulo yasemqoka</string>
+    <string name="update_installed_label">Okufakwe</string>
+    <string name="update_new_label">Okusha</string>
+    <string name="update_download_size">Usayizi wokulandela: %s</string>
+    <string name="update_download_connecting">Kuxhunyaniswa…</string>
+    <string name="update_download_progress">%1$s kwangu %2$s</string>
+    <string name="update_download_speed">%s/s</string>
+    <string name="update_download_speed_eta">%1$s/s · %2$s</string>
     <string name="update_downloading_title">Kulandwa ukuvuselelwa…</string>
     <string name="update_download_failed">Ukulanda kwephuthelwe. Hlola uxhumano lwakho bese uzama futhi.</string>
     <string name="update_signature_mismatch">Uhlelo alukwazi ukuvuselelwa, izigxiviso azifani.</string>
@@ -205,12 +234,13 @@ other:Buyiselwe ama-akhawunti %1$d</string>
     <string name="update_open_settings">Izilungiselelo</string>
     <string name="update_check_failed">Kungekenzeki ukuhlola ukuvuselelwa. Hlola uxhumano lwakho bese uzama futhi.</string>
     <string name="update_up_to_date_title">Ususebenzisa inguqulo yakamuva</string>
-    <string name="update_up_to_date_message">I-MicroG-RE v%s yinguqulo yakamuva.</string>
+    <string name="update_up_to_date_message">MicroG RE v%s yinguqulo yakamuva.</string>
+    <string name="about_update_available">Ukuvuselelwa kutholakalayo: %s</string>
     <string name="update_notification_title">Kukhona ukuvuselelwa okutholakalayo</string>
     <string name="update_notification_text">I-v%s entsha itholakalayo, chofoza ukuze uvuselele</string>
     <string name="update_notification_channel">Izivuselelo</string>
     <string name="update_notification_permission_title">Izaziso</string>
-    <string name="update_notification_permission_message">Ukuze sikwazise lapho kukhona ukuvuselelwa okusha, i-MicroG-RE idinga imvume yokuthumela izaziso. Ngicela uvume izaziso ukuze izexwayiso zokuvuselelwa zikufikele.</string>
+    <string name="update_notification_permission_message">Ukuze ukwaziswe lapho kutholakala ukuvuselelwa okusha, iMicroG RE idinga imvume yokuthumela izaziso. Sicela uvume izaziso ukuze izixwayiso zokuvuselelwa zikufikelele.</string>
     <string name="update_notification_permission_allow">Vumela</string>
     <string name="update_notification_permission_not_now">Hhayi manje</string>
     <string name="update_notification_permission_open_settings">Vula izilungiselelo</string>
@@ -480,11 +510,14 @@ Ezinye izinhlelo zingase zingakwazi ukubhalisa futhi ngemuva kwalesi senzo. Kung
     <string name="self_check_action_download_morphe">Landa iMorphe</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
     <string name="abi_mismatch_title">Ifakwe uhlobo lwe-architecture olungashiyi</string>
-    <string name="abi_mismatch_message">"Leli build le-MicroG-RE linemayelana ne-64-bit (arm64) libraries kuphela, kodwa leli device lihamba nge-32-bit userspace.
+    <string name="abi_mismatch_message">"Leli MicroG RE build linama-library ama-64-bit (arm64) kuphela, kodwa leli device lihamba nge-32-bit userspace.
 
-Izici ezidinga i-Conscrypt (ukungena ku-account, i-streaming, i-BotGuard, i-Spoof video streams, i-SponsorBlock, i-Return YouTube Dislike, njll.) ngeke zisebenze kahle futhi zingabangela izinkinga zokudlala noma \"Unable to find a default SSL provider\".
+Izici ezidinga iConscrypt (ukungena ku-account, i-streaming, iBotGuard, ukufaka i-spoof kuma-video stream, iSponsorBlock, iReturn YouTube Dislike, njll.) ngeke zisebenze ngendlela efanele futhi zingabangela izinkinga zokudlala noma \"Unable to find a default SSL provider\".
 
 Faka i-ARMv7 noma i-Universal APK esikhundleni sayo."</string>
     <string name="abi_mismatch_download_armv7">Landa i-ARMv7 APK</string>
     <string name="abi_mismatch_downloading_title">Kulandwa uhlobo olulungile…</string>
+    <!-- Toast shown after a crash log file is written -->
+    <string name="crash_log_saved_documents">I-log lokuwa kwe-MicroG lgcinwe emadokumentini womsebenzisi: %s</string>
+    <string name="crash_log_saved">I-log lokuwa kwe-MicroG lgcinwe: %s</string>
 </resources>

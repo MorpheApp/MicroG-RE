@@ -182,12 +182,32 @@ Lütfen bir parola, PIN veya desen ekran kilidi ayarlayın."</string>
     <string name="pref_about_title">MicroG RE hakkında</string>
     <string name="pref_hide_launcher_icon"> Launcher\'da simgeyi gizle</string>
     <string name="hide_launcher_icon_dialog_message">Etkinleştirilirse MicroG, uygulama başlatıcınızda gizlenir. MicroG, cihazınızın sistem uygulama listesindeki uygulama bilgilerinden açılabılir.</string>
+    <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
+    <string name="hide_launcher_icon_switch_title">Simgesiz sürüme geçilsin mi?</string>
+    <string name="hide_launcher_icon_switch_message">Bu sürüm simgesini gizleyemez. Gizlemek için MicroG RE, GitHub\'dan simgesiz sürümü indirecek ve bunun üzerine yükleyecektir. Hesaplarınız ve ayarlarınız korunur.\n\nArdından, MicroG RE\'yi cihaz ayarlarınızdaki Uygulama bilgileri sayfasından açın.</string>
+    <string name="hide_launcher_icon_switch_action">İndir ve yükle</string>
     <string name="hide_launcher_icon_updating_title">Uygulama güncellenirken lütfen bekleyin</string>
     <string name="pref_language_title">Dil</string>
     <string name="pref_language_system_default">Sistem varsayılanı</string>
     <string name="pref_github_summary">Kaynak kod deposu</string>
     <string name="pref_update_title">Güncellemeleri kontrol et</string>
     <string name="pref_update_summary">Daha yeni bir sürüm için GitHub\'u kontrol et.</string>
+    <string name="pref_app_settings_title">Uygulama ayarları</string>
+    <string name="pref_app_settings_summary">Dil, görünüm, başlatıcı simgesi ve güncellemeler</string>
+    <string name="prefcat_app_settings_general">Genel</string>
+    <string name="prefcat_app_settings_updates">Güncellemeler</string>
+    <string name="pref_pure_black_title">Saf siyah</string>
+    <string name="pref_pure_black_summary">Karanlık modda gerçek siyah arka planlar kullanır</string>
+    <!-- Contributors and supporters sheets (opened from About), as in Morphe Manager -->
+    <string name="people_all_time">Tüm zamanlar</string>
+    <string name="people_6_months">6 ay</string>
+    <string name="people_3_months">3 ay</string>
+    <string name="people_period">Dönem</string>
+    <string name="people_supporters_description">Open Collective\'deki destekçiler</string>
+    <string name="people_become_supporter">Destekçi olun</string>
+    <string name="people_more">Ve %s daha</string>
+    <string name="people_unavailable">Liste yüklenemedi</string>
+    <string name="people_prior_development">Önceki geliştirme</string>
     <string name="update_include_prerelease">Geliştirme yapılarını dahil et</string>
     <string name="update_available_title">Güncelleme mevcut</string>
     <string name="update_available_prerelease_title">Güncelleme mevcut (ön sürüm)</string>
@@ -195,6 +215,15 @@ Lütfen bir parola, PIN veya desen ekran kilidi ayarlayın."</string>
     <string name="update_now">Güncelle</string>
     <string name="update_whats_new">Yenilikler</string>
     <string name="update_ignore">Yoksay</string>
+    <string name="update_later">Daha sonra</string>
+    <string name="update_prerelease_badge">Ön sürüm</string>
+    <string name="update_installed_label">Yüklü</string>
+    <string name="update_new_label">Yeni</string>
+    <string name="update_download_size">İndirme boyutu: %s</string>
+    <string name="update_download_connecting">Bağlanıyor…</string>
+    <string name="update_download_progress">%2$s değerinin %1$s kadarı</string>
+    <string name="update_download_speed">%s/sn</string>
+    <string name="update_download_speed_eta">%1$s/sn · %2$s</string>
     <string name="update_downloading_title">Güncelleme indiriliyor…</string>
     <string name="update_download_failed">İndirme başarısız oldu. Bağlantınızı kontrol edip tekrar deneyin.</string>
     <string name="update_signature_mismatch">Uygulama güncellenemiyor, imzalar farklı.</string>
@@ -204,12 +233,13 @@ Lütfen bir parola, PIN veya desen ekran kilidi ayarlayın."</string>
     <string name="update_open_settings">Ayarlar</string>
     <string name="update_check_failed">Güncellemeler kontrol edilemedi. Bağlantınızı kontrol edip tekrar deneyin.</string>
     <string name="update_up_to_date_title">Güncel sürümdesiniz</string>
-    <string name="update_up_to_date_message">MicroG-RE v%s en son sürümdür.</string>
+    <string name="update_up_to_date_message">MicroG RE v%s en güncel sürümdür.</string>
+    <string name="about_update_available">Güncelleme mevcut: %s</string>
     <string name="update_notification_title">Güncelleme mevcut</string>
     <string name="update_notification_text">Yeni v%s sürümü mevcut, güncellemek için dokunun</string>
     <string name="update_notification_channel">Güncellemeler</string>
     <string name="update_notification_permission_title">Bildirimler</string>
-    <string name="update_notification_permission_message">Yeni bir güncelleme olduğunda sizi bilgilendirmek için MicroG-RE\'nin bildirim gönderme iznine ihtiyacı var. Lütfen bildirimlere izin verin, böylece güncelleme uyarıları size ulaşabilir.</string>
+    <string name="update_notification_permission_message">Yeni bir güncelleme mevcut olduğunda size haber verebilmesi için MicroG RE\'nin bildirim gönderme iznine ihtiyacı vardır. Güncelleme uyarılarının size ulaşabilmesi için lütfen bildirimlere izin verin.</string>
     <string name="update_notification_permission_allow">İzin ver</string>
     <string name="update_notification_permission_not_now">Şimdi değil</string>
     <string name="update_notification_permission_open_settings">Ayarları açın</string>
@@ -479,11 +509,14 @@ Bazı uygulamalar bu işlemden sonra tekrar kayıt olamayabilir. Bu uygulamalar�
     <string name="self_check_action_download_morphe">Morphe\'yi indirin</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
     <string name="abi_mismatch_title">Yanlış mimari varyantı yüklendi</string>
-    <string name="abi_mismatch_message">"Bu MicroG-RE sürümü yalnızca 64-bit (arm64) kütüphaneleri içeriyor, ancak bu cihaz 32-bit bir kullanıcı alanı çalıştırıyor.
+    <string name="abi_mismatch_message">"Bu MicroG RE sürümü yalnızca 64-bit (arm64) kütüphaneler içeriyor, ancak bu cihaz 32-bit bir kullanıcı alanı çalıştırıyor.
 
-Conscrypt gerektiren özellikler (hesap girişi, video akışı, BotGuard, video akışlarını yanıltma [Spoof video streams], SponsorBlock, Return YouTube Dislike vb.) düzgün çalışmayacak ve oynatma sorunlarına ya da \"Unable to find a default SSL provider\" hatasına yol açabilir.
+Conscrypt gerektiren özellikler (hesap girişi, akış, BotGuard, Sahte video akışları, SponsorBlock, Return YouTube Dislike vb.) düzgün çalışmayacaktır ve oynatma sorunlarına veya \"Varsayılan bir SSL sağlayıcısı bulunamadı\" hatasına neden olabilir.
 
-Bunun yerine ARMv7 veya Universal APK sürümünü yükleyin."</string>
+Bunun yerine ARMv7 veya Universal APK'yı yükleyin."</string>
     <string name="abi_mismatch_download_armv7">ARMv7 APK İndir</string>
     <string name="abi_mismatch_downloading_title">Doğru varyant indiriliyor…</string>
+    <!-- Toast shown after a crash log file is written -->
+    <string name="crash_log_saved_documents">MicroG çökme günlüğü kullanıcı belgelerine kaydedildi: %s</string>
+    <string name="crash_log_saved">MicroG çökme günlüğü kaydedildi: %s</string>
 </resources>

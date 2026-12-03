@@ -182,12 +182,32 @@
     <string name="pref_about_title">О проекте MicroG</string>
     <string name="pref_hide_launcher_icon">Скрыть значок в лаунчере</string>
     <string name="hide_launcher_icon_dialog_message">Если включено, MicroG будет скрыт из лаунчера. MicroG можно открыть через информацию о приложении в системном списке приложений вашего устройства.</string>
+    <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
+    <string name="hide_launcher_icon_switch_title">Переключиться на сборку без иконки?</string>
+    <string name="hide_launcher_icon_switch_message">Эта сборка не может скрыть свою иконку. Чтобы скрыть её, MicroG RE скачает сборку без иконки с GitHub и установит её поверх текущей. Ваши аккаунты и настройки будут сохранены.\n\nПосле этого откройте MicroG RE через страницу «О приложении» в настройках вашего устройства.</string>
+    <string name="hide_launcher_icon_switch_action">Скачать и установить</string>
     <string name="hide_launcher_icon_updating_title">Пожалуйста, подождите, пока приложение обновляется</string>
     <string name="pref_language_title">Язык</string>
     <string name="pref_language_system_default">По умолчанию системы</string>
     <string name="pref_github_summary">Репозиторий кода</string>
     <string name="pref_update_title">Проверить наличие обновлений</string>
     <string name="pref_update_summary">Проверьте GitHub на наличие более новой версии.</string>
+    <string name="pref_app_settings_title">Настройки приложения</string>
+    <string name="pref_app_settings_summary">Язык, внешний вид, иконка лаунчера и обновления</string>
+    <string name="prefcat_app_settings_general">Общие настройки</string>
+    <string name="prefcat_app_settings_updates">Обновления</string>
+    <string name="pref_pure_black_title">Чисто черный</string>
+    <string name="pref_pure_black_summary">Использование чисто черного фона в темном режиме</string>
+    <!-- Contributors and supporters sheets (opened from About), as in Morphe Manager -->
+    <string name="people_all_time">За все время</string>
+    <string name="people_6_months">6 месяцев</string>
+    <string name="people_3_months">3 месяца</string>
+    <string name="people_period">Период</string>
+    <string name="people_supporters_description">Спонсоры на Open Collective</string>
+    <string name="people_become_supporter">Стать спонсором</string>
+    <string name="people_more">И %s более</string>
+    <string name="people_unavailable">Не удалось загрузить список</string>
+    <string name="people_prior_development">Предыдущая разработка</string>
     <string name="update_include_prerelease">Включать сборки для разработчиков</string>
     <string name="update_available_title">Доступное обновление</string>
     <string name="update_available_prerelease_title">Доступно обновление (предварительная версия)</string>
@@ -195,6 +215,15 @@
     <string name="update_now">Обновление</string>
     <string name="update_whats_new">Что нового</string>
     <string name="update_ignore">Игнорировать</string>
+    <string name="update_later">Позже</string>
+    <string name="update_prerelease_badge">Предрелиз</string>
+    <string name="update_installed_label">Установлено</string>
+    <string name="update_new_label">Новое</string>
+    <string name="update_download_size">Размер загрузки: %s</string>
+    <string name="update_download_connecting">Подключение…</string>
+    <string name="update_download_progress">%1$s из %2$s</string>
+    <string name="update_download_speed">%s/с</string>
+    <string name="update_download_speed_eta">%1$s/с · %2$s</string>
     <string name="update_downloading_title">Загрузка обновления…</string>
     <string name="update_download_failed">Ошибка загрузки. Проверьте подключение и попробуйте снова.</string>
     <string name="update_signature_mismatch">Приложение не может быть обновлено, так как подписи отличаются.</string>
@@ -204,12 +233,13 @@
     <string name="update_open_settings">Настройки</string>
     <string name="update_check_failed">Не удалось проверить наличие обновлений. Проверь интернет соединение и попробуй снова.</string>
     <string name="update_up_to_date_title">Установлена последняя версия</string>
-    <string name="update_up_to_date_message">MicroG-RE v%s — последняя версия.</string>
+    <string name="update_up_to_date_message">MicroG RE v%s — последняя версия.</string>
+    <string name="about_update_available">Доступно обновление: %s</string>
     <string name="update_notification_title">Доступное обновление</string>
     <string name="update_notification_text">Доступна новая версия v%s, нажмите для обновления</string>
     <string name="update_notification_channel">Обновления</string>
     <string name="update_notification_permission_title">Уведомления</string>
-    <string name="update_notification_permission_message">Чтобы вы знали о доступных обновлениях, MicroG-RE необходимо разрешение на отправку уведомлений. Пожалуйста, разрешите уведомления, чтобы оповещения об обновлениях могли доходить до вас.</string>
+    <string name="update_notification_permission_message">Чтобы уведомлять вас о выходе новых обновлений, MicroG RE требуется разрешение на отправку уведомлений. Пожалуйста, разрешите уведомления, чтобы получать оповещения об обновлениях.</string>
     <string name="update_notification_permission_allow">Разрешить</string>
     <string name="update_notification_permission_not_now">Не сейчас</string>
     <string name="update_notification_permission_open_settings">Открыть настройки</string>
@@ -480,11 +510,14 @@
     <string name="self_check_action_download_morphe">Загрузить Morphe</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
     <string name="abi_mismatch_title">Установлен неверный вариант архитектуры</string>
-    <string name="abi_mismatch_message">"Эта сборка MicroG-RE содержит только 64-битные (arm64) библиотеки, но на этом устройстве используется 32-битное пользовательское пространство.
+    <string name="abi_mismatch_message">"Эта сборка MicroG RE содержит только 64-битные (arm64) библиотеки, но на данном устройстве используется 32-битное пользовательское пространство.
 
-Функции, которым требуется Conscrypt (вход в аккаунт, потоковое воспроизведение, BotGuard, спуфинг видеопотоков, SponsorBlock, Return YouTube Dislike и т. д.), не будут работать должным образом и могут вызывать проблемы с воспроизведением или ошибку \"Не удалось найти SSL-провайдера по умолчанию\".
+Функции, требующие Conscrypt (вход в аккаунт, стриминг, BotGuard, подмена видеопотоков, SponsorBlock, Return YouTube Dislike и т. д.), будут работать некорректно и могут вызвать проблемы с воспроизведением или ошибку \"Unable to find a default SSL provider\".
 
-Вместо этого установите ARMv7 или универсальный APK."</string>
+Вместо этого установите ARMv7 или Universal APK."</string>
     <string name="abi_mismatch_download_armv7">Скачать ARMv7 APK</string>
     <string name="abi_mismatch_downloading_title">Скачиваем правильный вариант…</string>
+    <!-- Toast shown after a crash log file is written -->
+    <string name="crash_log_saved_documents">Журнал сбоя MicroG сохранен в документах пользователя: %s</string>
+    <string name="crash_log_saved">Журнал сбоя MicroG сохранен: %s</string>
 </resources>

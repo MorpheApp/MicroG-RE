@@ -32,4 +32,14 @@
     <string name="about_root_libraries">Libreries incloses</string>
     <!--Settings About-->
     <string name="about_morphe_description">Morphe és un projecte de codi obert dissenyat per modificar aplicacions d\'Android mitjançant pegats</string>
+    <string name="about_morphe_links">Enllaços oficials</string>
+    <string name="about_morphe_donate">Donar</string>
+    <string name="about_morphe_website">Web</string>
+    <string name="about_morphe_translations">Traduccions</string>
+    <string name="about_morphe_supporters">}$upporters</string>
+    <string name="about_morphe_contributors">Col·laboradors</string>
+    <string name="about_morphe_version">Versió</string>
+    <string name="about_morphe_prerelease">Pre-llançament</string>
+    <string name="about_morphe_up_to_date">Actualitzat</string>
+    <string name="about_morphe_close">Tanca</string>
 </resources>

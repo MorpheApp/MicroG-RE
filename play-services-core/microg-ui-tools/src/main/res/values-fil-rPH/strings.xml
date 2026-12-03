@@ -32,4 +32,14 @@
     <string name="about_root_libraries">Mga kasamang library</string>
     <!--Settings About-->
     <string name="about_morphe_description">Ang Morphe ay isang open-source na proyekto na idinisenyo upang baguhin ang mga Android na aplikasyon sa pamamagitan ng mga patch</string>
+    <string name="about_morphe_links">Mga opisyal na link</string>
+    <string name="about_morphe_donate">Magbigay</string>
+    <string name="about_morphe_website">Website</string>
+    <string name="about_morphe_translations">Mga Pagsasalin</string>
+    <string name="about_morphe_supporters">Mga Tagasuporta</string>
+    <string name="about_morphe_contributors">Mga Kontribyutor</string>
+    <string name="about_morphe_version">Bersyon</string>
+    <string name="about_morphe_prerelease">Pre-release</string>
+    <string name="about_morphe_up_to_date">Napapanahon na</string>
+    <string name="about_morphe_close">Isara</string>
 </resources>

@@ -182,12 +182,32 @@
     <string name="pref_about_title">Пра MicroG RE</string>
     <string name="pref_hide_launcher_icon">Схаваць значок у ланчары</string>
     <string name="hide_launcher_icon_dialog_message">Калі гэтую функцыю ўключаць, MicroG будзе схаваны ў запусціль праграм. MicroG можна адкрыць праз інфармацыю пра праграму ў спісе сістэмных праграм вашай прылады.</string>
+    <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
+    <string name="hide_launcher_icon_switch_title">Пераключацца на зборку без іконкі?</string>
+    <string name="hide_launcher_icon_switch_message">Гэтая зборка не можа схаваць сваю іконку. Каб схаваць яе, MicroG RE спампоўвае зборку без іконкі з GitHub і ўсталёўвае яе паверх гэтай. Вашы ўліхоўкі і налады застануцца.\n\nПасля гэтага адкрыйце MicroG RE са старонкі «Інфармацыя пра праграму» ў наладках вашай прылады.</string>
+    <string name="hide_launcher_icon_switch_action">Спампаваць і ўсталяваць</string>
     <string name="hide_launcher_icon_updating_title">Калі ласка, пачакайце, пакуль праграма абнаўляецца</string>
     <string name="pref_language_title">Мова</string>
     <string name="pref_language_system_default">Параметры сістэмы па змаўчанні</string>
     <string name="pref_github_summary">Рэпазіторый выконнага кода</string>
     <string name="pref_update_title">Праверыць наяўнасць абнаўленняў</string>
     <string name="pref_update_summary">Праверце наяўнасць новай версіі на GitHub.</string>
+    <string name="pref_app_settings_title">Налады праграмы</string>
+    <string name="pref_app_settings_summary">Мова, знешні выгляд, іконка ланчэра і абнаўленні</string>
+    <string name="prefcat_app_settings_general">Агульныя</string>
+    <string name="prefcat_app_settings_updates">Абнаўленні</string>
+    <string name="pref_pure_black_title">Чыста чорны</string>
+    <string name="pref_pure_black_summary">Выкарыстоўвае чыста чорны фон у цёмным рэжыме</string>
+    <!-- Contributors and supporters sheets (opened from About), as in Morphe Manager -->
+    <string name="people_all_time">За ўвесь час</string>
+    <string name="people_6_months">6 месяцаў</string>
+    <string name="people_3_months">3 месяцы</string>
+    <string name="people_period">Перыяд</string>
+    <string name="people_supporters_description">Спонсары на Open Collective</string>
+    <string name="people_become_supporter">Стаць папярэльнікам</string>
+    <string name="people_more">І яшчэ %s</string>
+    <string name="people_unavailable">Не ўдалося загрузіць спіс</string>
+    <string name="people_prior_development">Папярэдняя распрацоўка</string>
     <string name="update_include_prerelease">Уключаць распрацоўчыя зборкі</string>
     <string name="update_available_title">Даступна абнаўленне</string>
     <string name="update_available_prerelease_title">Даступна абнаўленне (прадыпускная версія)</string>
@@ -195,6 +215,15 @@
     <string name="update_now">Абнавіць</string>
     <string name="update_whats_new">Што новага</string>
     <string name="update_ignore">Ігнараваць</string>
+    <string name="update_later">Позней</string>
+    <string name="update_prerelease_badge">Прэрэліз</string>
+    <string name="update_installed_label">Усталявана</string>
+    <string name="update_new_label">Новы</string>
+    <string name="update_download_size">Памер загрузкі: %s</string>
+    <string name="update_download_connecting">Падключэнне…</string>
+    <string name="update_download_progress">%1$s з %2$s</string>
+    <string name="update_download_speed">%s/с</string>
+    <string name="update_download_speed_eta">%1$s/с · %2$s</string>
     <string name="update_downloading_title">Загрузка абнаўлення…</string>
     <string name="update_download_failed">Загрузка не ўдалася. Праверце злучэнне і паспрабуйце зноў.</string>
     <string name="update_signature_mismatch">Праграму немагчыма абнавіць, подпісы розныя.</string>
@@ -204,12 +233,13 @@
     <string name="update_open_settings">Налады</string>
     <string name="update_check_failed">Не ўдалося праверыць наяўнасць абнаўленняў. Праверце злучэнне і паспрабуйце зноў.</string>
     <string name="update_up_to_date_title">У вас усталявана апошняя версія</string>
-    <string name="update_up_to_date_message">MicroG-RE v%s — гэта найсвежае версія.</string>
+    <string name="update_up_to_date_message">MicroG RE v%s — гэта апошняя версія.</string>
+    <string name="about_update_available">Даступна абнаўленне: %s</string>
     <string name="update_notification_title">Даступна абнаўленне</string>
     <string name="update_notification_text">Даступна новая версія v%s, націсніце, каб абнавіць</string>
     <string name="update_notification_channel">Абнаўленні</string>
     <string name="update_notification_permission_title">Апавяшчэнні</string>
-    <string name="update_notification_permission_message">Каб паведаміць вас, калі з\'явіцца новае абнаўленне, MicroG-RE патрабуецца дазвол на адпраўку апавяшчэнняў. Калі ласка, дазвольце апавяшчэнні, каб вы атрымлівалі паведамленні аб абнаўленнях.</string>
+    <string name="update_notification_permission_message">Каб паведаміць вас, калі з\'явіцца новае абнаўленне, MicroG RE патрабуе дазволу на адпраўку паведамленняў. Калі ласка, дазвольце паведамленні, каб вы атрымлівалі апавяшчэнні аб абнаўленнях.</string>
     <string name="update_notification_permission_allow">Дазволіць</string>
     <string name="update_notification_permission_not_now">Не зараз</string>
     <string name="update_notification_permission_open_settings">Адкрыць налады</string>
@@ -481,11 +511,14 @@
     <string name="self_check_action_download_morphe">Спампаваць Morphe</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
     <string name="abi_mismatch_title">Усталяваны няправільны варыянт архітэктуры</string>
-    <string name="abi_mismatch_message">"Гэтая зборка MicroG-RE змяшчае толькі 64-бітныя (arm64) бібліятэкі, але гэтая прылада выкарыстоўвае 32-бітны карыстальніцкі прастору.
+    <string name="abi_mismatch_message">"Гэтая зборка MicroG RE утрымлівае толькі 64-бітныя (arm64) бібліятэкі, але гэтая прылада працуе з 32-бітнай карыстальніцкай прасторай.
 
-Функцыі, якім патрэбен Conscrypt (ўваход у ўліхоўку, стрымінг, BotGuard, подмена відэапатокаў, SponsorBlock, Return YouTube Dislike і г.д.), не будуць працаваць правільна і могуць выклікаць праблемы з прайграваннем або памылку \"Unable to find a default SSL provider\".
+Функцыі, якім патрабуецца Conscrypt (ўваход у ўліковы запіс, стрымінг, BotGuard, імітацыя відэапатокаў, SponsorBlock, Return YouTube Dislike і г.д.), не будуць працаваць правільна і могуць выклікаць праблемы з прайграваннем або паведамленне \"Unable to find a default SSL provider\".
 
-Замяняйце яе на ARMv7 або Universal APK."</string>
+Замест гэтага ўсталюйце ARMv7 або Universal APK."</string>
     <string name="abi_mismatch_download_armv7">Спампаваць APK ARMv7</string>
     <string name="abi_mismatch_downloading_title">Загрузка правільнага варыянта…</string>
+    <!-- Toast shown after a crash log file is written -->
+    <string name="crash_log_saved_documents">Журнал збою MicroG захаваны ў дакументы карыстальніка: %s</string>
+    <string name="crash_log_saved">Журнал збою MicroG захаваны: %s</string>
 </resources>

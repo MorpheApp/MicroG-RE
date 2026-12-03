@@ -182,12 +182,32 @@
     <string name="pref_about_title">MicroG RE에 대한 정보</string>
     <string name="pref_hide_launcher_icon">런처에서 앱 아이콘 숨기기</string>
     <string name="hide_launcher_icon_dialog_message">이 기능이 활성화된 경우에 MicroG가 앱 런처에서 숨겨집니다. MicroG는 기기 시스템 앱 목록에 있는 앱 정보에서 열 수 있습니다.</string>
+    <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
+    <string name="hide_launcher_icon_switch_title">아이콘 없는 빌드로 전환하시겠습니까?</string>
+    <string name="hide_launcher_icon_switch_message">이 빌드는 아이콘을 숨길 수 없습니다. 아이콘을 숨기려면 MicroG RE가 GitHub에서 아이콘 없는 빌드를 다운로드하여 현재 빌드 위에 설치합니다. 계정과 설정은 유지됩니다.\n\n그 후, 기기 설정의 앱 정보 페이지에서 MicroG RE를 여십시오.</string>
+    <string name="hide_launcher_icon_switch_action">다운로드 및 설치</string>
     <string name="hide_launcher_icon_updating_title">앱이 업데이트되는 동안 잠시 기다려 주세요</string>
     <string name="pref_language_title">언어</string>
     <string name="pref_language_system_default">시스템 기본값</string>
     <string name="pref_github_summary">소스 코드 리포지토리</string>
     <string name="pref_update_title">업데이트 확인</string>
     <string name="pref_update_summary">GitHub에서 최신 버전을 확인하세요.</string>
+    <string name="pref_app_settings_title">앱 설정</string>
+    <string name="pref_app_settings_summary">언어, 디자인, 런처 아이콘 및 업데이트</string>
+    <string name="prefcat_app_settings_general">일반</string>
+    <string name="prefcat_app_settings_updates">업데이트</string>
+    <string name="pref_pure_black_title">순수 검정</string>
+    <string name="pref_pure_black_summary">어두운 테마에서 순수 검정 배경을 사용합니다</string>
+    <!-- Contributors and supporters sheets (opened from About), as in Morphe Manager -->
+    <string name="people_all_time">전체 기간</string>
+    <string name="people_6_months">6 개월</string>
+    <string name="people_3_months">3 개월</string>
+    <string name="people_period">기간</string>
+    <string name="people_supporters_description">Open Collective 후원자</string>
+    <string name="people_become_supporter">후원자가 되세요</string>
+    <string name="people_more">그 외 %s명 더</string>
+    <string name="people_unavailable">목록을 불러올 수 없습니다</string>
+    <string name="people_prior_development">이전 개발</string>
     <string name="update_include_prerelease">개발자 빌드 포함</string>
     <string name="update_available_title">업데이트 사용 가능</string>
     <string name="update_available_prerelease_title">업데이트 사용 가능 (Pre-release)</string>
@@ -195,6 +215,15 @@
     <string name="update_now">업데이트</string>
     <string name="update_whats_new">새로운 기능</string>
     <string name="update_ignore">무시</string>
+    <string name="update_later">나중에</string>
+    <string name="update_prerelease_badge">Pre-release</string>
+    <string name="update_installed_label">설치됨</string>
+    <string name="update_new_label">신규</string>
+    <string name="update_download_size">다운로드 크기: %s</string>
+    <string name="update_download_connecting">연결 중…</string>
+    <string name="update_download_progress">%2$s 단계 중 %1$s 단계</string>
+    <string name="update_download_speed">%s/초</string>
+    <string name="update_download_speed_eta">%1$s/초 · %2$s</string>
     <string name="update_downloading_title">업데이트를 다운로드하는 중…</string>
     <string name="update_download_failed">다운로드할 수 없습니다. 연결 상태를 확인하고 다시 시도하세요.</string>
     <string name="update_signature_mismatch">앱을 업데이트할 수 없습니다, 서명이 다릅니다.</string>
@@ -204,12 +233,13 @@
     <string name="update_open_settings">설정</string>
     <string name="update_check_failed">업데이트를 확인할 수 없습니다. 연결 상태를 확인하고 다시 시도하세요.</string>
     <string name="update_up_to_date_title">최신 버전입니다</string>
-    <string name="update_up_to_date_message">MicroG-RE %s 버전이 최신입니다.</string>
+    <string name="update_up_to_date_message">MicroG RE v%s 버전이 최신입니다.</string>
+    <string name="about_update_available">업데이트 사용 가능: %s</string>
     <string name="update_notification_title">업데이트 사용 가능</string>
     <string name="update_notification_text">새로운 %s 버전을 사용할 수 있습니다. 업데이트하려면 탭하세요</string>
     <string name="update_notification_channel">업데이트</string>
     <string name="update_notification_permission_title">알림</string>
-    <string name="update_notification_permission_message">새 업데이트가 제공되면 알려드릴 수 있도록 MicroG-RE는 알림을 보낼 권한이 필요합니다. 업데이트 알림을 받으려면 알림을 허용해 주세요</string>
+    <string name="update_notification_permission_message">새 업데이트가 제공되면 알려드릴 수 있도록 MicroG RE는 알림을 보낼 권한이 필요합니다. 업데이트 알림을 받으려면 알림을 허용해 주세요.</string>
     <string name="update_notification_permission_allow">허용</string>
     <string name="update_notification_permission_not_now">나중에</string>
     <string name="update_notification_permission_open_settings">설정 열기</string>
@@ -481,11 +511,14 @@
     <string name="self_check_action_download_morphe">Morphe 다운로드</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
     <string name="abi_mismatch_title">잘못된 아키텍처 변형이 설치됨</string>
-    <string name="abi_mismatch_message">"이 MicroG-RE 빌드에는 64비트(arm64) 라이브러리만 있는데, 이 기기는 32비트 사용자 공간에서 작동하고 있습니다.
+    <string name="abi_mismatch_message">"이 MicroG RE 빌드에는 64비트 (ARM64) 라이브러리만 포함되어 있지만, 현재 사용 중인 기기는 32비트 사용자 환경으로 실행되고 있습니다.
 
-Conscrypt가 필요한 기능(계정 로그인, 스트리밍, BotGuard, 동영상 스트림 속이기, SponsorBlock, Return YouTube Dislike 등)이 제대로 동작하지 않을 수 있으며 재생 문제가 발생하거나 '기본 SSL 제공자를 찾을 수 없습니다'와 같은 오류 메시지가 표시될 수 있습니다.
+Conscrypt가 필요한 기능 (계정 로그인, 스트리밍, BotGuard, 동영상 스트림 속이기, SponsorBlock, Return YouTube Dislike 등)은 정상적으로 작동하지 않을 수 있으며, '기본 SSL 제공자를 찾을 수 없습니다'와 같은 오류가 발생할 수 있습니다.
 
-대신에 ARMv7 또는 Universal APK를 설치하세요."</string>
+현재 설치된 버전 대신 ARMv7 또는 Universal APK 버전을 설치하세요."</string>
     <string name="abi_mismatch_download_armv7">ARMv7 APK 다운로드</string>
     <string name="abi_mismatch_downloading_title">올바른 변형을 다운로드하는 중…</string>
+    <!-- Toast shown after a crash log file is written -->
+    <string name="crash_log_saved_documents">MicroG 충돌 로그가 사용자 문서에 저장됨: %s</string>
+    <string name="crash_log_saved">MicroG 충돌 로그가 저장됨: %s</string>
 </resources>

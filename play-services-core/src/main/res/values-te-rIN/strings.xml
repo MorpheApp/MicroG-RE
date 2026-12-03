@@ -9,6 +9,9 @@
     <string name="auth_action_notification_content">మీ Google ఖాతాకు అదనపు సెటప్ అవసరం </string>
     <!-- Self check -->
     <!-- Settings strings -->
+    <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
+    <!-- Contributors and supporters sheets (opened from About), as in Morphe Manager -->
     <!-- Passkey management -->
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
+    <!-- Toast shown after a crash log file is written -->
 </resources>

@@ -27,4 +27,17 @@
         <item quantity="one">የጎደለውን ፈቃድ ይጠይቁ</item>
         <item quantity="other">የጎደሉትን ፈቃዶች ይጠይቁ</item>
     </plurals>
+    <plurals name="update_download_seconds_left">
+        <item quantity="one">%d ሰከንድ ቀርቷል</item>
+        <item quantity="other">%d ሰከንድ ቀርቷል</item>
+    </plurals>
+    <plurals name="update_download_minutes_left">
+        <item quantity="one">%d ደቂቃ ቀርቷል</item>
+        <item quantity="other">%d ደቂቃ ቀርቷል</item>
+    </plurals>
+    <!-- Under the title of the contributors sheet: how many are listed for the period picked. -->
+    <plurals name="people_contributor_count">
+        <item quantity="one">%s ተጠቃሚ</item>
+        <item quantity="other">%s ተጠቃሚዎች</item>
+    </plurals>
 </resources>

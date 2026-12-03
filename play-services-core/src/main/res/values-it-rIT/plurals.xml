@@ -27,4 +27,17 @@
         <item quantity="one">Richiedi autorizzazione mancante</item>
         <item quantity="other">Richiedi autorizzazioni mancanti</item>
     </plurals>
+    <plurals name="update_download_seconds_left">
+        <item quantity="one">%d secondo rimasto</item>
+        <item quantity="other">%d secondi rimasti</item>
+    </plurals>
+    <plurals name="update_download_minutes_left">
+        <item quantity="one">%d minuto rimasto</item>
+        <item quantity="other">%d minuti rimasti</item>
+    </plurals>
+    <!-- Under the title of the contributors sheet: how many are listed for the period picked. -->
+    <plurals name="people_contributor_count">
+        <item quantity="one">%s utente</item>
+        <item quantity="other">%s utenti</item>
+    </plurals>
 </resources>

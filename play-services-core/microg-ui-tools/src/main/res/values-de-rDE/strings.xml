@@ -32,4 +32,14 @@
     <string name="about_root_libraries">Enthaltene Bibliotheken</string>
     <!--Settings About-->
     <string name="about_morphe_description">Morphe ist ein Open-Source-Projekt, das dazu entworfen wurde, Android-Apps durch Patches zu modifizieren</string>
+    <string name="about_morphe_links">Offizielle Links</string>
+    <string name="about_morphe_donate">Spenden</string>
+    <string name="about_morphe_website">Website</string>
+    <string name="about_morphe_translations">Übersetzungen</string>
+    <string name="about_morphe_supporters">Unterstützer</string>
+    <string name="about_morphe_contributors">Mitwirkende</string>
+    <string name="about_morphe_version">Version</string>
+    <string name="about_morphe_prerelease">Vorabversion</string>
+    <string name="about_morphe_up_to_date">Aktuell</string>
+    <string name="about_morphe_close">Schließen</string>
 </resources>

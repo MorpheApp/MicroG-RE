@@ -32,4 +32,14 @@
     <string name="about_root_libraries">Включенные библиотеки</string>
     <!--Settings About-->
     <string name="about_morphe_description">Morphe — открытый проект, предназначенный для изменения Android-приложений через патчи</string>
+    <string name="about_morphe_links">Официальные ссылки</string>
+    <string name="about_morphe_donate">Пожертвовать</string>
+    <string name="about_morphe_website">Сайт</string>
+    <string name="about_morphe_translations">Переводы</string>
+    <string name="about_morphe_supporters">Сторонники</string>
+    <string name="about_morphe_contributors">Контрибьюторы</string>
+    <string name="about_morphe_version">Версия</string>
+    <string name="about_morphe_prerelease">Предрелиз</string>
+    <string name="about_morphe_up_to_date">В актуальном состоянии</string>
+    <string name="about_morphe_close">Закрыть</string>
 </resources>

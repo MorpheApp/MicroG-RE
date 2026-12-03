@@ -182,12 +182,34 @@
     <string name="pref_about_title">माइक्रोजी RE के बारे में</string>
     <string name="pref_hide_launcher_icon">लॉन्चर में आइकन छुपाएं</string>
     <string name="hide_launcher_icon_dialog_message">यद सकषम किया जाता है, तो MicroG आपके ऐप लॉन्चर में छिपा दिया जाएगा। MicroG को आपके डिवाइस सिस्टम ऐप सूची में मौजूद ऐप जानकारी से खोला जा सकता है।</string>
+    <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
+    <string name="hide_launcher_icon_switch_title">बिना-आइकन वाले बिल्ड पर स्विच करें?</string>
+    <string name="hide_launcher_icon_switch_message">यह बिल्ड अपने आइकन को नहीं छिपा सकता। इसे छिपाने के लिए, MicroG RE गिटहब से बिना-आइकन वाला बिल्ड डाउनलोड करेगा और इसे इसके ऊपर इंस्टॉल करेगा। आपके अकाउंट और सेटिंग्स सुरक्षित रहेंगे।
+
+इसके बाद, अपने डिवाइस की सेटिंग्स में ऐप इन्फो पेज से MicroG RE खोलें।</string>
+    <string name="hide_launcher_icon_switch_action">डाउनलोड और इंस्टॉल करें</string>
     <string name="hide_launcher_icon_updating_title">ऐप अपडेट होने तक कृपया परतीक्षा करें</string>
     <string name="pref_language_title">भाषा</string>
     <string name="pref_language_system_default">सिस्टम डिफ़ॉल्ट</string>
     <string name="pref_github_summary">%1$s में साइन इन करें</string>
     <string name="pref_update_title">अपडेट की जांच करें</string>
     <string name="pref_update_summary">नए संकरण के लिए GitHub पर जांच करें।</string>
+    <string name="pref_app_settings_title">ऐप सेटिंग्स</string>
+    <string name="pref_app_settings_summary">भाषा, उपस्थिति, लॉन्चर आइकन और अपडेट</string>
+    <string name="prefcat_app_settings_general">सामान्य</string>
+    <string name="prefcat_app_settings_updates">अपडेट</string>
+    <string name="pref_pure_black_title">एकदम काला</string>
+    <string name="pref_pure_black_summary">डार्क मोड में असली ब्लैक बैकग्राउंड का उपयोग करता है</string>
+    <!-- Contributors and supporters sheets (opened from About), as in Morphe Manager -->
+    <string name="people_all_time">हर समय</string>
+    <string name="people_6_months">6 महीने</string>
+    <string name="people_3_months">3 महीने</string>
+    <string name="people_period">अवधि</string>
+    <string name="people_supporters_description">Open Collective पर समर्थक</string>
+    <string name="people_become_supporter">समर्थक बनें</string>
+    <string name="people_more">और %s अन्य</string>
+    <string name="people_unavailable">सूची लोड नहीं की जा सकी</string>
+    <string name="people_prior_development">पूर्व विकास</string>
     <string name="update_include_prerelease">डेव बिल्ड्स शामिल करें</string>
     <string name="update_available_title">अपडेट उपलब्ध है</string>
     <string name="update_available_prerelease_title">अपडेट उपलब्ध है (प्री-रिलीज़)</string>
@@ -195,6 +217,15 @@
     <string name="update_now">अपडेट</string>
     <string name="update_whats_new">नया क्या है</string>
     <string name="update_ignore">अनदेखा करें</string>
+    <string name="update_later">बाद में</string>
+    <string name="update_prerelease_badge">प्री-रिलीज़</string>
+    <string name="update_installed_label">इंस्टॉल किया गया</string>
+    <string name="update_new_label">नया</string>
+    <string name="update_download_size">डाउनलोड आकार: %s</string>
+    <string name="update_download_connecting">कनेक्ट हो रहा है…</string>
+    <string name="update_download_progress">%2$s में से %1$s</string>
+    <string name="update_download_speed">%s/s</string>
+    <string name="update_download_speed_eta">%1$s/s · %2$s</string>
     <string name="update_downloading_title">अपडेट डाउनलोड हो रहा है…</string>
     <string name="update_download_failed">डाउनलड विफल हुआ। अपना कनेक्शन जांचें और दोबारा प्रयास करें।</string>
     <string name="update_signature_mismatch">ऐप को अपडेट नहीं किया जा सकता क्ोकि हस्ताक्षर अलग हैं।</string>
@@ -204,12 +235,13 @@
     <string name="update_open_settings">सेटिंग्स</string>
     <string name="update_check_failed">अपडेट की जांच नहीं हो सकी। अपना कनेकशन जांचें और दोबारा परयास करें।</string>
     <string name="update_up_to_date_title">आप अप-टू-डेट हैं</string>
-    <string name="update_up_to_date_message">MicroG-RE v%s नवीनतम संस्करण है।</string>
+    <string name="update_up_to_date_message">MicroG RE v%s नवीनतम वर्ज़न है।</string>
+    <string name="about_update_available">अपडेट उपलब्ध है: %s</string>
     <string name="update_notification_title">अपडेट उपलब्ध है</string>
     <string name="update_notification_text">नया v%s उपलब्ध है, अपडेट करने के लिए टैप करें</string>
     <string name="update_notification_channel">अपडेट</string>
     <string name="update_notification_permission_title">सूचनाएँ</string>
-    <string name="update_notification_permission_message">नया अपडेट उपलब्ध होने पर आपको सूचित करने के लिए, MicroG-RE को सूचनाएँ भेजने की अनुमति चाहिए। कृपया सूचनाओं की अनुमति दें ताकि अपडेट अलर्ट आप तक पहुँच सकें।</string>
+    <string name="update_notification_permission_message">जब नया अपडेट उपलब्ध हो तब आपको सूचित करने के लिए, MicroG RE को नोटिफिकेशन भेजने की अनुमति चाहिए। कृपया नोटिफिकेशन की अनुमति दें ताकि अपडेट अलर्ट आप तक पहुँच सकें।</string>
     <string name="update_notification_permission_allow">अनुमति दें</string>
     <string name="update_notification_permission_not_now">अभी नहीं</string>
     <string name="update_notification_permission_open_settings">सेटिंग खोलें</string>
@@ -479,11 +511,14 @@
     <string name="self_check_action_download_morphe">मोरफे डाउनलोड करें</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
     <string name="abi_mismatch_title">गलत आर्किटेक्चर वैरिएंट स्थापित है</string>
-    <string name="abi_mismatch_message">"यह MicroG-RE बिल्ड केवल 64-बिट (arm64) लाइब्रेरीज़ शामिल करता है, लेकिन यह डिवाइस 32-बिट यूज़रस्पेस चला रहा है।
+    <string name="abi_mismatch_message">"इस MicroG RE बिल्ड में केवल 64-बिट (arm64) लाइब्रेरीज़ हैं, लेकिन यह डिवाइस 32-बिट यूज़रस्पेस पर चल रहा है।
 
-Conscrypt की आवश्यकता वाली सुविधाएँ (खाता लॉगिन, स्ट्रीमिंग, BotGuard, वीडियो स्ट्रीम्स स्पूफ करना, SponsorBlock, Return YouTube Dislike, आदि) ठीक से काम नहीं करेंगी और प्लेबैक समस्याएँ या \"Unable to find a default SSL provider\" का कारण बन सकती हैं।
+वे फ़ीचर्स जिन्हें Conscrypt की आवश्यकता है (अकाउंट लॉगिन, स्ट्रीमिंग, BotGuard, वीडियो स्ट्रीम्स को spoof करना, SponsorBlock, Return YouTube Dislike, आदि) ठीक से काम नहीं करेंगे और इससे प्लेबैक संबंधी समस्याएँ या \"Unable to find a default SSL provider\" त्रुटि आ सकती है।
 
 इसके बजाय ARMv7 या Universal APK इंस्टॉल करें।"</string>
     <string name="abi_mismatch_download_armv7">ARMv7 APK डाउनलोड करें</string>
     <string name="abi_mismatch_downloading_title">सही वैरिएंट डाउनलोड हो रहा है…</string>
+    <!-- Toast shown after a crash log file is written -->
+    <string name="crash_log_saved_documents">MicroG क्रैश लॉग यूज़र दस्तावेज़ों में सेव हुआ: %s</string>
+    <string name="crash_log_saved">MicroG क्रैश लॉग सेव हुआ: %s</string>
 </resources>

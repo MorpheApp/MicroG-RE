@@ -27,4 +27,17 @@
         <item quantity="one">Beið um vantar leyfi</item>
         <item quantity="other">Beið um vanta leyfi</item>
     </plurals>
+    <plurals name="update_download_seconds_left">
+        <item quantity="one">%d sekúnd eftir</item>
+        <item quantity="other">%d sekúndur eftir</item>
+    </plurals>
+    <plurals name="update_download_minutes_left">
+        <item quantity="one">%d mínúta eftir</item>
+        <item quantity="other">%d mínútur eftir</item>
+    </plurals>
+    <!-- Under the title of the contributors sheet: how many are listed for the period picked. -->
+    <plurals name="people_contributor_count">
+        <item quantity="one">%s notandi</item>
+        <item quantity="other">%s notendur</item>
+    </plurals>
 </resources>
