@@ -66,11 +66,13 @@ class ChimeGmsRegistrationHelper(val context: Context) {
                 if (authToken != null) Pair(it.name, authToken) else null
             }
         }
-        Log.d(TAG, "authTokens: $authTokens")
+        // RE changes start
+        // The tokens, and the request that carries them, are kept out of the log.
+        Log.d(TAG, "authTokens: ${authTokens.size} of ${accounts.size} accounts")
+        // RE changes end
         if (authTokens.isEmpty()) return emptyList()
         val response = withContext(Dispatchers.IO) {
             val request = buildRegistrationRequest(authTokens, reason, regId)
-            Log.d(TAG, "Registration request: ${request.encode().toBase64()}")
             val api = createGrpcClient<NotificationsApiServiceClient>(
                 baseUrl = GMS_NOTS_BASE_URL,
                 interceptor = AuthHeaderInterceptor(authTokens.first().second)
