@@ -25,4 +25,14 @@
     <string name="self_check_resolution_permission">அனுமதியை வழங்க இங்கே தொடவும். அனுமதியை வழங்காவிட்டால் பயன்பாடுகள் சரியாகச் செயல்படாமல் போகலாம்.</string>
     <string name="about_root_summary">சுருக்கம்</string>
     <!--Settings About-->
+    <string name="about_morphe_links">அதிகாரப்பூர்வ இணைப்புகள்</string>
+    <string name="about_morphe_donate">நன்கொடை அளிக்கவும்</string>
+    <string name="about_morphe_website">இணையதளம்</string>
+    <string name="about_morphe_translations">மொழிபெயர்ப்புகள்</string>
+    <string name="about_morphe_supporters">ஆதரவாளர்கள்</string>
+    <string name="about_morphe_contributors">பங்களிப்பாளர்கள்</string>
+    <string name="about_morphe_version">பதிப்பு</string>
+    <string name="about_morphe_prerelease">முன்னோட வெளியீடு</string>
+    <string name="about_morphe_up_to_date">புதுப்பிக்கப்பட்டது</string>
+    <string name="about_morphe_close">மூடு</string>
 </resources>

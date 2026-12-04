@@ -27,4 +27,17 @@
         <item quantity="one">Sol·licita el permís faltant</item>
         <item quantity="other">Sol·licita els permisos faltants</item>
     </plurals>
+    <plurals name="update_download_seconds_left">
+        <item quantity="one">resta %d segon</item>
+        <item quantity="other">resten %d segons</item>
+    </plurals>
+    <plurals name="update_download_minutes_left">
+        <item quantity="one">resta %d minut</item>
+        <item quantity="other">resten %d minuts</item>
+    </plurals>
+    <!-- Under the title of the contributors sheet: how many are listed for the period picked. -->
+    <plurals name="people_contributor_count">
+        <item quantity="one">%s usuari</item>
+        <item quantity="other">%s usuaris</item>
+    </plurals>
 </resources>

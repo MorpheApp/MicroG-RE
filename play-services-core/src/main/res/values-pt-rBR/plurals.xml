@@ -27,4 +27,17 @@
         <item quantity="one">Solicitar permissão ausente</item>
         <item quantity="other">Solicitar permissões ausentes</item>
     </plurals>
+    <plurals name="update_download_seconds_left">
+        <item quantity="one">%d segundo restante</item>
+        <item quantity="other">%d segundos restantes</item>
+    </plurals>
+    <plurals name="update_download_minutes_left">
+        <item quantity="one">%d minuto restante</item>
+        <item quantity="other">%d minutos restantes</item>
+    </plurals>
+    <!-- Under the title of the contributors sheet: how many are listed for the period picked. -->
+    <plurals name="people_contributor_count">
+        <item quantity="one">%s usuário</item>
+        <item quantity="other">%s usuários</item>
+    </plurals>
 </resources>

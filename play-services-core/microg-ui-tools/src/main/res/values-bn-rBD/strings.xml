@@ -32,4 +32,14 @@
     <string name="about_root_libraries">সহ-লাইব্রেরি</string>
     <!--Settings About-->
     <string name="about_morphe_description">Morphe একটি খোলা-উৎসাহী প্রকল্প, যা Android অ্যাপ্লিকেশনকে প্যাচের মাধ্যমে পরিবর্তন করে</string>
+    <string name="about_morphe_links">অফিশ্যাল লিংকসমূহ</string>
+    <string name="about_morphe_donate">দান করুন</string>
+    <string name="about_morphe_website">ওয়েবসাইট</string>
+    <string name="about_morphe_translations">অনুবাদ</string>
+    <string name="about_morphe_supporters">সমর্থক</string>
+    <string name="about_morphe_contributors">অবদানকারী</string>
+    <string name="about_morphe_version">সংস্করণ</string>
+    <string name="about_morphe_prerelease">প্রি-রিলিজ</string>
+    <string name="about_morphe_up_to_date">আপ-টু-ডেট</string>
+    <string name="about_morphe_close">বন্ধ করুন</string>
 </resources>

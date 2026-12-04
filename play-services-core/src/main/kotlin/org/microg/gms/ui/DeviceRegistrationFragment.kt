@@ -9,6 +9,7 @@ import android.annotation.SuppressLint
 import android.net.Uri
 import android.os.Bundle
 import android.os.Handler
+import android.os.Looper
 import android.text.format.DateUtils
 import android.util.Log
 import androidx.activity.result.ActivityResultLauncher
@@ -19,6 +20,7 @@ import androidx.preference.Preference
 import androidx.preference.PreferenceCategory
 import androidx.preference.PreferenceFragmentCompat
 import com.google.android.gms.R
+import kotlinx.coroutines.launch
 import org.microg.gms.checkin.CheckinPreferences
 import org.microg.gms.checkin.getCheckinServiceInfo
 import org.microg.gms.profile.ProfileManager
@@ -38,7 +40,7 @@ class DeviceRegistrationFragment : PreferenceFragmentCompat() {
     private lateinit var statusCategory: PreferenceCategory
     private lateinit var status: Preference
     private lateinit var androidId: Preference
-    private val handler = Handler()
+    private val handler = Handler(Looper.getMainLooper())
     private val updateRunnable = Runnable { updateStatus() }
     private lateinit var profileFileImport: ActivityResultLauncher<String>
 
@@ -79,6 +81,7 @@ class DeviceRegistrationFragment : PreferenceFragmentCompat() {
         statusCategory = preferenceScreen.findPreference("prefcat_device_registration_status") ?: statusCategory
         status = preferenceScreen.findPreference("pref_device_registration_status") ?: status
         androidId = preferenceScreen.findPreference("pref_device_registration_android_id") ?: androidId
+        switchBarPreference.isChecked = CheckinPreferences.isEnabled(requireContext())
 
         deviceProfile.setOnPreferenceChangeListener { _, newValue ->
             ProfileManager.setProfile(requireContext(), newValue as String? ?: PROFILE_AUTO)
@@ -99,8 +102,7 @@ class DeviceRegistrationFragment : PreferenceFragmentCompat() {
     private fun configureProfilePreference() {
         val context = requireContext()
         val configuredProfile = ProfileManager.getConfiguredProfile(context)
-        val autoProfile = ProfileManager.getAutoProfile(context)
-        val autoProfileName = when (autoProfile) {
+        val autoProfileName = when (val autoProfile = ProfileManager.getAutoProfile(context)) {
             PROFILE_NATIVE -> getString(R.string.profile_name_native)
             PROFILE_REAL -> getString(R.string.profile_name_real)
             else -> ProfileManager.getProfileName(context, autoProfile)
@@ -150,7 +152,7 @@ class DeviceRegistrationFragment : PreferenceFragmentCompat() {
         handler.removeCallbacks(updateRunnable)
         handler.postDelayed(updateRunnable, UPDATE_INTERVAL)
         val appContext = requireContext().applicationContext
-        lifecycleScope.launchWhenResumed {
+        lifecycleScope.launch {
             configureProfilePreference()
             serial.summary = ProfileManager.getSerial(appContext)
             val serviceInfo = getCheckinServiceInfo(appContext)

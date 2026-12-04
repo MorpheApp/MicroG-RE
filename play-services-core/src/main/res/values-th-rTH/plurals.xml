@@ -24,4 +24,14 @@
     <plurals name="cond_perm_action">
         <item quantity="other">ร้องขอสิทธิ์ที่ขาด</item>
     </plurals>
+    <plurals name="update_download_seconds_left">
+        <item quantity="other">เหลืออีก %d วินาที</item>
+    </plurals>
+    <plurals name="update_download_minutes_left">
+        <item quantity="other">เหลืออีก %d นาที</item>
+    </plurals>
+    <!-- Under the title of the contributors sheet: how many are listed for the period picked. -->
+    <plurals name="people_contributor_count">
+        <item quantity="other">ผู้ใช้ %s คน</item>
+    </plurals>
 </resources>

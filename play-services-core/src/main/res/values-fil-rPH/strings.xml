@@ -182,12 +182,32 @@ Mangyaring mag-set up ng password, PIN, o pattern lock screen."</string>
     <string name="pref_about_title">Tungkol sa MicroG RE</string>
     <string name="pref_hide_launcher_icon">Itago ang icon sa launcher</string>
     <string name="hide_launcher_icon_dialog_message">Kung pinagana, itatago ang MicroG sa iyong app launcher. Maaaring buksan ang MicroG mula sa app info na matatagpuan sa listahan ng system app ng iyong device.</string>
+    <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
+    <string name="hide_launcher_icon_switch_title">Lilipat sa no-icon build?</string>
+    <string name="hide_launcher_icon_switch_message">Hindi maitatago ng build na ito ang icon nito. Upang itago ito, mag-da-download ang MicroG RE ng no-icon build mula sa GitHub at i-i-install ito sa ibabaw nito. Mananatili ang iyong mga account at setting.\n\nPagkatapos, buksan ang MicroG RE mula sa App info page nito sa mga setting ng iyong device.</string>
+    <string name="hide_launcher_icon_switch_action">I-download at i-install</string>
     <string name="hide_launcher_icon_updating_title">Mangyaring maghintay habang ina-update ang app</string>
     <string name="pref_language_title">Wika</string>
     <string name="pref_language_system_default">Default ng system</string>
     <string name="pref_github_summary">Repository ng source code</string>
     <string name="pref_update_title">Suriin ang mga update</string>
     <string name="pref_update_summary">Suriin ang GitHub para sa mas bagong bersyon.</string>
+    <string name="pref_app_settings_title">Mga setting ng app</string>
+    <string name="pref_app_settings_summary">Wika, hitsura, icon ng launcher at mga update</string>
+    <string name="prefcat_app_settings_general">Pangkalahatan</string>
+    <string name="prefcat_app_settings_updates">Mga update</string>
+    <string name="pref_pure_black_title">Purong itim</string>
+    <string name="pref_pure_black_summary">Gumagamit ng totoong maitim na mga background sa dark mode</string>
+    <!-- Contributors and supporters sheets (opened from About), as in Morphe Manager -->
+    <string name="people_all_time">Habang panahon</string>
+    <string name="people_6_months">6 na buwan</string>
+    <string name="people_3_months">3 na buwan</string>
+    <string name="people_period">Panahon</string>
+    <string name="people_supporters_description">Mga backer sa Open Collective</string>
+    <string name="people_become_supporter">Maging isang tagasuporta</string>
+    <string name="people_more">At %s pa</string>
+    <string name="people_unavailable">Hindi ma-load ang listahan</string>
+    <string name="people_prior_development">Naunang pag-develop</string>
     <string name="update_include_prerelease">Isama ang mga dev builds</string>
     <string name="update_available_title">May available na update</string>
     <string name="update_available_prerelease_title">May available na update (pre-release)</string>
@@ -195,6 +215,15 @@ Mangyaring mag-set up ng password, PIN, o pattern lock screen."</string>
     <string name="update_now">I-update</string>
     <string name="update_whats_new">Ano ang bago</string>
     <string name="update_ignore">Ibalewala</string>
+    <string name="update_later">Mamaya</string>
+    <string name="update_prerelease_badge">Pre-release</string>
+    <string name="update_installed_label">Na-install</string>
+    <string name="update_new_label">Bago</string>
+    <string name="update_download_size">Sukat ng download: %s</string>
+    <string name="update_download_connecting">Kumokonekta…</string>
+    <string name="update_download_progress">%1$s ng %2$s</string>
+    <string name="update_download_speed">%s/s</string>
+    <string name="update_download_speed_eta">%1$s/s · %2$s</string>
     <string name="update_downloading_title">Dina-download ang update…</string>
     <string name="update_download_failed">Nabigo ang pag-download. Suriin ang iyong koneksyon at subukang muli.</string>
     <string name="update_signature_mismatch">Hindi ma-update ang app, magkaiba ang mga signature.</string>
@@ -204,12 +233,13 @@ Mangyaring mag-set up ng password, PIN, o pattern lock screen."</string>
     <string name="update_open_settings">Mga pagpipilian</string>
     <string name="update_check_failed">Hindi ma-check ang mga update. Suriin ang iyong koneksyon at subukang muli.</string>
     <string name="update_up_to_date_title">Ikaw ay napapanahon</string>
-    <string name="update_up_to_date_message">Ang MicroG-RE v%s ang pinakabagong bersyon.</string>
+    <string name="update_up_to_date_message">Ang MicroG RE v%s ang pinakabagong bersyon.</string>
+    <string name="about_update_available">May available na update: %s</string>
     <string name="update_notification_title">May available na update</string>
     <string name="update_notification_text">May bagong v%s na available, i-tap upang i-update</string>
     <string name="update_notification_channel">Mga update</string>
     <string name="update_notification_permission_title">Mga abiso</string>
-    <string name="update_notification_permission_message">Para maipaalam sa iyo kapag may bagong update, kailangan ng MicroG-RE ng pahintulot na magpadala ng mga abiso. Mangyaring payagan ang mga abiso upang maabot ka ng mga alerto sa update.</string>
+    <string name="update_notification_permission_message">Para malaman mo kung kailan may available na bagong update, kailangan ng MicroG RE ng pahintulot na magpadala ng mga notification. Mangyaring payagan ang mga notification para makarating sa iyo ang mga alert ng update.</string>
     <string name="update_notification_permission_allow">Payagan</string>
     <string name="update_notification_permission_not_now">Hindi ngayon</string>
     <string name="update_notification_permission_open_settings">Buksan ang mga setting</string>
@@ -481,11 +511,14 @@ Maaaring hindi na muling makapagrehistro ang ilang aplikasyon pagkatapos ng pagk
     <string name="self_check_action_download_morphe">I-download ang Morphe</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
     <string name="abi_mismatch_title">Maling variant ng arkitektura ang naka-install</string>
-    <string name="abi_mismatch_message">"Ang MicroG-RE build na ito ay naglalaman lamang ng mga library na 64-bit (arm64), ngunit ang device na ito ay nagpapatakbo ng 32-bit na userspace.
+    <string name="abi_mismatch_message">"Ang MicroG RE build na ito ay naglalaman lamang ng 64-bit (arm64) libraries, ngunit ang device na ito ay gumagamit ng 32-bit userspace.
 
-Ang mga feature na nangangailangan ng Conscrypt (pag-login sa account, streaming, BotGuard, pag-spoof ng mga video stream, SponsorBlock, Return YouTube Dislike, atbp.) ay hindi gagana nang maayos at maaaring magdulot ng mga isyu sa playback o \"Unable to find a default SSL provider\".
+Ang mga feature na nangangailangan ng Conscrypt (account login, streaming, BotGuard, spoof video streams, SponsorBlock, Return YouTube Dislike, atbp.) ay hindi gagana nang maayos at maaaring magsanhi ng mga isyu sa playback o \"Unable to find a default SSL provider\".
 
 I-install ang ARMv7 o Universal APK sa halip."</string>
     <string name="abi_mismatch_download_armv7">I-download ang ARMv7 APK</string>
     <string name="abi_mismatch_downloading_title">Dino-download ang tamang variant…</string>
+    <!-- Toast shown after a crash log file is written -->
+    <string name="crash_log_saved_documents">Na-save ang MicroG crash log sa user documents: %s</string>
+    <string name="crash_log_saved">Na-save ang MicroG crash log: %s</string>
 </resources>

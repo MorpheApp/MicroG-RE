@@ -25,4 +25,14 @@
     <string name="self_check_resolution_permission">Li vir bikirtînin ji bo dayîna destûrê. Nedayîna destûrê dikare bibe sedema tevgerên nerast ên sepanan.</string>
     <string name="about_root_summary">Kurte</string>
     <!--Settings About-->
+    <string name="about_morphe_links">Girêdanên fermî</string>
+    <string name="about_morphe_donate">Bexşîn</string>
+    <string name="about_morphe_website">Malper</string>
+    <string name="about_morphe_translations">Werger</string>
+    <string name="about_morphe_supporters">Piştgir</string>
+    <string name="about_morphe_contributors">Hêvkariyên</string>
+    <string name="about_morphe_version">Versiyon</string>
+    <string name="about_morphe_prerelease">Berî weşandinê</string>
+    <string name="about_morphe_up_to_date">Nûkirî</string>
+    <string name="about_morphe_close">Bigire</string>
 </resources>

@@ -10,7 +10,9 @@
 
     <PreferenceCategory
         android:key="prefcat_safetynet_apps_all"
-        android:layout="@layout/preference_material_category"
+        android:layout="@layout/preference_material_category_small"
+        android:title="@string/prefcat_safetynet_apps_title"
+        app:allowDividerAbove="false"
         app:isPreferenceVisible="false"
         tools:isPreferenceVisible="true">
         <Preference

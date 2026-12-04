@@ -27,4 +27,17 @@
         <item quantity="one">Eksik izni isteyin</item>
         <item quantity="other">Eksik izinleri isteyin</item>
     </plurals>
+    <plurals name="update_download_seconds_left">
+        <item quantity="one">%d saniye kaldı</item>
+        <item quantity="other">%d saniye kaldı</item>
+    </plurals>
+    <plurals name="update_download_minutes_left">
+        <item quantity="one">%d dakika kaldı</item>
+        <item quantity="other">%d dakika kaldı</item>
+    </plurals>
+    <!-- Under the title of the contributors sheet: how many are listed for the period picked. -->
+    <plurals name="people_contributor_count">
+        <item quantity="one">%s kullanıcı</item>
+        <item quantity="other">%s kullanıcı</item>
+    </plurals>
 </resources>

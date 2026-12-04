@@ -32,4 +32,14 @@
     <string name="about_root_libraries">Pustaka yang disertakan</string>
     <!--Settings About-->
     <string name="about_morphe_description">Morphe adalah proyek sumber terbuka yang dirancang untuk memodifikasi aplikasi Android melalui tambalan</string>
+    <string name="about_morphe_links">Tautan resmi</string>
+    <string name="about_morphe_donate">Donasi</string>
+    <string name="about_morphe_website">Situs Web</string>
+    <string name="about_morphe_translations">Terjemahan</string>
+    <string name="about_morphe_supporters">Pendukung</string>
+    <string name="about_morphe_contributors">Kontributor</string>
+    <string name="about_morphe_version">Versi</string>
+    <string name="about_morphe_prerelease">Pra-rilis</string>
+    <string name="about_morphe_up_to_date">Terbaru</string>
+    <string name="about_morphe_close">Tutup</string>
 </resources>

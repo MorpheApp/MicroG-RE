@@ -32,4 +32,14 @@
     <string name="about_root_libraries">Bibliotece incluse</string>
     <!--Settings About-->
     <string name="about_morphe_description">Morphe este un proiect open-source conceput pentru a modifica aplicații Android prin intermediul unor pachete</string>
+    <string name="about_morphe_links">Link-uri oficiale</string>
+    <string name="about_morphe_donate">Donează</string>
+    <string name="about_morphe_website">Site web</string>
+    <string name="about_morphe_translations">Traduceri</string>
+    <string name="about_morphe_supporters">Susținători</string>
+    <string name="about_morphe_contributors">Contribuitori</string>
+    <string name="about_morphe_version">Versiune</string>
+    <string name="about_morphe_prerelease">Pre-lansare</string>
+    <string name="about_morphe_up_to_date">La zi</string>
+    <string name="about_morphe_close">Închide</string>
 </resources>

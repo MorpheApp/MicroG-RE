@@ -123,11 +123,31 @@
     <string name="pref_gcm_enable_mcs_summary">Cloud Messaging — бул көптөгөн үчүнчү тараптын тиркемелери тарабынан колдонулган push-билдирүүлөрдүн sağlayичиси. Аны колдонуу үчүн түзүлүштү каттоону күйгүзүшүңүз керек.</string>
     <string name="pref_hide_launcher_icon">Иштетүүчүдөн иконканы жашыруу</string>
     <string name="hide_launcher_icon_dialog_message">Эгер бул функция күйгүзүлсө, MicroG колдонмолордун тизмесинде жашырылат. MicroG-ни түзмөгүңүздүн системалык тизмесиндеги колдонмонун маалыматынан ачсаңыз болот.</string>
+    <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
+    <string name="hide_launcher_icon_switch_title">Иконкасыз версияга өтүүчүсүзбү?</string>
+    <string name="hide_launcher_icon_switch_message">Бул версия иконкасын жашырай албайт. Жашыруу үчүн, MicroG RE GitHub\'дан иконкасыз версияны жүктөп алып, ушул версиянын үстүнө орнотот. Сиздин аккаунттарыңыз жана жөндөөлөрүңүз сакталат.\n\nАндан кийин, MicroG RE\'ни түзмөгүңүздүн жөндөөлөрүндөгү \"Тиркеме жөнүндө\" баракчасынан ачыңыз.</string>
+    <string name="hide_launcher_icon_switch_action">Жүктөө жана орнотуу</string>
     <string name="hide_launcher_icon_updating_title">Колдонмо жаңыртылып жатканда күтө туруңуз</string>
     <string name="pref_language_title">Тил</string>
     <string name="pref_language_system_default">Системанын стандарттуу жөндөөсү</string>
     <string name="pref_update_title">Жаңыртууларды текшерүү</string>
     <string name="pref_update_summary">Жаңы версиясы үчүн GitHub\'ды текшериңиз.</string>
+    <string name="pref_app_settings_title">Тиркеменин жөндөөлөрү</string>
+    <string name="pref_app_settings_summary">Тил, көрүнүш, лаунчер иконкасы жана жаңыртуулар</string>
+    <string name="prefcat_app_settings_general">Жалпы</string>
+    <string name="prefcat_app_settings_updates">Жаңыртуулар</string>
+    <string name="pref_pure_black_title">Таза кара</string>
+    <string name="pref_pure_black_summary">Түнкү режимде чыныгы кара фонду колдонот</string>
+    <!-- Contributors and supporters sheets (opened from About), as in Morphe Manager -->
+    <string name="people_all_time">Бардык убакыт</string>
+    <string name="people_6_months">6 ай</string>
+    <string name="people_3_months">3 ай</string>
+    <string name="people_period">Мөөнөт</string>
+    <string name="people_supporters_description">Open Collective платформасындагы колдоочулар</string>
+    <string name="people_become_supporter">Колдоочу болуңуз</string>
+    <string name="people_more">Жана дагы %s адам</string>
+    <string name="people_unavailable">Тизмени жүктөө мүмкүн болгон жок</string>
+    <string name="people_prior_development">Мурдагы иштеп чыгуу</string>
     <string name="update_include_prerelease">Разработчик версияларын кошуу</string>
     <string name="update_available_title">Жаңыртуу бар</string>
     <string name="update_available_prerelease_title">Жаңыртуу бар (алдын ала версия)</string>
@@ -135,6 +155,15 @@
     <string name="update_now">Жаңыртуу</string>
     <string name="update_whats_new">Жаңылыктар</string>
     <string name="update_ignore">Элебегиңиз</string>
+    <string name="update_later">Кийинчерээк</string>
+    <string name="update_prerelease_badge">Алдын ала чыгарылышы</string>
+    <string name="update_installed_label">Орнотулган</string>
+    <string name="update_new_label">Жаңы</string>
+    <string name="update_download_size">Жүктөө көлөмү: %s</string>
+    <string name="update_download_connecting">Туташууу...</string>
+    <string name="update_download_progress">%2$s санын %1$s</string>
+    <string name="update_download_speed">%s/с</string>
+    <string name="update_download_speed_eta">%1$s/с · %2$s</string>
     <string name="update_downloading_title">Жаңыртуу жүктөлүүдө…</string>
     <string name="update_download_failed">Жүктөө катасы. Байланышты текшерип, кайра аракет кылыңыз.</string>
     <string name="update_signature_mismatch">Тиркемени жаңырто올бойт, кол тамгалар беткей келет.</string>
@@ -144,12 +173,13 @@
     <string name="update_open_settings">Оңдоолор </string>
     <string name="update_check_failed">Жаңыртууларды текшерүү мүмкүн болгон жок. Байланышты текшерип, кайра аракет кылыңыз.</string>
     <string name="update_up_to_date_title">Сизде акыркы версия орнотулган</string>
-    <string name="update_up_to_date_message">MicroG-RE v%s — бул эң акыркы версия.</string>
+    <string name="update_up_to_date_message">MicroG RE v%s — эң акыркы версияsı.</string>
+    <string name="about_update_available">Жаңыртуу бар: %s</string>
     <string name="update_notification_title">Жаңыртуу бар</string>
     <string name="update_notification_text">Жаңы v%s версиясы жеткиликтүү, жаңыртуу үчүн басыңыз</string>
     <string name="update_notification_channel">Жаңыртуулар</string>
     <string name="update_notification_permission_title">Билдирүүлөр</string>
-    <string name="update_notification_permission_message">Жаңы güncelleme жеткиликтүү болгондо сизге билдирүү жөнөтүү үчүн, MicroG-RE\'ге билдирүүлөрдү жөнөтүүгө уруксат керек. Жаңыртуулар жөнүндө билдирүүлөр сизге жетиши үчүн, сураныч, билдирүүлөргө уруксат бериңиз.</string>
+    <string name="update_notification_permission_message">Жаңы жаңыртуу чыкканда сизге кабарлоо үчүн MicroG RE\'ге билдирүүлөрдү жөнөтүүгө уруксат керек. Жаңыртуу тууралуу билдирүүлөр сизге жетсин үчүн, сураныч, билдирүүлөргө уруксат бериңиз.</string>
     <string name="update_notification_permission_allow">Уруксат берүү</string>
     <string name="update_notification_permission_not_now">Азырынча жок</string>
     <string name="update_notification_permission_open_settings">Ырастоолорду ачуу</string>
@@ -375,11 +405,14 @@
     <string name="morphe_sign_in_with_google_microg_label">MicroG RE аркылуу Google менен кирүү</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
     <string name="abi_mismatch_title">Туура эмес архитектуралык вариант орнотулган</string>
-    <string name="abi_mismatch_message">"Бул MicroG-RE версиясы 64-биттүү (arm64) китепканаларды гана камтыйт, бирок бул түзүлүштө 32-биттүү колдонуучу мейкиндиги иштейт.
+    <string name="abi_mismatch_message">"Бул MicroG RE версиясы 64-биттүү (arm64) китепканаларды гана камтыйт, бирок бул түзмөктө 32-биттүү колдонуучу мейкиндиги иштеп жатат.
 
 Conscrypt талап кылынган функциялар (аккаунтка кирүү, стриминг, BotGuard, видео стримдерин spoof кылуу, SponsorBlock, Return YouTube Dislike ж.б.) туура иштебейт жана ойнотууда көйгөйлөрдү же \"Unable to find a default SSL provider\" катасын жаратышы мүмкүн.
 
 Анын ордуна ARMv7 же Universal APK орнотуңуз."</string>
     <string name="abi_mismatch_download_armv7">ARMv7 APK жүктөө</string>
     <string name="abi_mismatch_downloading_title">Туура вариант жүктөлүүдө…</string>
+    <!-- Toast shown after a crash log file is written -->
+    <string name="crash_log_saved_documents">MicroG катаасынын логи колдонуучунун документтерине сакталды: %s</string>
+    <string name="crash_log_saved">MicroG катасынын логи сакталды: %s</string>
 </resources>

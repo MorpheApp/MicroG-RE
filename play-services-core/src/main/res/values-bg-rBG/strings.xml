@@ -184,12 +184,32 @@
     <string name="pref_about_title">Относно MicroG RE</string>
     <string name="pref_hide_launcher_icon">Скриване на иконата в стартера</string>
     <string name="hide_launcher_icon_dialog_message">Ако е активирано, MicroG ще бъде скрит в менюто с приложения. MicroG може да се отвори от информацията за приложението, която се намира в списъка със системни приложения на устройството.</string>
+    <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
+    <string name="hide_launcher_icon_switch_title">Превключване към версия без икона?</string>
+    <string name="hide_launcher_icon_switch_message">Тази версия не може да скрие иконата си. За да я скриете, MicroG RE ще изтегли версията без икона от GitHub и ще я инсталира върху настоящата. Вашите акаунти и настройки ще бъдат запазени.\n\nСлед това отворете MicroG RE от страницата с информация за приложението в настройките на вашето устройство.</string>
+    <string name="hide_launcher_icon_switch_action">Изтегляне и инсталиране</string>
     <string name="hide_launcher_icon_updating_title">Моля, изчакайте, докато приложението бъде актуализирано</string>
     <string name="pref_language_title">Език</string>
     <string name="pref_language_system_default">Системен по подразбиране</string>
     <string name="pref_github_summary">Репозиторій коду</string>
     <string name="pref_update_title">Проверка за актуализации</string>
     <string name="pref_update_summary">Проверете в GitHub за по-нова версия.</string>
+    <string name="pref_app_settings_title">Настройки на приложението</string>
+    <string name="pref_app_settings_summary">Език, външен вид, икона на стартера и актуализации</string>
+    <string name="prefcat_app_settings_general">Основни</string>
+    <string name="prefcat_app_settings_updates">Актуализации</string>
+    <string name="pref_pure_black_title">Натурално черно</string>
+    <string name="pref_pure_black_summary">Използва истински черни фонове в тъмен режим</string>
+    <!-- Contributors and supporters sheets (opened from About), as in Morphe Manager -->
+    <string name="people_all_time">За всички времена</string>
+    <string name="people_6_months">6 месеца</string>
+    <string name="people_3_months">3 месеца</string>
+    <string name="people_period">Период</string>
+    <string name="people_supporters_description">Подкрепители в Open Collective</string>
+    <string name="people_become_supporter">Станете подкрепител</string>
+    <string name="people_more">И още %s</string>
+    <string name="people_unavailable">Списъкът не можа да бъде зареден</string>
+    <string name="people_prior_development">Предходна разработка</string>
     <string name="update_include_prerelease">Включване на dev компилации</string>
     <string name="update_available_title">Налична е актуализация</string>
     <string name="update_available_prerelease_title">Налична е актуализация (предварителна версия)</string>
@@ -197,6 +217,15 @@
     <string name="update_now">Актуализирай</string>
     <string name="update_whats_new">Какво ново</string>
     <string name="update_ignore">Игнорирай</string>
+    <string name="update_later">По-късно</string>
+    <string name="update_prerelease_badge">Пре-релиз</string>
+    <string name="update_installed_label">Инсталирано</string>
+    <string name="update_new_label">Ново</string>
+    <string name="update_download_size">Размер на изтеглянето: %s</string>
+    <string name="update_download_connecting">Свързване…</string>
+    <string name="update_download_progress">%1$s от %2$s</string>
+    <string name="update_download_speed">%s/s</string>
+    <string name="update_download_speed_eta">%1$s/s · %2$s</string>
     <string name="update_downloading_title">Изтегляне на актуализацията…</string>
     <string name="update_download_failed">Изтеглянето не успя. Проверете връзката си и опитайте отново.</string>
     <string name="update_signature_mismatch">Приложението не може да бъде актуализирано, подписите са различни.</string>
@@ -206,12 +235,13 @@
     <string name="update_open_settings">Настройки</string>
     <string name="update_check_failed">Не можа да се провери за актуализации. Проверете връзката си и опитайте отново.</string>
     <string name="update_up_to_date_title">Всичко е актуално</string>
-    <string name="update_up_to_date_message">MicroG-RE v%s е най-новата версия.</string>
+    <string name="update_up_to_date_message">MicroG RE v%s е последната версия.</string>
+    <string name="about_update_available">Достигна достъпно обновление: %s</string>
     <string name="update_notification_title">Налична е актуализация</string>
     <string name="update_notification_text">Налична е нова v%s. Докоснете, за да актуализирате</string>
     <string name="update_notification_channel">Актуализации</string>
     <string name="update_notification_permission_title">Известия</string>
-    <string name="update_notification_permission_message">За да ви уведомява, когато е налична нова актуализация, MicroG-RE се нуждае от разрешение да изпраща известия. Моля, разрешете известията, за да получавате сигнали за актуализации.</string>
+    <string name="update_notification_permission_message">За да ви уведомим, когато е налична нова актуализация, MicroG RE се нуждае от разрешение за изпращане на известия. Моля, разрешете известията, за да можете да получавате известия за актуализации.</string>
     <string name="update_notification_permission_allow">Разреши</string>
     <string name="update_notification_permission_not_now">Не сега</string>
     <string name="update_notification_permission_open_settings">Отвори настройките</string>
@@ -483,11 +513,14 @@
     <string name="self_check_action_download_morphe">Завантажити Morphe</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
     <string name="abi_mismatch_title">Инсталиран е грешен вариант на архитектурата</string>
-    <string name="abi_mismatch_message">"Тази сборка MicroG-RE съдържа само 64-битови (arm64) библиотеки, но това устройство работи с 32-битово потребителско пространство.
+    <string name="abi_mismatch_message">"Тази MicroG RE версия съдържа само 64-битови (arm64) библиотеки, но това устройство използва 32-битово потребителско пространство.
 
-Функции, които изискват Conscrypt (влизане в акаунт, стрийминг, BotGuard, спуфинг на видео потоци, SponsorBlock, Return YouTube Dislike и др.), няма да работят правилно и могат да причинят проблеми с възпроизвеждането или \"Не може да се намери стандартен SSL доставчик\".
+Функциите, които изискват Conscrypt (вход в акаунт, стрийминг, BotGuard, spoof на видео стриймове, SponsorBlock, Return YouTube Dislike и др.), няма да работят правилно и могат да причинят проблеми при възпроизвеждането или съобщението \"Unable to find a default SSL provider\".
 
-Вместо това инсталирайте ARMv7 или Universal APK."</string>
+Инсталирайте вместо това ARMv7 или Universal APK."</string>
     <string name="abi_mismatch_download_armv7">Изтегли ARMv7 APK</string>
     <string name="abi_mismatch_downloading_title">Изтегляне на правилния вариант…</string>
+    <!-- Toast shown after a crash log file is written -->
+    <string name="crash_log_saved_documents">Дневникът за срив на MicroG е запазен в потребителските документи: %s</string>
+    <string name="crash_log_saved">Дневникът за срив на MicroG е запазен: %s</string>
 </resources>

@@ -32,4 +32,14 @@
     <string name="about_root_libraries">Iekļautās bibliotēkas</string>
     <!--Settings About-->
     <string name="about_morphe_description">Morphe ir atvērtā pirmkoda projekts, kas paredzēts Android lietotņu modificēšanai, izmantojot labojumus</string>
+    <string name="about_morphe_links">Oficiālās saites</string>
+    <string name="about_morphe_donate">Ziedot</string>
+    <string name="about_morphe_website">Tīmekļa vietne</string>
+    <string name="about_morphe_translations">Tulkojumi</string>
+    <string name="about_morphe_supporters">Atbalstītāji</string>
+    <string name="about_morphe_contributors">Veidotāji</string>
+    <string name="about_morphe_version">Versija</string>
+    <string name="about_morphe_prerelease">Pirmsizlaide</string>
+    <string name="about_morphe_up_to_date">Aktuāla versija</string>
+    <string name="about_morphe_close">Aizvērt</string>
 </resources>

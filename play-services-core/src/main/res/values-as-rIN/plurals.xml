@@ -27,4 +27,17 @@
         <item quantity="one">নাবাকি অনুমতিৰ বাবে অনুৰোধ কৰক</item>
         <item quantity="other">নাবাকি অনুমতিসমূহৰ বাবে অনুৰোধ কৰক</item>
     </plurals>
+    <plurals name="update_download_seconds_left">
+        <item quantity="one">%d ছেকেণ্ড বাকী আছে</item>
+        <item quantity="other">%d ছেকেণ্ড বাকী আছে</item>
+    </plurals>
+    <plurals name="update_download_minutes_left">
+        <item quantity="one">%d মিনিট বাকী আছে</item>
+        <item quantity="other">%d মিনিট বাকী আছে</item>
+    </plurals>
+    <!-- Under the title of the contributors sheet: how many are listed for the period picked. -->
+    <plurals name="people_contributor_count">
+        <item quantity="one">%s ব্যৱহাৰকাৰী</item>
+        <item quantity="other">%s ব্যৱহাৰকাৰী</item>
+    </plurals>
 </resources>

@@ -30,4 +30,20 @@
         <item quantity="few">Zatražite nedostajuće dozvole</item>
         <item quantity="other">Zatražite nedostajuće dozvole</item>
     </plurals>
+    <plurals name="update_download_seconds_left">
+        <item quantity="one">preostala %d sekunda</item>
+        <item quantity="few">preostalo %d sekunde</item>
+        <item quantity="other">preostalo %d sekundi</item>
+    </plurals>
+    <plurals name="update_download_minutes_left">
+        <item quantity="one">preostala %d minuta</item>
+        <item quantity="few">preostalo %d minute</item>
+        <item quantity="other">preostalo %d minuta</item>
+    </plurals>
+    <!-- Under the title of the contributors sheet: how many are listed for the period picked. -->
+    <plurals name="people_contributor_count">
+        <item quantity="one">%s korisnik</item>
+        <item quantity="few">%s korisnika</item>
+        <item quantity="other">%s korisnika</item>
+    </plurals>
 </resources>

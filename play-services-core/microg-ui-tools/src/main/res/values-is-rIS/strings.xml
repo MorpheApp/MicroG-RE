@@ -32,4 +32,14 @@
     <string name="about_root_libraries">Innifalin safn</string>
     <!--Settings About-->
     <string name="about_morphe_description">Morphe er forritið með opnum hugbúnaði sem er hannað til að breyta Android forritum með patching</string>
+    <string name="about_morphe_links">Opinberir tenglar</string>
+    <string name="about_morphe_donate">Styrkja</string>
+    <string name="about_morphe_website">Vefsíða</string>
+    <string name="about_morphe_translations">Þýðingar</string>
+    <string name="about_morphe_supporters">Stuðningsmenn</string>
+    <string name="about_morphe_contributors">Sameiningarmenn</string>
+    <string name="about_morphe_version">Útgáfa</string>
+    <string name="about_morphe_prerelease">Forútgáfa</string>
+    <string name="about_morphe_up_to_date">Uppfært</string>
+    <string name="about_morphe_close">Loka</string>
 </resources>

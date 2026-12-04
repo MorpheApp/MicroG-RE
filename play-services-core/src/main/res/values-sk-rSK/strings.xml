@@ -182,12 +182,32 @@ Nastavte si heslo, PIN alebo zámok obrazovky so vzorom."</string>
     <string name="pref_about_title">O MicroG RE</string>
     <string name="pref_hide_launcher_icon">Skryť ikonu v spúšťači</string>
     <string name="hide_launcher_icon_dialog_message">Ak je povolené, MicroG bude skrytý v spúšťači aplikácií. MicroG je možné otvoriť z informácií o aplikácii v zozname systémových aplikácií zariadenia.</string>
+    <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
+    <string name="hide_launcher_icon_switch_title">Prepnúť na verziu bez ikony?</string>
+    <string name="hide_launcher_icon_switch_message">Táto verzia nedokáže svoju ikonu skryť. Ak ju chcete skryť, MicroG RE stiahne z GitHubu verziu bez ikony a nainštaluje ju ponad túto. Vaše účty a nastavenia zostanú zachované.\n\nNásledne otvorte MicroG RE zo stránky Informácie o aplikácii v nastaveniach zariadenia.</string>
+    <string name="hide_launcher_icon_switch_action">Stiahnuť a nainštalovať</string>
     <string name="hide_launcher_icon_updating_title">Čakajte, kým sa aplikácia aktualizuje</string>
     <string name="pref_language_title">Jazyk</string>
     <string name="pref_language_system_default">Predvolené podľa systému</string>
     <string name="pref_github_summary">Repozitár zdrojového kódu</string>
     <string name="pref_update_title">Skontrolovať aktualizácie</string>
     <string name="pref_update_summary">Skontrolujte GitHub, či je k dispozícii novšia verzia.</string>
+    <string name="pref_app_settings_title">Nastavenia aplikácie</string>
+    <string name="pref_app_settings_summary">Jazyk, vzhľad, ikona spúšťača a aktualizácie</string>
+    <string name="prefcat_app_settings_general">Všeobecné</string>
+    <string name="prefcat_app_settings_updates">Aktualizácie</string>
+    <string name="pref_pure_black_title">Čistá čierna</string>
+    <string name="pref_pure_black_summary">V tmavom režime používa úplne čierne pozadie</string>
+    <!-- Contributors and supporters sheets (opened from About), as in Morphe Manager -->
+    <string name="people_all_time">Za celý čas</string>
+    <string name="people_6_months">6 mesiacov</string>
+    <string name="people_3_months">3 mesiace</string>
+    <string name="people_period">Obdobie</string>
+    <string name="people_supporters_description">Podporovatelia na Open Collective</string>
+    <string name="people_become_supporter">Staňte sa podporovateľom</string>
+    <string name="people_more">A ešte %s ďalších</string>
+    <string name="people_unavailable">Nepodarilo sa načítať zoznam</string>
+    <string name="people_prior_development">Predchádzajúci vývoj</string>
     <string name="update_include_prerelease">Zahrnúť vývojové verzie</string>
     <string name="update_available_title">Aktualizácia je k dispozícii</string>
     <string name="update_available_prerelease_title">Dostupná aktualizácia (predbežná verzia)</string>
@@ -195,6 +215,15 @@ Nastavte si heslo, PIN alebo zámok obrazovky so vzorom."</string>
     <string name="update_now">Aktualizovať</string>
     <string name="update_whats_new">Čo je nové</string>
     <string name="update_ignore">Ignorovať</string>
+    <string name="update_later">Neskôr</string>
+    <string name="update_prerelease_badge">Predbežná verzia</string>
+    <string name="update_installed_label">Nainštalované</string>
+    <string name="update_new_label">Nový</string>
+    <string name="update_download_size">Veľkosť sťahovania: %s</string>
+    <string name="update_download_connecting">Pripojenie…</string>
+    <string name="update_download_progress">%1$s z %2$s</string>
+    <string name="update_download_speed">%s/s</string>
+    <string name="update_download_speed_eta">%1$s/s · %2$s</string>
     <string name="update_downloading_title">Sťahovanie aktualizácie…</string>
     <string name="update_download_failed">Sťahovanie zlyhalo. Skontrolujte pripojenie a skúste to znova.</string>
     <string name="update_signature_mismatch">Aplikáciu nie je možné aktualizovať, podpisy sa líšia.</string>
@@ -204,12 +233,13 @@ Nastavte si heslo, PIN alebo zámok obrazovky so vzorom."</string>
     <string name="update_open_settings">Nastavenia</string>
     <string name="update_check_failed">Nepodarilo sa skontrolovať aktualizácie. Skontrolujte pripojenie a skúste to znova.</string>
     <string name="update_up_to_date_title">Máte aktuálnu verziu</string>
-    <string name="update_up_to_date_message">MicroG-RE v%s je najnovšia verzia.</string>
+    <string name="update_up_to_date_message">MicroG RE v%s je najnovšia verzia.</string>
+    <string name="about_update_available">K dispozícii je aktualizácia: %s</string>
     <string name="update_notification_title">Aktualizácia je k dispozícii</string>
     <string name="update_notification_text">Nová verzia v%s je dostupná, klepnutím aktualizujte</string>
     <string name="update_notification_channel">Aktualizácie</string>
     <string name="update_notification_permission_title">Upozornenia</string>
-    <string name="update_notification_permission_message">Aby ste sa dozvedeli, keď bude k dispozícii nová aktualizácia, MicroG-RE potrebuje povolenie na odosielanie oznámení. Povoľte oznámenia, aby vás upozornenia na aktualizácie mohli zastihnúť.</string>
+    <string name="update_notification_permission_message">Aby sme vám mohli oznámiť, keď je k dispozícii nová aktualizácia, MicroG RE potrebuje povolenie na odosielanie oznámení. Povolete prosím oznámenia, aby vás upozornenia na aktualizácie mohli dosiahnuť.</string>
     <string name="update_notification_permission_allow">Povoliť</string>
     <string name="update_notification_permission_not_now">Nie teraz</string>
     <string name="update_notification_permission_open_settings">Otvoriť nastavenia</string>
@@ -493,11 +523,14 @@ Ak chcete začať zdieľať svoju polohu, prejdite do Map Google alebo Family Li
     <string name="self_check_action_download_morphe">Stiahnuť Morphe</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
     <string name="abi_mismatch_title">Nainštalovaný nesprávny variant architektúry</string>
-    <string name="abi_mismatch_message">"Táto zostava MicroG-RE obsahuje iba 64-bitové (arm64) knižnice, ale toto zariadenie používa 32-bitový používateľský priestor.
+    <string name="abi_mismatch_message">"Táto zostava MicroG RE obsahuje iba 64-bitové (arm64) knižnice, ale toto zariadenie spúšťa 32-bitový používateľský priestor.
 
-Funkcie, ktoré vyžadujú Conscrypt (prihlásenie do účtu, streamovanie, BotGuard, spoofovanie video streamov, SponsorBlock, Return YouTube Dislike atď.), nebudú fungovať správne a môžu spôsobiť problémy s prehrávaním alebo chybu „Unable to find a default SSL provider“.
+Funkcie, ktoré vyžadujú Conscrypt (prihlásenie do účtu, streamovanie, BotGuard, spoofovanie videostúdov, SponsorBlock, Return YouTube Dislike atď.), nebudú fungovať správne a môžu spôsobiť problémy s prehrávaním alebo chybu \"Unable to find a default SSL provider\".
 
 Namiesto toho nainštalujte ARMv7 alebo Universal APK."</string>
     <string name="abi_mismatch_download_armv7">Stiahnuť ARMv7 APK</string>
     <string name="abi_mismatch_downloading_title">Sťahuje sa správny variant…</string>
+    <!-- Toast shown after a crash log file is written -->
+    <string name="crash_log_saved_documents">Crash log MicroG bol uložený do používateľských dokumentov: %s</string>
+    <string name="crash_log_saved">Crash log MicroG bol uložený: %s</string>
 </resources>

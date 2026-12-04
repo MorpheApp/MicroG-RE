@@ -32,4 +32,14 @@
     <string name="about_root_libraries">Sisältyvät kirjastot</string>
     <!--Settings About-->
     <string name="about_morphe_description">Morphe on avoimen lähdekoodin projekti, joka on suunniteltu Android-sovellusten muokkaamiseen paikkauksien avulla</string>
+    <string name="about_morphe_links">Viralliset linkit</string>
+    <string name="about_morphe_donate">Lahjoita</string>
+    <string name="about_morphe_website">Verkkosivusto</string>
+    <string name="about_morphe_translations">Käännökset</string>
+    <string name="about_morphe_supporters">Tukijat</string>
+    <string name="about_morphe_contributors">Avustajat</string>
+    <string name="about_morphe_version">Versio</string>
+    <string name="about_morphe_prerelease">Esijulkaisu</string>
+    <string name="about_morphe_up_to_date">Ajantasainen</string>
+    <string name="about_morphe_close">Sulje</string>
 </resources>

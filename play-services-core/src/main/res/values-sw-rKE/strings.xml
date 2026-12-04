@@ -123,16 +123,45 @@ Tafadhali sanidi nywila, PIN, au kufunga skrini kwa mchoro."</string>
     <string name="pref_gcm_enable_mcs_summary">Cloud Messaging ni mtoa huduma wa arifa za push anayetumiwa na programu nyingi za upande wa tatu. Ili kuitumia lazima uwezeshe usajili wa kifaa.</string>
     <string name="pref_hide_launcher_icon">Ficha aikoni kwenye kidownloza</string>
     <string name="hide_launcher_icon_dialog_message">Ikiwashwa, MicroG itafichwa kwenye kianzisha programu chako. MicroG inaweza kufunguliwa kutoka kwenye habari za programu zinazopatikana kwenye orodha ya programu za mfumo wa kifaa chako.</string>
+    <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
+    <string name="hide_launcher_icon_switch_title">Hamia kwenye toleo lisilo na aikoni?</string>
+    <string name="hide_launcher_icon_switch_message">Toleo hili haliwezi kuficha aikoni yake. Ili kuificha, MicroG RE itapakua toleo lisilo na aikoni kutoka GitHub na kulisakinishela juu ya hili. Akaunti na mipangilio yako itabaki.\n\nBaadaye, fungua MicroG RE kutoka kwenye ukurasa wake wa Taarifa za Programu katika mipangilio ya kifaa chako.</string>
+    <string name="hide_launcher_icon_switch_action">Pakua na sakinishela</string>
     <string name="hide_launcher_icon_updating_title">Tafadhali subiri wakati programu inasasishwa</string>
     <string name="pref_language_title">Lugha</string>
     <string name="pref_language_system_default">Chaguo-msingi la mfumo</string>
     <string name="pref_update_title">Angalia sasisho</string>
     <string name="pref_update_summary">Angalia GitHub kwa toleo jipya zaidi.</string>
+    <string name="pref_app_settings_title">Mipangilio ya programu</string>
+    <string name="pref_app_settings_summary">Lugha, mwonekano, aikoni ya kizindua na masasisho</string>
+    <string name="prefcat_app_settings_general">Jumla</string>
+    <string name="prefcat_app_settings_updates">Masasisho</string>
+    <string name="pref_pure_black_title">Nyeusi tupu</string>
+    <string name="pref_pure_black_summary">Hutumia mandhari ya nyeusi halisi katika modi ya giza</string>
+    <!-- Contributors and supporters sheets (opened from About), as in Morphe Manager -->
+    <string name="people_all_time">Muda wote</string>
+    <string name="people_6_months">Miezi 6</string>
+    <string name="people_3_months">Miezi 3</string>
+    <string name="people_period">Kipindi</string>
+    <string name="people_supporters_description">Wafadhili katika Open Collective</string>
+    <string name="people_become_supporter">Kuwa msaidizi</string>
+    <string name="people_more">Na %s zaidi</string>
+    <string name="people_unavailable">Hakuweza kupakia orodha</string>
+    <string name="people_prior_development">Uendelezaji wa awali</string>
     <string name="update_available_title">Sasisho linapatikana</string>
     <string name="update_available_prerelease_title">Sasisho linapatikana (toleo la awali)</string>
     <string name="update_now">Sasisha</string>
     <string name="update_whats_new">Kuna nini kipya</string>
     <string name="update_ignore">Puuza</string>
+    <string name="update_later">Baadaye</string>
+    <string name="update_prerelease_badge">Kabu ya toleo</string>
+    <string name="update_installed_label">Imesakinishwa</string>
+    <string name="update_new_label">Mpya</string>
+    <string name="update_download_size">Ukubwa wa kupakua: %s</string>
+    <string name="update_download_connecting">Inaunganisha…</string>
+    <string name="update_download_progress">%1$s ya %2$s</string>
+    <string name="update_download_speed">%s/s</string>
+    <string name="update_download_speed_eta">%1$s/s · %2$s</string>
     <string name="update_downloading_title">Inapakua sasisho…</string>
     <string name="update_download_failed">Pakua imeshindwa. Angalia muunganisho wako na ujaribu tena.</string>
     <string name="update_signature_mismatch">Programu haiwezi kusasishwa, saini ni tofauti.</string>
@@ -142,10 +171,12 @@ Tafadhali sanidi nywila, PIN, au kufunga skrini kwa mchoro."</string>
     <string name="update_open_settings">Mipangilio</string>
     <string name="update_check_failed">Hakuweza kuangalia sasisho. Angalia muunganisho wako na ujaribu tena.</string>
     <string name="update_up_to_date_title">Umesasisha</string>
-    <string name="update_up_to_date_message">MicroG-RE v%s ndiyo toleo la hivi karibuni.</string>
+    <string name="update_up_to_date_message">MicroG RE v%s ndiyo toleo la hivi karibuni.</string>
+    <string name="about_update_available">Sasisho linapatikana: %s</string>
     <string name="update_notification_title">Sasisho linapatikana</string>
     <string name="update_notification_text">Toleo jipya la v%s linapatikana, gusa ili sasisha</string>
     <string name="update_notification_channel">Sasisho</string>
+    <string name="update_notification_permission_message">Ili kukujulisha wakati sasisho jipya linapopatikana, MicroG RE inahitaji ruhusa ya kutuma arifa. Tafadhali ruhusu arifa ili taarifa za sasisho ziweze kukufikia.</string>
     <string name="gcm_last_message_at">Ujumbe wa mwisho: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>
     <string name="gcm_registered_since">Imesajiliwa tangu: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>
     <string name="gcm_unregister_confirm_title">Ondolea usajili <xliff:g example="F-Droid">%1$s</xliff:g>?</string>
@@ -367,4 +398,12 @@ sanidi mayajaribu kuunganishwa na Google ili kuwezesha kupakua programu kwenye w
     <string name="pref_passkey_manager_credential_id_format_internal">ID: %1$s</string>
     <string name="self_check_resolution_oem_restriction">Mfumo wako unaweza kuzuia michakato ya nyuma. Gusa hapa ili kufungua tovuti ya Don\'t Kill My App! na ujifunze jinsi ya kuzima vizuizi hivi</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
+    <string name="abi_mismatch_message">"Huu ujenzi wa MicroG RE una maktaba za 64-bit (arm64) pekee, lakini kifaa hiki kinatumia userspace ya 32-bit.
+
+Sifa zinazohitaji Conscrypt (kuingia kwenye akaunti, streaming, BotGuard, spoof video streams, SponsorBlock, Return YouTube Dislike, n.k.) hazitafanya kazi ipasavyo na zinaweza kusababisha matatizo ya uchezaji au \"Unable to find a default SSL provider\".
+
+Sakinisha APK ya ARMv7 au Universal badala yake."</string>
+    <!-- Toast shown after a crash log file is written -->
+    <string name="crash_log_saved_documents">Logi ya kuanguka kwa MicroG imehifadhiwa katika nyaraka za mtumiaji: %s</string>
+    <string name="crash_log_saved">Logi ya kuanguka kwa MicroG imehifadhiwa: %s</string>
 </resources>

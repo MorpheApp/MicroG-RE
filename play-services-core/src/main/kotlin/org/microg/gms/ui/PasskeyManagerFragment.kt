@@ -10,8 +10,6 @@ import android.os.Bundle
 import android.text.format.DateUtils
 import android.util.Base64
 import android.util.Log
-import android.widget.Toast
-import androidx.appcompat.app.AlertDialog
 import androidx.lifecycle.lifecycleScope
 import androidx.preference.Preference
 import androidx.preference.PreferenceCategory
@@ -19,6 +17,7 @@ import androidx.preference.PreferenceFragmentCompat
 import com.google.android.gms.R
 import com.google.android.gms.fido.fido2.api.common.PublicKeyCredentialUserEntity
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.microg.gms.fido.core.Database
 import org.microg.gms.fido.core.KnownRegistration
@@ -44,7 +43,7 @@ class PasskeyManagerFragment : PreferenceFragmentCompat() {
 
     private fun updateContent() {
         val ctx = requireContext().applicationContext
-        lifecycleScope.launchWhenResumed {
+        lifecycleScope.launch {
             val list = withContext(Dispatchers.IO) {
                 runCatching { Database(ctx).getAllKnownRegistrations() }
                     .onFailure { Log.w(TAG, "Failed to load passkeys", it) }
@@ -55,16 +54,17 @@ class PasskeyManagerFragment : PreferenceFragmentCompat() {
                 category.addPreference(emptyPlaceholder)
             } else {
                 list.forEachIndexed { index, item ->
-                    category.addPreference(buildPasskeyPreference(ctx, item, index))
+                    category.addPreference(buildPasskeyPreference(ctx, item, index, list.size))
                 }
             }
         }
     }
 
-    private fun buildPasskeyPreference(ctx: Context, item: KnownRegistration, order: Int): Preference =
+    private fun buildPasskeyPreference(ctx: Context, item: KnownRegistration, order: Int, total: Int): Preference =
         Preference(ctx).apply {
             key = "pref_passkey_${item.rpId}_${item.credentialId}"
             this.order = order
+            layoutResource = groupedLayoutForPosition(order, total)
             isIconSpaceReserved = false
             widgetLayoutResource = R.layout.widget_passkey_delete
             title = item.rpId
@@ -75,9 +75,17 @@ class PasskeyManagerFragment : PreferenceFragmentCompat() {
             }
         }
 
+    /** Segmented container shape: rounded outer corners on the first/last row only. */
+    private fun groupedLayoutForPosition(index: Int, total: Int): Int = when {
+        total <= 1 -> R.layout.preference_material_single
+        index == 0 -> R.layout.preference_material_top
+        index == total - 1 -> R.layout.preference_material_bottom
+        else -> R.layout.preference_material_middle
+    }
+
     private fun confirmDelete(item: KnownRegistration) {
         val displayUser = formatPasskeyUser(requireContext(), item.userJson)
-        AlertDialog.Builder(requireContext())
+        requireContext().buildAlertDialog()
             .setTitle(R.string.pref_passkey_manager_delete_dialog_title)
             .setMessage(getString(R.string.pref_passkey_manager_delete_dialog_message, item.rpId, displayUser))
             .setNegativeButton(android.R.string.cancel, null)
@@ -89,7 +97,7 @@ class PasskeyManagerFragment : PreferenceFragmentCompat() {
 
     private fun performDelete(item: KnownRegistration) {
         val ctx = requireContext().applicationContext
-        lifecycleScope.launchWhenResumed {
+        lifecycleScope.launch {
             val ok = withContext(Dispatchers.IO) {
                 runCatching {
                     if (Build.VERSION.SDK_INT >= 23) {
@@ -115,15 +123,15 @@ internal fun formatPasskeyUser(context: Context, userJson: String?): String {
     if (userJson.isNullOrBlank()) return context.getString(R.string.pref_passkey_manager_unknown_user)
     return try {
         val entity = PublicKeyCredentialUserEntity.parseJson(userJson)
-        val displayName = entity.displayName?.takeIf { it.isNotBlank() }
-        val name = entity.name?.takeIf { it.isNotBlank() }
+        val displayName = entity.displayName.takeIf { it.isNotBlank() }
+        val name = entity.name.takeIf { it.isNotBlank() }
         when {
             displayName != null && name != null && displayName != name -> "$displayName ($name)"
             displayName != null -> displayName
             name != null -> name
             else -> context.getString(R.string.pref_passkey_manager_unknown_user)
         }
-    } catch (e: Exception) {
+    } catch (_: Exception) {
         context.getString(R.string.pref_passkey_manager_unknown_user)
     }
 }

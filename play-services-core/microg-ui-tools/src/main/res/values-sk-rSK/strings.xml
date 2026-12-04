@@ -32,4 +32,14 @@
     <string name="about_root_libraries">Zahrnuté knižnice</string>
     <!--Settings About-->
     <string name="about_morphe_description">Morphe je open-source projekt navrhnutý na modifikáciu Android aplikácií pomocou záplat</string>
+    <string name="about_morphe_links">Oficiálne odkazy</string>
+    <string name="about_morphe_donate">Prispieť</string>
+    <string name="about_morphe_website">Webová stránka</string>
+    <string name="about_morphe_translations">Preklady</string>
+    <string name="about_morphe_supporters">Podporovatelia</string>
+    <string name="about_morphe_contributors">Prispievatelia</string>
+    <string name="about_morphe_version">Verzia</string>
+    <string name="about_morphe_prerelease">Predbežná verzia</string>
+    <string name="about_morphe_up_to_date">Aktuálne</string>
+    <string name="about_morphe_close">Zatvoriť</string>
 </resources>

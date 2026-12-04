@@ -33,4 +33,23 @@
         <item quantity="many">Запытаць адсутныя дазволы</item>
         <item quantity="other">Запытаць адсутныя дазволы</item>
     </plurals>
+    <plurals name="update_download_seconds_left">
+        <item quantity="one">Засталося %d секунда</item>
+        <item quantity="few">Засталося %d секунды</item>
+        <item quantity="many">Засталося %d секунд</item>
+        <item quantity="other">Засталося %d секунды</item>
+    </plurals>
+    <plurals name="update_download_minutes_left">
+        <item quantity="one">Засталася %d хвіліна</item>
+        <item quantity="few">Засталася %d хвіліны</item>
+        <item quantity="many">Засталася %d хвілін</item>
+        <item quantity="other">Засталася %d хвіліны</item>
+    </plurals>
+    <!-- Under the title of the contributors sheet: how many are listed for the period picked. -->
+    <plurals name="people_contributor_count">
+        <item quantity="one">%s карыстальнік</item>
+        <item quantity="few">%s карыстальнікаў</item>
+        <item quantity="many">%s карыстальнікаў</item>
+        <item quantity="other">%s карыстальнікаў</item>
+    </plurals>
 </resources>

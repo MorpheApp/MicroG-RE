@@ -182,19 +182,48 @@
     <string name="pref_about_title">Πληροφορίες για το MicroG RE</string>
     <string name="pref_hide_launcher_icon">Απόκρυψη εικονιδίου στο launcher</string>
     <string name="hide_launcher_icon_dialog_message">Εάν ενεργοποιηθεί, το MicroG θα κρυφτεί στоν εκκινητή εφαρμογών σας. Το MicroG μπορεί να ανоιχτεί από τις πληροφορίες εφαρμογής στη λίστα εφαρμογών συστήματоς της συσκευής σας.</string>
+    <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
+    <string name="hide_launcher_icon_switch_title">Μεταключение στην έκδοση χωρίς εικονίδιο;</string>
+    <string name="hide_launcher_icon_switch_message">Αυτή η έκδοση δεν μπορεί να κρύψει το εικονίδιό της. Για να το κρύψει, το MicroG RE θα κατεβάσει την έκδοση χωρίς εικονίδιο από το GitHub και θα την εγκαταστήσει πάνω από αυτήν. Οι λογαριασμοί και οι ρυθμίσεις σας διατηρούνται.\n\nΣτη συνέχεια, ανοίξτε το MicroG RE από τη σελίδα Πληροφορίες εφαρμογής στις ρυθμίσεις της συσκευής σας.</string>
+    <string name="hide_launcher_icon_switch_action">Λήψη και εγκατάσταση</string>
     <string name="hide_launcher_icon_updating_title">Παρακαλώ περιμένετε όσο ενημερώνεται η εφαρμογή</string>
     <string name="pref_language_title">Γλώσσα</string>
     <string name="pref_language_system_default">Προεπιλογή συστήματος</string>
     <string name="pref_github_summary">Αποθετήριο πηγαίου κώδικα</string>
     <string name="pref_update_title">Έλεγχος για ενημερώσεις</string>
     <string name="pref_update_summary">Ελέγξτε στο GitHub για νεότερη έκδοση.</string>
+    <string name="pref_app_settings_title">Ρυθμίσεις εφαρμογής</string>
+    <string name="pref_app_settings_summary">Γλώσσα, εμφάνιση, εικονίδιο εκκινητή και ενημερώσεις</string>
+    <string name="prefcat_app_settings_general">Γενικά</string>
+    <string name="prefcat_app_settings_updates">Ενημερώσεις</string>
+    <string name="pref_pure_black_title">Καθαρό μαύρο</string>
+    <string name="pref_pure_black_summary">Χρήση αληθινών μαύρων φόντων στη σκοτεινή λειτουργία</string>
+    <!-- Contributors and supporters sheets (opened from About), as in Morphe Manager -->
+    <string name="people_all_time">Όλος ο χρόνος</string>
+    <string name="people_6_months">6 μήνες</string>
+    <string name="people_3_months">3 μήνες</string>
+    <string name="people_period">Περίοδος</string>
+    <string name="people_supporters_description">Χορηγοί στο Open Collective</string>
+    <string name="people_become_supporter">Γίνετε υποστηρικτής</string>
+    <string name="people_more">Και άλλοι %s</string>
+    <string name="people_unavailable">Δεν ήταν δυνατή η φόρτωση της λίστας</string>
+    <string name="people_prior_development">Προηγούμενη ανάπτυξη</string>
     <string name="update_include_prerelease">Συμπερίληψη εκδόσεων ανάπτυξης</string>
     <string name="update_available_title">Διαθέσιμη ενημέρωση</string>
-    <string name="update_available_prerelease_title">Διαθέσιμη ενημέρωση (προ-έκδοση)</string>
+    <string name="update_available_prerelease_title">Διαθέσιμη ενημέρωση (πρώιμη έκδοση)</string>
     <string name="update_available_message">Νέα έκδοση v%1$s είναι διαθέσιμη. Έχετε εγκαταστήσει την έκδοση v%2$s. Να γίνει λήψη και εγκατάσταση της ενημέρωσης;</string>
     <string name="update_now">Ενημέρωση</string>
     <string name="update_whats_new">Τι νέο</string>
     <string name="update_ignore">Αγνόηση</string>
+    <string name="update_later">Αργότερα</string>
+    <string name="update_prerelease_badge">Πρώιμη έκδοση</string>
+    <string name="update_installed_label">Εγκατεστημένο</string>
+    <string name="update_new_label">Νέο</string>
+    <string name="update_download_size">Μέγεθος λήψης: %s</string>
+    <string name="update_download_connecting">Σύνδεση…</string>
+    <string name="update_download_progress">%1$s από %2$s</string>
+    <string name="update_download_speed">%s/δευ</string>
+    <string name="update_download_speed_eta">%1$s/δευ · %2$s</string>
     <string name="update_downloading_title">Λήψη ενημέρωσης…</string>
     <string name="update_download_failed">Η λήψη απέτυχε. Ελέγξτε τη σύνδεσή σας και δοκιμάσττε ξανά.</string>
     <string name="update_signature_mismatch">Η εφαρμογή δεν μπορεί να ενημερωθεί, οι υπογραφές είνα διαφορετικές.</string>
@@ -204,12 +233,13 @@
     <string name="update_open_settings">Ρυθμίσεις</string>
     <string name="update_check_failed">Δεν ήταν δυνατός ο έλεγχος για ενημερώσεις. Ελέγξτε τη σύνδεσή σας και δοκιμάσττε ξανά.</string>
     <string name="update_up_to_date_title">Είστε ενημερωμένоι</string>
-    <string name="update_up_to_date_message">Το MicroG-RE v%s είναι η τελευταία έκδοση.</string>
+    <string name="update_up_to_date_message">Το MicroG RE v%s είναι η τελευταία έκδοση.</string>
+    <string name="about_update_available">Διαθέσιμη ενημέρωση: %s</string>
     <string name="update_notification_title">Διαθέσιμη ενημέρωση</string>
     <string name="update_notification_text">Νέα έκδοση v%s είναι διαθέσιμη. Πατήστε για ενημέρωση</string>
     <string name="update_notification_channel">Ενημερώσεις</string>
     <string name="update_notification_permission_title">Ειδοποιήσεις</string>
-    <string name="update_notification_permission_message">Για να σας ενημερώνει όταν είναι διαθέσιμη μια νέα ενημέρωση, το MicroG-RE χρειάζεται άδεια για να στέλνει ειδοποιήσεις. Παρακαλώ επιτρέψτε τις ειδοποιήσεις για να μπορούν να φτάνουν οι ειδοποιήσεις ενημέρωσης.</string>
+    <string name="update_notification_permission_message">Για να σας ενημερώσουμε όταν είναι διαθέσιμη μια νέα ενημέρωση, το MicroG RE χρειάζεται άδεια για την αποστολή ειδοποιήσεων. Παρακαλούμε επιτρέψτε τις ειδοποιήσεις ώστε να λαμβάνετε ειδοποιήσεις ενημέρωσης.</string>
     <string name="update_notification_permission_allow">Να επιτρέπεται</string>
     <string name="update_notification_permission_not_now">Όχι τώρα</string>
     <string name="update_notification_permission_open_settings">Άνοιγμα ρυθμίσεων</string>
@@ -363,7 +393,7 @@
     <string name="games_delete_snapshot_dialog_title">Διαγραφή αποθηκευμένου παιχνιδιού</string>
     <string name="games_delete_snapshot_dialog_message">Είστε βέβαιοι ότι θέλετε να διαγράψετε αυτό το αποθηκευμένο παιχνίδι;</string>
     <string name="games_delete_snapshot_dialog_cancel">Ακύρωση</string>
-    <string name="games_delete_snapshot_dialog_ok">ΟΚ</string>
+    <string name="games_delete_snapshot_dialog_ok">OK</string>
     <string name="games_delete_snapshot_error">Η διαγραφή απέτυχε, παρακαλώ προσπαθήστε ξανά αργότερα</string>
     <string name="games_state_description_signed_out">Αποσυνδεδεμένος</string>
     <string name="games_state_description_delete">Διαγραφή</string>
@@ -426,13 +456,13 @@
     <string name="family_management_delete_group_success">Η οικογενειακή ομάδα διαγράφηκε</string>
     <string name="family_management_delete_group_failure">Αποτυχία διαγραφής της αρχικής ομάδας</string>
     <string name="family_management_delete_group_cancel">Ακύρωση</string>
-    <string name="family_management_delete_group_confirm">ΟΚ</string>
+    <string name="family_management_delete_group_confirm">OK</string>
     <string name="family_management_input_pwd">Παρακαλώ εισαγάγετε τον κωδικό πρόσβασής σας</string>
     <string name="family_management_invite_sent_date_format">Πρόσκληση στάλθηκε στις %s</string>
     <string name="family_management_invite_send">Η πρόσκληση στάλθηκε</string>
     <string name="family_management_pwd_error">Λάθος κωδικός πρόσβασης, παρακαλώ ξαναπληκτρολογήστε</string>
     <string name="barcode_scanner_brand">Σαρώθηκε από το microG εκ μέρους του %1$s</string>
-    <string name="camera_permission_dialog_button">ΟΚ</string>
+    <string name="camera_permission_dialog_button">OK</string>
     <string name="camera_permission_dialog_message">Οι υπηρεσίες microG χρειάζονται πρόσβαση στην κάμερα της συσκευής σας για να σαρώσουν έναν κωδικό για %1$s.\n\nΓια να ενεργοποιήσετε, παρακαλώ εκχωρήστε άδεια κάμερας στις υπηρεσίες microG στις Ρυθμίσεις.</string>
     <string name="camera_permission_dialog_title">Απαιτείται άδεια κάμερας</string>
     <string name="pref_app_install_settings_title">Ρυθμίσεις εγκατάστασης εφαρμογών</string>
@@ -481,11 +511,14 @@
     <string name="self_check_action_download_morphe">Λήψη του Morphe</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
     <string name="abi_mismatch_title">Εγκαταστάθηκε λάθος παραλλαγή αρχιτεκτονικής</string>
-    <string name="abi_mismatch_message">"Αυτή η έκδοση MicroG-RE περιέχει μόνο βιβλιοθήκες 64-bit (arm64), αλλά αυτή η συσκευή εκτελεί 32-bit χώρο χρήστη.
+    <string name="abi_mismatch_message">"Αυτή η έκδοση του MicroG RE περιέχει μόνο βιβλιοθήκες 64-bit (arm64), αλλά αυτή η συσκευή εκτελεί έναν χώρο χρηστών 32-bit.
 
-Λειτουργίες που χρειάζονται Conscrypt (σύνδεση λογαριασμού, ροή, BotGuard, παραποίηση ροών βίντεο, SponsorBlock, Return YouTube Dislike, κ.λπ.) δεν θα λειτουργήσουν σωστά και μπορεί να προκαλέσουν προβλήματα αναπαραγωγής ή \"Δεν είναι δυνατή η εύρεση προεπιλεγμένου παρόχου SSL\".
+Οι λειτουργίες που απαιτούν Conscrypt (σύνδεση σε λογαριασμό, streaming, BotGuard, spoof ροών βίντεο, SponsorBlock, Return YouTube Dislike κ.λπ.) δεν θα λειτουργήσουν σωστά και μπορεί να προκαλέσουν προβλήματα αναπαραγωγής ή το μήνυμα \"Unable to find a default SSL provider\".
 
-Εγκαταστήστε το ARMv7 ή το Universal APK αντί αυτού."</string>
+Εγκαταστήστε αντί για αυτό το APK ARMv7 ή το Universal APK."</string>
     <string name="abi_mismatch_download_armv7">Λήψη ARMv7 APK</string>
     <string name="abi_mismatch_downloading_title">Λήψη σωστής παραλλαγής…</string>
+    <!-- Toast shown after a crash log file is written -->
+    <string name="crash_log_saved_documents">Το αρχείο καταγραφής σφαλμάτων του MicroG αποθηκεύτηκε στα έγγραφα χρήστη: %s</string>
+    <string name="crash_log_saved">Το αρχείο καταγραφής σφαλμάτων του MicroG αποθηκεύτηκε: %s</string>
 </resources>

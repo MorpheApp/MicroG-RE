@@ -182,12 +182,32 @@ Vinsamlegast stilltu lykilorð, PIN eða mynsturlás á skjánum."</string>
     <string name="pref_about_title">Um MicroG RE</string>
     <string name="pref_hide_launcher_icon">Fela táknið í ræsiforriti</string>
     <string name="hide_launcher_icon_dialog_message">Ef virkt er, verður MicroG falið í forritavalmyndinni þinni. Hægt er að opna MicroG úr forritaupplýsingum í kerfisforritalistanum á tækinu þínu.</string>
+    <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
+    <string name="hide_launcher_icon_switch_title">Skipta yfir á útgáfu án tákns?</string>
+    <string name="hide_launcher_icon_switch_message">Þessi útgáfa getur ekki falið tákn sitt. Til að fela það mun MicroG RE sækja útgáfu án tákns frá GitHub og uppsetja hana yfir þessa. Reikningar og stillingar þínar varðveitast.\n\nEftir það skal opna MicroG RE frá upplýsingarsíðu appsins í stillingum tækisins.</string>
+    <string name="hide_launcher_icon_switch_action">Sækja og uppsetja</string>
     <string name="hide_launcher_icon_updating_title">Bíddu aðeins meðan forritið er uppfært</string>
     <string name="pref_language_title">Language</string>
     <string name="pref_language_system_default">System default</string>
     <string name="pref_github_summary">Gagnagrunnur kóði</string>
     <string name="pref_update_title">Leita að uppfærslum</string>
     <string name="pref_update_summary">Leitaðu á GitHub að nýrri útgáfu.</string>
+    <string name="pref_app_settings_title">Stillingar appsins</string>
+    <string name="pref_app_settings_summary">Tungumál, útlitsstillingar, tákn rásarinnar og uppfærslur</string>
+    <string name="prefcat_app_settings_general">Almennt</string>
+    <string name="prefcat_app_settings_updates">Uppfærslur</string>
+    <string name="pref_pure_black_title">Hreinn svartur</string>
+    <string name="pref_pure_black_summary">Notar sanna svarta bakgrunna í dimmum ham</string>
+    <!-- Contributors and supporters sheets (opened from About), as in Morphe Manager -->
+    <string name="people_all_time">Allan tíma</string>
+    <string name="people_6_months">6 mánuðir</string>
+    <string name="people_3_months">3 mánuðir</string>
+    <string name="people_period">Tímabil</string>
+    <string name="people_supporters_description">Stuðningsmenn á Open Collective</string>
+    <string name="people_become_supporter">Verðu stuðningsmaður</string>
+    <string name="people_more">Og %s fleiri</string>
+    <string name="people_unavailable">Gat ekki hlaðið listanum</string>
+    <string name="people_prior_development">Fyrri þróun</string>
     <string name="update_include_prerelease">Taka með þróunarútgáfur</string>
     <string name="update_available_title">Uppfærsla til staðar</string>
     <string name="update_available_prerelease_title">Uppfærsla til staðar (forútgáfa)</string>
@@ -195,6 +215,15 @@ Vinsamlegast stilltu lykilorð, PIN eða mynsturlás á skjánum."</string>
     <string name="update_now">Uppfæra</string>
     <string name="update_whats_new">Hvað er nýtt</string>
     <string name="update_ignore">Hunsa</string>
+    <string name="update_later">Síðar</string>
+    <string name="update_prerelease_badge">Fyrirboðun</string>
+    <string name="update_installed_label">Uppsett</string>
+    <string name="update_new_label">Nýtt</string>
+    <string name="update_download_size">Hlaðunstærð: %s</string>
+    <string name="update_download_connecting">Tenging...</string>
+    <string name="update_download_progress">%1$s af %2$s</string>
+    <string name="update_download_speed">%s/s</string>
+    <string name="update_download_speed_eta">%1$s/s · %2$s</string>
     <string name="update_downloading_title">Sæki uppfærslu…</string>
     <string name="update_download_failed">Niðurhal mistókst. Athugaðu tenginguna og reyndu aftur.</string>
     <string name="update_signature_mismatch">Ekki er hægt að uppfæra forritið, undirskriftir eru mismunandi.</string>
@@ -204,12 +233,13 @@ Vinsamlegast stilltu lykilorð, PIN eða mynsturlás á skjánum."</string>
     <string name="update_open_settings">Stillingar</string>
     <string name="update_check_failed">Ekki tókst að leita að uppfærslum. Athugaðu tenginguna og reyndu aftur.</string>
     <string name="update_up_to_date_title">Þú ert uppfærð(ur)</string>
-    <string name="update_up_to_date_message">MicroG-RE v%s er nýjasta útgáfan.</string>
+    <string name="update_up_to_date_message">MicroG RE v%s er nýjasta útgáfan.</string>
+    <string name="about_update_available">Uppfærsla tiltæk: %s</string>
     <string name="update_notification_title">Uppfærsla til staðar</string>
     <string name="update_notification_text">Ný útgáfa v%s er til staðar, pikkaðu til að uppfæra</string>
     <string name="update_notification_channel">Uppfærslur</string>
     <string name="update_notification_permission_title">Tilkynningar</string>
-    <string name="update_notification_permission_message">Til að láta þig vita þegar ný uppfærsla er tiltæk, þarf MicroG-RE leyfi til að senda tilkynningar. Leyfðu tilkynningar svo uppfærsluviðvaranir geti náð til þín.</string>
+    <string name="update_notification_permission_message">Til þess að láta þig vita þegar ný uppfærsla er til staðar þarf MicroG RE leyfi til að senda tilkynningar. Vinsamlegast leyfðu tilkynningar svo uppfærðu-viðvörunir komist til þín.</string>
     <string name="update_notification_permission_allow">Leyfa</string>
     <string name="update_notification_permission_not_now">Ekki núna</string>
     <string name="update_notification_permission_open_settings">Opna stillingar</string>
@@ -482,11 +512,14 @@ Sum forrit geta ekki skráð sig á nýtt eftir þennan aðgerð. Þú gætir þ
     <string name="self_check_action_download_morphe">Niðurhala Morphe</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
     <string name="abi_mismatch_title">Rangt arkitektúr-afbrigði sett upp</string>
-    <string name="abi_mismatch_message">"Þessi MicroG-RE útgáfa inniheldur aðeins 64-bita (arm64) bókasöfn, en þetta tæki er með 32-bita notandasvæði.
+    <string name="abi_mismatch_message">"Þessi MicroG RE útgáfa inniheldur aðeins 64-bit (arm64) bókasafna, en þetta tæki keyrir 32-bit notendahlið.
 
-Eiginleikar sem þurfa Conscrypt (innskráning á reikning, streymi, BotGuard, Spoofun myndbandsstrauma, SponsorBlock, Return YouTube Dislike, o.s.frv.) munu ekki virka rétt og geta valdið spilunarvandamálum eða \"Unable to find a default SSL provider\".
+Eiginleikar sem þurfa Conscrypt (innskráning á reikning, streyming, BotGuard, herma eftir myndstreymingu, SponsorBlock, Return YouTube Dislike o.fl.) munu ekki virka rétt og geta valdið spilunarvandamálum eða \"Unable to find a default SSL provider\".
 
-Settu upp ARMv7 eða Universal APK í staðinn."</string>
+Uppsetjið ARMv7 eða Universal APK í staðinn."</string>
     <string name="abi_mismatch_download_armv7">Sækja ARMv7 APK</string>
     <string name="abi_mismatch_downloading_title">Sæki rétta afbrigðið…</string>
+    <!-- Toast shown after a crash log file is written -->
+    <string name="crash_log_saved_documents">Hlaðningsskrá MicroG var vist í skjöl notanda: %s</string>
+    <string name="crash_log_saved">Hlaðningsskrá MicroG var vist: %s</string>
 </resources>

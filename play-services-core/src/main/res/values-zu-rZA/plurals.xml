@@ -27,4 +27,17 @@
         <item quantity="one">Cela imvume eshayekile</item>
         <item quantity="other">Cela imvume eshayekile</item>
     </plurals>
+    <plurals name="update_download_seconds_left">
+        <item quantity="one">sekondi eyodwa esele %d</item>
+        <item quantity="other">izikondi %d ezisele</item>
+    </plurals>
+    <plurals name="update_download_minutes_left">
+        <item quantity="one">iminithi eyodwa esele %d</item>
+        <item quantity="other">imizuzu %d esele</item>
+    </plurals>
+    <!-- Under the title of the contributors sheet: how many are listed for the period picked. -->
+    <plurals name="people_contributor_count">
+        <item quantity="one">umsebenzisi %s</item>
+        <item quantity="other">abasebenzisi %s</item>
+    </plurals>
 </resources>

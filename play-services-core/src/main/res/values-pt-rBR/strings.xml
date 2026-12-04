@@ -182,12 +182,32 @@ Configure uma senha, PIN ou padrão de bloqueio de tela."</string>
     <string name="pref_about_title">Sobre o MicroG RE</string>
     <string name="pref_hide_launcher_icon">Ocultar ícone do launcher</string>
     <string name="hide_launcher_icon_dialog_message">Se ativado, MicroG será ocultado no seu launcher de aplicativos. MicroG pode ser aberto a partir das informações do aplicativo encontradas na lista de aplicativos do sistema do seu dispositivo.</string>
+    <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
+    <string name="hide_launcher_icon_switch_title">Mudar para a versão sem ícone? </string>
+    <string name="hide_launcher_icon_switch_message">Esta versão não pode ocultar o ícone. Para isso, o MicroG RE irá baixar a versão sem ícone do GitHub e instalar em cima desta. Suas contas e configurações serão mantidas. \n\nDepois, abra o MicroG RE da opção Informações do Aplicativo das opções do seu dispositivo. </string>
+    <string name="hide_launcher_icon_switch_action">Baixar e instalar</string>
     <string name="hide_launcher_icon_updating_title">Por favor, aguarde enquanto o aplicativo é atualizado.</string>
     <string name="pref_language_title">Idioma</string>
     <string name="pref_language_system_default">Padrão do sistema</string>
     <string name="pref_github_summary">Repositório com o código-fonte</string>
     <string name="pref_update_title">Verificar atualizações</string>
     <string name="pref_update_summary">Verificar no GitHub se há uma versão mais recente.</string>
+    <string name="pref_app_settings_title">Configurações do aplicativo</string>
+    <string name="pref_app_settings_summary">Idioma, aparência, ícone do iniciador e atualizações</string>
+    <string name="prefcat_app_settings_general">Gerais</string>
+    <string name="prefcat_app_settings_updates">Atualizações</string>
+    <string name="pref_pure_black_title">Preto puro</string>
+    <string name="pref_pure_black_summary">Usar fundo preto puro no modo escuro</string>
+    <!-- Contributors and supporters sheets (opened from About), as in Morphe Manager -->
+    <string name="people_all_time">Todos os tempos</string>
+    <string name="people_6_months">6 meses</string>
+    <string name="people_3_months">3 meses</string>
+    <string name="people_period">Período</string>
+    <string name="people_supporters_description">Apoiadores no Open Collective</string>
+    <string name="people_become_supporter">Torne-se um apoiador</string>
+    <string name="people_more">E mais %s</string>
+    <string name="people_unavailable">Não foi possível carregar a lista</string>
+    <string name="people_prior_development">Desenvolvimento posterior</string>
     <string name="update_include_prerelease">Incluir builds de desenvolvimento</string>
     <string name="update_available_title">Atualização disponível</string>
     <string name="update_available_prerelease_title">Atualização disponível (pré-lançamento)</string>
@@ -195,6 +215,15 @@ Configure uma senha, PIN ou padrão de bloqueio de tela."</string>
     <string name="update_now">Atualizar</string>
     <string name="update_whats_new">O que há de novo</string>
     <string name="update_ignore">Ignorar</string>
+    <string name="update_later">Depois</string>
+    <string name="update_prerelease_badge">Pré-lançamento</string>
+    <string name="update_installed_label">Instalado</string>
+    <string name="update_new_label">Novo</string>
+    <string name="update_download_size">Tamanho do download: %s</string>
+    <string name="update_download_connecting">Conectando…</string>
+    <string name="update_download_progress">%1$s de %2$s</string>
+    <string name="update_download_speed">%s/s</string>
+    <string name="update_download_speed_eta">%1$s/s · %2$s</string>
     <string name="update_downloading_title">Baixando atualização…</string>
     <string name="update_download_failed">Falha no download. Verifique sua conexão e tente novamente.</string>
     <string name="update_signature_mismatch">O aplicativo não pode ser atualizado, as assinaturas são diferentes.</string>
@@ -204,12 +233,13 @@ Configure uma senha, PIN ou padrão de bloqueio de tela."</string>
     <string name="update_open_settings">Configurações</string>
     <string name="update_check_failed">Não foi possível verificar atualizações. Verifique sua conexão e tente novamente.</string>
     <string name="update_up_to_date_title">Você está atualizado</string>
-    <string name="update_up_to_date_message">MicroG-RE v%s é a versão mais recente.</string>
+    <string name="update_up_to_date_message">MicroG RE v%s é a última versão.</string>
+    <string name="about_update_available">Atualização disponível: %s</string>
     <string name="update_notification_title">Atualização disponível</string>
     <string name="update_notification_text">Nova versão v%s está disponível. Toque para atualizar.</string>
     <string name="update_notification_channel">Atualizações</string>
     <string name="update_notification_permission_title">Notificações</string>
-    <string name="update_notification_permission_message">Para avisar você quando uma nova atualização estiver disponível, o MicroG-RE precisa de permissão para enviar notificações. Por favor, permita as notificações para que os alertas de atualização cheguem até você.</string>
+    <string name="update_notification_permission_message">Para saber quando há uma nova atualização disponível, o MicroG RE precisa de permissão para enviar notificações. Por favor, ative notificações para que o alerta de atualização chegue até você. </string>
     <string name="update_notification_permission_allow">Permitir</string>
     <string name="update_notification_permission_not_now">Agora não</string>
     <string name="update_notification_permission_open_settings">Abrir configurações</string>
@@ -478,10 +508,10 @@ As pessoas com quem você compartilha continuarão vendo sua última localizaç�
     <string name="pref_passkey_manager_transport_bluetooth">Bluetooth</string>
     <string name="pref_passkey_manager_transport_hybrid">Híbrido</string>
     <string name="pref_passkey_manager_credential_id_format_internal">ID: %1$s</string>
-    <string name="self_check_cat_patched_apps">Aplicativos patcheados</string>
-    <string name="self_check_source_morphe">Patches do Morphe</string>
-    <string name="self_check_source_alternative">patches alternativos</string>
-    <string name="self_check_resolution_patched_app_installed">Aplicativos que usam %1$s não foram encontrados. Por favor, aplique o patch e instale o aplicativo modificado</string>
+    <string name="self_check_cat_patched_apps">Aplicativos modificados</string>
+    <string name="self_check_source_morphe">Modificações do Morphe</string>
+    <string name="self_check_source_alternative">modificações alternativas</string>
+    <string name="self_check_resolution_patched_app_installed">Aplicativos que usam %1$s não foram encontrados. Por favor, aplique a modificação e instale o aplicativo modificado</string>
     <string name="self_check_name_notifications">Notificações permitidas</string>
     <string name="self_check_resolution_notifications">Toque aqui para abrir as configurações de notificações. As notificações são usadas para manter o GcmService em execução em segundo plano quando a otimização da bateria estiver ativada ou em outras condições</string>
     <string name="self_check_name_oem_restriction">Restrições de processo em segundo plano</string>
@@ -498,4 +528,7 @@ Recursos que dependem do Conscrypt (login de conta, streaming, BotGuard, spoofin
 Em vez disso, instale o APK ARMv7 ou o Universal."</string>
     <string name="abi_mismatch_download_armv7">Baixar APK ARMv7</string>
     <string name="abi_mismatch_downloading_title">Baixando a variante correta…</string>
+    <!-- Toast shown after a crash log file is written -->
+    <string name="crash_log_saved_documents">Log de erro do MicroG salvo nos documentos do usuário: %s</string>
+    <string name="crash_log_saved">Log de erro do MicroG salvo: %s</string>
 </resources>

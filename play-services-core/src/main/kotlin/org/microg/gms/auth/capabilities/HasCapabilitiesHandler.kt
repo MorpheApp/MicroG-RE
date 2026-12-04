@@ -50,18 +50,20 @@ class HasCapabilitiesHandler(private val context: Context) {
 
         // 3) Force a sync if the cache is empty.
         if (!state.isValidCache) {
-            // A sync can only succeed with a Google-issued app identity, so this lookup never
-            // completes for a renamed build. Reporting "not in cache" then makes client apps treat
-            // a usable account as unusable, which is worse than the answer they got before this
-            // check existed: when the state is unknown, allow and say so in the log.
-            if (!syncOnce(account)) {
-                Log.w(TAG, "handle: no account state for $account, allowing $unresolved")
-                return HasCapabilitiesResult.ALLOWED
-            }
-            state = CapabilityStore.read(am, account)
+            if (syncOnce(account)) state = CapabilityStore.read(am, account)
             if (!state.isValidCache) {
-                Log.w(TAG, "handle: account state still unknown for $account, allowing $unresolved")
-                return HasCapabilitiesResult.ALLOWED
+                // RE changes start
+                // Chrome asks whether a restriction applies. An allowed result asserts parental
+                // controls are active. Preserve unknown here and keep the existing fallback for
+                // other requests, including YouTube's service eligibility checks.
+                val result = if (CHROME_PARENTAL_CONTROLS in unresolved) {
+                    HasCapabilitiesResult.UNKNOWN
+                } else {
+                    HasCapabilitiesResult.ALLOWED
+                }
+                Log.w(TAG, "handle: no account state, returning fallback result $result")
+                return result
+                // RE changes end
             }
         }
 
@@ -125,6 +127,7 @@ class HasCapabilitiesHandler(private val context: Context) {
 
     companion object {
         private const val TAG = "HasCapabilitiesHandler"
+        private const val CHROME_PARENTAL_CONTROLS = "accountcapabilities/guydolldmfya"
 
         /**
          * Time window after a successful sync during which duplicate

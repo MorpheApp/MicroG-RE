@@ -32,4 +32,14 @@
     <string name="about_root_libraries">Περιλαμβανόμενες βιβλιοθήκες</string>
     <!--Settings About-->
     <string name="about_morphe_description">Το Morphe είναι ένα πρότζεκτ ανοιχτού κώδικα σχεδιασμένο να τροποποιεί εφαρμογές Android μέσω patches</string>
+    <string name="about_morphe_links">Επίσημοι σύνδεσμοι</string>
+    <string name="about_morphe_donate">Δωρεά</string>
+    <string name="about_morphe_website">Ιστότοπος</string>
+    <string name="about_morphe_translations">Μεταφράσεις</string>
+    <string name="about_morphe_supporters">Υποστηρικτές</string>
+    <string name="about_morphe_contributors">Συνεισφέροντες</string>
+    <string name="about_morphe_version">Έκδοση</string>
+    <string name="about_morphe_prerelease">Πρώιμη έκδοση</string>
+    <string name="about_morphe_up_to_date">Ενημερωμένο</string>
+    <string name="about_morphe_close">Κλείσιμο</string>
 </resources>

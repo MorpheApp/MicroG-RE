@@ -27,4 +27,17 @@
         <item quantity="one">Дутуу зөвшөөрлийг хүсэх</item>
         <item quantity="other">Дутуу зөвшөөрлүүдийг хүсэх</item>
     </plurals>
+    <plurals name="update_download_seconds_left">
+        <item quantity="one">%d секунд үлдлээ</item>
+        <item quantity="other">%d секунд үлдлээ</item>
+    </plurals>
+    <plurals name="update_download_minutes_left">
+        <item quantity="one">%d минут үлдлээ</item>
+        <item quantity="other">%d минут үлдлээ</item>
+    </plurals>
+    <!-- Under the title of the contributors sheet: how many are listed for the period picked. -->
+    <plurals name="people_contributor_count">
+        <item quantity="one">%s хэрэглэгч</item>
+        <item quantity="other">%s хэрэглэгч</item>
+    </plurals>
 </resources>

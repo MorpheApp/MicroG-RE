@@ -29,4 +29,14 @@
     <string name="about_root_summary">सारांश</string>
     <string name="about_root_version">आवृत्ती v0.1.0</string>
     <!--Settings About-->
+    <string name="about_morphe_links">अधिकृत लिंक्स</string>
+    <string name="about_morphe_donate">देणगी द्या</string>
+    <string name="about_morphe_website">वेबसाइट</string>
+    <string name="about_morphe_translations">भाषांतरे</string>
+    <string name="about_morphe_supporters">समर्थक</string>
+    <string name="about_morphe_contributors">योगदानकर्ते</string>
+    <string name="about_morphe_version">वर्जन</string>
+    <string name="about_morphe_prerelease">प्री-रिलीझ</string>
+    <string name="about_morphe_up_to_date">अप-टू-डेट</string>
+    <string name="about_morphe_close">बंद करा</string>
 </resources>

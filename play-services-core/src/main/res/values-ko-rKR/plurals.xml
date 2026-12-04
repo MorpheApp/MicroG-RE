@@ -24,4 +24,14 @@
     <plurals name="cond_perm_action">
         <item quantity="other">누락된 권한 요청</item>
     </plurals>
+    <plurals name="update_download_seconds_left">
+        <item quantity="other">%d 초 남음</item>
+    </plurals>
+    <plurals name="update_download_minutes_left">
+        <item quantity="other">%d 분 남음</item>
+    </plurals>
+    <!-- Under the title of the contributors sheet: how many are listed for the period picked. -->
+    <plurals name="people_contributor_count">
+        <item quantity="other">%s 명의 사용자</item>
+    </plurals>
 </resources>

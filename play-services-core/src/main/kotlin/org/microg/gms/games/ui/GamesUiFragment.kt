@@ -24,7 +24,7 @@ import android.widget.ImageView
 import android.widget.RelativeLayout
 import android.widget.TextView
 import android.widget.Toast
-import androidx.appcompat.app.AlertDialog
+import androidx.core.os.BundleCompat
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -72,6 +72,7 @@ import org.microg.gms.games.snapshot.SnapshotsAdapter
 import org.microg.gms.games.snapshot.SnapshotsDataClient
 import org.microg.gms.people.PeopleManager
 import org.microg.gms.profile.ProfileManager
+import org.microg.gms.ui.buildAlertDialog
 
 class GamesUiFragment : BottomSheetDialogFragment() {
 
@@ -115,20 +116,10 @@ class GamesUiFragment : BottomSheetDialogFragment() {
         Log.d(TAG, "onCreate start")
         kotlin.runCatching {
             clientPackageName = arguments?.getString(KEY_PACKAGE_NAME)!!
-            callerIntent = arguments?.getParcelable(KEY_CALLER_INTENT)!!
+            callerIntent = BundleCompat.getParcelable(requireArguments(), KEY_CALLER_INTENT, Intent::class.java)!!
             account = AccountManager.get(context).accounts.filter {
                 it.type == AuthConstants.DEFAULT_ACCOUNT_TYPE && Integer.toHexString(it.name.hashCode()) == arguments?.getString(KEY_ACCOUNT_KEY)
             }.getOrNull(0)
-        }.onFailure {
-            activity?.finish()
-        }
-    }
-
-    override fun onActivityCreated(savedInstanceState: Bundle?) {
-        super.onActivityCreated(savedInstanceState)
-        Log.d(TAG, "onActivityCreated start ")
-        kotlin.runCatching {
-            loadData(requireContext())
         }.onFailure {
             activity?.finish()
         }
@@ -171,6 +162,11 @@ class GamesUiFragment : BottomSheetDialogFragment() {
         playerLogo = view.findViewById(R.id.games_ui_player_logo)
         errorView = view.findViewById(R.id.games_ui_error_tips)
         contentVb = view.findViewById(R.id.games_ui_achievements_vb)
+        kotlin.runCatching {
+            loadData(requireContext())
+        }.onFailure {
+            activity?.finish()
+        }
     }
 
     override fun onDismiss(dialog: DialogInterface) {
@@ -236,7 +232,7 @@ class GamesUiFragment : BottomSheetDialogFragment() {
         refreshBtn?.setOnClickListener {
             errorView?.visibility = View.GONE
             loadingView?.visibility = View.VISIBLE
-            lifecycleScope.launchWhenCreated {
+            lifecycleScope.launch {
                 val snapshots = withContext(Dispatchers.IO) {
                     SnapshotsDataClient.get(context).loadSnapshotData(oauthToken)
                 }
@@ -286,14 +282,14 @@ class GamesUiFragment : BottomSheetDialogFragment() {
                     activity?.setResult(RESULT_OK, intent)
                     activity?.finish()
                 } else {
-                    AlertDialog.Builder(context).apply {
+                    context.buildAlertDialog().apply {
                         setTitle(getString(R.string.games_delete_snapshot_dialog_title))
                         setMessage(getString(R.string.games_delete_snapshot_dialog_message))
                     }.setNegativeButton(getString(R.string.games_delete_snapshot_dialog_cancel)) { dialog, _ ->
                         dialog.dismiss()
                     }.setPositiveButton(getString(R.string.games_delete_snapshot_dialog_ok)) { dialog, _ ->
                         dialog.dismiss()
-                        lifecycleScope.launchWhenCreated {
+                        lifecycleScope.launch {
                             val snapshotData = SnapshotsDataClient.get(context).deleteSnapshotData(oauthToken, snapshot)
                             if (snapshotData != null) {
                                 refreshBtn?.performClick()

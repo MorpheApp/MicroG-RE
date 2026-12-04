@@ -32,4 +32,14 @@
     <string name="about_root_libraries">Sisaldatud raamatukoodid</string>
     <!--Settings About-->
     <string name="about_morphe_description">Morphe on avatud lähtekoodiga projekt, mis on loodud Androidi rakenduste muutmiseks patchide abil</string>
+    <string name="about_morphe_links">Ametlikud lingid</string>
+    <string name="about_morphe_donate">Annetage</string>
+    <string name="about_morphe_website">Veebileht</string>
+    <string name="about_morphe_translations">Tõlked</string>
+    <string name="about_morphe_supporters">Toetajad</string>
+    <string name="about_morphe_contributors">Kaastöötajad</string>
+    <string name="about_morphe_version">Versioon</string>
+    <string name="about_morphe_prerelease">Eelversioon</string>
+    <string name="about_morphe_up_to_date">Ajakohane</string>
+    <string name="about_morphe_close">Sulge</string>
 </resources>

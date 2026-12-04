@@ -32,4 +32,14 @@
     <string name="about_root_libraries">کتابخانه‌های شامل شده</string>
     <!--Settings About-->
     <string name="about_morphe_description">Morphe یک پروژه متن‌باز است که برای تغییر برنامه‌های اندروید از طریق پچ‌ها طراحی شده است</string>
+    <string name="about_morphe_links">پیوندهای رسمی</string>
+    <string name="about_morphe_donate">کمک مالی</string>
+    <string name="about_morphe_website">وب‌سایت</string>
+    <string name="about_morphe_translations">ترجمه‌ها</string>
+    <string name="about_morphe_supporters">حامیان</string>
+    <string name="about_morphe_contributors">مشارکت‌کنندگان</string>
+    <string name="about_morphe_version">نسخه</string>
+    <string name="about_morphe_prerelease">نسخه پیش‌انتشار</string>
+    <string name="about_morphe_up_to_date">به‌روز است</string>
+    <string name="about_morphe_close">بستن</string>
 </resources>

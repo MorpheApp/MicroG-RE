@@ -111,15 +111,47 @@ Iltimos, parol, PIN-kod yoki grafik qulfni sozlang."</string>
     <string name="pref_add_account_summary">Google hisobini qo\'shing</string>
     <string name="pref_gcm_enable_mcs_summary">Cloud Messaging ko\'plab uchinchi tomon ilovalari tomonidan foydalaniladigan push-bildirishnomalar provayderidir. Undan foydalanish uchun qurilma ro\'yxatdan o\'tishini yoqishingiz kerak.</string>
     <string name="pref_hide_launcher_icon">Ishga tushirgichda ikonkani yashirish</string>
+    <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
+    <string name="hide_launcher_icon_switch_title">Belgisiz versiyaga o\'tishni xohlaysizmi?</string>
+    <string name="hide_launcher_icon_switch_message">Ushbu versiya o\'z belgisini yashira olmaydi. Uni yashirish uchun MicroG RE GitHub\'dan belgisiz versiyani yuklab oladi va uni ustidan o\'rnatadi. Hisobingiz va sozlamalaringiz saqlanib qoladi.\n\nShundan so\'ng, qurilma sozlamalaridagi Ilova haqida sahifasidan MicroG RE\'ni oching.</string>
+    <string name="hide_launcher_icon_switch_action">Yuklab olish va o\'rnatish</string>
     <string name="pref_language_title">Til</string>
     <string name="pref_language_system_default">Tizim standarti</string>
     <string name="pref_update_title">Yangilanishlarni tekshirish</string>
     <string name="pref_update_summary">Yangi versiya bor-yo\'qligini GitHub\'dan tekshiring.</string>
+    <string name="pref_app_settings_title">Ilova sozlamalari</string>
+    <string name="pref_app_settings_summary">Til, ko\'rinish, ishga tushuruvchi belgisi va yangilanishlar</string>
+    <string name="prefcat_app_settings_general">Umumiy</string>
+    <string name="prefcat_app_settings_updates">Yangilanishlar</string>
+    <string name="pref_pure_black_title">To\'liq qora</string>
+    <string name="pref_pure_black_summary">Tungi rejimda haqiqiy qora fonlardan foydalanadi</string>
+    <!-- Contributors and supporters sheets (opened from About), as in Morphe Manager -->
+    <string name="people_all_time">Barcha vaqtlar uchun</string>
+    <string name="people_6_months">6 oy</string>
+    <string name="people_3_months">3 oy</string>
+    <string name="people_period">Davr</string>
+    <string name="people_supporters_description">Open Collective platformasidagi homiylar</string>
+    <string name="people_become_supporter">Homiylik qilishni boshlang</string>
+    <string name="people_more">Va yana %s kishi</string>
+    <string name="people_unavailable">Ro‘yxatni yuklab bo‘lmadi</string>
+    <string name="people_prior_development">Avvalgi ishlanmalar</string>
     <string name="update_available_title">Yangilanish mavjud</string>
     <string name="update_available_prerelease_title">Yangilanish mavjud (pre-release)</string>
     <string name="update_now">Yangilash</string>
     <string name="update_whats_new">Yangiliklar</string>
+    <string name="update_later">Keyinroq</string>
+    <string name="update_prerelease_badge">Pre-reliz</string>
+    <string name="update_installed_label">O‘rnatilgan</string>
+    <string name="update_new_label">Yangi</string>
+    <string name="update_download_size">Yuklab olish hajmi: %s</string>
+    <string name="update_download_connecting">Ulanmoqda…</string>
+    <string name="update_download_progress">%2$s dan %1$s</string>
+    <string name="update_download_speed">%s/s</string>
+    <string name="update_download_speed_eta">%1$s/s · %2$s</string>
     <string name="update_failed_title">Yangilanishda xatolik</string>
+    <string name="update_up_to_date_message">MicroG RE v%s eng so\'nggi versiyadir.</string>
+    <string name="about_update_available">Yangilanish mavjud: %s</string>
+    <string name="update_notification_permission_message">Yangi yangilanish mavjud bo\'lganda sizga xabar berish uchun MicroG RE\'ga bildirishnomalar yuborish ruxsati kerak. Yangilanish haqidagi ogohlantirishlar sizga yetib borishi uchun, iltimos, bildirishnomalarga ruxsat bering.</string>
     <string name="gcm_last_message_at">Oxirgi xabar: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>
     <string name="gcm_registered_since">Ro\'yxatdan o\'tgan: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>
     <string name="gcm_unregister_confirm_title">Ro\'yxatdan o\'chirilsinmi: <xliff:g example="F-Droid">%1$s</xliff:g>?</string>
@@ -351,4 +383,12 @@ Siz bilan almashayotgan odamlar sizning oxirgi joylashuvingizni ko\'rishda davom
     <string name="pref_passkey_manager_credential_id_format_internal">ID: %1$s</string>
     <string name="self_check_resolution_oem_restriction">Sizning tizimingiz fon jarayonlarini cheklashi mumkin. Bu yerga bosing va Don\'t Kill My App! saytini oching hamda bu cheklovlarni qanday o\'chirishni o\'rganing.</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
+    <string name="abi_mismatch_message">"Ushbu MicroG RE versiyasi faqat 64-bitli (arm64) kutubxonalarni o'z ichiga olgan, ammo ushbu qurilma 32-bitli foydalanuvchi fazosida ishlayapti.
+
+Conscrypt talab qiladigan funksiyalar (hisobga kirish, striming, BotGuard, video strimlarni spoof qilish, SponsorBlock, Return YouTube Dislike va h.k.) to'g'ri ishlamaydi va ijro etishda muammolar yoki \"Unable to find a default SSL provider\" xatolariga sabab bo'lishi mumkin.
+
+Buning o'rniga ARMv7 yoki Universal APK ni o'rnating."</string>
+    <!-- Toast shown after a crash log file is written -->
+    <string name="crash_log_saved_documents">MicroG xatolar jurnali foydalanuvchi hujjatlariga saqlandi: %s</string>
+    <string name="crash_log_saved">MicroG xatolar jurnali saqlandi: %s</string>
 </resources>

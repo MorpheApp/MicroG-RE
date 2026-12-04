@@ -122,11 +122,31 @@
     <string name="pref_gcm_enable_mcs_summary">Cloud Messaging — көптеген үшінші тарап қолданбалары қолданатын push-хабарламалар провайдері. Оны пайдалану үшін құрылғы тіркеуін қосуыңыз керек.</string>
     <string name="pref_hide_launcher_icon">Белгішені іске қосушыдан жасыру</string>
     <string name="hide_launcher_icon_dialog_message">Егер қосулы болса, MicroG қолданбалар іске қосушысында жасырылады. MicroG-ді құрылғының жүйелік қолданбалар тізіміндегі қолданба туралы ақпарат бөлімінен ашуға болады.</string>
+    <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
+    <string name="hide_launcher_icon_switch_title">Белгішесіз нұсқаға ауысу керек пе?</string>
+    <string name="hide_launcher_icon_switch_message">Бұл нұсқа белгішесін жасыра алмайды. Оны жасыру үшін MicroG RE GitHub-тан белгішесіз нұсқаны жүктеп, осы нұсқаның үстіне орнатады. Аккаунттарыңыз бен параметрлеріңіз сақталады.\n\nКейінірек MicroG RE қолданбасын құрылғы параметрлеріндегі «Қолданба туралы ақпарат» бетінен ашыңыз.</string>
+    <string name="hide_launcher_icon_switch_action">Жүктеу және орнату</string>
     <string name="hide_launcher_icon_updating_title">Қолданба жаңартылғанша күтіңіз</string>
     <string name="pref_language_title">Тіл</string>
     <string name="pref_language_system_default">Жүйе бойынша әдепкі</string>
     <string name="pref_update_title">Жаңартуларды тексеру</string>
     <string name="pref_update_summary">Жаңа нұсқаны GitHub-тан тексеріңіз.</string>
+    <string name="pref_app_settings_title">Қолданба параметрлері</string>
+    <string name="pref_app_settings_summary">Тіл, сыртқы түрі, лаунчер белгішесі және жаңартулар</string>
+    <string name="prefcat_app_settings_general">Жалпы</string>
+    <string name="prefcat_app_settings_updates">Жаңартулар</string>
+    <string name="pref_pure_black_title">Таза қара</string>
+    <string name="pref_pure_black_summary">Қараңғы режимде нағыз қара фондарды қолданады</string>
+    <!-- Contributors and supporters sheets (opened from About), as in Morphe Manager -->
+    <string name="people_all_time">Барлық уақыт</string>
+    <string name="people_6_months">6 ай</string>
+    <string name="people_3_months">3 ай</string>
+    <string name="people_period">Кезең</string>
+    <string name="people_supporters_description">Open Collective-тегі қолдаушылар</string>
+    <string name="people_become_supporter">Қолдаушы болу</string>
+    <string name="people_more">Және тағы %s</string>
+    <string name="people_unavailable">Тізімді жүктеу мүмкін болмады</string>
+    <string name="people_prior_development">Алдыңғы әзірлеу</string>
     <string name="update_include_prerelease">Әзірлеуші нұсқаларын қосу</string>
     <string name="update_available_title">Жаңарту қолжетімді</string>
     <string name="update_available_prerelease_title">Жаңарту қолжетімді (алдын ала шығарылым)</string>
@@ -134,6 +154,15 @@
     <string name="update_now">Жаңарту</string>
     <string name="update_whats_new">Жаңалықтар</string>
     <string name="update_ignore">Елемеу</string>
+    <string name="update_later">Кейінірек</string>
+    <string name="update_prerelease_badge">Релиз алдындағы нұсқа</string>
+    <string name="update_installed_label">Орнатылды</string>
+    <string name="update_new_label">Жаңалық</string>
+    <string name="update_download_size">Жүктеу көлемі: %s</string>
+    <string name="update_download_connecting">Қосылуда…</string>
+    <string name="update_download_progress">%2$s-тің %1$s бөлігі</string>
+    <string name="update_download_speed">%s/с</string>
+    <string name="update_download_speed_eta">%1$s/с · %2$s</string>
     <string name="update_downloading_title">Жаңарту жүктелуде…</string>
     <string name="update_download_failed">Жүктеу сәтсіз аяқталды. Байланысты тексеріп, қайта көріңіз.</string>
     <string name="update_signature_mismatch">Қолданбаны жаңарту мүмкін емес, қолтаңбалар әртүрлі.</string>
@@ -143,12 +172,13 @@
     <string name="update_open_settings">Параметрлер</string>
     <string name="update_check_failed">Жаңартуларды тексеру мүмкін болмады. Байланысты тексеріп, қайта көріңіз.</string>
     <string name="update_up_to_date_title">Сізде соңғы нұсқа орнатылған</string>
-    <string name="update_up_to_date_message">MicroG-RE v%s — ең соңғы нұсқа.</string>
+    <string name="update_up_to_date_message">MicroG RE v%s — ең соңғы нұсқа.</string>
+    <string name="about_update_available">Жаңарту қолжетімді: %s</string>
     <string name="update_notification_title">Жаңарту қолжетімді</string>
     <string name="update_notification_text">Жаңа v%s нұсқасы қолжетімді, жаңарту үшін басыңыз</string>
     <string name="update_notification_channel">Жаңартулар</string>
     <string name="update_notification_permission_title">Хабарландырулар</string>
-    <string name="update_notification_permission_message">Жаңа жаңарту қолжетімді болғанда сізге хабарлау үшін MicroG-RE-ге хабарландырулар жіберуге рұқсат қажет. Жаңарту туралы ескертулерді алу үшін хабарландыруларға рұқсат етіңіз.</string>
+    <string name="update_notification_permission_message">Жаңа жаңарту қолжетімді болғанда сізге хабарлау үшін MicroG RE-ге хабарламалар жіберу рұқсаты қажет. Жаңарту туралы ескертулерді алу үшін хабарламаларға рұқсат беріңіз.</string>
     <string name="update_notification_permission_allow">Рұқсат беру</string>
     <string name="update_notification_permission_not_now">Қазір емес</string>
     <string name="update_notification_permission_open_settings">Баптауларды ашу</string>
@@ -332,11 +362,14 @@
     <string name="morphe_sign_in_with_google_microg_label">MicroG RE арқылы Google-мен кіру</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
     <string name="abi_mismatch_title">Қате архитектура нұсқасы орнатылған</string>
-    <string name="abi_mismatch_message">"Бұл MicroG-RE нұсқасы тек 64 биттік (arm64) кітапханаларды ғана қамтиды, бірақ бұл құрылғыда 32 биттік пайдаланушы кеңістігі жұмыс істеп тұр.
+    <string name="abi_mismatch_message">"Бұл MicroG RE нұсқасында тек 64-биттік (arm64) кітапханалар бар, бірақ бұл құрылғыда 32-биттік пайдаланушы кеңістігі жұмыс істеп тұр.
 
-Conscrypt қажет ететін функциялар (аккаунтқа кіру, стриминг, BotGuard, бейне ағындарын имитациялау, SponsorBlock, Return YouTube Dislike және т.б.) дұрыс жұмыс істемейді және ойнату мәселелеріне немесе \"Unable to find a default SSL provider\" қатесіне әкелуі мүмкін.
+Conscrypt қажет болатын функциялар (аккаунтқа кіру, стриминг, BotGuard, бейне ағындарын spoof жасау, SponsorBlock, Return YouTube Dislike және т.б.) дұрыс жұмыс істемейді және ойнату мәселелеріне немесе \"Unable to find a default SSL provider\" қатесіне әкелуі мүмкін.
 
 Оның орнына ARMv7 немесе Universal APK орнатыңыз."</string>
     <string name="abi_mismatch_download_armv7">ARMv7 APK жүктеу</string>
     <string name="abi_mismatch_downloading_title">Дұрыс нұсқа жүктелуде…</string>
+    <!-- Toast shown after a crash log file is written -->
+    <string name="crash_log_saved_documents">MicroG қателіктер журналы пайдаланушы құжаттарына сақталды: %s</string>
+    <string name="crash_log_saved">MicroG қателіктер журналы сақталды: %s</string>
 </resources>

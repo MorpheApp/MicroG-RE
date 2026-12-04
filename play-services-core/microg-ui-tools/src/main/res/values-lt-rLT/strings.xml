@@ -32,4 +32,14 @@
     <string name="about_root_libraries">Įtrauktos bibliotekos</string>
     <!--Settings About-->
     <string name="about_morphe_description">Morphe yra atviro kodo projektas, sukurtas modifikuoti Android programėles per pataisymus</string>
+    <string name="about_morphe_links">Oficialios nuorodos</string>
+    <string name="about_morphe_donate">Aukoti</string>
+    <string name="about_morphe_website">Svetainė</string>
+    <string name="about_morphe_translations">Vertimai</string>
+    <string name="about_morphe_supporters">Rėmėjai</string>
+    <string name="about_morphe_contributors">Prisidėjusiu</string>
+    <string name="about_morphe_version">Versija</string>
+    <string name="about_morphe_prerelease">Išankstinė versija</string>
+    <string name="about_morphe_up_to_date">Atnaujinta</string>
+    <string name="about_morphe_close">Užverti</string>
 </resources>

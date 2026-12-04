@@ -27,4 +27,17 @@
         <item quantity="one">Hiányzó engedély kérése</item>
         <item quantity="other">Hiányzó engedélyek kérése</item>
     </plurals>
+    <plurals name="update_download_seconds_left">
+        <item quantity="one">%d másodperc maradt</item>
+        <item quantity="other">%d másodperc maradt</item>
+    </plurals>
+    <plurals name="update_download_minutes_left">
+        <item quantity="one">%d perc maradt</item>
+        <item quantity="other">%d perc maradt</item>
+    </plurals>
+    <!-- Under the title of the contributors sheet: how many are listed for the period picked. -->
+    <plurals name="people_contributor_count">
+        <item quantity="one">%s felhasználó</item>
+        <item quantity="other">%s felhasználó</item>
+    </plurals>
 </resources>

@@ -7,6 +7,7 @@ package org.microg.gms.location.ui
 
 import android.os.Bundle
 import android.text.format.DateUtils
+import android.view.View
 import androidx.appcompat.content.res.AppCompatResources
 import androidx.core.os.bundleOf
 import androidx.lifecycle.lifecycleScope
@@ -15,14 +16,17 @@ import androidx.preference.Preference
 import androidx.preference.PreferenceCategory
 import androidx.preference.PreferenceFragmentCompat
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.microg.gms.location.manager.LocationAppsDatabase
 import org.microg.gms.ui.AppIconPreference
 import org.microg.gms.ui.getApplicationInfoIfExists
 import org.microg.gms.ui.navigate
 import org.microg.gms.location.core.R
+import java.util.concurrent.TimeUnit
 
 class LocationAllAppsFragment : PreferenceFragmentCompat() {
+    private var shownApps: List<String>? = null
     private lateinit var progress: Preference
     private lateinit var locationApps: PreferenceCategory
     private lateinit var database: LocationAppsDatabase
@@ -38,6 +42,16 @@ class LocationAllAppsFragment : PreferenceFragmentCompat() {
         locationApps = preferenceScreen.findPreference("prefcat_location_apps") ?: locationApps
     }
 
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        // Opens once its list is in: it used to open on a progress bar, with the list fading in
+        // once the page had settled. A slow read still lets it open in time, on the progress bar,
+        // and the list then takes its place at once, without its rows fading in.
+        listView.itemAnimator = null
+        postponeEnterTransition(MAX_ENTER_DELAY_MS, TimeUnit.MILLISECONDS)
+        updateContent()
+    }
+
     override fun onResume() {
         super.onResume()
         updateContent()
@@ -50,7 +64,8 @@ class LocationAllAppsFragment : PreferenceFragmentCompat() {
 
 
     private fun updateContent() {
-        lifecycleScope.launchWhenResumed {
+        // Not held to the resumed state: a page whose entrance waits for its list is not resumed
+        viewLifecycleOwner.lifecycleScope.launch {
             val context = requireContext()
             val apps = withContext(Dispatchers.IO) {
                 val res = database.listAppsByAccessTime().map { app ->
@@ -75,18 +90,26 @@ class LocationAllAppsFragment : PreferenceFragmentCompat() {
                 database.close()
                 res
             }
+            // Rebuilt only when it changed: rebuilt the same, the list still faded its rows out and in
+            val shown = apps.map { "${it.key} ${it.summary}" }
+            if (shown == shownApps) return@launch startEnter()
+            shownApps = shown
             locationApps.removeAll()
             locationApps.isVisible = true
 
-            val appList = apps
-
-            appList.forEachIndexed { index, pref ->
-                pref.layoutResource = chooseLayoutForPosition(index, appList.size)
+            apps.forEachIndexed { index, pref ->
+                pref.layoutResource = chooseLayoutForPosition(index, apps.size)
                 locationApps.addPreference(pref)
             }
 
             progress.isVisible = false
+            startEnter()
         }
+    }
+
+    /** Starts the entrance once the list has taken in the change, which it does a step later. */
+    private fun startEnter() {
+        listView.post { startPostponedEnterTransition() }
     }
 
     private fun chooseLayoutForPosition(index: Int, total: Int): Int {
@@ -104,5 +127,9 @@ class LocationAllAppsFragment : PreferenceFragmentCompat() {
                 else -> R.layout.preference_material_secondary_middle
             }
         }
+    }
+
+    private companion object {
+        const val MAX_ENTER_DELAY_MS = 400L
     }
 }

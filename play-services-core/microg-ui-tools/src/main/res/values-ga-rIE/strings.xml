@@ -32,4 +32,14 @@
     <string name="about_root_libraries">Leabharlanna san áireamh</string>
     <!--Settings About-->
     <string name="about_morphe_description">Is tionscadal foinse oscailte é Morphe atá deartha chun aipeanna Android a mhodhnú trí phaistí.</string>
+    <string name="about_morphe_links">Naisc oifigiúla</string>
+    <string name="about_morphe_donate">Tabhair Síntiús</string>
+    <string name="about_morphe_website">Suíomh Gréasáin</string>
+    <string name="about_morphe_translations">Aistriúcháin</string>
+    <string name="about_morphe_supporters">Tacadóirí</string>
+    <string name="about_morphe_contributors">Rannpháirtithe</string>
+    <string name="about_morphe_version">Leagan</string>
+    <string name="about_morphe_prerelease">Réamh-eisiúint</string>
+    <string name="about_morphe_up_to_date">Suas chun dáta</string>
+    <string name="about_morphe_close">Dún</string>
 </resources>

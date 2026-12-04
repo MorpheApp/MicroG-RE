@@ -30,4 +30,20 @@
         <item quantity="two">בקשה להרשאות חסרות</item>
         <item quantity="other">בקשה להרשאות חסרות</item>
     </plurals>
+    <plurals name="update_download_seconds_left">
+        <item quantity="one">נשארה %d שנייה אחת</item>
+        <item quantity="two">נשארו %d שניות</item>
+        <item quantity="other">נשארו %d שניות</item>
+    </plurals>
+    <plurals name="update_download_minutes_left">
+        <item quantity="one">נשארה %d דקה אחת</item>
+        <item quantity="two">נשארו %d דקות</item>
+        <item quantity="other">נשארו %d דקות</item>
+    </plurals>
+    <!-- Under the title of the contributors sheet: how many are listed for the period picked. -->
+    <plurals name="people_contributor_count">
+        <item quantity="one">%s משתמש</item>
+        <item quantity="two">%s משתמשים</item>
+        <item quantity="other">%s משתמשים</item>
+    </plurals>
 </resources>

@@ -134,11 +134,31 @@ Lūdzu, iestatiet paroles, PIN koda vai raksta bloķēšanu ekrānam."</string>
     <string name="pref_gcm_enable_mcs_summary">Cloud Messaging ir push paziņojumu pakalpojums, ko izmanto daudzas trešo pušu lietotnes. Lai to izmantotu, jums ir jāaktivizē ierīces reģistrācija.</string>
     <string name="pref_hide_launcher_icon">Slēpt ikonu palavā</string>
     <string name="hide_launcher_icon_dialog_message">Ja šī opcija ir iespējota, MicroG tiks slēpts jūsu lietotņu sarakstā. MicroG var atvērt no lietotnes informācijas, kas atrodas jūsu ierīces sistēmas lietotņu sarakstā.</string>
+    <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
+    <string name="hide_launcher_icon_switch_title">Pāriet uz versiju bez ikonas?</string>
+    <string name="hide_launcher_icon_switch_message">Šī versija nevar slēpt savu ikonu. Lai to slēptu, MicroG RE lejupielādēs versiju bez ikonas no GitHub un instalēs to vietā šai versijai. Jūsu konti un iestatījumi tiks saglabāti.\n\nPēc tam atveriet MicroG RE no lietotnes informācijas lapas jūsu ierīces iestatījumos.</string>
+    <string name="hide_launcher_icon_switch_action">Lejupielādēt un instalēt</string>
     <string name="hide_launcher_icon_updating_title">Lūdzu, uzgaidiet, kamēr lietotne tiek atjaunināta</string>
     <string name="pref_language_title">Valoda</string>
     <string name="pref_language_system_default">Sistēmas noklusējums</string>
     <string name="pref_update_title">Pārbaudīt atjauninājumus</string>
     <string name="pref_update_summary">Pārbaudīt GitHub, vai pieejama jaunāka versija.</string>
+    <string name="pref_app_settings_title">Lietotnes iestatījumi</string>
+    <string name="pref_app_settings_summary">Valoda, izskats, palaidēja ikona un atjauninājumi</string>
+    <string name="prefcat_app_settings_general">Vispārīgi</string>
+    <string name="prefcat_app_settings_updates">Atjauninājumi</string>
+    <string name="pref_pure_black_title">Tīrs melns</string>
+    <string name="pref_pure_black_summary">Tumšajā režīm izmanto patiesu melnu fonu</string>
+    <!-- Contributors and supporters sheets (opened from About), as in Morphe Manager -->
+    <string name="people_all_time">Visu laiku</string>
+    <string name="people_6_months">6 mēneši</string>
+    <string name="people_3_months">3 mēneši</string>
+    <string name="people_period">Periods</string>
+    <string name="people_supporters_description">Atbalstītāji Open Collective</string>
+    <string name="people_become_supporter">Kļūviet par atbalstītāju</string>
+    <string name="people_more">Un vēl %s</string>
+    <string name="people_unavailable">Neizdevās ielādēt sarakstu</string>
+    <string name="people_prior_development">Iepriekšējā izstrāde</string>
     <string name="update_include_prerelease">Iekļaut izstrādātāju versijas</string>
     <string name="update_available_title">Pieejams atjauninājums</string>
     <string name="update_available_prerelease_title">Pieejams atjauninājums (priekšversija)</string>
@@ -146,6 +166,15 @@ Lūdzu, iestatiet paroles, PIN koda vai raksta bloķēšanu ekrānam."</string>
     <string name="update_now">Atjaunināt</string>
     <string name="update_whats_new">Kas ir jauns</string>
     <string name="update_ignore">Ignorēt</string>
+    <string name="update_later">Vēlāk</string>
+    <string name="update_prerelease_badge">Pirmizlaidne</string>
+    <string name="update_installed_label">Uzstādīta</string>
+    <string name="update_new_label">Jauni</string>
+    <string name="update_download_size">Lejupielādes lielums: %s</string>
+    <string name="update_download_connecting">Savienojam...</string>
+    <string name="update_download_progress">%1$s no %2$s</string>
+    <string name="update_download_speed">%s/s</string>
+    <string name="update_download_speed_eta">%1$s/s · %2$s</string>
     <string name="update_downloading_title">Lejupielādē atjauninājumu…</string>
     <string name="update_download_failed">Lejupielāde neizdevās. Pārbaudiet savu savienojumu un mēģiniet vēlreiz.</string>
     <string name="update_signature_mismatch">Lietotni nevar atjaunināt, jo paraksturi neatsakai.</string>
@@ -155,12 +184,13 @@ Lūdzu, iestatiet paroles, PIN koda vai raksta bloķēšanu ekrānam."</string>
     <string name="update_open_settings">Iestatījumi</string>
     <string name="update_check_failed">Neizdevās pārbaudīt atjauninājumus. Pārbaudiet savu savienojumu un mēģiniet vēlreiz.</string>
     <string name="update_up_to_date_title">Jums ir jaunākā versija</string>
-    <string name="update_up_to_date_message">MicroG-RE v%s ir jaunākā versija.</string>
+    <string name="update_up_to_date_message">MicroG RE v%s ir jaunākā versija.</string>
+    <string name="about_update_available">Pieejams atjauninājums: %s</string>
     <string name="update_notification_title">Atjauninājums ir pieejams</string>
     <string name="update_notification_text">Jaunā v%s versija ir pieejama, pieskarcieties, lai atjauninātu</string>
     <string name="update_notification_channel">Atjauninājumi</string>
     <string name="update_notification_permission_title">Paziņojumi</string>
-    <string name="update_notification_permission_message">Lai jūs informētu, kad ir pieejams jauns atjauninājums, MicroG-RE ir nepieciešama atļauja sūtīt paziņojumus. Lūdzu, atļaujiet paziņojumus, lai jūs saņemtu brīdinājumus par atjauninājumiem.</string>
+    <string name="update_notification_permission_message">Lai jūs informētu, kad ir pieejams jauns atjauninājums, MicroG RE ir nepieciešama atļauja sūtīt paziņojumus. Lūdzu, atļaujiet paziņojumus, lai atjauninājumu brīdinājumi varētu sasniegt jūs.</string>
     <string name="update_notification_permission_allow">Atļaut</string>
     <string name="update_notification_permission_not_now">Tagad nē</string>
     <string name="update_notification_permission_open_settings">Atvērt iestatījumus</string>
@@ -393,11 +423,14 @@ iestatīšanas process var mēģināt savienoties ar Google, lai iespējotu liet
     <string name="self_check_action_download_morphe">Lejupielādēt Morphe</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
     <string name="abi_mismatch_title">Instalēts nepareizs arhitektūras variants</string>
-    <string name="abi_mismatch_message">"Šī MicroG-RE versija satur tikai 64-bitu (arm64) bibliotēkas, taču šī ierīce izmanto 32-bitu lietotāja vidi.
+    <string name="abi_mismatch_message">"Šajā MicroG RE versijā ir tikai 64-bitu (arm64) bibliotēkas, taču šī ierīce izmanto 32-bitu lietotāja vidi.
 
-Funkcijas, kurām ir nepieciešams Conscrypt (konta pieslēgšanās, straumēšana, BotGuard, video plūsmu spoofing, SponsorBlock, Return YouTube Dislike u.c.), nedarbosies pareizi un var izraisīt atskaites problēmas vai kļūdu \"Unable to find a default SSL provider\".
+Funkcijas, kurām nepieciešams Conscrypt (konta pieslēgšanās, straumēšana, BotGuard, video straumu spoofing, SponsorBlock, Return YouTube Dislike u.c.), nedarbosies pareizi un var izraisīt atskaītes problēmas vai kļūdu \"Unable to find a default SSL provider\".
 
 Tā vietā instalējiet ARMv7 vai Universal APK."</string>
     <string name="abi_mismatch_download_armv7">Lejupielādēt ARMv7 APK</string>
     <string name="abi_mismatch_downloading_title">Lejupielādē pareizo variantu…</string>
+    <!-- Toast shown after a crash log file is written -->
+    <string name="crash_log_saved_documents">MicroG avārijas žurnāls saglabāts lietotāja dokumentos: %s</string>
+    <string name="crash_log_saved">MicroG avārijas žurnāls saglabāts: %s</string>
 </resources>

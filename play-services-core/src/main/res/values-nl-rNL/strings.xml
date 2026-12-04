@@ -176,12 +176,32 @@ Stel een wachtwoord, PIN of patroonvergrendelscherm in."</string>
     <string name="pref_about_title">Over MicroG RE</string>
     <string name="pref_hide_launcher_icon">Verberg pictogram in launcher</string>
     <string name="hide_launcher_icon_dialog_message">Als dit is ingeschakeld, wordt MicroG verborgen in je app-launcher. MicroG kan worden geopend via de app-info die je in de lijst met systeemapps van je apparaat vindt.</string>
+    <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
+    <string name="hide_launcher_icon_switch_title">Overschakelen naar de build zonder icoon?</string>
+    <string name="hide_launcher_icon_switch_message">Deze build kan het icoon niet verbergen. Om dit te doen, zal MicroG RE de build zonder icoon downloaden van GitHub en over deze installeren. Je accounts en instellingen blijven behouden.\n\nOpen daarna MicroG RE via de App-info pagina in de instellingen van je apparaat.</string>
+    <string name="hide_launcher_icon_switch_action">Downloaden en installeren</string>
     <string name="hide_launcher_icon_updating_title">Wacht even terwijl de app wordt bijgewerkt</string>
     <string name="pref_language_title">Taal</string>
     <string name="pref_language_system_default">Systeemstandaard</string>
     <string name="pref_github_summary">Broncode-opslagplaats</string>
     <string name="pref_update_title">Controleer op updates</string>
     <string name="pref_update_summary">Controleer GitHub op een nieuwere versie.</string>
+    <string name="pref_app_settings_title">App-instellingen</string>
+    <string name="pref_app_settings_summary">Taal, uiterlijk, launcher-icoon en updates</string>
+    <string name="prefcat_app_settings_general">Algemeen</string>
+    <string name="prefcat_app_settings_updates">Updates</string>
+    <string name="pref_pure_black_title">Puur zwart</string>
+    <string name="pref_pure_black_summary">Gebruikt echt zwarte achtergronden in de donkere modus</string>
+    <!-- Contributors and supporters sheets (opened from About), as in Morphe Manager -->
+    <string name="people_all_time">Alle tijden</string>
+    <string name="people_6_months">6 maanden</string>
+    <string name="people_3_months">3 maanden</string>
+    <string name="people_period">Periode</string>
+    <string name="people_supporters_description">Backers op Open Collective</string>
+    <string name="people_become_supporter">Word een supporter</string>
+    <string name="people_more">En %s meer</string>
+    <string name="people_unavailable">Lijst kon niet worden geladen</string>
+    <string name="people_prior_development">Eerdere ontwikkeling</string>
     <string name="update_include_prerelease">Ontwikkelbuilds opnemen</string>
     <string name="update_available_title">Update beschikbaar</string>
     <string name="update_available_prerelease_title">Update beschikbaar (pre-release)</string>
@@ -189,6 +209,15 @@ Stel een wachtwoord, PIN of patroonvergrendelscherm in."</string>
     <string name="update_now">Bijwerken</string>
     <string name="update_whats_new">Wat is er nieuw</string>
     <string name="update_ignore">Negeren</string>
+    <string name="update_later">Later</string>
+    <string name="update_prerelease_badge">Pre-release</string>
+    <string name="update_installed_label">Geïnstalleerd</string>
+    <string name="update_new_label">Nieuw</string>
+    <string name="update_download_size">Downloadgrootte: %s</string>
+    <string name="update_download_connecting">Verbinding maken…</string>
+    <string name="update_download_progress">%1$s van %2$s</string>
+    <string name="update_download_speed">%s/s</string>
+    <string name="update_download_speed_eta">%1$s/s · %2$s</string>
     <string name="update_downloading_title">Update wordt gedownload…</string>
     <string name="update_download_failed">Download mislukt. Controleer je verbinding en probeer het opnieuw.</string>
     <string name="update_signature_mismatch">App kan niet worden bijgewerkt, handtekeningen zijn anders.</string>
@@ -198,12 +227,13 @@ Stel een wachtwoord, PIN of patroonvergrendelscherm in."</string>
     <string name="update_open_settings">Instellingen</string>
     <string name="update_check_failed">Kan niet controleren op updates. Controleer je verbinding en probeer het opnieuw.</string>
     <string name="update_up_to_date_title">Je bent up-to-date</string>
-    <string name="update_up_to_date_message">MicroG-RE v%s is de nieuwste versie.</string>
+    <string name="update_up_to_date_message">MicroG RE v%s is de nieuwste versie.</string>
+    <string name="about_update_available">Update beschikbaar: %s</string>
     <string name="update_notification_title">Update beschikbaar</string>
     <string name="update_notification_text">Nieuwe v%s is beschikbaar, tik om te updaten</string>
     <string name="update_notification_channel">Updates</string>
     <string name="update_notification_permission_title">Meldingen</string>
-    <string name="update_notification_permission_message">Om u te laten weten wanneer er een nieuwe update beschikbaar is, heeft MicroG-RE toestemming nodig om meldingen te sturen. Sta meldingen toe, zodat u updatewaarschuwingen kunt ontvangen.</string>
+    <string name="update_notification_permission_message">Om je op de hoogte te stellen wanneer er een nieuwe update beschikbaar is, heeft MicroG RE toestemming nodig om meldingen te verzenden. Sta meldingen toe, zodat updatemeldingen je kunnen bereiken.</string>
     <string name="update_notification_permission_allow">Toestaan</string>
     <string name="update_notification_permission_not_now">Niet nu</string>
     <string name="update_notification_permission_open_settings">Instellingen openen</string>
@@ -483,11 +513,14 @@ Meldingen worden gebruikt om GcmService op de achtergrond te laten draaien wanne
     <string name="self_check_action_download_morphe">Tap hier om deze permissie toe te kennen. Deze permissie is vereist om pop-up waarschuwingen te tonen op bovenliggende apps</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
     <string name="abi_mismatch_title">Verkeerde architectuurvariant geïnstalleerd</string>
-    <string name="abi_mismatch_message">"Deze MicroG-RE-build bevat alleen 64-bit (arm64) bibliotheken, maar dit apparaat draait een 32-bit userspace.
+    <string name="abi_mismatch_message">"Deze MicroG RE-build bevat alleen 64-bits (arm64) bibliotheken, maar dit apparaat gebruikt een 32-bits userspace.
 
-Functies die Conscrypt nodig hebben (account login, streaming, BotGuard, videostreams vervalsen, SponsorBlock, Return YouTube Dislike, etc.) zullen niet goed werken en kunnen afspeelproblemen of \"Unable to find a default SSL provider\" veroorzaken.
+Functies die Conscrypt nodig hebben (accountlogin, streaming, BotGuard, videostreams spoofen, SponsorBlock, Return YouTube Dislike, etc.) zullen niet correct werken en kunnen afspeelproblemen of \"Unable to find a default SSL provider\" veroorzaken.
 
-Installeer in plaats daarvan de ARMv7 of Universele APK."</string>
+Installeer in plaats daarvan de ARMv7 of Universal APK."</string>
     <string name="abi_mismatch_download_armv7">ARMv7 APK downloaden</string>
     <string name="abi_mismatch_downloading_title">Bezig met downloaden van de juiste variant…</string>
+    <!-- Toast shown after a crash log file is written -->
+    <string name="crash_log_saved_documents">MicroG-crashlog opgeslagen in gebruikersdocumenten: %s</string>
+    <string name="crash_log_saved">MicroG-crashlog opgeslagen: %s</string>
 </resources>

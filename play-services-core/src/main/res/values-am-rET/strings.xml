@@ -181,12 +181,32 @@
     <string name="pref_about_title">ስለ MicroG RE</string>
     <string name="pref_hide_launcher_icon">አዶውን በላውንቸር ውስጥ ደብቅ</string>
     <string name="hide_launcher_icon_dialog_message">ካበሩት MicroG በመተግበሪያ ማስጀመሪያው ውስጥ አይታይም። MicroGን በየመሣሪያዎ ሲስተም መተግበሪያ ዝርዝር ውስጥ በሚገኘው የመተግበሪያ መረጃ ውስጥ መክፈት ይችላሉ።</string>
+    <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
+    <string name="hide_launcher_icon_switch_title">ወደ ምልክት-የሌለው ስሪት ይቀይሩ?</string>
+    <string name="hide_launcher_icon_switch_message">ይህ ስሪት ምልክቱን መደበቅ አይችልም። ለመደበቅ፣ MicroG RE ምልክት-የሌለውን ስሪት ከGitHub ያወርደውና በዚህኛው ላይ ይጭነዋል። አካውንቶችዎ እና ቅንብሮችዎ ተጠብቀው ይቆያሉ።\n\nከዚያ በኋላ፣ በስልኩ ቅንብሮች ውስጥ ካለው የአፕሊኬሽን መረጃ ገጽ MicroG RE-ን ይክፈቱ።</string>
+    <string name="hide_launcher_icon_switch_action">አውርደው ይጫኑ</string>
     <string name="hide_launcher_icon_updating_title">መተግበሪያው እስኪሻሻል እባክዎ ይጠብቁ</string>
     <string name="pref_language_title">ቋንቋ</string>
     <string name="pref_language_system_default">የስርዓቱ ነባሪ</string>
     <string name="pref_github_summary">የምንጭ ኮድ ማከማቻ</string>
     <string name="pref_update_title">ለአዳዲስ ማሻሻያዎች ይፈትሹ</string>
     <string name="pref_update_summary">አዲስ ስሪት ለመፈለግ GitHubን ያረጋግጡ።</string>
+    <string name="pref_app_settings_title">የአፕሊኬሽን ቅንብሮች</string>
+    <string name="pref_app_settings_summary">ቋንቋ፣ ገጽታ፣ የላንቸር ምልክት እና ዝመናዎች</string>
+    <string name="prefcat_app_settings_general">ጠቅላላ</string>
+    <string name="prefcat_app_settings_updates">ዝመናዎች</string>
+    <string name="pref_pure_black_title">ንጹህ ጥቁር</string>
+    <string name="pref_pure_black_summary">በጨለማ ሁነታ ውስጥ እውነተኛ ጥቁር ዳራዎችን ይጠቀማል</string>
+    <!-- Contributors and supporters sheets (opened from About), as in Morphe Manager -->
+    <string name="people_all_time">ሁልጊዜ</string>
+    <string name="people_6_months">6 ወራት</string>
+    <string name="people_3_months">3 ወራት</string>
+    <string name="people_period">የጊዜ ገደብ</string>
+    <string name="people_supporters_description">በOpen Collective ላይ ደጋፊዎች</string>
+    <string name="people_become_supporter">ደጋፊ ይሁኑ</string>
+    <string name="people_more">እና %s ተጨማሪዎች</string>
+    <string name="people_unavailable">ዝርዝሩን መጫን አልተቻለም</string>
+    <string name="people_prior_development">ቀድሞ የተከናወነ ልማት</string>
     <string name="update_include_prerelease">የልማት ስሪቶችን አካትት</string>
     <string name="update_available_title">የዝመና አማራጭ አለ</string>
     <string name="update_available_prerelease_title">የዝመና አማራጭ አለ (ቅድመ-ልቀቂያ)</string>
@@ -194,6 +214,15 @@
     <string name="update_now">አዘምን</string>
     <string name="update_whats_new">አዲስ ምን ተጨመረ</string>
     <string name="update_ignore">ተجاهል</string>
+    <string name="update_later">ቆይ</string>
+    <string name="update_prerelease_badge">ቅድመ-ልቀት</string>
+    <string name="update_installed_label">ተጭኗል</string>
+    <string name="update_new_label">አዲስ</string>
+    <string name="update_download_size">የማውረጃ መጠን: %s</string>
+    <string name="update_download_connecting">በመገናኘት ላይ…</string>
+    <string name="update_download_progress">%1$s ከ %2$s</string>
+    <string name="update_download_speed">%s/ሰ</string>
+    <string name="update_download_speed_eta">%1$s/ሰ · %2$s</string>
     <string name="update_downloading_title">ዝመናው እየወረደ ነው…</string>
     <string name="update_download_failed">ማውረድ አልተሳካም። እባክዎ ግንኙነትዎን ያረጋግጡ እና እንደገና ይሞክሩ።</string>
     <string name="update_signature_mismatch">የፊርማዎች ልዩነት ስላለ መተግበሪያውን ማሻሻል አይቻልም።</string>
@@ -203,12 +232,13 @@
     <string name="update_open_settings">ቅንብሮች</string>
     <string name="update_check_failed">ዝመናዎችን መፈለግ አልተቻለም። እባክዎ ግንኙነትዎን ያረጋግጡ እና እንደገና ይሞክሩ።</string>
     <string name="update_up_to_date_title">ስሪትዎ ወቅታዊ ነው</string>
-    <string name="update_up_to_date_message">MicroG-RE v%s የቅርብ ጊዜው ስሪት ነው።</string>
+    <string name="update_up_to_date_message">MicroG RE v%s የቅርብ ጊዜው ስሪት ነው።</string>
+    <string name="about_update_available">ማዘመኛ ይገኛል: %s</string>
     <string name="update_notification_title">የዝመና አማራጭ አለ</string>
     <string name="update_notification_text">አዲስ v%s tersedia ነው፤ ለማዘመን ይጫኑ</string>
     <string name="update_notification_channel">ማሻሻያዎች</string>
     <string name="update_notification_permission_title">ማሳወቂያዎች</string>
-    <string name="update_notification_permission_message">አዲስ ማሻሻያ በሚኖርበት ጊዜ እንዲያውቁዎት፣ MicroG-RE ማሳወቂያዎችን ለመላክ ፈቃድ ያስፈልገዋል። የማሻሻያ ማስጠንቀቂያዎች እንዲደርሱዎት እባክዎ ማሳወቂያዎችን ይፍቀዱ።</string>
+    <string name="update_notification_permission_message">አዲስ ማዘመኛ ሲኖር እንዲያሳውቅዎት፣ MicroG RE ማሳወቂያዎችን ለመላክ ፈቃድ ያስፈልገዋል። የማዘመኛ ማስጠንቀቂያዎች እንዲደርሱዎት እባክዎ ማሳወቂያዎችን ይፍቀዱ።</string>
     <string name="update_notification_permission_allow">ፍቀድ</string>
     <string name="update_notification_permission_not_now">አሁን አይደለም</string>
     <string name="update_notification_permission_open_settings">ቅንብሮችን ክፈት</string>
@@ -480,11 +510,14 @@
     <string name="self_check_action_download_morphe">Morpheን ያውርዱ</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
     <string name="abi_mismatch_title">የተሳሳተ የአርክቴክቸር ዓይነት ተጭኗል</string>
-    <string name="abi_mismatch_message">"ይህ MicroG-RE ስሪት 64-ቢት (arm64) ላይብረሪዎችን ብቻ ይዟል፣ ነገር ግን ይህ መሳሪያ 32-ቢት ተጠቃሚ ስፔስ (userspace) ላይ እየሰራ ነው።
+    <string name="abi_mismatch_message">"ይህ MicroG RE ግንባታ የ 64-ቢት (arm64) ቤተ-መጻሕፍትን ብቻ ነው የያዘው፣ ነገር ግን ይህ መሳሪያ 32-ቢት userspace ነው የሚጠቀመው።
 
-Conscrypt የሚያስፈልጋቸው ባህሪያት (የመለያ መግቢያ፣ ስትሪሚንግ፣ BotGuard፣ የቪዲዮ ስትሪሞችን spoof ማድረግ፣ SponsorBlock፣ Return YouTube Dislike እና የመሳሰሉት) በትክክል አይሰሩም እንዲሁም የplayback ችግሮችን ወይም \"Unable to find a default SSL provider\" የሚል ስህተትን ሊያስከትሉ ይችላሉ።
+Conscrypt የሚያስፈልጋቸው ባህሪያት (የመለያ መግቢያ፣ ስትሪሚንግ፣ BotGuard፣ የቪዲዮ ስትሪሞችን spoof ማድረግ፣ SponsorBlock፣ Return YouTube Dislike፣ ወዘተ) በትክክል አይሰሩም እንዲሁም የplayback ችግሮችን ወይም \"Unable to find a default SSL provider\" የሚል ስህተትን ሊያስከትሉ ይችላሉ።
 
 በምትኩ ARMv7 ወይም Universal APK ይጫኑ።"</string>
     <string name="abi_mismatch_download_armv7">የARMv7 APK ያውርዱ</string>
     <string name="abi_mismatch_downloading_title">ትክክለኛው ዓይነት እየወረደ ነው…</string>
+    <!-- Toast shown after a crash log file is written -->
+    <string name="crash_log_saved_documents">የMicroG ብልሽት መዝገብ በተጠቃሚ ሰነዶች ውስጥ ተቀምጧል፡ %s</string>
+    <string name="crash_log_saved">የMicroG ብልሽት መዝገብ ተቀምጧል፡ %s</string>
 </resources>

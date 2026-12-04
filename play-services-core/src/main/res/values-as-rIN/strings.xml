@@ -184,12 +184,32 @@
     <string name="pref_about_title">MicroG RE ৰ বিষয়ে</string>
     <string name="pref_hide_launcher_icon">লনচৰত আইকনটো লুকুৱাই ৰাখক</string>
     <string name="hide_launcher_icon_dialog_message">সক্ৰিয় কৰিলে, আপোনাৰ এপ লঞ্চাৰত MicroG লুকাই থাকিব। আপোনাৰ ডিভাইচৰ চিষ্টেম এপ তালিকাৰ এপ ইনফোৰ পৰা MicroG খোলাৰ পৰিবৰ্তে।</string>
+    <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
+    <string name="hide_launcher_icon_switch_title">নন-আইকন বিল্ডলৈ পৰিৱৰ্তন কৰিবনে?</string>
+    <string name="hide_launcher_icon_switch_message">এই বিল্ডটোৱে ইয়াৰ আইকনটো লুকুৱাব নোৱাৰে। ইয়াক লুকুৱাবলৈ, MicroG RE-য়ে GitHub পৰা নন-আইকন বিল্ডটো ডাউনলোড কৰি ইয়াক অট্টিল ইনষ্টল কৰিব। আপোনাৰ একাউণ্ট আৰু ছেটিংছসমূহ অক্ষুণ্ণ থাকিব।\n\nতাৰ পিছত, আপোনাৰ ডিভাইচ ছেটিংছৰ এপ ইনফো পেজৰ পৰা MicroG RE খোলক।</string>
+    <string name="hide_launcher_icon_switch_action">ডাউনলোড আৰু ইনষ্টল কৰক</string>
     <string name="hide_launcher_icon_updating_title">এপটো আপডেট হোৱালৈ অনুগ্ৰহ কৰি অপেক্ষা কৰক</string>
     <string name="pref_language_title">ভাষা</string>
     <string name="pref_language_system_default">চিষ্টেমৰ ডিফল্ট</string>
     <string name="pref_github_summary">ছৰ্ছ কোড ৰিপোজিটোৰী</string>
     <string name="pref_update_title">আপডেটৰ বাবে পৰীক্ষা কৰক</string>
     <string name="pref_update_summary">নতুন সংস্কৰণৰ বাবে GitHub পৰীক্ষা কৰক।</string>
+    <string name="pref_app_settings_title">এপ ছেটিংছ</string>
+    <string name="pref_app_settings_summary">ভাষা, ৰূপ, লাঞ্চাৰ আইকন আৰু আপডেটসমূহ</string>
+    <string name="prefcat_app_settings_general">সাধাৰণ</string>
+    <string name="prefcat_app_settings_updates">আপডেটসমূহ</string>
+    <string name="pref_pure_black_title">বিশুদ্ধ ক’লা</string>
+    <string name="pref_pure_black_summary">ডাৰ্ক মোডত প্ৰকৃত ক’লা পটভূমি ব্যৱহাৰ কৰে</string>
+    <!-- Contributors and supporters sheets (opened from About), as in Morphe Manager -->
+    <string name="people_all_time">সৰ্বকালীন</string>
+    <string name="people_6_months">৬ মাহ</string>
+    <string name="people_3_months">৩ মাহ</string>
+    <string name="people_period">সময়সীমা</string>
+    <string name="people_supporters_description">Open Collective ৰ সমৰ্থকসকল</string>
+    <string name="people_become_supporter">এজন সমৰ্থক হওক</string>
+    <string name="people_more">আৰু %s জন</string>
+    <string name="people_unavailable">তালিকালৈ লোড কৰিব নোৱাৰিল</string>
+    <string name="people_prior_development">পূৰ্ব বিকাশ</string>
     <string name="update_include_prerelease">ডেভ বিল্ডসমূহ অন্তৰ্ভুক্ত কৰক</string>
     <string name="update_available_title">আপডেট উপলব্ধ</string>
     <string name="update_available_prerelease_title">আপডেট উপলব্ধ (প্ৰি-ৰিলিজ)</string>
@@ -197,6 +217,15 @@
     <string name="update_now">আপডেট কৰক</string>
     <string name="update_whats_new">নতুন কি আছে</string>
     <string name="update_ignore">অৱজ্ঞা কৰক</string>
+    <string name="update_later">পাছত</string>
+    <string name="update_prerelease_badge">প্ৰি-ৰিলিজ</string>
+    <string name="update_installed_label">ইনষ্টল হৈছে</string>
+    <string name="update_new_label">নতুন</string>
+    <string name="update_download_size">ডাউনলোড আকাৰ: %s</string>
+    <string name="update_download_connecting">সংযোগ কৰা হৈছে…</string>
+    <string name="update_download_progress">%2$s ৰ %1$s</string>
+    <string name="update_download_speed">%s/s</string>
+    <string name="update_download_speed_eta">%1$s/s · %2$s</string>
     <string name="update_downloading_title">আপডেট ডাউনলোড হৈছে…</string>
     <string name="update_download_failed">ডাউনলোড বিফল হৈছে। আপোনাৰ সংযোগ পৰীক্ষা কৰক আৰু পুনৰ চেষ্টা কৰক।</string>
     <string name="update_signature_mismatch">এপটো আপডেট কৰিব নোৱাৰি, চহীসমূহ বেলেগ।</string>
@@ -206,12 +235,13 @@
     <string name="update_open_settings">ছেটিঙচ</string>
     <string name="update_check_failed">আপডেটৰ বাবে পৰীক্ষা কৰিব পৰা নগ\'ল। আপোনাৰ সংযোগটো পৰীক্ষা কৰক আৰু পুনৰ চেষ্টা কৰক।</string>
     <string name="update_up_to_date_title">আপুনি আপ-টু-ডেট হৈ আছে</string>
-    <string name="update_up_to_date_message">MicroG-RE v%s হৈছে শেহতীয়া সংস্কৰণ।</string>
+    <string name="update_up_to_date_message">MicroG RE v%s হৈছে শেৰᑕ সংস্কৰণ।</string>
+    <string name="about_update_available">আপডেট উপলব্ধ: %s</string>
     <string name="update_notification_title">আপডেট উপলব্ধ</string>
     <string name="update_notification_text">নতুন v%s উপলব্ধ, আপডেট কৰিবলৈ টেপ কৰক</string>
     <string name="update_notification_channel">আপডেটসমূহ</string>
     <string name="update_notification_permission_title">নটিফিকেচন</string>
-    <string name="update_notification_permission_message">নতুন আপডেট উপলব্ধ হোৱাৰ কথা আপোনাক জনাবলৈ, MicroG-RE-ৰ নটিফিকেচন পঠিয়াবৰ বাবে অনুমতিৰ প্ৰয়োজন। অনুগ্ৰহ কৰি নটিফিকেচন অনুমতি দিয়ক যাতে আপডেট এলাৰ্টসমূহ আপোনাৰ ওচৰত পঁহিব পাৰে।</string>
+    <string name="update_notification_permission_message">নতুন আপডেট উপলব্ধ হোৱাৰ কথা আপোনাক জনাবলৈ, MicroG RE-ৰ নোটিফিকেচন পঠিয়াবলৈ অনুমতিৰ প্ৰয়োজন। অনুগ্ৰহ কৰি নোটিফিকেচন অনুমতি দিয়ক যাতে আপডেটৰ সতৰ্কবাৰ্তাসমূহ আপোনাৰ ওচৰলৈ পাব পাৰে।</string>
     <string name="update_notification_permission_allow">অনুমতি দিয়ক</string>
     <string name="update_notification_permission_not_now">এতিয়া নহয়</string>
     <string name="update_notification_permission_open_settings">ছেটিঙ পঠীয়ক</string>
@@ -483,11 +513,14 @@
     <string name="self_check_action_download_morphe">Morphe ডাউনলোড কৰক</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
     <string name="abi_mismatch_title">ভুল আৰ্কিটেকচাৰ ভ্যারিয়াণ্ট সংস্থাপন কৰা হৈছে</string>
-    <string name="abi_mismatch_message">"এই MicroG-RE বিল্ডটোত কেৱল 64-bit (arm64) লাইব্ৰেৰীসমূহ আছে, কিন্তু এই ডিভাইচটোত 32-bit ইউজাৰস্পেচ চলি আছে।
+    <string name="abi_mismatch_message">"এই MicroG RE বিল্ডটোত কেৱল 64-বিট (arm64) লাইব্ৰেৰী আছে, কিন্তু এই ডিভাইচটোত 32-বিট ইউজাৰস্পেচ চলি আছে।
 
-যিবোৰ ফিচাৰৰ বাবে Conscrypt প্ৰয়োজন (অ্যাকাউণ্ট লগইন, ষ্ট্ৰিমিং, BotGuard, Spoof ভিডিও ষ্ট্ৰিম, SponsorBlock, Return YouTube Dislike, ইত্যাদি) সেইবোৰ সঠিকভাৱে কাম নকৰিব আৰু ই প্লেবেকে সমস্যা বা \"Unable to find a default SSL provider\" সৃষ্টি কৰিব পাৰে।
+যিবোৰ ফিচাৰৰ বাবে Conscrypt প্ৰয়োজন (একাউণ্ট লগ-ইন, ষ্ট্ৰীমিং, BotGuard, Spoof ভিডিঅ' ষ্ট্ৰীম, SponsorBlock, Return YouTube Dislike, আদি), সেইবোৰ সঠিকভাৱে কাম নকৰিব আৰু ইয়াৰ ফলত প্লেবেকে সমস্যা হ'ব পাৰে বা \"Unable to find a default SSL provider\" দেখুৱাব পাৰে।
 
-ইয়াৰ পৰিৱৰ্তে ARMv7 বা Universal APK সংস্থাপন কৰক।"</string>
+ইয়াৰ পৰিৱৰ্তে ARMv7 বা Universal APK ഇൻষ্টল কৰক।"</string>
     <string name="abi_mismatch_download_armv7">ARMv7 APK ডাউনলোড কৰক</string>
     <string name="abi_mismatch_downloading_title">সঠিক ভেৰিয়াণ্ট ডাউনলোড কৰা হৈছে…</string>
+    <!-- Toast shown after a crash log file is written -->
+    <string name="crash_log_saved_documents">MicroG ক্ৰাশ লগ ব্যৱহাৰকাৰীৰ নথিপত্ৰত সংৰক্ষণ কৰা হৈছে: %s</string>
+    <string name="crash_log_saved">MicroG ক্ৰাশ লগ সংৰক্ষণ কৰা হৈছে: %s</string>
 </resources>

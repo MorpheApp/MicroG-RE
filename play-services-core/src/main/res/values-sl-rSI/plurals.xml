@@ -33,4 +33,23 @@
         <item quantity="few">Zahtevajte manjkajoča dovoljenja</item>
         <item quantity="other">Zahtevajte manjkajoča dovoljenja</item>
     </plurals>
+    <plurals name="update_download_seconds_left">
+        <item quantity="one">Še %d sekunda</item>
+        <item quantity="two">Še %d sekunde</item>
+        <item quantity="few">Še %d sekunde</item>
+        <item quantity="other">Še %d sekund</item>
+    </plurals>
+    <plurals name="update_download_minutes_left">
+        <item quantity="one">Še %d minuta</item>
+        <item quantity="two">Še %d minute</item>
+        <item quantity="few">Še %d minute</item>
+        <item quantity="other">Še %d minut</item>
+    </plurals>
+    <!-- Under the title of the contributors sheet: how many are listed for the period picked. -->
+    <plurals name="people_contributor_count">
+        <item quantity="one">%s uporabnik</item>
+        <item quantity="two">%s uporabnika</item>
+        <item quantity="few">%s uporabnikov</item>
+        <item quantity="other">%s uporabnikov</item>
+    </plurals>
 </resources>

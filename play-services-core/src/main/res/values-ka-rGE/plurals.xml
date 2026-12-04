@@ -27,4 +27,17 @@
         <item quantity="one">მოითხოვეთ ખૂდების უფლება</item>
         <item quantity="other">მოითხოვეთ ખૂდების უფლებები</item>
     </plurals>
+    <plurals name="update_download_seconds_left">
+        <item quantity="one">დარჩენილია %d წამი</item>
+        <item quantity="other">დარჩენილია %d წამი</item>
+    </plurals>
+    <plurals name="update_download_minutes_left">
+        <item quantity="one">დარჩენილია %d წუთი</item>
+        <item quantity="other">დარჩენილია %d წუთი</item>
+    </plurals>
+    <!-- Under the title of the contributors sheet: how many are listed for the period picked. -->
+    <plurals name="people_contributor_count">
+        <item quantity="one">%s მომხმარებელი</item>
+        <item quantity="other">%s მომხმარებელი</item>
+    </plurals>
 </resources>

@@ -182,12 +182,32 @@
     <string name="pref_about_title">حول MicroG RE</string>
     <string name="pref_hide_launcher_icon">إخفاء الأيقونة من الشاشة الرئيسية</string>
     <string name="hide_launcher_icon_dialog_message">عند التمكين، سيتم إخفاء MicroG من مشغل التطبيقات. يمكنك فتح MicroG من صفحة معلومات التطبيق الموجودة في قائمة تطبيقات النظام بجهازك.</string>
+    <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
+    <string name="hide_launcher_icon_switch_title">التبديل إلى الإصدار بدون أيقونة؟</string>
+    <string name="hide_launcher_icon_switch_message">هذا الإصدار لا يمكنه إخفاء أيقونته. لإخفائها، سيقوم MicroG RE بتنزيل الإصدار بدون أيقونة من GitHub وتثبيته فوق هذا الإصدار. سيتم الاحتفاظ بحساباتك وإعداداتك.\n\nبعد ذلك، افتح MicroG RE من صفحة معلومات التطبيق في إعدادات جهازك.</string>
+    <string name="hide_launcher_icon_switch_action">تنزيل وتثبيت</string>
     <string name="hide_launcher_icon_updating_title">يرجى الانتظار حتى يتم تحديث التطبيق</string>
     <string name="pref_language_title">اللغة</string>
     <string name="pref_language_system_default">الإعداد الافتراضي للنظام</string>
     <string name="pref_github_summary">مستودع الشفرة المصدرية</string>
     <string name="pref_update_title">التحقق من توفر تحديثات</string>
     <string name="pref_update_summary">التحقق من GitHub للبحث عن إصدار أحدث.</string>
+    <string name="pref_app_settings_title">إعدادات التطبيق</string>
+    <string name="pref_app_settings_summary">اللغة، المظهر، أيقونة المشغل والتحديثات</string>
+    <string name="prefcat_app_settings_general">عام</string>
+    <string name="prefcat_app_settings_updates">التحديثات</string>
+    <string name="pref_pure_black_title">اسود نقي</string>
+    <string name="pref_pure_black_summary">استخدام خلفيات سوداء حقيقية في الوضع الداكن</string>
+    <!-- Contributors and supporters sheets (opened from About), as in Morphe Manager -->
+    <string name="people_all_time">كل الوقت</string>
+    <string name="people_6_months">6 أشهر</string>
+    <string name="people_3_months">3 أشهر</string>
+    <string name="people_period">الفترة</string>
+    <string name="people_supporters_description">الداعمون على Open Collective</string>
+    <string name="people_become_supporter">كن داعمًا</string>
+    <string name="people_more"> و %s أخرى</string>
+    <string name="people_unavailable">تعذر تحميل القائمة</string>
+    <string name="people_prior_development">التطوير السابق</string>
     <string name="update_include_prerelease">تضمين إصدارات التطوير</string>
     <string name="update_available_title">تحديث متاح</string>
     <string name="update_available_prerelease_title">تحديث متاح (إصدار ما قبل الإطلاق)</string>
@@ -195,6 +215,15 @@
     <string name="update_now">تحديث</string>
     <string name="update_whats_new">ما الجديد</string>
     <string name="update_ignore">تجاهل</string>
+    <string name="update_later">لاحقًا</string>
+    <string name="update_prerelease_badge">إصدار ما قبل الإطلاق</string>
+    <string name="update_installed_label">مُثبَّت</string>
+    <string name="update_new_label">الجديد</string>
+    <string name="update_download_size">حجم التنزيل: %s</string>
+    <string name="update_download_connecting">جارٍ الاتصال...</string>
+    <string name="update_download_progress">%1$s من %2$s</string>
+    <string name="update_download_speed">%s/ث</string>
+    <string name="update_download_speed_eta">%1$s/ث · %2$s</string>
     <string name="update_downloading_title">جارٍ تنزيل التحديث...</string>
     <string name="update_download_failed">فشل التنزيل. تحقق من الاتصال بالإنترنت ثم أعد المحاولة.</string>
     <string name="update_signature_mismatch">تعذر تحديث التطبيق، التوقيعات الرقمية غير متطابقة.</string>
@@ -204,12 +233,13 @@
     <string name="update_open_settings">الإعدادات</string>
     <string name="update_check_failed">تعذر التحقق من توفر تحديثات. تحقق من الاتصال بالإنترنت ثم أعد المحاولة.</string>
     <string name="update_up_to_date_title">التطبيق محدث إلى آخر إصدار</string>
-    <string name="update_up_to_date_message">الإصدار MicroG-RE v%s هو أحدث إصدار.</string>
+    <string name="update_up_to_date_message">الإصدار MicroG RE v%s هو أحدث إصدار.</string>
+    <string name="about_update_available">تحديث متاح: %s</string>
     <string name="update_notification_title">تحديث متاح</string>
     <string name="update_notification_text">إصدار جديد متاح v%s، انقر للتحديث</string>
     <string name="update_notification_channel">التحديثات</string>
     <string name="update_notification_permission_title">الإشعارات</string>
-    <string name="update_notification_permission_message">لإبلاغك عند توفر تحديث جديد، يحتاج MicroG-RE إلى إذن لإرسال الإشعارات. يرجى السماح بالإشعارات حتى تتمكن من استلام تنبيهات التحديث.</string>
+    <string name="update_notification_permission_message">لإبلاغك عند توفر تحديث جديد، يحتاج MicroG RE إلى إذن لإرسال الإشعارات. يرجى السماح بالإشعارات حتى تتمكن من استلام تنبيهات التحديث.</string>
     <string name="update_notification_permission_allow">السماح</string>
     <string name="update_notification_permission_not_now">ليس الآن</string>
     <string name="update_notification_permission_open_settings">فتح الإعدادات</string>
@@ -482,11 +512,14 @@
     <string name="self_check_action_download_morphe">تنزيل Morphe</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
     <string name="abi_mismatch_title">تم تثبيت نسخة معمارية غير صحيح</string>
-    <string name="abi_mismatch_message">"يحتوي هذا الإصدار من MicroG-RE على مكتبات 64-بت فقط (arm64)، لكن هذا الجهاز يعمل بنظام مستخدم 32-بت.
+    <string name="abi_mismatch_message">"يحتوي إصدار MicroG RE هذا على مكتبات 64 بت (arm64) فقط، ولكن هذا الجهاز يعمل بمساحة مستخدم 32 بت.
 
-الميزات التي تحتاج إلى Conscrypt (تسجيل الدخول إلى الحساب، البث، BotGuard، Spoof Video Streams، SponsorBlock، إستعادة عدد مرات لم يعجبني على YouTube، إلخ) لن تعمل بشكل صحيح وقد تسبب مشاكل في التشغيل أو رسالة \"تعذر العثور على موفر SSL افتراضي\".
+الميزات التي تتطلب Conscrypt (تسجيل الدخول إلى الحساب، البث، BotGuard، Spoof Video Streams، SponsorBlock، إرجاع عدم الإعجاب بـ YouTube، وما إلى ذلك) لن تعمل بشكل صحيح وقد تتسبب في مشكلات في التشغيل أو ظهور رسالة \"تعذر العثور على مزود SSL افتراضي\".
 
-قم بتثبيت ملف APK الخاص بـ ARMv7 أو نسخة Universal APK بدلًا من ذلك."</string>
+قم بتثبيت ملف APK الخاص بـ ARMv7 أو إصدار Universal بدلًا من ذلك."</string>
     <string name="abi_mismatch_download_armv7">تنزيل ملف APK الخاص بـ ARMv7</string>
     <string name="abi_mismatch_downloading_title">جارٍ تنزيل النسخة الصحيحة…</string>
+    <!-- Toast shown after a crash log file is written -->
+    <string name="crash_log_saved_documents">تم حفظ سجل تعطّل MicroG في مستندات المستخدم: %s</string>
+    <string name="crash_log_saved">تم حفظ سجل تعطّل MicroG: %s</string>
 </resources>

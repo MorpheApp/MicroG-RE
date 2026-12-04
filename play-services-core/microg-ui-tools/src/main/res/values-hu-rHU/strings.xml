@@ -32,4 +32,14 @@
     <string name="about_root_libraries">Beágyazott könyvtárak</string>
     <!--Settings About-->
     <string name="about_morphe_description">A Morphe egy nyílt forráskódú projekt, amelynek célja az Android alkalmazások módosítása patchek segítségével.</string>
+    <string name="about_morphe_links">Hivatalos linkek</string>
+    <string name="about_morphe_donate">Adományozás</string>
+    <string name="about_morphe_website">Weboldal</string>
+    <string name="about_morphe_translations">Fordítások</string>
+    <string name="about_morphe_supporters">Támogatók</string>
+    <string name="about_morphe_contributors">Hozzálisoulók</string>
+    <string name="about_morphe_version">Verzió</string>
+    <string name="about_morphe_prerelease">Előzetes kiadás</string>
+    <string name="about_morphe_up_to_date">Naprakész</string>
+    <string name="about_morphe_close">Bezárás</string>
 </resources>

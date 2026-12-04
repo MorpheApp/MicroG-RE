@@ -32,4 +32,14 @@
     <string name="about_root_libraries">የተካተቱ ላይብረሪዎች</string>
     <!--Settings About-->
     <string name="about_morphe_description">Morphe የአንድሮይድ መተግበሪያዎችን በፓቾች አማካኝነት ለመለወጥ የተነደፈ ክፍት የሶፍትዌር ፕሮጀክት ነው</string>
+    <string name="about_morphe_links">ይፋዊ ሊንኮች</string>
+    <string name="about_morphe_donate">ልገሳ ያድርጉ</string>
+    <string name="about_morphe_website">ድረ-ገጽ</string>
+    <string name="about_morphe_translations">ትርጉሞች</string>
+    <string name="about_morphe_supporters">ደጋፊዎች</string>
+    <string name="about_morphe_contributors">አበርካቾች</string>
+    <string name="about_morphe_version">ስሪት</string>
+    <string name="about_morphe_prerelease">ቅድመ-ልቀት</string>
+    <string name="about_morphe_up_to_date">ወቅታዊ ነው</string>
+    <string name="about_morphe_close">ዝጋ</string>
 </resources>

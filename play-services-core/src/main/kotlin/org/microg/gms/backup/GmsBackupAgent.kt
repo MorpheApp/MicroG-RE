@@ -18,6 +18,7 @@ import android.app.backup.BackupAgent
 import android.app.backup.BackupDataInput
 import android.app.backup.BackupDataOutput
 import android.app.backup.FullBackupDataOutput
+import android.os.Build.VERSION.SDK_INT
 import android.os.ParcelFileDescriptor
 import android.util.Log
 import java.io.File
@@ -47,7 +48,15 @@ class GmsBackupAgent : BackupAgent() {
 
     override fun onFullBackup(data: FullBackupDataOutput) {
         Log.d(TAG, "onFullBackup starting")
-        createAccountsBackupFile()
+        // A file left behind by a backup that was killed midway must not reach this one.
+        deleteAccountsBackupFile()
+        // The accounts file holds the master token of every account. It is only written for a
+        // direct device-to-device transfer, never for a backup that is stored in the cloud.
+        if (isDeviceToDeviceTransfer(data)) {
+            createAccountsBackupFile()
+        } else {
+            Log.d(TAG, "Not a device-to-device transfer, accounts are left out")
+        }
         try {
             super.onFullBackup(data)
         } finally {
@@ -78,6 +87,13 @@ class GmsBackupAgent : BackupAgent() {
             }
         }
     }
+
+    /**
+     * Whether [data] goes straight to another device of the user. The transport flags exist
+     * since Android 9, older versions cannot tell the two kinds of backup apart.
+     */
+    private fun isDeviceToDeviceTransfer(data: FullBackupDataOutput): Boolean =
+        SDK_INT >= 28 && (data.transportFlags and FLAG_DEVICE_TO_DEVICE_TRANSFER) != 0
 
     private fun createAccountsBackupFile() {
         val file = File(filesDir, AccountBackup.FILE_NAME)

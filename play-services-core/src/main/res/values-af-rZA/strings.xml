@@ -182,12 +182,32 @@ Stel asseblief 'n wagkord, PIN of patroonslot op."</string>
     <string name="pref_about_title">Oor MicroG RE</string>
     <string name="pref_hide_launcher_icon">Verberg ikoon in launcher</string>
     <string name="hide_launcher_icon_dialog_message">Indien geaktiveer, sal MicroG in jou toepassingslaaier versteek word. MicroG kan geopen word vanaf die toep-inligting in jou toestel se stelseltoep-lys.</string>
+    <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
+    <string name="hide_launcher_icon_switch_title">Skakel oor na die bou sonder-ikoon?</string>
+    <string name="hide_launcher_icon_switch_message">Hierdie bou kan nie sy ikoon wegsteek nie. Om dit weg te steek, sal MicroG RE die bou sonder-ikoon vanaf GitHub aflaai en dit oor hierdie een installeer. Jou rekenings en instellings word behou.\n\nMaak daarna MicroG RE oop vanaf sy Toepassing-info-blad in jou toestelinstellings.</string>
+    <string name="hide_launcher_icon_switch_action">Laai af en installeer</string>
     <string name="hide_launcher_icon_updating_title">Wag asseblief terwyl die toep opgedateer word.</string>
     <string name="pref_language_title">Taal</string>
     <string name="pref_language_system_default">Stelsellaam</string>
     <string name="pref_github_summary">Bron kode repo</string>
     <string name="pref_update_title">Kyk vir opdaterings</string>
     <string name="pref_update_summary">Kyk op GitHub vir \'n nuwer weergawe.</string>
+    <string name="pref_app_settings_title">Toepassingsinstellings</string>
+    <string name="pref_app_settings_summary">Taal, voorkoms, lanseerder-ikoon en opdaterings</string>
+    <string name="prefcat_app_settings_general">Algemeen</string>
+    <string name="prefcat_app_settings_updates">Opdaterings</string>
+    <string name="pref_pure_black_title">Suiwer swart</string>
+    <string name="pref_pure_black_summary">Gebruik egte swart agtergronde in donker modus</string>
+    <!-- Contributors and supporters sheets (opened from About), as in Morphe Manager -->
+    <string name="people_all_time">Alle tyd</string>
+    <string name="people_6_months">6 maande</string>
+    <string name="people_3_months">3 maande</string>
+    <string name="people_period">Periode</string>
+    <string name="people_supporters_description">Ondersteuners op Open Collective</string>
+    <string name="people_become_supporter">Word \'n ondersteuner</string>
+    <string name="people_more">En nog %s</string>
+    <string name="people_unavailable">Kon nie die lys laai nie</string>
+    <string name="people_prior_development">Vorige ontwikkeling</string>
     <string name="update_include_prerelease">Sluit ontwikkelingsweergawes in</string>
     <string name="update_available_title">Opdatering beskikbaar</string>
     <string name="update_available_prerelease_title">Opdatering beskikbaar (pre-release)</string>
@@ -195,6 +215,15 @@ Stel asseblief 'n wagkord, PIN of patroonslot op."</string>
     <string name="update_now">Opdateer</string>
     <string name="update_whats_new">Wat is nuut</string>
     <string name="update_ignore">Ignoreer</string>
+    <string name="update_later">Later</string>
+    <string name="update_prerelease_badge">Voorafvrystelling</string>
+    <string name="update_installed_label">Geïnstalleer</string>
+    <string name="update_new_label">Nuut</string>
+    <string name="update_download_size">Aflaai-grootte: %s</string>
+    <string name="update_download_connecting">Koppel...</string>
+    <string name="update_download_progress">%1$s van %2$s</string>
+    <string name="update_download_speed">%s/s</string>
+    <string name="update_download_speed_eta">%1$s/s · %2$s</string>
     <string name="update_downloading_title">Laai opdatering af…</string>
     <string name="update_download_failed">Aflaai misluk. Kontroleer jou verbinding en probeer weer.</string>
     <string name="update_signature_mismatch">Die toep kan nie opgedateer word nie, die handtekeninge verskil.</string>
@@ -204,12 +233,13 @@ Stel asseblief 'n wagkord, PIN of patroonslot op."</string>
     <string name="update_open_settings">Instellings</string>
     <string name="update_check_failed">Kon nie vir opdaterings kyk nie. Kontroleer jou verbinding en probeer weer.</string>
     <string name="update_up_to_date_title">Jy is op datum</string>
-    <string name="update_up_to_date_message">MicroG-RE v%s is die jongste weergawe.</string>
+    <string name="update_up_to_date_message">MicroG RE v%s is die nuutste weergawe.</string>
+    <string name="about_update_available">Opdatering beskikbaar: %s</string>
     <string name="update_notification_title">Opdatering beskikbaar</string>
     <string name="update_notification_text">Nuut v%s is beskikbaar, tik om op te dateer</string>
     <string name="update_notification_channel">Opdaterings</string>
     <string name="update_notification_permission_title">Kennisgewings</string>
-    <string name="update_notification_permission_message">Om jou te laat weet wanneer \'n nuwe opdatering beskikbaar is, het MicroG-RE toestemming nodig om kennisgewings te stuur. Laat asseblief kennisgewings toe sodat opdateringswaarskuwings jou kan bereik.</string>
+    <string name="update_notification_permission_message">Om jou te laat weet wanneer \'n nuwe opdatering beskikbaar is, benodig MicroG RE toestemming om kennisgewings te stuur. Laat asseblief kennisgewings toe sodat opdateringswaarskuwings jou kan bereik.</string>
     <string name="update_notification_permission_allow">Laat toe</string>
     <string name="update_notification_permission_not_now">Nie nou nie</string>
     <string name="update_notification_permission_open_settings">Maak instellings oop</string>
@@ -484,11 +514,14 @@ Sommige programme kan nie na hierdie aksie weer registreer nie. Jy moet moontlik
     <string name="self_check_action_download_morphe">Laai Morphe af</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
     <string name="abi_mismatch_title">Verkeerde argitektuurvariant geïnstalleer</string>
-    <string name="abi_mismatch_message">"Hierdie MicroG-RE-bou bevat slegs 64-bis (arm64)-biblioteke, maar hierdie toestel gebruik 'n 32-bis-gebruikersruimte.
+    <string name="abi_mismatch_message">"Hierdie MicroG RE-bou bevat slegs 64-bis (arm64) biblioteke, maar hierdie toestel hardloop 'n 32-bis gebruikersruimte.
 
-Funksies wat Conscrypt benodig (rekeningaanmelding, streaming, BotGuard, vervalsing van videostrome, SponsorBlock, Return YouTube Dislike, ens.) sal nie behoorlik werk nie en kan afspeelprobleme of \"Kan nie 'n verstek-SSL-verskaffer vind nie\" veroorsaak.
+Kenmerke wat Conscrypt benodig (rekeningintekening, streaming, BotGuard, spoof video-strome, SponsorBlock, Return YouTube Dislike, ens.) sal nie korrek werk nie en kan terugspeelprobleme of \"Unable to find a default SSL provider\" veroorsaak.
 
-Installeer eerder die ARMv7- of universele APK."</string>
+Installeer eerder die ARMv7- of Universele APK."</string>
     <string name="abi_mismatch_download_armv7">Laai ARMv7 APK af</string>
     <string name="abi_mismatch_downloading_title">Laai korrekte variant af…</string>
+    <!-- Toast shown after a crash log file is written -->
+    <string name="crash_log_saved_documents">MicroG-崩溃log is gestoor in gebruikersdokumente: %s</string>
+    <string name="crash_log_saved">MicroG-崩溃log gestoor: %s</string>
 </resources>

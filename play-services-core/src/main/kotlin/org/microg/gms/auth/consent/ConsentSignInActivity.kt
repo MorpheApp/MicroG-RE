@@ -138,7 +138,9 @@ class ConsentSignInActivity : Activity() {
 
     private fun sendReplay(result: String?) {
         try {
-            Log.d(TAG, "sendReplay result -> $result")
+            // RE changes start
+            Log.d(TAG, "sendReplay result present: ${result != null}")
+            // RE changes end
             val obtain = Message.obtain()
             obtain.data = bundleOf(Pair(CONSENT_RESULT, result))
             messenger?.send(obtain)
@@ -190,7 +192,9 @@ class ConsentSignInActivity : Activity() {
 
         @JavascriptInterface
         fun setConsentResult(result: String) {
-            Log.d(TAG, "consent success: sendReplay  -> $result")
+            // RE changes start
+            Log.d(TAG, "consent success: sendReplay")
+            // RE changes end
             if ("CAA" != result) {
                 sendReplay(result)
             }

@@ -32,4 +32,14 @@
     <string name="about_root_libraries">Ներառված գրադարաններ</string>
     <!--Settings About-->
     <string name="about_morphe_description">Morphe-ը բաց կոդով նախագիծ է, որը նախատեսված է Android հավելվածները փաթեթների միջոցով փոփոխելու համար</string>
+    <string name="about_morphe_links">Պաշտոնական հղումներ</string>
+    <string name="about_morphe_donate">Նվիրաբերություն</string>
+    <string name="about_morphe_website">Կայք</string>
+    <string name="about_morphe_translations">Թարգմանություններ</string>
+    <string name="about_morphe_supporters">Աջակիցներ</string>
+    <string name="about_morphe_contributors">Համագործակիցներ</string>
+    <string name="about_morphe_version">Տարբերակ</string>
+    <string name="about_morphe_prerelease">Նախնական տարբերակ</string>
+    <string name="about_morphe_up_to_date">Թարմացված է</string>
+    <string name="about_morphe_close">Փակել</string>
 </resources>

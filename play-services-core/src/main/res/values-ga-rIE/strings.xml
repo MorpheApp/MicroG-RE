@@ -184,12 +184,32 @@ Socraigh pasfhocal, PIN, nó patrún glas scáileáin le do thoil."</string>
     <string name="pref_about_title">Maidir le MicroG RE</string>
     <string name="pref_hide_launcher_icon">Folaigh deilbhín sa lainseálaí</string>
     <string name="hide_launcher_icon_dialog_message">Má tá sé cumasaithe, beidh MicroG i bhfolach i do lainseálaí aipeanna. Is féidir MicroG a oscailt ón bhfaisnéis aipeanna atá le fáil i liosta aipeanna chórais do ghléis.</string>
+    <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
+    <string name="hide_launcher_icon_switch_title">Athraigh go dtí an leagan gan deilbhíní?</string>
+    <string name="hide_launcher_icon_switch_message">Ní féidir leis an leagan seo a dheilbhín a cheilt. Chun é a cheilt, íoslódálfaidh MicroG RE an leagan gan deilbhín ó GitHub agus suiteálfaidh sé é thar an leagan seo. Coimeádfar do chuntais agus do shocruithe.\n\nIna dhiaidh sin, oscail MicroG RE ón leathanach \'Eolas faoin aip\' i socruithe do ghléis.</string>
+    <string name="hide_launcher_icon_switch_action">Íoslódáil agus suiteáil</string>
     <string name="hide_launcher_icon_updating_title">Fan le do thoil fad a bheidh an aip á nuashonrú</string>
     <string name="pref_language_title">Teanga</string>
     <string name="pref_language_system_default">Réamhshocrú an chórais</string>
     <string name="pref_github_summary">Stór cód foinse</string>
     <string name="pref_update_title">Seiceáil le haghaidh nuashonruithe</string>
     <string name="pref_update_summary">Seiceáil GitHub le haghaidh leagan níos nuaí.</string>
+    <string name="pref_app_settings_title">Socruithe aipe</string>
+    <string name="pref_app_settings_summary">Teanga, cuma, deilbhín an tseoltaora agus nuashonruithe</string>
+    <string name="prefcat_app_settings_general">Ginearálta</string>
+    <string name="prefcat_app_settings_updates">Nuashonruithe</string>
+    <string name="pref_pure_black_title">Dubh íon</string>
+    <string name="pref_pure_black_summary">Úsáideann sé cúlraí fíordhubha sa mhód dorcha</string>
+    <!-- Contributors and supporters sheets (opened from About), as in Morphe Manager -->
+    <string name="people_all_time">Gach am</string>
+    <string name="people_6_months">6 mhí</string>
+    <string name="people_3_months">3 mhí</string>
+    <string name="people_period">Tréimhse</string>
+    <string name="people_supporters_description">Tacaitheoirí ar Open Collective</string>
+    <string name="people_become_supporter">Bí i do thacadóir</string>
+    <string name="people_more">Agus %s eile</string>
+    <string name="people_unavailable">Níorbh fhéidir an liosta a luchtú</string>
+    <string name="people_prior_development">Forbairt roimhe seo</string>
     <string name="update_include_prerelease">Cuir tógálacha forbartha san áireamh</string>
     <string name="update_available_title">Nuashonrú ar fáil</string>
     <string name="update_available_prerelease_title">Nuashonrú ar fáil (réamh-eisiúint)</string>
@@ -197,6 +217,15 @@ Socraigh pasfhocal, PIN, nó patrún glas scáileáin le do thoil."</string>
     <string name="update_now">Nuashonrú</string>
     <string name="update_whats_new">Cad atá nua</string>
     <string name="update_ignore">Déan neamhaird</string>
+    <string name="update_later">Níos déanaí</string>
+    <string name="update_prerelease_badge">Réamh-eisiúint</string>
+    <string name="update_installed_label">Suiteáilte</string>
+    <string name="update_new_label">Nua</string>
+    <string name="update_download_size">Méid an íoslódála: %s</string>
+    <string name="update_download_connecting">Ag ceangail…</string>
+    <string name="update_download_progress">%1$s de %2$s</string>
+    <string name="update_download_speed">%s/s</string>
+    <string name="update_download_speed_eta">%1$s/s · %2$s</string>
     <string name="update_downloading_title">Ag íoslódáil an nuashonraithe…</string>
     <string name="update_download_failed">Theip ar an íoslódáil. Seiceáil do nasc agus déan iarracht eile.</string>
     <string name="update_signature_mismatch">Ní féidir an aip a nuashonrú, tá sínithe difriúil.</string>
@@ -206,12 +235,13 @@ Socraigh pasfhocal, PIN, nó patrún glas scáileáin le do thoil."</string>
     <string name="update_open_settings">Settings</string>
     <string name="update_check_failed">Níorbh fhéidir seiceáil le haghaidh nuashonruithe. Seiceáil do nasc agus déan iarracht eile.</string>
     <string name="update_up_to_date_title">Tá tú cothrom le dáta</string>
-    <string name="update_up_to_date_message">Is é MicroG-RE v%s an leagan is déanaí.</string>
+    <string name="update_up_to_date_message">Is é MicroG RE v%s an leagan is déanaí.</string>
+    <string name="about_update_available">Nuashonrú ar fáil: %s</string>
     <string name="update_notification_title">Nuashonrú ar fáil</string>
     <string name="update_notification_text">Tá v%s nua ar fáil, tapáil chun nuashonrú a dhéanamh</string>
     <string name="update_notification_channel">Nuashonruithe</string>
     <string name="update_notification_permission_title">Fógraí</string>
-    <string name="update_notification_permission_message">Chun tú a chur ar an eolas nuair a bhíonn nuashonrú nua ar fáil, teastaíonn cead ó MicroG-RE fógraí a sheoladh. Ceadaigh fógraí le do thoil ionas gur féidir le foláirimh nuashonraithe teacht chugat.</string>
+    <string name="update_notification_permission_message">Chun go mbeidh a fhios agat nuair a bhíonn nuashonrú nua ar fáil, teastaíonn cead ó MicroG RE chun fógraí a sheoladh. Ceadaigh fógraí, le do thoil, ionas gur féidir le foláirimh faoi nuashonruithe teacht chugat.</string>
     <string name="update_notification_permission_allow">Ceadaigh</string>
     <string name="update_notification_permission_not_now">Ní anois</string>
     <string name="update_notification_permission_open_settings">Oscail socruithe</string>
@@ -485,11 +515,14 @@ Tá cur i bhfeidhm saor ó SafetyNet i microG GmsCore, ach éilíonn an príomho
     <string name="self_check_action_download_morphe">Íoslódáil Morphe</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
     <string name="abi_mismatch_title">Leagan ailtireachta mícheart suiteáilte</string>
-    <string name="abi_mismatch_message">"Níl ach leabharlanna 64-giotán (arm64) sa leagan seo de MicroG-RE, ach tá spás úsáideora 32-giotán á rith ag an bhfeiste seo.
+    <string name="abi_mismatch_message">"Níl ach leabharlanna 64-giotán (arm64) sa leagan seo de MicroG RE, ach tá spás úsáideora 32-giotán á rith ag an ngléas seo.
 
-Ní oibreoidh gnéithe a dteastaíonn Conscrypt uathu (logáil isteach cuntais, sruthú, BotGuard, sruthanna físe bréagacha, SponsorBlock, Return YouTube Dislike, srl.) i gceart, agus d’fhéadfadh fadhbanna athsheinm nó an earráid \"Unable to find a default SSL provider\" a bheith mar thoradh orthu.
+Ní oibreoidh gnéithe a dteastaíonn Conscrypt uathu (logáil isteach i gcuntas, sruthú, BotGuard, sruthanna físe bréige, SponsorBlock, Return YouTube Dislike, srl.) mar is ceart; d’fhéadfadh fadhbanna athsheinm a bheith mar thoradh air sin, nó an teachtaireacht earráide \"Unable to find a default SSL provider\" a bheith le feiceáil.
 
-Suiteáil an APK ARMv7 nó an APK Uilíoch ina ionad sin."</string>
+Suiteáil an ARMv7 nó an APK Uilíoch ina ionad."</string>
     <string name="abi_mismatch_download_armv7">Íoslódáil APK ARMv7</string>
     <string name="abi_mismatch_downloading_title">Ag íoslódáil an leagain cheart…</string>
+    <!-- Toast shown after a crash log file is written -->
+    <string name="crash_log_saved_documents">Loga tuairteála MicroG sábháilte i ndoiciméid an úsáideora: %s</string>
+    <string name="crash_log_saved">Loga tuairteála MicroG sábháilte: %s</string>
 </resources>

@@ -32,4 +32,14 @@
     <string name="about_root_libraries">Inklutatutako liburutegiak</string>
     <!--Settings About-->
     <string name="about_morphe_description">Morphe proiektu open-source bat da, Android aplikazioak patch-en bidez modifyatzeko diseinatua</string>
+    <string name="about_morphe_links">Esteka ofizialak</string>
+    <string name="about_morphe_donate">Donatu</string>
+    <string name="about_morphe_website">Webgunea</string>
+    <string name="about_morphe_translations">Itzulpenak</string>
+    <string name="about_morphe_supporters">Laguntzaileak</string>
+    <string name="about_morphe_contributors">Collaboradoreak</string>
+    <string name="about_morphe_version">Bertsioa</string>
+    <string name="about_morphe_prerelease">Aurrebertsioa</string>
+    <string name="about_morphe_up_to_date">Eguneratuta</string>
+    <string name="about_morphe_close">Itxi</string>
 </resources>

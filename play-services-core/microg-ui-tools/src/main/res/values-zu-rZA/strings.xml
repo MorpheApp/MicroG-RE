@@ -32,4 +32,14 @@
     <string name="about_root_libraries">Imilayibrari efakwe</string>
     <!--Settings About-->
     <string name="about_morphe_description">IMorphe iyiprojekthi evulekile ekuncekilwe ukulungisa izinhlelo ze-Android kusetshenziswa ama-patches</string>
+    <string name="about_morphe_links">Izixhumanisi ezisemthethweni</string>
+    <string name="about_morphe_donate">Nikela</string>
+    <string name="about_morphe_website">Iwebhusayithi</string>
+    <string name="about_morphe_translations">Ukuhumusha</string>
+    <string name="about_morphe_supporters">Abasekela</string>
+    <string name="about_morphe_contributors">Abanikezile</string>
+    <string name="about_morphe_version">Inguqulo</string>
+    <string name="about_morphe_prerelease">Inguqulo yesikhathi esingaphambi kokukhipha</string>
+    <string name="about_morphe_up_to_date">Sekuvuselelwe</string>
+    <string name="about_morphe_close">Vala</string>
 </resources>

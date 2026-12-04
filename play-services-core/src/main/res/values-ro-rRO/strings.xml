@@ -182,12 +182,32 @@ Vă rugăm să configurați o parolă, un PIN sau un model de blocare."</string>
     <string name="pref_about_title">Despre MicroG RE</string>
     <string name="pref_hide_launcher_icon">Ascunde pictograma din lansator</string>
     <string name="hide_launcher_icon_dialog_message">Dacă este activată, MicroG va fi ascuns din lansatorul de aplicații. MicroG poate fi deschis din informațiile aplicației găsite în lista de aplicații de sistem a dispozitivului.</string>
+    <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
+    <string name="hide_launcher_icon_switch_title">Treci la versiunea fără iconiță?</string>
+    <string name="hide_launcher_icon_switch_message">Această versiune nu poate ascunde iconița. Pentru a o ascunde, MicroG RE va descărca versiunea fără iconiță de pe GitHub și o va instala peste aceasta. Conturile și setările tale sunt păstrate.\n\nUlterior, deschide MicroG RE din pagina Info aplicație din setările dispozitivului tău.</string>
+    <string name="hide_launcher_icon_switch_action">Descărcare și instalare</string>
     <string name="hide_launcher_icon_updating_title">Te rugăm să aștepți în timp ce aplicația este actualizată</string>
     <string name="pref_language_title">Limbă</string>
     <string name="pref_language_system_default">Implicit de sistem</string>
     <string name="pref_github_summary">Repozitorul codului sursă</string>
     <string name="pref_update_title">Verifică actualizările</string>
     <string name="pref_update_summary">Verifică pe GitHub dacă există o versiune mai nouă.</string>
+    <string name="pref_app_settings_title">Setări aplicație</string>
+    <string name="pref_app_settings_summary">Limbă, aspect, iconiță de lansare și actualizări</string>
+    <string name="prefcat_app_settings_general">Generalități</string>
+    <string name="prefcat_app_settings_updates">Actualizări</string>
+    <string name="pref_pure_black_title">Negru pur</string>
+    <string name="pref_pure_black_summary">Folosește fundaluri negre pure în modul întunecat</string>
+    <!-- Contributors and supporters sheets (opened from About), as in Morphe Manager -->
+    <string name="people_all_time">Tot timpul</string>
+    <string name="people_6_months">6 luni</string>
+    <string name="people_3_months">3 luni</string>
+    <string name="people_period">Perioadă</string>
+    <string name="people_supporters_description">Susținători pe Open Collective</string>
+    <string name="people_become_supporter">Devino un susținător</string>
+    <string name="people_more">Și încă %s</string>
+    <string name="people_unavailable">Lista nu a putut fi încărcată</string>
+    <string name="people_prior_development">Dezvoltare anterioară</string>
     <string name="update_include_prerelease">Include versiuni de dezvoltare</string>
     <string name="update_available_title">Actualizare disponibilă</string>
     <string name="update_available_prerelease_title">Actualizare disponibilă (pre-lansare)</string>
@@ -195,6 +215,15 @@ Vă rugăm să configurați o parolă, un PIN sau un model de blocare."</string>
     <string name="update_now">Actualizează</string>
     <string name="update_whats_new">Noutăți</string>
     <string name="update_ignore">Ignoră</string>
+    <string name="update_later">Mai târziu</string>
+    <string name="update_prerelease_badge">Pre-lansare</string>
+    <string name="update_installed_label">Instalat</string>
+    <string name="update_new_label">Nou</string>
+    <string name="update_download_size">Dimensiune descărcare: %s</string>
+    <string name="update_download_connecting">Conectare…</string>
+    <string name="update_download_progress">%1$s din %2$s</string>
+    <string name="update_download_speed">%s/s</string>
+    <string name="update_download_speed_eta">%1$s/s · %2$s</string>
     <string name="update_downloading_title">Se descarcă actualizarea…</string>
     <string name="update_download_failed">Descărcarea a eșuat. Verifică conexiunea și încearcă din nou.</string>
     <string name="update_signature_mismatch">Aplicația nu poate fi actualizată, semnăturile sunt diferite.</string>
@@ -204,12 +233,13 @@ Vă rugăm să configurați o parolă, un PIN sau un model de blocare."</string>
     <string name="update_open_settings">Setări</string>
     <string name="update_check_failed">Nu s-a putut verifica existența actualizărilor. Verifică conexiunea și încearcă din nou.</string>
     <string name="update_up_to_date_title">Ești la zi</string>
-    <string name="update_up_to_date_message">MicroG-RE v%s este cea mai recentă versiune.</string>
+    <string name="update_up_to_date_message">MicroG RE v%s este cea mai recentă versiune.</string>
+    <string name="about_update_available">Actualizare disponibilă: %s</string>
     <string name="update_notification_title">Actualizare disponibilă</string>
     <string name="update_notification_text">Noua versiune v%s este disponibila. Atinge pentru a actualiza</string>
     <string name="update_notification_channel">Actualizări</string>
     <string name="update_notification_permission_title">Notificări</string>
-    <string name="update_notification_permission_message">Pentru a te anunța atunci când este disponibilă o nouă actualizare, MicroG-RE are nevoie de permisiunea de a trimite notificări. Te rugăm să permiți notificările, astfel încât alertele de actualizare să ajungă la tine.</string>
+    <string name="update_notification_permission_message">Pentru a vă informa când este disponibilă o nouă actualizare, MicroG RE are nevoie de permisiunea de a trimite notificări. Vă rugăm să permiteți notificările pentru ca alertele de actualizare să vă ajungă.</string>
     <string name="update_notification_permission_allow">Permite</string>
     <string name="update_notification_permission_not_now">Nu acum</string>
     <string name="update_notification_permission_open_settings">Deschide setările</string>
@@ -481,11 +511,14 @@ Unele aplicații pot nu mai putea fi înregistrate din nou după această acțiu
     <string name="self_check_action_download_morphe">Descărcați Morphe</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
     <string name="abi_mismatch_title">A fost instalată o variantă de arhitectură greșită</string>
-    <string name="abi_mismatch_message">"Acest build MicroG-RE conține doar biblioteci pe 64 de biți (arm64), dar acest dispozitiv rulează un spațiu de utilizator pe 32 de biți.
+    <string name="abi_mismatch_message">"Această versiune MicroG RE conține doar bibliteci de 64 de biți (arm64), dar acest dispozitiv rulează un userspace de 32 de biți.
 
-Funcțiile care necesită Conscrypt (autentificare în cont, streaming, BotGuard, falsificarea fluxurilor video, SponsorBlock, Return YouTube Dislike etc.) nu vor funcționa corect și pot cauza probleme de redare sau „Unable to find a default SSL provider”.
+Funcțiile care necesită Conscrypt (autentificarea în cont, streaming, BotGuard, spoof de fluxuri video, SponsorBlock, Return YouTube Dislike etc.) nu vor funcționa corect și pot cauza probleme de redare sau eroarea \"Unable to find a default SSL provider\".
 
-Instalați în schimb APK-ul ARMv7 sau Universal."</string>
+Instalați în schimb APK-ul ARMv7 sau cel Universal."</string>
     <string name="abi_mismatch_download_armv7">Descărcați APK-ul ARMv7</string>
     <string name="abi_mismatch_downloading_title">Se descarcă varianta corectă…</string>
+    <!-- Toast shown after a crash log file is written -->
+    <string name="crash_log_saved_documents">Jurnalul de erori MicroG a fost salvat în documentele utilizatorului: %s</string>
+    <string name="crash_log_saved">Jurnalul de erori MicroG a fost salvat: %s</string>
 </resources>

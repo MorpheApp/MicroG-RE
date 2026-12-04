@@ -27,4 +27,17 @@
         <item quantity="one">Fehlende Berechtigung anfordern</item>
         <item quantity="other">Fehlende Berechtigungen anfordern</item>
     </plurals>
+    <plurals name="update_download_seconds_left">
+        <item quantity="one">%d Sekunde verbleibend</item>
+        <item quantity="other">%d Sekunden verbleibend</item>
+    </plurals>
+    <plurals name="update_download_minutes_left">
+        <item quantity="one">%d Minute verbleibend</item>
+        <item quantity="other">%d Minuten verbleibend</item>
+    </plurals>
+    <!-- Under the title of the contributors sheet: how many are listed for the period picked. -->
+    <plurals name="people_contributor_count">
+        <item quantity="one">%s Benutzer</item>
+        <item quantity="other">%s Benutzer</item>
+    </plurals>
 </resources>

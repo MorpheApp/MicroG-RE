@@ -180,14 +180,34 @@
     <string name="pref_gcm_confirm_new_apps_title">Підтвердити нові застосунки</string>
     <string name="pref_gcm_confirm_new_apps_summary">Запитувати перед реєстрацією нового застосунку для отримання push-сповіщень</string>
     <string name="pref_about_title">Про MicroG RE</string>
-    <string name="pref_hide_launcher_icon">Приховати іконку в лаунчері</string>
+    <string name="pref_hide_launcher_icon">Приховати значок у лаунчері</string>
     <string name="hide_launcher_icon_dialog_message">Якщо увімкнено, MicroG буде приховано в лаунчері. MicroG можна відкрити через інформацію про застосунок у системному списку застосунків пристрою.</string>
+    <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
+    <string name="hide_launcher_icon_switch_title">Перейти на збірку без значка?</string>
+    <string name="hide_launcher_icon_switch_message">Ця збірка не може приховати свій значок. Щоб приховати його, MicroG RE завантажить збірку без значка з GitHub і встановить її поверх цієї. Ваші облікові записи та налаштування буде збережено.\n\nПісля цього відкрийте MicroG RE зі сторінки \"Про застосунок\" у налаштуваннях пристрою.</string>
+    <string name="hide_launcher_icon_switch_action">Завантажити та встановити</string>
     <string name="hide_launcher_icon_updating_title">Зачекайте, поки застосунок оновлюється</string>
     <string name="pref_language_title">Мова</string>
     <string name="pref_language_system_default">Системна</string>
     <string name="pref_github_summary">Репозиторій вихідного коду</string>
     <string name="pref_update_title">Перевірка наявності оновлень</string>
     <string name="pref_update_summary">Перевірте GitHub на наявність новішої версії.</string>
+    <string name="pref_app_settings_title">Налаштування застосунку</string>
+    <string name="pref_app_settings_summary">Мова, вигляд, значок у лаунчері та оновлення</string>
+    <string name="prefcat_app_settings_general">Загальні</string>
+    <string name="prefcat_app_settings_updates">Оновлення</string>
+    <string name="pref_pure_black_title">Чисто чорний</string>
+    <string name="pref_pure_black_summary">Використовує справді чорний фон у темному режимі</string>
+    <!-- Contributors and supporters sheets (opened from About), as in Morphe Manager -->
+    <string name="people_all_time">За весь час</string>
+    <string name="people_6_months">6 місяців</string>
+    <string name="people_3_months">3 місяці</string>
+    <string name="people_period">Період</string>
+    <string name="people_supporters_description">Спонсори в Open Collective</string>
+    <string name="people_become_supporter">Стати підтримувачем</string>
+    <string name="people_more">І ще %s</string>
+    <string name="people_unavailable">Не вдалося завантажити список</string>
+    <string name="people_prior_development">Попередня розробка</string>
     <string name="update_include_prerelease">Включати dev-збірки</string>
     <string name="update_available_title">Доступне оновлення</string>
     <string name="update_available_prerelease_title">Доступне оновлення (передреліз)</string>
@@ -195,6 +215,15 @@
     <string name="update_now">Оновити</string>
     <string name="update_whats_new">Що нового</string>
     <string name="update_ignore">Ігнорувати</string>
+    <string name="update_later">Пізніше</string>
+    <string name="update_prerelease_badge">Попередній реліз</string>
+    <string name="update_installed_label">Встановлено</string>
+    <string name="update_new_label">Нове</string>
+    <string name="update_download_size">Розмір завантаження: %s</string>
+    <string name="update_download_connecting">Підключення…</string>
+    <string name="update_download_progress">%1$s із %2$s</string>
+    <string name="update_download_speed">%s/с</string>
+    <string name="update_download_speed_eta">%1$s/с · %2$s</string>
     <string name="update_downloading_title">Завантаження оновлення…</string>
     <string name="update_download_failed">Помилка завантаження. Перевірте з\'єднання та спробуйте ще раз.</string>
     <string name="update_signature_mismatch">Неможливо оновити застосунок, оскільки підписи відрізняються.</string>
@@ -204,12 +233,13 @@
     <string name="update_open_settings">Налаштування</string>
     <string name="update_check_failed">Не вдалося перевірити наявність оновлень. Перевірте з\'єднання та спробуйте ще раз.</string>
     <string name="update_up_to_date_title">У вас актуальна версія</string>
-    <string name="update_up_to_date_message">MicroG-RE v%s є останньою версією.</string>
+    <string name="update_up_to_date_message">MicroG RE v%s - остання версія.</string>
+    <string name="about_update_available">Доступне оновлення: %s</string>
     <string name="update_notification_title">Доступне оновлення</string>
     <string name="update_notification_text">Доступна нова версія v%s, натисніть, щоб оновити</string>
     <string name="update_notification_channel">Оновлення</string>
     <string name="update_notification_permission_title">Сповіщення</string>
-    <string name="update_notification_permission_message">Щоб повідомляти вас про наявність нового оновлення, MicroG-RE потребує дозволу на надсилання сповіщень. Будь ласка, дозвольте сповіщення, щоб отримувати повідомлення про оновлення.</string>
+    <string name="update_notification_permission_message">Щоб повідомляти вас про нові оновлення, MicroG RE потребує дозволу на надсилання сповіщень. Дозвольте сповіщення, щоб оповіщення про оновлення доходили до вас.</string>
     <string name="update_notification_permission_allow">Дозволити</string>
     <string name="update_notification_permission_not_now">Не зараз</string>
     <string name="update_notification_permission_open_settings">Відкрити налаштування</string>
@@ -481,11 +511,14 @@
     <string name="self_check_action_download_morphe">Завантажити Morphe</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
     <string name="abi_mismatch_title">Встановлено неправильний варіант архітектури</string>
-    <string name="abi_mismatch_message">"Ця збірка MicroG-RE містить лише 64-бітні (arm64) бібліотеки, але на цьому пристрої запущено 32-бітний користувацький простір.
+    <string name="abi_mismatch_message">"Ця збірка MicroG RE містить лише 64-бітні (arm64) бібліотеки, але цей пристрій використовує 32-бітний користувацький простір.
 
-Функції, що потребують Conscrypt (вхід в облікові записи, стримінг, BotGuard, підміна відеопотоків, SponsorBlock, Return YouTube Dislike тощо), працюватимуть неправильно й можуть спричиняти проблеми з відтворенням або помилку \"Unable to find a default SSL provider\".
+Функції, яким потрібен Conscrypt (вхід в обліковий запис, потокове відтворення, BotGuard, Підміна відеопотоків, SponsorBlock, Return YouTube Dislike тощо), працюватимуть некоректно й можуть спричинити проблеми з відтворенням або помилку \"Unable to find a default SSL provider\".
 
-Натомість встановіть APK ARMv7 або універсальний APK."</string>
+Замість цього встановіть APK ARMv7 або Universal."</string>
     <string name="abi_mismatch_download_armv7">Завантажити APK ARMv7</string>
     <string name="abi_mismatch_downloading_title">Завантаження правильного варіанту…</string>
+    <!-- Toast shown after a crash log file is written -->
+    <string name="crash_log_saved_documents">Журнал збою MicroG збережено в документах користувача: %s</string>
+    <string name="crash_log_saved">Журнал збою MicroG збережено: %s</string>
 </resources>

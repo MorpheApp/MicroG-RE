@@ -32,4 +32,14 @@
     <string name="about_root_libraries">使用的程式庫</string>
     <!--Settings About-->
     <string name="about_morphe_description">Morphe 是一個開源專案，目的在透過修補來修改 Android 應用程式</string>
+    <string name="about_morphe_links">官方連結</string>
+    <string name="about_morphe_donate">捐贈</string>
+    <string name="about_morphe_website">網站</string>
+    <string name="about_morphe_translations">翻譯</string>
+    <string name="about_morphe_supporters">支持者</string>
+    <string name="about_morphe_contributors">貢獻者</string>
+    <string name="about_morphe_version">版本</string>
+    <string name="about_morphe_prerelease">預先發佈</string>
+    <string name="about_morphe_up_to_date">已追上</string>
+    <string name="about_morphe_close">關閉</string>
 </resources>

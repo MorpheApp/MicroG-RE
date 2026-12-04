@@ -25,4 +25,14 @@
     <string name="self_check_resolution_permission">ແຕະບ່ອນນີ້ເພື່ອໃຫ້ການອະນຸຍາດ. ການບໍ່ໃຫ້ການອະນຸຍາດອາດເຮັດໃຫ້ແອັບພລິເຄຊັນເຮັດວຽກຜິດພາດ.</string>
     <string name="about_root_summary">ບົດສະຫຼຸບ</string>
     <!--Settings About-->
+    <string name="about_morphe_links">ລິງຢ່າງເປັນທາງການ</string>
+    <string name="about_morphe_donate">ບໍລິຈາກ</string>
+    <string name="about_morphe_website">ເວັບໄຊ</string>
+    <string name="about_morphe_translations">ການແປ</string>
+    <string name="about_morphe_supporters">ຜູ້ສະໜັບສະໜູນ</string>
+    <string name="about_morphe_contributors">ຜູ້ປະກອບສ່ວນ</string>
+    <string name="about_morphe_version">ເວີຊັນ</string>
+    <string name="about_morphe_prerelease">ເວີຊັນກ່ອນປ່ອຍຕົວ</string>
+    <string name="about_morphe_up_to_date">ທັນສະໄໝແລ້ວ</string>
+    <string name="about_morphe_close">ປິດ</string>
 </resources>

@@ -170,12 +170,32 @@ Vui lòng thiết lập mật khẩu, mã PIN hoặc khóa màn hình bằng m�
     <string name="pref_about_title">Giới thiệu về microG RE</string>
     <string name="pref_hide_launcher_icon">Ẩn ứng dụng</string>
     <string name="hide_launcher_icon_dialog_message">Nếu bật, MicroG sẽ bị ẩn trong trình khởi chạy ứng dụng của bạn. MicroG có thể được mở từ thông tin ứng dụng trong danh sách ứng dụng hệ thống trên thiết bị của bạn.</string>
+    <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
+    <string name="hide_launcher_icon_switch_title">Chuyển sang bản build không có biểu tượng?</string>
+    <string name="hide_launcher_icon_switch_message">Bản build này không thể ẩn biểu tượng. Để ẩn, MicroG RE sẽ tải bản build không biểu tượng từ GitHub và cài đặt đè lên bản này. Các tài khoản và cài đặt của bạn sẽ được giữ nguyên.\n\nSau đó, hãy mở MicroG RE từ trang Thông tin ứng dụng trong cài đặt thiết bị.</string>
+    <string name="hide_launcher_icon_switch_action">Tải xuống và cài đặt</string>
     <string name="hide_launcher_icon_updating_title">Vui lòng đợi trong khi ứng dụng đang được cập nhật</string>
     <string name="pref_language_title">Ngôn ngữ</string>
     <string name="pref_language_system_default">Mặc định hệ thống</string>
     <string name="pref_github_summary">Kho lưu trữ mã nguồn</string>
     <string name="pref_update_title">Kiểm tra cập nhật</string>
     <string name="pref_update_summary">Kiểm tra GitHub để tìm phiên bản mới hơn.</string>
+    <string name="pref_app_settings_title">Cài đặt ứng dụng</string>
+    <string name="pref_app_settings_summary">Ngôn ngữ, giao diện, biểu tượng trình khởi chạy và cập nhật</string>
+    <string name="prefcat_app_settings_general">Chung</string>
+    <string name="prefcat_app_settings_updates">Cập nhật</string>
+    <string name="pref_pure_black_title">Đen tuyền</string>
+    <string name="pref_pure_black_summary">Sử dụng nền đen thuần trong chế độ tối</string>
+    <!-- Contributors and supporters sheets (opened from About), as in Morphe Manager -->
+    <string name="people_all_time">Mọi thời điểm</string>
+    <string name="people_6_months">6 tháng</string>
+    <string name="people_3_months">3 tháng</string>
+    <string name="people_period">Giai đoạn</string>
+    <string name="people_supporters_description">Người ủng hộ trên Open Collective</string>
+    <string name="people_become_supporter">Trở thành người ủng hộ</string>
+    <string name="people_more">Và %s người khác</string>
+    <string name="people_unavailable">Không thể tải danh sách</string>
+    <string name="people_prior_development">Trước đây</string>
     <string name="update_include_prerelease">Bao gồm các bản dựng dev</string>
     <string name="update_available_title">Đã có bản cập nhật</string>
     <string name="update_available_prerelease_title">Có bản cập nhật (bản phát hành trước)</string>
@@ -183,6 +203,15 @@ Vui lòng thiết lập mật khẩu, mã PIN hoặc khóa màn hình bằng m�
     <string name="update_now">Cập nhật</string>
     <string name="update_whats_new">Có gì mới</string>
     <string name="update_ignore">Bỏ qua</string>
+    <string name="update_later">Để sau</string>
+    <string name="update_prerelease_badge">Bản phát hành trước</string>
+    <string name="update_installed_label">Đã cài đặt</string>
+    <string name="update_new_label">Mới</string>
+    <string name="update_download_size">Kích thước tải xuống: %s</string>
+    <string name="update_download_connecting">Đang kết nối…</string>
+    <string name="update_download_progress">%1$s/%2$s</string>
+    <string name="update_download_speed">%s/s</string>
+    <string name="update_download_speed_eta">%1$s/s · %2$s</string>
     <string name="update_downloading_title">Đang tải bản cập nhật…</string>
     <string name="update_download_failed">Tải xuống thất bại. Kiểm tra kết nối của bạn và thử lại.</string>
     <string name="update_signature_mismatch">Không thể cập nhật ứng dụng, do chữ ký khác nhau.</string>
@@ -192,12 +221,13 @@ Vui lòng thiết lập mật khẩu, mã PIN hoặc khóa màn hình bằng m�
     <string name="update_open_settings">Thiết lập</string>
     <string name="update_check_failed">Không thể kiểm tra bản cập nhật. Kiểm tra kết nối của bạn và thử lại.</string>
     <string name="update_up_to_date_title">Bạn đang dùng phiên bản mới nhất</string>
-    <string name="update_up_to_date_message">MicroG-RE v%s là phiên bản mới nhất.</string>
+    <string name="update_up_to_date_message">MicroG RE v%s là phiên bản mới nhất.</string>
+    <string name="about_update_available">Đã có bản cập nhật: %s</string>
     <string name="update_notification_title">Đã có bản cập nhật</string>
     <string name="update_notification_text">Có bản v%s mới, nhấn để cập nhật</string>
     <string name="update_notification_channel">Cập nhật</string>
     <string name="update_notification_permission_title">Thông báo</string>
-    <string name="update_notification_permission_message">Để cho bạn biết khi có bản cập nhật mới, MicroG-RE cần quyền gửi thông báo. Vui lòng cho phép thông báo để các cảnh báo cập nhật có thể đến được với bạn.</string>
+    <string name="update_notification_permission_message">Để thông báo cho bạn khi có bản cập nhật mới, MicroG RE cần quyền gửi thông báo. Vui lòng cho phép thông báo để bạn có thể nhận được các cảnh báo cập nhật.</string>
     <string name="update_notification_permission_allow">Cho phép</string>
     <string name="update_notification_permission_not_now">Từ từ</string>
     <string name="update_notification_permission_open_settings">Mở cài đặt</string>
@@ -469,11 +499,14 @@ Một số ứng dụng có thể không đăng ký lại được và sẽ cầ
     <string name="self_check_action_download_morphe">Tải Morphe</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
     <string name="abi_mismatch_title">Đã cài đặt biến thể kiến trúc không đúng.</string>
-    <string name="abi_mismatch_message">"Bản dựng MicroG-RE này chỉ chứa thư viện 64-bit (arm64), nhưng thiết bị này đang chạy không gian người dùng 32-bit.
+    <string name="abi_mismatch_message">"Bản build MicroG RE này chỉ chứa các thư viện 64-bit (arm64), nhưng thiết bị này đang chạy userspace 32-bit.
 
-Các tính năng cần Conscrypt (đăng nhập tài khoản, phát trực tuyến, BotGuard, giả mạo luồng video, SponsorBlock, Return YouTube Dislike, v.v.) sẽ không hoạt động đúng và có thể gây ra sự cố phát lại hoặc \"Không thể tìm thấy nhà cung cấp SSL mặc định\".
+Các tính năng cần Conscrypt (đăng nhập tài khoản, phát trực tuyến, BotGuard, spoof luồng video, SponsorBlock, Return YouTube Dislike, v.v.) sẽ không hoạt động bình thường và có thể gây ra sự cố phát lại hoặc \"Không tìm thấy nhà cung cấp SSL mặc định\".
 
-Thay vào đó, hãy cài đặt APK ARMv7 hoặc Universal."</string>
+Hãy cài đặt APK ARMv7 hoặc Universal thay thế."</string>
     <string name="abi_mismatch_download_armv7">Tải xuống APK ARMv7</string>
     <string name="abi_mismatch_downloading_title">Đang tải xuống biến thể phù hợp…</string>
+    <!-- Toast shown after a crash log file is written -->
+    <string name="crash_log_saved_documents">Nhật ký sự cố MicroG đã được lưu vào tài liệu người dùng: %s</string>
+    <string name="crash_log_saved">Nhật ký sự cố MicroG đã được lưu: %s</string>
 </resources>

@@ -27,4 +27,17 @@
         <item quantity="one">درخواست مجوزهای داده‌نشده</item>
         <item quantity="other">درخواست مجوزهای داده‌نشده</item>
     </plurals>
+    <plurals name="update_download_seconds_left">
+        <item quantity="one">%d ثانیه باقی مانده</item>
+        <item quantity="other">%d ثانیه باقی مانده</item>
+    </plurals>
+    <plurals name="update_download_minutes_left">
+        <item quantity="one">%d دقیقه باقی مانده</item>
+        <item quantity="other">%d دقیقه باقی مانده</item>
+    </plurals>
+    <!-- Under the title of the contributors sheet: how many are listed for the period picked. -->
+    <plurals name="people_contributor_count">
+        <item quantity="one">%s کاربر</item>
+        <item quantity="other">%s کاربر</item>
+    </plurals>
 </resources>

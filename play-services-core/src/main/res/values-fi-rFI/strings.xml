@@ -180,12 +180,32 @@ Voit poistaa Google-laitteen rekisteröinnin käytöstä tilin asennuksen jälke
     <string name="pref_about_title">Tietoja: microG RE</string>
     <string name="pref_hide_launcher_icon">Piilota kuvake sovellusvalikosta</string>
     <string name="hide_launcher_icon_dialog_message">Jos toiminto on käytössä, MicroG piilotetaan sovellusvalikosta. MicroG on avattavissa laitteesi järjestelmäsovellusluettelossa olevista sovelluksen tiedoista.</string>
+    <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
+    <string name="hide_launcher_icon_switch_title">Vaihdatko versioon, jossa ei ole kuvaketta?</string>
+    <string name="hide_launcher_icon_switch_message">Tämä versio ei voi piilottaa kuvakettaan. Piilottaakseen sen MicroG RE lataa GitHubista kuvaketta vailla olevan version ja asentaa sen tämän päälle. Tilisi ja asetuksesi säilyvät.\n\nAvaa tämän jälkeen MicroG RE laitteen asetusten Sovellustiedot-sivulta.</string>
+    <string name="hide_launcher_icon_switch_action">Lataa ja asenna</string>
     <string name="hide_launcher_icon_updating_title">Odota, kun sovellusta päivitetään</string>
     <string name="pref_language_title">Kieli</string>
     <string name="pref_language_system_default">Järjestelmän oletus</string>
     <string name="pref_github_summary">Lähdekoodivarasto</string>
     <string name="pref_update_title">Tarkista päivitykset</string>
     <string name="pref_update_summary">Tarkista GitHubista uudempi versio.</string>
+    <string name="pref_app_settings_title">Sovelluksen asetukset</string>
+    <string name="pref_app_settings_summary">Kieli, ulkoasu, käynnistyskuvake ja päivitykset</string>
+    <string name="prefcat_app_settings_general">Yleiset</string>
+    <string name="prefcat_app_settings_updates">Päivitykset</string>
+    <string name="pref_pure_black_title">Täysin musta</string>
+    <string name="pref_pure_black_summary">Käyttää täysin mustia taustoja tummassa tilassa</string>
+    <!-- Contributors and supporters sheets (opened from About), as in Morphe Manager -->
+    <string name="people_all_time">Kaikki ajat</string>
+    <string name="people_6_months">6 kuukautta</string>
+    <string name="people_3_months">3 kuukautta</string>
+    <string name="people_period">Jakso</string>
+    <string name="people_supporters_description">Tukijat Open Collectivessa</string>
+    <string name="people_become_supporter">Tule tukijaksi</string>
+    <string name="people_more">Ja %s muuta</string>
+    <string name="people_unavailable">Luetteloa ei voitu ladata</string>
+    <string name="people_prior_development">Aiempi kehitys</string>
     <string name="update_include_prerelease">Sisällytä kehitysversiot</string>
     <string name="update_available_title">Päivitys on saatavilla</string>
     <string name="update_available_prerelease_title">Päivitys on saatavilla (esijulkaisu)</string>
@@ -193,6 +213,15 @@ Voit poistaa Google-laitteen rekisteröinnin käytöstä tilin asennuksen jälke
     <string name="update_now">Päivitä</string>
     <string name="update_whats_new">Mitä uutta</string>
     <string name="update_ignore">Ohita</string>
+    <string name="update_later">Myöhemmin</string>
+    <string name="update_prerelease_badge">Esijulkaisu</string>
+    <string name="update_installed_label">Asennettu</string>
+    <string name="update_new_label">Uusi</string>
+    <string name="update_download_size">Latauskoko: %s</string>
+    <string name="update_download_connecting">Yhdistetään…</string>
+    <string name="update_download_progress">%1$s / %2$s</string>
+    <string name="update_download_speed">%s/s</string>
+    <string name="update_download_speed_eta">%1$s/s · %2$s</string>
     <string name="update_downloading_title">Ladataan päivitystä…</string>
     <string name="update_download_failed">Lataus epäonnistui. Tarkista verkkoyhteys ja yritä uudelleen.</string>
     <string name="update_signature_mismatch">Sovellusta ei voi päivittää, koska allekirjoitukset ovat erilaiset.</string>
@@ -202,12 +231,13 @@ Voit poistaa Google-laitteen rekisteröinnin käytöstä tilin asennuksen jälke
     <string name="update_open_settings">Asetukset</string>
     <string name="update_check_failed">Päivitysten tarkistus epäonnistui. Tarkista verkkoyhteys ja yritä uudelleen.</string>
     <string name="update_up_to_date_title">Olet ajan tasalla</string>
-    <string name="update_up_to_date_message">MicroG-RE v%s on uusin versio.</string>
+    <string name="update_up_to_date_message">MicroG RE v%s on uusin versio.</string>
+    <string name="about_update_available">Päivitys saatavilla: %s</string>
     <string name="update_notification_title">Päivitys on saatavillla</string>
     <string name="update_notification_text">Uusi v%s on saatavillla, napauta päivittääksesi</string>
     <string name="update_notification_channel">Päivitykset</string>
     <string name="update_notification_permission_title">Ilmoitukset</string>
-    <string name="update_notification_permission_message">Jotta saat tiedon, kun uusi päivitys on saatavilla, MicroG-RE tarvitsee luvan ilmoitusten lähettämiseen. Salli ilmoitukset, jotta päivitysilmoitukset tavoittavat sinut.</string>
+    <string name="update_notification_permission_message">Jotta voimme ilmoittaa sinulle, kun uusi päivitys on saatavilla, MicroG RE tarvitsee luvan lähettää ilmoituksia. Salli ilmoitukset, jotta päivitysilmoitukset tavoittavat sinut.</string>
     <string name="update_notification_permission_allow">Salli</string>
     <string name="update_notification_permission_not_now">Ei nyt</string>
     <string name="update_notification_permission_open_settings">Avaa asetukset</string>
@@ -478,11 +508,14 @@ Jotkin sovellukset eivät välttämättä pysty rekisteröitymään uudelleen t�
     <string name="self_check_action_download_morphe">Lataa Morphe</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
     <string name="abi_mismatch_title">Väärä arkkitehtuurivariantti asennettu</string>
-    <string name="abi_mismatch_message">"Tämä MicroG-RE-koonti sisältää vain 64-bittisiä (arm64) kirjastoja, mutta tämä laite käyttää 32-bittistä käyttäjätilaa.
+    <string name="abi_mismatch_message">"Tämä MicroG RE -versio sisältää vain 64-bittiset (arm64) kirjastot, mutta tällä laitteella on käytössä 32-bittinen käyttäjätila.
 
-Conscryptiä tarvitsevat ominaisuudet (tilille kirjautuminen, suoratoisto, BotGuard, videostreamien väärentäminen, SponsorBlock, Return YouTube Dislike jne.) eivät toimi kunnolla ja voivat aiheuttaa toisto-ongelmia tai \"Unable to find a default SSL provider\" -virheen.
+Ominaisuudet, jotka vaativat Conscryptia (tilille kirjautuminen, suoratoisto, BotGuard, videostriimien spoofaus, SponsorBlock, Return YouTube Dislike jne.), eivät toimi kunnolla ja voivat aiheuttaa toistoon liittyviä ongelmia tai virheen \"Unable to find a default SSL provider\".
 
 Asenna sen sijaan ARMv7- tai Universal-APK."</string>
     <string name="abi_mismatch_download_armv7">Lataa ARMv7 APK</string>
     <string name="abi_mismatch_downloading_title">Ladataan oikeaa varianttia…</string>
+    <!-- Toast shown after a crash log file is written -->
+    <string name="crash_log_saved_documents">MicroG-kaatumis loki tallennettu käyttäjän asiakirjoihin: %s</string>
+    <string name="crash_log_saved">MicroG-kaatumis loki tallennettu: %s</string>
 </resources>
