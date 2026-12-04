@@ -70,7 +70,7 @@
     <string name="signin_confirm_title">อนุญาตให้เข้าสู่ระบบ <xliff:g example="F-Droid">%1$s</xliff:g></string>
     <string name="signin_confirm_button_text">อนุญาตและแชร์</string>
     <string name="signin_subtext_sharing">ในการดำเนินการต่อ microG จะแชร์ชื่อ ที่อยู่อีเมล และรูปโปรไฟล์ของบัญชี Google ของคุณกับ <xliff:g example="F-Droid">%1$s</xliff:g></string>
-    <string name="perm_status_broadcast_label">ฟังสถานะภายในการกระจายเสียง</string>
+    <string name="perm_status_broadcast_label">ฟังการออกอากาศสถานะภายใน</string>
     <string name="perm_gsf_read_gservices_label">อ่านการกำหนดค่าเซอร์วิสของ Google</string>
     <string name="perm_c2dm_receive_label">ฟังข้อความ C2DM</string>
     <string name="perm_c2dm_send_label">ส่งข้อความ C2DM ไปยังแอปอื่น ๆ</string>
@@ -325,7 +325,7 @@
     <string name="pref_safetynet_test_invalid_json">JSON ไม่ถูกต้อง</string>
     <string name="push_notifications_summary_off">ปิด</string>
     <string name="push_notifications_summary_automatic">เปิด / อัตโนมัติ: %s</string>
-    <string name="push_notifications_summary_manual">เปิด / แบบธรรมดา: %s</string>
+    <string name="push_notifications_summary_manual">เปิด / ด้วยตนเอง: %s</string>
     <string name="push_notifications_summary_values_seconds">%s วินาที</string>
     <string name="push_notifications_summary_values_minutes">%s นาที</string>
     <string name="pref_vending_licensing_category">การอนุญาตของ Google Play</string>

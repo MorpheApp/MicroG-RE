@@ -126,8 +126,8 @@ Imposta una password, un PIN o un blocco schermo con schema."</string>
     <string name="cond_gcm_bat_action">Ignora le ottimizzazioni</string>
     <string name="cond_perm_title">Mancanza di autorizzazioni</string>
     <string name="prefs_account">Preferenze account</string>
-    <string name="prefs_account_privacy">Informazioni personali &amp; privacy</string>
-    <string name="prefs_account_security">Accesso &amp; sicurezza</string>
+    <string name="prefs_account_privacy">Informazioni personali e privacy</string>
+    <string name="prefs_account_security">Accesso e sicurezza</string>
     <string name="pref_auth_trust_google_title">Trust Google per le autorizzazioni dell\'app</string>
     <string name="pref_auth_trust_google_summary">Quando disabilitato, all\'utente viene chiesto prima che la richiesta di autorizzazione di un\'app venga inviata a Google. Alcune applicazioni non riusciranno a utilizzare l\'account Google se questa opzione è disabilitata.</string>
     <string name="pref_auth_visible_title">Consenti alle app di trovare gli account</string>
@@ -358,9 +358,9 @@ Alcune app potrebbero non essere in grado di registrarsi nuovamente dopo questa 
     <string name="pref_allow_upload_game_played">Consenti caricamento dei giochi giocati</string>
     <string name="pref_allow_upload_game_played_summary">Quando disabilitato, il gioco non segnalerà lo stato di gioco giocato dopo l\'accesso al gioco e alcuni giochi potrebbero non riuscire ad accedere.</string>
     <string name="pref_change_default_game_player">Cambia account per i giochi</string>
-    <string name="pref_change_default_game_player_summary">Cambia l\'account predefinito per i giochi &amp; Cambia l\'account per gioco.</string>
+    <string name="pref_change_default_game_player_summary">Cambia l\'account predefinito per i giochi e Cambia l\'account per gioco.</string>
     <string name="pref_delete_game_account_data">Elimina dati di Play Games</string>
-    <string name="pref_delete_game_account_data_summary">Elimina account Play Games &amp; tutti i dati &amp; Elimina dati dei singoli giochi.</string>
+    <string name="pref_delete_game_account_data_summary">Elimina account Play Games e tutti i dati e Elimina dati dei singoli giochi.</string>
     <string name="credentials_assisted_cancel">Annulla</string>
     <string name="credentials_assisted_continue">Continua</string>
     <string name="credentials_assisted_confirmation_header">Accesso in corso</string>
@@ -421,7 +421,7 @@ Alcune app potrebbero non essere in grado di registrarsi nuovamente dopo questa 
     <string name="games_change_default_account_for_all_games_snackbar_success_message">Accederai a tutti i giochi con %1$s</string>
     <string name="games_change_default_account_for_new_games_snackbar_success_message">Accederai ai nuovi giochi con %1$s</string>
     <string name="games_account_display_content">Account attuale: %1$s</string>
-    <string name="games_delete_profile_header">Elimina account Play Games &amp; tutti i dati</string>
+    <string name="games_delete_profile_header">Elimina account Play Games e tutti i dati</string>
     <string name="games_delete_profile_explanation">Elimina definitivamente il tuo account Google Play Giochi, XP e tutti i dati del profilo. Questa azione potrebbe anche eliminare i tuoi punteggi, progressi (giochi salvati) e impostazioni nei giochi a cui hai giocato.</string>
     <string name="games_delete_profile_button">Elimina definitivamente</string>
     <string name="games_delete_game_data_header">Elimina dati dei singoli giochi</string>
