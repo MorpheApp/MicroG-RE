@@ -11,22 +11,20 @@
         app:layout_constraintRight_toRightOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         android:text="@string/credentials_assisted_confirmation_header"
-        android:textAppearance="?attr/textAppearanceListItem"
+        android:textAppearance="?attr/textAppearanceTitleLarge"
         android:gravity="center"
-        android:textSize="20sp"
         android:paddingVertical="20dp"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"/>
 
-    <ProgressBar
+    <com.google.android.material.progressindicator.LinearProgressIndicator
         android:id="@+id/sign_loading_progress"
         app:layout_constraintTop_toBottomOf="@id/sign_loading_title"
         app:layout_constraintLeft_toLeftOf="parent"
         app:layout_constraintRight_toRightOf="parent"
-        style="?android:attr/progressBarStyleHorizontal"
         android:indeterminate="true"
         android:layout_width="match_parent"
-        android:layout_height="3dp"/>
+        android:layout_height="wrap_content"/>
 
     <LinearLayout
         app:layout_constraintTop_toBottomOf="@id/sign_loading_progress"
@@ -71,7 +69,7 @@
             android:visibility="gone"
             android:textColor="?colorPrimary"
             android:paddingVertical="4dp"
-            android:paddingHorizontal="10dp"
+            android:paddingHorizontal="12dp"
             android:layout_height="wrap_content"/>
 
     </LinearLayout>

@@ -19,7 +19,7 @@
             android:icon="@drawable/ic_recaptcha"
             android:process=":ui"
             android:exported="false"
-            android:theme="@style/Theme.AppCompat.Light.Dialog.NoActionBar">
+            android:theme="@style/Theme.App.Dialog">
             <intent-filter>
                 <action android:name="${basePackageName}.gms.safetynet.RECAPTCHA_ACTIVITY" />
 

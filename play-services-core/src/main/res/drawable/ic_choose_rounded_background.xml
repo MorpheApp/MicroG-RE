@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Account list in the assisted sign-in sheet: a container one step above the sheet
+     (colorSurfaceContainerLow), so it shows in light and dark mode alike. -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
-    <solid android:color="#10000000" />
-    <corners android:radius="24dp"/>
+    <solid android:color="?attr/colorSurfaceContainerHigh" />
+    <corners android:radius="24dp" />
 </shape>

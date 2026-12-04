@@ -24,7 +24,6 @@ import androidx.core.os.BundleCompat
 import androidx.core.os.bundleOf
 import androidx.core.text.HtmlCompat
 import androidx.core.view.MenuProvider
-import androidx.core.view.setPadding
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.NavController
@@ -35,6 +34,7 @@ import androidx.preference.PreferenceCategory
 import androidx.preference.PreferenceFragmentCompat
 import androidx.preference.PreferenceManager
 import androidx.preference.TwoStatePreference
+import com.google.android.material.progressindicator.CircularProgressIndicator
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -142,16 +142,18 @@ class LocationPreferencesFragment : PreferenceFragmentCompat() {
 
     private fun openImportExportDialog() {
         val listView = ListView(requireContext()).apply {
-            setPadding(8.dp, 16.dp, 8.dp, 16.dp)
-            adapter = ArrayAdapter<String>(requireContext(), android.R.layout.simple_list_item_1).apply {
+            setPadding(0, 8.dp, 0, 16.dp)
+            // M3 dialog lists have no dividers between items.
+            divider = null
+            dividerHeight = 0
+            adapter = ArrayAdapter<String>(requireContext(), R.layout.location_dialog_list_item).apply {
                 add(requireContext().getString(R.string.location_data_export_wifi_title))
                 add(requireContext().getString(R.string.location_data_export_cell_title))
                 add(requireContext().getString(R.string.location_data_import_title))
             }
         }
-        val progress = ProgressBar(requireContext()).apply {
-            layoutParams = ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)
-            setPadding(20.dp)
+        val progress = CircularProgressIndicator(requireContext()).apply {
+            layoutParams = FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.CENTER)
             isIndeterminate = true
             visibility = View.GONE
         }

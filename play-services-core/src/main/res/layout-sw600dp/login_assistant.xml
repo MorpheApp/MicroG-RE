@@ -2,6 +2,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/auth_root"
+    android:background="?attr/colorSettingsPage"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:animateLayoutChanges="true"
@@ -12,7 +13,7 @@
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
         android:layout_marginHorizontal="8dp"
-        android:theme="@style/ThemeOverlay.Material3.Toolbar.CircleNavigationButton"
+        android:theme="@style/ThemeOverlay.MicroG.Toolbar.CircleNavigationButton"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
@@ -91,7 +92,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="16dp"
                         android:textAppearance="?attr/textAppearanceDisplayMediumEmphasized"
-                        android:textColor="?android:textColorPrimary"
+                        android:textColor="?attr/colorOnSurface"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toBottomOf="@+id/logo_view"
@@ -111,7 +112,7 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:textAppearance="?attr/textAppearanceBodyLarge"
-                            android:textColor="?android:textColorPrimary"
+                            android:textColor="?attr/colorOnSurface"
                             tools:text="@string/auth_before_connect" />
                     </FrameLayout>
                 </androidx.constraintlayout.widget.ConstraintLayout>
@@ -121,7 +122,7 @@
                 android:id="@+id/content_divider"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                app:dividerColor="?attr/colorSurfaceContainerHighest"
+                app:dividerColor="?attr/colorOutlineVariant"
                 app:dividerThickness="1dp"
                 app:layout_constraintBottom_toTopOf="@+id/button_container"
                 app:layout_constraintEnd_toEndOf="parent"
@@ -143,7 +144,7 @@
                     style="@style/Widget.Material3Expressive.Button.TonalButton"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginEnd="6dp"
+                    android:layout_marginEnd="4dp"
                     android:layout_weight="1"
                     tools:text="@string/auth_huawei_button" />
 
@@ -152,7 +153,7 @@
                     style="@style/Widget.Material3Expressive.Button"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="6dp"
+                    android:layout_marginStart="4dp"
                     android:layout_weight="1"
                     tools:text="@string/auth_sign_in" />
             </androidx.appcompat.widget.LinearLayoutCompat>

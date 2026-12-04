@@ -10,18 +10,18 @@
         android:layout_height="wrap_content"
         android:layout_alignParentTop="true"
         android:layout_margin="16dp"
-        android:textAppearance="@android:style/TextAppearance.Large"
+        android:textAppearance="?attr/textAppearanceTitleLarge"
         tools:text="Need this permission for ..." />
 
     <LinearLayout
         android:id="@+id/hint_sl"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="@android:color/white"
+        android:background="?android:attr/colorBackground"
         android:orientation="vertical"
-        android:paddingStart="30dp"
+        android:paddingStart="24dp"
         android:paddingTop="10dp"
-        android:paddingEnd="30dp"
+        android:paddingEnd="24dp"
         android:visibility="gone"
         tools:visibility="visible">
 
@@ -37,20 +37,20 @@
                 android:scrollbars="none">
 
                 <TextView
+                    android:textAppearance="?attr/textAppearanceBodyLarge"
                     android:id="@+id/hint_content_tv"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:textColor="@android:color/darker_gray"
-                    android:text="@string/permission_hint"
-                    android:textSize="16sp" />
+                    android:textColor="?attr/colorOnSurfaceVariant"
+                    android:text="@string/permission_hint" />
 
                 <TextView
+                    android:textAppearance="?attr/textAppearanceBodyLarge"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
                     android:text="@string/permission_setting_hint_title"
-                    android:textColor="@android:color/black"
-                    android:textSize="16sp"
+                    android:textColor="?attr/colorOnSurface"
                     android:textStyle="bold" />
 
                 <ImageView
@@ -86,24 +86,22 @@
             android:layout_marginBottom="12dp"
             android:layout_height="wrap_content">
 
-            <Button
+            <com.google.android.material.button.MaterialButton
+                style="?attr/materialButtonStyle"
                 android:id="@+id/open_setting_tv"
                 android:layout_width="0dp"
-                android:layout_height="match_parent"
+                android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:gravity="center"
-                android:text="@string/open_settings"
-                android:textSize="14sp" />
+                android:text="@string/open_settings" />
 
-            <Button
+            <com.google.android.material.button.MaterialButton
+                style="@style/Widget.Material3Expressive.Button.TonalButton"
                 android:id="@+id/decline_remind_tv"
                 android:layout_width="0dp"
-                android:layout_height="match_parent"
+                android:layout_height="wrap_content"
                 android:layout_marginStart="16dp"
                 android:layout_weight="1"
-                android:gravity="center"
                 android:text="@string/dont_remind_again"
-                android:textSize="14sp"
                 android:layout_marginLeft="16dp" />
 
         </LinearLayout>

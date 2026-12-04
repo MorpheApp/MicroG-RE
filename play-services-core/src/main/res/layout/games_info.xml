@@ -15,61 +15,46 @@
   ~ limitations under the License.
   -->
 
+<!-- M3 dialog: hero icons, headline, supporting text, actions. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:orientation="vertical">
-
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:gravity="center_horizontal"
-        android:paddingTop="10dp"
-        android:text="@string/games_title"
-        android:textColor="?attr/colorPrimary"/>
-
-    <View
-        android:id="@+id/no_progress_bar"
-        android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:layout_marginBottom="10dp"
-        android:layout_marginTop="10dp"
-        android:background="@color/dialog_border_color"/>
+    android:orientation="vertical"
+    android:paddingTop="24dp">
 
     <LinearLayout
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_gravity="center_horizontal"
-        android:paddingTop="15dp">
+        android:layout_gravity="center_horizontal">
 
         <FrameLayout
             android:layout_width="64dp"
             android:layout_height="64dp"
-            android:layout_marginEnd="-3dp"
-            android:layout_marginRight="-3dp"
+            android:layout_marginEnd="-4dp"
             android:background="@drawable/circle_shape_background"
-            android:padding="10dp">
+            android:padding="12dp">
 
             <ImageView
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:src="@drawable/ic_gamepad"/>
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_gamepad" />
         </FrameLayout>
 
         <FrameLayout
             android:layout_width="64dp"
             android:layout_height="64dp"
-            android:layout_marginLeft="-3dp"
-            android:layout_marginStart="-3dp"
+            android:layout_marginStart="-4dp"
             android:background="@drawable/circle_shape_background"
-            android:padding="10dp">
+            android:padding="12dp">
 
             <ImageView
                 android:id="@+id/app_icon"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                tools:src="@mipmap/ic_launcher"/>
+                android:importantForAccessibility="no"
+                tools:src="@mipmap/ic_launcher" />
         </FrameLayout>
     </LinearLayout>
 
@@ -77,32 +62,39 @@
         android:id="@+id/title"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
         android:gravity="center_horizontal"
-        android:padding="15dp"
+        android:paddingHorizontal="24dp"
         android:text="@string/games_info_title"
-        android:textColor="?attr/colorAccent"
-        android:textSize="18sp"/>
+        android:textAppearance="?attr/textAppearanceHeadlineSmall"
+        android:textColor="?attr/colorOnSurface" />
 
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:padding="10dp"
-        android:text="@string/games_info_content"/>
+        android:layout_marginTop="16dp"
+        android:paddingHorizontal="24dp"
+        android:text="@string/games_info_content"
+        android:textAppearance="?attr/textAppearanceBodyMedium"
+        android:textColor="?attr/colorOnSurfaceVariant" />
 
+    <!-- M3 dialog actions: text buttons at the end, 24dp from the content and the edges. -->
     <LinearLayout
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="end"
+        android:layout_marginTop="16dp"
         android:orientation="horizontal"
-        android:paddingBottom="5dp"
-        android:paddingLeft="10dp"
-        android:paddingRight="10dp">
+        android:paddingStart="24dp"
+        android:paddingEnd="24dp"
+        android:paddingBottom="16dp">
 
-        <Button
+        <com.google.android.material.button.MaterialButton
             android:id="@android:id/button1"
-            style="?attr/buttonBarButtonStyle"
+            style="@style/Widget.Material3.Button.TextButton.Dialog"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@android:string/ok"/>
+            android:text="@android:string/ok" />
     </LinearLayout>
+
 </LinearLayout>

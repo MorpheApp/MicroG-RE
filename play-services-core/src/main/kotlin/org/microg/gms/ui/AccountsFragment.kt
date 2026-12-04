@@ -94,7 +94,7 @@ class AccountsFragment : PreferenceFragmentCompat() {
         // page was drawn, they slid in with everything below them moving down.
         updateSettings()
         super.onViewCreated(view, savedInstanceState)
-        view.setBackgroundColor(MaterialColors.getColor(view, android.R.attr.colorBackground))
+        view.setBackgroundColor(MaterialColors.getColor(view, org.microg.gms.base.core.R.attr.colorSettingsPage))
         addAccountFab()
         setupPreferenceListeners()
         // In the app bar while the page is the one shown

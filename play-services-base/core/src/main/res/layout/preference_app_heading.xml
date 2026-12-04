@@ -38,9 +38,7 @@
             android:ellipsize="marquee"
             android:gravity="center"
             android:singleLine="false"
-            android:textAppearance="@style/TextAppearance.AppCompat.Subhead"
-            android:textColor="?android:attr/textColorPrimary"
-            android:textSize="20sp"
+            android:textAppearance="@style/TextAppearance.MicroG.AppHeading"
             tools:text="@tools:sample/lorem" />
     </LinearLayout>
 </RelativeLayout>

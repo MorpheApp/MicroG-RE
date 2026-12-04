@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:paddingVertical="10dp"
+    android:paddingVertical="12dp"
     android:background="?android:attr/colorBackground"
     android:layout_height="wrap_content">
 
     <TextView
+        android:textAppearance="?attr/textAppearanceBodySmall"
         android:id="@+id/achievements_header_title"
-        android:textSize="12sp"
-        android:textColor="?android:attr/textColorSecondary"
+        android:textColor="?attr/colorOnSurfaceVariant"
         android:layout_width="wrap_content"
         android:layout_centerVertical="true"
         android:layout_height="wrap_content"/>

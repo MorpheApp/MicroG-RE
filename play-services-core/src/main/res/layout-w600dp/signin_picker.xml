@@ -58,7 +58,7 @@
                 android:layout_height="wrap_content"
                 android:text="@string/signin_picker_title"
                 android:maxLines="2"
-                style="@style/TextAppearance.AppCompat.Title" />
+                android:textAppearance="?attr/textAppearanceTitleLarge" />
 
             <TextView
                 android:id="@+id/picker_subtitle"
@@ -69,7 +69,7 @@
                 android:layout_height="wrap_content"
                 android:text="@{@string/signin_picker_subtitle(appName)}"
                 tools:text="@string/signin_picker_subtitle"
-                style="@style/TextAppearance.AppCompat.Medium" />
+                android:textAppearance="?attr/textAppearanceTitleMedium" />
 
             <TextView
                 android:id="@+id/picker_subtext"
@@ -78,7 +78,7 @@
                 android:layout_margin="24dp"
                 android:maxLines="6"
                 android:text='@{@string/signin_subtext_sharing(appName) + (policySpanned != null ? " " + policySpanned : "")}'
-                style="@style/TextAppearance.AppCompat.Small"
+                android:textAppearance="?attr/textAppearanceBodyMedium"
                 tools:text="To continue, microG will share name, email address and profile picture of your Google Account with Test App. Before using this app, review its privacy policy and terms of service." />
         </LinearLayout>
 
@@ -92,10 +92,12 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
+                android:divider="@null"
                 app:alpha="@{listProgressSpinner ? 0.6f : 1.0f}"
                 tools:listitem="@layout/signin_account_row" />
 
-            <ProgressBar
+            <com.google.android.material.progressindicator.CircularProgressIndicator
+                android:indeterminate="true"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"

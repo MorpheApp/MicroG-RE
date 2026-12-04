@@ -30,28 +30,28 @@
             android:orientation="vertical">
 
             <TextView
+                android:textAppearance="?attr/textAppearanceBodyMedium"
                 android:id="@+id/account_display_name"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:textSize="14sp" />
+                android:layout_height="wrap_content" />
 
             <TextView
+                android:textAppearance="?attr/textAppearanceBodySmall"
                 android:id="@+id/account_email"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:textSize="12sp" />
+                android:layout_height="wrap_content" />
 
             <TextView
+                android:textAppearance="?attr/textAppearanceBodySmall"
                 android:id="@+id/account_description"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:textSize="12sp" />
+                android:layout_height="wrap_content" />
         </LinearLayout>
     </LinearLayout>
 
     <View
         android:id="@+id/multi_account_line"
         android:layout_width="match_parent"
-        android:layout_height="2dp"
-        android:background="?android:attr/listDivider" />
+        android:layout_height="1dp"
+        android:background="?attr/colorOutlineVariant" />
 </LinearLayout>

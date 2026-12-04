@@ -25,25 +25,28 @@
         android:orientation="vertical">
 
         <TextView
+            android:textAppearance="?attr/textAppearanceBodyLarge"
+            android:textColor="?attr/colorOnSurface"
             android:id="@+id/sign_in_key_name"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:textSize="14sp"
             tools:text="User name" />
 
         <TextView
+            android:textAppearance="?attr/textAppearanceBodyMedium"
+            android:textColor="?attr/colorOnSurfaceVariant"
             android:id="@+id/sign_in_key_email"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:paddingVertical="2dp"
-            android:textSize="12sp"
             tools:text="User id" />
 
         <TextView
+            android:textAppearance="?attr/textAppearanceBodySmall"
+            android:textColor="?attr/colorOnSurfaceVariant"
             android:id="@+id/sign_in_key_description"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/fido_sign_in_selection_description"
-            android:textSize="12sp" />
+            android:text="@string/fido_sign_in_selection_description" />
     </LinearLayout>
 </LinearLayout>

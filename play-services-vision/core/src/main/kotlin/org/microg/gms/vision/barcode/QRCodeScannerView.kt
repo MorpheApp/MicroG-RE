@@ -7,7 +7,9 @@ package org.microg.gms.vision.barcode
 
 import android.content.Context
 import android.graphics.Canvas
+import android.graphics.Color
 import android.graphics.Paint
+import android.graphics.Path
 import android.graphics.RectF
 import android.util.AttributeSet
 import android.view.View
@@ -20,6 +22,7 @@ import androidx.camera.core.Preview
 import androidx.camera.lifecycle.ProcessCameraProvider
 import androidx.camera.view.PreviewView
 import androidx.core.content.ContextCompat
+import androidx.core.content.res.use
 import com.google.common.util.concurrent.ListenableFuture
 import com.google.mlkit.vision.barcode.internal.Barcode
 import com.google.zxing.BarcodeFormat
@@ -29,6 +32,7 @@ import com.google.zxing.MultiFormatReader
 import com.google.zxing.NotFoundException
 import com.google.zxing.PlanarYUVLuminanceSource
 import com.google.zxing.common.HybridBinarizer
+import org.microg.gms.vision.core.R
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
 
@@ -45,8 +49,11 @@ class QRCodeScannerView @JvmOverloads constructor(
     }
 
     init {
+        val frameColor = context.obtainStyledAttributes(attrs, R.styleable.QRCodeScannerView, defStyleAttr, 0).use {
+            it.getColor(R.styleable.QRCodeScannerView_frameColor, Color.WHITE)
+        }
         addView(previewView)
-        addView(ScanOverlayView(context))
+        addView(ScanOverlayView(context, frameColor))
     }
 
     fun startScanner(onScanned: (Barcode?) -> Unit) {
@@ -84,14 +91,24 @@ class QRCodeScannerView @JvmOverloads constructor(
     }
 }
 
-private class ScanOverlayView(context: Context) : View(context) {
-    private val cornerLength = 160f
-    private val cornerThickness = 10f
+/**
+ * Scan frame over the camera preview: four rounded corner brackets in one color, with round
+ * line ends, sized in dp so they look the same on every screen density.
+ */
+private class ScanOverlayView(context: Context, frameColor: Int) : View(context) {
+    private val density = context.resources.displayMetrics.density
+    private val cornerLength = 40f * density
+    private val cornerRadius = 16f * density
     private val paint = Paint().apply {
         isAntiAlias = true
-        strokeWidth = cornerThickness
+        color = frameColor
+        strokeWidth = 4f * density
+        strokeCap = Paint.Cap.ROUND
+        strokeJoin = Paint.Join.ROUND
         style = Paint.Style.STROKE
     }
+    private val path = Path()
+    private val arc = RectF()
 
     override fun onDraw(canvas: Canvas) {
         super.onDraw(canvas)
@@ -101,25 +118,28 @@ private class ScanOverlayView(context: Context) : View(context) {
         val top = (height - frameSize) / 2f
         val right = left + frameSize
         val bottom = top + frameSize
-        val frame = RectF(left, top, right, bottom)
 
-        val colors = listOf(0xFF4285F4.toInt(), 0xFFEA4335.toInt(), 0xFFFBBC05.toInt(), 0xFF34A853.toInt())
+        // Each corner: along one edge, around the rounded corner, along the other edge
+        path.reset()
+        corner(left, top, 1f, 1f)
+        corner(right, top, -1f, 1f)
+        corner(right, bottom, -1f, -1f)
+        corner(left, bottom, 1f, -1f)
+        canvas.drawPath(path, paint)
+    }
 
-        paint.color = colors[0]
-        canvas.drawLine(frame.left, frame.top, frame.left + cornerLength, frame.top, paint)
-        canvas.drawLine(frame.left, frame.top, frame.left, frame.top + cornerLength, paint)
-
-        paint.color = colors[1]
-        canvas.drawLine(frame.right, frame.top, frame.right - cornerLength, frame.top, paint)
-        canvas.drawLine(frame.right, frame.top, frame.right, frame.top + cornerLength, paint)
-
-        paint.color = colors[2]
-        canvas.drawLine(frame.left, frame.bottom, frame.left + cornerLength, frame.bottom, paint)
-        canvas.drawLine(frame.left, frame.bottom, frame.left, frame.bottom - cornerLength, paint)
-
-        paint.color = colors[3]
-        canvas.drawLine(frame.right, frame.bottom, frame.right - cornerLength, frame.bottom, paint)
-        canvas.drawLine(frame.right, frame.bottom, frame.right, frame.bottom - cornerLength, paint)
+    /** Corner at ([x], [y]); [dx]/[dy] (1 or -1) point into the frame. */
+    private fun corner(x: Float, y: Float, dx: Float, dy: Float) {
+        val d = 2 * cornerRadius
+        arc.set(
+            if (dx > 0) x else x - d, if (dy > 0) y else y - d,
+            if (dx > 0) x + d else x, if (dy > 0) y + d else y
+        )
+        path.moveTo(x, y + dy * cornerLength)
+        // The arc starts where the vertical edge meets it (left side 180, right side 0 degrees)
+        // and turns toward the horizontal edge
+        path.arcTo(arc, if (dx > 0) 180f else 0f, 90f * if (dx * dy > 0) 1f else -1f, false)
+        path.lineTo(x + dx * cornerLength, y)
     }
 }
 

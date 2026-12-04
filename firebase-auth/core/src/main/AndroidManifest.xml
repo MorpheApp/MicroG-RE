@@ -24,7 +24,7 @@
             android:name="org.microg.gms.firebase.auth.ReCaptchaActivity"
             android:exported="false"
             android:process=":ui"
-            android:theme="@style/Theme.AppCompat.Light.Dialog.Alert.NoActionBar" />
+            android:theme="@style/Theme.App.Dialog" />
         <!-- // RE changes start
         <service
             android:name="org.microg.gms.firebase.auth.ReCaptchaOverlayService"

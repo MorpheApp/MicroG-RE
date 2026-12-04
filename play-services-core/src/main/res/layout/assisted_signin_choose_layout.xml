@@ -4,11 +4,10 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
-    <ProgressBar
+    <com.google.android.material.progressindicator.LinearProgressIndicator
         android:id="@+id/sign_multi_progress"
-        style="?android:attr/progressBarStyleHorizontal"
         android:layout_width="match_parent"
-        android:layout_height="3dp"
+        android:layout_height="wrap_content"
         android:indeterminate="true"
         android:visibility="invisible"
         app:layout_constraintLeft_toLeftOf="parent"
@@ -23,18 +22,17 @@
         android:gravity="center"
         android:paddingTop="24dp"
         android:text="@string/credentials_assisted_choose_account_label"
-        android:textAppearance="?attr/textAppearanceListItem"
-        android:textSize="20sp"
+        android:textAppearance="?attr/textAppearanceTitleLarge"
         app:layout_constraintLeft_toLeftOf="parent"
         app:layout_constraintRight_toRightOf="parent"
         app:layout_constraintTop_toBottomOf="@id/sign_multi_progress" />
 
     <TextView
+        android:textAppearance="?attr/textAppearanceBodyMedium"
         android:id="@+id/sign_multi_description"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="@string/credentials_assisted_choose_account_subtitle"
-        android:textSize="14sp"
         android:gravity="center"
         android:layout_marginTop="6dp"
         android:paddingHorizontal="24dp"

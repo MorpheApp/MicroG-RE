@@ -407,7 +407,6 @@ private fun InstrumentItemView(
                 modifier = Modifier
                     .weight(1f)
                     .fillMaxHeight()
-                    .background(Color.Red)
             )
             ImageView(
                 data = it,

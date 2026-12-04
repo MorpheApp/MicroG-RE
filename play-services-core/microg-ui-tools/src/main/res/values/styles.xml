@@ -1,8 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
+    <!-- Round back button of the settings app bar. The Material overlay paints the circle
+         colorSurfaceContainer, which is the settings page color itself, so use the card
+         color instead. -->
+    <style name="ThemeOverlay.MicroG.Toolbar.CircleNavigationButton" parent="ThemeOverlay.Material3.Toolbar.CircleNavigationButton">
+        <item name="toolbarNavigationButtonCircleColor">?attr/colorSettingsCard</item>
+    </style>
+
     <!-- Link tile on the Morphe page: a tall tonal button with a leading icon and
-         start-aligned label, on the surface container role. -->
+         start-aligned label, in the settings card color. -->
     <style name="Widget.MicroG.MorpheLink" parent="Widget.Material3Expressive.Button.TonalButton">
         <item name="android:layout_height">wrap_content</item>
         <item name="android:minHeight">56dp</item>
@@ -13,7 +20,7 @@
         <item name="android:paddingEnd">16dp</item>
         <item name="android:textAppearance">?attr/textAppearanceTitleMedium</item>
         <item name="android:textColor">?attr/colorOnSurface</item>
-        <item name="backgroundTint">?attr/colorSurfaceContainer</item>
+        <item name="backgroundTint">?attr/colorSettingsCard</item>
         <item name="iconTint">?attr/colorPrimary</item>
         <item name="iconGravity">start</item>
         <item name="iconPadding">16dp</item>

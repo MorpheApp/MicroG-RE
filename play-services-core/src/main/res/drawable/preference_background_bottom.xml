@@ -9,7 +9,7 @@
                 android:bottomRightRadius="20dp"
                 android:topLeftRadius="4dp"
                 android:topRightRadius="4dp" />
-            <solid android:color="?attr/colorSurfaceContainer" />
+            <solid android:color="?attr/colorSettingsCard" />
         </shape>
     </item>
 </ripple>

@@ -68,7 +68,8 @@ class SafetyNetFragment : PreferenceFragmentCompat() {
         apps = preferenceScreen.findPreference("prefcat_safetynet_apps") ?: apps
         appsAll = preferenceScreen.findPreference("pref_safetynet_apps_all") ?: appsAll
         appsNone = preferenceScreen.findPreference("pref_safetynet_apps_none") ?: appsNone
-        droidguardUnsupported = preferenceScreen.findPreference("pref_droidguard_unsupported") ?: droidguardUnsupported
+        // The warning's group, so its spacer hides along with it.
+        droidguardUnsupported = preferenceScreen.findPreference("prefcat_droidguard_unsupported") ?: droidguardUnsupported
 
         // Saved state is a cheap local read: apply it before the list is first drawn.
         switchBarPreference.isEnabled = CheckinPreferences.isEnabled(requireContext())

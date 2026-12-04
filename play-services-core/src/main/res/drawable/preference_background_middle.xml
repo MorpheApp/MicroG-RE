@@ -5,7 +5,7 @@
     <item>
         <shape>
             <corners android:radius="4dp" />
-            <solid android:color="?attr/colorSurfaceContainer" />
+            <solid android:color="?attr/colorSettingsCard" />
         </shape>
     </item>
 </ripple>
