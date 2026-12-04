@@ -63,7 +63,10 @@ public class CheckinClient {
         connection.setRequestProperty("Accept-Encoding", "gzip");
         connection.setRequestProperty("User-Agent", "Android-Checkin/2.0 (vbox86p JLS36G); gzip");
 
-        Log.d(TAG, "-- Request --\n" + request);
+        // RE changes start
+        // The request holds the security token of the device and a token of every account
+        Log.d(TAG, "-- Request sent --");
+        // RE changes end
         OutputStream os = new GZIPOutputStream(connection.getOutputStream());
         os.write(request.encode());
         os.close();

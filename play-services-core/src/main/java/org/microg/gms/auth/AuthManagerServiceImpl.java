@@ -264,7 +264,9 @@ public class AuthManagerServiceImpl extends IAuthManagerService.Stub {
         if (packageName == null) packageName = extras.getString(KEY_CLIENT_PACKAGE_NAME);
         packageName = PackageUtils.getAndCheckCallingPackage(context, packageName, extras.getInt(KEY_CALLER_UID, 0), extras.getInt(KEY_CALLER_PID, 0));
 
-        Log.d(TAG, "clearToken: token:" + token + " extras:" + extras);
+        // RE changes start
+        Log.d(TAG, "clearToken: extras:" + extras);
+        // RE changes end
         AccountManager.get(context).invalidateAuthToken(AuthConstants.DEFAULT_ACCOUNT_TYPE, token);
 
         Bundle res = new Bundle();

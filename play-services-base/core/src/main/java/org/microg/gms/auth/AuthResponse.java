@@ -108,11 +108,14 @@ public class AuthResponse {
     @Override
     public String toString() {
         final StringBuilder sb = new StringBuilder("AuthResponse{");
-        sb.append("auth='").append(auth).append('\'');
-        if (Sid != null) sb.append(", Sid='").append(Sid).append('\'');
-        if (LSid != null) sb.append(", LSid='").append(LSid).append('\'');
-        if (token != null) sb.append(", token='").append(token).append('\'');
-        if (email != null) sb.append(", email='").append(email).append('\'');
+        // RE changes start
+        // This string ends up in the log, so it only tells which credentials are present.
+        sb.append("auth=").append(auth != null ? "<redacted>" : "null");
+        if (Sid != null) sb.append(", Sid=<redacted>");
+        if (LSid != null) sb.append(", LSid=<redacted>");
+        if (token != null) sb.append(", token=<redacted>");
+        if (email != null) sb.append(", email=<redacted>");
+        // RE changes end
         if (services != null) sb.append(", services='").append(services).append('\'');
         if (isGooglePlusUpgrade) sb.append(", isGooglePlusUpgrade=").append(isGooglePlusUpgrade);
         if (picasaUserName != null) sb.append(", picasaUserName='").append(picasaUserName).append('\'');
@@ -126,10 +129,12 @@ public class AuthResponse {
         if (!storeConsentRemotely) sb.append(", storeConsentRemotely=").append(storeConsentRemotely);
         if (permission != null) sb.append(", permission='").append(permission).append('\'');
         if (scopeConsentDetails != null) sb.append(", scopeConsentDetails='").append(scopeConsentDetails).append('\'');
-        if (consentDataBase64 != null) sb.append(", consentDataBase64='").append(consentDataBase64).append('\'');
-        if (auths != null) sb.append(", auths='").append(auths).append('\'');
-        if (itMetadata != null) sb.append(", itMetadata='").append(itMetadata).append('\'');
-        if (resolutionDataBase64 != null) sb.append(", resolutionDataBase64='").append(resolutionDataBase64).append('\'');
+        // RE changes start
+        if (consentDataBase64 != null) sb.append(", consentDataBase64=<redacted>");
+        if (auths != null) sb.append(", auths=<redacted>");
+        if (itMetadata != null) sb.append(", itMetadata=<redacted>");
+        if (resolutionDataBase64 != null) sb.append(", resolutionDataBase64=<redacted>");
+        // RE changes end
         if (capabilities != null) sb.append(", capabilitites='").append(capabilities).append('\'');
         if (expiresInDurationSec != 0) sb.append(", expiresInDurationSec='").append(expiresInDurationSec).append('\'');
         sb.append('}');

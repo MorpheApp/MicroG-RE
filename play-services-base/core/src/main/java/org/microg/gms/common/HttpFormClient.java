@@ -28,11 +28,58 @@ import java.lang.annotation.Target;
 import java.lang.reflect.Field;
 import java.net.HttpURLConnection;
 import java.net.URL;
+import java.util.Arrays;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 public class HttpFormClient {
     private static final String TAG = "GmsHttpFormClient";
+
+    // RE changes start
+    private static final String REDACTED = "<redacted>";
+
+    /**
+     * Keys of requests and responses whose values hold neither a credential nor an identifier of
+     * the user or the device. Every other value is kept out of the log, see {@link #redactForLog}.
+     */
+    private static final Set<String> LOGGABLE_KEYS = new HashSet<>(Arrays.asList(
+            // Requests
+            "app", "client_sig", "callerPkg", "callerSig", "sdk_version", "google_play_services_version",
+            "accountType", "service", "source", "is_called_from_account_manager",
+            "_opt_is_called_from_account_manager", "system_partition", "get_accountid", "has_permission",
+            "add_account", "delegation_type", "oauth2_foreground", "oauth2_prompt", "oauth2_include_profile",
+            "oauth2_include_email", "include_granted_scopes", "it_caveat_types", "check_email",
+            "cert", "app_ver", "sender", "delete", "target_ver",
+            // Responses
+            "issueAdvice", "Expiry", "ExpiresInDurationSec", "storeConsentRemotely", "grantedScopes",
+            "services", "GooglePlusUpgrade", "RopRevision", "Permission", "capabilities", "Error", "deleted"
+    ));
+
+    /**
+     * Returns the entries of a form body, which {@code separator} splits, with the value of every
+     * key outside {@link #LOGGABLE_KEYS} replaced. The bodies sent to and received from the auth
+     * endpoint carry the master token, service tokens and session cookies of the account, and the
+     * log is readable through adb, bug reports and by apps holding READ_LOGS.
+     */
+    static String redactForLog(String body, String separator) {
+        StringBuilder redacted = new StringBuilder();
+        for (String entry : body.split(separator)) {
+            if (entry.trim().isEmpty()) continue;
+            String[] keyValuePair = entry.split("=", 2);
+            String key = keyValuePair[0].trim();
+            if (redacted.length() > 0) redacted.append('\n');
+            if (keyValuePair.length == 2) {
+                redacted.append(key).append('=').append(LOGGABLE_KEYS.contains(key) ? keyValuePair[1].trim() : REDACTED);
+            } else {
+                // Not a key with a value, so nothing tells whether it may be logged
+                redacted.append(REDACTED);
+            }
+        }
+        return redacted.toString();
+    }
+    // RE changes end
 
     public static <T> T request(String url, Request request, Class<T> tClass) throws IOException {
         HttpURLConnection connection = (HttpURLConnection) new URL(url).openConnection();
@@ -85,7 +132,9 @@ public class HttpFormClient {
                 }
             }
 
-            Log.d(TAG, "-- Request --\n" + content);
+            // RE changes start
+            Log.d(TAG, "-- Request --\n" + redactForLog(content.toString(), "&"));
+            // RE changes end
             String replace = content.toString().trim().replace("\n", "");
             OutputStream os = connection.getOutputStream();
             os.write(replace.trim().getBytes());
@@ -102,7 +151,9 @@ public class HttpFormClient {
             }
 
             String result = new String(Utils.readStreamToEnd(connection.getInputStream()));
-            Log.d(TAG, "-- Response --\n" + result);
+            // RE changes start
+            Log.d(TAG, "-- Response --\n" + redactForLog(result, "\n"));
+            // RE changes end
             return parseResponse(tClass, connection, result);
         // RE changes start
         } finally {
@@ -171,7 +222,9 @@ public class HttpFormClient {
                 Log.w(TAG, e);
             }
             if (!matched) {
-                Log.w(TAG, "Response line '" + s + "' not processed");
+                // RE changes start
+                Log.w(TAG, "Response line '" + redactForLog(s, "\n") + "' not processed");
+                // RE changes end
             }
         }
         for (Field field : tClass.getDeclaredFields()) {
