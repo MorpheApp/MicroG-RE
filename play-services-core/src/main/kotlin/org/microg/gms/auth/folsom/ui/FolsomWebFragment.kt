@@ -26,6 +26,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import com.google.android.gms.auth.folsom.SharedKey
+import com.google.android.material.color.MaterialColors
 import okio.ByteString.Companion.toByteString
 import org.json.JSONObject
 import org.microg.gms.auth.folsom.Keys
@@ -83,7 +84,11 @@ class FolsomWebFragment : Fragment() {
 
     private fun setupContainerView(): FrameLayout {
         val container = FrameLayout(requireContext())
-        container.setBackgroundColor(if (isDarkMode()) Color.BLACK else Color.WHITE)
+        // Shown while the page loads: the theme surface, so it matches the app (dynamic color).
+        container.setBackgroundColor(
+            MaterialColors.getColor(requireContext(), com.google.android.material.R.attr.colorSurface,
+                if (isDarkMode()) Color.BLACK else Color.WHITE)
+        )
 
         progressBar = ProgressBar(requireContext()).also { pb ->
             val size = (48 * resources.displayMetrics.density).toInt()

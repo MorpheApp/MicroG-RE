@@ -10,7 +10,6 @@ import android.accounts.AccountManager
 import android.app.Dialog
 import android.content.DialogInterface
 import android.content.Intent
-import android.graphics.Color
 import android.os.Bundle
 import android.util.Log
 import android.view.KeyEvent
@@ -35,6 +34,7 @@ import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 import com.google.android.material.button.MaterialButton
+import com.google.android.material.color.MaterialColors
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -190,7 +190,7 @@ class AssistedSignInFragment : BottomSheetDialogFragment() {
                 } else {
                     accountView.findViewById<TextView>(R.id.account_description).apply {
                         text = getString(R.string.credentials_assisted_choose_account_error_tips)
-                        setTextColor(Color.RED)
+                        setTextColor(MaterialColors.getColor(this, androidx.appcompat.R.attr.colorError))
                     }
                     accountView.setOnClickListener(null)
                 }

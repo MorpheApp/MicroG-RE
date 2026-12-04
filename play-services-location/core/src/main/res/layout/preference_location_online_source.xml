@@ -8,9 +8,13 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:padding="8dp"
+    android:background="?attr/selectableItemBackground"
+    android:clickable="true"
+    android:minHeight="56dp"
     android:orientation="horizontal"
-    android:clickable="true">
+    android:paddingVertical="8dp"
+    android:paddingStart="12dp"
+    android:paddingEnd="24dp">
 
     <ImageView
         android:src="@drawable/ic_radio_unchecked"
@@ -20,55 +24,38 @@
         android:id="@+id/radio_button"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginStart="4dp"
+        android:importantForAccessibility="no"
         android:padding="12dp" />
 
     <TextView
         android:id="@android:id/title"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:textAppearance="?attr/textAppearanceListItem"
+        android:textAppearance="?attr/textAppearanceBodyLarge"
+        android:textColor="?attr/colorOnSurface"
         app:layout_constraintStart_toEndOf="@+id/radio_button"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0"
-        android:layout_marginStart="4dp"
+        android:layout_marginStart="8dp"
         tools:text="Positon" />
 
-    <androidx.constraintlayout.widget.ConstraintLayout
+    <TextView
         android:id="@+id/suggested_tag"
-        android:visibility="gone"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:background="@drawable/location_suggested_tag_background"
+        android:paddingHorizontal="8dp"
+        android:paddingVertical="2dp"
+        android:text="@string/pref_location_source_suggested"
+        android:textAppearance="?attr/textAppearanceLabelSmall"
+        android:textColor="?attr/colorOnSecondaryContainer"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="@android:id/title"
         app:layout_constraintStart_toEndOf="@android:id/title"
         app:layout_constraintTop_toTopOf="@android:id/title"
-        app:layout_constraintBottom_toBottomOf="@android:id/title"
-        android:layout_marginStart="4dp"
-        android:measureAllChildren="false"
-        tools:visibility="visible">
-
-        <View
-            android:background="?attr/colorAccent"
-            android:alpha="0.2"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintBottom_toBottomOf="parent"
-            android:layout_width="0dip"
-            android:layout_height="0dip" />
-
-        <TextView
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            android:paddingHorizontal="4dp"
-            android:paddingVertical="2dp"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/pref_location_source_suggested"
-            android:textAppearance="?attr/textAppearanceListItemSecondary"
-            android:textColor="?attr/colorAccent" />
-
-    </androidx.constraintlayout.widget.ConstraintLayout>
+        tools:visibility="visible" />
 
     <TextView
         android:id="@android:id/text1"
@@ -78,7 +65,8 @@
         app:layout_constraintStart_toStartOf="@android:id/title"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0"
-        android:layout_marginBottom="4dp"
-        android:textAppearance="?attr/textAppearanceListItemSecondary"
+        android:textAppearance="?attr/textAppearanceBodyMedium"
+        android:textColor="?attr/colorOnSurfaceVariant"
+        android:textColorLink="?attr/colorPrimary"
         tools:text="positon.xyz · Terms of Use" />
 </androidx.constraintlayout.widget.ConstraintLayout>

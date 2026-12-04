@@ -138,13 +138,15 @@ class AuthenticatorActivity : AppCompatActivity(), TransportHandlerCallback {
                     it.isSupported && it.shouldBeUsedInstantly(options, preselectedCredentialId)
                 }
                 if (instantTransport != null && instantTransport.transport in INSTANT_SUPPORTED_TRANSPORTS) {
+                    // The manifest theme (Theme.App.Translucent) is already see-through.
                     window.setBackgroundDrawable(ColorDrawable(0))
                     window.statusBarColor = Color.TRANSPARENT
-                    setTheme(org.microg.gms.base.core.R.style.Theme_Translucent)
                 }
             }
 
-            setTheme(androidx.appcompat.R.style.Theme_AppCompat_DayNight_NoActionBar)
+            // Full screen window on top of the app theme from the manifest. Only window
+            // attributes change, so the palette and its DynamicColors / pure black overlays stay.
+            setTheme(org.microg.gms.base.core.R.style.ThemeOverlay_App_FullscreenWindow)
             setContentView(R.layout.fido_authenticator_activity)
 
             lifecycleScope.launchWhenCreated {

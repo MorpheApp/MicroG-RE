@@ -32,14 +32,14 @@
             android:paddingTop="24dp"
             android:paddingBottom="8dp"
             android:text="@string/fido_qr_code_title"
-            android:textAppearance="@style/TextAppearance.AppCompat.Title" />
+            android:textAppearance="?attr/textAppearanceTitleLarge" />
 
         <TextView
             android:id="@+id/qr_code_body_text"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="24dp"
-            android:textAppearance="@style/TextAppearance.AppCompat.Body2"
+            android:textAppearance="?attr/textAppearanceBodyMedium"
             tools:text="@string/fido_qr_code_body" />
 
         <!-- QR Code Container -->
@@ -67,9 +67,9 @@
 
             </androidx.cardview.widget.CardView>
 
-            <ProgressBar
+            <com.google.android.material.progressindicator.CircularProgressIndicator
+                android:indeterminate="true"
                 android:id="@+id/qr_progress"
-                style="?android:attr/progressBarStyle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
@@ -81,13 +81,13 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:text="@string/fido_ble_generating"
-                android:textAppearance="@style/TextAppearance.AppCompat.Body2" />
+                android:textAppearance="?attr/textAppearanceBodyMedium" />
 
         </LinearLayout>
 
         <Button
             android:id="@+id/cancel_button"
-            style="@style/Widget.AppCompat.Button.Borderless"
+            style="?attr/borderlessButtonStyle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center"

@@ -29,6 +29,7 @@ import androidx.appcompat.widget.Toolbar
 import androidx.core.content.ContextCompat
 import androidx.core.graphics.drawable.DrawableCompat
 import com.google.android.gms.R
+import com.google.android.material.color.MaterialColors
 import org.microg.gms.accountsettings.ui.bridge.OcAdvertisingIdBridge
 import org.microg.gms.accountsettings.ui.bridge.OcAndroidIdBridge
 import org.microg.gms.accountsettings.ui.bridge.OcAppBarBridge
@@ -221,10 +222,14 @@ class MainActivity : AppCompatActivity() {
                 } else { this }
             }
             val layout = RelativeLayout(this)
+            // Toolbar colors come from the theme, so the bar matches the rest of the app
+            // (including dynamic color) instead of plain black or white.
+            val surfaceColor = MaterialColors.getColor(this, com.google.android.material.R.attr.colorSurface, if (isNightMode()) Color.BLACK else Color.WHITE)
+            val onSurfaceColor = MaterialColors.getColor(this, com.google.android.material.R.attr.colorOnSurface, if (isNightMode()) Color.WHITE else Color.BLACK)
             val titleView = TextView(this).apply {
                 text = ContextCompat.getString(context, R.string.pref_accounts_title)
                 textSize = 20f
-                setTextColor(if(isNightMode()) Color.WHITE else Color.BLACK)
+                setTextColor(onSurfaceColor)
                 maxLines = 1
                 ellipsize = TextUtils.TruncateAt.END
                 setTypeface(Typeface.create("sans-serif", Typeface.NORMAL))
@@ -232,7 +237,7 @@ class MainActivity : AppCompatActivity() {
             }
             val toolbar = Toolbar(this).apply {
                 id = View.generateViewId()
-                setBackgroundColor(if(isNightMode()) Color.BLACK else Color.WHITE)
+                setBackgroundColor(surfaceColor)
                 if (SDK_INT >= 21) {
                     backgroundTintList = null
                 }
@@ -240,7 +245,7 @@ class MainActivity : AppCompatActivity() {
                     addRule(RelativeLayout.ALIGN_PARENT_TOP)
                 }
                 val wrappedDrawable = ContextCompat.getDrawable(context, R.drawable.ic_arrow_close)?.let { DrawableCompat.wrap(it) }?.apply {
-                    DrawableCompat.setTint(this, if (isNightMode()) Color.WHITE else Color.BLACK)
+                    DrawableCompat.setTint(this, onSurfaceColor)
                 }
                 navigationIcon = wrappedDrawable ?: ContextCompat.getDrawable(context, R.drawable.ic_arrow_close)
                 setNavigationOnClickListener { finishActivity() }

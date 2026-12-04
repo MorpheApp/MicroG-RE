@@ -62,6 +62,9 @@ class SwitchBarPreference : TwoStatePreference {
             isChecked -> Pair(backgroundOn, androidx.appcompat.R.attr.colorControlActivated)
             else -> Pair(backgroundOff, androidx.appcompat.R.attr.colorButtonNormal)
         }
+        // Activated follows the checked state down to the title, so its color can track the
+        // background (on: primary container, off: surface container).
+        backgroundView.isActivated = isChecked && isEnabled
         if (backgroundDrawable != null) {
             backgroundView.setBackgroundDrawable(backgroundDrawable)
         } else {

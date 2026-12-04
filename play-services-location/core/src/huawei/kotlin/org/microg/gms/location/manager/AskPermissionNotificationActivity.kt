@@ -13,7 +13,6 @@ import android.app.NotificationManager
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
-import android.graphics.Color
 import android.graphics.Typeface
 import android.net.Uri
 import android.os.Build.VERSION.SDK_INT
@@ -21,7 +20,6 @@ import android.os.Bundle
 import android.provider.Settings
 import android.text.Spannable
 import android.text.SpannableStringBuilder
-import android.text.style.ForegroundColorSpan
 import android.text.style.StyleSpan
 import android.util.Log
 import android.view.View
@@ -93,8 +91,6 @@ class AskPermissionNotificationActivity : AppCompatActivity() {
 
         val hintTitle = getString(R.string.permission_hint_title)
         val builder = SpannableStringBuilder(hintTitle + getString(R.string.permission_hint))
-        val span = ForegroundColorSpan(Color.BLACK)
-        builder.setSpan(span, 0, hintTitle.length, Spannable.SPAN_INCLUSIVE_EXCLUSIVE)
         builder.setSpan(StyleSpan(Typeface.BOLD), 0, hintTitle.length, Spannable.SPAN_INCLUSIVE_EXCLUSIVE)
 
         val hintContentTv = findViewById<TextView>(R.id.hint_content_tv)

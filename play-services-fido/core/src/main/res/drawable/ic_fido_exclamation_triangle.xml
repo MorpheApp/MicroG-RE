@@ -1,4 +1,5 @@
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:tint="?attr/colorError"
     android:width="128dp"
     android:height="128dp"
     android:viewportWidth="1024"

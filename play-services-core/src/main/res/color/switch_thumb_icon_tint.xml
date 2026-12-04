@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?><!--
+  ~ SPDX-FileCopyrightText: 2026 microG Project Team
+  ~ SPDX-License-Identifier: Apache-2.0
+  -->
+
+<!-- The checked tick takes colorPrimary, the track color, so it always contrasts with the
+     colorOnPrimary thumb. The M3 default (colorOnPrimaryContainer) is the same tone as the
+     thumb in monochrome palettes, which hides the tick. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:alpha="0.38" android:color="?attr/colorOnSurface" android:state_checked="true" android:state_enabled="false" />
+    <item android:alpha="0.38" android:color="?attr/colorSurfaceContainerHighest" android:state_enabled="false" />
+    <item android:color="?attr/colorPrimary" android:state_checked="true" />
+    <item android:color="?attr/colorSurfaceContainerHighest" />
+</selector>

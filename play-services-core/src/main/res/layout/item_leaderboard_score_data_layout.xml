@@ -3,36 +3,37 @@
     android:orientation="vertical"
     android:gravity="center_vertical"
     android:layout_width="match_parent"
-    android:paddingStart="18dp"
+    android:paddingStart="16dp"
     android:layout_height="wrap_content">
 
     <de.hdodenhof.circleimageview.CircleImageView
         android:id="@+id/leaderboard_player_logo"
         android:layout_marginTop="12dp"
-        android:layout_width="42dp"
-        android:layout_height="42dp" />
+        android:layout_width="40dp"
+        android:layout_height="40dp" />
 
     <TextView
+        android:textAppearance="?attr/textAppearanceBodyMedium"
         android:layout_marginTop="2dp"
         android:id="@+id/leaderboard_player_name"
         android:layout_alignTop="@id/leaderboard_player_logo"
-        android:layout_marginStart="12dp"
+        android:layout_marginStart="16dp"
         android:layout_toEndOf="@id/leaderboard_player_logo"
         android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:textSize="13sp" />
+        android:layout_height="wrap_content" />
 
     <TextView
+        android:textAppearance="?attr/textAppearanceLabelSmall"
         android:id="@+id/leaderboard_player_score"
         android:layout_below="@id/leaderboard_player_name"
-        android:layout_marginStart="12dp"
+        android:layout_marginStart="16dp"
         android:layout_toEndOf="@id/leaderboard_player_logo"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:textColor="?android:attr/textColorSecondary"
-        android:textSize="11sp" />
+        android:textColor="?attr/colorOnSurfaceVariant" />
 
     <TextView
+        android:textAppearance="?attr/textAppearanceLabelSmall"
         android:id="@+id/leaderboard_player_rank"
         android:layout_alignTop="@id/leaderboard_player_logo"
         android:layout_alignBottom="@id/leaderboard_player_logo"
@@ -41,8 +42,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginEnd="12dp"
-        android:textColor="?android:attr/textColorSecondary"
-        android:textSize="11sp" />
+        android:textColor="?attr/colorOnSurfaceVariant" />
 
     <View
         android:id="@+id/leaderboard_score_line"
@@ -50,7 +50,7 @@
         android:layout_alignStart="@id/leaderboard_player_name"
         android:layout_below="@id/leaderboard_player_logo"
         android:layout_width="match_parent"
-        android:background="?android:attr/listDivider"
+        android:background="?attr/colorOutlineVariant"
         android:layout_height="1dp"/>
 
 </RelativeLayout>

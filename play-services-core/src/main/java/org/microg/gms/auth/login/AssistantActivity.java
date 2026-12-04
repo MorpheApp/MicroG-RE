@@ -31,6 +31,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.core.widget.NestedScrollView;
 
 import com.google.android.gms.R;
 
@@ -53,6 +54,20 @@ public abstract class AssistantActivity extends AppCompatActivity {
 
         findViewById(R.id.spoof_button).setOnClickListener(v -> onHuaweiButtonClicked());
         findViewById(R.id.next_button).setOnClickListener(v -> onNextButtonClicked());
+
+        // M3 uses a divider above a fixed action bar only to mark content scrolling under it:
+        // show it while there is more content below, hide it once everything is in view.
+        NestedScrollView scrollView = findViewById(R.id.auth_scroll_view);
+        View contentDivider = findViewById(R.id.content_divider);
+        Runnable updateDivider = () -> contentDivider.setVisibility(
+                scrollView.canScrollVertically(1) ? View.VISIBLE : View.INVISIBLE);
+        scrollView.setOnScrollChangeListener((NestedScrollView.OnScrollChangeListener)
+                (v, scrollX, scrollY, oldScrollX, oldScrollY) -> updateDivider.run());
+        scrollView.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> v.post(updateDivider));
+        View scrollContent = scrollView.getChildAt(0);
+        if (scrollContent != null) {
+            scrollContent.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> scrollView.post(updateDivider));
+        }
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.auth_root), (v, insets) -> {
             androidx.core.graphics.Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());

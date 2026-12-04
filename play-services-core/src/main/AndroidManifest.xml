@@ -257,7 +257,7 @@
             android:exported="true"
             android:label="@string/pick_place_title"
             android:process=":ui"
-            android:theme="@style/Theme.AppCompat.DayNight.NoActionBar">
+            android:theme="@style/Theme.App">
             <intent-filter>
                 <action android:name="${basePackageName}.android.gms.location.places.ui.PICK_PLACE" />
 
@@ -593,7 +593,7 @@
             android:excludeFromRecents="true"
             android:exported="false"
             android:process=":ui"
-            android:theme="@style/Theme.AppCompat.DayNight.Dialog" />
+            android:theme="@style/Theme.App.Dialog" />
 
         <activity
             android:name="org.microg.gms.auth.AskPackageOverrideActivity"
@@ -778,7 +778,7 @@
             android:exported="false"
             android:excludeFromRecents="true"
             android:configChanges="keyboardHidden|keyboard|orientation|screenSize"
-            android:theme="@style/Theme.AppCompat.DayNight.Dialog"/>
+            android:theme="@style/Theme.App.Dialog"/>
 
         <activity
             android:name="org.microg.gms.accountaction.AccountActionActivity"
@@ -887,7 +887,7 @@
             android:name="org.microg.gms.games.UpgradeActivity"
             android:exported="true"
             android:process=":ui"
-            android:theme="@style/Theme.AppCompat.DayNight.Dialog">
+            android:theme="@style/Theme.App.Dialog">
             <intent-filter>
                 <action android:name="${basePackageName}.android.gms.games.PLAY_GAMES_UPGRADE" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -1512,7 +1512,7 @@
             android:exported="true"
             android:process=":ui"
             android:excludeFromRecents="true"
-            android:theme="@style/Theme.AppCompat.DayNight.NoActionBar">
+            android:theme="@style/Theme.App">
             <intent-filter>
                 <action android:name="${basePackageName}.android.gms.mlkit.ACTION_SCAN_BARCODE" />
 

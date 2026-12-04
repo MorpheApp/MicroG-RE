@@ -21,7 +21,7 @@
         style="?attr/textAppearanceHeadlineSmall"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginTop="18dp"
+        android:layout_marginTop="16dp"
         android:ellipsize="end"
         android:maxLines="4"
         android:scrollbars="none"

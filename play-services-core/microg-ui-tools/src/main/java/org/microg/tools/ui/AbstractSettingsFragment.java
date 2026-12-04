@@ -33,7 +33,7 @@ public abstract class AbstractSettingsFragment extends PreferenceFragmentCompat 
     @Override
     public void onViewCreated(@NonNull View view, Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
-        view.setBackgroundColor(MaterialColors.getColor(view, android.R.attr.colorBackground));
+        view.setBackgroundColor(MaterialColors.getColor(view, R.attr.colorSettingsPage));
         setDivider(null);
         setDividerHeight(0);
     }

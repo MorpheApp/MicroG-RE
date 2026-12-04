@@ -8,5 +8,8 @@
     android:id="@+id/dot_chart"
     android:layout_width="match_parent"
     android:layout_height="230dp"
+    android:layout_marginStart="?attr/listPreferredItemPaddingStart"
+    android:layout_marginEnd="?attr/listPreferredItemPaddingEnd"
+    android:background="@drawable/preference_background_single"
     android:orientation="vertical"
     android:padding="16dp" />

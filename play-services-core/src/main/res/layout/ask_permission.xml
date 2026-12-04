@@ -14,122 +14,135 @@
   ~ limitations under the License.
   -->
 
+<!-- M3 dialog: hero icons, headline, supporting text, actions. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
-    android:orientation="vertical"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:orientation="vertical">
 
-    <TextView
-        android:gravity="center_horizontal"
-        android:paddingTop="10dp"
-        android:text="@string/account_manager_title"
-        android:textColor="?android:attr/textColorPrimary"
+    <!-- The top 24dp of the dialog doubles as the progress slot: the indicator shows there
+         while the request is processed, so nothing below moves. -->
+    <FrameLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content" />
+        android:layout_height="24dp">
 
-    <View
-        android:id="@+id/no_progress_bar"
-        android:layout_marginTop="10dp"
-        android:layout_marginBottom="10dp"
-        android:background="@color/dialog_border_color"
-        android:layout_width="match_parent"
-        android:layout_height="1dp" />
+        <com.google.android.material.progressindicator.LinearProgressIndicator
+            android:id="@+id/progress_bar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:layout_marginHorizontal="24dp"
+            android:indeterminate="true"
+            android:visibility="invisible" />
 
-    <ProgressBar
-        android:id="@+id/progress_bar"
-        android:layout_width="fill_parent"
-        android:layout_height="wrap_content"
-        android:indeterminate="true"
-        android:layout_marginTop="2dp"
-        android:layout_marginBottom="3dp"
-        android:visibility="gone"
-        style="?android:attr/progressBarStyleHorizontal" />
+        <!-- Hidden by AskPermissionActivity together with showing the progress bar. -->
+        <View
+            android:id="@+id/no_progress_bar"
+            android:layout_width="0dp"
+            android:layout_height="0dp" />
+    </FrameLayout>
 
     <LinearLayout
-        android:paddingTop="15dp"
-        android:layout_gravity="center_horizontal"
         android:layout_width="wrap_content"
-        android:layout_height="wrap_content">
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal">
 
         <FrameLayout
-            android:background="@drawable/circle_shape_background"
-            android:layout_marginEnd="-3dp"
-            android:layout_marginRight="-3dp"
             android:layout_width="64dp"
             android:layout_height="64dp"
-            android:padding="10dp">
+            android:layout_marginEnd="-4dp"
+            android:background="@drawable/circle_shape_background"
+            android:padding="12dp">
 
             <de.hdodenhof.circleimageview.CircleImageView
-                android:src="@drawable/ic_generic_man"
                 android:id="@+id/account_photo"
                 android:layout_width="match_parent"
-                android:layout_height="match_parent" />
+                android:layout_height="match_parent"
+                android:src="@drawable/ic_generic_man" />
         </FrameLayout>
 
         <FrameLayout
-            android:background="@drawable/circle_shape_background"
-            android:layout_marginStart="-3dp"
-            android:layout_marginLeft="-3dp"
             android:layout_width="64dp"
             android:layout_height="64dp"
-            android:padding="10dp">
+            android:layout_marginStart="-4dp"
+            android:background="@drawable/circle_shape_background"
+            android:padding="12dp">
 
             <ImageView
-                tools:src="@mipmap/ic_launcher"
                 android:id="@+id/app_icon"
                 android:layout_width="match_parent"
-                android:layout_height="match_parent" />
+                android:layout_height="match_parent"
+                android:importantForAccessibility="no"
+                tools:src="@mipmap/ic_launcher" />
         </FrameLayout>
     </LinearLayout>
 
     <TextView
         android:id="@+id/title"
-        android:padding="15dp"
-        android:gravity="center_horizontal"
-        android:textSize="18sp"
-        android:textColor="?android:attr/textColorPrimary"
-        android:text="@string/ask_scope_permission_title"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content" />
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:gravity="center_horizontal"
+        android:paddingHorizontal="24dp"
+        android:text="@string/ask_scope_permission_title"
+        android:textAppearance="?attr/textAppearanceHeadlineSmall"
+        android:textColor="?attr/colorOnSurface" />
+
+    <!-- Who is asking, under the headline as supporting text. -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:gravity="center_horizontal"
+        android:paddingHorizontal="24dp"
+        android:text="@string/account_manager_title"
+        android:textAppearance="?attr/textAppearanceBodyMedium"
+        android:textColor="?attr/colorOnSurfaceVariant" />
 
     <ListView
-        android:padding="5dp"
         android:id="@+id/permissions"
-        android:layout_weight="1"
         android:layout_width="match_parent"
-        android:layout_height="0dip" />
+        android:layout_height="0dp"
+        android:layout_marginTop="16dp"
+        android:layout_weight="1"
+        android:divider="@null"
+        android:dividerHeight="0dp" />
 
     <TextView
-        android:padding="10dp"
-        android:textColor="?android:attr/textColorSecondary"
-        android:textSize="12sp"
-        android:text="@string/ask_permission_tos"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content" />
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:paddingHorizontal="24dp"
+        android:text="@string/ask_permission_tos"
+        android:textAppearance="?attr/textAppearanceBodySmall"
+        android:textColor="?attr/colorOnSurfaceVariant" />
 
+    <!-- M3 dialog actions: text buttons at the end, 24dp from the content and the edges. -->
     <LinearLayout
-        android:layout_gravity="end"
-        android:orientation="horizontal"
-        android:paddingRight="10dp"
-        android:paddingLeft="10dp"
-        android:paddingBottom="5dp"
         android:layout_width="wrap_content"
-        android:layout_height="wrap_content">
+        android:layout_height="wrap_content"
+        android:layout_gravity="end"
+        android:layout_marginTop="16dp"
+        android:orientation="horizontal"
+        android:paddingStart="24dp"
+        android:paddingEnd="24dp"
+        android:paddingBottom="16dp">
 
-        <Button
+        <com.google.android.material.button.MaterialButton
             android:id="@android:id/button2"
-            style="?attr/buttonBarButtonStyle"
-            android:text="@string/deny"
+            style="@style/Widget.Material3.Button.TextButton.Dialog"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content" />
+            android:layout_height="wrap_content"
+            android:text="@string/deny" />
 
-        <Button
+        <com.google.android.material.button.MaterialButton
             android:id="@android:id/button1"
-            style="?attr/buttonBarButtonStyle"
-            android:text="@string/allow"
+            style="@style/Widget.Material3.Button.TextButton.Dialog"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content" />
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:text="@string/allow" />
     </LinearLayout>
 
 </LinearLayout>

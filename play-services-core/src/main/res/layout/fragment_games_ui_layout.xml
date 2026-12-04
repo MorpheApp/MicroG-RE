@@ -20,9 +20,9 @@
             android:src="@drawable/ic_google_logo"/>
 
         <TextView
+            android:textAppearance="?attr/textAppearanceTitleLarge"
             android:id="@+id/games_ui_title"
             android:layout_width="wrap_content"
-            android:textSize="18sp"
             android:fontFamily="sans-serif-medium"
             android:layout_centerInParent="true"
             android:layout_height="wrap_content"/>
@@ -82,9 +82,9 @@
         </FrameLayout>
 
         <TextView
+            android:textAppearance="?attr/textAppearanceTitleLarge"
             android:id="@+id/games_ui_error_tips"
-            android:textColor="?android:attr/textColorPrimary"
-            android:textSize="20sp"
+            android:textColor="?attr/colorOnSurface"
             android:gravity="center"
             android:visibility="gone"
             android:layout_alignBottom="@id/games_ui_loading"
