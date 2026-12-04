@@ -70,9 +70,11 @@ public class HttpFormClient {
             String[] keyValuePair = entry.split("=", 2);
             String key = keyValuePair[0].trim();
             if (redacted.length() > 0) redacted.append('\n');
-            redacted.append(key);
             if (keyValuePair.length == 2) {
-                redacted.append('=').append(LOGGABLE_KEYS.contains(key) ? keyValuePair[1].trim() : REDACTED);
+                redacted.append(key).append('=').append(LOGGABLE_KEYS.contains(key) ? keyValuePair[1].trim() : REDACTED);
+            } else {
+                // Not a key with a value, so nothing tells whether it may be logged
+                redacted.append(REDACTED);
             }
         }
         return redacted.toString();

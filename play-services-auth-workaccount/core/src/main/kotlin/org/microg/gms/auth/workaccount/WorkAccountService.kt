@@ -158,7 +158,9 @@ class WorkAccountServiceImpl(val context: Context) : IWorkAccountService.Stub() 
         callback: IWorkAccountCallback?,
         token: String
     ) {
-        Log.d(TAG, "addWorkAccount with token $token")
+        // RE changes start
+        Log.d(TAG, "addWorkAccount")
+        // RE changes end
         Thread {
             addAccountInternal(token)?.let {
                 callback?.onAccountAdded(it)
