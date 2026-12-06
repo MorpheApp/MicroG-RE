@@ -182,12 +182,32 @@ Please set up a password, PIN, or pattern lock screen."</string>
     <string name="pref_about_title">Om MicroG RE</string>
     <string name="pref_hide_launcher_icon">Dölj ikonen i startprogrammet</string>
     <string name="hide_launcher_icon_dialog_message">Om det är aktiverat kommer MicroG att döljas i applanseraren. MicroG kan öppnas från appinformationen i enhetens lista över systemappar.</string>
+    <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
+    <string name="hide_launcher_icon_switch_title">Byt till versionen utan ikon?</string>
+    <string name="hide_launcher_icon_switch_message">Denna version kan inte dölja sin ikon. För att dölja den kommer MicroG RE att ladda ner versionen utan ikon från GitHub och installera den över denna. Dina konton och inställningar behålls.\n\nÖppna därefter MicroG RE från dess appinfo-sida i enhetens inställningar.</string>
+    <string name="hide_launcher_icon_switch_action">Ladda ner och installera</string>
     <string name="hide_launcher_icon_updating_title">Vänta medan appen uppdateras</string>
     <string name="pref_language_title">Language</string>
     <string name="pref_language_system_default">System default</string>
     <string name="pref_github_summary">Lagringsplats för källkoden</string>
     <string name="pref_update_title">Sök efter uppdateringar</string>
     <string name="pref_update_summary">Kolla GitHub efter en nyare version.</string>
+    <string name="pref_app_settings_title">Appinställningar</string>
+    <string name="pref_app_settings_summary">Språk, utseende, launcher-ikon och uppdateringar</string>
+    <string name="prefcat_app_settings_general">Allmänt</string>
+    <string name="prefcat_app_settings_updates">Uppdateringar</string>
+    <string name="pref_pure_black_title">Rent svart</string>
+    <string name="pref_pure_black_summary">Använder rent svarta bakgrunder i mörkt läge</string>
+    <!-- Contributors and supporters sheets (opened from About), as in Morphe Manager -->
+    <string name="people_all_time">Hela tiden</string>
+    <string name="people_6_months">6 månader</string>
+    <string name="people_3_months">3 månader</string>
+    <string name="people_period">Period</string>
+    <string name="people_supporters_description">Bidragsgivare på Open Collective</string>
+    <string name="people_become_supporter">Bli en supporter</string>
+    <string name="people_more">Och %s till</string>
+    <string name="people_unavailable">Kunde inte ladda listan</string>
+    <string name="people_prior_development">Tidigare utveckling</string>
     <string name="update_include_prerelease">Inkludera utvecklingsversioner</string>
     <string name="update_available_title">Uppdatering är tillgänglig</string>
     <string name="update_available_prerelease_title">Uppdatering tillgänglig (förhandsversion)</string>
@@ -195,6 +215,15 @@ Please set up a password, PIN, or pattern lock screen."</string>
     <string name="update_now">Uppdatera</string>
     <string name="update_whats_new">Vad är nytt</string>
     <string name="update_ignore">Ignorera</string>
+    <string name="update_later">Senare</string>
+    <string name="update_prerelease_badge">Förhandsversion</string>
+    <string name="update_installed_label">Installerad</string>
+    <string name="update_new_label">Nytt</string>
+    <string name="update_download_size">Nedladdningsstorlek: %s</string>
+    <string name="update_download_connecting">Ansluter…</string>
+    <string name="update_download_progress">%1$s av %2$s</string>
+    <string name="update_download_speed">%s/s</string>
+    <string name="update_download_speed_eta">%1$s/s · %2$s</string>
     <string name="update_downloading_title">Laddar ned uppdateringen …</string>
     <string name="update_download_failed">Nedladdningen misslyckades. Kontrollera din anslutning och försök igen.</string>
     <string name="update_signature_mismatch">Appen kan inte uppdateras, signaturerna är olika.</string>
@@ -204,12 +233,13 @@ Please set up a password, PIN, or pattern lock screen."</string>
     <string name="update_open_settings">Inställningar</string>
     <string name="update_check_failed">Det gick inte att söka efter uppdateringar. Kontrollera din anslutning och försök igen.</string>
     <string name="update_up_to_date_title">Du är uppdaterad</string>
-    <string name="update_up_to_date_message">MicroG-RE v%s är den senaste versionen.</string>
+    <string name="update_up_to_date_message">MicroG RE v%s är den senaste versionen.</string>
+    <string name="about_update_available">Uppdatering tillgänglig: %s</string>
     <string name="update_notification_title">Uppdatering är tillgänglig</string>
     <string name="update_notification_text">Ny v%s är tillgänglig, tryck för att uppdatera</string>
     <string name="update_notification_channel">Uppdateringar</string>
     <string name="update_notification_permission_title">Aviseringar</string>
-    <string name="update_notification_permission_message">För att du ska få veta när en ny uppdatering är tillgänglig behöver MicroG-RE behörighet att skicka aviseringar. Tillåt aviseringar så att uppdateringsaviseringar kan nå dig.</string>
+    <string name="update_notification_permission_message">För att kunna meddela dig när en ny uppdatering är tillgänglig behöver MicroG RE tillåtelse att skicka aviseringar. Vänligen tillåt aviseringar så att uppdateringsvarningar kan nå dig.</string>
     <string name="update_notification_permission_allow">Tillåt</string>
     <string name="update_notification_permission_not_now">Inte nu</string>
     <string name="update_notification_permission_open_settings">Öppna inställningarna</string>
@@ -481,11 +511,14 @@ Vissa appar kanske inte kan registrera sig igen efter denna åtgärd. Du kan beh
     <string name="self_check_action_download_morphe">Ladda ned Morphe</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
     <string name="abi_mismatch_title">Fel arkitekturvariant är installerad</string>
-    <string name="abi_mismatch_message">"Den här MicroG-RE-versionen innehåller endast 64-bitars (arm64)-bibliotek, men den här enheten kör ett 32-bitars användarutrymme.
+    <string name="abi_mismatch_message">"Denna MicroG RE-build innehåller endast 64-bitars (arm64) bibliotek, men den här enheten kör ett 32-bitars användarläge.
 
-Funktioner som kräver Conscrypt (kontoinloggning, streaming, BotGuard, Spoofa videoströmmar, SponsorBlock, Return YouTube Dislike, osv.) fungerar inte korrekt och kan orsaka uppspelningsproblem eller \"Unable to find a default SSL provider\".
+Funktioner som kräver Conscrypt (kontoinloggning, streaming, BotGuard, spoofa videoströmmar, SponsorBlock, Return YouTube Dislike, etc.) kommer inte att fungera korrekt och kan orsaka uppspelningsproblem eller \"Unable to find a default SSL provider\".
 
-Installera ARMv7-APK:n eller Universal-APK:n istället."</string>
+Installera ARMv7 eller Universal APK istället."</string>
     <string name="abi_mismatch_download_armv7">Ladda ner ARMv7-APK</string>
     <string name="abi_mismatch_downloading_title">Laddar ner rätt variant…</string>
+    <!-- Toast shown after a crash log file is written -->
+    <string name="crash_log_saved_documents">MicroG kraschlogg sparad i användarens dokument: %s</string>
+    <string name="crash_log_saved">MicroG kraschlogg sparad: %s</string>
 </resources>

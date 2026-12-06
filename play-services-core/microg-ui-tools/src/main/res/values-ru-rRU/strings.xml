@@ -22,7 +22,7 @@
     <string name="prefcat_setup">Настройка</string>
     <string name="self_check_title">Самотестирование</string>
     <string name="self_check_desc">Проверьте, правильно ли настроена система для использования microG.</string>
-    <string name="self_check_cat_permissions">Предоставленные разрешения</string>
+    <string name="self_check_cat_permissions">Разрешения предоставлены</string>
     <string name="self_check_name_permission">Разрешение на %1$s:</string>
     <string name="self_check_name_permission_interact_across_profiles">Разрешение на взаимодействие с рабочим профилем:</string>
     <string name="self_check_resolution_permission">Нажмите здесь, чтобы предоставить разрешение. Непредоставление разрешения может привести к некорректной работе приложений.</string>
@@ -31,5 +31,15 @@
     <string name="about_root_version">Версия v0.1.0</string>
     <string name="about_root_libraries">Включенные библиотеки</string>
     <!--Settings About-->
-    <string name="about_morphe_description">Morphe — открытый проект, предназначенный для изменения Android-приложений через патчи</string>
+    <string name="about_morphe_description">Morphe - это проект с открытым исходным кодом для изменения Android-приложений с помощью патчей</string>
+    <string name="about_morphe_links">Официальные ссылки</string>
+    <string name="about_morphe_donate">Пожертвовать</string>
+    <string name="about_morphe_website">Сайт</string>
+    <string name="about_morphe_translations">Переводы</string>
+    <string name="about_morphe_supporters">Спонсоры</string>
+    <string name="about_morphe_contributors">Контрибьюторы</string>
+    <string name="about_morphe_version">Версия</string>
+    <string name="about_morphe_prerelease">Предрелиз</string>
+    <string name="about_morphe_up_to_date">Актуальная версия</string>
+    <string name="about_morphe_close">Закрыть</string>
 </resources>

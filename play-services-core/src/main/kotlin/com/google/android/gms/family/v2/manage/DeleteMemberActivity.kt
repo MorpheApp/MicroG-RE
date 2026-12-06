@@ -19,9 +19,6 @@ class DeleteMemberActivity : AppCompatActivity() {
 
     private val familyViewModel by viewModels<FamilyViewModel>()
 
-    private val themeType: String?
-        get() = intent?.getStringExtra(EXTRA_KEY_PREDEFINED_THEME)
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val callingPackageName = callingPackage ?: callingActivity?.packageName
@@ -37,7 +34,6 @@ class DeleteMemberActivity : AppCompatActivity() {
         setContent {
             FamilyActivityScreen(
                 viewModel = familyViewModel,
-                type = themeType,
                 addFragment = { addDeleteFragment(it, extras) },
                 onBackClick = { onBackPressed() }
             )

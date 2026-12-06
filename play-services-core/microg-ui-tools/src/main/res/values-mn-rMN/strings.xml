@@ -25,4 +25,14 @@
     <string name="self_check_resolution_permission">Зөвшөөрөл олгохын тулд энд дарна уу. Зөвшөөрөл олгохгүй бол аппликейшнүүд буруу ажиллах магадлалтай.</string>
     <string name="about_root_summary">Хураангуй</string>
     <!--Settings About-->
+    <string name="about_morphe_links">Албан ёсны холбоосууд</string>
+    <string name="about_morphe_donate">Хандивлах</string>
+    <string name="about_morphe_website">Вэбсайт</string>
+    <string name="about_morphe_translations">Орчуулга</string>
+    <string name="about_morphe_supporters">Дэмжигчид</string>
+    <string name="about_morphe_contributors">Зу contribu-tor-ууд</string>
+    <string name="about_morphe_version">Хувилбар</string>
+    <string name="about_morphe_prerelease">Урьдчилсан хувилбар</string>
+    <string name="about_morphe_up_to_date">Шинэчлэгдсэн</string>
+    <string name="about_morphe_close">Хаах</string>
 </resources>

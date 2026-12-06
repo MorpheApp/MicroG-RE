@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Slide over, back: the page returned to comes forward from a quarter back, under the one leaving. -->
+<translate xmlns:android="http://schemas.android.com/apk/res/android"
+    android:duration="@integer/settings_nav_anim_duration"
+    android:fromXDelta="25%"
+    android:interpolator="@anim/settings_nav_emphasized"
+    android:toXDelta="0%" />

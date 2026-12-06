@@ -33,4 +33,14 @@
     <string name="about_root_libraries">المكتبات المضمنة</string>
     <!--Settings About-->
     <string name="about_morphe_description">Morphe هو مشروع مفتوح المصدر مصمم لتعديل تطبيقات Android من خلال التعديلات.</string>
+    <string name="about_morphe_links">الروابط الرسمية</string>
+    <string name="about_morphe_donate">تبرع</string>
+    <string name="about_morphe_website">الموقع الإلكتروني</string>
+    <string name="about_morphe_translations">الترجمات</string>
+    <string name="about_morphe_supporters">الداعمون</string>
+    <string name="about_morphe_contributors">المساهمون</string>
+    <string name="about_morphe_version">الإصدار</string>
+    <string name="about_morphe_prerelease">إصدار ما قبل الإطلاق</string>
+    <string name="about_morphe_up_to_date">محدَّث</string>
+    <string name="about_morphe_close">إغلاق</string>
 </resources>

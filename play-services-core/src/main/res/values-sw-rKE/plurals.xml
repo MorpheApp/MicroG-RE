@@ -27,4 +27,17 @@
         <item quantity="one">Omba ruhusa inayokosekana</item>
         <item quantity="other">Omba ruhusa zinazokosekana</item>
     </plurals>
+    <plurals name="update_download_seconds_left">
+        <item quantity="one">sekunde %d imebaki</item>
+        <item quantity="other">sekunde %d zimebaki</item>
+    </plurals>
+    <plurals name="update_download_minutes_left">
+        <item quantity="one">dakika %d imebaki</item>
+        <item quantity="other">dakika %d zimebaki</item>
+    </plurals>
+    <!-- Under the title of the contributors sheet: how many are listed for the period picked. -->
+    <plurals name="people_contributor_count">
+        <item quantity="one">mtumiaji %s</item>
+        <item quantity="other">watumiaji %s</item>
+    </plurals>
 </resources>

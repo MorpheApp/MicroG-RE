@@ -182,12 +182,32 @@
     <string name="pref_about_title">אודות MicroG RE</string>
     <string name="pref_hide_launcher_icon">הסתר סמל במשגר</string>
     <string name="hide_launcher_icon_dialog_message">אם מופעל, MicroG יוסתר במפעיל האפליקציות. ניתן לפתוח את MicroG ממידע האפליקציה שנמצא ברשימת אפליקציות המערכת של המכשיר.</string>
+    <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
+    <string name="hide_launcher_icon_switch_title">לעבור לגרסה ללא סמל?</string>
+    <string name="hide_launcher_icon_switch_message">גרסה זו אינה יכולה להסתיר את הסמל שלה. כדי להסתיר אותו, MicroG RE יוריד את הגרסה ללא הסמל מ-GitHub ויתקין אותה על פני זו. החשבונות וההגדרות שלך יישמרו.\n\nלאחר מכן, פתח את MicroG RE מדף מידע האפליקציה בהגדרות המכשיר שלך.</string>
+    <string name="hide_launcher_icon_switch_action">הורדה והתקנה</string>
     <string name="hide_launcher_icon_updating_title">אנא המתן בזמן שהאפליקציה מתעדכנת</string>
     <string name="pref_language_title">שפה</string>
     <string name="pref_language_system_default">ברירת מחדל של המערכת</string>
     <string name="pref_github_summary">ארכיון קוד מקור</string>
     <string name="pref_update_title">בדוק עדכונים</string>
     <string name="pref_update_summary">בדוק ב-GitHub לגרסה חדשה יותר.</string>
+    <string name="pref_app_settings_title">הגדרות אפליקציה</string>
+    <string name="pref_app_settings_summary">שפה, מראה, סמל משגר ועדכונים</string>
+    <string name="prefcat_app_settings_general">כללי</string>
+    <string name="prefcat_app_settings_updates">עדכונים</string>
+    <string name="pref_pure_black_title">שחור מוחלט</string>
+    <string name="pref_pure_black_summary">משתמש ברקעים שחורים אמיתיים במצב כהה</string>
+    <!-- Contributors and supporters sheets (opened from About), as in Morphe Manager -->
+    <string name="people_all_time">כל הזמן</string>
+    <string name="people_6_months">6 חודשים</string>
+    <string name="people_3_months">3 חודשים</string>
+    <string name="people_period">תקופה</string>
+    <string name="people_supporters_description">תומכים ב-Open Collective</string>
+    <string name="people_become_supporter">הפוך לתומך</string>
+    <string name="people_more">ועוד %s נוספים</string>
+    <string name="people_unavailable">לא ניתן היה לטעון את הרשימה</string>
+    <string name="people_prior_development">פיתוח קודם</string>
     <string name="update_include_prerelease">כלול גרסאות פיתוח</string>
     <string name="update_available_title">עדכון זמין</string>
     <string name="update_available_prerelease_title">עדכון זמין (פרה-הפצה)</string>
@@ -195,6 +215,15 @@
     <string name="update_now">עדכן</string>
     <string name="update_whats_new">מה חדש</string>
     <string name="update_ignore">התעלם</string>
+    <string name="update_later">מאוחר יותר</string>
+    <string name="update_prerelease_badge">גרסת בטא</string>
+    <string name="update_installed_label">מותקן</string>
+    <string name="update_new_label">חדש</string>
+    <string name="update_download_size">גודל הורדה: %s</string>
+    <string name="update_download_connecting">מתחבר...</string>
+    <string name="update_download_progress">%1$s מתוך %2$s</string>
+    <string name="update_download_speed">%s/שנייה</string>
+    <string name="update_download_speed_eta">%1$s/שנייה · %2$s</string>
     <string name="update_downloading_title">מוריד עדכון…</string>
     <string name="update_download_failed">ההורדה נכשלה. בדוק את החיבור ונסה שוב.</string>
     <string name="update_signature_mismatch">לא ניתן לעדכן את האפליקציה, החתימות שונות.</string>
@@ -204,12 +233,13 @@
     <string name="update_open_settings">הגדרות</string>
     <string name="update_check_failed">לא ניתן היה לבדוק עדכונים. בדוק את החיבור ונסה שוב.</string>
     <string name="update_up_to_date_title">התוכנה מעודכנת</string>
-    <string name="update_up_to_date_message">MicroG-RE v%s היא הגרסה האחרונה.</string>
+    <string name="update_up_to_date_message">MicroG RE גרסה %s היא הגרסה העדכנית ביותר.</string>
+    <string name="about_update_available">עדכון זמין: %s</string>
     <string name="update_notification_title">עדכון זמין</string>
     <string name="update_notification_text">גרסה חדשה v%s זמינה, הקש לעדכון</string>
     <string name="update_notification_channel">עדכונים</string>
     <string name="update_notification_permission_title">עדכונים</string>
-    <string name="update_notification_permission_message">כדי ליידע אותך כשיש עדכון חדש, ל-MicroG-RE נדרשת הרשאה לשלוח התראות. נא לאפשר התראות כדי שהתראות על עדכונים יוכלו להגיע אליך.</string>
+    <string name="update_notification_permission_message">כדי שנוכל לעדכן אותך כשגרסה חדשה זמינה, MicroG RE זקוק להרשאה לשליחת התראות. אנא אפשר התראות כדי שהודעות על עדכונים יגיעו אליך.</string>
     <string name="update_notification_permission_allow">אפשר</string>
     <string name="update_notification_permission_not_now">לא עכשיו</string>
     <string name="update_notification_permission_open_settings">פתח הגדרות</string>
@@ -487,7 +517,14 @@
     <string name="self_check_action_download_morphe">הורד Morphe</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
     <string name="abi_mismatch_title">הותקן גרסת ארכיטקטורה שגויה</string>
-    <string name="abi_mismatch_message">"מבנה MicroG-RE זה מכיל רק ספריות 64-bit (arm64), אבל המכשיר הזה מריץ מרחב משתמש של 32-bit.\n\nתכונות שדורשות Conscrypt (כניסה לחשבון, סטרימינג, BotGuard, זיוף הזרמות וידאו, SponsorBlock, Return YouTube Dislike, וכו') לא יעבדו כראוי ועלולות לגרום לבעיות בהפעלה או להודעת \"Unable to find a default SSL provider\".\n\nהתקן במקום זאת את ה-APK של ARMv7 או האוניברסלי."</string>
+    <string name="abi_mismatch_message">"גרסת MicroG RE זו מכילה ספריות של 64 סיביות (arm64) בלבד, אך מכשיר זה מריץ מרחב משתמש של 32 סיביות.
+
+תכונות שדורשות את Conscrypt (התחברות לחשבון, הזרמה, BotGuard, זיוף הזרמות וידאו, SponsorBlock, Return YouTube Dislike וכו') לא יעבדו כראוי ועלולים לגרום לבעיות בניגון או להודעה \"Unable to find a default SSL provider\".
+
+התקן במקום זאת את ה-APK של ARMv7 או את הגרסה האוניברסלית."</string>
     <string name="abi_mismatch_download_armv7">הורד APK של ARMv7</string>
     <string name="abi_mismatch_downloading_title">מוריד את הגרסה הנכונה…</string>
+    <!-- Toast shown after a crash log file is written -->
+    <string name="crash_log_saved_documents">יומן קריסות של MicroG נשמר במסמכי המשתמש: %s</string>
+    <string name="crash_log_saved">יומן קריסות של MicroG נשמר: %s</string>
 </resources>

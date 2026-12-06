@@ -27,4 +27,17 @@
         <item quantity="one">Eskatu falta den baimena</item>
         <item quantity="other">Eskatu falta diren baimenak</item>
     </plurals>
+    <plurals name="update_download_seconds_left">
+        <item quantity="one">%d segundoa gehiago</item>
+        <item quantity="other">%d segundoa gehiago</item>
+    </plurals>
+    <plurals name="update_download_minutes_left">
+        <item quantity="one">%d minutua gehiago</item>
+        <item quantity="other">%d minutua gehiago</item>
+    </plurals>
+    <!-- Under the title of the contributors sheet: how many are listed for the period picked. -->
+    <plurals name="people_contributor_count">
+        <item quantity="one">%s erabiltzaile</item>
+        <item quantity="other">%s erabiltzaile</item>
+    </plurals>
 </resources>

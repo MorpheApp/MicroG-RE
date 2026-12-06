@@ -182,12 +182,32 @@ Por favor, configure uma senha, PIN ou padrão de bloqueio de tela."</string>
     <string name="pref_about_title">Sobre o MicroG RE</string>
     <string name="pref_hide_launcher_icon">Ocultar ícone no iniciador</string>
     <string name="hide_launcher_icon_dialog_message">Se ativado, o MicroG será ocultado no inicializador de aplicações. O MicroG pode ser aberto a partir das informações da aplicação encontradas na lista de aplicações do sistema do seu disositivo.</string>
+    <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
+    <string name="hide_launcher_icon_switch_title">Mudar para a versão sem ícone?</string>
+    <string name="hide_launcher_icon_switch_message">Esta versão não pode ocultar o seu ícone. Para ocultá-lo, o MicroG RE irá descarregar a versão sem ícone do GitHub e instalá-la sobre esta. As suas contas e definições serão mantidas.\n\nDepois, abra o MicroG RE a partir da página de informações da aplicação nas definições do seu dispositivo.</string>
+    <string name="hide_launcher_icon_switch_action">Descarregar e instalar</string>
     <string name="hide_launcher_icon_updating_title">Aguarde enquanto a aplicação está a ser atualizada</string>
     <string name="pref_language_title">Idioma</string>
     <string name="pref_language_system_default">Padrão do sistema</string>
     <string name="pref_github_summary">Repositório do código-fonte</string>
     <string name="pref_update_title">Verificar por atualizações</string>
     <string name="pref_update_summary">Verifique no GitHub se existe uma versão mais recente.</string>
+    <string name="pref_app_settings_title">Definições da aplicação</string>
+    <string name="pref_app_settings_summary">Idioma, aparência, ícone do lançador e atualizações</string>
+    <string name="prefcat_app_settings_general">Geral</string>
+    <string name="prefcat_app_settings_updates">Atualizações</string>
+    <string name="pref_pure_black_title">Preto puro</string>
+    <string name="pref_pure_black_summary">Usa fundos pretos puros no modo escuro</string>
+    <!-- Contributors and supporters sheets (opened from About), as in Morphe Manager -->
+    <string name="people_all_time">Todo o tempo</string>
+    <string name="people_6_months">6 meses</string>
+    <string name="people_3_months">3 meses</string>
+    <string name="people_period">Período</string>
+    <string name="people_supporters_description">Apoiadores no Open Collective</string>
+    <string name="people_become_supporter">Torne-se um apoiador</string>
+    <string name="people_more">E mais %s</string>
+    <string name="people_unavailable">Não foi possível carregar a lista</string>
+    <string name="people_prior_development">Desenvolvimento anterior</string>
     <string name="update_include_prerelease">Incluir compilações de desenvolvimento</string>
     <string name="update_available_title">Atualização disponíve</string>
     <string name="update_available_prerelease_title">Atualização disponíve (pré-lançamento)</string>
@@ -195,6 +215,15 @@ Por favor, configure uma senha, PIN ou padrão de bloqueio de tela."</string>
     <string name="update_now">Atualizar</string>
     <string name="update_whats_new">Novidades</string>
     <string name="update_ignore">Ignorar</string>
+    <string name="update_later">Mais tarde</string>
+    <string name="update_prerelease_badge">Pré-lançamento</string>
+    <string name="update_installed_label">Instalado</string>
+    <string name="update_new_label">Novo</string>
+    <string name="update_download_size">Tamanho do download: %s</string>
+    <string name="update_download_connecting">Ligando…</string>
+    <string name="update_download_progress">%1$s de %2$s</string>
+    <string name="update_download_speed">%s/s</string>
+    <string name="update_download_speed_eta">%1$s/s · %2$s</string>
     <string name="update_downloading_title">A transferir atualização…</string>
     <string name="update_download_failed">Falhou a transferência. Verifique a sua ligação e tente novamente.</string>
     <string name="update_signature_mismatch">A aplicação não pode ser atualizada, as assinaturas são diferentes.</string>
@@ -204,12 +233,13 @@ Por favor, configure uma senha, PIN ou padrão de bloqueio de tela."</string>
     <string name="update_open_settings">D​efinições</string>
     <string name="update_check_failed">Não foi possível verificar se existem atualizações. Verifique a sua ligação e tente novamente.</string>
     <string name="update_up_to_date_title">Está atualizado</string>
-    <string name="update_up_to_date_message">MicroG-RE v%s é a versão mais recente.</string>
+    <string name="update_up_to_date_message">MicroG RE v%s é a versão mais recente.</string>
+    <string name="about_update_available">Atualização disponível: %s</string>
     <string name="update_notification_title">Atualização disponíve</string>
     <string name="update_notification_text">Nova v%s disponíve, toque para atualizar</string>
     <string name="update_notification_channel">Atualizações</string>
     <string name="update_notification_permission_title">Notificações</string>
-    <string name="update_notification_permission_message">Para avisar você quando houver uma nova atualização, o MicroG-RE precisa de permissão para enviar notificações. Permita as notificações para que os alertas de atualização possam chegar até você.</string>
+    <string name="update_notification_permission_message">Para informá-lo quando uma nova atualização estiver disponível, o MicroG RE precisa de permissão para enviar notificações. Por favor, permita as notificações para que os alertas de atualização cheguem até você.</string>
     <string name="update_notification_permission_allow">Permitir</string>
     <string name="update_notification_permission_not_now">Agora não</string>
     <string name="update_notification_permission_open_settings">Abrir definições</string>
@@ -481,11 +511,14 @@ Para ativar, conceda permissão de câmera aos serviços microG nas Configuraç�
     <string name="self_check_action_download_morphe">Baixar Morphe</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
     <string name="abi_mismatch_title">Variante de arquitetura incorreta instalada</string>
-    <string name="abi_mismatch_message">"Esta compilação do MicroG-RE contém apenas bibliotecas de 64 bits (arm64), mas este dispositivo está executando um espaço de usuário de 32 bits.
+    <string name="abi_mismatch_message">"Esta build do MicroG RE contém apenas bibliotecas de 64 bits (arm64), mas este dispositivo está executando um userspace de 32 bits.
 
-Os recursos que precisam do Conscrypt (login na conta, streaming, BotGuard, falsificação de fluxos de vídeo, SponsorBlock, Return YouTube Dislike, etc.) não funcionarão corretamente e podem causar problemas de reprodução ou \"Não foi possível encontrar um provedor SSL padrão\".
+Recursos que precisam do Conscrypt (login de conta, streaming, BotGuard, spoof de fluxos de vídeo, SponsorBlock, Return YouTube Dislike, etc.) não funcionarão corretamente e podem causar problemas de reprodução ou \"Não foi possível encontrar um provedor SSL padrão\".
 
-Em vez disso, instale o APK ARMv7 ou Universal."</string>
+Instale o APK ARMv7 ou Universal em vez disso."</string>
     <string name="abi_mismatch_download_armv7">Baixar APK ARMv7</string>
     <string name="abi_mismatch_downloading_title">Baixando a variante correta…</string>
+    <!-- Toast shown after a crash log file is written -->
+    <string name="crash_log_saved_documents">Log de erro do MicroG salvo nos documentos do usuário: %s</string>
+    <string name="crash_log_saved">Log de erro do MicroG salvo: %s</string>
 </resources>

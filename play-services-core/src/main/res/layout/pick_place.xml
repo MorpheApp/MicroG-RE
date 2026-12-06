@@ -72,8 +72,8 @@
                 android:ellipsize="end"
                 android:maxLines="1"
                 android:text="@string/place_picker_select_title"
-                android:textAppearance="?android:textAppearanceMedium"
-                android:textColor="?attr/colorAccent"/>
+                android:textAppearance="?attr/textAppearanceTitleMedium"
+                android:textColor="?attr/colorPrimary"/>
 
             <TextView
                 android:id="@+id/place_picker_info"
@@ -84,14 +84,14 @@
                 android:ellipsize="end"
                 android:lines="1"
                 android:text="(0.0000000, 0.0000000)"
-                android:textAppearance="?android:textAppearanceSmall"/>
+                android:textAppearance="?attr/textAppearanceBodyMedium"/>
         </FrameLayout>
     </LinearLayout>
 
     <View
         android:layout_width="match_parent"
-        android:layout_height="2dp"
-        android:background="?android:attr/listDivider"/>
+        android:layout_height="1dp"
+        android:background="?attr/colorOutlineVariant"/>
 
     <LinearLayout
         android:layout_width="fill_parent"
@@ -110,8 +110,8 @@
             android:paddingLeft="8.0dip"
             android:text="@string/place_picker_nearby_places"
             android:textAllCaps="true"
-            android:textAppearance="?android:textAppearanceSmall"
-            android:textColor="?android:attr/textColorSecondary"
+            android:textAppearance="?attr/textAppearanceBodyMedium"
+            android:textColor="?attr/colorOnSurfaceVariant"
             android:textStyle="bold"/>
 
         <RelativeLayout
@@ -125,8 +125,8 @@
                 android:layout_height="wrap_content"
                 android:padding="16.0dip"
                 android:text="Can't load nearby places."
-                android:textAppearance="?android:textAppearanceLarge"
-                android:textColor="?android:attr/textColorSecondary"/>
+                android:textAppearance="?attr/textAppearanceTitleLarge"
+                android:textColor="?attr/colorOnSurfaceVariant"/>
         </RelativeLayout>
     </LinearLayout>
 

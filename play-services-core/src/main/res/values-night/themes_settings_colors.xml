@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Settings page and card colors, dark mode (light values in values/themes.xml): a
+         container page with the brightest surface for the cards. Pure black replaces the
+         page with black (ThemeOverlay.MicroG.PureBlack). -->
+    <style name="Theme.Base.SettingsColors" parent="Theme.Material3Expressive.DynamicColors.DayNight">
+        <item name="colorSettingsPage">?attr/colorSurfaceContainer</item>
+        <item name="colorSettingsCard">?attr/colorSurfaceBright</item>
+    </style>
+</resources>

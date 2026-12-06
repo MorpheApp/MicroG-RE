@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?><!--
+  ~ SPDX-FileCopyrightText: 2026 microG Project Team
+  ~ SPDX-License-Identifier: Apache-2.0
+  -->
+
+<!-- Language name in the language sheet: the selected row is filled with
+     colorSecondaryContainer, so its text moves to the matching colorOnSecondaryContainer. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:color="?attr/colorOnSecondaryContainer" android:state_selected="true" />
+    <item android:color="?attr/colorOnSurface" />
+</selector>

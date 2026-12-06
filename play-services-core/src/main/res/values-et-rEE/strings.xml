@@ -182,12 +182,32 @@ Seadista parooliga, PIN-koodiga või mustriga ekraanilukk."</string>
     <string name="pref_about_title">MicroG RE kohta</string>
     <string name="pref_hide_launcher_icon">Peida ikoon käivitajast</string>
     <string name="hide_launcher_icon_dialog_message">Kui see on lubatud, peidetakse microG sinu rakenduste käivitajas. microG-d saab avada sinu seadme süsteemirakenduste loendis olevast rakenduse teabest.</string>
+    <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
+    <string name="hide_launcher_icon_switch_title">Lülitada versioonile ilma ikoonita?</string>
+    <string name="hide_launcher_icon_switch_message">Selle versiooni ikooni ei saa peita. Selleks, et see oleks peidetud, laadib MicroG RE GitHubist alla versiooni ilma ikoonita ja installib selle praeguse peale. Teie kontod ja seaded säilivad.\n\nPärast seda avage MicroG RE seadete rakenduse teavolehelt.</string>
+    <string name="hide_launcher_icon_switch_action">Laada alla ja installi</string>
     <string name="hide_launcher_icon_updating_title">Palun oodata, kuni rakendust uuendatakse</string>
     <string name="pref_language_title">Keel</string>
     <string name="pref_language_system_default">Süsteemi vaikeseade</string>
     <string name="pref_github_summary">Lähtekoodi hoidla</string>
     <string name="pref_update_title">Kontrolli uuendusi</string>
     <string name="pref_update_summary">Kontrolli GitHubist uuema versiooni olemasolu.</string>
+    <string name="pref_app_settings_title">Rakenduse seaded</string>
+    <string name="pref_app_settings_summary">Keel, välimus, käivitusikoon ja uuendused</string>
+    <string name="prefcat_app_settings_general">Üldine</string>
+    <string name="prefcat_app_settings_updates">Uuendused</string>
+    <string name="pref_pure_black_title">Puhas must</string>
+    <string name="pref_pure_black_summary">Kasutab tumedas režiimis tõeliselt musti taustasid</string>
+    <!-- Contributors and supporters sheets (opened from About), as in Morphe Manager -->
+    <string name="people_all_time">Kogu aeg</string>
+    <string name="people_6_months">6 kuud</string>
+    <string name="people_3_months">3 kuud</string>
+    <string name="people_period">Periood</string>
+    <string name="people_supporters_description">Toetajad Open Collective\'es</string>
+    <string name="people_become_supporter">Saage toetajaks</string>
+    <string name="people_more">Ja veel %s</string>
+    <string name="people_unavailable">Loendit ei õnnestunud laadida</string>
+    <string name="people_prior_development">Varasem arendus</string>
     <string name="update_include_prerelease">Kaasa arendusversioonid</string>
     <string name="update_available_title">Uuendus on saadaval</string>
     <string name="update_available_prerelease_title">Uuendus on saadaval (eelversioon)</string>
@@ -195,6 +215,15 @@ Seadista parooliga, PIN-koodiga või mustriga ekraanilukk."</string>
     <string name="update_now">Uuenda</string>
     <string name="update_whats_new">Mis on uut</string>
     <string name="update_ignore">Eira</string>
+    <string name="update_later">Hiljem</string>
+    <string name="update_prerelease_badge">Eelversioon</string>
+    <string name="update_installed_label">Installitud</string>
+    <string name="update_new_label">Uus</string>
+    <string name="update_download_size">Allalaadimise suurus: %s</string>
+    <string name="update_download_connecting">Ühendamine…</string>
+    <string name="update_download_progress">%1$s / %2$s</string>
+    <string name="update_download_speed">%s/s</string>
+    <string name="update_download_speed_eta">%1$s/s · %2$s</string>
     <string name="update_downloading_title">Uuenduse allalaadimine…</string>
     <string name="update_download_failed">Allalaadimine nurjus. Kontrolli ühendust ja proovi uuesti.</string>
     <string name="update_signature_mismatch">Rakendust ei saa värskendada, allkirjad on erinevad.</string>
@@ -204,12 +233,13 @@ Seadista parooliga, PIN-koodiga või mustriga ekraanilukk."</string>
     <string name="update_open_settings">Seaded</string>
     <string name="update_check_failed">Uuenduste kontrollimine ebaõnnestus. Kontrolli ühendust ja proovi uuesti.</string>
     <string name="update_up_to_date_title">Sinu versioon on värske</string>
-    <string name="update_up_to_date_message">MicroG-RE v%s on uusim versioon.</string>
+    <string name="update_up_to_date_message">MicroG RE v%s on uusim versioon.</string>
+    <string name="about_update_available">Uuendus on saadaval: %s</string>
     <string name="update_notification_title">Uuendus on saadaval</string>
     <string name="update_notification_text">Saadaval on uus versioon v%s, puuduta uuendamiseks</string>
     <string name="update_notification_channel">Uuendused</string>
     <string name="update_notification_permission_title">Teavitused</string>
-    <string name="update_notification_permission_message">Et anda teada, kui saadaval on uuendus, vajab MicroG-RE luba märguannete saatmiseks. Palun luba märguanded, et uuendusteated jõuaksid sinuni.</string>
+    <string name="update_notification_permission_message">Et anda teada, kui saadaval on uus uuendus, vajab MicroG RE luba märguannete saatmiseks. Palun luba märguanded, et uuendusteated jõuaksid sinuni.</string>
     <string name="update_notification_permission_allow">Luba</string>
     <string name="update_notification_permission_not_now">Mitte praegu</string>
     <string name="update_notification_permission_open_settings">Ava seaded</string>
@@ -480,11 +510,14 @@ Mõned rakendused ei saa pärast seda tegevust uuesti registreeruda. Enne uut re
     <string name="self_check_action_download_morphe">Laadi alla Morphe</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
     <string name="abi_mismatch_title">Installitud on vale arhitektuuri variant</string>
-    <string name="abi_mismatch_message">"Selle MicroG-RE versiooniga on kaasas ainult 64-bitised (arm64) raamatukoonad, kuid selle seadme kasutajasüsteem on 32-bitine.
+    <string name="abi_mismatch_message">"Selles MicroG RE versioonis on ainult 64-bitised (arm64) raamatukoonad, kuid see seade kasutab 32-bitist kasutajaruumi.
 
-Funktsioonid, mis vajavad Conscrypti (konto sisselogimine, voimastamine, BotGuard, videovoimaste spoofimine, SponsorBlock, Return YouTube Dislike jne), ei tööta korralikult ja võivad põhjustada taastamise probleeme või tekitada vea \"Unable to find a default SSL provider\".
+Funktsioonid, mis vajavad Conscrypti (konto sisselogimine, striiming, BotGuard, videovoogude imiteerimine, SponsorBlock, Return YouTube Dislike jne), ei tööta korralikult ja need võivad põhjustada taasestamise probleemid või vea \"Unable to find a default SSL provider\".
 
 Installige selle asemel ARMv7 või universaalne APK."</string>
     <string name="abi_mismatch_download_armv7">Laadi alla ARMv7 APK</string>
     <string name="abi_mismatch_downloading_title">Laaditakse õiget variantt…</string>
+    <!-- Toast shown after a crash log file is written -->
+    <string name="crash_log_saved_documents">MicroG crashi logi on salvestatud kasutaja dokumentidele: %s</string>
+    <string name="crash_log_saved">MicroG crashi logi on salvestatud: %s</string>
 </resources>

@@ -20,6 +20,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.microg.gms.checkin.LastCheckinInfo
 import org.microg.gms.gcm.*
+import kotlin.time.Duration.Companion.milliseconds
 
 class PushNotificationAdvancedFragment : PreferenceFragmentCompat() {
     private lateinit var confirmNewApps: TwoStatePreference
@@ -42,7 +43,7 @@ class PushNotificationAdvancedFragment : PreferenceFragmentCompat() {
 
         confirmNewApps.onPreferenceChangeListener = Preference.OnPreferenceChangeListener { _, newValue ->
             val appContext = requireContext().applicationContext
-            lifecycleScope.launchWhenResumed {
+            lifecycleScope.launch {
                 if (newValue is Boolean) {
                     setGcmServiceConfiguration(appContext, getGcmServiceInfo(appContext).configuration.copy(confirmNewApps = newValue))
                 }
@@ -52,7 +53,7 @@ class PushNotificationAdvancedFragment : PreferenceFragmentCompat() {
         }
         networkMobile.onPreferenceChangeListener = Preference.OnPreferenceChangeListener { _, newValue ->
             val appContext = requireContext().applicationContext
-            lifecycleScope.launchWhenResumed {
+            lifecycleScope.launch {
                 (newValue as? String)?.toIntOrNull()?.let {
                     setGcmServiceConfiguration(appContext, getGcmServiceInfo(appContext).configuration.copy(mobile = it))
                 }
@@ -62,7 +63,7 @@ class PushNotificationAdvancedFragment : PreferenceFragmentCompat() {
         }
         networkWifi.onPreferenceChangeListener = Preference.OnPreferenceChangeListener { _, newValue ->
             val appContext = requireContext().applicationContext
-            lifecycleScope.launchWhenResumed {
+            lifecycleScope.launch {
                 (newValue as? String)?.toIntOrNull()?.let {
                     setGcmServiceConfiguration(appContext, getGcmServiceInfo(appContext).configuration.copy(wifi = it))
                 }
@@ -72,7 +73,7 @@ class PushNotificationAdvancedFragment : PreferenceFragmentCompat() {
         }
         networkRoaming.onPreferenceChangeListener = Preference.OnPreferenceChangeListener { _, newValue ->
             val appContext = requireContext().applicationContext
-            lifecycleScope.launchWhenResumed {
+            lifecycleScope.launch {
                 (newValue as? String)?.toIntOrNull()?.let {
                     setGcmServiceConfiguration(appContext, getGcmServiceInfo(appContext).configuration.copy(roaming = it))
                 }
@@ -82,7 +83,7 @@ class PushNotificationAdvancedFragment : PreferenceFragmentCompat() {
         }
         networkOther.onPreferenceChangeListener = Preference.OnPreferenceChangeListener { _, newValue ->
             val appContext = requireContext().applicationContext
-            lifecycleScope.launchWhenResumed {
+            lifecycleScope.launch {
                 (newValue as? String)?.toIntOrNull()?.let {
                     setGcmServiceConfiguration(appContext, getGcmServiceInfo(appContext).configuration.copy(other = it))
                 }
@@ -104,7 +105,7 @@ class PushNotificationAdvancedFragment : PreferenceFragmentCompat() {
 
     private fun updateContent() {
         val appContext = requireContext().applicationContext
-        lifecycleScope.launchWhenResumed {
+        lifecycleScope.launch {
             val serviceInfo = getGcmServiceInfo(appContext)
             confirmNewApps.isChecked = serviceInfo.configuration.confirmNewApps
             networkMobile.value = serviceInfo.configuration.mobile.toString()
@@ -120,7 +121,7 @@ class PushNotificationAdvancedFragment : PreferenceFragmentCompat() {
 
     @SuppressLint("SetTextI18n")
     private fun showRemoveRegistersDialog() {
-        val dialog = AlertDialog.Builder(requireContext()).setIcon(R.drawable.ic_unregister)
+        val dialog = requireContext().buildAlertDialog().setIcon(R.drawable.ic_unregister)
             .setTitle(R.string.gcm_remove_registers_dialog_title)
             .setMessage(R.string.gcm_remove_registers_dialog_message)
             .setPositiveButton(android.R.string.ok, null)
@@ -136,7 +137,7 @@ class PushNotificationAdvancedFragment : PreferenceFragmentCompat() {
 
             viewLifecycleOwner.lifecycleScope.launch {
                 while (secondsLeft > 0) {
-                    delay(1_000)
+                    delay(1_000.milliseconds)
                     secondsLeft--
                     positiveButton.text = "${getString(android.R.string.ok)} ($secondsLeft)"
                 }
@@ -172,7 +173,5 @@ class PushNotificationAdvancedFragment : PreferenceFragmentCompat() {
         } else getString(R.string.push_notifications_summary_values_minutes, (heartbeatMs / 60000).toString())
     }
 
-    companion object {
-        private val HEARTBEAT_PREFS = arrayOf(GcmPrefs.PREF_NETWORK_MOBILE, GcmPrefs.PREF_NETWORK_ROAMING, GcmPrefs.PREF_NETWORK_WIFI, GcmPrefs.PREF_NETWORK_OTHER)
-    }
+    companion object
 }

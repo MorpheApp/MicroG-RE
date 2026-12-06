@@ -27,4 +27,17 @@
         <item quantity="one">Yetishmayotgan ruxsatnomani so\'rash</item>
         <item quantity="other">Yetishmayotgan ruxsatnomalarni so\'rash</item>
     </plurals>
+    <plurals name="update_download_seconds_left">
+        <item quantity="one">%d soniya qoldi</item>
+        <item quantity="other">%d soniya qoldi</item>
+    </plurals>
+    <plurals name="update_download_minutes_left">
+        <item quantity="one">%d minut qoldi</item>
+        <item quantity="other">%d minut qoldi</item>
+    </plurals>
+    <!-- Under the title of the contributors sheet: how many are listed for the period picked. -->
+    <plurals name="people_contributor_count">
+        <item quantity="one">%s foydalanuvchi</item>
+        <item quantity="other">%s foydalanuvchi</item>
+    </plurals>
 </resources>

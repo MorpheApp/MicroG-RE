@@ -36,7 +36,7 @@ class GamePlayDataActivity : AppCompatActivity() {
             return
         }
 
-        var toolbarTitle = ""
+        var toolbarTitle: String
         val fragment = if (TYPE_DELETED == operationType) {
             Log.d(TAG, "add GameDeletePlayAccountFragment")
             toolbarTitle = getString(R.string.pref_delete_game_account_data)

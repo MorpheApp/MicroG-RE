@@ -198,9 +198,14 @@ suspend fun performSignIn(context: Context, packageName: String, options: Google
 }
 
 suspend fun performConsentView(context: Context, packageName: String, account: Account, dataBase64: String): String? {
-    Log.d(TAG, "performConsentView: $dataBase64")
+    // RE changes start
+    Log.d(TAG, "performConsentView")
+    // RE changes end
     val consentResponse = ConsentUrlResponse.ADAPTER.decode(Base64.decode(dataBase64, Base64.URL_SAFE))
-    Log.d(TAG, "performConsentView: consentResponse -> $consentResponse ")
+    // RE changes start
+    // The response holds a session cookie
+    Log.d(TAG, "performConsentView: consentResponse decoded")
+    // RE changes end
     val response = getCookiesManager(context, packageName, account).let {
         it.isGmsApp = true
         withContext(Dispatchers.IO) { it.requestAuth(true) }
@@ -218,7 +223,9 @@ suspend fun performConsentView(context: Context, packageName: String, account: A
             putExtra(CONSENT_MESSENGER, Messenger(object : Handler(Looper.getMainLooper()) {
                 override fun handleMessage(msg: Message) {
                     val content = msg.data.getString(CONSENT_RESULT)
-                    Log.d(TAG, "performConsentView: ConsentSignInActivity deferred content: $content")
+                    // RE changes start
+                    Log.d(TAG, "performConsentView: ConsentSignInActivity deferred content present: ${content != null}")
+                    // RE changes end
                     deferred.complete(content)
                 }
             }))

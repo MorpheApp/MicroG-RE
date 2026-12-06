@@ -18,13 +18,13 @@
         <org.microg.gms.ui.TextPreference
             android:icon="@drawable/ic_circle_warn"
             android:selectable="false"
-            android:layout="@layout/preference_material_information"
+            android:layout="@layout/preference_material_information_compact"
             android:title="@string/pref_app_install_permission_instruction" />
     </PreferenceCategory>
 
     <PreferenceCategory
         android:key="pref_permission_installer_settings"
-        android:layout="@layout/preference_material_category"
+        android:layout="@layout/preference_material_category_small"
         android:title="@string/prefcat_app_install_list_title"
         app:allowDividerAbove="false"
         app:allowDividerBelow="false"

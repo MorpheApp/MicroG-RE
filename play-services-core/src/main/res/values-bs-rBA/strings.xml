@@ -181,12 +181,32 @@ Postavite lozinku, PIN ili obrazac za zaključavanje ekrana."</string>
     <string name="pref_about_title">O MicroG RE</string>
     <string name="pref_hide_launcher_icon">Sakrij ikonu u pokretaču</string>
     <string name="hide_launcher_icon_dialog_message">Ako je omogućeno, MicroG će biti sakriven u pokretaču aplikacija. MicroG se može otvoriti iz informacija o aplikaciji koje se nalaze u sistemskom popisu aplikacija vašeg uređaja.</string>
+    <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
+    <string name="hide_launcher_icon_switch_title">Prebaciti na verziju bez ikone?</string>
+    <string name="hide_launcher_icon_switch_message">Ova verzija ne može sakriti svoju ikonu. Da biste je sakrili, MicroG RE će preuzeti verziju bez ikone sa GitHub-a i instalirati je preko ove. Vaši nalozi i postavke će biti sačuvani.\n\nNakon toga, otvorite MicroG RE sa njegove stranice Informacije o aplikaciji u postavkama uređaja.</string>
+    <string name="hide_launcher_icon_switch_action">Preuzmi i instaliraj</string>
     <string name="hide_launcher_icon_updating_title">Molimo pričekajte dok se aplikacija ažurira</string>
     <string name="pref_language_title">Jezik</string>
     <string name="pref_language_system_default">Sistemska zadana</string>
     <string name="pref_github_summary">Repozitorij izvornog koda</string>
     <string name="pref_update_title">Provjeri ažuriranja</string>
     <string name="pref_update_summary">Provjerite GitHub za noviju verziju.</string>
+    <string name="pref_app_settings_title">Postavke aplikacije</string>
+    <string name="pref_app_settings_summary">Jezik, izgled, ikona pokretača i ažuriranja</string>
+    <string name="prefcat_app_settings_general">Opšte</string>
+    <string name="prefcat_app_settings_updates">Ažuriranja</string>
+    <string name="pref_pure_black_title">Čisto crna</string>
+    <string name="pref_pure_black_summary">Koristi potpuno crne pozadine u tamnom načinu rada</string>
+    <!-- Contributors and supporters sheets (opened from About), as in Morphe Manager -->
+    <string name="people_all_time">Svo vrijeme</string>
+    <string name="people_6_months">6 mjeseci</string>
+    <string name="people_3_months">3 mjeseca</string>
+    <string name="people_period">Period</string>
+    <string name="people_supporters_description">Prisutni na Open Collective</string>
+    <string name="people_become_supporter">Postanite podržavač</string>
+    <string name="people_more">I još %s</string>
+    <string name="people_unavailable">Lista nije mogla biti učitana</string>
+    <string name="people_prior_development">Prethodni razvoj</string>
     <string name="update_include_prerelease">Uključi razvojne verzije</string>
     <string name="update_available_title">Dostupno ažuriranje</string>
     <string name="update_available_prerelease_title">Dostupno ažuriranje (pre-release)</string>
@@ -194,6 +214,15 @@ Postavite lozinku, PIN ili obrazac za zaključavanje ekrana."</string>
     <string name="update_now">Ažuriraj</string>
     <string name="update_whats_new">Šta je novo</string>
     <string name="update_ignore">Ignoriši</string>
+    <string name="update_later">Kasnije</string>
+    <string name="update_prerelease_badge">Predizdanje</string>
+    <string name="update_installed_label">Instalirano</string>
+    <string name="update_new_label">Novo</string>
+    <string name="update_download_size">Veličina preuzimanja: %s</string>
+    <string name="update_download_connecting">Povezivanje…</string>
+    <string name="update_download_progress">%1$s od %2$s</string>
+    <string name="update_download_speed">%s/s</string>
+    <string name="update_download_speed_eta">%1$s/s · %2$s</string>
     <string name="update_downloading_title">Preuzimanje ažuriranja…</string>
     <string name="update_download_failed">Preuzimanje nije uspjelo. Provjerite svoju vezu i pokušajte ponovo.</string>
     <string name="update_signature_mismatch">Aplikacija se ne može ažurirati, potpisi su različiti.</string>
@@ -203,12 +232,13 @@ Postavite lozinku, PIN ili obrazac za zaključavanje ekrana."</string>
     <string name="update_open_settings">Postavke</string>
     <string name="update_check_failed">Nije bilo moguće provjeriti ažuriranja. Provjerite svoju vezu i pokušajte ponovo.</string>
     <string name="update_up_to_date_title">Imate najnoviju verziju</string>
-    <string name="update_up_to_date_message">MicroG-RE v%s je najnovija verzija.</string>
+    <string name="update_up_to_date_message">MicroG RE v%s je najnovija verzija.</string>
+    <string name="about_update_available">Dostupno ažuriranje: %s</string>
     <string name="update_notification_title">Dostupno ažuriranje</string>
     <string name="update_notification_text">Nova v%s je dostupna, dodirnite za ažuriranje</string>
     <string name="update_notification_channel">Ažuriranja</string>
     <string name="update_notification_permission_title">Obavještenja</string>
-    <string name="update_notification_permission_message">Kako bismo vas obavijestili kada je novo ažuriranje dostupno, MicroG-RE-u je potrebna dozvola za slanje obavještenja. Molimo dozvolite obavještenja kako bi vas obavještenja o ažuriranjima mogle doseći.</string>
+    <string name="update_notification_permission_message">Kako bismo vas obavijestili kada je novo ažuriranje dostupno, MicroG RE zahtijeva dozvolu za slanje obavijesti. Molimo dopustite obavijesti kako bi vas upozorenja o ažuriranju mogle dosegnuti.</string>
     <string name="update_notification_permission_allow">Dozvoli</string>
     <string name="update_notification_permission_not_now">Ne sada</string>
     <string name="update_notification_permission_open_settings">Otvori postavke</string>
@@ -478,11 +508,14 @@ Neke aplikacije možda neće moći ponovo biti registrovane nakon ove radnje. Mo
     <string name="self_check_action_download_morphe">Preuzmi Morphe</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
     <string name="abi_mismatch_title">Instalirana je pogrešna varijanta arhitekture</string>
-    <string name="abi_mismatch_message">"Ova MicroG-RE verzija sadrži samo 64-bitne (arm64) biblioteke, ali ovaj uređaj koristi 32-bitni korisnički prostor.
+    <string name="abi_mismatch_message">"Ova MicroG RE verzija sadrži samo 64-bitne (arm64) biblioteke, ali ovaj uređaj koristi 32-bitni korisnički prostor.
 
-Funkcije kojima je potreban Conscrypt (prijava na račun, streaming, BotGuard, spoof video streamova, SponsorBlock, Return YouTube Dislike, itd.) neće raditi ispravno i mogu uzrokovati probleme s reprodukcijom ili grešku \"Unable to find a default SSL provider\".
+Funkcije kojima je potreban Conscrypt (prijava na račun, streaming, BotGuard, spoof video streamova, SponsorBlock, Return YouTube Dislike, itd.) neće raditi ispravno i mogu uzrokovati probleme pri reprodukciji ili grešku \"Unable to find a default SSL provider\".
 
 Umjesto toga, instalirajte ARMv7 ili Universal APK."</string>
     <string name="abi_mismatch_download_armv7">Preuzmi ARMv7 APK</string>
     <string name="abi_mismatch_downloading_title">Preuzimanje ispravne varijante…</string>
+    <!-- Toast shown after a crash log file is written -->
+    <string name="crash_log_saved_documents">MicroG dnevnik rušenja je sačuvan u korisničkim dokumentima: %s</string>
+    <string name="crash_log_saved">MicroG dnevnik rušenja je sačuvan: %s</string>
 </resources>

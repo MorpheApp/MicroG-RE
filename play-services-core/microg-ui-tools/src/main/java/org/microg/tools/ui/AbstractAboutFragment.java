@@ -18,23 +18,29 @@ package org.microg.tools.ui;
 
 import android.content.Context;
 import android.content.Intent;
+import android.graphics.drawable.GradientDrawable;
 import android.net.Uri;
 import android.os.Bundle;
 import android.provider.Settings;
 import android.text.TextUtils;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 import androidx.fragment.app.Fragment;
 
+import com.google.android.material.button.MaterialButton;
 import com.google.android.material.color.MaterialColors;
 import com.google.android.material.listitem.ListItemLayout;
-import com.google.android.material.transition.MaterialSharedAxis;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -46,6 +52,8 @@ import java.util.Objects;
  * @noinspection unused
  */
 public abstract class AbstractAboutFragment extends Fragment {
+    private static final String TAG = "AboutFragment";
+
 
     protected abstract void collectLibraries(List<Library> libraries);
 
@@ -86,16 +94,9 @@ public abstract class AbstractAboutFragment extends Fragment {
     }
 
     @Override
-    public void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        setEnterTransition(new MaterialSharedAxis(MaterialSharedAxis.X, true));
-        setReturnTransition(new MaterialSharedAxis(MaterialSharedAxis.X, false));
-    }
-
-    @Override
     public void onViewCreated(@NonNull View view, Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
-        view.setBackgroundColor(MaterialColors.getColor(view, android.R.attr.colorBackground));
+        view.setBackgroundColor(MaterialColors.getColor(view, R.attr.colorSettingsPage));
     }
 
     public static String getAppVersion() {
@@ -118,39 +119,109 @@ public abstract class AbstractAboutFragment extends Fragment {
         return null;
     }
 
+    /** Morphe's official links, the same targets Morphe Manager uses. */
+    private static final String URL_WEBSITE = "https://morphe.software";
+
+    /**
+     * Fills the version card's status row (up to date / update available). The app module
+     * overrides this with its updater; by default the row stays hidden.
+     */
+    protected void loadUpdateStatus(@NonNull TextView status, @NonNull View divider) {
+    }
+
+    /**
+     * Colors the tile behind the MicroG RE logo as Morphe Manager sets off its own: the theme's
+     * text color, faint. The logo's cut-outs show the tile, so they read light in a light theme
+     * and dark in a dark one. Used wherever the logo stands on a tile, the About page and the
+     * update sheet.
+     */
+    public static void applyLogoTile(@NonNull View tile) {
+        int ink = MaterialColors.getColor(tile, com.google.android.material.R.attr.colorOnSurface);
+        tile.setBackgroundColor(MaterialColors.compositeARGBWithAlpha(ink, MaterialColors.isColorLight(ink) ? 26 : 20));
+    }
+
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         View aboutRoot = inflater.inflate(R.layout.about_root, container, false);
 
-        ViewGroup appCardContainer = aboutRoot.findViewById(R.id.app_card_container);
-        if (appCardContainer != null) {
-            View appCard = inflater.inflate(R.layout.about_app, appCardContainer, true);
-//            ((ImageView) appCard.findViewById(R.id.app_icon)).setImageDrawable(getIcon(requireContext()));
-//            ((TextView) appCard.findViewById(R.id.app_title)).setText(getAppName());
-            ((TextView) appCard.findViewById(R.id.app_version)).setText(appCard.getContext().getString(R.string.about_version_str, getAppVersion()));
-
-            View appInfo = appCard.findViewById(R.id.app_info);
-            if (appInfo != null) {
-                appInfo.setOnClickListener(v -> {
-                    Intent intent = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS);
-                    intent.setData(Uri.parse("package:" + requireContext().getPackageName()));
-                    try {
-                        startActivity(intent);
-                    } catch (Exception ignored) {
-                    }
-                });
+        // Header: opens the system app info page.
+        aboutRoot.findViewById(R.id.app_info).setOnClickListener(v -> {
+            Intent intent = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS);
+            intent.setData(Uri.parse("package:" + requireContext().getPackageName()));
+            try {
+                startActivity(intent);
+            } catch (Exception e) {
+                Log.w(TAG, "Failed to open app info", e);
             }
-        }
+        });
 
-        ViewGroup morpheCardContainer = aboutRoot.findViewById(R.id.morphe_card_container);
-        if (morpheCardContainer != null) {
-            View morpheCard = inflater.inflate(R.layout.about_morphe, morpheCardContainer, true);
+        applyLogoTile(aboutRoot.findViewById(R.id.app_icon));
 
-            morpheCard.findViewById(R.id.morphe_github).setOnClickListener(v -> openUrl("https://github.com/MorpheApp"));
-            morpheCard.findViewById(R.id.morphe_reddit).setOnClickListener(v -> openUrl("https://www.reddit.com/r/MorpheApp"));
-            morpheCard.findViewById(R.id.morphe_website).setOnClickListener(v -> openUrl("https://morphe.software/"));
+        // Version card.
+        String version = getAppVersion();
+        ((TextView) aboutRoot.findViewById(R.id.app_version)).setText(version);
+        if (version != null && version.toLowerCase(Locale.ROOT).contains("dev")) {
+            aboutRoot.findViewById(R.id.about_prerelease_badge).setVisibility(View.VISIBLE);
         }
+        loadUpdateStatus(aboutRoot.findViewById(R.id.about_status), aboutRoot.findViewById(R.id.about_status_divider));
+
+        // Official links.
+        bindLink(aboutRoot, R.id.morphe_donate, URL_WEBSITE + "/donate");
+        bindLink(aboutRoot, R.id.morphe_website, URL_WEBSITE);
+        bindLink(aboutRoot, R.id.morphe_github, "https://github.com/MorpheApp");
+        bindLink(aboutRoot, R.id.morphe_reddit, "https://reddit.com/r/MorpheApp");
+        bindLink(aboutRoot, R.id.morphe_translations, URL_WEBSITE + "/translate");
+        aboutRoot.findViewById(R.id.morphe_contributors).setOnClickListener(v -> openContributors());
+        aboutRoot.findViewById(R.id.morphe_supporters).setOnClickListener(v -> openSupporters());
+
+        // Two links per row, stacked when a label does not fit its half of the row (large system
+        // font or long translations), so labels are never broken in the middle of a word.
+        LinearLayout[] linkRows = {
+                aboutRoot.findViewById(R.id.about_links_row_1),
+                aboutRoot.findViewById(R.id.about_links_row_2),
+                aboutRoot.findViewById(R.id.about_links_row_3),
+        };
+        linkRows[0].addOnLayoutChangeListener((v, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom) -> {
+            if (right - left != oldRight - oldLeft) {
+                // Not inline: the rows must not be changed while they are being laid out.
+                v.post(() -> updateLinkRows(linkRows, right - left));
+            }
+        });
+
+        // Close behaves like system back, so it works wherever the page is hosted.
+        aboutRoot.findViewById(R.id.about_close).setOnClickListener(v ->
+                requireActivity().getOnBackPressedDispatcher().onBackPressed());
+
+        // Close stays on screen, as on the contributors and supporters pages: on the page's own
+        // background, with the page fading out over a strip above it and scrolling on under it.
+        View content = aboutRoot.findViewById(R.id.main_container);
+        View actions = aboutRoot.findViewById(R.id.about_actions);
+        View buttons = aboutRoot.findViewById(R.id.about_buttons);
+        int background = MaterialColors.getColor(aboutRoot, R.attr.colorSettingsPage);
+        buttons.setBackgroundColor(background);
+        aboutRoot.findViewById(R.id.about_actions_fade).setBackground(new GradientDrawable(
+                GradientDrawable.Orientation.TOP_BOTTOM, new int[]{background & 0x00FFFFFF, background}));
+
+        // Full screen page: keep content clear of the system bars while scrolling under them, and
+        // leave room at its end to bring the last of it out from under Close.
+        final int padLeft = content.getPaddingLeft();
+        final int padTop = content.getPaddingTop();
+        final int padRight = content.getPaddingRight();
+        final int buttonsLeft = buttons.getPaddingLeft();
+        final int buttonsRight = buttons.getPaddingRight();
+        final int buttonsBottom = buttons.getPaddingBottom();
+        ViewCompat.setOnApplyWindowInsetsListener(aboutRoot, (v, insets) -> {
+            Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout());
+            content.setPadding(padLeft + bars.left, padTop + bars.top, padRight + bars.right, actions.getHeight());
+            buttons.setPadding(buttonsLeft + bars.left, buttons.getPaddingTop(), buttonsRight + bars.right, buttonsBottom + bars.bottom);
+            return insets;
+        });
+        actions.addOnLayoutChangeListener((v, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom) -> {
+            if (bottom - top != oldBottom - oldTop) {
+                content.setPadding(content.getPaddingLeft(), content.getPaddingTop(), content.getPaddingRight(), bottom - top);
+            }
+        });
 
         List<Library> libraries = new ArrayList<>();
         collectLibraries(libraries);
@@ -180,11 +251,62 @@ public abstract class AbstractAboutFragment extends Fragment {
         return aboutRoot;
     }
 
+    /** Shows who contributed. The app module lists them in the app; by default, the web page. */
+    protected void openContributors() {
+        openUrl("https://github.com/MorpheApp/MicroG-RE/graphs/contributors");
+    }
+
+    /** Shows who supports Morphe. The app module lists them in the app; by default, the web page. */
+    protected void openSupporters() {
+        openUrl("https://opencollective.com/morpheapp");
+    }
+
+    /**
+     * Lays out each row of links side by side if every label fits on one line in half the row,
+     * otherwise one link per line in all rows, so the rows stay alike.
+     */
+    private void updateLinkRows(LinearLayout[] rows, int rowWidth) {
+        float density = getResources().getDisplayMetrics().density;
+        int gap = Math.round(8 * density);
+        boolean fits = true;
+        for (LinearLayout row : rows) {
+            for (int i = 0; i < row.getChildCount(); i++) {
+                MaterialButton button = (MaterialButton) row.getChildAt(i);
+                int textWidth = (rowWidth - gap) / 2 - button.getPaddingLeft() - button.getPaddingRight()
+                        - button.getIconSize() - button.getIconPadding();
+                if (button.getPaint().measureText(button.getText().toString()) > textWidth) {
+                    fits = false;
+                }
+            }
+        }
+
+        for (LinearLayout row : rows) {
+            if (row.getOrientation() == (fits ? LinearLayout.HORIZONTAL : LinearLayout.VERTICAL)) continue;
+            row.setOrientation(fits ? LinearLayout.HORIZONTAL : LinearLayout.VERTICAL);
+            for (int i = 0; i < row.getChildCount(); i++) {
+                View button = row.getChildAt(i);
+                LinearLayout.LayoutParams params = (LinearLayout.LayoutParams) button.getLayoutParams();
+                params.width = fits ? 0 : ViewGroup.LayoutParams.MATCH_PARENT;
+                params.weight = fits ? 1 : 0;
+                // Halves have a gap of 8dp between them, lines have the same gap between them.
+                params.setMarginStart(fits && i == 1 ? gap / 2 : 0);
+                params.setMarginEnd(fits && i == 0 ? gap / 2 : 0);
+                params.topMargin = !fits && i == 1 ? gap : 0;
+                button.setLayoutParams(params);
+            }
+        }
+    }
+
+    private void bindLink(View root, int id, String url) {
+        root.findViewById(id).setOnClickListener(v -> openUrl(url));
+    }
+
     private void openUrl(String url) {
         try {
             Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
             startActivity(intent);
-        } catch (Exception ignored) {
+        } catch (Exception e) {
+            Log.w(TAG, "Failed to open " + url, e);
         }
     }
 
@@ -203,7 +325,6 @@ public abstract class AbstractAboutFragment extends Fragment {
         }
     }
 
-    @SuppressWarnings("ClassCanBeRecord")
     protected static class Library implements Comparable<Library> {
         public final String packageName;
         public final String name;

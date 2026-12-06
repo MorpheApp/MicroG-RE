@@ -24,4 +24,14 @@
     <plurals name="cond_perm_action">
         <item quantity="other">請求缺少的權限</item>
     </plurals>
+    <plurals name="update_download_seconds_left">
+        <item quantity="other">剩餘 %d 秒</item>
+    </plurals>
+    <plurals name="update_download_minutes_left">
+        <item quantity="other">剩餘 %d 分鐘</item>
+    </plurals>
+    <!-- Under the title of the contributors sheet: how many are listed for the period picked. -->
+    <plurals name="people_contributor_count">
+        <item quantity="other">%s 位使用者</item>
+    </plurals>
 </resources>

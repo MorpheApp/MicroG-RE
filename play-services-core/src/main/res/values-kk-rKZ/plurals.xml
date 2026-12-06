@@ -27,4 +27,17 @@
         <item quantity="one">Жетіспейтін рұқсатты сұрау</item>
         <item quantity="other">Жетіспейтін рұқсаттарды сұрау</item>
     </plurals>
+    <plurals name="update_download_seconds_left">
+        <item quantity="one">%d секунд қалды</item>
+        <item quantity="other">%d секунд қалды</item>
+    </plurals>
+    <plurals name="update_download_minutes_left">
+        <item quantity="one">%d минут қалды</item>
+        <item quantity="other">%d минут қалды</item>
+    </plurals>
+    <!-- Under the title of the contributors sheet: how many are listed for the period picked. -->
+    <plurals name="people_contributor_count">
+        <item quantity="one">%s пайдаланушы</item>
+        <item quantity="other">%s пайдаланушы</item>
+    </plurals>
 </resources>

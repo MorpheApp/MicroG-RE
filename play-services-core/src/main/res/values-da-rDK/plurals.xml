@@ -27,4 +27,17 @@
         <item quantity="one">Anmod om manglende tilladelse</item>
         <item quantity="other">Anmod om manglende tilladelser</item>
     </plurals>
+    <plurals name="update_download_seconds_left">
+        <item quantity="one">%d sekund tilbage</item>
+        <item quantity="other">%d sekunder tilbage</item>
+    </plurals>
+    <plurals name="update_download_minutes_left">
+        <item quantity="one">%d minut tilbage</item>
+        <item quantity="other">%d minutter tilbage</item>
+    </plurals>
+    <!-- Under the title of the contributors sheet: how many are listed for the period picked. -->
+    <plurals name="people_contributor_count">
+        <item quantity="one">%s bruger</item>
+        <item quantity="other">%s brugere</item>
+    </plurals>
 </resources>

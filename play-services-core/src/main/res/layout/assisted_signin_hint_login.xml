@@ -5,15 +5,15 @@
     android:layout_height="match_parent">
 
     <TextView
+        android:textAppearance="?attr/textAppearanceTitleLarge"
         android:id="@+id/add_account_title"
         app:layout_constraintTop_toTopOf="parent"
         android:layout_marginTop="16dp"
         android:layout_width="wrap_content"
         android:text="@string/credentials_assisted_signin_add_account"
         app:layout_constraintStart_toStartOf="parent"
-        android:textSize="18sp"
         android:textStyle="bold"
-        android:textColor="?android:attr/textColorPrimary"
+        android:textColor="?attr/colorOnSurface"
         app:layout_constraintEnd_toEndOf="parent"
         android:layout_height="wrap_content"/>
 
@@ -25,7 +25,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         android:text="@string/credentials_assisted_choose_account_subtitle"
-        android:textColor="?android:attr/textColorSecondary"
+        android:textColor="?attr/colorOnSurfaceVariant"
         android:layout_height="wrap_content"/>
 
     <com.google.android.material.button.MaterialButton

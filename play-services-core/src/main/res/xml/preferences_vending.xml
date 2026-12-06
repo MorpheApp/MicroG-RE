@@ -7,13 +7,13 @@
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <PreferenceCategory
-        android:layout="@layout/preference_material_category"
+        android:layout="@layout/preference_material_category_small"
         android:title="@string/pref_vending_licensing_category"
         app:allowDividerAbove="false"
         app:iconSpaceReserved="false">
         <org.microg.gms.ui.TextPreference
             android:selectable="false"
-            android:layout="@layout/preference_material_information"
+            android:layout="@layout/preference_material_information_compact"
             android:title="@string/pref_vending_license_enable_summary"
             app:iconSpaceReserved="false" />
         <SwitchPreferenceCompat
@@ -43,13 +43,13 @@
         app:iconSpaceReserved="false">
         <org.microg.gms.ui.TextPreference
             android:selectable="false"
-            android:layout="@layout/preference_material_information"
+            android:layout="@layout/preference_material_information_compact"
             android:title="@string/pref_vending_billing_enable_summary"
             app:iconSpaceReserved="false" />
         <org.microg.gms.ui.TextPreference
             android:icon="@drawable/ic_circle_warn"
             android:selectable="false"
-            android:layout="@layout/preference_material_information"
+            android:layout="@layout/preference_material_information_compact"
             android:title="@string/pref_vending_billing_note_experimental" />
         <SwitchPreferenceCompat
             android:title="@string/pref_vending_billing_enable_switch"
@@ -65,7 +65,7 @@
     </PreferenceCategory>
 
     <PreferenceCategory
-        android:layout="@layout/preference_material_category"
+        android:layout="@layout/preference_material_category_small"
         android:title="@string/pref_vending_feature_delivery"
         app:allowDividerAbove="false"
         app:iconSpaceReserved="false">
@@ -99,4 +99,5 @@
             android:persistent="false"
             app:iconSpaceReserved="false" />
     </PreferenceCategory>
+
 </PreferenceScreen>

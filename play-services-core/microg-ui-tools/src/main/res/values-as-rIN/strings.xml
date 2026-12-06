@@ -32,4 +32,14 @@
     <string name="about_root_libraries">অন্তৰ্ভুক্ত লাইব্ৰেৰীসমূহ</string>
     <!--Settings About-->
     <string name="about_morphe_description">Morphe হৈছে এটা মুকলি উৎসৰ প্ৰকল্প যিটো পেচৰ জৰিয়তে Android এপসমূহ সংশোধন কৰিবলৈ ডিজাইন কৰা হৈছে</string>
+    <string name="about_morphe_links">আধিকাৰিক লিংকসমূহ</string>
+    <string name="about_morphe_donate">দান কৰক</string>
+    <string name="about_morphe_website">ৱেবছাইট</string>
+    <string name="about_morphe_translations">অনুবাদ</string>
+    <string name="about_morphe_supporters">সমৰ্থক</string>
+    <string name="about_morphe_contributors">অৱদানকাৰী</string>
+    <string name="about_morphe_version">সংস্কৰণ</string>
+    <string name="about_morphe_prerelease">প্ৰি-ৰিলিজ</string>
+    <string name="about_morphe_up_to_date">আধুনিক সংস্কৰণ</string>
+    <string name="about_morphe_close">বন্ধ কৰক</string>
 </resources>

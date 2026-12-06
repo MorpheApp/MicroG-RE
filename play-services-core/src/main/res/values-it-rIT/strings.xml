@@ -126,8 +126,8 @@ Imposta una password, un PIN o un blocco schermo con schema."</string>
     <string name="cond_gcm_bat_action">Ignora le ottimizzazioni</string>
     <string name="cond_perm_title">Mancanza di autorizzazioni</string>
     <string name="prefs_account">Preferenze account</string>
-    <string name="prefs_account_privacy">Informazioni personali &amp; privacy</string>
-    <string name="prefs_account_security">Accesso &amp; sicurezza</string>
+    <string name="prefs_account_privacy">Informazioni personali e privacy</string>
+    <string name="prefs_account_security">Accesso e sicurezza</string>
     <string name="pref_auth_trust_google_title">Trust Google per le autorizzazioni dell\'app</string>
     <string name="pref_auth_trust_google_summary">Quando disabilitato, all\'utente viene chiesto prima che la richiesta di autorizzazione di un\'app venga inviata a Google. Alcune applicazioni non riusciranno a utilizzare l\'account Google se questa opzione è disabilitata.</string>
     <string name="pref_auth_visible_title">Consenti alle app di trovare gli account</string>
@@ -182,12 +182,32 @@ Imposta una password, un PIN o un blocco schermo con schema."</string>
     <string name="pref_about_title">Informazioni su MicroG RE</string>
     <string name="pref_hide_launcher_icon">Nascondi icona nel launcher</string>
     <string name="hide_launcher_icon_dialog_message">Se abilitato, MicroG sarà nascosto nel launcher delle app. MicroG può essere aperto dalle informazioni dell\'app presenti nell\'elenco delle app di sistema del dispositivo.</string>
+    <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
+    <string name="hide_launcher_icon_switch_title">Passare alla build senza icona?</string>
+    <string name="hide_launcher_icon_switch_message">Questa build non può nascondere la propria icona. Per nasconderla, MicroG RE scaricherà la build senza icona da GitHub e la installerà sopra questa. I tuoi account e le impostazioni verranno mantenuti.\n\nSuccessivamente, apri MicroG RE dalla pagina Informazioni app nelle impostazioni del tuo dispositivo.</string>
+    <string name="hide_launcher_icon_switch_action">Scarica e installa</string>
     <string name="hide_launcher_icon_updating_title">Attendere mentre l\'app viene aggiornata</string>
     <string name="pref_language_title">Lingua</string>
     <string name="pref_language_system_default">Impostazione predefinita di sistema</string>
     <string name="pref_github_summary">Repository del codice sorgente</string>
     <string name="pref_update_title">Controlla aggiornamenti</string>
     <string name="pref_update_summary">Controlla GitHub per una versione più recente.</string>
+    <string name="pref_app_settings_title">Impostazioni app</string>
+    <string name="pref_app_settings_summary">Lingua, aspetto, icona del launcher e aggiornamenti</string>
+    <string name="prefcat_app_settings_general">Generale</string>
+    <string name="prefcat_app_settings_updates">Aggiornamenti</string>
+    <string name="pref_pure_black_title">Nero assoluto</string>
+    <string name="pref_pure_black_summary">Usa sfondi con neri assoluti nella modalità scura</string>
+    <!-- Contributors and supporters sheets (opened from About), as in Morphe Manager -->
+    <string name="people_all_time">In ogni momento</string>
+    <string name="people_6_months">6 mesi</string>
+    <string name="people_3_months">3 mesi</string>
+    <string name="people_period">Periodo</string>
+    <string name="people_supporters_description">Sostenitori su Open Collective</string>
+    <string name="people_become_supporter">Diventa un sostenitore</string>
+    <string name="people_more">E altri %s</string>
+    <string name="people_unavailable">Impossibile caricare l\'elenco</string>
+    <string name="people_prior_development">Sviluppo precedente</string>
     <string name="update_include_prerelease">Includi le versioni di sviluppo</string>
     <string name="update_available_title">Aggiornamento disponibile</string>
     <string name="update_available_prerelease_title">Aggiornamento disponibile (pre-release)</string>
@@ -195,6 +215,15 @@ Imposta una password, un PIN o un blocco schermo con schema."</string>
     <string name="update_now">Aggiorna</string>
     <string name="update_whats_new">Novità</string>
     <string name="update_ignore">Ignora</string>
+    <string name="update_later">Più tardi</string>
+    <string name="update_prerelease_badge">Pre-rilascio</string>
+    <string name="update_installed_label">Installato</string>
+    <string name="update_new_label">Nuovo</string>
+    <string name="update_download_size">Dimensione download: %s</string>
+    <string name="update_download_connecting">Connessione…</string>
+    <string name="update_download_progress">%1$s di %2$s</string>
+    <string name="update_download_speed">%s/s</string>
+    <string name="update_download_speed_eta">%1$s/s · %2$s</string>
     <string name="update_downloading_title">Download dell\'aggiornamento in corso…</string>
     <string name="update_download_failed">Download non riuscito. Controlla la connessione e riprova.</string>
     <string name="update_signature_mismatch">Impossibile aggiornare l\'app, le firme sono diverse.</string>
@@ -204,12 +233,13 @@ Imposta una password, un PIN o un blocco schermo con schema."</string>
     <string name="update_open_settings">Impostazioni</string>
     <string name="update_check_failed">Impossibile controllare gli aggiornamenti. Controlla la connessione e riprova.</string>
     <string name="update_up_to_date_title">Sei aggiornato</string>
-    <string name="update_up_to_date_message">MicroG-RE v%s è l\'ultima versione.</string>
+    <string name="update_up_to_date_message">MicroG RE v%s è l\'ultima versione.</string>
+    <string name="about_update_available">Aggiornamento disponibile: %s</string>
     <string name="update_notification_title">Aggiornamento disponibile</string>
     <string name="update_notification_text">Nuova versione v%s disponibile, tocca per aggiornare</string>
     <string name="update_notification_channel">Aggiornamenti</string>
     <string name="update_notification_permission_title">Notifiche</string>
-    <string name="update_notification_permission_message">Per farti sapere quando è disponibile un nuovo aggiornamento, MicroG-RE ha bisogno del permesso di inviare notifiche. Ti preghiamo di consentire le notifiche, così gli avvisi di aggiornamento possono raggiungerti.</string>
+    <string name="update_notification_permission_message">Per permetterti di sapere quando è disponibile un nuovo aggiornamento, MicroG RE necessita del permesso di inviare notifiche. Consenti le notifiche in modo che gli avvisi di aggiornamento possano raggiungerti.</string>
     <string name="update_notification_permission_allow">Consenti</string>
     <string name="update_notification_permission_not_now">Non ora</string>
     <string name="update_notification_permission_open_settings">Impostazioni avanzate</string>
@@ -328,9 +358,9 @@ Alcune app potrebbero non essere in grado di registrarsi nuovamente dopo questa 
     <string name="pref_allow_upload_game_played">Consenti caricamento dei giochi giocati</string>
     <string name="pref_allow_upload_game_played_summary">Quando disabilitato, il gioco non segnalerà lo stato di gioco giocato dopo l\'accesso al gioco e alcuni giochi potrebbero non riuscire ad accedere.</string>
     <string name="pref_change_default_game_player">Cambia account per i giochi</string>
-    <string name="pref_change_default_game_player_summary">Cambia l\'account predefinito per i giochi &amp; Cambia l\'account per gioco.</string>
+    <string name="pref_change_default_game_player_summary">Cambia l\'account predefinito per i giochi e Cambia l\'account per gioco.</string>
     <string name="pref_delete_game_account_data">Elimina dati di Play Games</string>
-    <string name="pref_delete_game_account_data_summary">Elimina account Play Games &amp; tutti i dati &amp; Elimina dati dei singoli giochi.</string>
+    <string name="pref_delete_game_account_data_summary">Elimina account Play Games e tutti i dati e Elimina dati dei singoli giochi.</string>
     <string name="credentials_assisted_cancel">Annulla</string>
     <string name="credentials_assisted_continue">Continua</string>
     <string name="credentials_assisted_confirmation_header">Accesso in corso</string>
@@ -391,7 +421,7 @@ Alcune app potrebbero non essere in grado di registrarsi nuovamente dopo questa 
     <string name="games_change_default_account_for_all_games_snackbar_success_message">Accederai a tutti i giochi con %1$s</string>
     <string name="games_change_default_account_for_new_games_snackbar_success_message">Accederai ai nuovi giochi con %1$s</string>
     <string name="games_account_display_content">Account attuale: %1$s</string>
-    <string name="games_delete_profile_header">Elimina account Play Games &amp; tutti i dati</string>
+    <string name="games_delete_profile_header">Elimina account Play Games e tutti i dati</string>
     <string name="games_delete_profile_explanation">Elimina definitivamente il tuo account Google Play Giochi, XP e tutti i dati del profilo. Questa azione potrebbe anche eliminare i tuoi punteggi, progressi (giochi salvati) e impostazioni nei giochi a cui hai giocato.</string>
     <string name="games_delete_profile_button">Elimina definitivamente</string>
     <string name="games_delete_game_data_header">Elimina dati dei singoli giochi</string>
@@ -481,11 +511,14 @@ Alcune app potrebbero non essere in grado di registrarsi nuovamente dopo questa 
     <string name="self_check_action_download_morphe">Scarica Morphe</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
     <string name="abi_mismatch_title">Variante di architettura errata installata</string>
-    <string name="abi_mismatch_message">"Questa build MicroG-RE contiene solo librerie a 64 bit (arm64), ma questo dispositivo sta eseguendo uno spazio utente a 32 bit.
+    <string name="abi_mismatch_message">"Questa build di MicroG RE contiene solo librerie a 64 bit (arm64), ma questo dispositivo sta eseguendo uno spazio utente a 32 bit.
 
-Le funzionalità che richiedono Conscrypt (accesso all'account, streaming, BotGuard, spoofare i flussi video, SponsorBlock, Return YouTube Dislike, ecc.) non funzioneranno correttamente e possono causare problemi di riproduzione o \"Impossibile trovare un provider SSL predefinito\".
+Le funzioni che richiedono Conscrypt (accesso all'account, streaming, BotGuard, spoof dei flussi video, SponsorBlock, Return YouTube Dislike, ecc.) non funzioneranno correttamente e possono causare problemi di riproduzione o l'errore \"Impossibile trovare un provider SSL predefinito\".
 
-Installa invece l'APK ARMv7 o universale."</string>
+Installa invece l'APK ARMv7 o Universal."</string>
     <string name="abi_mismatch_download_armv7">Scarica l\'APK ARMv7</string>
     <string name="abi_mismatch_downloading_title">Download della variante corretta…</string>
+    <!-- Toast shown after a crash log file is written -->
+    <string name="crash_log_saved_documents">Log crash di MicroG salvato nei documenti utente: %s</string>
+    <string name="crash_log_saved">Log crash di MicroG salvato: %s</string>
 </resources>

@@ -13,28 +13,29 @@
         android:src="@drawable/ic_fido_exclamation_triangle" />
 
     <TextView
+        android:textAppearance="?attr/textAppearanceTitleLarge"
         android:id="@+id/tvTitle"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="12dp"
         android:gravity="center"
-        android:textColor="@android:color/black"
-        android:textSize="20sp"
-        android:textStyle="bold" />
+        android:textColor="?attr/colorOnSurface" />
 
     <TextView
+        android:textAppearance="?attr/textAppearanceBodyMedium"
         android:id="@+id/tvBody"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginVertical="12dp"
-        android:textSize="14sp" />
+        android:textColor="?attr/colorOnSurfaceVariant" />
 
-    <ProgressBar
+    <com.google.android.material.progressindicator.CircularProgressIndicator
         android:id="@+id/progressBar"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="center_horizontal"
-        android:paddingVertical="20dp"
+        android:layout_marginVertical="20dp"
+        android:indeterminate="true"
         android:visibility="gone" />
 
     <LinearLayout
@@ -44,8 +45,9 @@
         android:layout_marginVertical="16dp"
         android:orientation="horizontal">
 
-        <TextView
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/btnCancel"
+            style="?attr/borderlessButtonStyle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/fido_hybrid_receiver_button_cancel" />
@@ -55,12 +57,12 @@
             android:layout_height="wrap_content"
             android:layout_weight="1" />
 
-        <TextView
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/btnContinue"
+            style="?attr/materialButtonStyle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/fido_hybrid_receiver_button_connect"
-            android:textColor="#34a853" />
+            android:text="@string/fido_hybrid_receiver_button_connect" />
 
     </LinearLayout>
 

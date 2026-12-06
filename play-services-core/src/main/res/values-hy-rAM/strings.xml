@@ -183,12 +183,32 @@
     <string name="pref_about_title">MicroG RE-ի մասին</string>
     <string name="pref_hide_launcher_icon">Թաքցնել սիկոնը գործարկիչում</string>
     <string name="hide_launcher_icon_dialog_message">Եթե ակտիվացվի, MicroG-ն կթաքցվի ձեր հավելվածների ցանկում: MicroG-ն կարելի է բացել սարքի համակարգային հավելվածների ցանկում գտնվող հավելվածի տեղեկությունների բաժնից:</string>
+    <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
+    <string name="hide_launcher_icon_switch_title">Անցնե՞լ առանց սիկոնի տարբերակին։</string>
+    <string name="hide_launcher_icon_switch_message">Այս տարբերակը չի կարող թաքցնել իր սիկոնը։ Այն թաքցնելու համար MicroG RE-ն կներբեռնի առանց սիկոնի տարբերակը GitHub-ից և կտեղադրի այն ստեղին։ Ձեր հաշիվները և կարգավորումները կպահպանվեն։\n\nԴրանից հետո բացեք MicroG RE-ն ձեր սարքի կարգավորումների «Հավելվածի տեղեկությունների» էջից։</string>
+    <string name="hide_launcher_icon_switch_action">Ներբեռնել և տեղադրել</string>
     <string name="hide_launcher_icon_updating_title">Խնդրում ենք սպասել, մինչ հավելվածը թարմացվի</string>
     <string name="pref_language_title">Լեզու</string>
     <string name="pref_language_system_default">Համակարգի լռելյայն</string>
     <string name="pref_github_summary">Աղբյուրային կոդի պահոց</string>
     <string name="pref_update_title">Ստուգել թարմացումները</string>
     <string name="pref_update_summary">Ստուգեք GitHub-ը ավելի նոր տարբերակի համար:</string>
+    <string name="pref_app_settings_title">Հավելվածի կարգավորումներ</string>
+    <string name="pref_app_settings_summary">Լեզու, արտաքին տեսք, լիարկիչի սիկոն և թարմացումներ</string>
+    <string name="prefcat_app_settings_general">Ընդհանուր</string>
+    <string name="prefcat_app_settings_updates">Թարմացումներ</string>
+    <string name="pref_pure_black_title">Բացարձակ սև</string>
+    <string name="pref_pure_black_summary">Օգտագործում է իրական սև ֆոներ մութ ռեժիմում</string>
+    <!-- Contributors and supporters sheets (opened from About), as in Morphe Manager -->
+    <string name="people_all_time">Ամբողջ ժամանակահատվածում</string>
+    <string name="people_6_months">6 ամիս</string>
+    <string name="people_3_months">3 ամիս</string>
+    <string name="people_period">Ժամանակահատված</string>
+    <string name="people_supporters_description">Հովանավորներ Open Collective-ում</string>
+    <string name="people_become_supporter">Դարձեք աջակից</string>
+    <string name="people_more">Եվ ևս %s հոգի</string>
+    <string name="people_unavailable">Չհաջողվեց բեռնել ցուցակը</string>
+    <string name="people_prior_development">Նախնական մշակում</string>
     <string name="update_include_prerelease">Ներառել մշակembangan տարբերակները</string>
     <string name="update_available_title">Թարմացում հասանելի է</string>
     <string name="update_available_prerelease_title">Թարմացում հասանելի է (նախնական տարբերակ)</string>
@@ -196,6 +216,15 @@
     <string name="update_now">Թարմացնել</string>
     <string name="update_whats_new">Ի՞նչն է նոր</string>
     <string name="update_ignore">Անտեսել</string>
+    <string name="update_later">Ավելի ուշ</string>
+    <string name="update_prerelease_badge">Նախաթողարկում</string>
+    <string name="update_installed_label">Տեղադրված է</string>
+    <string name="update_new_label">Նոր</string>
+    <string name="update_download_size">Ներբեռնման չափը՝ %s</string>
+    <string name="update_download_connecting">Միացում է…</string>
+    <string name="update_download_progress">%1$s %2$s-ից</string>
+    <string name="update_download_speed">%s/վ</string>
+    <string name="update_download_speed_eta">%1$s/վ · %2$s</string>
     <string name="update_downloading_title">Թարմացումը ներբեռնվում է…</string>
     <string name="update_download_failed">Ներբեռնումը ձախողվեց: Ստուգեք կապը և փորձեք նորից:</string>
     <string name="update_signature_mismatch">Հավելվածը հնարավոր չէ թարմացնել, ստորագրությունները տարբեր են:</string>
@@ -205,12 +234,13 @@
     <string name="update_open_settings">Կարգավորումներ</string>
     <string name="update_check_failed">Չհաջողվեց ստուգել թարմացումները: Ստուգեք կապը և փորձեք նորից:</string>
     <string name="update_up_to_date_title">Ձեր տարբերակը թարմացված է</string>
-    <string name="update_up_to_date_message">MicroG-RE v%s-ը վերջին տարբերակն է:</string>
+    <string name="update_up_to_date_message">MicroG RE v%s-ը վերջին տարբերակն է։</string>
+    <string name="about_update_available">Հասանելի է թարմացում՝ %s</string>
     <string name="update_notification_title">Թարմացում հասանելի է</string>
     <string name="update_notification_text">Հասանելի է նոր v%s տարբերակը, հպեք թարմացնելու համար</string>
     <string name="update_notification_channel">Թարմացումներ</string>
     <string name="update_notification_permission_title">Ծանուցումներ</string>
-    <string name="update_notification_permission_message">Որպեսզի տեղյակ լինեք նոր թարմացման հասանելիության մասին, MicroG-RE-ին անհրաժեշտ է ծանուցումներ ուղարկելու թույլտվություն: Խնդրում ենք թույլ տալ ծանուցումները, որպեսզի թարմացումների մասին ծանուցումները հասնեն ձեզ:</string>
+    <string name="update_notification_permission_message">Որպեսզի տեղեկացնենք ձեզ նոր թարմացման հասանելիության մասին, MicroG RE-ին անհրաժեշտ է ծանուցումներ ուղարկելու թույլտվություն: Խնդրում ենք թույլատրել ծանուցումները, որպեսզի թարմացումների մասին ավտෝմատ տեղեկացումները հասնեն ձեզ:</string>
     <string name="update_notification_permission_allow">Թույլ տալ</string>
     <string name="update_notification_permission_not_now">Հիմա ոչ</string>
     <string name="update_notification_permission_open_settings">Բացել կարգավորումները</string>
@@ -486,11 +516,14 @@
     <string name="self_check_action_download_morphe">Ներբեռնել Morphe</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
     <string name="abi_mismatch_title">Տեղադրված է սխալ ճարտարապետական տարբերակ</string>
-    <string name="abi_mismatch_message">"Այս MicroG-RE կառուցումը պարունակում է միայն 64-բիթանոց (arm64) գրադարաններ, սակայն այս սարքը աշխատում է 32-բիթանոց userspace-ի վրա:
+    <string name="abi_mismatch_message">"MicroG RE-ի այս տարբերակը պարունակում է միայն 64-բիթանոց arm64 գրադարաններ, սակայն այս սարքը աշխատում է 32-բիթանոց օգտատիրոջ տիրույթում (userspace):
 
-Ֆունկցիաները, որոնք պահանջում են Conscrypt (հաշվի մուտք, սթրիմինգ, BotGuard, տեսանյութերի հոսքերի spoof-ում, SponsorBlock, Return YouTube Dislike և այլն), չեն աշխատի պատշաճ կերպով և կարող են առաջացնել կատարման խնդիրներ կամ \"Unable to find a default SSL provider\" սխալը:
+Այն հնարավորությունները, որոնք պահանջում են Conscrypt (հաշվի մուտք, սթրիմինգ, BotGuard, տեսանյութերի հոսքերի կեղծում, SponsorBlock, Return YouTube Dislike և այլն), չեն աշխատի պատշաճ կերպով և կարող են առաջացնել վերարտադրման խնդիրներ կամ \"Unable to find a default SSL provider\" սխալը:
 
-Տեղադրեք ARMv7 կամ Universal APK-ն:"</string>
+Փոխարենը տեղադրեք ARMv7 կամ Universal APK-ն:"</string>
     <string name="abi_mismatch_download_armv7">Ներբեռնել ARMv7 APK-ն</string>
     <string name="abi_mismatch_downloading_title">Ճիշտ տարբերակի ներբեռնում…</string>
+    <!-- Toast shown after a crash log file is written -->
+    <string name="crash_log_saved_documents">MicroG-ի խափանման մատյանը պահպանվել է օգտատիրոջ փաստաթղթերում՝ %s</string>
+    <string name="crash_log_saved">MicroG-ի խափանման մատյանը պահպանված է՝ %s</string>
 </resources>

@@ -27,4 +27,17 @@
         <item quantity="one">Humiling ng nawawalang pahintulot</item>
         <item quantity="other">Humiling ng mga nawawalang pahintulot</item>
     </plurals>
+    <plurals name="update_download_seconds_left">
+        <item quantity="one">%d segundo na lang</item>
+        <item quantity="other">%d segundo na lang</item>
+    </plurals>
+    <plurals name="update_download_minutes_left">
+        <item quantity="one">%d minuto na lang</item>
+        <item quantity="other">%d minuto na lang</item>
+    </plurals>
+    <!-- Under the title of the contributors sheet: how many are listed for the period picked. -->
+    <plurals name="people_contributor_count">
+        <item quantity="one">%s user</item>
+        <item quantity="other">%s user</item>
+    </plurals>
 </resources>

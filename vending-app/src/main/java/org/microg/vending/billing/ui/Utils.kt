@@ -8,7 +8,6 @@ package org.microg.vending.billing.ui
 import android.content.Context
 import android.content.res.Configuration
 import android.util.Log
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
@@ -33,10 +32,7 @@ fun getWindowWidth(context: Context): Int {
     }
 }
 
-@Composable
-fun DayNightColor(day: Long, night: Long): Color = if (isSystemInDarkTheme()) Color(night) else Color(day)
-
-// TODO: Manage colors in theme
+// Play's color types, mapped onto the M3 color roles of the sheet's theme
 @Composable
 fun getColorByType(t: ColorType?): Color? {
     if (t == null)
@@ -44,12 +40,13 @@ fun getColorByType(t: ColorType?): Color? {
     return when (t) {
         ColorType.BACKGROUND_PRIMARY -> MaterialTheme.colorScheme.background
         ColorType.APPS_PRIMARY -> MaterialTheme.colorScheme.primary
-        ColorType.APPS_2 -> DayNightColor(0xff5f6368, 0xffcae2ff)
-        ColorType.APPS_3 -> DayNightColor(0xff5f6368, 0xff003b92)
+        ColorType.APPS_2 -> MaterialTheme.colorScheme.primary
+        ColorType.APPS_3 -> MaterialTheme.colorScheme.primaryContainer
         ColorType.MUSIC_3 -> Color.Transparent
-        ColorType.TEXT_PRIMARY -> DayNightColor(0xff202124, 0xffe8eaed)
-        ColorType.TEXT_SECONDARY -> DayNightColor(0xff5f6368, 0xff9aa0a6)
-        ColorType.PRIMARY_BUTTON_LABEL_DISABLED -> DayNightColor(0xff5f6368, 0xff5b5e64)
+        ColorType.TEXT_PRIMARY -> MaterialTheme.colorScheme.onSurface
+        ColorType.TEXT_SECONDARY -> MaterialTheme.colorScheme.onSurfaceVariant
+        // M3 disabled content: on surface at 38%
+        ColorType.PRIMARY_BUTTON_LABEL_DISABLED -> MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
         ColorType.ERROR_COLOR_PRIMARY -> MaterialTheme.colorScheme.error
         else -> {
             if (Log.isLoggable(TAG, Log.DEBUG)) Log.d(TAG, "invalid color type $t")
@@ -64,11 +61,7 @@ fun getColorFilter(imageInfo: BImageInfo?): ColorFilter? {
         return ColorFilter.tint(Color(imageInfo.colorFilterValue))
     if (imageInfo?.colorFilterType != null) {
         return when (imageInfo.colorFilterType) {
-            21, 3 -> ColorFilter.tint(
-                if (isSystemInDarkTheme()) Color(0xffe8eaed) else Color(
-                    0xff202124
-                )
-            )
+            21, 3 -> ColorFilter.tint(MaterialTheme.colorScheme.onSurface)
 
             else -> {
                 if (Log.isLoggable(TAG, Log.DEBUG)) Log.d(TAG, "Unknown color filter type: ${imageInfo.colorFilterType}")

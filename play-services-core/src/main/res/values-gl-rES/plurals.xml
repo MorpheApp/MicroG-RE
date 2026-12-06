@@ -28,4 +28,17 @@ aplicacións rexistradas</item>
         <item quantity="one">Solicitar permiso pendente</item>
         <item quantity="other">Solicitar permisos pendentes</item>
     </plurals>
+    <plurals name="update_download_seconds_left">
+        <item quantity="one">queda %d segundo</item>
+        <item quantity="other">quedan %d segundos</item>
+    </plurals>
+    <plurals name="update_download_minutes_left">
+        <item quantity="one">queda %d minuto</item>
+        <item quantity="other">quedan %d minutos</item>
+    </plurals>
+    <!-- Under the title of the contributors sheet: how many are listed for the period picked. -->
+    <plurals name="people_contributor_count">
+        <item quantity="one">%s usuario</item>
+        <item quantity="other">%s usuarios</item>
+    </plurals>
 </resources>

@@ -27,4 +27,17 @@
         <item quantity="one">Изискване на липсващо разрешение</item>
         <item quantity="other">Изискване на липсващи разрешения</item>
     </plurals>
+    <plurals name="update_download_seconds_left">
+        <item quantity="one">%d секунда остана</item>
+        <item quantity="other">%d секунди останаха</item>
+    </plurals>
+    <plurals name="update_download_minutes_left">
+        <item quantity="one">%d минута остана</item>
+        <item quantity="other">%d минути останаха</item>
+    </plurals>
+    <!-- Under the title of the contributors sheet: how many are listed for the period picked. -->
+    <plurals name="people_contributor_count">
+        <item quantity="one">%s потребител</item>
+        <item quantity="other">%s потребители</item>
+    </plurals>
 </resources>

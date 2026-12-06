@@ -13,24 +13,23 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
 import com.google.android.gms.R
 import com.google.android.gms.family.model.MemberDataModel
@@ -90,18 +89,17 @@ fun MemberDetailItem(
 
         HorizontalDivider(
             modifier = Modifier.fillMaxWidth(),
-            thickness = 0.5.dp,
-            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.3f)
+            color = MaterialTheme.colorScheme.outlineVariant
         )
 
-        Text(
-            text = stringResource(id = actionTextId),
-            fontSize = 14.sp,
-            color = MaterialTheme.colorScheme.primary,
-            modifier = Modifier
-                .padding(16.dp)
-                .clickable(isHeadOfHousehold) { onMemberClick.invoke(member) }
-        )
+        // A text button, so the action gets the M3 48dp touch target and ripple.
+        TextButton(
+            onClick = { onMemberClick.invoke(member) },
+            enabled = isHeadOfHousehold,
+            modifier = Modifier.padding(horizontal = 4.dp, vertical = 8.dp)
+        ) {
+            Text(text = stringResource(id = actionTextId))
+        }
     }
 }
 
@@ -116,29 +114,29 @@ fun MemberItem(
     val isSame = member.memberId == currentMember.memberId
     val isHeadOfHousehold = currentMember.role == FamilyRole.HEAD_OF_HOUSEHOLD.value
     val isInvited = member.isInvited
-    var roleColor = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.6f)
+    var roleColor = MaterialTheme.colorScheme.onSurfaceVariant
     val roleName = if (isInvited && !member.inviteSentDate.isNullOrEmpty()) {
-        if (isDetail) member.inviteSentDate else member.hohGivenName.also { roleColor = Color.Green }
+        if (isDetail) member.inviteSentDate else member.hohGivenName.also { roleColor = MaterialTheme.colorScheme.primary }
     } else member.hohGivenName
 
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .height(66.dp)
-            .padding(horizontal = 16.dp)
+            .heightIn(min = 72.dp)
             .clickable(enabled = isHeadOfHousehold && !isSame && onMemberClick != null) {
                 onMemberClick?.invoke(member)
-            },
+            }
+            .padding(horizontal = 16.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         AndroidView(
             factory = { context ->
                 CircleImageView(context).apply {
-                    layoutParams = ViewGroup.LayoutParams(36.dp.toPx(context), 36.dp.toPx(context))
+                    layoutParams = ViewGroup.LayoutParams(40.dp.toPx(context), 40.dp.toPx(context))
                     scaleType = ImageView.ScaleType.CENTER_CROP
                 }
             },
-            modifier = Modifier.size(36.dp),
+            modifier = Modifier.size(40.dp),
             update = { imageView ->
                 if (member.profilePhotoUrl.isNullOrEmpty()) {
                     imageView.setImageResource(R.drawable.ic_generic_man)
@@ -155,14 +153,14 @@ fun MemberItem(
         ) {
             Text(
                 text = if (isDetail) member.email else member.displayName,
-                color = MaterialTheme.colorScheme.onBackground,
-                fontSize = 14.sp,
+                color = MaterialTheme.colorScheme.onSurface,
+                style = MaterialTheme.typography.bodyLarge,
             )
             if (!roleName.isNullOrEmpty()) {
                 Text(
                     text = roleName,
                     color = roleColor,
-                    fontSize = 12.sp,
+                    style = MaterialTheme.typography.bodyMedium,
                 )
             }
         }
@@ -181,15 +179,15 @@ private fun InviteItem(
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .height(66.dp)
-            .padding(horizontal = 16.dp)
-            .clickable { onMemberClick(member) },
+            .heightIn(min = 72.dp)
+            .clickable { onMemberClick(member) }
+            .padding(horizontal = 16.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Image(
             painter = painterResource(id = iconRes),
             contentDescription = title,
-            modifier = Modifier.size(36.dp)
+            modifier = Modifier.size(40.dp)
         )
         Column(
             modifier = Modifier
@@ -198,13 +196,13 @@ private fun InviteItem(
         ) {
             Text(
                 text = title,
-                fontSize = 16.sp,
-                color = MaterialTheme.colorScheme.onBackground
+                style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.onSurface
             )
             Text(
                 text = subTitle,
-                fontSize = 13.sp,
-                color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.6f)
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
     }

@@ -27,4 +27,17 @@
         <item quantity="one">Mislende toestemming aanvragen</item>
         <item quantity="other">Verzoek om ontbrekende machtigingen</item>
     </plurals>
+    <plurals name="update_download_seconds_left">
+        <item quantity="one">%d seconde over</item>
+        <item quantity="other">%d seconden over</item>
+    </plurals>
+    <plurals name="update_download_minutes_left">
+        <item quantity="one">%d minuut over</item>
+        <item quantity="other">%d minuten over</item>
+    </plurals>
+    <!-- Under the title of the contributors sheet: how many are listed for the period picked. -->
+    <plurals name="people_contributor_count">
+        <item quantity="one">%s gebruiker</item>
+        <item quantity="other">%s gebruikers</item>
+    </plurals>
 </resources>

@@ -13,78 +13,102 @@
         android:key="pref_exposure_enabled"
         android:persistent="false" />
 
+    <!-- Shown while the switch is off: explains what turning it on does. -->
     <Preference
+        android:icon="@drawable/ic_information"
         android:key="pref_exposure_enable_info"
+        android:layout="@layout/preference_material_information"
         android:selectable="false"
-        android:summary="@string/pref_exposure_enable_info_summary"
+        android:title="@string/pref_exposure_enable_info_summary"
         app:isPreferenceVisible="false"
         tools:isPreferenceVisible="true" />
 
-    <Preference
-        android:icon="@drawable/ic_bluetooth_off"
-        android:key="pref_exposure_error_bluetooth_off"
-        android:title="@string/pref_exposure_error_bluetooth_off_title"
-        android:summary="@string/exposure_confirm_bluetooth_description"
-        app:isPreferenceVisible="false"
-        tools:isPreferenceVisible="true" />
+    <!-- Problems that keep Exposure Notifications from working, each on its own card. -->
+    <PreferenceCategory
+        android:key="prefcat_exposure_errors"
+        android:layout="@layout/preference_material_category_spacer">
+        <Preference
+            android:icon="@drawable/ic_bluetooth_off"
+            android:key="pref_exposure_error_bluetooth_off"
+            android:layout="@layout/preference_material_single"
+            android:title="@string/pref_exposure_error_bluetooth_off_title"
+            android:summary="@string/exposure_confirm_bluetooth_description"
+            app:isPreferenceVisible="false"
+            tools:isPreferenceVisible="true" />
 
-    <Preference
-        android:icon="@drawable/ic_location_off"
-        android:key="pref_exposure_error_location_off"
-        android:title="@string/pref_exposure_error_location_off_title"
-        android:summary="@string/exposure_confirm_location_description"
-        app:isPreferenceVisible="false"
-        tools:isPreferenceVisible="true" />
+        <Preference
+            android:icon="@drawable/ic_location_off"
+            android:key="pref_exposure_error_location_off"
+            android:layout="@layout/preference_material_single"
+            android:title="@string/pref_exposure_error_location_off_title"
+            android:summary="@string/exposure_confirm_location_description"
+            app:isPreferenceVisible="false"
+            tools:isPreferenceVisible="true" />
 
-    <Preference
-        android:icon="@drawable/ic_info_outline"
-        android:key="pref_exposure_error_nearby_not_granted"
-        android:title="@string/pref_exposure_error_nearby_not_granted_title"
-        android:summary="@string/pref_exposure_error_nearby_not_granted_description"
-        app:isPreferenceVisible="false"
-        tools:isPreferenceVisible="true" />
+        <Preference
+            android:icon="@drawable/ic_info_outline"
+            android:key="pref_exposure_error_nearby_not_granted"
+            android:layout="@layout/preference_material_single"
+            android:title="@string/pref_exposure_error_nearby_not_granted_title"
+            android:summary="@string/pref_exposure_error_nearby_not_granted_description"
+            app:isPreferenceVisible="false"
+            tools:isPreferenceVisible="true" />
 
-    <Preference
-        android:icon="@drawable/ic_alert"
-        android:key="pref_exposure_error_bluetooth_unsupported"
-        android:selectable="false"
-        android:summary="@string/pref_exposure_error_bluetooth_unsupported_summary"
-        app:isPreferenceVisible="false"
-        tools:isPreferenceVisible="true" />
+        <Preference
+            android:icon="@drawable/ic_alert"
+            android:key="pref_exposure_error_bluetooth_unsupported"
+            android:layout="@layout/preference_material_single"
+            android:selectable="false"
+            android:summary="@string/pref_exposure_error_bluetooth_unsupported_summary"
+            app:isPreferenceVisible="false"
+            tools:isPreferenceVisible="true" />
 
-    <Preference
-        android:icon="@drawable/ic_alert"
-        android:key="pref_exposure_error_bluetooth_no_advertise"
-        android:selectable="false"
-        android:summary="@string/pref_exposure_error_bluetooth_no_advertise_summary"
-        app:isPreferenceVisible="false"
-        tools:isPreferenceVisible="true" />
+        <Preference
+            android:icon="@drawable/ic_alert"
+            android:key="pref_exposure_error_bluetooth_no_advertise"
+            android:layout="@layout/preference_material_single"
+            android:selectable="false"
+            android:summary="@string/pref_exposure_error_bluetooth_no_advertise_summary"
+            app:isPreferenceVisible="false"
+            tools:isPreferenceVisible="true" />
+    </PreferenceCategory>
 
     <PreferenceCategory
         android:key="prefcat_exposure_apps"
-        android:title="@string/prefcat_exposure_apps_title">
+        android:layout="@layout/preference_material_category"
+        android:title="@string/prefcat_exposure_apps_title"
+        app:iconSpaceReserved="false">
         <Preference
             android:enabled="false"
             android:key="pref_exposure_apps_none"
-            android:title="@string/list_no_item_none" />
+            android:layout="@layout/preference_material_secondary_single"
+            android:title="@string/list_no_item_none"
+            app:iconSpaceReserved="false" />
     </PreferenceCategory>
 
-    <PreferenceCategory android:layout="@layout/preference_category_no_label">
+    <!-- One card group; the collected IDs card becomes a single card while the advertising ID
+         is hidden (ExposureNotificationsFragment). -->
+    <PreferenceCategory
+        android:key="prefcat_exposure_ids"
+        android:layout="@layout/preference_material_category_spacer">
         <Preference
             android:key="pref_exposure_collected_rpis"
+            android:layout="@layout/preference_material_top"
             android:title="@string/pref_exposure_collected_rpis_title"
+            app:iconSpaceReserved="false"
             tools:summary="@string/pref_exposure_collected_rpis_summary" />
         <Preference
             android:enabled="false"
             android:key="pref_exposure_advertising_id"
+            android:layout="@layout/preference_material_bottom"
             android:title="@string/pref_exposure_advertising_id_title"
+            app:iconSpaceReserved="false"
             tools:summary="9a799d68-925f-4c0c-a73c-b418f22a1250" />
     </PreferenceCategory>
 
-    <PreferenceCategory android:layout="@layout/preference_category_no_label">
-        <org.microg.gms.ui.TextPreference
-            android:icon="@drawable/ic_info_outline"
-            android:selectable="false"
-            android:summary="@string/pref_exposure_info_summary" />
-    </PreferenceCategory>
+    <Preference
+        android:icon="@drawable/ic_information"
+        android:layout="@layout/preference_material_information"
+        android:selectable="false"
+        android:title="@string/pref_exposure_info_summary" />
 </PreferenceScreen>

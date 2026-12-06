@@ -182,12 +182,32 @@ Nustatykite ekrano užraktą naudodami slaptažodį, PIN kodą arba šabloną."<
     <string name="pref_about_title">Apie MicroG RE</string>
     <string name="pref_hide_launcher_icon">Slėpti piktogramą programų sąraše</string>
     <string name="hide_launcher_icon_dialog_message">Jei įjungta, MicroG bus paslėptas programų sąraše. MicroG galima atidaryti iš programos informacijos, esančios įrenginio sistemos programų sąraše.</string>
+    <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
+    <string name="hide_launcher_icon_switch_title">Pereйти prie versijos be piktogramos?</string>
+    <string name="hide_launcher_icon_switch_message">Ši versija negali paslėpti savo piktogramos. Norėdami ją paslėpti, \"MicroG RE\" atsisiųs versiją be piktogramos iš \"GitHub\" ir įdiegs ją vietoje šios. Jūsų paskyros ir nustatymai bus išsaugoti.\n\nPo to atidarykite \"MicroG RE\" iš programėlės informacijos puslapio savo įrenginio nustatymuose.</string>
+    <string name="hide_launcher_icon_switch_action">Atsisiųsti ir įdiegti</string>
     <string name="hide_launcher_icon_updating_title">Palaukite, kol programa atnaujinama</string>
     <string name="pref_language_title">Kalba</string>
     <string name="pref_language_system_default">Sistemos numatytoji</string>
     <string name="pref_github_summary">Ištekio kodo repozitorijus</string>
     <string name="pref_update_title">Patikrinti ar yra atnaujinimų</string>
     <string name="pref_update_summary">Naujesnės versijos ieškokite „GitHub“.</string>
+    <string name="pref_app_settings_title">Programėlės nustatymai</string>
+    <string name="pref_app_settings_summary">Kalba, išvaizda, paleidimo piktograma ir atnaujinimai</string>
+    <string name="prefcat_app_settings_general">Bendra</string>
+    <string name="prefcat_app_settings_updates">Atnaujinimai</string>
+    <string name="pref_pure_black_title">Gili juoda</string>
+    <string name="pref_pure_black_summary">Tamsiame režime naudoja grynus juodus fonus</string>
+    <!-- Contributors and supporters sheets (opened from About), as in Morphe Manager -->
+    <string name="people_all_time">Visą laiką</string>
+    <string name="people_6_months">6 mėnesiai</string>
+    <string name="people_3_months">3 mėnesiai</string>
+    <string name="people_period">Periodas</string>
+    <string name="people_supporters_description">Rėmėjai „Open Collective“</string>
+    <string name="people_become_supporter">Tapti rėmėju</string>
+    <string name="people_more">Ir dar %s daugiau</string>
+    <string name="people_unavailable">Nepavyko įkrauti sąrašo</string>
+    <string name="people_prior_development">Anksčiau vykdytas vystymas</string>
     <string name="update_include_prerelease">Įtraukti kūrimo versijas</string>
     <string name="update_available_title">Galimas naujinimas</string>
     <string name="update_available_prerelease_title">Galimas naujinimas (išankstinė versija)</string>
@@ -195,6 +215,15 @@ Nustatykite ekrano užraktą naudodami slaptažodį, PIN kodą arba šabloną."<
     <string name="update_now">Naujinti</string>
     <string name="update_whats_new">Kas naujo</string>
     <string name="update_ignore">Ignoruoti</string>
+    <string name="update_later">Vėliau</string>
+    <string name="update_prerelease_badge">Išankstinis išleidimas</string>
+    <string name="update_installed_label">Įdiegta</string>
+    <string name="update_new_label">Nauja</string>
+    <string name="update_download_size">Atsisiuntimo dydis: %s</string>
+    <string name="update_download_connecting">Prisijungiama…</string>
+    <string name="update_download_progress">%1$s iš %2$s</string>
+    <string name="update_download_speed">%s/s</string>
+    <string name="update_download_speed_eta">%1$s/s · %2$s</string>
     <string name="update_downloading_title">Atsisiunčiamas naujinimas…</string>
     <string name="update_download_failed">Nepavyko atsisiųsti. Patikrinkite ryšį ir bandykite dar kartą.</string>
     <string name="update_signature_mismatch">Programa negali būti atnaujinta, nes parašai skiriasi.</string>
@@ -204,12 +233,13 @@ Nustatykite ekrano užraktą naudodami slaptažodį, PIN kodą arba šabloną."<
     <string name="update_open_settings">Nustatymai</string>
     <string name="update_check_failed">Nepavyko patikrinti naujinimų. Patikrinkite ryšį ir bandykite dar kartą.</string>
     <string name="update_up_to_date_title">Turite naujausią versiją</string>
-    <string name="update_up_to_date_message">MicroG-RE v%s yra naujausia versija.</string>
+    <string name="update_up_to_date_message">MicroG RE v%s yra naujausia versija.</string>
+    <string name="about_update_available">Yra atnaujinimas: %s</string>
     <string name="update_notification_title">Galimas naujinimas</string>
     <string name="update_notification_text">Galima nauja v%s versija – bakstelėkite, kad atnaujintumėte</string>
     <string name="update_notification_channel">Atnaujinimai</string>
     <string name="update_notification_permission_title">Pranešimai</string>
-    <string name="update_notification_permission_message">Kad galėtų pranešti, kai bus galimas naujas naujinimas, MicroG-RE reikia leidimo siųsti pranešimus. Leiskite pranešimus, kad naujinimų įspėjimai jus pasiektų.</string>
+    <string name="update_notification_permission_message">Kad galėtume pranešti, kai pasirodytų naujas atnaujinimas, „MicroG RE“ reikia leidimo siųsti pranešimus. Prašome leisti pranešimus, kad gautumėte pranešimus apie atnaujinimus.</string>
     <string name="update_notification_permission_allow">Leisti</string>
     <string name="update_notification_permission_not_now">Ne dabar</string>
     <string name="update_notification_permission_open_settings">Atidaryti nustatymus</string>
@@ -481,11 +511,14 @@ Kai kurios programėlės po šio veiksmo gali nebegalėti registruotis. Prieš s
     <string name="self_check_action_download_morphe">Atsisiųsti „Morphe“</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
     <string name="abi_mismatch_title">Įdiegtas netinkamas architektūros variantas</string>
-    <string name="abi_mismatch_message">"Ši MicroG-RE versija turi tik 64 bitų (arm64) bibliotekas, tačiau šiame įrenginyje naudojama 32 bitų vartotojo erdvė.
+    <string name="abi_mismatch_message">"Šiame „MicroG RE“ versijoje yra tik 64 bitų (arm64) bibliotekos, tačiau ši įrenginio vartotojo erdvė yra 32 bitų.
 
-Funkcijos, kurioms reikia Conscrypt (prisijungimas prie paskyros, srautinis atkūrimas, BotGuard, vaizdo srautų klastojimas, SponsorBlock, Return YouTube Dislike ir kt.), neveiks tinkamai ir gali sukelti atkūrimo problemų arba klaidą \"Nepavyksta rasti numatytojo SSL teikėjo\".
+Funkcijos, kurioms reikia „Conscrypt“ (prisijungimas prie paskyros, srautinio perdavimo, „BotGuard“, vaizdo srautų imitavimo, „SponsorBlock“, „Return YouTube Dislike“ ir kt.), neveiks tinkamai ir gali sukelti problemų atkuriant vaizdą arba klaidą „Unable to find a default SSL provider“.
 
-Vietoj to įdiekite ARMv7 arba Universal APK."</string>
+Vietoj to įdiegkite ARMv7 arba universalią APK."</string>
     <string name="abi_mismatch_download_armv7">Atsisiųsti ARMv7 APK</string>
     <string name="abi_mismatch_downloading_title">Atsisiunčiamas tinkamas variantas…</string>
+    <!-- Toast shown after a crash log file is written -->
+    <string name="crash_log_saved_documents">\"MicroG\" kraso žurnalas išsaugotas vartotojo dokumentuose: %s</string>
+    <string name="crash_log_saved">\"MicroG\" kraso žurnalas išsaugotas: %s</string>
 </resources>

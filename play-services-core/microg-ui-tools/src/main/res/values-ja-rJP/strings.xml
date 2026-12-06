@@ -32,4 +32,14 @@
     <string name="about_root_libraries">含まれるライブラリ</string>
     <!--Settings About-->
     <string name="about_morphe_description">Morphe は、パッチを通じて Android アプリを改変するために設計されたオープンソース プロジェクトです</string>
+    <string name="about_morphe_links">公式リンク</string>
+    <string name="about_morphe_donate">寄付</string>
+    <string name="about_morphe_website">ウェブサイト</string>
+    <string name="about_morphe_translations">翻訳</string>
+    <string name="about_morphe_supporters">サポーター</string>
+    <string name="about_morphe_contributors">貢献者</string>
+    <string name="about_morphe_version">バージョン</string>
+    <string name="about_morphe_prerelease">プレリリース版</string>
+    <string name="about_morphe_up_to_date">最新の状態です</string>
+    <string name="about_morphe_close">閉じる</string>
 </resources>

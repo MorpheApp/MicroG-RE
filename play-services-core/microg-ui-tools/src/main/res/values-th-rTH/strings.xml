@@ -32,4 +32,14 @@
     <string name="about_root_libraries">ชุดคำสั่งที่รวมอยู่</string>
     <!--Settings About-->
     <string name="about_morphe_description">Morphe เป็นโปรเจ็กต์โอเพนซอร์สที่ออกแบบมาเพื่อปรับเปลี่ยนแอปพลิเคชันแอนดรอยด์ผ่านการปรับปรุง</string>
+    <string name="about_morphe_links">ลิงก์อย่างเป็นทางการ</string>
+    <string name="about_morphe_donate">บริจาค</string>
+    <string name="about_morphe_website">เว็บไซต์</string>
+    <string name="about_morphe_translations">การแปล</string>
+    <string name="about_morphe_supporters">ผู้สนับสนุน</string>
+    <string name="about_morphe_contributors">ผู้ร่วมสมทบ</string>
+    <string name="about_morphe_version">เวอร์ชัน</string>
+    <string name="about_morphe_prerelease">รุ่นพรีรีลีส</string>
+    <string name="about_morphe_up_to_date">เป็นปัจจุบัน</string>
+    <string name="about_morphe_close">ปิด</string>
 </resources>

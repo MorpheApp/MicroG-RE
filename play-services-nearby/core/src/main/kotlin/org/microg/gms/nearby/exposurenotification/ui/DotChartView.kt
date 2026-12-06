@@ -15,9 +15,9 @@ import android.text.format.DateUtils
 import android.util.AttributeSet
 import android.view.MotionEvent
 import android.view.View
+import com.google.android.material.color.MaterialColors
 import org.microg.gms.nearby.exposurenotification.ExposureScanSummary
 import org.microg.gms.nearby.core.R
-import org.microg.gms.ui.resolveColor
 import java.text.SimpleDateFormat
 import java.util.*
 import kotlin.math.max
@@ -126,8 +126,8 @@ class DotChartView : View {
         val perWidth = distWidth / 24.0
 
         val maxValue = displayDataList.last()
-        val accentColor = context.resolveColor(androidx.appcompat.R.attr.colorAccent) ?: 0
-        val fontColor = context.resolveColor(android.R.attr.textColorSecondary) ?: 0
+        val accentColor = MaterialColors.getColor(this, androidx.appcompat.R.attr.colorPrimary, 0)
+        val fontColor = MaterialColors.getColor(this, com.google.android.material.R.attr.colorOnSurfaceVariant, 0)
         val grayBoxColor = fontColor or (255 shl 24) and (80 shl 24 or 0xffffff)
         fontPaint.textAlign = Paint.Align.RIGHT
         fontPaint.color = fontColor
@@ -195,7 +195,8 @@ class DotChartView : View {
         }
 
         if (focusHour != -1 && SDK_INT >= 23) {
-            val floatingColor = context.resolveColor(androidx.appcompat.R.attr.colorBackgroundFloating) ?: 0
+            // Tooltip: the highest surface container, above the chart's card
+            val floatingColor = MaterialColors.getColor(this, com.google.android.material.R.attr.colorSurfaceContainerHighest, 0)
             val line1 = "${displayData[focusDay]?.first}, $focusHour:00"
             val line2 = displayData[focusDay]?.second?.get(focusHour)?.let { context.getString(R.string.pref_exposure_rpis_histogram_legend_records, it.toString()) }
                     ?: strNoRecords

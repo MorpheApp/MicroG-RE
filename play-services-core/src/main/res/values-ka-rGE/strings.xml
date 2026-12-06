@@ -182,12 +182,32 @@ Google-ის მოწყობილობის რეგისტრაც�
     <string name="pref_about_title">MicroG RE-ს შესახებ</string>
     <string name="pref_hide_launcher_icon">ხატულის დამალვა ლაუნჩერში</string>
     <string name="hide_launcher_icon_dialog_message">აქტიურების შემთხვევაში, MicroG დამალული იქნება თქვენს აპლიკაციების გამშვებში. MicroG-ის გახსნა შესაძლებელია მოწყობილობის სისტემური აპლიკაციების სიიდან, აპლიკაციის ინფორმაციის განყოფილებიდან.</string>
+    <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
+    <string name="hide_launcher_icon_switch_title">გადირთვათ ვერსიაზე, რომელსაც არ აქვს ხატულა?</string>
+    <string name="hide_launcher_icon_switch_message">ამ ვერსიას არ შეუძლია ხატულის დამალვა. მის დასამალად, MicroG RE ჩამოტვირთავს ვერსიას GitHub-იდან, რომელსაც არ აქვს ხატულა და დააინსტალირებს მას ამ ვერსიის ნაცვლად. თქვენი ანგარიშები და პარამეტრები შენარჩუნდება.\n\nამის შემდეგ, გახსენით MicroG RE თქვენი მოწყობილობის პარამეტრებიდან, აპლიკაციის ინფორმაციის გვერდიდან.</string>
+    <string name="hide_launcher_icon_switch_action">ჩამოტვირთვა და ინსტალაცია</string>
     <string name="hide_launcher_icon_updating_title">გთხოვთ, დაელოდოთ აპლიკაციის განახლებას</string>
     <string name="pref_language_title">ენა</string>
     <string name="pref_language_system_default">სისტემური ნაგულისხმევი</string>
     <string name="pref_github_summary">საწყისი კოდის რეპოზიტორიუმი</string>
     <string name="pref_update_title">განახლებების შემოწმება</string>
     <string name="pref_update_summary">შეამოწმეთ GitHub-ზე ახალი ვერსიის არსებობა.</string>
+    <string name="pref_app_settings_title">აპლიკაციის პარამეტრები</string>
+    <string name="pref_app_settings_summary">ენა, გარეგნული მხარე, გამშვები პანელის ხატულა და განახლებები</string>
+    <string name="prefcat_app_settings_general">ზოგადი</string>
+    <string name="prefcat_app_settings_updates">განახლებები</string>
+    <string name="pref_pure_black_title">სუფთა შავი</string>
+    <string name="pref_pure_black_summary">იყენებს სრულად შავ ფონებს მუქ რეჟიმში</string>
+    <!-- Contributors and supporters sheets (opened from About), as in Morphe Manager -->
+    <string name="people_all_time">მთელი პერიოდი</string>
+    <string name="people_6_months">6 თვე</string>
+    <string name="people_3_months">3 თვე</string>
+    <string name="people_period">პერიოდი</string>
+    <string name="people_supporters_description">მხარდამჭერები Open Collective-ზე</string>
+    <string name="people_become_supporter">გახდით მხარდამჭერი</string>
+    <string name="people_more">და კიდევ %s</string>
+    <string name="people_unavailable">სიის ჩატვირთვა ვერ მოხერხდა</string>
+    <string name="people_prior_development">წინა განვითარება</string>
     <string name="update_include_prerelease">შეტევა დეველოპერის ვერსიების</string>
     <string name="update_available_title">ხელმისაწვდომია განახლება</string>
     <string name="update_available_prerelease_title">ხელმისაწვდომია განახლება (წინასწარი ვერსია)</string>
@@ -195,6 +215,15 @@ Google-ის მოწყობილობის რეგისტრაც�
     <string name="update_now">განახლება</string>
     <string name="update_whats_new">რა არის ახალი</string>
     <string name="update_ignore">იგნორირება</string>
+    <string name="update_later">მოგვიანებით</string>
+    <string name="update_prerelease_badge">წინასწარი ვერსია</string>
+    <string name="update_installed_label">დაინსტალირებული</string>
+    <string name="update_new_label">ახალი</string>
+    <string name="update_download_size">ჩამოტვირთვის ზომა: %s</string>
+    <string name="update_download_connecting">დაკავშირება…</string>
+    <string name="update_download_progress">%1$s %2$s-დან</string>
+    <string name="update_download_speed">%s/წმ</string>
+    <string name="update_download_speed_eta">%1$s/წმ · %2$s</string>
     <string name="update_downloading_title">განახლების ჩამოტვირთვა…</string>
     <string name="update_download_failed">ჩამოტვირთვა ვერ მოხერხდა. შეამოწმეთ თქვენი კავშირი და სცადეთ თავიდან.</string>
     <string name="update_signature_mismatch">აპლიკაციის განახლება შეუძლებელია, ხელმოწერები განსხვავებულია.</string>
@@ -204,12 +233,13 @@ Google-ის მოწყობილობის რეგისტრაც�
     <string name="update_open_settings">პარამეტრები</string>
     <string name="update_check_failed">განახლებების შემოწმება ვერ მოხერხდა. შეამოწმეთ თქვენი კავშირი და სცადეთ თავიდან.</string>
     <string name="update_up_to_date_title">თქვენ გაქვთ ბოლო ვერსია</string>
-    <string name="update_up_to_date_message">MicroG-RE v%s არის უახლესი ვერსია.</string>
+    <string name="update_up_to_date_message">MicroG RE v%s არის უახლესი ვერსია.</string>
+    <string name="about_update_available">ხელმისაწვდომია განახლება: %s</string>
     <string name="update_notification_title">ხელმისაწვდომია განახლება</string>
     <string name="update_notification_text">ხელმისაწვდომია ახალი v%s, განახლებისთვის დააჭირეთ</string>
     <string name="update_notification_channel">განახლებები</string>
     <string name="update_notification_permission_title">შეტყობინებები</string>
-    <string name="update_notification_permission_message">იმისათვის, რომ გაგატყობინოთ ახალი განახლების ხელმისაწვდომობის შესახებ, MicroG-RE-ს სჭირდება შეტყობინებების გაგზავნის ნებართვა. გთხოვთ, დართოთ შეტყობინებები, რათა განახლების შესახებ შეტყობინებები თქვენამდე მოვიდეს.</string>
+    <string name="update_notification_permission_message">იმისათვის, რომ გაგატყობინოთ ახალი განახლების შესახებ, MicroG RE-ს სჭირდება შეტყობინებების გაგზავნილის ნებართვა. გთხოვთ, დართოთ შეტყობინებების ნებართვა, რათა განახლების შესახებ შეტყობინებები თქვენამდე მოვიდეს.</string>
     <string name="update_notification_permission_allow">დართავა</string>
     <string name="update_notification_permission_not_now">არა ახლა</string>
     <string name="update_notification_permission_open_settings">პარამეტრების გახსნა</string>
@@ -485,11 +515,14 @@ Google-ის მოწყობილობის რეგისტრაც�
     <string name="self_check_action_download_morphe">ჩამოტვირთეთ Morphe</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
     <string name="abi_mismatch_title">დაინსტალირებულია არქიტექტურის არასწორი ვარიანტი</string>
-    <string name="abi_mismatch_message">"MicroG-RE-ის ეს ვერსია მხოლოდ 64-ბიტიან (arm64) ბიბლიოთეკებს შეიცავს, თუმცა ეს მოწყობილობა იყენებს 32-ბიტიან მომხმარებლის სივრცეს.
+    <string name="abi_mismatch_message">"MicroG RE-ს ეს ვერსია მხოლოდ 64-ბიტიან (arm64) ბიბლიოთეკებს შეიცავს, მაგრამ ეს მოწყობილობა მუშაობს 32-ბიტიან მომხმარებელ სივრცეში.
 
-ფუნქციები, რომლებიც საჭიროებენ Conscrypt-ს (ანგარიშზე შესვლა, სٹریმინგი, BotGuard, ვიდეო სტრიმების spoof-ინგი, SponsorBlock, Return YouTube Dislike და ა.შ.), გამართულად არ იმუშავებს და შესაძლოა გამოიწვიოს დაკვრის პრობლემები ან შეტყობინება \"Unable to find a default SSL provider\".
+ფუნქციები, რომლებიც საჭიროებენ Conscrypt-ს (ანგარიშზე შესვლა, სტრიმინგი, BotGuard, ვიდეო ნაკადების იმიტაცია, SponsorBlock, Return YouTube Dislike და ა.შ.) გამართულად არ იმუშავებს და შესაძლოა გამოიწვიოს დაკვადების პრობლემები ან შეცდომა \"Unable to find a default SSL provider\".
 
 ამის ნაცვლად დააინსტალირეთ ARMv7 ან Universal APK."</string>
     <string name="abi_mismatch_download_armv7">ARMv7 APK-ის ჩამოტვირთვა</string>
     <string name="abi_mismatch_downloading_title">სწორი ვარიანტის ჩამოტვირთვა…</string>
+    <!-- Toast shown after a crash log file is written -->
+    <string name="crash_log_saved_documents">MicroG-ის გათიშვის ჩანაწერი შენახულია მომხმარებლის დოკუმენტებში: %s</string>
+    <string name="crash_log_saved">MicroG-ის გათიშვის ჩანაწერი შენახულია: %s</string>
 </resources>

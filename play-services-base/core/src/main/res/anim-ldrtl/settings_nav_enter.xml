@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Slide over, forward: the new page slides in from the end, over the one it leaves. -->
+<translate xmlns:android="http://schemas.android.com/apk/res/android"
+    android:duration="@integer/settings_nav_anim_duration"
+    android:fromXDelta="-100%"
+    android:interpolator="@anim/settings_nav_emphasized"
+    android:toXDelta="0%" />

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ripple of the setting rows: Material's card ripple color (m3_card_ripple_color) without its
+     dragged state. A ripple fading out after a press takes the color of the state it returns to,
+     and that one (16%, meant for a dragged card) was stronger than the pressed one (10%), so a
+     row lit up a second time when the finger lifted. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:alpha="0.10" android:color="?attr/colorOnSurfaceVariant" android:state_focused="true" />
+    <item android:alpha="0.08" android:color="?attr/colorOnSurfaceVariant" android:state_hovered="true" />
+    <item android:alpha="0.10" android:color="?attr/colorOnSurfaceVariant" />
+</selector>

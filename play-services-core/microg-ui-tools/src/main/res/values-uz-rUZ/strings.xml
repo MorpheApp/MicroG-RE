@@ -25,4 +25,14 @@
     <string name="self_check_resolution_permission">Ruxsat berish uchun shu yerga teging. Ruxsat berilmasa, ilovalar noto\'g\'ri ishlashi mumkin.</string>
     <string name="about_root_summary">Xulosa</string>
     <!--Settings About-->
+    <string name="about_morphe_links">Rasmiy havolalar</string>
+    <string name="about_morphe_donate">Xayriya qilish</string>
+    <string name="about_morphe_website">Veb-sayt</string>
+    <string name="about_morphe_translations">Tarjimalar</string>
+    <string name="about_morphe_supporters">Homiylar</string>
+    <string name="about_morphe_contributors">Hissa qo\'shganlar</string>
+    <string name="about_morphe_version">Versiya</string>
+    <string name="about_morphe_prerelease">Pre-reliz</string>
+    <string name="about_morphe_up_to_date">Oxirgi versiyasi</string>
+    <string name="about_morphe_close">Yopish</string>
 </resources>

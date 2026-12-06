@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Android 8.1 and lower cannot tell a cloud backup from a device-to-device transfer, so the
+     accounts file and checkin.xml, which hold credentials, are not listed here.
+     See xml-v28/backup_rules.xml for Android 9 to 11. -->
 <full-backup-content>
     <include domain="sharedpref" path="app.revanced.android.gms_preferences.xml" />
-    <include domain="sharedpref" path="checkin.xml" />
     <include domain="sharedpref" path="unified_nlp.xml" />
-    <include domain="file" path="accounts_backup.json" />
 </full-backup-content>

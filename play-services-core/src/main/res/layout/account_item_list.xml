@@ -58,7 +58,7 @@
                 android:ellipsize="marquee"
                 android:maxLines="10"
                 android:textAppearance="?attr/textAppearanceBodyMedium"
-                android:textColor="?attr/colorSecondary"
+                android:textColor="?attr/colorOnSecondaryContainer"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="@id/account_name"

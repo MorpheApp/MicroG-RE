@@ -14,11 +14,11 @@
     <string name="pref_location_wifi_moving_enabled_title">Запит від точки доступу</string>
     <string name="pref_location_wifi_moving_enabled_summary">Отримувати Wi-Fi місцезнаходження безпосередньо від підтримуваних точок доступу під час підключення.</string>
     <string name="pref_location_wifi_learning_enabled_title">Запам\'ятовувати з GPS</string>
-    <string name="pref_location_wifi_learning_enabled_summary">Зберігати Wi-Fi місцезнаходження локально при використанні GPS.</string>
+    <string name="pref_location_wifi_learning_enabled_summary">Зберігати Wi-Fi місцезнаходження локально під час використання GPS.</string>
     <string name="pref_location_cell_online_enabled_title">Запит від онлайн-сервісу</string>
     <string name="pref_location_cell_online_enabled_summary">Отримувати місцезнаходження вишок мобільної мережі від онлайн-сервісу місцезнаходження.</string>
     <string name="pref_location_cell_learning_enabled_title">Запам\'ятовувати з GPS</string>
-    <string name="pref_location_cell_learning_enabled_summary">Зберігати місцезнаходження мобільної мережі локально при використанні GPS.</string>
+    <string name="pref_location_cell_learning_enabled_summary">Зберігати місцезнаходження мобільної мережі локально під час використання GPS.</string>
     <string name="pref_geocoder_nominatim_enabled_title">Використовувати Nominatim</string>
     <string name="pref_geocoder_nominatim_enabled_summary">Визначати адреси за допомогою OpenStreetMap Nominatim.</string>
     <string name="fragment_location_apps_title">Застосунки з доступом до місцезнаходження</string>
@@ -39,12 +39,12 @@
     <string name="pref_location_custom_url_details">Шлях /v1/geolocate додається автоматично. Якщо постачальник місцезнаходження вимагає ключ, його можна додати як параметр запиту до кореневої URL-адреси.</string>
     <string name="pref_location_custom_url_input_hint">Власна URL-адреса сервісу</string>
     <string name="pref_location_custom_source_title">Власний</string>
-    <string name="pref_location_source_title">Оберіть онлайн-сервіс місцезнаходження</string>
+    <string name="pref_location_source_title">Виберіть онлайн-сервіс місцезнаходження</string>
     <string name="pref_location_source_terms">Умови / Конфіденційність</string>
     <string name="pref_location_source_suggested">Рекомендовано</string>
     <string name="pref_location_import_export_title">Імпортувати або експортувати дані місцезнаходження</string>
     <string name="notification_config_required_title">Потрібне налаштування</string>
-    <string name="notification_config_required_text_online_sources">Щоб продовжити використовувати онлайн-сервіси місцезнаходження, потрібно обрати сервіс даних місцезнаходження.</string>
+    <string name="notification_config_required_text_online_sources">Щоб продовжити використовувати онлайн-сервіси місцезнаходження, потрібно вибрати сервіс даних місцезнаходження.</string>
     <string name="location_data_export_wifi_title">Експортувати локальну базу даних Wi-Fi місцезнаходження</string>
     <string name="location_data_export_cell_title">Експортувати локальну базу даних місцезнаходження вишок мобільної мережі</string>
     <string name="location_data_import_title">Імпортувати дані місцезнаходження з файлу</string>
@@ -58,7 +58,7 @@
     <string name="prefcat_location_maps_title">Google Карти</string>
     <string name="pref_map_engine_title">Рушій карт</string>
     <!-- "Mapbox (MapLibre)" must be left untranslated .-->
-    <string name="pref_map_engine_summary">Оберіть рушій для відображення карт у застосунках. Рекомендовано Mapbox (MapLibre).</string>
+    <string name="pref_map_engine_summary">Виберіть рушій для відображення карт у застосунках. Рекомендовано Mapbox (MapLibre).</string>
     <!-- "Stadia Maps" must be left untranslated .-->
     <string name="pref_stadia_key_title">API-ключ Stadia Maps</string>
     <string name="pref_stadia_key_summary">Необов\'язково. Додає варіант рушія Stadia Maps; Stadia вимагає API-ключ.</string>

@@ -182,12 +182,32 @@ Hesabın qurulması tamamlandıqdan sonra Google cihaz qeydiyyatını qapada bil
     <string name="pref_about_title">MicroG RE Haqqında</string>
     <string name="pref_hide_launcher_icon">Başlanğıcda simvolu gizlət</string>
     <string name="hide_launcher_icon_dialog_message">Aktiv edildikdə, MicroG tətbiq menyunuzda gizlədiləcək. MicroG cihaz sisteminizin tətbiq siyahısındakı tətbiq məlumatlarından açıla bilər.</string>
+    <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
+    <string name="hide_launcher_icon_switch_title">Simvolsuz quruluşa keçilsin?</string>
+    <string name="hide_launcher_icon_switch_message">Bu quruluş simvolunu gizlədə bilmir. Onu gizlətmək üçün MicroG RE GitHub-dan simvolsuz quruluşu yükləyəcək və bunun üzərinə quraşdıracaq. Hesablarınız və tənzimləmələriniz saxlanılır.\n\nSonra cihazınızın tənzimləmələrindəki Tətbiq məlumatı səhifəsindən MicroG RE-ni açın.</string>
+    <string name="hide_launcher_icon_switch_action">Yüklə və quraşdır</string>
     <string name="hide_launcher_icon_updating_title">Xahiş olunur, tətbiq yenilənərkən gözlə</string>
     <string name="pref_language_title">Dil</string>
     <string name="pref_language_system_default">Sistem standartı</string>
     <string name="pref_github_summary">Mənbə kodu bazası</string>
     <string name="pref_update_title">Yeniləmələri yoxla</string>
     <string name="pref_update_summary">Daha yeni versiya üçün GitHub-ı yoxla.</string>
+    <string name="pref_app_settings_title">Tətbiq tənzimləmələri</string>
+    <string name="pref_app_settings_summary">Dil, görünüş, başlatma simvolu və yeniləmələr</string>
+    <string name="prefcat_app_settings_general">Ümumi</string>
+    <string name="prefcat_app_settings_updates">Yenilənmələr</string>
+    <string name="pref_pure_black_title">Təmiz qara</string>
+    <string name="pref_pure_black_summary">Qaranlıq rejimdə xalis qara fonlar istifadə edir</string>
+    <!-- Contributors and supporters sheets (opened from About), as in Morphe Manager -->
+    <string name="people_all_time">Bütün vaxt</string>
+    <string name="people_6_months">6 ay</string>
+    <string name="people_3_months">3 ay</string>
+    <string name="people_period">Dövr</string>
+    <string name="people_supporters_description">Open Collective-də Dəstəkçilər</string>
+    <string name="people_become_supporter">Dəstəkçi ol</string>
+    <string name="people_more">Və daha %s</string>
+    <string name="people_unavailable">Siyahını yükləmək olmadı</string>
+    <string name="people_prior_development">Əvvəlki inkişaf</string>
     <string name="update_include_prerelease">Tərtibatçı quruluşlarını daxil et</string>
     <string name="update_available_title">Yenilənmə var</string>
     <string name="update_available_prerelease_title">Yenilənmə mövcuddur (erkən buraxılış)</string>
@@ -195,6 +215,15 @@ Hesabın qurulması tamamlandıqdan sonra Google cihaz qeydiyyatını qapada bil
     <string name="update_now">Yenilə</string>
     <string name="update_whats_new">Nə yenidir</string>
     <string name="update_ignore">Məhəl qoyma</string>
+    <string name="update_later">Sonra</string>
+    <string name="update_prerelease_badge">İlkin buraxılış</string>
+    <string name="update_installed_label">Quraşdırılıb</string>
+    <string name="update_new_label">Yeni</string>
+    <string name="update_download_size">Yükləmə həcmi: %s</string>
+    <string name="update_download_connecting">Qoşulur…</string>
+    <string name="update_download_progress">%2$s -dən %1$s</string>
+    <string name="update_download_speed">%s/s</string>
+    <string name="update_download_speed_eta">%1$s/s · %2$s</string>
     <string name="update_downloading_title">Yenilənmə yüklənilir…</string>
     <string name="update_download_failed">Yükləmə alınmadı. Bağlantınızı yoxlayın və təkrar cəhd edin.</string>
     <string name="update_signature_mismatch">Tətbiq yenilənə bilmir, imzalar fərqlidir.</string>
@@ -204,12 +233,13 @@ Hesabın qurulması tamamlandıqdan sonra Google cihaz qeydiyyatını qapada bil
     <string name="update_open_settings">Tənzimləmələr</string>
     <string name="update_check_failed">Yeniləmələri yoxlamaq olmadı. Bağlantınızı yoxlayın və təkrar cəhd edin.</string>
     <string name="update_up_to_date_title">Versiyanız güncəldir</string>
-    <string name="update_up_to_date_message">MicroG-RE v%s ən son versiyadır.</string>
+    <string name="update_up_to_date_message">MicroG RE v%s ən son versiyadır.</string>
+    <string name="about_update_available">Yeniləmə var: %s</string>
     <string name="update_notification_title">Yenilənmə var</string>
     <string name="update_notification_text">Yeni v%s mövcuddur, yeniləmək üçün toxun</string>
     <string name="update_notification_channel">Yenilənmələr</string>
     <string name="update_notification_permission_title">Bildirişlər</string>
-    <string name="update_notification_permission_message">Yenilənmə mövcud olduqda sizə xəbər vermək üçün MicroG-RE-nin bildiriş göndərmək üçün icazəyə ehtiyacı var. Xahiş olunur, yenilənmə xəbərdarlıqlarını sizə çatdırması üçün bildirişlərə icazə verin.</string>
+    <string name="update_notification_permission_message">Yenilənmə mövcud olduqda sizə xəbər vermək üçün MicroG RE-nin bildiriş göndərmək üçün icazəyə ehtiyacı var. Xahiş olunur, yenilənmə xəbərdarlıqlarını sizə çatdırması üçün bildirişlərə icazə verin.</string>
     <string name="update_notification_permission_allow">İcazə verin</string>
     <string name="update_notification_permission_not_now">İndi deyil</string>
     <string name="update_notification_permission_open_settings">Tənzimləmələri aç</string>
@@ -479,11 +509,14 @@ Bəzi tətbiqlər bu proses sonrası təkrar qeydə alınmaya bilər. Tətbiqlə
     <string name="self_check_action_download_morphe">Morphe-ni Yüklə</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
     <string name="abi_mismatch_title">Səhv quruluş variantı quraşdırılıb</string>
-    <string name="abi_mismatch_message">"Bu MicroG-RE quruluşu yalnız 64-bit (arm64) kitabxanalarını ehtiva edir, lakin bu cihaz 32-bit istifadəçi mühitində işləyir.
+    <string name="abi_mismatch_message">"Bu MicroG RE quruluşu yalnız 64-bit (arm64) kitabxanalarını ehtiva edir, lakin bu cihaz 32-bit istifadəçi mühitində işləyir.
 
 ​Conscrypt tələb edən xüsusiyyətlər (hesaba giriş, yayımlama, BotGuard, Video yayımlarını saxtalaşdır, SponsorBlock, Return YouTube Dislike və s.) düzgün işləməyəcək və oynatma problemlərinə və ya \"Standart SSL provayderi tapılmadı\" xətasına səbəb ola bilər.
 
 ​Əvəzində ARMv7 və ya Universal APK quraşdırın."</string>
     <string name="abi_mismatch_download_armv7">ARMv7 APK-nı Yüklə</string>
     <string name="abi_mismatch_downloading_title">Düzgün variant yüklənilir...</string>
+    <!-- Toast shown after a crash log file is written -->
+    <string name="crash_log_saved_documents">MicroG qəza qeydi istifadəçi sənədlərində saxlanıldı: %s</string>
+    <string name="crash_log_saved">MicroG qəza qeydi saxlanıldı: %s</string>
 </resources>

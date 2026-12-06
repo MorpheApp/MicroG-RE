@@ -123,11 +123,31 @@ Ji kerema xwe şîfreyek, PINek, an qulkirineke şablonê bicihkînin."</string>
     <string name="pref_gcm_enable_mcs_summary">Cloud Messaging dabeşkerê agahdarkirinên push e ku ji hêla gelek sepanên third-party ve tê bikaranîn. Ji bo bikaranîna wê, divê hûn tomarkirina amûrê çalak bikin.</string>
     <string name="pref_hide_launcher_icon">Îkona launcherê veşêre</string>
     <string name="hide_launcher_icon_dialog_message">Heke hatîn çalakkirin, MicroG dê di launcher-a appên te de veşartî be. MicroG dikare ji agahiyên appê yên di lîsteya appên sîstemê ya amûrê de bê vekirin.</string>
+    <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
+    <string name="hide_launcher_icon_switch_title">Biguhereye buildê bê-îkon?</string>
+    <string name="hide_launcher_icon_switch_message">Ev build nikare îkona xwe veşêre. Ji bo veşartina wê, MicroG RE dê buildê bê-îkon ji GitHub daxîne û li ser vê yekê instalação bike. Hesab û mîhenganên we tên parastin.\n\nPiştî wê, MicroG RE ji rûpela agahiyên Appê ya di mîhenganên amûrê de veke.</string>
+    <string name="hide_launcher_icon_switch_action">Daxîne û instalação bike</string>
     <string name="hide_launcher_icon_updating_title">Ji kerema xwe li benda nûkirina appê bimîne</string>
     <string name="pref_language_title">Ziman</string>
     <string name="pref_language_system_default">Defaulta sîstemê</string>
     <string name="pref_update_title">Ji bo nûkariyeyan kontrol bike</string>
     <string name="pref_update_summary">Li GitHub lê bigere ka versiyoneke nû heye yan na.</string>
+    <string name="pref_app_settings_title">Mîhenganên Appê</string>
+    <string name="pref_app_settings_summary">Ziman, xuyandin, îkona launcher û nûjenkirin</string>
+    <string name="prefcat_app_settings_general">Giştî</string>
+    <string name="prefcat_app_settings_updates">Nûjenkirin</string>
+    <string name="pref_pure_black_title">Reş saf</string>
+    <string name="pref_pure_black_summary">Di moda tarî de paşxaneya reş a rastîn bikar bîne</string>
+    <!-- Contributors and supporters sheets (opened from About), as in Morphe Manager -->
+    <string name="people_all_time">Hemû dem</string>
+    <string name="people_6_months">6 mehan</string>
+    <string name="people_3_months">3 mehan</string>
+    <string name="people_period">Dem</string>
+    <string name="people_supporters_description">Piştgirên li ser Open Collective</string>
+    <string name="people_become_supporter">Bibe piştgir</string>
+    <string name="people_more">Û %s din</string>
+    <string name="people_unavailable">Lîste nehat barkirin</string>
+    <string name="people_prior_development">Pêşdebirina berê</string>
     <string name="update_include_prerelease">Avahiyên dev bide nav</string>
     <string name="update_available_title">Nûkariyî heye</string>
     <string name="update_available_prerelease_title">Nûkariyî heye (beriya weşandinê)</string>
@@ -135,6 +155,15 @@ Ji kerema xwe şîfreyek, PINek, an qulkirineke şablonê bicihkînin."</string>
     <string name="update_now">Nû bike</string>
     <string name="update_whats_new">Çi heye</string>
     <string name="update_ignore">Paşguh bike</string>
+    <string name="update_later">Paşê</string>
+    <string name="update_prerelease_badge">Berî berhemê</string>
+    <string name="update_installed_label">Hatiye sazkirin</string>
+    <string name="update_new_label">Nû</string>
+    <string name="update_download_size">Mezinahiya daxistinê: %s</string>
+    <string name="update_download_connecting">Tê girêdan…</string>
+    <string name="update_download_progress">%1$s ji %2$s</string>
+    <string name="update_download_speed">%s/s</string>
+    <string name="update_download_speed_eta">%1$s/s · %2$s</string>
     <string name="update_downloading_title">Nûkirin tê daxistin…</string>
     <string name="update_download_failed">Daxistin bi ser neket. Girêdana xwe kontrol bike û careke din ceribîne.</string>
     <string name="update_signature_mismatch">App nikare bê nûkirin, îmza ne wek hev in.</string>
@@ -144,12 +173,13 @@ Ji kerema xwe şîfreyek, PINek, an qulkirineke şablonê bicihkînin."</string>
     <string name="update_open_settings">Nastîn</string>
     <string name="update_check_failed">Nûkirin nehatin dîtin. Girêdana xwe kontrol bike û careke din ceribîne.</string>
     <string name="update_up_to_date_title">Hûn li ser herî nû ne</string>
-    <string name="update_up_to_date_message">MicroG-RE v%s herî nû ye.</string>
+    <string name="update_up_to_date_message">MicroG RE v%s herî dawîn e.</string>
+    <string name="about_update_available">Nûvekirin heye: %s</string>
     <string name="update_notification_title">Nûkirin heye</string>
     <string name="update_notification_text">v%s ya nû berdest e, ji bo nûkirinê bitike</string>
     <string name="update_notification_channel">Nûkirin</string>
     <string name="update_notification_permission_title">Agahdarî</string>
-    <string name="update_notification_permission_message">Ji bo ku em we agahdar bikin gava nûvekirineke nû hebe, MicroG-RE hewcedariya destûrê heye da ku agahdariyan bişîne. Ji kerema xwe destûrê bide agahdariyan da ku agahdariyên nûvekirinê bigihîjin we.</string>
+    <string name="update_notification_permission_message">Ji bo ku em we agahdar bikin gava nûvekirineke nû hebe, MicroG RE pêdiviya bi destûrê heye da ku agahdariyên şandinevê bişîne. Ji kerema xwe agahdariyên bidin destûr da ku agahdariyên nûvekirinê bigihîjin we.</string>
     <string name="update_notification_permission_allow">Rê bide</string>
     <string name="update_notification_permission_not_now">Ne niha</string>
     <string name="update_notification_permission_open_settings">Mîhengên veke</string>
@@ -274,11 +304,14 @@ Ji kerema xwe şîfreyek, PINek, an qulkirineke şablonê bicihkînin."</string>
     <string name="morphe_sign_in_with_google_microg_label">Bi Google têkeve bi rêya MicroG RE</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
     <string name="abi_mismatch_title">Varyantaleleyaleya arkitektûrê ya şaş hatî sazkirin</string>
-    <string name="abi_mismatch_message">"Ev avahîya MicroG-RE tenê pîpên 64-bit (arm64) dihewîne, lê ev amûr li ser userspace-a 32-bit dimeşe.
+    <string name="abi_mismatch_message">"Ev avahiya MicroG RE tenê pîşanan 64-bit (arm64) dihewîne, lê ev ampirê li ser userspace-ek 32-bit dixebite.
 
-Taybetmendiyên ku hewcedariya wan bi Conscrypt heye (çûna hesabê, streaming, BotGuard, spoofkirina streamingên vîdyoyê, SponsorBlock, Return YouTube Dislike, û hwd.) nayên xebitandin û dibe ku bibine sedema pirsgirêkên lîstkirinê an jî \"Unable to find a default SSL provider\".
+Taybetmendiyên ku pêdiviya wan bi Conscrypt heye (çûne hesaba bikaraner, streaming, BotGuard, spoofkirina streamingên vîdyoyê, SponsorBlock, Return YouTube Dislike, û hwd.) dê rast nexebitin û dibe ku bibe sedema pirsgirêkên lîstankirinê yan jî \"Unable to find a default SSL provider\".
 
-Li şûma vê, APKya ARMv7 an Universal sazkirin."</string>
+Li şûmê APKya ARMv7 an Universal instalação bike."</string>
     <string name="abi_mismatch_download_armv7">APK ya ARMv7 daxîne</string>
     <string name="abi_mismatch_downloading_title">Variant ya rast tê daxînin…</string>
+    <!-- Toast shown after a crash log file is written -->
+    <string name="crash_log_saved_documents">Loga çewtiyê ya MicroG li belgeyên bikarhêner hat hilanîn: %s</string>
+    <string name="crash_log_saved">Loga çewtiyê ya MicroG hat hilanîn: %s</string>
 </resources>

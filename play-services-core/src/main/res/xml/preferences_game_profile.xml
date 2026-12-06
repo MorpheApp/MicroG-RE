@@ -19,14 +19,14 @@
         android:title="@string/pref_auto_create_player_intro" />
 
     <PreferenceCategory
-        android:layout="@layout/preference_material_category"
+        android:layout="@layout/preference_material_category_small"
         android:title="@string/prefcat_accounts_settings_title"
         app:allowDividerAbove="false"
         app:iconSpaceReserved="false">
         <SwitchPreferenceCompat
             android:persistent="false"
             android:key="allow_upload_game_played"
-            android:layout="@layout/preference_material_top"
+            android:layout="@layout/preference_material_single"
             android:summary="@string/pref_allow_upload_game_played_summary"
             android:title="@string/pref_allow_upload_game_played"
             app:iconSpaceReserved="false" />

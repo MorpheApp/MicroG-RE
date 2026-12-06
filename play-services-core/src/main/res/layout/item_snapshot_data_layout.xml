@@ -3,97 +3,84 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
-    android:paddingVertical="10dp"
-    android:layout_height="wrap_content">
+    android:layout_height="wrap_content"
+    android:paddingVertical="6dp">
 
-    <androidx.cardview.widget.CardView
+    <com.google.android.material.card.MaterialCardView
         android:id="@+id/snapshot_card"
+        style="?attr/materialCardViewFilledStyle"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        app:layout_constraintWidth_percent="0.65"
-        app:layout_constraintTop_toTopOf="parent"
+        app:cardBackgroundColor="?attr/colorSurfaceContainerHigh"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:cardCornerRadius="8dp">
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintWidth_percent="0.65"
+        app:shapeAppearance="?attr/shapeAppearanceCornerLarge">
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
-            android:layout_height="match_parent">
+            android:layout_height="wrap_content"
+            android:paddingBottom="12dp">
 
             <ImageView
                 android:id="@+id/snapshot_image"
                 android:layout_width="0dp"
                 android:layout_height="0dp"
+                android:importantForAccessibility="no"
                 android:scaleType="centerCrop"
                 app:layout_constraintDimensionRatio="H,1024:500"
-                app:layout_constraintTop_toTopOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent" />
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
 
-            <TextView
+            <com.google.android.material.textview.MaterialTextView
                 android:id="@+id/snapshot_time"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_margin="10dp"
-                android:textSize="12sp"
-                android:textColor="?android:attr/textColorSecondary"
-                app:layout_constraintTop_toBottomOf="@id/snapshot_image"
-                app:layout_constraintStart_toStartOf="@id/snapshot_image"/>
-
-            <TextView
-                android:id="@+id/snapshot_desc"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_margin="10dp"
-                android:textSize="14sp"
-                android:textColor="?android:attr/textColorPrimary"
-                app:layout_constraintTop_toBottomOf="@id/snapshot_time"
-                app:layout_constraintStart_toStartOf="@id/snapshot_image"/>
-
-            <TextView
-                android:id="@+id/snapshot_choose_btn"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_margin="10dp"
-                android:paddingVertical="4dp"
-                android:paddingHorizontal="20dp"
-                android:text="@string/games_snapshot_choose_btn_text"
-                android:textSize="13sp"
-                android:textColor="@android:color/white"
-                android:background="@drawable/ic_snapshot_choose_fill"
-                app:layout_constraintTop_toBottomOf="@id/snapshot_desc"
-                app:layout_constraintEnd_toEndOf="@id/snapshot_image"/>
-
-            <TextView
-                android:id="@+id/snapshot_delete_btn"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_margin="10dp"
-                android:paddingVertical="4dp"
-                android:paddingHorizontal="20dp"
-                android:text="@string/games_snapshot_delete_btn_text"
-                android:textSize="13sp"
-                android:textColor="@android:color/holo_green_dark"
-                android:background="@drawable/ic_snapshot_choose_stroke"
-                app:layout_constraintTop_toBottomOf="@id/snapshot_desc"
-                app:layout_constraintEnd_toStartOf="@id/snapshot_choose_btn"/>
-
-            <View
-                app:layout_constraintTop_toBottomOf="@id/snapshot_choose_btn"
-                app:layout_constraintEnd_toEndOf="@id/snapshot_image"
-                app:layout_constraintStart_toStartOf="@id/snapshot_image"
                 android:layout_width="0dp"
-                android:layout_height="10dp"/>
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="16dp"
+                android:layout_marginTop="12dp"
+                android:textAppearance="?attr/textAppearanceLabelMedium"
+                android:textColor="?attr/colorOnSurfaceVariant"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/snapshot_image" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/snapshot_desc"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="16dp"
+                android:layout_marginTop="4dp"
+                android:textAppearance="?attr/textAppearanceBodyLarge"
+                android:textColor="?attr/colorOnSurface"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/snapshot_time" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/snapshot_choose_btn"
+                style="?attr/materialButtonStyle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:layout_marginEnd="12dp"
+                android:text="@string/games_snapshot_choose_btn_text"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/snapshot_desc" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/snapshot_delete_btn"
+                style="?attr/materialButtonOutlinedStyle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="8dp"
+                android:text="@string/games_snapshot_delete_btn_text"
+                app:layout_constraintBaseline_toBaselineOf="@id/snapshot_choose_btn"
+                app:layout_constraintEnd_toStartOf="@id/snapshot_choose_btn" />
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 
-    </androidx.cardview.widget.CardView>
-
-    <View
-        app:layout_constraintTop_toBottomOf="@id/snapshot_card"
-        app:layout_constraintEnd_toEndOf="@id/snapshot_card"
-        app:layout_constraintStart_toStartOf="@id/snapshot_card"
-        android:layout_width="0dp"
-        android:layout_height="2dp"/>
+    </com.google.android.material.card.MaterialCardView>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

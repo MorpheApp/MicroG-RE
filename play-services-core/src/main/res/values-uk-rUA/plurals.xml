@@ -33,4 +33,23 @@
         <item quantity="many">Запит на відсутні дозволи</item>
         <item quantity="other">Запит на відсутні дозволи</item>
     </plurals>
+    <plurals name="update_download_seconds_left">
+        <item quantity="one">Залишилася %d секунда</item>
+        <item quantity="few">Залишилося %d секунди</item>
+        <item quantity="many">Залишилося %d секунд</item>
+        <item quantity="other">Залишилося %d секунди</item>
+    </plurals>
+    <plurals name="update_download_minutes_left">
+        <item quantity="one">Залишилася %d хвилина</item>
+        <item quantity="few">Залишилося %d хвилини</item>
+        <item quantity="many">Залишилося %d хвилин</item>
+        <item quantity="other">Залишилося %d хвилини</item>
+    </plurals>
+    <!-- Under the title of the contributors sheet: how many are listed for the period picked. -->
+    <plurals name="people_contributor_count">
+        <item quantity="one">%s користувач</item>
+        <item quantity="few">%s користувачі</item>
+        <item quantity="many">%s користувачів</item>
+        <item quantity="other">%s користувача</item>
+    </plurals>
 </resources>

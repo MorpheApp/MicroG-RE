@@ -3,6 +3,8 @@
   ~ SPDX-License-Identifier: Apache-2.0
   -->
 
+<!-- The pill and its ripple are drawn by @id/frame. The root keeps a transparent background
+     only so PreferenceGroupAdapter does not add its rectangular selectableItemBackground. -->
 <androidx.appcompat.widget.LinearLayoutCompat xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -11,7 +13,7 @@
     android:layout_marginStart="?attr/listPreferredItemPaddingStart"
     android:layout_marginEnd="?attr/listPreferredItemPaddingEnd"
     android:layout_marginBottom="12dp"
-    android:background="@drawable/preference_switch_bar_background_on"
+    android:background="@android:color/transparent"
     android:minHeight="?attr/listPreferredItemHeight"
     android:orientation="vertical">
 
@@ -32,7 +34,7 @@
             android:layout_weight="1"
             android:ellipsize="end"
             android:textAppearance="?attr/textAppearanceTitleMediumEmphasized"
-            android:textColor="?attr/colorOnPrimaryContainer"
+            android:textColor="@color/switch_bar_title_color"
             tools:text="Enabled" />
 
         <com.google.android.material.materialswitch.MaterialSwitch
@@ -43,6 +45,9 @@
             android:clickable="false"
             android:focusable="false"
             app:thumbIcon="@drawable/ic_check_switch"
+            app:thumbIconTint="@color/switch_bar_thumb_icon_tint"
+            app:thumbTint="@color/switch_bar_thumb_tint"
+            app:trackTint="@color/switch_bar_track_tint"
             tools:checked="true" />
     </androidx.appcompat.widget.LinearLayoutCompat>
 </androidx.appcompat.widget.LinearLayoutCompat>

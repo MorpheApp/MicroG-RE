@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pill badge for status labels such as "Pre-release": the theme's tertiary container, the
+     M3 role for contrasting highlights, so it follows the app (and dynamic) palette. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <corners android:radius="100dp" />
+    <solid android:color="?attr/colorTertiaryContainer" />
+</shape>

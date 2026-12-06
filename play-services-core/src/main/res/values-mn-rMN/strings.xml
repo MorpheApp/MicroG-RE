@@ -122,11 +122,31 @@
     <string name="pref_gcm_enable_mcs_summary">Cloud Messaging нь олон гуравдагч талын программуудад ашиглагддаг push мэдэгдлийн үйлчилгээ юм. Үүнийг ашиглахын тулд төхөөрөмжийн бүртгэлийг идэвхжүүлэх ёстой.</string>
     <string name="pref_hide_launcher_icon">Launcher-т дүрсээ нуух</string>
     <string name="hide_launcher_icon_dialog_message">Идэвхжүүлсэн тохиолдолд MicroG нь апп-ын цэснээс нуугдах болно. MicroG-г төхөөрөмжийн системийн апп-ын жагсаалт дахь апп-ын мэдээллээс нээх боломжтой.</string>
+    <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
+    <string name="hide_launcher_icon_switch_title">Дүрстэй бус хувилбарыг сонгох уу?</string>
+    <string name="hide_launcher_icon_switch_message">Энэхүү хувилбар нь дүрсээ нуух боломжгүй. Нуухын тулд MicroG RE нь GitHub-аас дүрсгүй хувилбарыг татаж аваад энэ дээр суурилуулна. Таны хаяг болон тохиргоонууд хадгалагдах болно.\n\nҮүний дараа төхөөрөмжийнхээ тохиргоо хэсгээс App info хуудсыг ашиглан MicroG RE-г нээнэ үү.</string>
+    <string name="hide_launcher_icon_switch_action">Татаж аваад суурилуулах</string>
     <string name="hide_launcher_icon_updating_title">Апп шинэчлэгдэж байгаа тул түр хүлээнэ үү</string>
     <string name="pref_language_title">Хэл</string>
     <string name="pref_language_system_default">Системийн анхны тохиргоо</string>
     <string name="pref_update_title">Шинэчлэлт шалгах</string>
     <string name="pref_update_summary">GitHub-ээс илүү шинэ хувилбарыг шалгана уу.</string>
+    <string name="pref_app_settings_title">Аппликейшны тохиргоо</string>
+    <string name="pref_app_settings_summary">Хэл, харагдац, лаунчерын дүрс болон шинэчлэлт</string>
+    <string name="prefcat_app_settings_general">Ерөнхий</string>
+    <string name="prefcat_app_settings_updates">Шинэчлэлт</string>
+    <string name="pref_pure_black_title">Цэвэр хар</string>
+    <string name="pref_pure_black_summary">Харанхуй горимд жинхэнэ хар дэвсгэр ашиглана</string>
+    <!-- Contributors and supporters sheets (opened from About), as in Morphe Manager -->
+    <string name="people_all_time">Бүх цаг үеийн</string>
+    <string name="people_6_months">6 сар</string>
+    <string name="people_3_months">3 сар</string>
+    <string name="people_period">Хугацаа</string>
+    <string name="people_supporters_description">Open Collective-ийн дэмжигчид</string>
+    <string name="people_become_supporter">Дэмжигч болох</string>
+    <string name="people_more">Ба өдгөө %s хүн</string>
+    <string name="people_unavailable">Жагсаалтыг ачаалах боломжгүй боллоо</string>
+    <string name="people_prior_development">Өмнөх хөгжүүлэлт</string>
     <string name="update_include_prerelease">Хөгжүүлэлтийн хувилбаруудыг багтаах</string>
     <string name="update_available_title">Шинэчлэлт боломжтой</string>
     <string name="update_available_prerelease_title">Шинэчлэлт боломжтой (урьдчилсан хувилбар)</string>
@@ -134,6 +154,15 @@
     <string name="update_now">Шинэчлэх</string>
     <string name="update_whats_new">Шинэж засварууд</string>
     <string name="update_ignore">Үл тоомсорлох</string>
+    <string name="update_later">Дараа</string>
+    <string name="update_prerelease_badge">Урьдчилсан хувилбар</string>
+    <string name="update_installed_label">Суулгасан болно</string>
+    <string name="update_new_label">Шинэ</string>
+    <string name="update_download_size">Татаж авах хэмжээ: %s</string>
+    <string name="update_download_connecting">Холбогдож байна…</string>
+    <string name="update_download_progress">%2$s-аас %1$s</string>
+    <string name="update_download_speed">%s/с</string>
+    <string name="update_download_speed_eta">%1$s/с · %2$s</string>
     <string name="update_downloading_title">Шинэчлэл татаж байна…</string>
     <string name="update_download_failed">Татаж авахад алдаа гарлаа. Интернетийн холболтоо шалгаад дахин оролдоно уу.</string>
     <string name="update_signature_mismatch">Аппликейшныг шинэчилж чадсангүй, гарын үсэг зөрүүтэй байна.</string>
@@ -143,12 +172,13 @@
     <string name="update_open_settings">Тохиргоо</string>
     <string name="update_check_failed">Шинэчлэл шалгаж чадсангүй. Интернетийн холболтоо шалгаад дахин оролдоно уу.</string>
     <string name="update_up_to_date_title">Та хамгийн сүүлийн хувилбарыг ашиглаж байна</string>
-    <string name="update_up_to_date_message">MicroG-RE v%s нь хамгийн сүүлийн хувилбар юм.</string>
+    <string name="update_up_to_date_message">MicroG RE v%s нь хамгийн сүүлийн хувилбар юм.</string>
+    <string name="about_update_available">Шинэчлэл бэлэн: %s</string>
     <string name="update_notification_title">Шинэчлэл бэлэн боллоо</string>
     <string name="update_notification_text">Шинэ v%s хувилбар гарлаа, шинэчлэхийн тулд товшино уу</string>
     <string name="update_notification_channel">Шинэчлэлүүд</string>
     <string name="update_notification_permission_title">Мэдэгдэл</string>
-    <string name="update_notification_permission_message">Шинэ шинэчлэл гарсан эсэхийг мэдэгдэхийн тулд MicroG-RE-д мэдэгдэл илгээх зөвшөөрөл шаардлагатай. Шинэчлэлийн мэдэгдлүүд хүрэхэд зөвшөөрөл олгоно уу.</string>
+    <string name="update_notification_permission_message">Шинэ шинэчлэл гарсан талаар мэдэгдэхэд MicroG-д мэдэгдэл илгээх зөвшөөрөл шаардлагатай. Шинэчлэлийн мэдэгдлүүд хүрэхэд мэдэгдлийг зөвшөөрнө үү.</string>
     <string name="update_notification_permission_allow">Зөвшөөрөх</string>
     <string name="update_notification_permission_not_now">Одоогоор үгүй</string>
     <string name="update_notification_permission_open_settings">Тохиргоог нээх</string>
@@ -374,11 +404,14 @@
     <string name="morphe_sign_in_with_google_microg_label">MicroG RE-ээр дамжуулан Google-ээр нэвтрэх</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
     <string name="abi_mismatch_title">Буруу архитектурын хувилбар суулгасан байна</string>
-    <string name="abi_mismatch_message">"Энэхүү MicroG-RE хувилбар нь зөвхөн 64-bit (arm64) сангуудыг агуулсан боловч энэ төхөөрөмж нь 32-bit хэрэглэгчийн орчинд ажиллаж байна.
+    <string name="abi_mismatch_message">"Энэхүү MicroG RE хувилбарт зөвхөн 64-bit (arm64) сангууд багтсан боловч энэхүү төхөөрөмж нь 32-bit хэрэглэгчийн орчинд ажиллаж байна.
 
-Conscrypt шаардлагатай функцууд (бүртгэлээр нэвтрэх, стриминг, BotGuard, видео стримийг spoof хийх, SponsorBlock, Return YouTube Dislike гэх мэт) зөв ажиллахгүй бөгөөд тоглуулалтын алдаа эсвэл \"Unable to find a default SSL provider\" гэсэн алдаа гарахад хүргэж болзошгүй.
+Conscrypt шаардлагатай функцүүд (бүртгэлээр нэвтрэх, стриминг, BotGuard, видео стрим spoof хийх, SponsorBlock, Return YouTube Dislike гэх мэт) зөв ажиллахгүй бөгөөд тоглуулалтын алдаа эсвэл \"Unable to find a default SSL provider\" гэсэн алдааг үүсгэж болзошгүй.
 
 Үүний оронд ARMv7 эсвэл Universal APK-г суулгана уу."</string>
     <string name="abi_mismatch_download_armv7">ARMv7 APK татах</string>
     <string name="abi_mismatch_downloading_title">Зөв хувилбарыг татаж байна…</string>
+    <!-- Toast shown after a crash log file is written -->
+    <string name="crash_log_saved_documents">MicroG-ийн алдааны тэмдэглэлийг хэрэглэгчийн баримт бичигт хадгаллаа: %s</string>
+    <string name="crash_log_saved">MicroG-ийн алдааны тэмдэглэлийг хадгаллаа: %s</string>
 </resources>

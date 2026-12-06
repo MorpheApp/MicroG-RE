@@ -6,6 +6,7 @@
 package org.microg.gms.games.ui
 
 import android.accounts.Account
+import android.annotation.SuppressLint
 import android.content.Context
 import android.os.Bundle
 import android.util.Log
@@ -16,7 +17,6 @@ import android.widget.Button
 import android.widget.ProgressBar
 import android.widget.TextView
 import android.widget.Toast
-import androidx.appcompat.app.AlertDialog
 import androidx.core.text.HtmlCompat
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
@@ -26,7 +26,9 @@ import com.google.android.gms.common.Scopes
 import com.google.android.gms.common.api.Scope
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.squareup.wire.GrpcClient
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import okhttp3.OkHttpClient
 import org.microg.gms.games.ApplicationsFirstPartyClient
@@ -42,6 +44,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import org.microg.gms.games.DeleteApplicationDataRequest
 import org.microg.gms.games.GAMES_PACKAGE_NAME
 import org.microg.gms.games.fetchAllSelfPlayers
+import org.microg.gms.ui.buildAlertDialog
 import java.util.Locale
 
 class GameDeletePlayAccountFragment : Fragment() {
@@ -64,18 +67,18 @@ class GameDeletePlayAccountFragment : Fragment() {
     private lateinit var individualGameRecyclerView: RecyclerView
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
-        return layoutInflater.inflate(R.layout.fragment_game_delete_data, container, false);
+        return layoutInflater.inflate(R.layout.fragment_game_delete_data, container, false)
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        currentAccountText = view.findViewById<TextView>(R.id.delete_current_account) ?: currentAccountText
-        currentChooseBtn = view.findViewById<Button>(R.id.btn_choose) ?: currentChooseBtn
-        currentDeleteBtn = view.findViewById<Button>(R.id.btn_delete) ?: currentDeleteBtn
-        loadingBar = view.findViewById<ProgressBar>(R.id.loading_progress) ?: loadingBar
-        individualGameRecyclerView = view.findViewById<RecyclerView>(R.id.recycler_view_games) ?: individualGameRecyclerView
+        currentAccountText = view.findViewById(R.id.delete_current_account) ?: currentAccountText
+        currentChooseBtn = view.findViewById(R.id.btn_choose) ?: currentChooseBtn
+        currentDeleteBtn = view.findViewById(R.id.btn_delete) ?: currentDeleteBtn
+        loadingBar = view.findViewById(R.id.loading_progress) ?: loadingBar
+        individualGameRecyclerView = view.findViewById(R.id.recycler_view_games) ?: individualGameRecyclerView
 
-        lifecycleScope.launchWhenStarted {
+        launchForView {
             initPlayers()
             deletePlayer()
             loadIndividualGames()
@@ -83,7 +86,7 @@ class GameDeletePlayAccountFragment : Fragment() {
     }
 
     private fun loadIndividualGames() {
-        lifecycleScope.launchWhenStarted {
+        launchForView {
             try {
                 val response = withContext(Dispatchers.IO) {
                     val scopes = arrayListOf(Scope(Scopes.GAMES_LITE), Scope(Scopes.GAMES_FIRSTPARTY))
@@ -118,7 +121,7 @@ class GameDeletePlayAccountFragment : Fragment() {
         try {
             if (lastChoosePlayer == null) throw RuntimeException("player is null")
             val applicationId = itemGameId ?: throw RuntimeException("gameId is null")
-            lifecycleScope.launchWhenStarted {
+            launchForView {
                 individualGameRecyclerView.visibility = View.INVISIBLE
                 loadingBar.visibility = View.VISIBLE
                 withContext(Dispatchers.IO) {
@@ -143,6 +146,7 @@ class GameDeletePlayAccountFragment : Fragment() {
         }
     }
 
+    @SuppressLint("InflateParams")
     private fun showDeleteConfirmationDialog(item: GameDataDeleteItem? = null) {
         val dialogView = LayoutInflater.from(requireContext()).inflate(R.layout.dialog_game_account_delete_confirmation, null)
 
@@ -180,7 +184,7 @@ class GameDeletePlayAccountFragment : Fragment() {
     }
 
     private fun deleteAccountData(account: Account) {
-        lifecycleScope.launchWhenStarted {
+        launchForView {
             try {
                 withContext(Dispatchers.IO) {
                     val scopes = arrayListOf(Scope(Scopes.GAMES_LITE), Scope(Scopes.GAMES_FIRSTPARTY))
@@ -224,7 +228,7 @@ class GameDeletePlayAccountFragment : Fragment() {
     private fun handleMultiPlayer(players: List<Pair<Account, String>>) {
         currentChooseBtn.visibility = View.VISIBLE
         currentChooseBtn.setOnClickListener {
-            AlertDialog.Builder(requireContext()).setTitle(requireContext().getString(R.string.credentials_assisted_choose_account_label)).setItems(players.map {
+            requireContext().buildAlertDialog().setTitle(requireContext().getString(R.string.credentials_assisted_choose_account_label)).setItems(players.map {
                 "${it.first.name} (${it.second})"
             }.toTypedArray()) { _, which ->
                 loadingBar.visibility = View.VISIBLE
@@ -251,5 +255,11 @@ class GameDeletePlayAccountFragment : Fragment() {
         ).build()
         val grpcClient = GrpcClient.Builder().client(client).baseUrl("https://gameswhitelisted.googleapis.com").build()
         return grpcClient.create(ApplicationsFirstPartyClient::class)
+    }
+
+    /** Runs [block] while the page has its view, which it updates, and stops it with the view. */
+    private fun launchForView(block: suspend CoroutineScope.() -> Unit) {
+        if (view == null) return
+        viewLifecycleOwner.lifecycleScope.launch(block = block)
     }
 }

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ~ SPDX-FileCopyrightText: 2026 microG Project Team
+  ~ SPDX-License-Identifier: Apache-2.0
+  -->
+
+<resources>
+    <declare-styleable name="QRCodeScannerView">
+        <!-- Color of the scan frame corners drawn over the camera preview (default white). -->
+        <attr name="frameColor" format="color" />
+    </declare-styleable>
+</resources>

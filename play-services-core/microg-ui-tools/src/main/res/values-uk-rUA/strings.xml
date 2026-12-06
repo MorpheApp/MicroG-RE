@@ -31,5 +31,15 @@
     <string name="about_root_version">Версія v0.1.0</string>
     <string name="about_root_libraries">Включені бібліотеки</string>
     <!--Settings About-->
-    <string name="about_morphe_description">Morphe - це проєкт з відкритим кодом, призначений для модифікації Android застосунків за допомогою патчів</string>
+    <string name="about_morphe_description">Morphe - це проєкт з відкритим кодом, призначений для модифікації застосунків Android за допомогою патчів</string>
+    <string name="about_morphe_links">Офіційні посилання</string>
+    <string name="about_morphe_donate">Підтримати</string>
+    <string name="about_morphe_website">Вебсайт</string>
+    <string name="about_morphe_translations">Переклади</string>
+    <string name="about_morphe_supporters">Підтримувачі</string>
+    <string name="about_morphe_contributors">Учасники</string>
+    <string name="about_morphe_version">Версія</string>
+    <string name="about_morphe_prerelease">Передреліз</string>
+    <string name="about_morphe_up_to_date">Актуальна версія</string>
+    <string name="about_morphe_close">Закрити</string>
 </resources>

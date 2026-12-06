@@ -71,7 +71,6 @@ class FamilyManagementActivity : AppCompatActivity() {
         setContent {
             FamilyActivityScreen(
                 viewModel = familyViewModel,
-                type = themeType,
                 addFragment = { addManagementFragment(it, callingPackageName) },
                 onBackClick = { onBackPressed() },
                 onMoreClick = { currentMember, leave -> executeFamilyGroupByAction(currentMember, callingPackageName, leave) }
@@ -152,4 +151,3 @@ class FamilyManagementActivity : AppCompatActivity() {
     }
 
 }
-

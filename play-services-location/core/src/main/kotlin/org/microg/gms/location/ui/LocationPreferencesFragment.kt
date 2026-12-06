@@ -5,24 +5,26 @@
 
 package org.microg.gms.location.ui
 
-import android.app.Activity
 import android.app.Dialog
+import android.content.Context
 import android.content.Intent
+import android.content.pm.ApplicationInfo
 import android.location.LocationManager
 import android.net.Uri
 import android.os.*
-import android.os.Build.VERSION.SDK_INT
-import android.preference.PreferenceManager
-import android.text.Html
 import android.text.SpannableStringBuilder
 import android.text.method.LinkMovementMethod
 import android.util.Log
 import android.view.*
 import android.view.Menu.NONE
 import android.widget.*
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.getSystemService
+import androidx.core.os.BundleCompat
 import androidx.core.os.bundleOf
-import androidx.core.view.setPadding
+import androidx.core.text.HtmlCompat
+import androidx.core.view.MenuProvider
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.NavController
 import androidx.navigation.fragment.findNavController
@@ -30,8 +32,11 @@ import androidx.preference.ListPreference
 import androidx.preference.Preference
 import androidx.preference.PreferenceCategory
 import androidx.preference.PreferenceFragmentCompat
+import androidx.preference.PreferenceManager
 import androidx.preference.TwoStatePreference
+import com.google.android.material.progressindicator.CircularProgressIndicator
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.microg.gms.location.*
 import org.microg.gms.location.core.R
@@ -43,8 +48,6 @@ import org.microg.gms.ui.AppIconPreference
 import org.microg.gms.ui.buildAlertDialog
 import org.microg.gms.ui.getApplicationInfoIfExists
 import org.microg.gms.ui.navigate
-
-private const val REQUEST_CODE_IMPORT_FILE = 5715515
 
 class LocationPreferencesFragment : PreferenceFragmentCompat() {
     private lateinit var locationApps: PreferenceCategory
@@ -61,34 +64,42 @@ class LocationPreferencesFragment : PreferenceFragmentCompat() {
     private lateinit var timelineEnabled: TwoStatePreference
     private lateinit var timelineUpload: TwoStatePreference
     private lateinit var mapEngine: ListPreference
-
-    init {
-        setHasOptionsMenu(true)
-    }
+    private var shownApps: Pair<List<String>, Boolean>? = null
 
     companion object {
         private const val MENU_ICHNAEA_URL = Menu.FIRST
         private const val MENU_IMPORT_EXPORT = Menu.FIRST + 1
     }
 
-    override fun onCreateOptionsMenu(menu: Menu, inflater: MenuInflater) {
-        if (requireContext().hasNetworkLocationServiceBuiltIn()) {
-            menu.add(NONE, MENU_ICHNAEA_URL, NONE, R.string.pref_location_source_title)
-            menu.add(NONE, MENU_IMPORT_EXPORT, NONE, R.string.pref_location_import_export_title)
+    private val menuProvider = object : MenuProvider {
+        override fun onCreateMenu(menu: Menu, menuInflater: MenuInflater) {
+            if (requireContext().hasNetworkLocationServiceBuiltIn()) {
+                menu.add(NONE, MENU_ICHNAEA_URL, NONE, R.string.pref_location_source_title)
+                menu.add(NONE, MENU_IMPORT_EXPORT, NONE, R.string.pref_location_import_export_title)
+            }
         }
-        super.onCreateOptionsMenu(menu, inflater)
+
+        override fun onMenuItemSelected(menuItem: MenuItem): Boolean {
+            when (menuItem.itemId) {
+                MENU_ICHNAEA_URL -> openOnlineSourceSelector()
+                MENU_IMPORT_EXPORT -> openImportExportDialog()
+                else -> return false
+            }
+            return true
+        }
     }
 
-    override fun onOptionsItemSelected(item: MenuItem): Boolean {
-        if (item.itemId == MENU_ICHNAEA_URL) {
-            openOnlineSourceSelector()
-            return true
+    private val importFile = registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri != null) {
+            val intent = Intent(ACTION_NETWORK_IMPORT_EXPORT)
+            intent.`package` = requireContext().packageName
+            intent.putExtra(EXTRA_DIRECTION, DIRECTION_IMPORT)
+            intent.putExtra(EXTRA_MESSENGER, messenger)
+            intent.putExtra(EXTRA_URI, uri)
+            requireContext().startService(intent)
+        } else {
+            currentDialog?.dismiss()
         }
-        if (item.itemId == MENU_IMPORT_EXPORT) {
-            openImportExportDialog()
-            return true
-        }
-        return super.onOptionsItemSelected(item)
     }
 
     private val messenger by lazy {
@@ -98,7 +109,7 @@ class LocationPreferencesFragment : PreferenceFragmentCompat() {
                     when (msg.data.getString(EXTRA_DIRECTION)) {
                         DIRECTION_EXPORT -> {
                             val name = msg.data.getString(EXTRA_NAME)
-                            val fileUri = msg.data.getParcelable<Uri>(EXTRA_URI)
+                            val fileUri = BundleCompat.getParcelable(msg.data, EXTRA_URI, Uri::class.java)
                             if (fileUri != null) {
                                 val sendIntent: Intent = Intent(Intent.ACTION_SEND).apply {
                                     putExtra(Intent.EXTRA_STREAM, fileUri)
@@ -124,23 +135,6 @@ class LocationPreferencesFragment : PreferenceFragmentCompat() {
         })
     }
 
-    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
-        if (requestCode == REQUEST_CODE_IMPORT_FILE) {
-            if (resultCode == Activity.RESULT_OK && data?.data != null) {
-                val intent = Intent(ACTION_NETWORK_IMPORT_EXPORT)
-                intent.`package` = requireContext().packageName
-                intent.putExtra(EXTRA_DIRECTION, DIRECTION_IMPORT)
-                intent.putExtra(EXTRA_MESSENGER, messenger)
-                intent.putExtra(EXTRA_URI, data.data)
-                requireContext().startService(intent)
-            } else {
-                currentDialog?.dismiss()
-            }
-        } else {
-            super.onActivityResult(requestCode, resultCode, data)
-        }
-    }
-
     private val Int.dp
         get() =  (this * resources.displayMetrics.density).toInt()
 
@@ -148,16 +142,18 @@ class LocationPreferencesFragment : PreferenceFragmentCompat() {
 
     private fun openImportExportDialog() {
         val listView = ListView(requireContext()).apply {
-            setPadding(8.dp, 16.dp, 8.dp, 16.dp)
-            adapter = ArrayAdapter<String>(requireContext(), android.R.layout.simple_list_item_1).apply {
+            setPadding(0, 8.dp, 0, 16.dp)
+            // M3 dialog lists have no dividers between items.
+            divider = null
+            dividerHeight = 0
+            adapter = ArrayAdapter<String>(requireContext(), R.layout.location_dialog_list_item).apply {
                 add(requireContext().getString(R.string.location_data_export_wifi_title))
                 add(requireContext().getString(R.string.location_data_export_cell_title))
                 add(requireContext().getString(R.string.location_data_import_title))
             }
         }
-        val progress = ProgressBar(requireContext()).apply {
-            layoutParams = ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)
-            setPadding(20.dp)
+        val progress = CircularProgressIndicator(requireContext()).apply {
+            layoutParams = FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.CENTER)
             isIndeterminate = true
             visibility = View.GONE
         }
@@ -178,11 +174,7 @@ class LocationPreferencesFragment : PreferenceFragmentCompat() {
                 intent.putExtra(EXTRA_MESSENGER, messenger)
                 requireContext().startService(intent)
             } else if (position == 2) {
-                val openIntent = Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
-                    addCategory(Intent.CATEGORY_OPENABLE)
-                    type = "*/*"
-                }
-                startActivityForResult(openIntent, REQUEST_CODE_IMPORT_FILE)
+                importFile.launch(arrayOf("*/*"))
             }
             listView.visibility = View.INVISIBLE
             progress.visibility = View.VISIBLE
@@ -198,24 +190,26 @@ class LocationPreferencesFragment : PreferenceFragmentCompat() {
         val currentSourceId = settings.onlineSource?.id
         val unselectHandlerMap = mutableMapOf<String, () -> Unit>()
         var selectedSourceId = currentSourceId
-        val customView = layoutInflater.inflate(R.layout.preference_location_custom_url, null)
+        val customView = layoutInflater.inflate(R.layout.preference_location_custom_url, view, false)
         customView.findViewById<EditText>(android.R.id.edit).setText(settings.customEndpoint)
         customView.visibility = View.GONE
-        for (source in OnlineSource.ALL) {
+        for ((id1, name, _, host1, terms, suggested) in OnlineSource.ALL) {
             val title = when {
-                source.name != null -> source.name
-                source.id == OnlineSource.ID_CUSTOM -> getText(R.string.pref_location_custom_source_title)
-                else -> source.id
+                name != null -> name
+                id1 == OnlineSource.ID_CUSTOM -> getText(R.string.pref_location_custom_source_title)
+                else -> id1
             }
-            val sourceDescription = source.host.takeIf { source.name != it }
-            val sourceTerms = source.terms?.let { Html.fromHtml("<a href=\"${it}\">${getText(R.string.pref_location_source_terms)}</a>") }
+            val sourceDescription = host1.takeIf { name != it }
+            val sourceTerms = terms?.let {
+                HtmlCompat.fromHtml("<a href=\"${it}\">${getText(R.string.pref_location_source_terms)}</a>", HtmlCompat.FROM_HTML_MODE_LEGACY)
+            }
             val description = when {
                 sourceDescription != null && sourceTerms != null -> SpannableStringBuilder().append(sourceDescription).append(" · ").append(sourceTerms)
                 sourceDescription != null -> sourceDescription
                 sourceTerms != null -> sourceTerms
                 else -> null
             }
-            val subView = layoutInflater.inflate(R.layout.preference_location_online_source, null)
+            val subView = layoutInflater.inflate(R.layout.preference_location_online_source, view, false)
             subView.findViewById<TextView>(android.R.id.title).text = title
             if (description != null) {
                 subView.findViewById<TextView>(android.R.id.text1).text = description
@@ -223,22 +217,22 @@ class LocationPreferencesFragment : PreferenceFragmentCompat() {
             } else {
                 subView.findViewById<TextView>(android.R.id.text1).visibility = View.GONE
             }
-            if (source.suggested) subView.findViewById<View>(R.id.suggested_tag).visibility = View.VISIBLE
-            unselectHandlerMap[source.id] = {
+            if (suggested) subView.findViewById<View>(R.id.suggested_tag).visibility = View.VISIBLE
+            unselectHandlerMap[id1] = {
                 subView.findViewById<ImageView>(R.id.radio_button).setImageResource(org.microg.gms.base.core.R.drawable.ic_radio_unchecked)
-                if (source.id == OnlineSource.ID_CUSTOM) customView.visibility = View.GONE
+                if (id1 == OnlineSource.ID_CUSTOM) customView.visibility = View.GONE
             }
             val selectedHandler = {
-                for (entry in unselectHandlerMap) {
-                    if (entry.key != source.id) {
-                        entry.value.invoke()
+                for ((key, value) in unselectHandlerMap) {
+                    if (key != id1) {
+                        value.invoke()
                     }
                 }
-                if (source.id == OnlineSource.ID_CUSTOM) customView.visibility = View.VISIBLE
+                if (id1 == OnlineSource.ID_CUSTOM) customView.visibility = View.VISIBLE
                 subView.findViewById<ImageView>(R.id.radio_button).setImageResource(org.microg.gms.base.core.R.drawable.ic_radio_checked)
-                selectedSourceId = source.id
+                selectedSourceId = id1
             }
-            if (currentSourceId == source.id) selectedHandler.invoke()
+            if (currentSourceId == id1) selectedHandler.invoke()
             subView.setOnClickListener { selectedHandler.invoke() }
             view.addView(subView)
         }
@@ -259,8 +253,9 @@ class LocationPreferencesFragment : PreferenceFragmentCompat() {
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
+        // Before super, which creates the preferences: the recent apps are read along with them
         database = LocationAppsDatabase(requireContext())
+        super.onCreate(savedInstanceState)
     }
 
     override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
@@ -335,18 +330,37 @@ class LocationPreferencesFragment : PreferenceFragmentCompat() {
         configureChangeListener(timelineUpload) { LocationSettings(requireContext()).mapsTimelineUpload = it }
 
         networkProviderCategory.isVisible = requireContext().hasNetworkLocationServiceBuiltIn()
-        wifiLearning.isVisible =
-            SDK_INT >= 17 && requireContext().getSystemService<LocationManager>()?.allProviders.orEmpty().contains(LocationManager.GPS_PROVIDER)
-        cellLearning.isVisible =
-            SDK_INT >= 17 && requireContext().getSystemService<LocationManager>()?.allProviders.orEmpty().contains(LocationManager.GPS_PROVIDER)
+        val hasGps = requireContext().getSystemService<LocationManager>()?.allProviders.orEmpty().contains(LocationManager.GPS_PROVIDER)
+        wifiLearning.isVisible = hasGps
+        cellLearning.isVisible = hasGps
+
+        // The recent apps before the list is first drawn: loaded after it, they replaced "None"
+        // while the list played the change, sliding everything below them up and back down.
+        val (apps, showAll) = loadApps(requireContext())
+        showApps(apps, showAll)
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        // In the app bar while the page is the one shown
+        requireActivity().addMenuProvider(menuProvider, viewLifecycleOwner, Lifecycle.State.RESUMED)
+    }
+
+    override fun onStart() {
+        super.onStart()
+        // Not in onResume: a page is only resumed once its enter animation is over, so the
+        // recent apps used to arrive after it had settled and push the rest of it down.
+        runCatching { updateContent() }.onFailure {
+            Log.w(TAG, "Failed to update location settings", it)
+            database.close()
+        }
     }
 
     override fun onResume() {
         super.onResume()
-        runCatching { updateContent() }.onFailure { database.close() }
         arguments?.let {
             if (it.containsKey(NavController.KEY_DEEP_LINK_INTENT)) {
-                val intent = it.getParcelable<Intent>(NavController.KEY_DEEP_LINK_INTENT)
+                val intent = BundleCompat.getParcelable(it, NavController.KEY_DEEP_LINK_INTENT, Intent::class.java)
                 when (intent?.getStringExtra(EXTRA_CONFIGURATION)) {
                     CONFIGURATION_FIELD_ONLINE_SOURCE -> openOnlineSourceSelector()
                 }
@@ -354,13 +368,13 @@ class LocationPreferencesFragment : PreferenceFragmentCompat() {
         }
     }
 
-    override fun onPause() {
-        super.onPause()
+    override fun onStop() {
+        super.onStop()
         database.close()
     }
 
     private fun updateContent() {
-        lifecycleScope.launchWhenResumed {
+        lifecycleScope.launch {
             val context = requireContext()
             wifiIchnaea.isChecked = LocationSettings(context).wifiIchnaea
             wifiMoving.isChecked = LocationSettings(context).wifiMoving
@@ -391,48 +405,57 @@ class LocationPreferencesFragment : PreferenceFragmentCompat() {
             mapEngine.entries = engineEntries.toTypedArray()
             mapEngine.entryValues = engineValues.toTypedArray()
             if (mapEngine.value !in engineValues) mapEngine.value = "mapbox"
-            val (apps, showAll) = withContext(Dispatchers.IO) {
-                val apps = database.listAppsByAccessTime()
-                val res = apps.map { app ->
-                    app to context.packageManager.getApplicationInfoIfExists(app.first)
-                }.mapNotNull { (app, info) ->
-                    if (info == null) null else app to info
-                }.take(3).mapIndexed { idx, (app, applicationInfo) ->
-                    val pref = AppIconPreference(context)
-                    pref.order = idx
-                    pref.applicationInfo = applicationInfo
-                    pref.onPreferenceClickListener = Preference.OnPreferenceClickListener {
-                        findNavController().navigate(requireContext(), R.id.openLocationAppDetails, bundleOf("package" to app.first))
-                        true
-                    }
-                    pref.key = "pref_location_app_" + app.first
-                    pref
-                }.let { it to (it.size < apps.size) }
-                database.close()
-                res
-            }
-            locationApps.removeAll()
-
-            val totalDisplayed = when {
-                apps.isEmpty() -> 1
-                showAll -> apps.size + 1
-                else -> apps.size
-            }
-
-            apps.forEachIndexed { index, pref ->
-                pref.layoutResource = chooseLayoutForPosition(index, totalDisplayed)
-                locationApps.addPreference(pref)
-            }
-
-            if (apps.isEmpty()) {
-                locationAppsNone.layoutResource = chooseLayoutForPosition(0, totalDisplayed)
-                locationApps.addPreference(locationAppsNone)
-            } else if (showAll) {
-                locationAppsAll.layoutResource = chooseLayoutForPosition(apps.size, totalDisplayed)
-                locationApps.addPreference(locationAppsAll)
-            }
-            locationAppsAll.isVisible = showAll
+            val (apps, showAll) = withContext(Dispatchers.IO) { loadApps(context) }
+            showApps(apps, showAll)
         }
+    }
+
+    /** The apps that asked for the location last, up to three, and whether there are more. */
+    private fun loadApps(context: Context): Pair<List<Pair<String, ApplicationInfo>>, Boolean> {
+        val apps = database.listAppsByAccessTime()
+        database.close()
+        val shown = apps.asSequence().mapNotNull { app ->
+            context.packageManager.getApplicationInfoIfExists(app.first)?.let { app.first to it }
+        }.take(3).toList()
+        return shown to (shown.size < apps.size)
+    }
+
+    private fun showApps(apps: List<Pair<String, ApplicationInfo>>, showAll: Boolean) {
+        // Rebuilt only when it changed: rebuilt the same, the list still faded its rows out and in
+        val shown = apps.map { it.first } to showAll
+        if (shown == shownApps) return
+        shownApps = shown
+        val context = requireContext()
+
+        locationApps.removeAll()
+
+        val totalDisplayed = when {
+            apps.isEmpty() -> 1
+            showAll -> apps.size + 1
+            else -> apps.size
+        }
+
+        apps.forEachIndexed { index, (packageName, applicationInfo) ->
+            val pref = AppIconPreference(context)
+            pref.order = index
+            pref.applicationInfo = applicationInfo
+            pref.onPreferenceClickListener = Preference.OnPreferenceClickListener {
+                findNavController().navigate(requireContext(), R.id.openLocationAppDetails, bundleOf("package" to packageName))
+                true
+            }
+            pref.key = "pref_location_app_$packageName"
+            pref.layoutResource = chooseLayoutForPosition(index, totalDisplayed)
+            locationApps.addPreference(pref)
+        }
+
+        if (apps.isEmpty()) {
+            locationAppsNone.layoutResource = chooseLayoutForPosition(0, totalDisplayed)
+            locationApps.addPreference(locationAppsNone)
+        } else if (showAll) {
+            locationAppsAll.layoutResource = chooseLayoutForPosition(apps.size, totalDisplayed)
+            locationApps.addPreference(locationAppsAll)
+        }
+        locationAppsAll.isVisible = showAll
     }
 
     private fun chooseLayoutForPosition(index: Int, total: Int): Int {

@@ -32,4 +32,14 @@
     <string name="about_root_libraries">Thư viện đi kèm</string>
     <!--Settings About-->
     <string name="about_morphe_description">Morphe là một dự án nguồn mở, được thiết kế để sửa đổi ứng dụng Android thông qua các bản vá</string>
+    <string name="about_morphe_links">Liên kết chính chủ</string>
+    <string name="about_morphe_donate">Ủng hộ</string>
+    <string name="about_morphe_website">Trang web</string>
+    <string name="about_morphe_translations">Dịch thuật</string>
+    <string name="about_morphe_supporters">Người ủng hộ</string>
+    <string name="about_morphe_contributors">Người đóng góp</string>
+    <string name="about_morphe_version">Phiên bản</string>
+    <string name="about_morphe_prerelease">Bản phát hành trước</string>
+    <string name="about_morphe_up_to_date">Đã cập nhật</string>
+    <string name="about_morphe_close">Đóng</string>
 </resources>

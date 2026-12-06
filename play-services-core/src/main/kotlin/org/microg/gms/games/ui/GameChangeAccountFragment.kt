@@ -6,6 +6,7 @@
 package org.microg.gms.games.ui
 
 import android.accounts.Account
+import android.annotation.SuppressLint
 import android.content.Context
 import android.os.Bundle
 import android.util.Log
@@ -16,7 +17,6 @@ import android.widget.Button
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
-import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.widget.AppCompatRadioButton
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
@@ -25,11 +25,14 @@ import androidx.recyclerview.widget.RecyclerView
 import com.google.android.gms.R
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.snackbar.Snackbar
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.launch
 import org.json.JSONObject
 import org.microg.gms.games.GAMES_PACKAGE_NAME
 import org.microg.gms.games.GamesConfigurationService
 import org.microg.gms.games.fetchAllSelfPlayers
 import org.microg.gms.games.toPlayer
+import org.microg.gms.ui.buildAlertDialog
 
 class GameChangeAccountFragment : Fragment() {
 
@@ -51,7 +54,7 @@ class GameChangeAccountFragment : Fragment() {
     private var playedGames: List<String> = emptyList()
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
-        return layoutInflater.inflate(R.layout.fragment_game_change_account, container, false);
+        return layoutInflater.inflate(R.layout.fragment_game_change_account, container, false)
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -60,11 +63,11 @@ class GameChangeAccountFragment : Fragment() {
         recyclerView = view.findViewById(R.id.recycler_view_games) ?: recyclerView
         changeDefaultBtn = view.findViewById(R.id.btn_change_default) ?: changeDefaultBtn
 
-        lifecycleScope.launchWhenCreated {
+        launchForView {
             allPlayers = fetchAllSelfPlayers(requireContext())
             if (allPlayers.isEmpty()) {
                 requireActivity().finish()
-                return@launchWhenCreated
+                return@launchForView
             }
             recyclerView.layoutManager = LinearLayoutManager(requireContext())
             changeDefaultBtn.setOnClickListener { showChangeCurrentConfirmationDialog() }
@@ -75,7 +78,7 @@ class GameChangeAccountFragment : Fragment() {
 
     override fun onResume() {
         super.onResume()
-        lifecycleScope.launchWhenResumed {
+        launchForView {
             loadPlayedGames()
         }
     }
@@ -91,7 +94,7 @@ class GameChangeAccountFragment : Fragment() {
             Pair(appName, appIcon)
         }.getOrNull()
 
-        val gameItems = playedGames.mapNotNull {
+        val gameItems = playedGames.mapNotNull { it ->
             val defaultAccount = GamesConfigurationService.getDefaultAccount(requireContext(), it)
             val gameInfo = getGameInfo(requireContext(), it)
             val playerName = allPlayers.find { it.first.name == defaultAccount?.name }?.second
@@ -109,14 +112,14 @@ class GameChangeAccountFragment : Fragment() {
     }
 
     private suspend fun initDefaultAccount() {
-        var defaultAccount = GamesConfigurationService.getDefaultAccount(requireContext(), GAMES_PACKAGE_NAME)
+        val defaultAccount = GamesConfigurationService.getDefaultAccount(requireContext(), GAMES_PACKAGE_NAME)
         currentPlayer = if (defaultAccount == null) {
             (allPlayers.find { it.first.name == currentPlayer?.first?.name } ?: allPlayers.first()).also {
                 GamesConfigurationService.setDefaultAccount(requireContext(), GAMES_PACKAGE_NAME, it.first)
             }
         } else {
             val player = GamesConfigurationService.getPlayer(requireContext(), defaultAccount)
-            JSONObject(player).toPlayer().displayName?.let { Pair(defaultAccount, it) }
+            player?.let { JSONObject(it).toPlayer().displayName }?.let { Pair(defaultAccount, it) }
         }
         defaultAccountText.text = String.format(
             requireContext().getString(R.string.games_change_default_account_description), "${currentPlayer?.first?.name} (${currentPlayer?.second})"
@@ -124,13 +127,14 @@ class GameChangeAccountFragment : Fragment() {
         defaultAccountText.visibility = View.VISIBLE
     }
 
+    @SuppressLint("InflateParams")
     private fun showChangeCurrentConfirmationDialog(gameItem: GameItem? = null) {
         val dialogView = LayoutInflater.from(requireContext()).inflate(R.layout.dialog_game_account_change_confirmation, null)
 
         val dialog = BottomSheetDialog(requireContext())
         dialog.setContentView(dialogView)
         dialog.setOnDismissListener {
-            lifecycleScope.launchWhenStarted { loadPlayedGames() }
+            launchForView { loadPlayedGames() }
         }
         dialog.show()
 
@@ -148,11 +152,12 @@ class GameChangeAccountFragment : Fragment() {
             dialogTitle.text = requireContext().getString(R.string.games_change_per_game_dialog_title)
             dialogSecondTitle.text = requireContext().getString(R.string.games_change_per_game_dialog_description)
 
-            allPlayers.filter { gameItem.defaultAccount == null || gameItem.defaultAccount.contains(it.first.name) == false }.forEach {
+            allPlayers.filter { gameItem.defaultAccount == null || !gameItem.defaultAccount.contains(it.first.name) }.forEach { it ->
                 buildRadioItem(
+                    radioChooseContainer,
                     String.format(requireContext().getString(R.string.games_change_per_game_dialog_option_use_player), "${it.first.name} (${it.second})"),
                 ) {
-                    lifecycleScope.launchWhenStarted {
+                    launchForView {
                         GamesConfigurationService.setDefaultAccount(requireContext(), gameItem.gamePackageName, it.first)
                         dialog.dismiss()
                         Snackbar.make(
@@ -166,9 +171,10 @@ class GameChangeAccountFragment : Fragment() {
 
             if (gameItem.defaultAccount != null) {
                 buildRadioItem(
+                    radioChooseContainer,
                     requireContext().getString(R.string.games_change_per_game_dialog_option_sign_out),
                 ) {
-                    lifecycleScope.launchWhenStarted {
+                    launchForView {
                         GamesConfigurationService.setDefaultAccount(requireContext(), gameItem.gamePackageName, null)
                         dialog.dismiss()
                         Snackbar.make(
@@ -184,6 +190,7 @@ class GameChangeAccountFragment : Fragment() {
                 requireContext().getString(R.string.games_change_default_account_for_all_games_dialog_description), "${currentPlayer?.first?.name} (${currentPlayer?.second})"
             )
             buildRadioItem(
+                radioChooseContainer,
                 requireContext().getString(R.string.games_change_default_account_for_all_games_dialog_option_only_for_new_games_title),
                 requireContext().getString(R.string.games_change_default_account_for_all_games_dialog_option_only_for_new_games_description)
             ) {
@@ -191,6 +198,7 @@ class GameChangeAccountFragment : Fragment() {
                 chooseAccountDialog(false)
             }.also { radioChooseContainer.addView(it) }
             buildRadioItem(
+                radioChooseContainer,
                 requireContext().getString(R.string.games_change_default_account_for_all_games_dialog_option_for_all_games_title),
                 requireContext().getString(R.string.games_change_default_account_for_all_games_dialog_option_for_all_games_description)
             ) {
@@ -198,10 +206,11 @@ class GameChangeAccountFragment : Fragment() {
                 chooseAccountDialog(true)
             }.also { radioChooseContainer.addView(it) }
             buildRadioItem(
+                radioChooseContainer,
                 requireContext().getString(R.string.games_change_default_account_for_all_games_dialog_option_sign_out_of_all_games_title),
                 requireContext().getString(R.string.games_change_default_account_for_all_games_dialog_option_sign_out_of_all_games_description)
             ) {
-                lifecycleScope.launchWhenStarted {
+                launchForView {
                     playedGames.forEach { GamesConfigurationService.setDefaultAccount(requireContext(), it, null) }
                     dialog.dismiss()
                     Snackbar.make(
@@ -217,10 +226,10 @@ class GameChangeAccountFragment : Fragment() {
     }
 
     private fun chooseAccountDialog(changeAllGames: Boolean) {
-        AlertDialog.Builder(requireContext()).setTitle(requireContext().getString(R.string.credentials_assisted_choose_account_label)).setItems(allPlayers.map {
+        requireContext().buildAlertDialog().setTitle(requireContext().getString(R.string.credentials_assisted_choose_account_label)).setItems(allPlayers.map {
             "${it.first.name} (${it.second})"
         }.toTypedArray()) { _, which ->
-            lifecycleScope.launchWhenStarted {
+            launchForView {
                 currentPlayer = allPlayers[which]
                 GamesConfigurationService.setDefaultAccount(requireContext(), GAMES_PACKAGE_NAME, currentPlayer?.first)
                 val tips = if (changeAllGames) {
@@ -236,8 +245,8 @@ class GameChangeAccountFragment : Fragment() {
         }.setNegativeButton(requireContext().getString(R.string.games_delete_snapshot_dialog_cancel), null).show()
     }
 
-    private fun buildRadioItem(btnTitle: String, btnDescription: String? = null, onItemClick: () -> Unit): View {
-        val radioRoot = LayoutInflater.from(requireContext()).inflate(R.layout.item_game_account_radio_root, null)
+    private fun buildRadioItem(parent: ViewGroup, btnTitle: String, btnDescription: String? = null, onItemClick: () -> Unit): View {
+        val radioRoot = LayoutInflater.from(requireContext()).inflate(R.layout.item_game_account_radio_root, parent, false)
         radioRoot.findViewById<AppCompatRadioButton>(R.id.game_radio_button_title).text = btnTitle
         radioRoot.findViewById<TextView>(R.id.game_radio_button_tips).apply {
             visibility = if (btnDescription.isNullOrEmpty()) View.GONE else View.VISIBLE
@@ -245,5 +254,11 @@ class GameChangeAccountFragment : Fragment() {
         }
         radioRoot.setOnClickListener { onItemClick() }
         return radioRoot
+    }
+
+    /** Runs [block] while the page has its view, which it updates, and stops it with the view. */
+    private fun launchForView(block: suspend CoroutineScope.() -> Unit) {
+        if (view == null) return
+        viewLifecycleOwner.lifecycleScope.launch(block = block)
     }
 }

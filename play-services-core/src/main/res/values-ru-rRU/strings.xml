@@ -5,24 +5,24 @@
   -->
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="dialog_title_remove_account">Удалить аккаунт</string>
-    <string name="dialog_message_remove_account">"Вы действительно хотите удалить эту учетную запись?
+    <string name="dialog_message_remove_account">"Вы действительно хотите удалить этот аккаунт?
 
-Некоторые службы и функции станут недоступными
+Некоторые сервисы и функции станут недоступны
 
 Ваши данные не будут утеряны"</string>
     <string name="dialog_confirm_button">Удалить</string>
     <string name="dialog_cancel_button">Отмена</string>
-    <string name="snackbar_remove_account">Аккаунт %s удален</string>
+    <string name="snackbar_remove_account">Аккаунт %s удалён</string>
     <string name="snackbar_undo_button">Отменить</string>
     <string name="gms_settings_name">Настройки MicroG</string>
     <string name="gms_settings_summary">Настройка служб MicroG.</string>
     <string name="just_a_sec">Секундочку…</string>
     <string name="ask_permission_tos">Продолжая, вы разрешаете этому приложению и Google использовать вашу информацию в соответствии с их условиями предоставления услуг и политикой конфиденциальности.</string>
-    <string name="ask_scope_permission_title"><xliff:g example="F-Droid">%1$s</xliff:g> хочет получить доступ к:</string>
+    <string name="ask_scope_permission_title"><xliff:g example="F-Droid">%1$s</xliff:g> запрашивает разрешение:</string>
     <string name="ask_service_permission_title"><xliff:g example="F-Droid">%1$s</xliff:g> хочет использовать:</string>
-    <string name="account_manager_title">Диспетчер учетных записей Google</string>
+    <string name="account_manager_title">Диспетчер аккаунтов Google</string>
     <string name="sorry">Извините…</string>
-    <string name="auth_before_connect">Подключите учетную запись Google к microG.\n\nДавайте подключим учетную запись Google. Используйте кнопку <b>Войти</b> или кнопку <b>Huawei</b>, если у вас устройство этого производителя. Нажав одну из кнопок, вы будете перенаправлены на страницу входа в вашу учетную запись.</string>
+    <string name="auth_before_connect">Подключите аккаунт Google к microG.\n\nЧтобы подключить аккаунт Google, нажмите кнопку <b>Войти</b> или кнопку <b>Huawei</b>, если у вас устройство этого производителя. После нажатия одной из кнопок вы перейдёте на страницу входа в свой аккаунт.</string>
     <string name="auth_sign_in">Войти</string>
     <string name="auth_connecting">"Ваше устройство устанавливает соединение с серверами Google для входа в систему.
 
@@ -33,50 +33,50 @@
     <string name="auth_general_error_desc">"При обмене данными с серверами Google возникла проблема.
 
 Повторите попытку позже."</string>
-    <string name="auth_finalize">"Ваше устройство связывается с Google для сохранения информации в вашей учетной записи.
+    <string name="auth_finalize">"Ваше устройство связывается с Google для сохранения информации в вашем аккаунте.
 
 Это может занять пару минут."</string>
     <string name="allow">Разрешить</string>
-    <string name="deny">Отказаться</string>
+    <string name="deny">Отклонить</string>
     <string name="auth_notification_title">Требуется авторизация</string>
-    <string name="auth_notification_content"><xliff:g example="F-Droid">%1$s</xliff:g> требует вашего разрешения на доступ к вашей учетной записи Google.</string>
+    <string name="auth_notification_content"><xliff:g example="F-Droid">%1$s</xliff:g> требует вашего разрешения на доступ к вашему аккаунту Google.</string>
     <string name="auth_package_override_request_title">Разрешить <b><xliff:g example="F-Droid">%1$s</xliff:g></b> привилегированный доступ к <xliff:g example="account@example.com">%2$s</xliff:g>?</string>
     <string name="auth_package_override_request_message"><b><xliff:g example="F-Droid">%1$s</xliff:g></b> хочет получить доступ к вашему аккаунту, как будто это <b><xliff:g example="F-Droid">%2$s</xliff:g> от <xliff:g example="F-Droid Inc.">%3$s</xliff:g></b>. Это может предоставить ему привилегированный доступ к вашему аккаунту.</string>
-    <string name="auth_action_notification_channel_name">Оповещения учетной записи Google</string>
-    <string name="auth_action_notification_channel_description">Уведомляет, когда одна из ваших учетных записей Google требует дополнительной настройки перед использованием или когда учетная запись несовместима с microG.</string>
-    <string name="auth_action_notification_title">Требуется действие с учетной записью</string>
-    <string name="auth_action_notification_content">Ваша учетная запись Google требует дополнительной настройки.</string>
-    <string name="auth_action_reauth_notification_title">Требуется действие с учетной записью</string>
-    <string name="auth_action_activity_header">Завершите настройку вашей учетной записи Google</string>
-    <string name="auth_action_activity_explanation">Выполните следующие шаги, чтобы использовать вашу учетную запись Google %s на этом устройстве.</string>
+    <string name="auth_action_notification_channel_name">Оповещения аккаунта Google</string>
+    <string name="auth_action_notification_channel_description">Уведомляет, когда один из ваших аккаунтов Google требует дополнительной настройки перед использованием или когда аккаунт несовместим с microG.</string>
+    <string name="auth_action_notification_title">Требуется действие с аккаунтом</string>
+    <string name="auth_action_notification_content">Ваш аккаунт Google требует дополнительной настройки.</string>
+    <string name="auth_action_reauth_notification_title">Требуется действие с аккаунтом</string>
+    <string name="auth_action_activity_header">Завершите настройку аккаунта Google</string>
+    <string name="auth_action_activity_explanation">Выполните следующие шаги, чтобы использовать свой аккаунт Google %s на этом устройстве.</string>
     <string name="auth_action_step_enable_checkin">Включить регистрацию устройства</string>
-    <string name="auth_action_step_enable_checkin_description">"Ваше устройство должно зарегистрироваться в Google хотя бы один раз.
+    <string name="auth_action_step_enable_checkin_description">"Ваше устройство должно хотя бы один раз зарегистрироваться в Google.
 
-Вы можете отключить регистрацию устройства в Google после завершения настройки учетной записи.  "</string>
+После завершения настройки аккаунта регистрацию устройства в Google можно отключить."</string>
     <string name="auth_action_step_enable_gcm">Включить облачные сообщения</string>
-    <string name="auth_action_step_enable_gcm_description">Вы можете отключить облачные сообщения после завершения настройки учетной записи.</string>
+    <string name="auth_action_step_enable_gcm_description">Облачные сообщения можно отключить после завершения настройки аккаунта.</string>
     <string name="auth_action_step_allow_microg_gcm">Разрешить облачные сообщения для microG</string>
     <string name="auth_action_step_allow_microg_gcm_description">Согласно вашим предпочтениям, microG требуется ваше разрешение для регистрации в облачных сообщениях.</string>
-    <string name="auth_action_step_enable_lockscreen">Настройте надежную блокировку экрана</string>
-    <string name="auth_action_step_enable_lockscreen_description">"Вашей учетной записью Google управляет ваше рабочее место или учебное заведение. Ваш администратор решил, что устройства должны иметь надежную блокировку экрана для доступа к данным учетной записи.
+    <string name="auth_action_step_enable_lockscreen">Настроить защищённую блокировку экрана</string>
+    <string name="auth_action_step_enable_lockscreen_description">"Вашим аккаунтом Google управляет ваша организация или учебное заведение. Администратор требует, чтобы для доступа к данным аккаунта на устройстве была настроена защищённая блокировка экрана.
 
-Пожалуйста, установите пароль, PIN-код или графический ключ."</string>
+Установите пароль, PIN-код или графический ключ."</string>
     <string name="auth_action_step_perform_content_description">Нажмите, чтобы выполнить шаг</string>
     <string name="auth_action_step_completed_content_description">Шаг выполнен</string>
     <string name="auth_action_activity_finish">Готово</string>
     <string name="signin_picker_title">Выберите аккаунт</string>
-    <string name="signin_picker_subtitle">чтобы продолжить с <xliff:g example="F-Droid">%1$s</xliff:g></string>
+    <string name="signin_picker_subtitle">чтобы перейти в приложение <xliff:g example="F-Droid">%1$s</xliff:g></string>
     <string name="signin_picker_add_account_label">Добавить другой аккаунт</string>
     <string name="signin_confirm_title">Разрешить вход в <xliff:g example="F-Droid">%1$s</xliff:g></string>
     <string name="signin_confirm_button_text">Разрешить и поделиться</string>
-    <string name="signin_subtext_sharing">Чтобы продолжить, microG передаст имя, адрес электронной почты и фото профиля вашей учетной записи Google в <xliff:g example="F-Droid">%1$s</xliff:g>.</string>
-    <string name="perm_status_broadcast_label">Прослушивать внутренние статусы</string>
+    <string name="signin_subtext_sharing">Чтобы продолжить, microG передаст приложению <xliff:g example="F-Droid">%1$s</xliff:g> имя, адрес электронной почты и фото профиля вашего аккаунта Google.</string>
+    <string name="perm_status_broadcast_label">Получать внутренние сообщения о состоянии</string>
     <string name="perm_gsf_read_gservices_label">Читать конфигурацию сервисов Google</string>
     <string name="perm_c2dm_receive_label">Получать сообщения C2DM</string>
     <string name="perm_c2dm_send_label">Отправлять сообщения C2DM другим приложениям</string>
     <string name="perm_gtalk_svc_label">Обмениваться сообщениями и получать уведомления о синхронизации с серверов Google</string>
     <string name="perm_extended_access_label">Расширенный доступ к сервисам Google</string>
-    <string name="perm_provision_label">предоставление сервисов microG</string>
+    <string name="perm_provision_label">настройка сервисов microG</string>
     <string name="perm_provision_description">Разрешает приложению настраивать сервисы microG без вмешательства пользователя</string>
     <string name="perm_car_speed_label">Скорость автомобиля</string>
     <string name="perm_car_speed_description">"Доступ к скорости вашего автомобиля"</string>
@@ -106,95 +106,124 @@
     <!-- Self check -->
     <string name="self_check_cat_fake_sig">Поддержка подделки подписи</string>
     <string name="self_check_cat_gms_packages">Установленные пакеты</string>
-    <string name="self_check_cat_system">Системная</string>
+    <string name="self_check_cat_system">Система</string>
     <string name="self_check_name_system_spoofs">Система подменяет подпись: </string>
     <string name="self_check_resolution_system_spoofs">Пожалуйста, ознакомьтесь с документацией о том, какие шаги могут потребоваться.</string>
     <string name="self_check_pkg_gms">Сервисы microG</string>
-    <string name="self_check_pkg_vending">Компаньон microG / Play Store</string>
-    <string name="self_check_pkg_gsf">Каркас сервисов microG</string>
+    <string name="self_check_pkg_vending">microG Companion / Play Store</string>
+    <string name="self_check_pkg_gsf">microG Services Framework</string>
     <string name="self_check_name_app_installed">Установлено <xliff:g example="F-Droid">%1$s</xliff:g>: </string>
     <string name="self_check_resolution_app_installed">Установите приложение <xliff:g example="F-Droid">%1$s</xliff:g> или совместимое. Пожалуйста, ознакомьтесь с документацией о том, какие приложения совместимы.</string>
     <string name="self_check_name_correct_sig">У <xliff:g example="F-Droid">%1$s</xliff:g> правильная подпись: </string>
     <string name="self_check_resolution_correct_sig">Либо установленное <xliff:g example="F-Droid">%1$s</xliff:g> несовместимо, либо для него не активна подмена подписи. Пожалуйста, ознакомьтесь с документацией о том, какие приложения и прошивки совместимы.</string>
-    <string name="self_check_name_battery_optimizations">Оптимизация батареи игнорируется:</string>
+    <string name="self_check_name_battery_optimizations">Оптимизация батареи отключена:</string>
     <string name="self_check_resolution_battery_optimizations">Нажмите здесь, чтобы отключить оптимизацию батареи. Если этого не сделать, приложения могут работать некорректно.</string>
     <!-- Settings strings -->
-    <string name="prefcat_about">Об интеграции</string>
-    <string name="prefcat_details">Детали</string>
+    <string name="prefcat_about">О приложении</string>
+    <string name="prefcat_details">Подробности</string>
     <string name="cond_gcm_bat_title">Оптимизация батареи включена</string>
-    <string name="cond_gcm_bat_summary">Вы включили облачные сообщения, но для microG Services активна оптимизация батареи. Чтобы push-уведомления приходили, вам следует игнорировать оптимизацию батареи.</string>
-    <string name="cond_gcm_bat_action">Игнорировать оптимизацию</string>
+    <string name="cond_gcm_bat_summary">Вы включили облачные сообщения, но для сервисов microG действует оптимизация батареи. Чтобы push-уведомления приходили, отключите оптимизацию батареи.</string>
+    <string name="cond_gcm_bat_action">Отключить оптимизацию</string>
     <string name="cond_perm_title">Отсутствует разрешение</string>
-    <string name="prefs_account">Настройки учетной записи</string>
+    <string name="prefs_account">Настройки аккаунта</string>
     <string name="prefs_account_privacy">Личная информация и конфиденциальность</string>
     <string name="prefs_account_security">Вход и безопасность</string>
-    <string name="pref_auth_trust_google_title">Доверять Google разрешениям приложений</string>
-    <string name="pref_auth_trust_google_summary">Когда отключено, пользователя спрашивают перед отправкой запроса авторизации приложения в Google. Некоторые приложения не смогут использовать учетную запись Google, если эта функция отключена.</string>
+    <string name="pref_auth_trust_google_title">Доверять Google выдачу разрешений приложениям</string>
+    <string name="pref_auth_trust_google_summary">Если отключено, перед отправкой в Google запроса авторизации приложения будет запрашиваться ваше подтверждение. Некоторые приложения не смогут использовать аккаунт Google, если эта функция отключена.</string>
     <string name="pref_auth_visible_title">Разрешить приложениям находить аккаунты</string>
-    <string name="pref_auth_visible_summary">Когда включено, все приложения на этом устройстве смогут видеть адрес электронной почты ваших учетных записей Google без предварительной авторизации.</string>
+    <string name="pref_auth_visible_summary">Если включено, все приложения на этом устройстве смогут видеть адреса электронной почты ваших аккаунтов Google без предварительной авторизации.</string>
     <string name="pref_auth_include_android_id_title">Авторизоваться с регистрацией устройства</string>
-    <string name="pref_auth_include_android_id_summary">Когда отключено, запросы аутентификации не будут связаны с регистрацией устройства, что может позволить неавторизованным устройствам входить в систему, но это может иметь непредвиденные последствия.</string>
-    <string name="pref_auth_strip_device_name_title">Удалить имя устройства для авторизации</string>
-    <string name="pref_auth_strip_device_name_summary">Когда включено, запросы аутентификации не будут включать имя устройства, что может позволить неавторизованным устройствам входить в систему, но это может иметь непредвиденные последствия.</string>
+    <string name="pref_auth_include_android_id_summary">Если отключено, запросы авторизации не будут связываться с регистрацией устройства. Это может позволить войти неавторизованным устройствам и привести к непредвиденным последствиям.</string>
+    <string name="pref_auth_strip_device_name_title">Удалять имя устройства при авторизации</string>
+    <string name="pref_auth_strip_device_name_summary">Если включено, запросы авторизации не будут содержать имя устройства. Это может позволить войти неавторизованным устройствам и привести к непредвиденным последствиям.</string>
     <string name="pref_auth_two_step_verification_title">Получать запросы двухэтапной проверки</string>
-    <string name="pref_auth_two_step_verification_summary">Когда включено, устройство может получать запросы двухэтапной проверки от Google (требуются облачные сообщения).</string>
-    <string name="pref_auth_allow_find_devices_title">Разрешить ответ на Google Device Finder</string>
-    <string name="pref_auth_allow_find_devices_summary">Когда включено, устройство может отвечать на уведомления «Найти устройство» от Google (требуются облачные сообщения).</string>
-    <string name="pref_checkin_enable_summary">Регистрирует ваше устройство в сервисах Google и создает уникальный идентификатор устройства. microG удаляет идентифицирующие биты, кроме имени вашей учетной записи Google, из данных регистрации.</string>
+    <string name="pref_auth_two_step_verification_summary">Если включено, устройство может получать запросы двухэтапной проверки от Google (требуются облачные сообщения).</string>
+    <string name="pref_auth_allow_find_devices_title">Разрешить отвечать на запросы \"Найти устройство\"</string>
+    <string name="pref_auth_allow_find_devices_summary">Если включено, устройство может отвечать на уведомления сервиса Google \"Найти устройство\" (требуются облачные сообщения).</string>
+    <string name="pref_checkin_enable_summary">Регистрирует ваше устройство в сервисах Google и создаёт уникальный идентификатор устройства. microG удаляет из регистрационных данных всю идентифицирующую информацию, кроме имени вашего аккаунта Google.</string>
     <string name="pref_device_registration_android_id">Идентификатор Android</string>
     <string name="checkin_not_registered">Не зарегистрировано</string>
     <string name="checkin_last_registration">Последняя регистрация: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>
-    <string name="checkin_enable_switch">Включить регистрацию устройства</string>
+    <string name="checkin_enable_switch">Регистрировать устройство</string>
     <string name="pref_info_status">Статус</string>
-    <string name="pref_accounts_title">Учетные записи</string>
-    <string name="pref_game_accounts_title">Игровые учетные записи Google</string>
-    <string name="pref_accounts_summary">Добавить и управлять аккаунтами Google</string>
+    <string name="pref_accounts_title">Аккаунты</string>
+    <string name="pref_game_accounts_title">Игровые аккаунты Google</string>
+    <string name="pref_accounts_summary">Добавление аккаунтов Google и управление ими</string>
     <string name="prefcat_accounts_settings_title">Настройки</string>
-    <string name="prefcat_accounts_login_accounts_title">Авторизовано</string>
-    <string name="prefcat_accounts_options_title">Настройки</string>
+    <string name="prefcat_accounts_login_accounts_title">Выполнен вход</string>
+    <string name="prefcat_accounts_options_title">Параметры</string>
     <string name="pref_accounts_manage_accounts_title">Управление аккаунтами</string>
-    <string name="pref_accounts_manage_accounts_summary">Открыть менеджер аккаунтов устройства</string>
+    <string name="pref_accounts_manage_accounts_summary">Открыть диспетчер аккаунтов устройства</string>
     <string name="prefcat_accounts_backup_title">Резервное копирование аккаунта</string>
-    <string name="pref_accounts_backup_title">Резервное копирование аккаунтов</string>
-    <string name="pref_accounts_backup_summary">Экспорт Google-аккаунтов в файл</string>
+    <string name="pref_accounts_backup_title">Создать резервную копию аккаунтов</string>
+    <string name="pref_accounts_backup_summary">Экспорт аккаунтов Google в файл</string>
     <string name="pref_accounts_restore_title">Восстановить аккаунты</string>
-    <string name="pref_accounts_restore_summary">Импорт Google-аккаунтов из файла</string>
+    <string name="pref_accounts_restore_summary">Импорт аккаунтов Google из файла</string>
     <string name="pref_accounts_backup_warning_title">Создать резервную копию аккаунтов?</string>
-    <string name="pref_accounts_backup_warning_message">Этот файл содержит данные ваших учетных записей и токены входа (SID/LSID). Любой, кто получит к нему доступ, сможет войти в ваши аккаунты, поэтому храните его в надежном месте и никогда никому не передавайте.</string>
-    <string name="button_backup_accounts">Резервное копирование</string>
-    <string name="snackbar_accounts_backed_up">Аккаунты успешно сохранены в резервную копию</string>
+    <string name="pref_accounts_backup_warning_message">Аккаунты и токены входа (SID/LSID) будут записаны в файл. Любой, кто получит этот файл, сможет получить доступ к вашим аккаунтам, поэтому храните его в надёжном месте и никому не передавайте.</string>
+    <string name="button_backup_accounts">Создать копию</string>
+    <string name="snackbar_accounts_backed_up">Резервная копия аккаунтов создана</string>
     <string name="snackbar_accounts_restored">Восстановлено аккаунтов: %1$d</string>
     <string name="snackbar_accounts_export_failed">Не удалось создать резервную копию</string>
     <string name="snackbar_accounts_import_failed">Ошибка восстановления</string>
-    <string name="prefcat_youtube_activity">Журнал YouTube</string>
-    <string name="pref_manage_all_history">Управлять всеми историями</string>
+    <string name="prefcat_youtube_activity">Действия на YouTube</string>
+    <string name="pref_manage_all_history">Управление всей историей</string>
     <string name="pref_data_in_youtube">Ваши данные в YouTube</string>
     <string name="pref_accounts_login_accounts_summary">Аккаунты сохранены и хранятся только на этом устройстве. Нажмите на аккаунт, чтобы удалить его с этого устройства навсегда</string>
     <string name="pref_privacy_title">Конфиденциальность</string>
     <string name="pref_privacy_summary">Настройки конфиденциальности для авторизации и приложений</string>
-    <string name="auth_add_account">Добавить учетную запись</string>
+    <string name="auth_add_account">Добавить аккаунт</string>
     <string name="prefcat_applications">Приложения</string>
     <string name="prefcat_authentication">Авторизация</string>
-    <string name="pref_add_account_summary">Добавить учетную запись Google</string>
-    <string name="pref_gcm_enable_mcs_summary">Облачные сообщения — это провайдер push-уведомлений, используемый многими сторонними приложениями. Чтобы использовать его, вы должны включить регистрацию устройства.</string>
-    <string name="pref_gcm_confirm_new_apps_title">Подтвердить новые приложения</string>
+    <string name="pref_add_account_summary">Добавить аккаунт Google</string>
+    <string name="pref_gcm_enable_mcs_summary">Облачные сообщения - это служба push-уведомлений, которую используют многие сторонние приложения. Чтобы пользоваться ею, необходимо включить регистрацию устройства.</string>
+    <string name="pref_gcm_confirm_new_apps_title">Подтверждать новые приложения</string>
     <string name="pref_gcm_confirm_new_apps_summary">Спрашивать разрешение на регистрацию нового приложения для получения push-уведомлений</string>
-    <string name="pref_about_title">О проекте MicroG</string>
+    <string name="pref_about_title">О MicroG RE</string>
     <string name="pref_hide_launcher_icon">Скрыть значок в лаунчере</string>
     <string name="hide_launcher_icon_dialog_message">Если включено, MicroG будет скрыт из лаунчера. MicroG можно открыть через информацию о приложении в системном списке приложений вашего устройства.</string>
+    <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
+    <string name="hide_launcher_icon_switch_title">Переключиться на сборку без значка?</string>
+    <string name="hide_launcher_icon_switch_message">Эта сборка не может скрыть свой значок. Чтобы скрыть его, MicroG RE скачает сборку без значка с GitHub и установит её поверх текущей. Ваши аккаунты и настройки будут сохранены.\n\nПосле этого открывайте MicroG RE через страницу \"О приложении\" в настройках устройства.</string>
+    <string name="hide_launcher_icon_switch_action">Скачать и установить</string>
     <string name="hide_launcher_icon_updating_title">Пожалуйста, подождите, пока приложение обновляется</string>
     <string name="pref_language_title">Язык</string>
-    <string name="pref_language_system_default">По умолчанию системы</string>
+    <string name="pref_language_system_default">Как в системе</string>
     <string name="pref_github_summary">Репозиторий кода</string>
-    <string name="pref_update_title">Проверить наличие обновлений</string>
-    <string name="pref_update_summary">Проверьте GitHub на наличие более новой версии.</string>
-    <string name="update_include_prerelease">Включать сборки для разработчиков</string>
-    <string name="update_available_title">Доступное обновление</string>
-    <string name="update_available_prerelease_title">Доступно обновление (предварительная версия)</string>
+    <string name="pref_update_title">Проверить обновления</string>
+    <string name="pref_update_summary">Проверить наличие новой версии на GitHub.</string>
+    <string name="pref_app_settings_title">Настройки приложения</string>
+    <string name="pref_app_settings_summary">Язык, внешний вид, значок в лаунчере и обновления</string>
+    <string name="prefcat_app_settings_general">Общие</string>
+    <string name="prefcat_app_settings_updates">Обновления</string>
+    <string name="pref_pure_black_title">Чисто чёрный</string>
+    <string name="pref_pure_black_summary">Использовать по-настоящему чёрный фон в тёмной теме</string>
+    <!-- Contributors and supporters sheets (opened from About), as in Morphe Manager -->
+    <string name="people_all_time">За все время</string>
+    <string name="people_6_months">6 месяцев</string>
+    <string name="people_3_months">3 месяца</string>
+    <string name="people_period">Период</string>
+    <string name="people_supporters_description">Спонсоры на Open Collective</string>
+    <string name="people_become_supporter">Стать спонсором</string>
+    <string name="people_more">И ещё %s</string>
+    <string name="people_unavailable">Не удалось загрузить список</string>
+    <string name="people_prior_development">Предыдущая разработка</string>
+    <string name="update_include_prerelease">Включать dev-сборки</string>
+    <string name="update_available_title">Доступно обновление</string>
+    <string name="update_available_prerelease_title">Доступно обновление (предрелиз)</string>
     <string name="update_available_message">Доступна новая версия v%1$s. У вас установлена версия v%2$s. Скачать и установить обновление?</string>
-    <string name="update_now">Обновление</string>
+    <string name="update_now">Обновить</string>
     <string name="update_whats_new">Что нового</string>
     <string name="update_ignore">Игнорировать</string>
+    <string name="update_later">Позже</string>
+    <string name="update_prerelease_badge">Предрелиз</string>
+    <string name="update_installed_label">Установлено</string>
+    <string name="update_new_label">Новое</string>
+    <string name="update_download_size">Размер загрузки: %s</string>
+    <string name="update_download_connecting">Подключение…</string>
+    <string name="update_download_progress">%1$s из %2$s</string>
+    <string name="update_download_speed">%s/с</string>
+    <string name="update_download_speed_eta">%1$s/с · %2$s</string>
     <string name="update_downloading_title">Загрузка обновления…</string>
     <string name="update_download_failed">Ошибка загрузки. Проверьте подключение и попробуйте снова.</string>
     <string name="update_signature_mismatch">Приложение не может быть обновлено, так как подписи отличаются.</string>
@@ -202,33 +231,34 @@
     <string name="update_permission_required_title">Требуется разрешение</string>
     <string name="update_permission_required_message">Для установки обновлений разрешите MicroG установку неизвестных приложений в системных настройках.</string>
     <string name="update_open_settings">Настройки</string>
-    <string name="update_check_failed">Не удалось проверить наличие обновлений. Проверь интернет соединение и попробуй снова.</string>
+    <string name="update_check_failed">Не удалось проверить наличие обновлений. Проверьте подключение к интернету и попробуйте снова.</string>
     <string name="update_up_to_date_title">Установлена последняя версия</string>
-    <string name="update_up_to_date_message">MicroG-RE v%s — последняя версия.</string>
-    <string name="update_notification_title">Доступное обновление</string>
+    <string name="update_up_to_date_message">MicroG RE v%s - последняя версия.</string>
+    <string name="about_update_available">Доступно обновление: %s</string>
+    <string name="update_notification_title">Доступно обновление</string>
     <string name="update_notification_text">Доступна новая версия v%s, нажмите для обновления</string>
     <string name="update_notification_channel">Обновления</string>
     <string name="update_notification_permission_title">Уведомления</string>
-    <string name="update_notification_permission_message">Чтобы вы знали о доступных обновлениях, MicroG-RE необходимо разрешение на отправку уведомлений. Пожалуйста, разрешите уведомления, чтобы оповещения об обновлениях могли доходить до вас.</string>
+    <string name="update_notification_permission_message">Чтобы уведомлять вас о выходе новых обновлений, MicroG RE требуется разрешение на отправку уведомлений. Пожалуйста, разрешите уведомления, чтобы получать оповещения об обновлениях.</string>
     <string name="update_notification_permission_allow">Разрешить</string>
     <string name="update_notification_permission_not_now">Не сейчас</string>
     <string name="update_notification_permission_open_settings">Открыть настройки</string>
     <string name="gcm_unregister_app">Отменить регистрацию</string>
-    <string name="gcm_no_message_yet">Сообщений не получено</string>
+    <string name="gcm_no_message_yet">Сообщений пока не получено</string>
     <string name="gcm_last_message_at">Последнее сообщение: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>
-    <string name="gcm_registered">Зарегистрирован</string>
-    <string name="gcm_registered_since">Зарегистрирован с: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>
+    <string name="gcm_registered">Зарегистрировано</string>
+    <string name="gcm_registered_since">Дата регистрации: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>
     <string name="gcm_unregister_confirm_title">Отменить регистрацию <xliff:g example="F-Droid">%1$s</xliff:g>?</string>
     <string name="gcm_unregister_confirm_message">Некоторые приложения не регистрируются автоматически повторно и/или не предоставляют возможности сделать это вручную. Эти приложения могут работать некорректно после отмены регистрации.\nПродолжить?</string>
-    <string name="gcm_unregister_after_deny_message">Вы запретили приложению, которое уже зарегистрировано, регистрироваться для push-уведомлений.\nХотите отменить его регистрацию сейчас, чтобы оно не получало push-сообщения в будущем?</string>
+    <string name="gcm_unregister_after_deny_message">Вы запретили регистрацию для push-уведомлений приложению, которое уже зарегистрировано.\nОтменить его регистрацию сейчас, чтобы в дальнейшем оно не получало push-сообщения?</string>
     <string name="gcm_messages_counter">Сообщения: <xliff:g example="123">%1$d</xliff:g> (<xliff:g example="12345">%2$d</xliff:g> байт)</string>
-    <string name="gcm_network_state_disconnected">Отключено</string>
-    <string name="gcm_network_state_connected">Подключен с <xliff:g example="2 hours ago">%1$s</xliff:g></string>
+    <string name="gcm_network_state_disconnected">Нет подключения</string>
+    <string name="gcm_network_state_connected">Подключено с <xliff:g example="2 hours ago">%1$s</xliff:g></string>
     <string name="gcm_enable_switch">Получать push-уведомления</string>
-    <string name="gcm_allow_app_popup">Разрешить <xliff:g example="F-Droid">%1$s</xliff:g> регистрироваться для push-уведомлений?</string>
+    <string name="gcm_allow_app_popup">Разрешить <xliff:g example="F-Droid">%1$s</xliff:g> зарегистрироваться для получения push-уведомлений?</string>
     <string name="pref_push_app_allow_register_title">Разрешить регистрацию</string>
-    <string name="pref_push_app_allow_register_summary">Разрешить приложению регистрироваться для push-уведомлений.</string>
-    <string name="pref_push_app_wake_for_delivery_title">Запустить приложение при получении push-уведомления</string>
+    <string name="pref_push_app_allow_register_summary">Разрешить приложению регистрироваться для получения push-уведомлений.</string>
+    <string name="pref_push_app_wake_for_delivery_title">Запускать приложение при получении push-сообщения</string>
     <string name="pref_push_app_wake_for_delivery_summary">Запускать приложение в фоновом режиме для получения входящих push-сообщений.</string>
     <string name="prefcat_push_apps_title">Приложения, использующие push-уведомления</string>
     <string name="prefcat_push_apps_registered_title">Зарегистрированные приложения</string>
@@ -238,14 +268,14 @@
     <string name="pref_gcm_remove_registers">Удалить все зарегистрированные приложения</string>
     <string name="pref_gcm_remove_registers_summary">Используйте этот параметр только в том случае, если у вас возникли проблемы с регистрацией приложения или получением уведомлений</string>
     <string name="gcm_remove_registers_dialog_title">Удалить все регистрации?</string>
-    <string name="gcm_remove_registers_dialog_message">"Это одновременно отключит все зарегистрированные приложения от получения push уведомлений
+    <string name="gcm_remove_registers_dialog_message">"Все зарегистрированные приложения сразу перестанут получать push-уведомления
 
-Для регистрации приложений вам потребуется новый securityToken и AndroidID. Проверьте статус регистрации устройства
+Для регистрации приложений потребуются новые securityToken и AndroidID. Проверьте статус регистрации устройства
 
-Некоторые приложения могут не зарегистрироваться повторно после этого действия. Возможно, вам потребуется очистить данные для этих приложений, прежде чем они смогут запросить повторную регистрацию"</string>
-    <string name="gcm_remove_registers_toast_message">Все приложения удалены из push уведомлений</string>
-    <string name="prefcat_push_networks_title">Сети для получения push-уведомлений</string>
-    <string name="safetynet_intro">Google SafetyNet — это система сертификации устройств, гарантирующая, что устройство должным образом защищено и совместимо с Android CTS. Некоторые приложения используют SafetyNet из соображений безопасности или как предварительное условие для защиты от взлома.\n\nmicroG GmsCore содержит бесплатную реализацию SafetyNet, но официальный сервер требует, чтобы запросы SafetyNet были подписаны с использованием проприетарной системы DroidGuard.</string>
+Некоторые приложения могут не суметь зарегистрироваться повторно после этого действия. Возможно, потребуется очистить данные этих приложений, прежде чем они снова смогут запросить регистрацию"</string>
+    <string name="gcm_remove_registers_toast_message">Все приложения отключены от push-уведомлений</string>
+    <string name="prefcat_push_networks_title">Сети для push-уведомлений</string>
+    <string name="safetynet_intro">Google SafetyNet - это система сертификации устройств, гарантирующая, что устройство должным образом защищено и совместимо с Android CTS. Некоторые приложения используют SafetyNet из соображений безопасности или как обязательное условие для защиты от взлома.\n\nmicroG GmsCore содержит свободную реализацию SafetyNet, но официальный сервер требует, чтобы запросы SafetyNet подписывались проприетарной системой DroidGuard.</string>
     <string name="safetynet_enable_switch">Разрешить аттестацию устройства</string>
     <string name="pref_safetynet_test_title">Тест аттестации SafetyNet</string>
     <string name="pref_recaptcha_test_title">Тест ReCAPTCHA</string>
@@ -261,7 +291,7 @@
     <string name="pref_device_attestation_app_allow_requests_summary">Разрешить приложению запрашивать аттестацию устройства</string>
     <string name="menu_clear_recent_requests">Очистить недавние запросы</string>
     <string name="safetynet_last_run_at">Последнее использование: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>
-    <string name="profile_name_native">Стандартный</string>
+    <string name="profile_name_native">Собственный</string>
     <string name="profile_name_real">Реальный</string>
     <string name="profile_name_user">Пользовательский: %s</string>
     <string name="profile_name_auto">Автоматически: %s</string>
@@ -295,39 +325,40 @@
     <string name="pref_safetynet_test_invalid_json">Неверный JSON</string>
     <string name="push_notifications_summary_off">ВЫКЛ</string>
     <string name="push_notifications_summary_automatic">ВКЛ / Автоматически: %s</string>
-    <string name="push_notifications_summary_manual">ВКЛ / Ручной: %s</string>
-    <string name="push_notifications_summary_values_seconds">%s секунд</string>
-    <string name="push_notifications_summary_values_minutes">%s минут</string>
+    <string name="push_notifications_summary_manual">ВКЛ / Вручную: %s</string>
+    <string name="push_notifications_summary_values_seconds">%s с</string>
+    <string name="push_notifications_summary_values_minutes">%s мин</string>
     <string name="pref_vending_licensing_category">Лицензирование Google Play</string>
     <string name="pref_vending_licensing_enable_switch">Отвечать на запросы проверки лицензии</string>
-    <string name="pref_vending_license_enable_summary">Некоторые приложения требуют проверки того, что вы приобрели их в Google Play. Когда приложение запрашивает это, microG может загрузить подтверждение покупки из Google. Если эта функция отключена или не добавлена учетная запись Google, запросы на проверку лицензии игнорируются.</string>
+    <string name="pref_vending_license_enable_summary">Некоторые приложения проверяют, приобрели ли вы их в Google Play. Когда приложение запрашивает такую проверку, microG может получить от Google подтверждение покупки. Если функция отключена или аккаунт Google не добавлен, запросы на проверку лицензии игнорируются.</string>
     <string name="pref_vending_licensing_purchase_free_apps_switch">Автоматически добавлять бесплатные приложения в библиотеку</string>
-    <string name="pref_vending_licensing_purchase_free_apps_summary">Бесплатные приложения могут проверять, были ли они загружены из Google Play. Автоматически добавляйте бесплатные приложения в библиотеку вашей учетной записи, чтобы всегда проходить проверку для всех бесплатных приложений, доступных вам в данный момент.</string>
-    <string name="pref_vending_feature_delivery">Доставка функций Google Play</string>
+    <string name="pref_vending_licensing_purchase_free_apps_summary">Бесплатные приложения могут проверять, были ли они загружены из Google Play. Включите, чтобы бесплатные приложения автоматически добавлялись в библиотеку вашего аккаунта и всегда проходили проверку.</string>
+    <string name="pref_vending_feature_delivery">Google Play Feature Delivery</string>
     <string name="pref_vending_split_install_switch">Установка компонентов по требованию</string>
     <string name="pref_vending_licensing_split_install_summary">Разрешить приложениям загружать и устанавливать дополнительные компоненты</string>
     <string name="feedback_disabled">Обратная связь в данный момент недоступна</string>
     <string name="backup_disabled">Резервное копирование сейчас недоступно</string>
-    <string name="pref_vending_billing_category">Биллинг Google Play</string>
-    <string name="pref_vending_billing_enable_switch">Обрабатывать запросы биллинга</string>
+    <string name="pref_vending_billing_category">Google Play Billing</string>
+    <string name="pref_vending_billing_enable_switch">Обрабатывать платёжные запросы</string>
     <string name="pref_vending_billing_enable_summary">После включения некоторые приложения могут совершать покупки или оформлять подписки через сервис Google Play Billing.</string>
-    <string name="pref_vending_billing_note_experimental">Эта функция является экспериментальной и может привести к потере денег. Вы предупреждены.</string>
+    <string name="pref_vending_billing_note_experimental">Эта функция экспериментальная и может привести к потере денег. Мы вас предупредили.</string>
     <string name="pref_vending_billing_note_licensing">Некоторые приложения могут потребовать также включить проверку лицензии для подтверждения ваших покупок.</string>
-    <string name="pref_vending_asset_delivery_category">Доставка ресурсов Google Play</string>
+    <string name="pref_vending_asset_delivery_category">Google Play Asset Delivery</string>
     <string name="pref_vending_asset_delivery_switch">Включить доставку ресурсов по требованию</string>
     <string name="pref_vending_asset_delivery_summary">Загружать дополнительные ресурсы по запросу приложений, использующих Play Asset Delivery</string>
     <string name="pref_vending_asset_device_sync_summary">Приложения, использующие Play Asset Delivery, будут загружать дополнительные ресурсы на основе информации об используемом устройстве.</string>
     <string name="pref_vending_asset_device_sync_switch">Включить синхронизацию информации об устройстве</string>
-    <string name="pref_workprofile_create_account">Разрешить настройку рабочей учетной записи</string>
+    <string name="pref_workprofile_create_account">Разрешить настройку рабочего аккаунта</string>
     <string name="pref_workprofile_intro">При настройке рабочего профиля для вашего рабочего места или учебного заведения
         настройка может попытаться подключиться к Google, чтобы разрешить загрузку приложений в этот профиль.</string>
-    <string name="pref_workprofile_disclaimer">Вы несете ответственность за то, чтобы ваше использование microG соответствовало корпоративным политикам.\n        microG предоставляется на основе наилучших усилий и не может гарантировать точное соответствие ожиданиям.</string>
+    <string name="pref_workprofile_disclaimer">Вы сами отвечаете за то, чтобы использование microG соответствовало корпоративным правилам.
+        Разработчики microG делают всё возможное, но не гарантируют, что он будет работать в точности так, как ожидается.</string>
     <string name="pref_auto_create_player">Разрешить регистрацию аккаунта Play Игр</string>
-    <string name="pref_auto_create_player_intro">При игре в игры вам нужно использовать аккаунт Play Игр для входа и записи игровых функций, таких как достижения, таблицы лидеров, архивы и т. д. После отключения учетные записи Google, не привязанные к аккаунту Play Игр, не будут автоматически регистрироваться, и игра не сможет войти и играть.</string>
+    <string name="pref_auto_create_player_intro">Для входа в игры и сохранения игровых данных (достижений, таблиц лидеров, сохранений и т. д.) нужен аккаунт Play Игр. Если отключить эту функцию, аккаунты Google без привязанного аккаунта Play Игр не будут регистрироваться автоматически, и вы не сможете войти в игру.</string>
     <string name="pref_allow_upload_game_played">Разрешить загрузку информации о сыгранных играх</string>
-    <string name="pref_allow_upload_game_played_summary">Когда отключено, игра не будет сообщать о статусе игры после входа, и некоторые игры могут не запускаться.</string>
+    <string name="pref_allow_upload_game_played_summary">Если отключено, игра не будет сообщать о том, что в неё играли, после входа, и в некоторые игры может не получиться войти.</string>
     <string name="pref_change_default_game_player">Сменить аккаунт для игр</string>
-    <string name="pref_change_default_game_player_summary">Сменить аккаунт по умолчанию для игр и изменить аккаунт для отдельной игры.</string>
+    <string name="pref_change_default_game_player_summary">Смена аккаунта по умолчанию для игр и аккаунта для отдельной игры.</string>
     <string name="pref_delete_game_account_data">Удалить данные Play Игр</string>
     <string name="pref_delete_game_account_data_summary">Удалить аккаунт Play Игр и все данные и удалить данные отдельных игр.</string>
     <string name="credentials_assisted_cancel">Отмена</string>
@@ -336,10 +367,10 @@
     <string name="credentials_assisted_continue_as_user_button_label">Продолжить как %1$s</string>
     <string name="credentials_assisted_sign_back_title">Войти снова в %1$s через Google</string>
     <string name="credentials_assisted_signin_consent_header">Вход как %1$s</string>
-    <string name="credentials_assisted_signin_consent">Продолжая, Google предоставит вашему приложению %1$s ваше имя, адрес электронной почты и фото профиля. Ознакомьтесь с Политикой конфиденциальности и Условиями предоставления услуг %1$s.</string>
-    <string name="credentials_assisted_signin_description">Вы можете управлять входом через Google в своих учетных записях Google.</string>
+    <string name="credentials_assisted_signin_consent">Продолжая, вы разрешаете Google передать приложению %1$s ваше имя, адрес электронной почты и фото профиля. Ознакомьтесь с политикой конфиденциальности и условиями использования %1$s.</string>
+    <string name="credentials_assisted_signin_description">Управлять входом через Google можно в настройках аккаунта Google.</string>
     <string name="credentials_assisted_choose_account_label">Выберите аккаунт</string>
-    <string name="credentials_assisted_choose_account_subtitle">чтобы продолжить с %1$s</string>
+    <string name="credentials_assisted_choose_account_subtitle">чтобы перейти в приложение %1$s</string>
     <string name="credentials_assisted_choose_account_error_tips">Проблема с аккаунтом</string>
     <string name="credentials_assisted_signin_button_text_long">Войти через Google</string>
     <string name="credentials_assisted_signin_add_account">Добавить аккаунт</string>
@@ -349,10 +380,10 @@
     <string name="limited_services_dialog_information_ack">Я понимаю</string>
     <string name="games_achievement_list_title">Достижения</string>
     <string name="games_achievements_empty_text">Нет достижений для этой игры</string>
-    <string name="games_api_access_denied">Ни одна учетная запись на этом устройстве не имеет доступа к игровым API</string>
+    <string name="games_api_access_denied">Ни один аккаунт на этом устройстве не имеет доступа к игровым API</string>
     <string name="games_achievement_locked_content_description">заблокировано</string>
     <string name="games_achievement_unlocked_content_description">разблокировано</string>
-    <string name="games_achievement_extra_text">%1$s очков</string>
+    <string name="games_achievement_extra_text">%1$s XP</string>
     <string name="games_leaderboard_empty_text">Нет таблиц лидеров для этой игры</string>
     <string name="games_leaderboard_list_title">Рейтинги</string>
     <string name="games_leaderboards_score_label">Счет: %1$s</string>
@@ -364,7 +395,7 @@
     <string name="games_delete_snapshot_dialog_cancel">Отмена</string>
     <string name="games_delete_snapshot_dialog_ok">ОК</string>
     <string name="games_delete_snapshot_error">Не удалось удалить, повторите попытку позже</string>
-    <string name="games_state_description_signed_out">Вышел из системы</string>
+    <string name="games_state_description_signed_out">Выполнен выход</string>
     <string name="games_state_description_delete">Удалить</string>
     <string name="games_change_button_text">Изменить</string>
     <string name="games_change_default_account_section_title">Сменить аккаунт по умолчанию для игр</string>
@@ -383,12 +414,12 @@
     <string name="games_change_per_game_dialog_title">Выберите вариант для этой игры</string>
     <string name="games_change_per_game_dialog_description">Смена аккаунта или выход могут сбросить ваш прогресс и настройки для игры</string>
     <string name="games_change_per_game_dialog_option_use_player">Использовать %1$s</string>
-    <string name="games_change_per_game_dialog_option_use_player_snackbar_success_message">Вы будете входить в эту игру с %1$s</string>
+    <string name="games_change_per_game_dialog_option_use_player_snackbar_success_message">Для входа в эту игру будет использоваться %1$s</string>
     <string name="games_change_per_game_dialog_option_sign_out">Выйти</string>
     <string name="games_change_per_game_dialog_option_sign_out_snackbar_success_message">Вы вышли из этой игры</string>
     <string name="games_change_sign_out_of_all_games_snackbar_success_message">Вы вышли из всех игр</string>
-    <string name="games_change_default_account_for_all_games_snackbar_success_message">Вы будете входить во все игры с %1$s</string>
-    <string name="games_change_default_account_for_new_games_snackbar_success_message">Вы будете входить в новые игры с %1$s</string>
+    <string name="games_change_default_account_for_all_games_snackbar_success_message">Для входа во все игры будет использоваться %1$s</string>
+    <string name="games_change_default_account_for_new_games_snackbar_success_message">Для входа в новые игры будет использоваться %1$s</string>
     <string name="games_account_display_content">Текущий аккаунт: %1$s</string>
     <string name="games_delete_profile_header">Удалить аккаунт Play Игр и все данные</string>
     <string name="games_delete_profile_explanation">Навсегда удалить ваш аккаунт Google Play Игр, XP и все данные профиля. Это действие также может удалить ваши очки, прогресс (сохраненные игры) и настройки в играх, в которые вы играли.</string>
@@ -396,14 +427,14 @@
     <string name="games_delete_game_data_header">Удалить данные отдельных игр</string>
     <string name="games_delete_game_data_explanation">Вы можете навсегда удалить отдельные данные игр, в которые играли с помощью Google Play Игр. Это действие удалит ваши очки, прогресс (сохраненные игры) и настройки для выбранной игры.</string>
     <string name="games_delete_profile_dialog_title">Вы уверены, что хотите удалить этот аккаунт?</string>
-    <string name="games_delete_profile_explanation_with_gamer_name">Навсегда удалить ваш аккаунт Google Play Игр для игрового имени &lt;b&gt;%1$s&lt;/b&gt; (&lt;b&gt;%2$s&lt;/b&gt;), XP и все данные профиля. Это действие также может удалить ваши очки, прогресс (сохраненные игры) и настройки в играх,в которые вы играли.</string>
+    <string name="games_delete_profile_explanation_with_gamer_name">Навсегда удалить аккаунт Play Игр с игровым именем &lt;b&gt;%1$s&lt;/b&gt; (&lt;b&gt;%2$s&lt;/b&gt;), XP и все данные профиля. Это действие также может удалить ваши очки, прогресс (сохранённые игры) и настройки в играх, в которые вы играли.</string>
     <string name="games_delete_profile_dialog_message">Это действие нельзя отменить.</string>
     <string name="games_delete_profile_fail">Не удалось удалить ваш профиль. Попробуйте позже.</string>
     <string name="games_delete_game_data_confirm_dialog_title">Удалить данные для %1$s</string>
     <string name="games_delete_game_data_confirm_dialog_message">Навсегда удаляя ваши данные для %1$s, вы удалите ваши очки, прогресс (сохраненные игры) и игровые настройки в Google Play Играх.</string>
     <string name="games_popup_signin_welcome">Привет, %1$s</string>
     <string name="family_management_title">Семья</string>
-    <string name="family_management_retry">Повторить попытку</string>
+    <string name="family_management_retry">Повторить</string>
     <string name="family_management_load_error">Не удалось загрузить содержимое</string>
     <string name="family_management_toolbar_back">Назад</string>
     <string name="family_management_toolbar_more">Ещё</string>
@@ -415,15 +446,15 @@
     <string name="family_management_invite_family_member">Пригласить членов семьи</string>
     <string name="family_management_invite_slots_left">Осталось приглашений: %1$d</string>
     <string name="family_management_cancel_invite">Отменить приглашение</string>
-    <string name="family_management_cancel_invite_success">Приглашение отменено успешно</string>
+    <string name="family_management_cancel_invite_success">Приглашение отменено</string>
     <string name="family_management_cancel_invite_error">Не удалось отменить приглашение. Попробуйте снова.</string>
     <string name="family_management_remove_member">Удалить участника</string>
-    <string name="family_management_member_removed_success">%s был удален из вашей семейной группы</string>
+    <string name="family_management_member_removed_success">Участник %s удалён из вашей семейной группы</string>
     <string name="family_management_member_remove_failed">Не удалось удалить %s. Попробуйте снова.</string>
     <string name="family_management_leave_family_error_message">Не удалось покинуть семейную группу. Попробуйте снова.</string>
     <string name="family_management_exist_group_success">Вы покинули свою семейную группу…</string>
     <string name="family_management_delete_group_success">Семейная группа удалена</string>
-    <string name="family_management_delete_group_failure">Не удалось удалить домашнюю группу</string>
+    <string name="family_management_delete_group_failure">Не удалось удалить семейную группу</string>
     <string name="family_management_delete_group_cancel">Отмена</string>
     <string name="family_management_delete_group_confirm">ОК</string>
     <string name="family_management_input_pwd">Пожалуйста, введите ваш пароль</string>
@@ -436,23 +467,23 @@
     <string name="camera_permission_dialog_title">Требуется разрешение на использование камеры</string>
     <string name="pref_app_install_settings_title">Настройки установщика приложений</string>
     <string name="pref_app_install_switch_title">Разрешить установку приложений</string>
-    <string name="pref_app_install_other_apps_note">Авторизация разрешает установку приложений из других источников.</string>
+    <string name="pref_app_install_other_apps_note">Это разрешение позволяет устанавливать приложения из других источников.</string>
     <string name="pref_app_install_permission_instruction">Чтобы установленные приложения работали правильно, разрешите microG Companion устанавливать приложения, загруженные из других источников.</string>
     <string name="prefcat_app_install_list_title">Приложения, использующие установщик приложений</string>
-    <string name="service_name_google_location_sharing">Google Геопередача</string>
-    <string name="location_sharing_description">Управляйте передачей геоданных в реальном времени между приложениями и сервисами Google с этого устройства</string>
-    <string name="location_sharing_learn_more">Узнайте больше о «Геопередаче»</string>
-    <string name="location_sharing_switch_text">Использовать Геопередачу</string>
-    <string name="location_sharing_turn_off_notify_hint">Если вы отключите функцию \'Отправка геоданных\' для данного устройства, люди, с которыми вы делитесь геоданными, не получат уведомления.</string>
-    <string name="location_sharing_off_previous_hint">Ваше последнее переданное местоположение будет доступно, пока вы не включите её снова.</string>
+    <string name="service_name_google_location_sharing">Передача геоданных Google</string>
+    <string name="location_sharing_description">Управляйте передачей геоданных в реальном времени в приложениях и сервисах Google с этого устройства</string>
+    <string name="location_sharing_learn_more">Подробнее о передаче геоданных</string>
+    <string name="location_sharing_switch_text">Использовать передачу геоданных</string>
+    <string name="location_sharing_turn_off_notify_hint">Если вы отключите передачу геоданных на этом устройстве, люди, с которыми вы делитесь местоположением, не получат уведомления.</string>
+    <string name="location_sharing_off_previous_hint">Пока вы не включите её снова, будет доступно только последнее переданное местоположение.</string>
     <string name="location_sharing_disabled">Нет активных передач местоположения для этого аккаунта</string>
-    <string name="location_sharing_turn_on_hint">Как только вы начнете передавать свое местоположение из приложения или сервиса Google, вы сможете управлять Геопередачей отсюда.\n\nЧтобы начать передачу, откройте Google Карты или Family Link.</string>
-    <string name="location_sharing_turn_off_title">Выключить Геопередачу</string>
-    <string name="location_sharing_turn_off_hint">Вы все еще можете передавать свое местоположение с других устройств, вошедших в ту же учетную запись Google, или из сторонних приложений. Обязательно проверьте настройки передачи местоположения везде, где это может применяться.\n\nЛюди, с которыми вы делитесь, продолжат видеть ваше последнее переданное местоположение.</string>
-    <string name="location_sharing_turn_off_cancel">Оставить включенной</string>
-    <string name="location_sharing_turn_off_confirm">Выключить</string>
-    <string name="location_sharing_confirm_dialog_title">Включить Геопередачу</string>
-    <string name="location_sharing_confirm_dialog_text">Люди, которым вы передаете свое местоположение, всегда могут видеть:\n·Ваше имя и фото\n·Недавнее местоположение вашего устройства, даже когда вы не используете сервис Google\n·Уровень заряда батареи вашего устройства и заряжается ли оно\n·Время вашего прибытия и ухода, если они добавят уведомление о передаче местоположения</string>
+    <string name="location_sharing_turn_on_hint">Когда вы начнёте делиться местоположением в приложении или сервисе Google, управлять передачей геоданных можно будет здесь.\n\nЧтобы начать, откройте Google Карты или Family Link.</string>
+    <string name="location_sharing_turn_off_title">Отключить передачу геоданных</string>
+    <string name="location_sharing_turn_off_hint">Возможно, вы всё ещё делитесь местоположением с других устройств, где выполнен вход в тот же аккаунт Google, или из сторонних приложений. Проверьте настройки передачи геоданных везде, где это применимо.\n\nЛюди, с которыми вы делитесь, по-прежнему будут видеть последнее переданное местоположение.</string>
+    <string name="location_sharing_turn_off_cancel">Не отключать</string>
+    <string name="location_sharing_turn_off_confirm">Отключить</string>
+    <string name="location_sharing_confirm_dialog_title">Включить передачу геоданных</string>
+    <string name="location_sharing_confirm_dialog_text">Люди, с которыми вы делитесь местоположением, всегда могут видеть:\n·Ваше имя и фото\n·Недавнее местоположение устройства, даже когда вы не используете сервисы Google\n·Уровень заряда устройства и заряжается ли оно\n·Время вашего прибытия и ухода, если они добавят уведомление о местоположении</string>
     <!-- Passkey management -->
     <string name="pref_passkey_manager_title">Управление ключами доступа</string>
     <string name="pref_passkey_manager_empty_title">Нет сохраненных ключей доступа</string>
@@ -467,24 +498,27 @@
     <string name="pref_passkey_manager_transport_bluetooth">Bluetooth</string>
     <string name="pref_passkey_manager_transport_hybrid">Гибридный</string>
     <string name="pref_passkey_manager_credential_id_format_internal">ID: %1$s</string>
-    <string name="self_check_cat_patched_apps">Патched apps</string>
+    <string name="self_check_cat_patched_apps">Пропатченные приложения</string>
     <string name="self_check_source_morphe">Патчи Morphe</string>
     <string name="self_check_source_alternative">альтернативные патчи</string>
-    <string name="self_check_resolution_patched_app_installed">Приложения, использующие %1$s, не найдены. Пожалуйста, патчируйте и установите модифицированное приложение</string>
-    <string name="self_check_name_notifications">Разрешены уведомления</string>
+    <string name="self_check_resolution_patched_app_installed">Приложения, использующие %1$s, не найдены. Пропатчите и установите изменённое приложение</string>
+    <string name="self_check_name_notifications">Уведомления разрешены</string>
     <string name="self_check_resolution_notifications">Нажмите здесь, чтобы открыть настройки уведомлений. Уведомления используются для поддержания GcmService в фоновом режиме, когда включена оптимизация батареи или в других условиях</string>
     <string name="self_check_name_oem_restriction">Ограничения на фоновые процессы</string>
-    <string name="self_check_resolution_oem_restriction">Ваша система может ограничивать фоновые процессы. Нажмите здесь, чтобы открыть сайт «Don\'t Kill My App!» и узнать, как отключить эти ограничения</string>
+    <string name="self_check_resolution_oem_restriction">Ваша система может ограничивать фоновые процессы. Нажмите здесь, чтобы открыть сайт \"Don\'t Kill My App!\" и узнать, как отключить эти ограничения</string>
     <string name="morphe_sign_in_with_google_microg_label">Вход через Google с помощью MicroG RE</string>
     <string name="self_check_patched_app_installed">Работает с %1$s</string>
-    <string name="self_check_action_download_morphe">Загрузить Morphe</string>
+    <string name="self_check_action_download_morphe">Скачать Morphe</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
     <string name="abi_mismatch_title">Установлен неверный вариант архитектуры</string>
-    <string name="abi_mismatch_message">"Эта сборка MicroG-RE содержит только 64-битные (arm64) библиотеки, но на этом устройстве используется 32-битное пользовательское пространство.
+    <string name="abi_mismatch_message">"Эта сборка MicroG RE содержит только 64-битные (arm64) библиотеки, но на данном устройстве используется 32-битное пользовательское пространство.
 
-Функции, которым требуется Conscrypt (вход в аккаунт, потоковое воспроизведение, BotGuard, спуфинг видеопотоков, SponsorBlock, Return YouTube Dislike и т. д.), не будут работать должным образом и могут вызывать проблемы с воспроизведением или ошибку \"Не удалось найти SSL-провайдера по умолчанию\".
+Функции, требующие Conscrypt (вход в аккаунт, стриминг, BotGuard, подмена видеопотоков, SponsorBlock, Return YouTube Dislike и т. д.), будут работать некорректно и могут вызвать проблемы с воспроизведением или ошибку \"Unable to find a default SSL provider\".
 
-Вместо этого установите ARMv7 или универсальный APK."</string>
+Вместо этого установите ARMv7 или Universal APK."</string>
     <string name="abi_mismatch_download_armv7">Скачать ARMv7 APK</string>
-    <string name="abi_mismatch_downloading_title">Скачиваем правильный вариант…</string>
+    <string name="abi_mismatch_downloading_title">Скачивание нужного варианта…</string>
+    <!-- Toast shown after a crash log file is written -->
+    <string name="crash_log_saved_documents">Журнал сбоя MicroG сохранен в документах пользователя: %s</string>
+    <string name="crash_log_saved">Журнал сбоя MicroG сохранен: %s</string>
 </resources>

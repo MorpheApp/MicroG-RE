@@ -14,4 +14,18 @@
   ~ See the License for the specific language governing permissions and
   ~ limitations under the License.
   -->
-<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2"></resources>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <plurals name="update_download_seconds_left">
+        <item quantity="one">%d வினாடி மீதமுள்ளது</item>
+        <item quantity="other">%d வினாடிகள் மீதமுள்ளன</item>
+    </plurals>
+    <plurals name="update_download_minutes_left">
+        <item quantity="one">%d நிமிடம் மீதமுள்ளது</item>
+        <item quantity="other">%d நிமிடங்கள் மீதமுள்ளன</item>
+    </plurals>
+    <!-- Under the title of the contributors sheet: how many are listed for the period picked. -->
+    <plurals name="people_contributor_count">
+        <item quantity="one">%s பயனர்</item>
+        <item quantity="other">%s பயனர்கள்</item>
+    </plurals>
+</resources>

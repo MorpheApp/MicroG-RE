@@ -19,7 +19,7 @@ class GameDataDeleteAdapter(
     private val items: List<GameDataDeleteItem>, private val onChangeClick: (GameDataDeleteItem) -> Unit
 ) : RecyclerView.Adapter<GameDataDeleteAdapter.GameDataDeleteViewHolder>() {
 
-    inner class GameDataDeleteViewHolder(view: View) : RecyclerView.ViewHolder(view) {
+    class GameDataDeleteViewHolder(view: View) : RecyclerView.ViewHolder(view) {
         val icon: ImageView = view.findViewById(R.id.img_game_icon)
         val name: TextView = view.findViewById(R.id.tv_game_name)
         val tips: TextView = view.findViewById(R.id.tv_game_tips)

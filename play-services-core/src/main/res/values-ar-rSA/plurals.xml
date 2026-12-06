@@ -39,4 +39,29 @@
         <item quantity="many">مطلوب أُذونات مفقودة</item>
         <item quantity="other">مطلوب أُذونات مفقودة</item>
     </plurals>
+    <plurals name="update_download_seconds_left">
+        <item quantity="zero">متبقي %d ثانية</item>
+        <item quantity="one">%d ثانية متبقية</item>
+        <item quantity="two">%d ثانية متبقية</item>
+        <item quantity="few">متبقي %d ثوانٍ</item>
+        <item quantity="many">متبقي %d ثانية</item>
+        <item quantity="other">متبقي %d ثانية</item>
+    </plurals>
+    <plurals name="update_download_minutes_left">
+        <item quantity="zero">متبقٍ %d دقيقة</item>
+        <item quantity="one">%d دقيقة متبقية</item>
+        <item quantity="two">%d دقيقة متبقية</item>
+        <item quantity="few">متبقٍ %d دقائق</item>
+        <item quantity="many">متبقٍ %d دقيقة</item>
+        <item quantity="other">متبقٍ %d دقيقة</item>
+    </plurals>
+    <!-- Under the title of the contributors sheet: how many are listed for the period picked. -->
+    <plurals name="people_contributor_count">
+        <item quantity="zero">%s مستخدمًا</item>
+        <item quantity="one">%s مستخدم</item>
+        <item quantity="two">%s مستخدم</item>
+        <item quantity="few">%s مستخدمًا</item>
+        <item quantity="many">%s مستخدمًا</item>
+        <item quantity="other">%s مستخدمًا</item>
+    </plurals>
 </resources>

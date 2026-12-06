@@ -137,7 +137,10 @@ class BlobstoreServiceImpl(val blockStore: BlockStoreImpl, override val lifecycl
         lifecycleScope.launch {
             runCatching {
                 val retrieveBytesResponse = blockStore.retrieveBytesWithRequest(request)
-                Log.d(TAG, "retrieveBytesWithRequest: retrieveBytesResponse: $retrieveBytesResponse")
+                // RE changes start
+                // Apps keep credentials in the Block Store, so its content is not logged
+                Log.d(TAG, "retrieveBytesWithRequest: response present: ${retrieveBytesResponse != null}")
+                // RE changes end
                 callback?.onResponseResult(Status.SUCCESS, retrieveBytesResponse ?: RetrieveBytesResponse(Bundle.EMPTY, emptyList()))
             }
         }

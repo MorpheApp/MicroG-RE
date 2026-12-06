@@ -32,4 +32,14 @@
     <string name="about_root_libraries">Ingesluit biblioteke</string>
     <!--Settings About-->
     <string name="about_morphe_description">Morphe is \'n oopbronprojek wat ontwerp is om Android-programme deur veranderinge te wysig</string>
+    <string name="about_morphe_links">Amptelike skakels</string>
+    <string name="about_morphe_donate">Skenk</string>
+    <string name="about_morphe_website">Webwerf</string>
+    <string name="about_morphe_translations">Vertalings</string>
+    <string name="about_morphe_supporters">Besoorders</string>
+    <string name="about_morphe_contributors">Bydraers</string>
+    <string name="about_morphe_version">Weergawe</string>
+    <string name="about_morphe_prerelease">Voor-vrystelling</string>
+    <string name="about_morphe_up_to_date">Op datum</string>
+    <string name="about_morphe_close">Sluit</string>
 </resources>

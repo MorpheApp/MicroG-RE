@@ -19,14 +19,16 @@
     android:id="@+id/root_layout"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="?attr/colorSettingsPage"
     android:fitsSystemWindows="true"
     android:orientation="vertical">
 
     <com.google.android.material.appbar.AppBarLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:background="?attr/colorSettingsPage"
         android:fitsSystemWindows="true"
-        app:liftOnScrollColor="?attr/colorSurface">
+        app:liftOnScrollColor="?attr/colorSettingsPage">
 
         <com.google.android.material.appbar.CollapsingToolbarLayout
             android:id="@+id/collapsing_toolbar"
@@ -51,7 +53,7 @@
                 android:layout_height="?attr/actionBarSize"
                 android:layout_marginHorizontal="8dp"
                 android:elevation="0dp"
-                android:theme="@style/ThemeOverlay.Material3.Toolbar.CircleNavigationButton"
+                android:theme="@style/ThemeOverlay.MicroG.Toolbar.CircleNavigationButton"
                 app:layout_collapseMode="pin" />
 
         </com.google.android.material.appbar.CollapsingToolbarLayout>
@@ -64,6 +66,7 @@
         android:layout_height="match_parent"
         android:clipToPadding="false"
         android:fillViewport="true"
+        android:paddingBottom="16dp"
         android:scrollbars="none"
         app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
@@ -71,13 +74,6 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical">
-
-            <org.microg.tools.ui.SwitchBar
-                android:id="@+id/switch_bar"
-                android:layout_width="match_parent"
-                android:layout_height="?attr/actionBarSize"
-                android:background="@color/switchbar_background_color"
-                android:visibility="gone" />
 
             <FrameLayout
                 android:id="@+id/custom_bar"
@@ -99,7 +95,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="end|bottom"
-        android:layout_margin="17dp"
+        android:layout_margin="16dp"
         android:scrollbars="none"
         android:textColor="?attr/colorOnTertiaryContainer"
         android:visibility="gone"

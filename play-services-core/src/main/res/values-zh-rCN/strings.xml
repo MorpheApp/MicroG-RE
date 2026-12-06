@@ -182,12 +182,32 @@
     <string name="pref_about_title">关于 MicroG RE</string>
     <string name="pref_hide_launcher_icon">隐藏在启动器中的图标</string>
     <string name="hide_launcher_icon_dialog_message">如果启用，MicroG 将从您的应用程序启动器中隐藏。您可以在设备系统应用列表中的应用信息中找到并打开 MicroG。</string>
+    <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
+    <string name="hide_launcher_icon_switch_title">切换到无图标版本？</string>
+    <string name="hide_launcher_icon_switch_message">此版本无法隐藏图标。要隐藏图标，MicroG RE 将从 GitHub 下载无图标版本并覆盖安装。您的账户和设置将予以保留。\n\n之后，请从设备设置中的“应用信息”页面打开 MicroG RE。</string>
+    <string name="hide_launcher_icon_switch_action">下载并安装</string>
     <string name="hide_launcher_icon_updating_title">正在更新应用程序，请稍候</string>
     <string name="pref_language_title">语言</string>
     <string name="pref_language_system_default">系统默认</string>
     <string name="pref_github_summary">源代码仓库</string>
     <string name="pref_update_title">检查更新</string>
     <string name="pref_update_summary">检查GitHub以获取新版本。</string>
+    <string name="pref_app_settings_title">应用设置</string>
+    <string name="pref_app_settings_summary">语言、外观、启动器图标和更新</string>
+    <string name="prefcat_app_settings_general">常规</string>
+    <string name="prefcat_app_settings_updates">更新</string>
+    <string name="pref_pure_black_title">纯黑</string>
+    <string name="pref_pure_black_summary">在深色模式下使用纯黑背景</string>
+    <!-- Contributors and supporters sheets (opened from About), as in Morphe Manager -->
+    <string name="people_all_time">全部时间</string>
+    <string name="people_6_months">6个月</string>
+    <string name="people_3_months">3个月</string>
+    <string name="people_period">周期</string>
+    <string name="people_supporters_description">Open Collective 上的支持者</string>
+    <string name="people_become_supporter">成为支持者</string>
+    <string name="people_more">以及另外 %s 位</string>
+    <string name="people_unavailable">无法加载列表</string>
+    <string name="people_prior_development">前期开发</string>
     <string name="update_include_prerelease">包含开发构建</string>
     <string name="update_available_title">有可用更新</string>
     <string name="update_available_prerelease_title">有可用更新（预发行版）</string>
@@ -195,6 +215,15 @@
     <string name="update_now">更新</string>
     <string name="update_whats_new">更新内容</string>
     <string name="update_ignore">忽略</string>
+    <string name="update_later">稍后</string>
+    <string name="update_prerelease_badge">预发布</string>
+    <string name="update_installed_label">已安装</string>
+    <string name="update_new_label">新</string>
+    <string name="update_download_size">下载大小：%s</string>
+    <string name="update_download_connecting">正在连接……</string>
+    <string name="update_download_progress">%1$s / %2$s</string>
+    <string name="update_download_speed">%s/秒</string>
+    <string name="update_download_speed_eta">%1$s/秒 · %2$s</string>
     <string name="update_downloading_title">正在下载更新…</string>
     <string name="update_download_failed">下载失败。请检查您的连接并重试。</string>
     <string name="update_signature_mismatch">应用程序无法更新，签名不同。</string>
@@ -204,12 +233,13 @@
     <string name="update_open_settings">设置</string>
     <string name="update_check_failed">无法检查更新。请检查您的连接并重试。</string>
     <string name="update_up_to_date_title">您已是最新版本</string>
-    <string name="update_up_to_date_message">MicroG-RE v%s 是最新版本。</string>
+    <string name="update_up_to_date_message">MicroG RE v%s 是最新版本。</string>
+    <string name="about_update_available">有可用更新：%s</string>
     <string name="update_notification_title">有可用更新</string>
     <string name="update_notification_text">新版本 v%s 可用，点击更新</string>
     <string name="update_notification_channel">更新</string>
     <string name="update_notification_permission_title">通知</string>
-    <string name="update_notification_permission_message">为了在新更新可用时通知你，MicroG-RE 需要发送通知的权限。请允许通知，以便更新提醒能够送达你。</string>
+    <string name="update_notification_permission_message">为了在有新更新时通知您，MicroG RE 需要发送通知的权限。请允许通知，以便您能收到更新提醒。</string>
     <string name="update_notification_permission_allow">允许</string>
     <string name="update_notification_permission_not_now">暂不</string>
     <string name="update_notification_permission_open_settings">打开设置</string>
@@ -481,11 +511,14 @@
     <string name="self_check_action_download_morphe">下载 Morphe</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
     <string name="abi_mismatch_title">已安装错误的架构变体</string>
-    <string name="abi_mismatch_message">"此 MicroG-RE 版本仅包含 64 位（arm64）库，但此设备运行的是 32 位用户空间。
+    <string name="abi_mismatch_message">"此 MicroG RE 版本仅包含 64 位 (arm64) 库，但此设备运行的是 32 位用户空间。
 
-需要 Conscrypt 的功能（账户登录、流媒体播放、BotGuard、视频流欺骗、SponsorBlock、Return YouTube Dislike 等）将无法正常工作，并可能导致播放问题或“Unable to find a default SSL provider”。
+需要 Conscrypt 的功能（账户登录、流媒体、BotGuard、模拟视频流、SponsorBlock、Return YouTube Dislike 等）将无法正常工作，并可能导致播放问题或出现 \"Unable to find a default SSL provider\" 错误。
 
-请改为安装 ARMv7 或 Universal APK。"</string>
+请安装 ARMv7 或 Universal APK。"</string>
     <string name="abi_mismatch_download_armv7">下载 ARMv7 APK</string>
     <string name="abi_mismatch_downloading_title">正在下载正确的变体…</string>
+    <!-- Toast shown after a crash log file is written -->
+    <string name="crash_log_saved_documents">MicroG 崩溃日志已保存至用户文档：%s</string>
+    <string name="crash_log_saved">MicroG 崩溃日志已保存：%s</string>
 </resources>
