@@ -84,14 +84,14 @@
 
             <Button
                 android:id="@android:id/button2"
-                style="?android:attr/buttonBarButtonStyle"
+                style="?attr/borderlessButtonStyle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@android:string/cancel" />
 
             <Button
                 android:id="@android:id/button1"
-                style="?android:attr/buttonBarButtonStyle"
+                style="?attr/borderlessButtonStyle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="8dp"

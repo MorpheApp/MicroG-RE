@@ -18,7 +18,8 @@
         android:layout_height="wrap_content"
         android:textAlignment="textStart"
         android:gravity="start"
-        style="@style/TextAppearance.AppCompat.Title"
+        android:textAppearance="?attr/textAppearanceHeadlineSmall"
+        android:textColor="?attr/colorOnSurface"
         tools:text="Allow App to read the message below and enter the code?" />
 
     <TextView
@@ -26,32 +27,33 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:textAlignment="textStart"
-        android:layout_marginTop="10dp"
+        android:layout_marginTop="16dp"
         android:gravity="start"
-        style="@style/TextAppearance.AppCompat.Small"
+        android:textAppearance="?attr/textAppearanceBodyMedium"
+        android:textColor="?attr/colorOnSurfaceVariant"
         tools:text="OTP is 123456 to accept transaction with App. Do not share for security reasons" />
 
     <LinearLayout
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="20dp"
+        android:layout_marginTop="24dp"
         android:layout_gravity="end"
         android:orientation="horizontal">
 
-        <Button
+        <com.google.android.material.button.MaterialButton
             android:id="@android:id/button2"
             android:layout_height="wrap_content"
             android:layout_width="wrap_content"
             android:text="@string/sms_user_consent_deny"
-            style="@style/Widget.AppCompat.Button.Borderless" />
+            style="@style/Widget.Material3.Button.TextButton.Dialog" />
 
-        <Button
+        <com.google.android.material.button.MaterialButton
             android:id="@android:id/button1"
             android:layout_height="wrap_content"
             android:layout_width="wrap_content"
             android:layout_marginLeft="8dp"
             android:layout_marginStart="8dp"
             android:text="@string/sms_user_consent_allow"
-            style="@style/Widget.AppCompat.Button.Colored" />
+            style="@style/Widget.Material3.Button.TextButton.Dialog" />
     </LinearLayout>
 </LinearLayout>

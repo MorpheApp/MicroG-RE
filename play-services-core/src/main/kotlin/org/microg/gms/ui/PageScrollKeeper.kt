@@ -23,7 +23,6 @@ import android.graphics.Color
 import android.graphics.Rect
 import android.os.Bundle
 import android.os.SystemClock
-import android.util.TypedValue
 import android.view.View
 import android.view.ViewGroup
 import android.view.ViewTreeObserver
@@ -40,6 +39,7 @@ import androidx.navigation.NavController
 import androidx.navigation.NavDestination
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.appbar.AppBarLayout
+import com.google.android.material.color.MaterialColors
 import kotlin.math.abs
 import kotlin.math.roundToInt
 import androidx.core.graphics.drawable.toDrawable
@@ -73,10 +73,7 @@ class PageScrollKeeper(
     private var barWatch: ViewTreeObserver.OnPreDrawListener? = null
     private var pagesEasing: ValueAnimator? = null
     private val overScrollMode = scrollView.overScrollMode
-    private val pageBackground = TypedValue().let {
-        scrollView.context.theme.resolveAttribute(android.R.attr.colorBackground, it, true)
-        it.data
-    }
+    private val pageBackground = MaterialColors.getColor(scrollView, org.microg.gms.base.core.R.attr.colorSettingsPage)
     private val dims = ArrayList<() -> Unit>()
 
     init {

@@ -21,7 +21,7 @@
     <org.microg.gms.ui.TextPreference
         android:icon="@drawable/ic_circle_warn"
         android:selectable="false"
-        android:layout="@layout/preference_material_information"
+        android:layout="@layout/preference_material_information_compact"
         android:title="@string/pref_workprofile_disclaimer" />
 
 </PreferenceScreen>

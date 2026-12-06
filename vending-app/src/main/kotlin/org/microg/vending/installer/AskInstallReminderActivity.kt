@@ -15,6 +15,7 @@ import android.widget.TextView
 import androidx.annotation.RequiresApi
 import androidx.appcompat.app.AppCompatActivity
 import com.android.vending.R
+import com.google.android.material.color.DynamicColors
 import org.microg.gms.utils.getApplicationLabel
 import org.microg.gms.vending.AllowType
 
@@ -31,6 +32,7 @@ class AskInstallReminderActivity : AppCompatActivity() {
     private var isBtnClick: Boolean = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        DynamicColors.applyToActivityIfAvailable(this)
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_install_reminder)
         setupViews()

@@ -19,7 +19,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.text.ClickableText
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -38,7 +37,6 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.core.text.HtmlCompat
 import com.google.android.gms.R
 import com.google.android.gms.family.model.MemberDataModel
@@ -96,11 +94,11 @@ fun FamilyDeleteFragmentScreen(
                 modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End
             ) {
                 TextButton(onClick = onCancelDelete) {
-                    Text(text = uiState.pageData?.sectionMap?.get(FAMILY_PAGE_CONTENT_NEGATIVE_BUTTON_INDEX) ?: "", fontSize = 13.sp)
+                    Text(text = uiState.pageData?.sectionMap?.get(FAMILY_PAGE_CONTENT_NEGATIVE_BUTTON_INDEX) ?: "")
                 }
-                Spacer(Modifier.width(12.dp))
+                Spacer(Modifier.width(8.dp))
                 TextButton(onClick = { showDialog = true }) {
-                    Text(text = uiState.pageData?.sectionMap?.get(FAMILY_PAGE_CONTENT_POSITIVE_BUTTON_INDEX) ?: "", fontSize = 13.sp)
+                    Text(text = uiState.pageData?.sectionMap?.get(FAMILY_PAGE_CONTENT_POSITIVE_BUTTON_INDEX) ?: "")
                 }
             }
         }
@@ -132,7 +130,8 @@ fun FamilyDeleteFragmentScreen(
 fun HtmlTextWithHelpLinks(
     htmlContent: String, helpMap: Map<String, HelpData>, textColor: Color, onHelpClick: (HelpData) -> Unit
 ) {
-    val annotatedString = remember(htmlContent, helpMap) {
+    val linkColor = MaterialTheme.colorScheme.primary
+    val annotatedString = remember(htmlContent, helpMap, linkColor) {
         buildAnnotatedString {
             val spanned = HtmlCompat.fromHtml(htmlContent, HtmlCompat.FROM_HTML_MODE_LEGACY)
 
@@ -148,7 +147,7 @@ fun HtmlTextWithHelpLinks(
                     val endIndex = startIndex + displayText.length
                     addStyle(
                         style = SpanStyle(
-                            color = Color.Blue, textDecoration = TextDecoration.None
+                            color = linkColor, textDecoration = TextDecoration.None
                         ), start = startIndex, end = endIndex
                     )
                     addStringAnnotation(
@@ -161,12 +160,7 @@ fun HtmlTextWithHelpLinks(
 
     ClickableText(
         text = annotatedString,
-        style = LocalTextStyle.current.copy(
-            color = textColor,
-            fontSize = 14.sp,
-            lineHeight = 24.sp,
-            letterSpacing = 0.5.sp
-        ),
+        style = MaterialTheme.typography.bodyMedium.copy(color = textColor),
         onClick = { offset ->
             annotatedString.getStringAnnotations("HELP_TAG", offset, offset).firstOrNull()?.let { annotation ->
                 helpMap[annotation.item]?.let { helpData ->
@@ -210,7 +204,7 @@ private fun PasswordDialog(
                     placeholder = { Text(stringResource(R.string.family_management_input_pwd)) },
                     isError = errorMessage != null,
                     supportingText = {
-                        errorMessage?.let { Text(it, color = Color.Red) }
+                        errorMessage?.let { Text(it) }
                     })
             }
         },
@@ -223,13 +217,13 @@ private fun PasswordDialog(
                         modifier = Modifier.size(16.dp), strokeWidth = 2.dp
                     )
                 } else {
-                    Text(stringResource(id = R.string.family_management_delete_group_confirm), fontSize = 13.sp)
+                    Text(stringResource(id = R.string.family_management_delete_group_confirm))
                 }
             }
         },
         dismissButton = {
             TextButton(onClick = onCancel) {
-                Text(stringResource(id = R.string.family_management_delete_group_cancel), fontSize = 13.sp)
+                Text(stringResource(id = R.string.family_management_delete_group_cancel))
             }
         })
 }

@@ -11,6 +11,13 @@
          as the main switch bars: M3 leaves thumb icons optional but asks for one style per app. -->
     <style name="Widget.MicroG.MaterialSwitch" parent="@style/Widget.Material3.CompoundButton.MaterialSwitch">
         <item name="thumbIcon">@drawable/ic_check_switch</item>
+        <item name="thumbIconTint">@color/switch_thumb_icon_tint</item>
+    </style>
+
+    <!-- Material 3 version of the shared app heading text style from play-services-base-core
+         (app heading on app pages). -->
+    <style name="TextAppearance.MicroG.AppHeading" parent="@style/TextAppearance.Material3.TitleLarge">
+        <item name="android:textColor">?attr/colorOnSurface</item>
     </style>
 
     <!-- M3 dialogs sit on colorSurfaceContainerHigh with the 28dp extra-large corner. The title
@@ -27,7 +34,7 @@
         <item name="android:windowMinWidthMinor">91%</item>
     </style>
 
-    <!-- Overflow (three dot) menu: rounded container on colorSurfaceContainer, opening below
+    <!-- Overflow (three dot) menu: rounded container (popup_menu_background), opening below
          its button rather than on top of it. -->
     <style name="Widget.MicroG.PopupMenu.Overflow" parent="@style/Widget.Material3.PopupMenu.Overflow">
         <item name="android:popupBackground">@drawable/popup_menu_background</item>

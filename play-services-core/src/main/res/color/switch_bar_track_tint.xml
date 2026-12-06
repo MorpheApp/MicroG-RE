@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?><!--
+  ~ SPDX-FileCopyrightText: 2026 microG Project Team
+  ~ SPDX-License-Identifier: Apache-2.0
+  -->
+
+<!-- Main switch bars sit on colorPrimaryContainer, so the checked track takes
+     colorOnPrimaryContainer instead of colorPrimary: the two are a contrast pair in every
+     palette, while colorPrimary can be nearly the container tone (monochrome palettes). -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:alpha="0.12" android:color="?attr/colorOnSurface" android:state_checked="true" android:state_enabled="false" />
+    <item android:alpha="0.12" android:color="?attr/colorSurfaceContainerHighest" android:state_enabled="false" />
+    <item android:color="?attr/colorOnPrimaryContainer" android:state_checked="true" />
+    <item android:color="?attr/colorSurfaceContainerHighest" />
+</selector>

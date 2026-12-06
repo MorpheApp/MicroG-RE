@@ -30,4 +30,7 @@
         <item name="android:backgroundDimEnabled">true</item>
         <item name="android:colorBackgroundCacheHint">@null</item>
     </style>
+
+    <!-- Full screen Material 3 activity; dynamic colors are applied at runtime. -->
+    <style name="Theme.Vending.Material" parent="Theme.Material3.DayNight.NoActionBar" />
 </resources>

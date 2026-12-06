@@ -94,7 +94,7 @@ public abstract class AbstractAboutFragment extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
-        view.setBackgroundColor(MaterialColors.getColor(view, android.R.attr.colorBackground));
+        view.setBackgroundColor(MaterialColors.getColor(view, R.attr.colorSettingsPage));
     }
 
     public static String getAppVersion() {
@@ -182,7 +182,7 @@ public abstract class AbstractAboutFragment extends Fragment {
         View content = aboutRoot.findViewById(R.id.main_container);
         View actions = aboutRoot.findViewById(R.id.about_actions);
         View buttons = aboutRoot.findViewById(R.id.about_buttons);
-        int background = MaterialColors.getColor(aboutRoot, android.R.attr.colorBackground);
+        int background = MaterialColors.getColor(aboutRoot, R.attr.colorSettingsPage);
         buttons.setBackgroundColor(background);
         aboutRoot.findViewById(R.id.about_actions_fade).setBackground(new GradientDrawable(
                 GradientDrawable.Orientation.TOP_BOTTOM, new int[]{background & 0x00FFFFFF, background}));

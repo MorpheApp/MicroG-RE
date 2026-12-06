@@ -21,7 +21,7 @@
         style="?attr/textAppearanceHeadlineSmall"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginTop="18dp"
+        android:layout_marginTop="16dp"
         android:autoSizeMaxTextSize="24sp"
         android:autoSizeMinTextSize="18sp"
         android:autoSizeStepGranularity="2sp"

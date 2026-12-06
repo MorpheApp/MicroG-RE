@@ -13,7 +13,6 @@
         android:id="@+id/recaptcha_loading"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:background="@android:color/white"
         android:layout_gravity="center"
         android:gravity="center"
         android:orientation="vertical">
@@ -22,10 +21,8 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center"
-            android:layout_marginLeft="20dip"
-            android:layout_marginTop="20dip"
-            android:layout_marginRight="20dip"
-            android:layout_marginBottom="10sp"
+            android:layout_marginHorizontal="24dp"
+            android:layout_marginTop="24dp"
             android:gravity="center"
             android:orientation="horizontal">
 
@@ -38,24 +35,20 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
-                android:layout_marginStart="10sp"
-                android:layout_marginLeft="10sp"
+                android:layout_marginStart="8dp"
                 android:text="reCAPTCHA"
-                android:textColor="#FF3949AB"
-                android:textStyle="bold" />
+                android:textAppearance="?attr/textAppearanceTitleMedium"
+                android:textColor="?attr/colorOnSurface" />
         </LinearLayout>
 
-        <ProgressBar
-            style="?android:progressBarStyleHorizontal"
+        <com.google.android.material.progressindicator.LinearProgressIndicator
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_gravity="center_horizontal"
-            android:layout_marginLeft="20dip"
-            android:layout_marginTop="10sp"
-            android:layout_marginRight="20dip"
-            android:layout_marginBottom="20dip"
-            android:indeterminate="true"
-            android:indeterminateTint="#FF3949AB" />
+            android:layout_marginHorizontal="24dp"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="24dp"
+            android:indeterminate="true" />
 
     </LinearLayout>
 

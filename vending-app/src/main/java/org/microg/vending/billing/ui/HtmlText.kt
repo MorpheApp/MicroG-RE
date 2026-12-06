@@ -71,7 +71,7 @@ fun HtmlText(
     modifier: Modifier = Modifier,
     text: String,
     urlSpanStyle: SpanStyle = SpanStyle(
-        color = MaterialTheme.colorScheme.secondary,
+        color = MaterialTheme.colorScheme.primary,
         textDecoration = TextDecoration.Underline
     ),
     colorMapping: Map<Color, Color> = emptyMap(),
@@ -223,8 +223,8 @@ fun HtmlText(
 }
 
 fun Spanned.toAnnotatedString(
+    // Underlined in the text's own color; the HtmlText composables pass the theme's link color
     urlSpanStyle: SpanStyle = SpanStyle(
-        color = Color.Blue,
         textDecoration = TextDecoration.Underline
     ),
     colorMapping: Map<Color, Color> = emptyMap(),

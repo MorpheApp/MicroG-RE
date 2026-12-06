@@ -6,9 +6,9 @@
     android:layout_marginBottom="24dp"
     android:gravity="center_vertical"
     android:orientation="vertical"
-    android:paddingStart="24dp"
+    android:paddingStart="32dp"
     android:paddingTop="24dp"
-    android:paddingEnd="24dp">
+    android:paddingEnd="32dp">
 
     <com.google.android.material.imageview.ShapeableImageView
         android:id="@android:id/icon"

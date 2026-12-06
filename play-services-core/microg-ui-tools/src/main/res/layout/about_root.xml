@@ -87,7 +87,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                app:cardBackgroundColor="?attr/colorSurfaceContainer"
+                app:cardBackgroundColor="?attr/colorSettingsCard"
                 app:shapeAppearance="?attr/shapeAppearanceCornerLargeIncreased">
 
                 <LinearLayout
@@ -121,7 +121,7 @@
                             android:paddingBottom="4dp"
                             android:text="@string/about_morphe_prerelease"
                             android:textAppearance="?attr/textAppearanceLabelLarge"
-                            android:textColor="@color/badge_warning_content"
+                            android:textColor="?attr/colorOnTertiaryContainer"
                             android:visibility="gone"
                             tools:visibility="visible" />
                     </LinearLayout>

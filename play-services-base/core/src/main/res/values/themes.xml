@@ -73,6 +73,41 @@
         <item name="android:windowOptOutEdgeToEdgeEnforcement" tools:targetApi="35">true</item>
     </style>
 
+    <!-- Activity themes for modules that do not build against Material. These AppCompat
+         versions are the fallback; play-services-core overrides them with the app's Material 3
+         Expressive themes of the same name (palette, dynamic color, M3 components). -->
+
+    <style name="Theme.App" parent="Theme.AppCompat.DayNight.NoActionBar" />
+
+    <style name="Theme.App.Dialog" parent="Theme.AppCompat.DayNight.Dialog">
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+    </style>
+
+    <!-- Window only: turns a translucent, floating launch theme into a full screen window via
+         setTheme() while keeping every color, including the DynamicColors and pure black
+         overlays applied before onCreate (a full theme there would replace them). -->
+    <style name="ThemeOverlay.App.FullscreenWindow" parent="">
+        <item name="android:windowIsFloating">false</item>
+        <item name="android:backgroundDimEnabled">false</item>
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+    </style>
+
+    <!-- Text style for the shared app heading layout. This AppCompat version is the fallback;
+         play-services-core overrides it with a Material 3 style of the same name. -->
+
+    <style name="TextAppearance.MicroG.AppHeading" parent="TextAppearance.AppCompat.Subhead">
+        <item name="android:textSize">20sp</item>
+        <item name="android:textColor">?android:attr/textColorPrimary</item>
+    </style>
+
+    <!-- Settings page and card colors. The app theme sets them per light/dark mode: the
+         grouped cards have to stand out from the page in both. Also declared in
+         microg-ui-tools, which does not depend on this module. -->
+    <attr name="colorSettingsPage" format="color" />
+    <attr name="colorSettingsCard" format="color" />
+
     <!-- Switch Bar -->
 
     <declare-styleable name="PreferenceTheme">
