@@ -9,24 +9,24 @@
     <string name="prefcat_location_wifi_title">Wi-Fi местоположение</string>
     <string name="prefcat_location_cell_title">Местоположение по мобильной сети</string>
     <string name="prefcat_geocoder_title">Определитель адресов</string>
-    <string name="pref_location_wifi_online_enabled_title">Запрос из онлайн-сервиса</string>
-    <string name="pref_location_wifi_online_enabled_summary">Получить местоположение на основе Wi-Fi из онлайн-сервиса местоположения.</string>
-    <string name="pref_location_wifi_moving_enabled_title">Запрос от точки доступа</string>
-    <string name="pref_location_wifi_moving_enabled_summary">Получать Wi-Fi местоположение непосредственно от поддерживаемых точек доступа при подключении.</string>
-    <string name="pref_location_wifi_learning_enabled_title">Запоминать от GPS</string>
-    <string name="pref_location_wifi_learning_enabled_summary">Сохранять Wi-Fi местоположения локально, когда используется GPS.</string>
-    <string name="pref_location_cell_online_enabled_title">Запрос из онлайн-сервиса</string>
-    <string name="pref_location_cell_online_enabled_summary">Получать местоположения вышек мобильной сети из онлайн-сервиса местоположения.</string>
-    <string name="pref_location_cell_learning_enabled_title">Запоминать от GPS</string>
-    <string name="pref_location_cell_learning_enabled_summary">Сохранять местоположения мобильной сети локально, когда используется GPS.</string>
+    <string name="pref_location_wifi_online_enabled_title">Запрашивать у онлайн-сервиса</string>
+    <string name="pref_location_wifi_online_enabled_summary">Получать местоположение по Wi-Fi из онлайн-сервиса геолокации.</string>
+    <string name="pref_location_wifi_moving_enabled_title">Запрашивать у точки доступа</string>
+    <string name="pref_location_wifi_moving_enabled_summary">Получать местоположение напрямую от поддерживаемых точек доступа Wi-Fi при подключении.</string>
+    <string name="pref_location_wifi_learning_enabled_title">Запоминать по GPS</string>
+    <string name="pref_location_wifi_learning_enabled_summary">Сохранять местоположения Wi-Fi на устройстве при использовании GPS.</string>
+    <string name="pref_location_cell_online_enabled_title">Запрашивать у онлайн-сервиса</string>
+    <string name="pref_location_cell_online_enabled_summary">Получать местоположения вышек мобильной сети из онлайн-сервиса геолокации.</string>
+    <string name="pref_location_cell_learning_enabled_title">Запоминать по GPS</string>
+    <string name="pref_location_cell_learning_enabled_summary">Сохранять местоположения мобильных сетей на устройстве при использовании GPS.</string>
     <string name="pref_geocoder_nominatim_enabled_title">Использовать Nominatim</string>
     <string name="pref_geocoder_nominatim_enabled_summary">Определять адреса с помощью OpenStreetMap Nominatim.</string>
     <string name="fragment_location_apps_title">Приложения с доступом к местоположению</string>
-    <string name="location_app_last_access_at">Последняя активность: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>
-    <string name="pref_location_app_force_coarse_title">Принудительно использовать грубое местоположение</string>
-    <string name="pref_location_app_force_coarse_summary">Всегда возвращать грубое местоположение этому приложению, игнорируя его уровень разрешений.</string>
-    <string name="prefcat_app_last_location">Последнее сообщённое местоположение</string>
-    <string name="location_settings_dialog_message_title_for_better_experience">Для лучшего опыта включите определение местоположения устройства, которое использует сервис местоположения microG.</string>
+    <string name="location_app_last_access_at">Последний доступ: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>
+    <string name="pref_location_app_force_coarse_title">Только приблизительное местоположение</string>
+    <string name="pref_location_app_force_coarse_summary">Всегда передавать этому приложению приблизительное местоположение независимо от уровня его разрешений.</string>
+    <string name="prefcat_app_last_location">Последнее переданное местоположение</string>
+    <string name="location_settings_dialog_message_title_for_better_experience">Для более удобной работы включите на устройстве определение местоположения, использующее службу геолокации microG</string>
     <string name="location_settings_dialog_message_title_to_continue">Чтобы продолжить, включите определение местоположения устройства, которое использует сервис местоположения microG.</string>
     <string name="location_settings_dialog_message_details_start_paragraph">Ваше устройство должно будет:</string>
     <string name="location_settings_dialog_message_location_services_gps_and_nlp">Использовать GPS, Wi-Fi, сотовые сети и датчики</string>
@@ -38,7 +38,7 @@
     <string name="pref_location_custom_url_summary">Это позволяет задать собственный URL сервиса. Недопустимые значения могут привести к тому, что сервисы местоположения будут не отвечать или станут полностью недоступными.</string>
     <string name="pref_location_custom_url_details">Путь /v1/geolocate добавляется автоматически. Если поставщику местоположения требуется ключ, его можно добавить в качестве параметра запроса к корневому URL.</string>
     <string name="pref_location_custom_url_input_hint">Пользовательский URL сервиса</string>
-    <string name="pref_location_custom_source_title">Пользовательское</string>
+    <string name="pref_location_custom_source_title">Свой</string>
     <string name="pref_location_source_title">Выберите онлайн-сервис местоположения</string>
     <string name="pref_location_source_terms">Условия / Конфиденциальность</string>
     <string name="pref_location_source_suggested">Рекомендуемый</string>
@@ -48,21 +48,21 @@
     <string name="location_data_export_wifi_title">Экспорт локальной базы местоположений Wi-Fi</string>
     <string name="location_data_export_cell_title">Экспорт локальной базы местоположений сотовых вышек</string>
     <string name="location_data_import_title">Импорт данных о местоположении из файла</string>
-    <string name="location_data_import_result_toast">Импортировано %1$d записей.</string>
-    <string name="prefcat_location_timeline_title">Хронология Google Maps</string>
+    <string name="location_data_import_result_toast">Импортировано записей: %1$d.</string>
+    <string name="prefcat_location_timeline_title">Хронология Google Карт</string>
     <string name="pref_location_timeline_title">Включить историю местоположений</string>
-    <string name="pref_location_timeline_summary">"Периодически записывайте информацию о вашем местоположении и делайте её доступной в хронологии Google Maps."</string>
+    <string name="pref_location_timeline_summary">"Периодически записывать ваше местоположение и показывать его в Хронологии Google Карт."</string>
     <string name="pref_location_timeline_upload_title">Синхронизировать с аккаунтом Google</string>
-    <string name="pref_location_timeline_upload_summary">"Синхронизируйте историю местоположений с серверами Google, чтобы её можно было отображать на других устройствах."</string>
+    <string name="pref_location_timeline_upload_summary">"Синхронизировать историю местоположений с серверами Google, чтобы она отображалась на других устройствах."</string>
     <!-- RE strings -->
-    <string name="prefcat_location_maps_title">Google Maps</string>
+    <string name="prefcat_location_maps_title">Google Карты</string>
     <string name="pref_map_engine_title">Рендерер карт</string>
     <!-- "Mapbox (MapLibre)" must be left untranslated .-->
     <string name="pref_map_engine_summary">Выберите движок для отображения карт в приложениях. Рекомендуется Mapbox (MapLibre).</string>
     <!-- "Stadia Maps" must be left untranslated .-->
     <string name="pref_stadia_key_title">API-ключ Stadia Maps</string>
-    <string name="pref_stadia_key_summary">Необязательно. Добавляет опцию рендерера Stadia Maps; Stadia требует API-ключ.</string>
+    <string name="pref_stadia_key_summary">Необязательно. Добавляет вариант отрисовки Stadia Maps; для Stadia нужен API-ключ.</string>
     <!-- "HMS (Huawei Map Kit)" must be left untranslated .-->
     <string name="pref_hms_key_title">API-ключ HMS (Huawei Map Kit)</string>
-    <string name="pref_hms_key_summary">Необязательно. Добавляет опцию рендерера HMS; требует HMS Core на устройстве.</string>
+    <string name="pref_hms_key_summary">Необязательно. Добавляет вариант отрисовки HMS; на устройстве нужен HMS Core.</string>
 </resources>
