@@ -22,7 +22,7 @@
         android:layout_height="wrap_content"
         android:orientation="horizontal"
         android:gravity="center_vertical"
-        android:paddingEnd="50dp"
+        android:paddingEnd="48dp"
         android:visibility="gone">
 
         <de.hdodenhof.circleimageview.CircleImageView
@@ -32,12 +32,12 @@
             android:scaleType="centerCrop" />
 
         <TextView
+            android:textAppearance="?attr/textAppearanceBodyMedium"
             android:id="@+id/player_name"
             android:layout_width="0dp"
             android:layout_weight="1"
             android:layout_height="wrap_content"
-            android:layout_marginStart="10dp"
-            android:textSize="14dp"
-            android:textColor="?android:attr/textColorPrimary" />
+            android:layout_marginStart="12dp"
+            android:textColor="?attr/colorOnSurface" />
     </LinearLayout>
 </LinearLayout>

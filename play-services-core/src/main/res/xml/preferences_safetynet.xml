@@ -49,18 +49,24 @@
             tools:icon="@drawable/ic_circle_check"
             tools:summary="@string/pref_test_summary_passed" />
     </PreferenceCategory>
-    <PreferenceCategory android:layout="@layout/preference_material_category_spacer">
+    <!-- Shown only together with the DroidGuard warning (SafetyNetFragment), so the
+         info panel below keeps its usual distance from the cards when it is hidden. -->
+    <PreferenceCategory
+        android:key="prefcat_droidguard_unsupported"
+        android:layout="@layout/preference_material_category_spacer"
+        app:isPreferenceVisible="false"
+        tools:isPreferenceVisible="true">
         <Preference
-            app:isPreferenceVisible="false"
-            tools:isPreferenceVisible="true"
             android:icon="@drawable/ic_circle_warn"
             android:key="pref_droidguard_unsupported"
             android:layout="@layout/preference_material_single"
             android:selectable="false"
             android:summary="@string/pref_droidguard_unsupported_summary" />
-        <org.microg.gms.ui.FooterPreference
-            android:key="pref_safetynet_summary"
-            android:selectable="false"
-            android:title="@string/safetynet_intro" />
     </PreferenceCategory>
+    <Preference
+        android:icon="@drawable/ic_information"
+        android:key="pref_safetynet_summary"
+        android:layout="@layout/preference_material_information"
+        android:selectable="false"
+        android:title="@string/safetynet_intro" />
 </PreferenceScreen>

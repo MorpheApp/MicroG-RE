@@ -39,10 +39,12 @@ class ExposureNotificationsFragment : PreferenceFragmentCompat() {
     private lateinit var exposureNearbyNotGranted: Preference
     private lateinit var exposureBluetoothUnsupported: Preference
     private lateinit var exposureBluetoothNoAdvertisement: Preference
+    private lateinit var exposureErrors: PreferenceCategory
     private lateinit var exposureApps: PreferenceCategory
     private lateinit var exposureAppsNone: Preference
     private lateinit var collectedRpis: Preference
     private lateinit var advertisingId: Preference
+    private lateinit var exposureIds: PreferenceCategory
     private var turningBluetoothOn: Boolean = false
     private val handler = Handler()
     private val updateStatusRunnable = Runnable { updateStatus() }
@@ -62,10 +64,13 @@ class ExposureNotificationsFragment : PreferenceFragmentCompat() {
         exposureNearbyNotGranted = preferenceScreen.findPreference("pref_exposure_error_nearby_not_granted") ?: exposureNearbyNotGranted
         exposureBluetoothUnsupported = preferenceScreen.findPreference("pref_exposure_error_bluetooth_unsupported") ?: exposureBluetoothUnsupported
         exposureBluetoothNoAdvertisement = preferenceScreen.findPreference("pref_exposure_error_bluetooth_no_advertise") ?: exposureBluetoothNoAdvertisement
+        exposureErrors = preferenceScreen.findPreference("prefcat_exposure_errors") ?: exposureErrors
+        exposureErrors.applyCardShapes(hideWhenEmpty = true)
         exposureApps = preferenceScreen.findPreference("prefcat_exposure_apps") ?: exposureApps
         exposureAppsNone = preferenceScreen.findPreference("pref_exposure_apps_none") ?: exposureAppsNone
         collectedRpis = preferenceScreen.findPreference("pref_exposure_collected_rpis") ?: collectedRpis
         advertisingId = preferenceScreen.findPreference("pref_exposure_advertising_id") ?: advertisingId
+        exposureIds = preferenceScreen.findPreference("prefcat_exposure_ids") ?: exposureIds
 
         switchBarPreference.setOnPreferenceChangeListener { _, newValue ->
             val newStatus = newValue as Boolean
@@ -83,6 +88,7 @@ class ExposureNotificationsFragment : PreferenceFragmentCompat() {
             lifecycleScope.launchWhenStarted {
                 turningBluetoothOn = true
                 it.isVisible = false
+                exposureErrors.applyCardShapes(hideWhenEmpty = true)
                 val adapter = BluetoothAdapter.getDefaultAdapter()
                 if (adapter != null && !adapter.enableAsync(requireContext())) {
                     turningBluetoothOn = false
@@ -139,6 +145,9 @@ class ExposureNotificationsFragment : PreferenceFragmentCompat() {
         lifecycleScope.launchWhenResumed {
             handler.postDelayed(updateStatusRunnable, UPDATE_STATUS_INTERVAL)
             val enabled = getExposureNotificationsServiceInfo(appContext).configuration.enabled
+            // The apps header follows the info panel while it shows: drop its top space, as the
+            // panel already leaves 24dp below itself. Set before the visibility change rebuilds the list.
+            exposureApps.layoutResource = if (enabled) R.layout.preference_material_category else R.layout.preference_material_category_small
             exposureEnableInfo.isVisible = !enabled
 
             val bluetoothSupported = ScannerService.isSupported(appContext)
@@ -154,8 +163,10 @@ class ExposureNotificationsFragment : PreferenceFragmentCompat() {
             exposureBluetoothOff.isVisible = enabled && bluetoothSupported == null && !turningBluetoothOn
             exposureBluetoothUnsupported.isVisible = enabled && bluetoothSupported == false
             exposureBluetoothNoAdvertisement.isVisible = enabled && bluetoothSupported == true && advertisingSupported != true
+            exposureErrors.applyCardShapes(hideWhenEmpty = true)
 
             advertisingId.isVisible = enabled && advertisingSupported == true
+            exposureIds.applyCardShapes()
         }
     }
 
@@ -190,6 +201,7 @@ class ExposureNotificationsFragment : PreferenceFragmentCompat() {
             } else {
                 advertisingId.isVisible = false
             }
+            exposureIds.applyCardShapes()
             exposureApps.removeAll()
             if (apps.isEmpty()) {
                 exposureApps.addPreference(exposureAppsNone)
@@ -198,6 +210,7 @@ class ExposureNotificationsFragment : PreferenceFragmentCompat() {
                     exposureApps.addPreference(app)
                 }
             }
+            exposureApps.applyCardShapes(secondary = true)
         }
     }
 

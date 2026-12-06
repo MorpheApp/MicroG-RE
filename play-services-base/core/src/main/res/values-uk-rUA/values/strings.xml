@@ -19,6 +19,6 @@
     <string name="service_status_enabled">Увімкнено</string>
     <string name="service_status_automatic">Автоматично</string>
     <string name="service_status_manual">Ручне</string>
-    <string name="service_status_enabled_short">Увімкнено</string>
-    <string name="service_status_disabled_short">Вимкнено</string>
+    <string name="service_status_enabled_short">Увімк.</string>
+    <string name="service_status_disabled_short">Вимк.</string>
 </resources>

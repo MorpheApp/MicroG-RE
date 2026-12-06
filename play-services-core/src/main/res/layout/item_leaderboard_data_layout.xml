@@ -3,25 +3,25 @@
     android:orientation="vertical"
     android:gravity="center_vertical"
     android:layout_width="match_parent"
-    android:paddingStart="18dp"
+    android:paddingStart="16dp"
     android:layout_height="wrap_content">
 
     <de.hdodenhof.circleimageview.CircleImageView
         android:id="@+id/leaderboard_logo"
         android:layout_marginTop="12dp"
-        android:layout_width="42dp"
-        android:layout_height="42dp" />
+        android:layout_width="40dp"
+        android:layout_height="40dp" />
 
     <TextView
+        android:textAppearance="?attr/textAppearanceBodyLarge"
         android:id="@+id/leaderboard_title"
         android:layout_alignTop="@id/leaderboard_logo"
-        android:layout_marginStart="12dp"
+        android:layout_marginStart="16dp"
         android:layout_toEndOf="@id/leaderboard_logo"
         android:layout_alignBottom="@id/leaderboard_logo"
         android:gravity="center_vertical"
         android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:textSize="16sp" />
+        android:layout_height="wrap_content" />
 
     <View
         android:id="@+id/leaderboard_line"
@@ -29,7 +29,7 @@
         android:layout_alignStart="@id/leaderboard_title"
         android:layout_below="@id/leaderboard_logo"
         android:layout_width="match_parent"
-        android:background="?android:attr/listDivider"
+        android:background="?attr/colorOutlineVariant"
         android:layout_height="1dp"/>
 
 </RelativeLayout>

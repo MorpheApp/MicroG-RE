@@ -54,7 +54,7 @@ class PushNotificationFragment : PreferenceFragmentCompat() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        view.setBackgroundColor(MaterialColors.getColor(view, android.R.attr.colorBackground))
+        view.setBackgroundColor(MaterialColors.getColor(view, org.microg.gms.base.core.R.attr.colorSettingsPage))
         // In the app bar while the page is the one shown
         requireActivity().addMenuProvider(menuProvider, viewLifecycleOwner, Lifecycle.State.RESUMED)
     }

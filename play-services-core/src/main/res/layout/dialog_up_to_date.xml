@@ -52,7 +52,7 @@
                 android:layout_weight="1"
                 android:text="@string/update_include_prerelease"
                 android:textAppearance="?attr/textAppearanceBodyLarge"
-                android:textColor="?android:attr/textColorPrimary" />
+                android:textColor="?attr/colorOnSurface" />
 
             <com.google.android.material.materialswitch.MaterialSwitch
                 android:id="@+id/up_to_date_prerelease_switch"

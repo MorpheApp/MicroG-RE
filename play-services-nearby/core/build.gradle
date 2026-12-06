@@ -25,6 +25,7 @@ dependencies {
     implementation "org.jetbrains.kotlinx:kotlinx-coroutines-core:$coroutineVersion"
     implementation "org.jetbrains.kotlinx:kotlinx-coroutines-android:$coroutineVersion"
 
+    implementation "com.google.android.material:material:$materialVersion"
     implementation "com.squareup.wire:wire-runtime:$wireVersion"
 
     testImplementation 'junit:junit:4.13.2'

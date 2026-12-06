@@ -60,7 +60,7 @@
             android:name="org.microg.gms.nearby.exposurenotification.ui.ExposureNotificationsConfirmActivity"
             android:exported="false"
             android:process=":ui"
-            android:theme="@style/Theme.AppCompat.DayNight.Dialog.Alert.NoActionBar">
+            android:theme="@style/Theme.App.Dialog">
             <intent-filter>
                 <action android:name="${basePackageName}.gms.nearby.exposurenotification.CONFIRM" />
             </intent-filter>
@@ -69,7 +69,7 @@
             android:name="org.microg.gms.nearby.exposurenotification.ui.ExposureNotificationsSettingsActivity"
             android:exported="false"
             android:process=":ui"
-            android:theme="@style/Theme.AppCompat.DayNight">
+            android:theme="@style/Theme.App">
             <intent-filter android:priority="-100">
                 <action android:name="${basePackageName}.android.gms.settings.EXPOSURE_NOTIFICATION_SETTINGS" />
                 <category android:name="android.intent.category.DEFAULT" />

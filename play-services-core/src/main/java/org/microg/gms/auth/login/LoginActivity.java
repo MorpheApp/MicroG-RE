@@ -23,15 +23,21 @@ import android.annotation.SuppressLint;
 import android.content.Context;
 import android.content.Intent;
 import android.content.res.Configuration;
+import android.graphics.Bitmap;
 import android.graphics.Color;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
 import android.net.ConnectivityManager;
 import android.net.NetworkInfo;
 import android.net.Uri;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.text.TextUtils;
 import android.util.Base64;
 import android.util.Log;
 import android.view.KeyEvent;
+import android.view.PixelCopy;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.inputmethod.InputMethodManager;
@@ -45,8 +51,12 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.StringRes;
+import androidx.core.graphics.ColorUtils;
+import androidx.core.view.WindowCompat;
+import androidx.core.view.WindowInsetsControllerCompat;
 import androidx.webkit.WebSettingsCompat;
 import androidx.webkit.WebViewClientCompat;
+import androidx.webkit.WebViewCompat;
 import androidx.webkit.WebViewFeature;
 
 import com.google.android.gms.R;
@@ -154,6 +164,7 @@ public class LoginActivity extends AssistantActivity {
             @Override
             public void onPageFinished(WebView view, String url) {
                 Log.d(TAG, "pageFinished: " + view.getUrl());
+                if (view.getVisibility() == VISIBLE) matchFrameToPageSoon();
                 Uri uri = Uri.parse(view.getUrl());
 
                 // Begin login.
@@ -367,6 +378,67 @@ public class LoginActivity extends AssistantActivity {
         if (scrollView != null) {
             scrollView.setVisibility(visible ? INVISIBLE : View.VISIBLE);
         }
+        if (visible) {
+            matchFrameToPageSoon();
+        } else {
+            restoreFrame();
+        }
+    }
+
+    // The sign-in form is Google's page: rather than restyling it, the status and navigation
+    // bar strips around it take the page's own background color while it shows.
+
+    private Drawable frameBackground;
+
+    private void matchFrameToPageSoon() {
+        if (WebViewFeature.isFeatureSupported(WebViewFeature.VISUAL_STATE_CALLBACK)) {
+            WebViewCompat.postVisualStateCallback(webView, 0, requestId -> matchFrameToPage());
+        } else {
+            webView.postDelayed(this::matchFrameToPage, 500);
+        }
+    }
+
+    private void matchFrameToPage() {
+        if (webView.getVisibility() != VISIBLE || webView.getWidth() == 0 || webView.getHeight() == 0) return;
+        if (SDK_INT >= 26) {
+            // Sample what is actually drawn (dark mode may recolor the page): a pixel at the
+            // left edge, halfway down, where the page shows only its background.
+            int[] location = new int[2];
+            webView.getLocationInWindow(location);
+            int x = location[0] + 2;
+            int y = location[1] + webView.getHeight() / 2;
+            Bitmap pixel = Bitmap.createBitmap(1, 1, Bitmap.Config.ARGB_8888);
+            try {
+                PixelCopy.request(getWindow(), new Rect(x, y, x + 1, y + 1), pixel, result -> {
+                    if (result == PixelCopy.SUCCESS) applyFrameColor(pixel.getPixel(0, 0));
+                }, new Handler(Looper.getMainLooper()));
+                return;
+            } catch (IllegalArgumentException e) {
+                Log.w(TAG, "Could not sample the sign-in page color", e);
+            }
+        }
+        applyFrameColor(isSystemDarkTheme(this) ? Color.BLACK : Color.WHITE);
+    }
+
+    private void applyFrameColor(int color) {
+        if (webView.getVisibility() != VISIBLE) return;
+        View root = findViewById(R.id.auth_root);
+        if (frameBackground == null) frameBackground = root.getBackground();
+        root.setBackgroundColor(color | 0xFF000000);
+        setLightSystemBars(ColorUtils.calculateLuminance(color) > 0.5);
+    }
+
+    private void restoreFrame() {
+        if (frameBackground == null) return;
+        findViewById(R.id.auth_root).setBackground(frameBackground);
+        frameBackground = null;
+        setLightSystemBars(!isSystemDarkTheme(this));
+    }
+
+    private void setLightSystemBars(boolean light) {
+        WindowInsetsControllerCompat controller = WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView());
+        controller.setAppearanceLightStatusBars(light);
+        controller.setAppearanceLightNavigationBars(light);
     }
 
     private void showError(int errorRes) {

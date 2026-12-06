@@ -22,7 +22,6 @@ public abstract class AbstractSettingsActivity extends AppCompatActivity {
     protected int preferencesResource = 0;
     private ViewGroup customBarContainer;
     protected int customBarLayout = 0;
-    protected SwitchBar switchBar;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -35,8 +34,6 @@ public abstract class AbstractSettingsActivity extends AppCompatActivity {
         if (showHomeAsUp) {
             Objects.requireNonNull(getSupportActionBar()).setDisplayHomeAsUpEnabled(true);
         }
-
-        switchBar = (SwitchBar) findViewById(R.id.switch_bar);
 
         customBarContainer = (ViewGroup) findViewById(R.id.custom_bar);
         if (customBarLayout != 0) {
@@ -61,10 +58,6 @@ public abstract class AbstractSettingsActivity extends AppCompatActivity {
             customBarContainer.removeAllViews();
             customBarContainer.addView(getLayoutInflater().inflate(customBarLayout, customBarContainer, false));
         }
-    }
-
-    public SwitchBar getSwitchBar() {
-        return switchBar;
     }
 
     public void replaceFragment(Fragment fragment) {

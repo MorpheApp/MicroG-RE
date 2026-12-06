@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?><!--
+  ~ SPDX-FileCopyrightText: 2026 microG Project Team
+  ~ SPDX-License-Identifier: Apache-2.0
+  -->
+
+<!-- Action banners in the Exposure Notifications confirm dialog: M3 primary container with
+     large (16dp) corners; their text, icon and button use colorOnPrimaryContainer. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <corners android:radius="16dp" />
+    <solid android:color="?attr/colorPrimaryContainer" />
+</shape>

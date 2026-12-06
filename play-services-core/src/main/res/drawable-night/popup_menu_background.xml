@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Popup and overflow menus: M3 Expressive style rounded container (16dp) with 8dp of
+     space above and below the items. Dark mode: the brightest surface, the settings card
+     color, so the menu stands out from the settings page. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <solid android:color="?attr/colorSurfaceBright" />
+    <corners android:radius="16dp" />
+    <padding
+        android:bottom="8dp"
+        android:top="8dp" />
+</shape>

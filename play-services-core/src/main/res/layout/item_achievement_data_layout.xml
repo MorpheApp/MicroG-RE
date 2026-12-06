@@ -13,25 +13,26 @@
         android:layout_height="56dp" />
 
     <TextView
+        android:textAppearance="?attr/textAppearanceBodyLarge"
         android:id="@+id/achievement_title"
         android:layout_alignTop="@id/achievement_logo"
         android:layout_marginStart="12dp"
         android:layout_toEndOf="@id/achievement_logo"
         android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:textSize="16sp" />
+        android:layout_height="wrap_content" />
 
     <TextView
+        android:textAppearance="?attr/textAppearanceLabelSmall"
         android:id="@+id/achievement_content"
         android:layout_marginStart="12dp"
         android:layout_toEndOf="@id/achievement_logo"
         android:layout_alignBottom="@id/achievement_logo"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:textSize="10sp"
-        android:textColor="?android:attr/textColorSecondary" />
+        android:textColor="?attr/colorOnSurfaceVariant" />
 
     <TextView
+        android:textAppearance="?attr/textAppearanceBodySmall"
         android:id="@+id/achievement_desc"
         android:layout_marginStart="12dp"
         android:layout_below="@id/achievement_title"
@@ -39,15 +40,14 @@
         android:layout_toEndOf="@id/achievement_logo"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:textSize="12sp"
-        android:textColor="?android:attr/textColorSecondary" />
+        android:textColor="?attr/colorOnSurfaceVariant" />
 
     <View
         android:layout_marginTop="12dp"
         android:layout_alignStart="@id/achievement_title"
         android:layout_below="@id/achievement_logo"
         android:layout_width="match_parent"
-        android:background="?android:attr/listDivider"
+        android:background="?attr/colorOutlineVariant"
         android:layout_height="1dp"/>
 
 </RelativeLayout>

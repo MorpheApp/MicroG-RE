@@ -10,7 +10,7 @@
         android:id="@+id/material_card_view"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        app:cardBackgroundColor="?attr/colorSurfaceContainer">
+        app:cardBackgroundColor="?attr/colorSettingsCard">
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
@@ -46,12 +46,15 @@
                 app:layout_constraintTop_toBottomOf="@id/self_check_name"
                 tools:text="@string/self_check_desc" />
 
+            <!-- Chips keep their 48dp touch targets, which already leave 16dp between
+                 rows; extra row spacing on top would push them 24dp apart. -->
             <com.google.android.material.chip.ChipGroup
                 android:id="@+id/self_check_chip_group"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:visibility="gone"
+                app:chipSpacingVertical="0dp"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="@id/self_check_name"
                 app:layout_constraintStart_toStartOf="@id/self_check_name"

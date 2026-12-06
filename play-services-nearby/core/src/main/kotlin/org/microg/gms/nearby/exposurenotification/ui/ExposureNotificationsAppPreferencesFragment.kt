@@ -126,11 +126,13 @@ class ExposureNotificationsAppPreferencesFragment : PreferenceFragmentCompat() {
                 reportedExposuresUpdated.summary = getString(R.string.pref_exposure_app_last_report_summary_diagnosis_keys, keysInvolved?.toInt()
                         ?: 0)
                 reportedExposures.addPreference(reportedExposuresUpdated)
+                reportedExposures.applyCardShapes()
 
                 val apiUsageSummary = methodUsageHistogram.map {
                     getString(R.string.pref_exposure_app_api_usage_summary_line, it.second, it.first.let { "<small><tt>$it</tt></small>" })
                 }.joinToString("<br>").takeIf { it.isNotEmpty() }
                 apiUsage.isVisible = apiUsageSummary != null
+                apiUsage.parent?.applyCardShapes(hideWhenEmpty = true)
                 apiUsage.summary = HtmlCompat.fromHtml(apiUsageSummary.orEmpty(), HtmlCompat.FROM_HTML_MODE_COMPACT).trim()
             }
         }

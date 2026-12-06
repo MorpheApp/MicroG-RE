@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?><!--
+  ~ SPDX-FileCopyrightText: 2026 microG Project Team
+  ~ SPDX-License-Identifier: Apache-2.0
+  -->
+
+<!-- Label of a switch that sits on a colorPrimaryContainer card. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:alpha="0.38" android:color="?attr/colorOnPrimaryContainer" android:state_enabled="false" />
+    <item android:color="?attr/colorOnPrimaryContainer" />
+</selector>

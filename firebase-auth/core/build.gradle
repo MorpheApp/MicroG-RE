@@ -21,6 +21,8 @@ dependencies {
     implementation "org.jetbrains.kotlinx:kotlinx-coroutines-android:$coroutineVersion"
 
     implementation "com.android.volley:volley:$volleyVersion"
+
+    implementation "com.google.android.material:material:$materialVersion"
 }
 
 android {

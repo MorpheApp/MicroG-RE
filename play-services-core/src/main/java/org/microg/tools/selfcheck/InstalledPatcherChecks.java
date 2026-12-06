@@ -82,7 +82,7 @@ public class InstalledPatcherChecks implements SelfCheckGroup {
         String resolution = isPositive ? "" : context.getString(R.string.self_check_resolution_patched_app_installed, sourceName);
 
         if (!isPositive) {
-            Drawable downloadIcon = ContextCompat.getDrawable(context, R.drawable.ic_download);
+            Drawable downloadIcon = ContextCompat.getDrawable(context, R.drawable.ic_self_check_download);
             String downloadText = context.getString(R.string.self_check_action_download_morphe);
             chips.add(new ChipInfo(downloadText, downloadIcon, v -> {
                 Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse("https://morphe.software/"));
