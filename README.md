@@ -18,14 +18,18 @@ microG Services is a FLOSS (Free/Libre Open Source Software) framework to allow 
 
 ### Download variants
 
-Six variants are offered:
+Ten variants are offered:
 
 - `microg-version.apk` — Universal
 - `microg-version-noicon.apk` — Universal, icon hidden
 - `microg-version-icon-arm64-v8a.apk` — ARM64
 - `microg-version-icon-armeabi-v7a.apk` — ARMv7 (32-bit)
+- `microg-version-icon-x86.apk` — x86 (32-bit)
+- `microg-version-icon-x86_64.apk` — x86_64
 - `microg-version-noicon-arm64-v8a.apk` — ARM64, icon hidden
 - `microg-version-noicon-armeabi-v7a.apk` — ARMv7 (32-bit), icon hidden
+- `microg-version-noicon-x86.apk` — x86 (32-bit), icon hidden
+- `microg-version-noicon-x86_64.apk` — x86_64, icon hidden
 
 `-noicon` is identical in features and behavior except the MicroG icon is hidden in the device launcher.
 The app can be opened from the app info found in the device system app list.
@@ -34,6 +38,9 @@ The app can be opened from the app info found in the device system app list.
 Most modern phones can use this release.
 
 `armeabi-v7a` contains only 32-bit ARM native libraries and is for devices using a 32-bit Android userspace, including some devices with ARM64-capable CPUs.
+
+`x86_64` contains only 64-bit x86 native libraries and is for x86_64 systems, such as Android emulators and x86_64-based ChromeOS/Android-x86 installations.
+`x86` contains only 32-bit x86 native libraries and is for 32-bit x86 systems.
 
 If you are unsure which variant to use, download the universal APK (`microg-version.apk`).
 

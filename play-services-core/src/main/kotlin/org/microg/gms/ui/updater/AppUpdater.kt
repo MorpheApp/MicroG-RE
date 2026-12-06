@@ -99,6 +99,21 @@ object AppUpdater {
     private const val TIMEOUT_MS = 15000
     private const val TAG = "AppUpdater"
 
+    /**
+     * ABI tokens used in release asset names; an asset without one of these is the
+     * universal APK. "x86_64" must be listed before "x86", as the latter is a prefix
+     * match of the former.
+     */
+    private val KNOWN_ABI_TOKENS = listOf("arm64-v8a", "armeabi-v7a", "x86_64", "x86")
+
+    /** The ABI token of a release asset name, or null for the universal APK. */
+    private fun abiTokenOf(assetName: String): String? =
+        KNOWN_ABI_TOKENS.firstOrNull { assetName.contains(it) }
+
+    /** The device's most preferred ABI that also has a dedicated release asset, if any. */
+    private fun primaryAbiToken(): String? =
+        Build.SUPPORTED_ABIS.firstOrNull { it in KNOWN_ABI_TOKENS }
+
     /** Automatic checks run at most once every [UPDATE_COOLDOWN_MS]; manual checks always run. */
     private const val UPDATE_COOLDOWN_MS = 24 * 60 * 60 * 1000L
 
@@ -225,17 +240,22 @@ object AppUpdater {
                 candidateUrls.add(update.assetUrl)
             }
 
-            // 2. Direct GitHub release asset URL fallback
+            // 2. Direct GitHub release asset URL fallback: this device's ABI variant
+            // first, then the universal APK (which also contains its native libraries).
             val cleanVersion = BuildConfig.VERSION_NAME.trim().removePrefix("v").removePrefix("V")
             val tag = "v$cleanVersion"
-            val isArm64 = Build.SUPPORTED_ABIS.any { it == "arm64-v8a" }
-            val assetFileName = if (isArm64) "microg-$cleanVersion-noicon-arm64-v8a.apk" else "microg-$cleanVersion-noicon.apk"
-
-            val directUrlTag = "https://github.com/MorpheApp/MicroG-RE/releases/download/$tag/$assetFileName"
-            val directUrlLatest = "https://github.com/MorpheApp/MicroG-RE/releases/latest/download/$assetFileName"
-
-            if (!candidateUrls.contains(directUrlTag)) candidateUrls.add(directUrlTag)
-            if (!candidateUrls.contains(directUrlLatest)) candidateUrls.add(directUrlLatest)
+            val assetFileNames = buildList {
+                primaryAbiToken()?.let { add("microg-$cleanVersion-noicon-$it.apk") }
+                add("microg-$cleanVersion-noicon.apk")
+            }
+            for (assetFileName in assetFileNames) {
+                val directUrlTag =
+                    "https://github.com/MorpheApp/MicroG-RE/releases/download/$tag/$assetFileName"
+                val directUrlLatest =
+                    "https://github.com/MorpheApp/MicroG-RE/releases/latest/download/$assetFileName"
+                if (!candidateUrls.contains(directUrlTag)) candidateUrls.add(directUrlTag)
+                if (!candidateUrls.contains(directUrlLatest)) candidateUrls.add(directUrlLatest)
+            }
 
             val targetFile = File(activity.cacheDir, "$DOWNLOAD_DIR/microg-re-noicon-update.apk")
             var downloadedFile: File? = null
@@ -839,8 +859,10 @@ object AppUpdater {
 
     /**
      * Picks the APK matching the installed variant, so an update installs as an upgrade of
-     * the same build: same ABI (arm64-v8a on 64-bit devices, universal otherwise) and the
-     * same launcher-icon variant (normal vs -noicon).
+     * the same build: same ABI (the device's primary ABI if it has a dedicated asset,
+     * otherwise universal) and the same launcher-icon variant (normal vs -noicon).
+     * Split APKs for a different ABI are never selected when a usable asset exists:
+     * they do not contain this device's native libraries and would not install.
      */
     private fun pickAsset(
         assets: JsonArray,
@@ -851,18 +873,26 @@ object AppUpdater {
             obj.get("name")?.asString?.lowercase()?.endsWith(".apk") == true
         }
         if (apks.isEmpty()) return null
-        val arm64Preferred = Build.SUPPORTED_ABIS.any { it == "arm64-v8a" }
+        val primaryAbi = primaryAbiToken()
         fun nameOf(asset: JsonObject) = asset.get("name")?.asString?.lowercase() ?: ""
-        val sameAbi = apks.filter {
-            nameOf(it).contains("arm64-v8a") == arm64Preferred
+        fun abiOf(asset: JsonObject) = abiTokenOf(nameOf(asset))
+        // Dedicated asset for this ABI, plus the universal assets (no ABI token).
+        val installable = apks.filter { asset ->
+            val abi = abiOf(asset)
+            abi == null || abi == primaryAbi
         }
-        val exact = sameAbi.firstOrNull { nameOf(it).contains("noicon") == noiconVariant }
+        fun firstNoiconMatch(list: List<JsonObject>, noicon: Boolean) =
+            list.firstOrNull { nameOf(it).contains("noicon") == noicon }
+        val exact = installable.firstOrNull {
+            abiOf(it) == primaryAbi && nameOf(it).contains("noicon") == noiconVariant
+        } ?: firstNoiconMatch(installable.filter { abiOf(it) == null }, noiconVariant)
         if (strictVariantMatch) {
-            val anyAbiMatch = apks.firstOrNull { nameOf(it).contains("noicon") == noiconVariant }
-            return exact ?: anyAbiMatch
+            return exact
+                ?: firstNoiconMatch(installable, noiconVariant)
+                ?: firstNoiconMatch(apks, noiconVariant)
         }
-        val variantFallback = sameAbi.firstOrNull { nameOf(it).contains("noicon") != noiconVariant }
-        val anyAbi = apks.firstOrNull { nameOf(it).contains("noicon") == noiconVariant }
+        val variantFallback = firstNoiconMatch(installable, !noiconVariant)
+        val anyAbi = firstNoiconMatch(apks, noiconVariant)
         return exact ?: variantFallback ?: anyAbi
     }
 
@@ -1082,7 +1112,7 @@ object AppUpdater {
             preferNoicon = activity.resources.getBoolean(R.bool.hide_launcher_icon_available),
             directFileNameBuilder = { version, noicon ->
                 if (noicon) "microg-$version-noicon-armeabi-v7a.apk"
-                else "microg-$version-armeabi-v7a.apk"
+                else "microg-$version-icon-armeabi-v7a.apk"
             }
         )
     }

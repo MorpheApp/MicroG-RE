@@ -195,6 +195,42 @@ jobs:
         run: |
           cp "${{ steps.sign_armv7.outputs.signedFile }}" "dist/microg-${{ steps.version.outputs.tag }}-icon-armeabi-v7a.apk"
 
+      - name: "Build x86 icon APK"
+        run: "./gradlew --no-daemon :play-services-core:assembleDefaultRelease -Pabi=x86"
+
+      - name: "Sign x86 icon APK"
+        id: sign_x86
+        uses: ilharp/sign-android-release@v2
+        with:
+          releaseDir: play-services-core/build/outputs/apk/default/release
+          signingKey: ${{ secrets.KEYSTORE_B64 }}
+          keyAlias: ${{ secrets.KEYSTORE_ENTRY_ALIAS }}
+          keyStorePassword: ${{ secrets.KEYSTORE_PASSWORD }}
+          keyPassword: ${{ secrets.KEYSTORE_ENTRY_PASSWORD }}
+          buildToolsVersion: 37.0.0
+
+      - name: "Prepare x86 icon APK"
+        run: |
+          cp "${{ steps.sign_x86.outputs.signedFile }}" "dist/microg-${{ steps.version.outputs.tag }}-icon-x86.apk"
+
+      - name: "Build x86_64 icon APK"
+        run: "./gradlew --no-daemon :play-services-core:assembleDefaultRelease -Pabi=x86_64"
+
+      - name: "Sign x86_64 icon APK"
+        id: sign_x86_64
+        uses: ilharp/sign-android-release@v2
+        with:
+          releaseDir: play-services-core/build/outputs/apk/default/release
+          signingKey: ${{ secrets.KEYSTORE_B64 }}
+          keyAlias: ${{ secrets.KEYSTORE_ENTRY_ALIAS }}
+          keyStorePassword: ${{ secrets.KEYSTORE_PASSWORD }}
+          keyPassword: ${{ secrets.KEYSTORE_ENTRY_PASSWORD }}
+          buildToolsVersion: 37.0.0
+
+      - name: "Prepare x86_64 icon APK"
+        run: |
+          cp "${{ steps.sign_x86_64.outputs.signedFile }}" "dist/microg-${{ steps.version.outputs.tag }}-icon-x86_64.apk"
+
       - name: "Build universal noicon APK"
         run: "./gradlew --no-daemon :play-services-core:assembleDefaultRelease -PnoIcon=true"
 
@@ -248,6 +284,42 @@ jobs:
       - name: "Prepare ARMv7 noicon APK"
         run: |
           cp "${{ steps.sign_noicon_armv7.outputs.signedFile }}" "dist/microg-${{ steps.version.outputs.tag }}-noicon-armeabi-v7a.apk"
+
+      - name: "Build x86 noicon APK"
+        run: "./gradlew --no-daemon :play-services-core:assembleDefaultRelease -PnoIcon=true -Pabi=x86"
+
+      - name: "Sign x86 noicon APK"
+        id: sign_noicon_x86
+        uses: ilharp/sign-android-release@v2
+        with:
+          releaseDir: play-services-core/build/outputs/apk/default/release
+          signingKey: ${{ secrets.KEYSTORE_B64 }}
+          keyAlias: ${{ secrets.KEYSTORE_ENTRY_ALIAS }}
+          keyStorePassword: ${{ secrets.KEYSTORE_PASSWORD }}
+          keyPassword: ${{ secrets.KEYSTORE_ENTRY_PASSWORD }}
+          buildToolsVersion: 37.0.0
+
+      - name: "Prepare x86 noicon APK"
+        run: |
+          cp "${{ steps.sign_noicon_x86.outputs.signedFile }}" "dist/microg-${{ steps.version.outputs.tag }}-noicon-x86.apk"
+
+      - name: "Build x86_64 noicon APK"
+        run: "./gradlew --no-daemon :play-services-core:assembleDefaultRelease -PnoIcon=true -Pabi=x86_64"
+
+      - name: "Sign x86_64 noicon APK"
+        id: sign_noicon_x86_64
+        uses: ilharp/sign-android-release@v2
+        with:
+          releaseDir: play-services-core/build/outputs/apk/default/release
+          signingKey: ${{ secrets.KEYSTORE_B64 }}
+          keyAlias: ${{ secrets.KEYSTORE_ENTRY_ALIAS }}
+          keyStorePassword: ${{ secrets.KEYSTORE_PASSWORD }}
+          keyPassword: ${{ secrets.KEYSTORE_ENTRY_PASSWORD }}
+          buildToolsVersion: 37.0.0
+
+      - name: "Prepare x86_64 noicon APK"
+        run: |
+          cp "${{ steps.sign_noicon_x86_64.outputs.signedFile }}" "dist/microg-${{ steps.version.outputs.tag }}-noicon-x86_64.apk"
 
       - name: "List APKs"
         run: ls -lh dist/
@@ -353,6 +425,22 @@ jobs:
           archive: false
           path: dist/microg-${{ steps.version.outputs.tag }}-icon-armeabi-v7a.apk
 
+      - name: "Upload APK (x86 icon)"
+        uses: actions/upload-artifact@v7
+        with:
+          name: MicroG-RE-x86
+          if-no-files-found: error
+          archive: false
+          path: dist/microg-${{ steps.version.outputs.tag }}-icon-x86.apk
+
+      - name: "Upload APK (x86_64 icon)"
+        uses: actions/upload-artifact@v7
+        with:
+          name: MicroG-RE-x86_64
+          if-no-files-found: error
+          archive: false
+          path: dist/microg-${{ steps.version.outputs.tag }}-icon-x86_64.apk
+
       - name: "Upload APK (universal noicon)"
         uses: actions/upload-artifact@v7
         with:
@@ -376,3 +464,19 @@ jobs:
           if-no-files-found: error
           archive: false
           path: dist/microg-${{ steps.version.outputs.tag }}-noicon-armeabi-v7a.apk
+
+      - name: "Upload APK (x86 noicon)"
+        uses: actions/upload-artifact@v7
+        with:
+          name: MicroG-RE-noicon-x86
+          if-no-files-found: error
+          archive: false
+          path: dist/microg-${{ steps.version.outputs.tag }}-noicon-x86.apk
+
+      - name: "Upload APK (x86_64 noicon)"
+        uses: actions/upload-artifact@v7
+        with:
+          name: MicroG-RE-noicon-x86_64
+          if-no-files-found: error
+          archive: false
+          path: dist/microg-${{ steps.version.outputs.tag }}-noicon-x86_64.apk
