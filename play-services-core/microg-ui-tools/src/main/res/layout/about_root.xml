@@ -227,6 +227,7 @@
                 app:icon="@drawable/ic_donate" />
 
             <LinearLayout
+                android:id="@+id/about_links_row_1"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
@@ -252,6 +253,7 @@
             </LinearLayout>
 
             <LinearLayout
+                android:id="@+id/about_links_row_2"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
@@ -277,6 +279,7 @@
             </LinearLayout>
 
             <LinearLayout
+                android:id="@+id/about_links_row_3"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
