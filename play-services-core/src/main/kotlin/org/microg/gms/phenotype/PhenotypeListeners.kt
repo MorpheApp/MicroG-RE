@@ -7,12 +7,17 @@
 package org.microg.gms.phenotype
 
 import android.content.Context
+import android.content.Intent
+import android.content.pm.PackageManager
 import android.os.IBinder
+import android.os.Process
 import android.os.RemoteException
 import android.util.Log
 import com.google.android.gms.phenotype.internal.IFlagUpdateListener
 
 internal object PhenotypeListeners {
+    private const val UPDATE_PERMISSION = "com.google.android.gms.permission.PHENOTYPE_UPDATE_BROADCAST"
+
     private data class Entry(val listener: IFlagUpdateListener, val death: IBinder.DeathRecipient)
 
     private val entries = mutableMapOf<Pair<String, String?>, Entry>()
@@ -56,10 +61,10 @@ internal object PhenotypeListeners {
             }
             // RE changes start
             try {
+                val intent = updateIntent(context, application)
                 for (pkg in packages) {
                     context.sendBroadcast(
-                        android.content.Intent("com.google.android.gms.phenotype.UPDATE")
-                            .setPackage(application)
+                        Intent(intent)
                             .putExtra("com.google.android.gms.phenotype.PACKAGE_NAME", pkg)
                     )
                 }
@@ -68,6 +73,25 @@ internal object PhenotypeListeners {
             }
             // RE changes end
         }
+    }
+
+    private fun updateIntent(context: Context, application: String): Intent {
+        val intent = Intent("com.google.android.gms.phenotype.UPDATE").setPackage(application)
+        val uid = Process.myUid()
+        if (context.checkPermission(UPDATE_PERMISSION, Process.myPid(), uid) == PackageManager.PERMISSION_GRANTED) return intent
+
+        try {
+            val receivers = context.packageManager.queryBroadcastReceivers(intent, 0)
+            if (receivers.isNotEmpty() && receivers.all {
+                    it.activityInfo.permission == UPDATE_PERMISSION && it.activityInfo.applicationInfo.uid != uid
+                }) {
+                // These manifest receivers cannot accept our broadcast. Runtime receivers still can.
+                intent.addFlags(Intent.FLAG_RECEIVER_REGISTERED_ONLY)
+            }
+        } catch (e: SecurityException) {
+            Log.w(PHENOTYPE_LOG_TAG, "Could not inspect Phenotype receivers for $application", e)
+        }
+        return intent
     }
 
     fun notifyPendingChanges(context: Context, androidPackageName: String) {
