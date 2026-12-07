@@ -1,0 +1,38 @@
+{
+  "created_at": "2026-12-06T16:47:04",
+  "description": "## What's Changed\n* fix(auth): Pass Workspace screen-lock check by @yanwolfe in https://github.com/MorpheApp/MicroG-RE/pull/371\n* fix(Maps): Mark cached native library read-only before loading by @LisoUseInAIKyrios in https://github.com/MorpheApp/MicroG-RE/pull/375\n* feat(ui): Material 3 Expressive redesign of settings by @ILoveOpenSourceApplications in https://github.com/MorpheApp/MicroG-RE/pull/373\n* fix: Preserve unknown for Chrome’s parental controls capability by @matthewclso in https://github.com/MorpheApp/MicroG-RE/pull/377\n* fix(fake-signature): Keep Huawei signature list in the huawei flavor by @ILoveOpenSourceApplications in https://github.com/MorpheApp/MicroG-RE/pull/379\n* fix(ui): Polish settings transitions, Self-Check and row ripples by @ILoveOpenSourceApplications in https://github.com/MorpheApp/MicroG-RE/pull/378\n* fix: Revert upstream PoToken changes by @LisoUseInAIKyrios in https://github.com/MorpheApp/MicroG-RE/pull/384\n* fix(auth): Stop writing tokens to the log by @Kanezal in https://github.com/MorpheApp/MicroG-RE/pull/387\n* fix(backup): Keep account and device credentials out of cloud backups by @Kanezal in https://github.com/MorpheApp/MicroG-RE/pull/386\n* fix(auth): Failed to refresh phenotypes (experimental flags) by @inotia00 in https://github.com/MorpheApp/MicroG-RE/pull/392\n* fix(ui): Bring every screen onto the Material 3 Expressive theme by @ILoveOpenSourceApplications in https://github.com/MorpheApp/MicroG-RE/pull/389\n\n## New Contributors\n* @yanwolfe made their first contribution in https://github.com/MorpheApp/MicroG-RE/pull/371\n* @ILoveOpenSourceApplications made their first contribution in https://github.com/MorpheApp/MicroG-RE/pull/373\n* @matthewclso made their first contribution in https://github.com/MorpheApp/MicroG-RE/pull/377\n* @Kanezal made their first contribution in https://github.com/MorpheApp/MicroG-RE/pull/387\n* @inotia00 made their first contribution in https://github.com/MorpheApp/MicroG-RE/pull/392\n\n**Full Changelog**: https://github.com/MorpheApp/MicroG-RE/compare/7.4.0...7.5.0\n",
+  "download_url": "https://github.com/MorpheApp/MicroG-RE/releases/download/7.5.0/microg-7.5.0.apk",
+  "version": "7.5.0",
+  "assets": [
+    {
+      "name": "microg-7.5.0-icon-arm64-v8a.apk",
+      "download_url": "https://github.com/MorpheApp/MicroG-RE/releases/download/7.5.0/microg-7.5.0-icon-arm64-v8a.apk",
+      "size": 46188307
+    },
+    {
+      "name": "microg-7.5.0-icon-armeabi-v7a.apk",
+      "download_url": "https://github.com/MorpheApp/MicroG-RE/releases/download/7.5.0/microg-7.5.0-icon-armeabi-v7a.apk",
+      "size": 43984673
+    },
+    {
+      "name": "microg-7.5.0-noicon-arm64-v8a.apk",
+      "download_url": "https://github.com/MorpheApp/MicroG-RE/releases/download/7.5.0/microg-7.5.0-noicon-arm64-v8a.apk",
+      "size": 46188307
+    },
+    {
+      "name": "microg-7.5.0-noicon-armeabi-v7a.apk",
+      "download_url": "https://github.com/MorpheApp/MicroG-RE/releases/download/7.5.0/microg-7.5.0-noicon-armeabi-v7a.apk",
+      "size": 43984673
+    },
+    {
+      "name": "microg-7.5.0-noicon.apk",
+      "download_url": "https://github.com/MorpheApp/MicroG-RE/releases/download/7.5.0/microg-7.5.0-noicon.apk",
+      "size": 113626503
+    },
+    {
+      "name": "microg-7.5.0.apk",
+      "download_url": "https://github.com/MorpheApp/MicroG-RE/releases/download/7.5.0/microg-7.5.0.apk",
+      "size": 113626503
+    }
+  ]
+}
