@@ -300,6 +300,9 @@ jobs:
             --notes-file "$NOTES" \
             "${FLAGS[@]}"
 
+          # Before the back merge below, so dev gets the file of a stable release too.
+          .github/scripts/publish-release-json.sh "$TAG" "$NOTES" dist/*.apk
+
       # GITHUB_TOKEN cannot dispatch events to other repositories, so use a GitHub App token.
       - name: "Generate website deploy token"
         id: app-token

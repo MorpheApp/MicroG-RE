@@ -72,8 +72,14 @@ object AppUpdater {
     /** Intent extra used by the update notification to force the update prompt. */
     const val EXTRA_CHECK_UPDATE = "extra_check_update"
 
-    private const val RELEASES_URL = "https://api.github.com/repos/MorpheApp/MicroG-RE/releases"
-    private const val UPDATE_URL = "$RELEASES_URL/latest"
+    /**
+     * Latest release of a branch, written by the release workflow: stable releases on main,
+     * pre-releases on dev. A raw file is used instead of the GitHub API, which has a low rate
+     * limit for requests without a login.
+     */
+    private const val RELEASE_JSON_URL = "https://raw.githubusercontent.com/MorpheApp/MicroG-RE/%s/app-release.json"
+    private const val STABLE_BRANCH = "main"
+    private const val PRERELEASE_BRANCH = "dev"
     private const val PREFS_NAME = "org.microg.gms_updater"
     private const val PREFS_IGNORED_VERSION = "ignored_version"
     private const val PREFS_LAST_CHECK = "last_check"
@@ -103,7 +109,6 @@ object AppUpdater {
     private const val UPDATE_COOLDOWN_MS = 24 * 60 * 60 * 1000L
 
     class UpdateInfo {
-        var tagName: String = ""
         var version: String = ""
         var releaseNotes: String? = null
         var assetName: String = ""
@@ -210,7 +215,7 @@ object AppUpdater {
         Thread {
             val candidateUrls = mutableListOf<String>()
 
-            // 1. Query GitHub API for release assets
+            // 1. Release assets from the latest release file
             val update = fetchLatestUpdate(
                 noiconVariant = true,
                 includePrerelease = includePrerelease(activity),
@@ -781,8 +786,8 @@ object AppUpdater {
     /**
      * Fetches the newest releasable update from GitHub. Returns null on failure.
      *
-     * With [includePrerelease] the whole release list is scanned (so pre-release / dev
-     * builds are offered); otherwise only the latest stable release is considered.
+     * With [includePrerelease] the newest of the stable and the pre-release builds is offered;
+     * otherwise only the latest stable release is considered.
      */
     @JvmStatic
     @JvmOverloads
@@ -791,26 +796,29 @@ object AppUpdater {
         includePrerelease: Boolean,
         strictVariantMatch: Boolean = false
     ): UpdateInfo? {
-        return try {
-            if (includePrerelease || strictVariantMatch) {
-                val text = httpGet("$RELEASES_URL?per_page=20") ?: return null
-                val all = Gson().fromJson(text, JsonArray::class.java) ?: return null
-                all.asSequence()
-                    // The list is only fetched to find a matching variant, but it still has to
-                    // respect the channel: a newer pre-release outranks the latest stable, so
-                    // without this a stable build is quietly offered a pre-release.
-                    .filter { includePrerelease || it.asJsonObject?.get("prerelease")?.asBoolean != true }
-                    .mapNotNull { el ->
-                        el.asJsonObject?.let { parseReleaseObject(it, noiconVariant, strictVariantMatch) }
-                    }.maxWithOrNull { a, b ->
-                        compareVersions(a.version, b.version)
-                    }
-            } else {
-                val text = httpGet(UPDATE_URL) ?: return null
-                parseReleaseObject(Gson().fromJson(text, JsonObject::class.java) ?: return null, noiconVariant)
+        return fetchReleases(includePrerelease).mapNotNull {
+            parseReleaseObject(it, noiconVariant, strictVariantMatch)
+        }.maxWithOrNull { a, b -> compareVersions(a.version, b.version) }
+    }
+
+    /**
+     * The latest stable release, and with [includePrerelease] also the latest pre-release.
+     * Releases that could not be fetched are left out.
+     */
+    private fun fetchReleases(includePrerelease: Boolean): List<JsonObject> {
+        val branches = if (includePrerelease) listOf(STABLE_BRANCH, PRERELEASE_BRANCH) else listOf(STABLE_BRANCH)
+        return branches.mapNotNull { branch ->
+            val text = httpGet(RELEASE_JSON_URL.format(branch)) ?: return@mapNotNull null
+            try {
+                Gson().fromJson(text, JsonObject::class.java)
+            } catch (e: Exception) {
+                Log.w(TAG, "Could not parse the $branch release", e)
+                null
             }
-        } catch (_: Exception) {
-            null
+        }.filter { release ->
+            // Merging dev into main briefly brings a pre-release to main.
+            val version = release.get("version")?.asString ?: return@filter false
+            includePrerelease || semverParts(version).second.isEmpty()
         }
     }
 
@@ -820,19 +828,19 @@ object AppUpdater {
         strictVariantMatch: Boolean = false
     ): UpdateInfo? {
         return try {
-            val tag = root.get("tag_name")?.asString ?: return null
+            val releaseVersion = root.get("version")?.asString ?: return null
             val assets = root.getAsJsonArray("assets") ?: return null
             val asset = pickAsset(assets, noiconVariant, strictVariantMatch) ?: return null
             UpdateInfo().apply {
-                tagName = tag
-                version = normalizeVersion(tag)
-                releaseNotes = root.get("body")?.asString
+                version = normalizeVersion(releaseVersion)
+                releaseNotes = root.get("description")?.asString
                 assetName = asset.get("name")?.asString ?: ""
-                assetUrl = asset.get("browser_download_url")?.asString ?: ""
+                assetUrl = asset.get("download_url")?.asString ?: ""
                 assetSize = asset.get("size")?.asLong ?: 0
-                prerelease = root.get("prerelease")?.asBoolean ?: false
+                prerelease = semverParts(releaseVersion).second.isNotEmpty()
             }
-        } catch (_: Exception) {
+        } catch (e: Exception) {
+            Log.w(TAG, "Could not read the release", e)
             null
         }
     }
@@ -1114,27 +1122,20 @@ object AppUpdater {
         Thread {
             val candidateUrls = mutableListOf<String>()
 
-            try {
-                val text = httpGet("$RELEASES_URL?per_page=15")
-                if (text != null) {
-                    val all = Gson().fromJson(text, JsonArray::class.java)
-                    all?.forEach { el ->
-                        val root = el.asJsonObject ?: return@forEach
-                        val assets = root.getAsJsonArray("assets") ?: return@forEach
-                        val match = assets.mapNotNull { it.asJsonObject }.firstOrNull { obj ->
-                            val name = obj.get("name")?.asString?.lowercase() ?: return@firstOrNull false
-                            if (!name.endsWith(".apk")) return@firstOrNull false
-                            val hasNoicon = name.contains("noicon")
-                            if (hasNoicon != preferNoicon) return@firstOrNull false
-                            preferredNameContains.isEmpty() || preferredNameContains.any { name.contains(it) }
-                        }
-                        val url = match?.get("browser_download_url")?.asString
-                        if (!url.isNullOrEmpty() && !candidateUrls.contains(url)) {
-                            candidateUrls.add(url)
-                        }
-                    }
+            fetchReleases(includePrerelease(activity)).forEach { root ->
+                val assets = root.getAsJsonArray("assets") ?: return@forEach
+                val match = assets.mapNotNull { it.asJsonObject }.firstOrNull { obj ->
+                    val name = obj.get("name")?.asString?.lowercase() ?: return@firstOrNull false
+                    if (!name.endsWith(".apk")) return@firstOrNull false
+                    val hasNoicon = name.contains("noicon")
+                    if (hasNoicon != preferNoicon) return@firstOrNull false
+                    preferredNameContains.isEmpty() || preferredNameContains.any { name.contains(it) }
                 }
-            } catch (_: Exception) {}
+                val url = match?.get("download_url")?.asString
+                if (!url.isNullOrEmpty() && !candidateUrls.contains(url)) {
+                    candidateUrls.add(url)
+                }
+            }
 
             val cleanVersion = BuildConfig.VERSION_NAME.trim().removePrefix("v").removePrefix("V")
                 .substringBefore(" ").substringBefore("(")
