@@ -21,6 +21,7 @@ import android.content.Intent
 import android.os.Build
 import android.os.Bundle
 import android.view.View
+import androidx.navigation.fragment.findNavController
 import androidx.preference.Preference
 import androidx.preference.PreferenceFragmentCompat
 import androidx.preference.TwoStatePreference
@@ -31,6 +32,10 @@ import org.microg.gms.common.Constants
 import org.microg.gms.gcm.ACTION_GCM_REGISTER_ALL_ACCOUNTS
 import org.microg.gms.settings.SettingsContract
 import org.microg.gms.settings.SettingsContract.Auth
+
+// RE changes start
+private const val PREF_SPOOF_APPROVAL = "pref_spoof_approval"
+// RE changes end
 
 val TWO_STATE_SETTINGS = listOf(
     Auth.TRUST_GOOGLE,
@@ -72,6 +77,12 @@ class PrivacyFragment : PreferenceFragmentCompat() {
                 } else false
             }
         }
+        // RE changes start
+        findPreference<Preference>(PREF_SPOOF_APPROVAL)?.setOnPreferenceClickListener {
+            findNavController().navigate(requireContext(), R.id.openSpoofApproval)
+            true
+        }
+        // RE changes end
     }
 
     override fun onResume() {

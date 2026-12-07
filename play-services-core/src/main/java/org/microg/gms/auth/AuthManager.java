@@ -367,7 +367,7 @@ public class AuthManager {
                 .source("android")
                 // Resolve metadata from the installed package before using its remote alias.
                 // getPackageSignature() already handles spoof metadata and explicit overrides.
-                .app(PackageSpoofUtils.spoofPackageName(context.getPackageManager(), packageName), getPackageSignature())
+                .app(PackageSpoofUtils.spoofPackageName(context, packageName), getPackageSignature())
                 .email(accountName)
                 .token(getAccountManager().getPassword(getAccount()))
                 .service(service)

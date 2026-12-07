@@ -17,6 +17,7 @@ import android.net.Uri
 import android.os.Build.VERSION.SDK_INT
 import android.preference.PreferenceManager
 import org.microg.gms.common.PackageUtils.warnIfNotMainProcess
+import org.microg.gms.common.SpoofApproval
 import org.microg.gms.settings.SettingsContract.Auth
 import org.microg.gms.settings.SettingsContract.CheckIn
 import org.microg.gms.settings.SettingsContract.DroidGuard
@@ -33,6 +34,9 @@ import java.io.File
 
 
 private const val SETTINGS_PREFIX = "org.microg.gms.settings."
+// RE changes start
+private const val SPOOF_DECISIONS_INITIALIZED = "auth_spoof_initialized"
+// RE changes end
 
 /**
  * All settings access should go through this [ContentProvider],
@@ -98,6 +102,9 @@ class SettingsProvider : ContentProvider() {
     private val metaDataPreferences: SharedPreferences by lazy {
         MetaDataPreferences(context!!, SETTINGS_PREFIX)
     }
+    // RE changes start
+    private val spoofDecisionsLock = Any()
+    // RE changes end
 
     override fun onCreate(): Boolean {
         return true
@@ -260,12 +267,42 @@ class SettingsProvider : ContentProvider() {
             Auth.STRIP_DEVICE_NAME -> getSettingsBoolean(key, false)
             Auth.TWO_STEP_VERIFICATION -> getSettingsBoolean(key, false)
             Auth.FIND_DEVICES -> getSettingsBoolean(key, false)
+            // RE changes start
+            Auth.SPOOF_ALLOWED -> getSpoofDecisions(key)
+            Auth.SPOOF_DENIED -> getSpoofDecisions(key)
+            // RE changes end
             else -> throw IllegalArgumentException("Unknown key: $key")
         }
     }
 
+    // RE changes start
+    /**
+     * The decisions on the apps that ask to be presented as another app, see [SpoofApproval].
+     *
+     * Before the first of them is read on a device, the apps that used an account while no
+     * decision was asked for are allowed, see [SpoofApproval.initialAllowed].
+     */
+    private fun getSpoofDecisions(key: String): String = synchronized(spoofDecisionsLock) {
+        if (!preferences.getBoolean(SPOOF_DECISIONS_INITIALIZED, false)) {
+            SpoofApproval.initialAllowed(context!!)?.let { initial ->
+                // What the user decided while the apps or the accounts could not be read stands
+                val denied = SpoofApproval.decode(preferences.getString(Auth.SPOOF_DENIED, null))
+                val allowed = SpoofApproval.decode(preferences.getString(Auth.SPOOF_ALLOWED, null)) + (initial - denied)
+                preferences.edit()
+                    .putString(Auth.SPOOF_ALLOWED, SpoofApproval.encode(allowed))
+                    .putBoolean(SPOOF_DECISIONS_INITIALIZED, true)
+                    .apply()
+            }
+        }
+        preferences.getString(key, null) ?: ""
+    }
+    // RE changes end
+
     private fun updateAuth(values: ContentValues) {
         if (values.size() == 0) return
+        // RE changes start
+        updateSpoofDecisions(values)
+        // RE changes end
         val editor = preferences.edit()
         values.valueSet().forEach { (key, value) ->
             when (key) {
@@ -275,11 +312,32 @@ class SettingsProvider : ContentProvider() {
                 Auth.STRIP_DEVICE_NAME -> editor.putBoolean(key, value as Boolean)
                 Auth.TWO_STEP_VERIFICATION -> editor.putBoolean(key, value as Boolean)
                 Auth.FIND_DEVICES -> editor.putBoolean(key, value as Boolean)
+                // RE changes start
+                Auth.SPOOF_ALLOWED, Auth.SPOOF_DENIED -> Unit // Stored by updateSpoofDecisions
+                // RE changes end
                 else -> throw IllegalArgumentException("Unknown key: $key")
             }
         }
         editor.apply()
     }
+
+    // RE changes start
+    /**
+     * Stores the decisions [values] hold, if any. Under the lock of [getSpoofDecisions], so that
+     * the first decisions are not made from one half of what is stored here.
+     */
+    private fun updateSpoofDecisions(values: ContentValues) {
+        val keys = listOf(Auth.SPOOF_ALLOWED, Auth.SPOOF_DENIED).filter { values.containsKey(it) }
+        if (keys.isEmpty()) return
+        synchronized(spoofDecisionsLock) {
+            val editor = preferences.edit()
+            for (key in keys) editor.putString(key, values.getAsString(key))
+            editor.apply()
+        }
+        // The other processes of this app keep the decisions until they are told of a change
+        context?.let { it.contentResolver.notifyChange(Auth.getContentUri(it), null) }
+    }
+    // RE changes end
 
     private fun queryExposure(p: Array<out String>): Cursor = MatrixCursor(p).addRow(p) { key ->
         when (key) {

@@ -71,7 +71,7 @@ public class PushRegisterManager {
         String realPackage = request.app;
         if (request.app != null) {
             // RE changes start: Resolve spoofed package and signature for modded Google apps
-            String spoofedPackage = org.microg.gms.common.PackageSpoofUtils.spoofPackageName(context.getPackageManager(), realPackage);
+            String spoofedPackage = org.microg.gms.common.PackageSpoofUtils.spoofPackageName(context, realPackage);
             if (spoofedPackage != null && !spoofedPackage.equals(realPackage)) {
                 request.realApp = realPackage;
                 request.app = spoofedPackage;
@@ -87,7 +87,7 @@ public class PushRegisterManager {
                 }
                 // RE changes start: Resolve spoofed signature if declared
                 request.realAppSignature = request.appSignature;
-                String spoofedSig = org.microg.gms.common.PackageSpoofUtils.spoofStringSignature(context.getPackageManager(), realPackage, request.appSignature);
+                String spoofedSig = org.microg.gms.common.PackageSpoofUtils.spoofStringSignature(context, realPackage, request.appSignature);
                 if (spoofedSig != null) {
                     request.appSignature = spoofedSig;
                 }

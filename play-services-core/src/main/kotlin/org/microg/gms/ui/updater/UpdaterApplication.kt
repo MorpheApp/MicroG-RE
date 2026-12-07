@@ -20,6 +20,7 @@ import android.app.Application
 import android.content.Context
 import android.os.Build
 import com.google.android.material.color.DynamicColors
+import org.microg.gms.auth.SpoofApprovalPrompt
 import org.microg.gms.crashlog.CrashLogWriter
 import org.microg.gms.ui.PureBlack
 
@@ -51,5 +52,6 @@ class UpdaterApplication : Application() {
         PureBlack.register(this)
         UpdateCheckScheduler.schedule(this)
         AppUpdater.persistDevChannelIfNeeded(this)
+        SpoofApprovalPrompt.register(this)
     }
 }

@@ -47,6 +47,15 @@ This can take a couple of minutes."</string>
     <string name="auth_notification_content"><xliff:g example="F-Droid">%1$s</xliff:g> requires your authorization to access your Google account.</string>
     <string name="auth_package_override_request_title">Allow <b><xliff:g example="F-Droid">%1$s</xliff:g></b> privileged access to <xliff:g example="account@example.com">%2$s</xliff:g>?</string>
     <string name="auth_package_override_request_message"><b><xliff:g example="F-Droid">%1$s</xliff:g></b> wants to access your account as if it was <b><xliff:g example="F-Droid">%2$s</xliff:g> by <xliff:g example="F-Droid Inc.">%3$s</xliff:g></b>. This might grant it privileged access to your account.</string>
+    <string name="spoof_approval_title">Let <xliff:g example="YouTube">%1$s</xliff:g> act as a Google app?</string>
+    <string name="spoof_approval_message">Package: <xliff:g example="app.morphe.android.youtube">%2$s</xliff:g>\nInstalled by: <xliff:g example="Morphe (app.morphe.manager)">%4$s</xliff:g>\nSigning certificate (SHA-256): <xliff:g example="A1:B2:C3">%5$s</xliff:g>\n\n<xliff:g example="YouTube">%1$s</xliff:g> is not <xliff:g example="com.google.android.youtube">%3$s</xliff:g>, but asks to be treated as it. An app that is allowed can use the Google accounts on this device without asking you again.\n\nOnly allow an app that you patched and installed yourself. You may have to restart the app afterwards.</string>
+    <string name="spoof_approval_target_google_app">a Google app</string>
+    <string name="spoof_approval_unknown">unknown</string>
+    <string name="spoof_approval_notification_title"><xliff:g example="YouTube">%1$s</xliff:g> asks to act as a Google app</string>
+    <string name="spoof_approval_notification_content">Tap to allow or deny</string>
+    <string name="spoof_approval_state_allowed">Allowed</string>
+    <string name="spoof_approval_state_denied">Denied</string>
+    <string name="spoof_approval_state_undecided">Not decided</string>
     <string name="auth_action_notification_channel_name">Google account alerts</string>
     <string name="auth_action_notification_channel_description">Notifies when one of your Google accounts requires additional setup before it can be used or when an account is incompatible with microG.</string>
     <string name="auth_action_notification_title">Account action required</string>
@@ -174,6 +183,9 @@ Please set up a password, PIN, or pattern lock screen."</string>
     <string name="pref_auth_trust_google_summary">When disabled, the user is asked before an app\'s authorization request is sent to Google. Some applications will fail to use the Google account if this is disabled.</string>
     <string name="pref_auth_visible_title">Allow apps to find accounts</string>
     <string name="pref_auth_visible_summary">When enabled, all applications on this device will be able to see email address of your Google Accounts without prior authorization.</string>
+    <string name="pref_spoof_approval_title">Apps acting as Google apps</string>
+    <string name="pref_spoof_approval_summary">Choose which patched apps may use your Google accounts as the app they are made from</string>
+    <string name="prefcat_spoof_approval_apps_title">Apps that ask to act as a Google app</string>
     <string name="pref_auth_include_android_id_title">Authenticate with device registration</string>
     <string name="pref_auth_include_android_id_summary">When disabled, authentication requests won\'t be linked to the device registration, which may allow unauthorized devices to sign in, but may have unforeseen consequences.</string>
     <string name="pref_auth_strip_device_name_title">Strip device name for authentication</string>

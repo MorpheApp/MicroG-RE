@@ -114,11 +114,10 @@ class ExposureDatabase private constructor(private val context: Context) : SQLit
         }
         if (oldVersion in 1 until 9) {
             Log.d(TAG, "Migrating authorized apps from version < 9")
-            val pm = context.packageManager
             db.query(true, TABLE_APP_LOG, arrayOf("package"), null, null, null, null, null, null).use { cursor ->
                 while (cursor.moveToNext()) {
                     val packageName = cursor.getString(0)
-                    val signatureDigest = PackageUtils.firstSignatureDigest(pm, packageName)
+                    val signatureDigest = PackageUtils.firstSignatureDigest(context, packageName)
                     if (signatureDigest != null) {
                         db.insertWithOnConflict(TABLE_APP, "NULL", ContentValues().apply {
                             put("package", packageName)

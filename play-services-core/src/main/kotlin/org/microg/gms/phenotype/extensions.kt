@@ -110,7 +110,7 @@ internal fun isModdedGooglePackage(packageName: String): Boolean {
 
 internal fun resolveTargetGooglePackage(packageName: String, context: Context? = null): String {
     if (context != null) {
-        val spoofed = PackageSpoofUtils.spoofPackageName(context.packageManager, packageName)
+        val spoofed = PackageSpoofUtils.spoofPackageName(context, packageName)
         if (!spoofed.isNullOrEmpty() && spoofed != packageName) {
             return spoofed
         }
