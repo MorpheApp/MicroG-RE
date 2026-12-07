@@ -6,6 +6,12 @@ on:
       - main
   workflow_dispatch:
 
+# Same group as a release of dev (see release.yml), so a back merge never pushes to dev while
+# a dev release is building, which makes the release fail to push its version bump.
+concurrency:
+  group: release-refs/heads/dev
+  cancel-in-progress: false
+
 jobs:
   back-merge:
     name: Back Merge Main to Dev
