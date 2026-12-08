@@ -206,6 +206,7 @@ class PushRegisterService : LifecycleService() {
         Log.d(TAG, "unregister[req]: " + intent.toString() + " extras=" + intent.extras?.keySet())
         // RE changes end
         val bundle = completeRegisterRequest(this, database, RegisterRequest()
+                .delete(true)
                 .build(this)
                 .sender(intent.getStringExtra(EXTRA_SENDER))
                 .checkin(LastCheckinInfo.read(this))
