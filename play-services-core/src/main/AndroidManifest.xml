@@ -163,6 +163,10 @@
     // RE changes end -->
     <uses-permission android:name="android.permission.READ_CONTACTS" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- // RE changes start -->
+    <!-- Keeps windows of other apps off the question of SpoofApprovalActivity -->
+    <uses-permission android:name="android.permission.HIDE_OVERLAY_WINDOWS" />
+    <!-- // RE changes end -->
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
     <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS"/>
 
@@ -601,6 +605,16 @@
             android:exported="false"
             android:process=":ui"
             android:theme="@style/Theme.App.Translucent" />
+
+        <!-- // RE changes start -->
+        <activity
+            android:name="org.microg.gms.auth.SpoofApprovalActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:launchMode="singleTop"
+            android:process=":ui"
+            android:theme="@style/Theme.App.Translucent" />
+        <!-- // RE changes end -->
 
         <activity android:name="org.microg.gms.ui.UnpackingRedirectActivity"
             android:excludeFromRecents="true"

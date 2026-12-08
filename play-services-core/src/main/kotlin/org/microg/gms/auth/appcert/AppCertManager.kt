@@ -153,7 +153,7 @@ class AppCertManager(private val context: Context) {
         val deviceKey = deviceKey ?: if (fetchDeviceKey()) deviceKey else null
         // The auth service uses the original package, which may not be installed.
         // RE changes start
-        val effectivePackage = PackageSpoofUtils.spoofPackageName(context.packageManager, packageName) ?: packageName
+        val effectivePackage = PackageSpoofUtils.spoofPackageName(context, packageName) ?: packageName
         val certPackage = if (PackageUtils.firstSignatureDigest(context, packageName) != null) {
             packageName
         } else {

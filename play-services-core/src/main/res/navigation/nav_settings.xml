@@ -73,7 +73,16 @@
     <fragment
         android:id="@+id/privacyFragment"
         android:name="org.microg.gms.ui.PrivacyFragment"
-        android:label="@string/pref_privacy_title" />
+        android:label="@string/pref_privacy_title">
+        <action
+            android:id="@+id/openSpoofApproval"
+            app:destination="@id/spoofApprovalFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/spoofApprovalFragment"
+        android:name="org.microg.gms.ui.SpoofApprovalFragment"
+        android:label="@string/pref_spoof_approval_title" />
 
     <fragment
         android:id="@+id/passkeyManagerFragment"

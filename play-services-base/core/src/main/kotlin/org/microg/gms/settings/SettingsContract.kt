@@ -167,6 +167,12 @@ object SettingsContract {
         const val STRIP_DEVICE_NAME = "auth_strip_device_name"
         const val TWO_STEP_VERIFICATION = "auth_two_step_verification"
         const val FIND_DEVICES = "auth_allow_find_devices"
+        // RE changes start
+        /** Ids of the claims the user allowed, separated by commas, see SpoofApproval. */
+        const val SPOOF_ALLOWED = "auth_spoof_allowed"
+        /** Ids of the claims the user denied, separated by commas, see SpoofApproval. */
+        const val SPOOF_DENIED = "auth_spoof_denied"
+        // RE changes end
 
         val PROJECTION = arrayOf(
             TRUST_GOOGLE,
@@ -174,7 +180,9 @@ object SettingsContract {
             INCLUDE_ANDROID_ID,
             STRIP_DEVICE_NAME,
             TWO_STEP_VERIFICATION,
-            FIND_DEVICES
+            FIND_DEVICES,
+            SPOOF_ALLOWED,
+            SPOOF_DENIED
         )
     }
 

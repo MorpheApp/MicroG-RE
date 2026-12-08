@@ -32,9 +32,16 @@
     <SwitchPreferenceCompat
         android:defaultValue="false"
         android:key="auth_manager_visible"
-        android:layout="@layout/preference_material_bottom"
+        android:layout="@layout/preference_material_middle"
         android:summary="@string/pref_auth_visible_summary"
         android:title="@string/pref_auth_visible_title"
+        app:iconSpaceReserved="false" />
+
+    <Preference
+        android:key="pref_spoof_approval"
+        android:layout="@layout/preference_material_bottom"
+        android:summary="@string/pref_spoof_approval_summary"
+        android:title="@string/pref_spoof_approval_title"
         app:iconSpaceReserved="false" />
 
     <PreferenceCategory

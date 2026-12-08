@@ -98,7 +98,7 @@ public class PackageUtils {
         // MicroG RE (which also handles known Google packages that aren't installed under
         // the real name, e.g. intent targets like com.google.android.youtube).
         String signatureDigest = firstSignatureDigest(context, packageName);
-        String spoofedPackageName = PackageSpoofUtils.spoofPackageName(context.getPackageManager(), packageName);
+        String spoofedPackageName = PackageSpoofUtils.spoofPackageName(context, packageName);
         String checkPackage = spoofedPackageName != null ? spoofedPackageName : packageName;
         if (isGooglePackage(checkPackage, signatureDigest)) return true;
         if (signatureDigest == null && KNOWN_GOOGLE_PACKAGES.containsKey(checkPackage)) return true;
@@ -158,26 +158,26 @@ public class PackageUtils {
     @Deprecated
     @Nullable
     public static String firstSignatureDigest(@NonNull Context context, @Nullable String packageName, boolean useSigningInfo) {
-        return firstSignatureDigest(context.getPackageManager(), packageName, useSigningInfo);
-    }
-
-    /**
-     * @deprecated We should stop using SHA-1 for certificate fingerprints!
-     */
-    @Deprecated
-    @Nullable
-    public static String firstSignatureDigest(@NonNull PackageManager packageManager, @Nullable String packageName) {
-        return firstSignatureDigest(packageManager, packageName, false);
-    }
-
-    /**
-     * @deprecated We should stop using SHA-1 for certificate fingerprints!
-     */
-    @Deprecated
-    @Nullable
-    public static String firstSignatureDigest(@NonNull PackageManager packageManager, String packageName, boolean useSigningInfo) {
+        // RE changes start
         // Spoof the signature of known Google apps (ReVanced forks of Google packages
-        // are re-signed, so their real digest no longer matches). Mirrors MicroG RE.
+        // are re-signed, so their real digest no longer matches), and of the apps that
+        // declare one, once the user allowed it. Mirrors MicroG RE.
+        String spoofedSignature = PackageSpoofUtils.approvedSignatureDigest(context, packageName);
+        if (spoofedSignature != null) return spoofedSignature;
+        // use real one
+        return bytesToSumString(realSignatureDigestBytes(context, packageName, useSigningInfo));
+        // RE changes end
+    }
+
+    // RE changes start
+    /**
+     * The signature digest a fork of a known Google app is presented with because of its package
+     * name alone. An installed fork is only presented with it once the user allowed that, which
+     * {@link PackageSpoofUtils#approvedSignatureDigest} takes care of.
+     */
+    @Nullable
+    public static String implicitSignatureDigest(@Nullable String packageName) {
+        if (packageName == null) return null;
         if (packageName.endsWith(".youtube")) {
             return GOOGLE_APP_KEY;
         } else if (packageName.endsWith(".youtube.music")) {
@@ -187,10 +187,9 @@ public class PackageUtils {
         } else if (packageName.endsWith(".magazines")) {
             return "bd32424203e0fb25f36b57e5aa356f9bdd1da998";
         }
-        String digest = bytesToSumString(firstSignatureDigestBytes(packageManager, packageName, useSigningInfo));
-        // spoof or use real one
-        return PackageSpoofUtils.spoofStringSignature(packageManager, packageName, digest);
+        return null;
     }
+    // RE changes end
 
     @Deprecated
     public static boolean isGooglePackage(String packageName, String signatureDigest) {
@@ -216,7 +215,7 @@ public class PackageUtils {
                 // Re-signed Google forks (e.g. Morphe apps) declare their original Google
                 // identity via SPOOFED_PACKAGE_NAME metadata; look the digest up under the
                 // spoofed name so KNOWN_GOOGLE_PACKAGES matches. Mirrors MicroG RE.
-                String spoofedPackageName = PackageSpoofUtils.spoofPackageName(context.getPackageManager(), packageName);
+                String spoofedPackageName = PackageSpoofUtils.spoofPackageName(context, packageName);
                 if (isGooglePackage(spoofedPackageName != null ? spoofedPackageName : packageName, firstSignatureDigest(context, packageName))
                         || Constants.GMS_PACKAGE_NAME.equals(packageName))
                     return true;
@@ -231,7 +230,7 @@ public class PackageUtils {
     @Deprecated
     @Nullable
     public static byte[] firstSignatureDigestBytes(@NonNull Context context, @Nullable String packageName) {
-        return firstSignatureDigestBytes(context.getPackageManager(), packageName);
+        return firstSignatureDigestBytes(context, packageName, false);
     }
 
     /**
@@ -239,20 +238,24 @@ public class PackageUtils {
      */
     @Deprecated
     @Nullable
-    public static byte[] firstSignatureDigestBytes(@NonNull PackageManager packageManager, @Nullable String packageName) {
-        return firstSignatureDigestBytes(packageManager, packageName, false);
+    public static byte[] firstSignatureDigestBytes(@NonNull Context context, @Nullable String packageName, boolean useSigningInfo) {
+        // RE changes start
+        byte[] digest = realSignatureDigestBytes(context, packageName, useSigningInfo);
+        if (digest == null) return null;
+        // spoof or use real one
+        return PackageSpoofUtils.spoofBytesSignature(context, packageName, digest);
+        // RE changes end
     }
 
-    /**
-     * @deprecated We should stop using SHA-1 for certificate fingerprints!
-     */
-    @Deprecated
+    // RE changes start
+    /** The SHA-1 digest of the first certificate a package is really signed with. */
     @Nullable
-    public static byte[] firstSignatureDigestBytes(@NonNull PackageManager packageManager, @Nullable String packageName, boolean useSigningInfo) {
+    private static byte[] realSignatureDigestBytes(@NonNull Context context, @Nullable String packageName, boolean useSigningInfo) {
+    // RE changes end
         if (packageName == null) return null;
         final PackageInfo info;
         try {
-            info = packageManager.getPackageInfo(packageName, PackageManager.GET_SIGNATURES | (useSigningInfo && SDK_INT >= 28 ? PackageManager.GET_SIGNING_CERTIFICATES : 0));
+            info = context.getPackageManager().getPackageInfo(packageName, PackageManager.GET_SIGNATURES | (useSigningInfo && SDK_INT >= 28 ? PackageManager.GET_SIGNING_CERTIFICATES : 0));
         } catch (PackageManager.NameNotFoundException e) {
             return null;
         }
@@ -262,8 +265,7 @@ public class PackageUtils {
                 for (Signature sig : info.signingInfo.getSigningCertificateHistory()) {
                     byte[] digest = sha1bytes(sig.toByteArray());
                     if (digest != null) {
-                        // spoof or use real one
-                        return PackageSpoofUtils.spoofBytesSignature(packageManager, packageName, digest);
+                        return digest;
                     }
                 }
             }
@@ -272,8 +274,7 @@ public class PackageUtils {
             for (Signature sig : info.signatures) {
                 byte[] digest = sha1bytes(sig.toByteArray());
                 if (digest != null) {
-                    // spoof or use real one
-                    return PackageSpoofUtils.spoofBytesSignature(packageManager, packageName, digest);
+                    return digest;
                 }
             }
         }
@@ -289,7 +290,7 @@ public class PackageUtils {
         }
 
         // spoof or use real one
-        return PackageSpoofUtils.spoofPackageName(context.getPackageManager(), packageName);
+        return PackageSpoofUtils.spoofPackageName(context, packageName);
     }
 
     public static String[] getCallingPackageCandidates(@NonNull Context context) {
@@ -332,7 +333,7 @@ public class PackageUtils {
     @Nullable
     public static String getAndCheckCallingPackage(@NonNull Context context, @Nullable String suggestedPackageName, int suggestedCallerUid, int suggestedCallerPid) {
         String packageName = getAndCheckCallingPackageWithoutSpoofing(context, suggestedPackageName, suggestedCallerUid, suggestedCallerPid);
-        return PackageSpoofUtils.spoofPackageName(context.getPackageManager(), packageName);
+        return PackageSpoofUtils.spoofPackageName(context, packageName);
     }
 
     /**
@@ -366,7 +367,7 @@ public class PackageUtils {
     @Nullable
     public static String getAndCheckPackage(@NonNull Context context, @Nullable String suggestedPackageName, int callingUid, int callingPid) {
         String packageName = getAndCheckPackageWithoutSpoofing(context, suggestedPackageName, callingUid, callingPid);
-        return PackageSpoofUtils.spoofPackageName(context.getPackageManager(), packageName);
+        return PackageSpoofUtils.spoofPackageName(context, packageName);
     }
 
     /**
