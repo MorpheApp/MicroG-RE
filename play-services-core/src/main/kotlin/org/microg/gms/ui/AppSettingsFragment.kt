@@ -24,11 +24,9 @@ import android.view.ViewGroup
 import android.widget.RadioButton
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatDelegate
-import androidx.core.content.edit
 import androidx.core.os.LocaleListCompat
 import androidx.preference.ListPreference
 import androidx.preference.Preference
-import androidx.preference.PreferenceManager
 import androidx.preference.SwitchPreferenceCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -49,10 +47,9 @@ class AppSettingsFragment : ResourceSettingsFragment() {
     override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
         super.onCreatePreferences(savedInstanceState, rootKey)
 
-        // Switch state is controlled exclusively by the launcher alias enabled state.
-        PreferenceManager.getDefaultSharedPreferences(requireContext()).edit {
-            remove(PREF_HIDE_LAUNCHER_ICON)
-        }
+        // Switch state is controlled exclusively by the launcher alias enabled state. A value
+        // saved by older versions is dropped by SettingsProvider, as only the main process may
+        // write the default preferences file.
         findPreference<SwitchPreferenceCompat>(PREF_HIDE_LAUNCHER_ICON)?.apply {
             isPersistent = false
             isChecked = isLauncherIconHidden()
@@ -69,10 +66,16 @@ class AppSettingsFragment : ResourceSettingsFragment() {
                 }
             }
         }
-        // Saved by the preference itself; the screen is recreated so the new background shows.
-        findPreference<SwitchPreferenceCompat>(PureBlack.PREF_KEY)?.setOnPreferenceChangeListener { _, _ ->
-            view?.post { activity?.recreate() }
-            true
+        // Saved through the settings provider, not by the preference (see PureBlack); the screen
+        // is recreated so the new background shows.
+        findPreference<SwitchPreferenceCompat>(PureBlack.PREF_KEY)?.apply {
+            isPersistent = false
+            isChecked = PureBlack.isEnabled(requireContext())
+            setOnPreferenceChangeListener { _, newValue ->
+                PureBlack.setEnabled(requireContext(), newValue as Boolean)
+                view?.post { activity?.recreate() }
+                true
+            }
         }
         findPreference<Preference>(PREF_UPDATE)?.setOnPreferenceClickListener {
             AppUpdater.checkManually(requireActivity())
@@ -85,6 +88,7 @@ class AppSettingsFragment : ResourceSettingsFragment() {
         super.onResume()
         updateLauncherIconSwitchState()
         updateLanguagePreferenceSummary()
+        findPreference<SwitchPreferenceCompat>(PureBlack.PREF_KEY)?.isChecked = PureBlack.isEnabled(requireContext())
     }
 
     // Launcher icon

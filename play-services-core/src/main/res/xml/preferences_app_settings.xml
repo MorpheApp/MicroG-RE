@@ -15,7 +15,9 @@
   -->
 
 <!-- App settings: options about MicroG RE itself rather than a Google service. The keys are
-     the same as when these lived on the start page. -->
+     the same as when these lived on the start page. Nothing here is persistent: this screen
+     runs in the :ui process, which must not write the default preferences file (see
+     SettingsContract.App). -->
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
@@ -30,6 +32,7 @@
             android:icon="@drawable/ic_language"
             android:key="pref_language"
             android:layout="@layout/preference_material_top"
+            android:persistent="false"
             android:summary="@string/pref_language_system_default"
             android:title="@string/pref_language_title" />
         <SwitchPreferenceCompat
@@ -37,6 +40,7 @@
             android:icon="@drawable/ic_contrast"
             android:key="pref_pure_black"
             android:layout="@layout/preference_material_middle"
+            android:persistent="false"
             android:summary="@string/pref_pure_black_summary"
             android:title="@string/pref_pure_black_title" />
         <SwitchPreferenceCompat

@@ -23,10 +23,11 @@ import android.app.Application
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
+import android.content.ContentValues
 import android.content.Context
 import android.content.Intent
-import android.content.SharedPreferences
 import android.content.pm.PackageManager
+import android.database.Cursor
 import android.os.Build
 import android.os.Bundle
 import android.os.Handler
@@ -40,7 +41,6 @@ import androidx.core.app.ActivityCompat
 import androidx.core.app.NotificationCompat
 import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
-import androidx.core.content.edit
 import androidx.core.net.toUri
 import androidx.core.text.HtmlCompat
 import com.google.android.gms.BuildConfig
@@ -51,7 +51,11 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.gson.Gson
 import com.google.gson.JsonArray
 import com.google.gson.JsonObject
+import org.microg.gms.common.PackageUtils
 import org.microg.gms.settings.GmsFileProvider
+import org.microg.gms.settings.SettingsContract
+import org.microg.gms.settings.SettingsContract.App
+import org.microg.gms.settings.SettingsContract.Updater
 import org.microg.gms.ui.MainSettingsActivity
 import org.microg.gms.ui.updater.AppUpdater.UPDATE_COOLDOWN_MS
 import java.io.File
@@ -80,12 +84,6 @@ object AppUpdater {
     private const val RELEASE_JSON_URL = "https://raw.githubusercontent.com/MorpheApp/MicroG-RE/%s/app-release.json"
     private const val STABLE_BRANCH = "main"
     private const val PRERELEASE_BRANCH = "dev"
-    private const val PREFS_NAME = "org.microg.gms_updater"
-    private const val PREFS_IGNORED_VERSION = "ignored_version"
-    private const val PREFS_LAST_CHECK = "last_check"
-    private const val PREFS_NOTIF_ASKED = "notif_permission_asked"
-    private const val PREFS_LATEST_SEEN = "latest_seen_version"
-    private const val PREFS_LATEST_SEEN_PRERELEASE = "latest_seen_prerelease"
 
     private var pendingAction: ((Activity) -> Unit)? = null
     private var isLifecycleRegistered = false
@@ -93,8 +91,6 @@ object AppUpdater {
     private var isUpdateDialogShowing = false
     private var isDownloadInProgress = false
 
-    /** Settings switch key (default SharedPreferences): include pre-release / dev builds. */
-    const val PREFS_INCLUDE_PRERELEASE = "pref_include_prerelease"
     private const val NOTIFICATION_CHANNEL = "updates"
     private const val NOTIFICATION_ID = 0x5555
     private const val REQUEST_NOTIFICATION_PERMISSION = 0x5556
@@ -132,7 +128,7 @@ object AppUpdater {
             check(activity, force = true)
             return
         }
-        if (System.currentTimeMillis() - prefs(activity).getLong(PREFS_LAST_CHECK, 0) < UPDATE_COOLDOWN_MS) {
+        if (System.currentTimeMillis() - readUpdater(activity, Updater.LAST_CHECK, default = 0L) { it.getLong(0) } < UPDATE_COOLDOWN_MS) {
             return
         }
         check(activity, force = false)
@@ -325,18 +321,19 @@ object AppUpdater {
      */
     @JvmStatic
     fun rememberLatest(context: Context, update: UpdateInfo?, includePrerelease: Boolean) {
-        prefs(context).edit {
-            putString(PREFS_LATEST_SEEN, update?.version)
-            putBoolean(PREFS_LATEST_SEEN_PRERELEASE, includePrerelease)
+        writeUpdater(context) {
+            put(Updater.LATEST_SEEN, update?.version)
+            put(Updater.LATEST_SEEN_PRERELEASE, includePrerelease)
         }
     }
 
     /** The latest release the last check of the chosen channel found, or null before one or after a failed one. */
     @JvmStatic
     fun lastSeenLatest(context: Context): String? {
-        val prefs = prefs(context)
-        if (prefs.getBoolean(PREFS_LATEST_SEEN_PRERELEASE, false) != includePrerelease(context)) return null
-        return prefs.getString(PREFS_LATEST_SEEN, null)
+        val (version, prerelease) = readUpdater(context, Updater.LATEST_SEEN, Updater.LATEST_SEEN_PRERELEASE, default = null to false) {
+            it.getString(0) to (it.getInt(1) != 0)
+        }
+        return version.takeIf { prerelease == includePrerelease(context) }
     }
 
     // -----------------------------------------------------------------------------------
@@ -345,7 +342,7 @@ object AppUpdater {
 
     private fun check(activity: Activity, force: Boolean, manual: Boolean = false) {
         if (!force) {
-            prefs(activity).edit { putLong(PREFS_LAST_CHECK, System.currentTimeMillis()) }
+            writeUpdater(activity) { put(Updater.LAST_CHECK, System.currentTimeMillis()) }
         }
         Thread {
             val update = fetchLatestUpdate(
@@ -363,7 +360,7 @@ object AppUpdater {
                     return@runOnUiThread
                 }
                 if (!force) {
-                    val ignored = prefs(activity).getString(PREFS_IGNORED_VERSION, null)
+                    val ignored = ignoredVersion(activity)
                     if (ignored != null && compareVersions(update.version, ignored) <= 0) {
                         return@runOnUiThread
                     }
@@ -437,7 +434,7 @@ object AppUpdater {
             }
         view.findViewById<com.google.android.material.button.MaterialButton>(R.id.update_action_ignore)
             .setOnClickListener {
-                prefs(activity).edit { putString(PREFS_IGNORED_VERSION, current.version) }
+                writeUpdater(activity) { put(Updater.IGNORED_VERSION, current.version) }
                 dismissUpdateNotification(activity)
                 sheet.dismiss()
             }
@@ -943,16 +940,36 @@ object AppUpdater {
     // Helpers
     // -----------------------------------------------------------------------------------
 
-    private fun prefs(context: Context): SharedPreferences =
-        context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+    /** The release the user chose to skip, or null. */
+    @JvmStatic
+    fun ignoredVersion(context: Context): String? =
+        readUpdater(context, Updater.IGNORED_VERSION, default = null) { it.getString(0) }
+
+    /**
+     * Updater state is kept by the settings provider: the settings screens (:ui) and the
+     * background check (main process) both use it, so neither may write its file itself.
+     */
+    private fun <T> readUpdater(context: Context, vararg keys: String, default: T, f: (Cursor) -> T): T = try {
+        SettingsContract.getSettings(context, Updater.getContentUri(context), keys, f)
+    } catch (e: Exception) {
+        Log.w(TAG, "Failed to read updater state", e)
+        default
+    }
+
+    private fun writeUpdater(context: Context, v: ContentValues.() -> Unit) {
+        try {
+            SettingsContract.setSettings(context, Updater.getContentUri(context), v)
+        } catch (e: Exception) {
+            Log.w(TAG, "Failed to save updater state", e)
+        }
+    }
 
     private fun isDevBuild(): Boolean = BuildConfig.VERSION_NAME.contains("dev", ignoreCase = true)
 
     /** True when the "include pre-release builds" settings toggle is enabled OR current version is a dev build. */
     @JvmStatic
     fun includePrerelease(context: Context): Boolean =
-        isDevBuild() ||
-                prefsDefault(context).getBoolean(PREFS_INCLUDE_PRERELEASE, false)
+        isDevBuild() || getPrereleasePref(context) == true
 
     /**
      * Records that this installation is on the dev channel.
@@ -964,19 +981,33 @@ object AppUpdater {
      */
     @JvmStatic
     fun persistDevChannelIfNeeded(context: Context) {
-        if (!BuildConfig.VERSION_NAME.contains("dev", ignoreCase = true)) return
-        val prefs = prefsDefault(context)
-        if (!prefs.contains(PREFS_INCLUDE_PRERELEASE)) {
-            prefs.edit { putBoolean(PREFS_INCLUDE_PRERELEASE, true) }
+        if (!isDevBuild()) return
+        // Once is enough; every process runs this, and the main one holds the provider.
+        if (!PackageUtils.isMainProcess(context)) return
+        if (getPrereleasePref(context) == null) setPrereleasePref(context, true)
+    }
+
+    /**
+     * The "include pre-release builds" switch, or null while the user never chose. Kept by the
+     * settings provider: the switch is in the :ui process and the background check in the main
+     * one, so neither may cache or write the default preferences file itself.
+     */
+    private fun getPrereleasePref(context: Context): Boolean? = try {
+        SettingsContract.getSettings(context, App.getContentUri(context), arrayOf(App.INCLUDE_PRERELEASE)) {
+            if (it.isNull(0)) null else it.getInt(0) != 0
         }
+    } catch (e: Exception) {
+        Log.w(TAG, "Failed to read pre-release setting", e)
+        null
     }
 
     private fun setPrereleasePref(context: Context, value: Boolean) {
-        prefsDefault(context).edit { putBoolean(PREFS_INCLUDE_PRERELEASE, value) }
+        try {
+            SettingsContract.setSettings(context, App.getContentUri(context)) { put(App.INCLUDE_PRERELEASE, value) }
+        } catch (e: Exception) {
+            Log.w(TAG, "Failed to save pre-release setting", e)
+        }
     }
-
-    private fun prefsDefault(context: Context): SharedPreferences =
-        androidx.preference.PreferenceManager.getDefaultSharedPreferences(context)
 
     /** Closes a download connection off the main thread, where disconnect() may block on the network. */
     private fun disconnectInBackground(connection: HttpURLConnection?) {
@@ -1189,13 +1220,12 @@ object AppUpdater {
         val permission = Manifest.permission.POST_NOTIFICATIONS
         if (ContextCompat.checkSelfPermission(activity, permission) == PackageManager.PERMISSION_GRANTED) return
 
-        val prefs = prefs(activity)
-        val alreadyAsked = prefs.getBoolean(PREFS_NOTIF_ASKED, false)
+        val alreadyAsked = readUpdater(activity, Updater.NOTIFICATION_PERMISSION_ASKED, default = false) { it.getInt(0) != 0 }
         val canAskAgain = ActivityCompat.shouldShowRequestPermissionRationale(activity, permission)
         when {
             // Never asked before: show the system prompt directly.
             !alreadyAsked -> {
-                prefs.edit { putBoolean(PREFS_NOTIF_ASKED, true) }
+                writeUpdater(activity) { put(Updater.NOTIFICATION_PERMISSION_ASKED, true) }
                 ActivityCompat.requestPermissions(
                     activity, arrayOf(permission), REQUEST_NOTIFICATION_PERMISSION
                 )
@@ -1243,4 +1273,3 @@ object AppUpdater {
         }
     }
 }
-

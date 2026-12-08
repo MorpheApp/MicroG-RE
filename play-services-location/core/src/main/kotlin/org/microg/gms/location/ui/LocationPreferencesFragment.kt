@@ -28,11 +28,11 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.NavController
 import androidx.navigation.fragment.findNavController
+import androidx.preference.EditTextPreference
 import androidx.preference.ListPreference
 import androidx.preference.Preference
 import androidx.preference.PreferenceCategory
 import androidx.preference.PreferenceFragmentCompat
-import androidx.preference.PreferenceManager
 import androidx.preference.TwoStatePreference
 import com.google.android.material.progressindicator.CircularProgressIndicator
 import kotlinx.coroutines.Dispatchers
@@ -64,6 +64,8 @@ class LocationPreferencesFragment : PreferenceFragmentCompat() {
     private lateinit var timelineEnabled: TwoStatePreference
     private lateinit var timelineUpload: TwoStatePreference
     private lateinit var mapEngine: ListPreference
+    private lateinit var stadiaApiKey: EditTextPreference
+    private lateinit var hmsApiKey: EditTextPreference
     private var shownApps: Pair<List<String>, Boolean>? = null
 
     companion object {
@@ -274,6 +276,8 @@ class LocationPreferencesFragment : PreferenceFragmentCompat() {
         timelineEnabled = preferenceScreen.findPreference("pref_location_timeline") ?: timelineEnabled
         timelineUpload = preferenceScreen.findPreference("pref_location_timeline_upload") ?: timelineUpload
         mapEngine = preferenceScreen.findPreference("pref_map_engine") ?: mapEngine
+        stadiaApiKey = preferenceScreen.findPreference("pref_stadia_api_key") ?: stadiaApiKey
+        hmsApiKey = preferenceScreen.findPreference("pref_hms_api_key") ?: hmsApiKey
 
         locationAppsAll.setOnPreferenceClickListener {
             findNavController().navigate(requireContext(), R.id.openAllLocationApps)
@@ -328,6 +332,24 @@ class LocationPreferencesFragment : PreferenceFragmentCompat() {
             }
         }
         configureChangeListener(timelineUpload) { LocationSettings(requireContext()).mapsTimelineUpload = it }
+        // The map renderer is saved through the settings provider, as the switches above are:
+        // this screen runs in the :ui process, which must not write the default preferences file.
+        mapEngine.setOnPreferenceChangeListener { _, newValue ->
+            LocationSettings(requireContext()).mapEngine = newValue as String
+            true
+        }
+        // Both return false: updateMapEngine() shows the trimmed key that was saved, which the
+        // preference would otherwise replace with the raw input.
+        stadiaApiKey.setOnPreferenceChangeListener { _, newValue ->
+            LocationSettings(requireContext()).stadiaApiKey = (newValue as String).trim()
+            updateMapEngine(requireContext())
+            false
+        }
+        hmsApiKey.setOnPreferenceChangeListener { _, newValue ->
+            LocationSettings(requireContext()).hmsApiKey = (newValue as String).trim()
+            updateMapEngine(requireContext())
+            false
+        }
 
         networkProviderCategory.isVisible = requireContext().hasNetworkLocationServiceBuiltIn()
         val hasGps = requireContext().getSystemService<LocationManager>()?.allProviders.orEmpty().contains(LocationManager.GPS_PROVIDER)
@@ -385,29 +407,39 @@ class LocationPreferencesFragment : PreferenceFragmentCompat() {
             timelineEnabled.isChecked = LocationSettings(context).mapsTimeline
             timelineUpload.isEnabled = LocationSettings(context).mapsTimeline
             timelineUpload.isChecked = LocationSettings(context).mapsTimelineUpload
-
-            // Map renderer dropdown: base engines always available, Stadia/HMS only appear
-            // once their API key has been configured in the settings above.
-            val settingsPrefs = PreferenceManager.getDefaultSharedPreferences(context)
-            val stadiaKey = settingsPrefs.getString("pref_stadia_api_key", "").orEmpty().trim()
-            val hmsKey = settingsPrefs.getString("pref_hms_api_key", "").orEmpty().trim()
-            val hmsAvailable = runCatching { Class.forName("org.microg.gms.maps.hms.HmsCreator") }.isSuccess
-            val engineEntries = mutableListOf<String>()
-            val engineValues = mutableListOf<String>()
-            engineEntries += getString(R.string.pref_map_engine_mapbox); engineValues += "mapbox"
-            engineEntries += getString(R.string.pref_map_engine_vtm); engineValues += "vtm"
-            if (stadiaKey.isNotEmpty()) {
-                engineEntries += getString(R.string.pref_map_engine_stadia); engineValues += "stadia"
-            }
-            if (hmsKey.isNotEmpty() && hmsAvailable) {
-                engineEntries += getString(R.string.pref_map_engine_hms); engineValues += "hms"
-            }
-            mapEngine.entries = engineEntries.toTypedArray()
-            mapEngine.entryValues = engineValues.toTypedArray()
-            if (mapEngine.value !in engineValues) mapEngine.value = "mapbox"
+            updateMapEngine(context)
             val (apps, showAll) = withContext(Dispatchers.IO) { loadApps(context) }
             showApps(apps, showAll)
         }
+    }
+
+    /**
+     * Map renderer dropdown: base engines always available, Stadia/HMS only appear once their
+     * API key has been configured in the settings below it.
+     */
+    private fun updateMapEngine(context: Context) {
+        val settings = LocationSettings(context)
+        val stadiaKey = settings.stadiaApiKey.orEmpty()
+        val hmsKey = settings.hmsApiKey.orEmpty()
+        stadiaApiKey.text = stadiaKey
+        hmsApiKey.text = hmsKey
+        val hmsAvailable = runCatching { Class.forName("org.microg.gms.maps.hms.HmsCreator") }.isSuccess
+        val engineEntries = mutableListOf<String>()
+        val engineValues = mutableListOf<String>()
+        engineEntries += getString(R.string.pref_map_engine_mapbox); engineValues += "mapbox"
+        engineEntries += getString(R.string.pref_map_engine_vtm); engineValues += "vtm"
+        if (stadiaKey.isNotEmpty()) {
+            engineEntries += getString(R.string.pref_map_engine_stadia); engineValues += "stadia"
+        }
+        if (hmsKey.isNotEmpty() && hmsAvailable) {
+            engineEntries += getString(R.string.pref_map_engine_hms); engineValues += "hms"
+        }
+        mapEngine.entries = engineEntries.toTypedArray()
+        mapEngine.entryValues = engineValues.toTypedArray()
+        val selected = settings.mapEngine
+        mapEngine.value = if (selected in engineValues) selected else "mapbox"
+        // A renderer whose key was removed is no longer offered: fall back to the default.
+        if (selected != null && selected !in engineValues) settings.mapEngine = "mapbox"
     }
 
     /** The apps that asked for the location last, up to three, and whether there are more. */

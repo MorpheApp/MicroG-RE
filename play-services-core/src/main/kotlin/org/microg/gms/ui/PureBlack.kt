@@ -21,8 +21,10 @@ import android.app.Application
 import android.content.Context
 import android.os.Build
 import android.os.Bundle
-import androidx.preference.PreferenceManager
+import android.util.Log
 import com.google.android.gms.R
+import org.microg.gms.settings.SettingsContract
+import org.microg.gms.settings.SettingsContract.App
 
 /**
  * "Pure black" from App settings: true black backgrounds in dark mode, on top of the Material
@@ -30,10 +32,23 @@ import com.google.android.gms.R
  * nothing in light mode.
  */
 object PureBlack {
-    const val PREF_KEY = "pref_pure_black"
+    private const val TAG = "PureBlack"
+    const val PREF_KEY = App.PURE_BLACK
 
-    fun isEnabled(context: Context): Boolean =
-        PreferenceManager.getDefaultSharedPreferences(context).getBoolean(PREF_KEY, false)
+    /**
+     * Read and written through the settings provider: the switch lives in the :ui process,
+     * but only the main process may write the default preferences file.
+     */
+    fun isEnabled(context: Context): Boolean = try {
+        SettingsContract.getSettings(context, App.getContentUri(context), arrayOf(App.PURE_BLACK)) { it.getInt(0) != 0 }
+    } catch (e: Exception) {
+        Log.w(TAG, "Failed to read setting", e)
+        false
+    }
+
+    fun setEnabled(context: Context, enabled: Boolean) {
+        SettingsContract.setSettings(context, App.getContentUri(context)) { put(App.PURE_BLACK, enabled) }
+    }
 
     /**
      * Applies the overlay to every activity as it is created. Registered after
