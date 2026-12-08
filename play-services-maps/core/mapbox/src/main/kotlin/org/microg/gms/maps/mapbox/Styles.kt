@@ -3,7 +3,6 @@ package org.microg.gms.maps.mapbox
 import android.content.Context
 import android.graphics.Color
 import android.os.Build.VERSION.SDK_INT
-import android.preference.PreferenceManager
 import android.util.Log
 import androidx.annotation.ColorInt
 import androidx.annotation.FloatRange
@@ -16,6 +15,9 @@ import com.google.gson.annotations.SerializedName
 import com.mapbox.mapboxsdk.maps.Style
 import org.json.JSONArray
 import org.json.JSONObject
+// RE changes start
+import org.microg.gms.maps.MapRendererSettings
+// RE changes end
 import org.microg.gms.maps.mapbox.utils.MapContext
 import java.io.File
 import java.io.IOException
@@ -48,12 +50,11 @@ fun runtimeStadiaKey(): String {
     return try {
         val app = Class.forName("android.app.ActivityThread")
             .getMethod("currentApplication").invoke(null) as? Context ?: return ""
-        val prefs = PreferenceManager.getDefaultSharedPreferences(app)
-        if (prefs.getString("pref_map_engine", "mapbox") == "stadia") {
-            prefs.getString("pref_stadia_api_key", "").orEmpty().trim()
-        } else {
-            ""
-        }
+        // RE changes start
+        // Asked from MicroG: this runs in the app showing the map (see MapRendererSettings).
+        val settings = MapRendererSettings.get(app)
+        if (settings.engine == MapRendererSettings.ENGINE_STADIA) settings.apiKey.orEmpty().trim() else ""
+        // RE changes end
     } catch (t: Throwable) {
         ""
     }
@@ -68,10 +69,16 @@ fun effectiveStadiaKey(): String {
 fun getStyle(
     context: MapContext, mapType: Int, styleOptions: MapStyleOptions?, styleFromFileWorkaround: Boolean = false
 ): Style.Builder {
+    // RE changes start
+    // Once per style: it is asked from MicroG, across processes
+    val stadiaKey = effectiveStadiaKey()
+    // RE changes end
 
     val styleJson = JSONObject(
         context.assets.open(
-            if (effectiveStadiaKey().isNotEmpty()) when (mapType) {
+            // RE changes start
+            if (stadiaKey.isNotEmpty()) when (mapType) {
+            // RE changes end
                 GoogleMap.MAP_TYPE_SATELLITE, GoogleMap.MAP_TYPE_HYBRID -> "style-microg-satellite-stadia.json"
                 GoogleMap.MAP_TYPE_TERRAIN -> "style-stadia-outdoors.json"
                 //MAP_TYPE_NONE, MAP_TYPE_NORMAL,
@@ -92,7 +99,6 @@ fun getStyle(
     )
 
     // Inject API key
-    val stadiaKey = effectiveStadiaKey()
     if (stadiaKey.isNotEmpty()) {
         val sourceArray = styleJson.getJSONObject(KEY_SOURCES)
         for (key in sourceArray.keys()) {
@@ -126,7 +132,9 @@ fun getStyle(
             Style.Builder().fromUri("file:/${temporaryFile.absolutePath}")
         } catch (e: IOException) {
             e.printStackTrace()
-            Style.Builder().fromUri(getFallbackStyleOnlineUri(mapType))
+            // RE changes start
+            Style.Builder().fromUri(getFallbackStyleOnlineUri(mapType, stadiaKey))
+            // RE changes end
         }
     } else {
         Style.Builder().fromJson(styleJson.toString())
@@ -134,27 +142,29 @@ fun getStyle(
 }
 
 
-fun getFallbackStyleOnlineUri(mapType: Int) = when (mapType) {
+// RE changes start
+fun getFallbackStyleOnlineUri(mapType: Int, stadiaKey: String = effectiveStadiaKey()) = when (mapType) {
     GoogleMap.MAP_TYPE_SATELLITE, GoogleMap.MAP_TYPE_HYBRID ->
-        if (effectiveStadiaKey().isEmpty() && BuildConfig.MAPBOX_KEY.isEmpty())
+        if (stadiaKey.isEmpty() && BuildConfig.MAPBOX_KEY.isEmpty())
             "https://tiles.openfreemap.org/styles/liberty"
-        else if (effectiveStadiaKey().isNotEmpty())
+        else if (stadiaKey.isNotEmpty())
             "https://tiles.stadiamaps.com/styles/alidade_smooth_dark.json"
         else "mapbox://styles/microg/cjxgloted25ap1ct4uex7m6hi"
     GoogleMap.MAP_TYPE_TERRAIN ->
-        if (effectiveStadiaKey().isEmpty() && BuildConfig.MAPBOX_KEY.isEmpty())
+        if (stadiaKey.isEmpty() && BuildConfig.MAPBOX_KEY.isEmpty())
             "https://tiles.openfreemap.org/styles/liberty"
-        else if (effectiveStadiaKey().isNotEmpty())
+        else if (stadiaKey.isNotEmpty())
             "https://tiles.stadiamaps.com/styles/outdoors.json"
         else "mapbox://styles/mapbox/outdoors-v12"
     //MAP_TYPE_NONE, MAP_TYPE_NORMAL,
     else ->
-        if (effectiveStadiaKey().isEmpty() && BuildConfig.MAPBOX_KEY.isEmpty())
+        if (stadiaKey.isEmpty() && BuildConfig.MAPBOX_KEY.isEmpty())
             "https://tiles.openfreemap.org/styles/liberty"
-        else if (effectiveStadiaKey().isNotEmpty())
+        else if (stadiaKey.isNotEmpty())
             "https://tiles.stadiamaps.com/styles/alidade_smooth.json"
         else "mapbox://styles/microg/cjui4020201oo1fmca7yuwbor"
 }
+// RE changes end
 
 fun MapStyleOptions.apply(style: JSONObject) {
     try {
