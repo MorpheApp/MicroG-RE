@@ -29,6 +29,9 @@
             android:name="org.microg.gms.settings.auth_allow_find_devices"
             android:value="true" />
         <meta-data
+            android:name="org.microg.gms.settings.auth_trust_package_override_request"
+            android:value="false" />
+        <meta-data
             android:name="org.microg.gms.settings.droidguard_enabled"
             android:value="true" />
         <meta-data

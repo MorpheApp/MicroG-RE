@@ -288,6 +288,9 @@ class SettingsProvider : ContentProvider() {
             Auth.STRIP_DEVICE_NAME -> getSettingsBoolean(key, false)
             Auth.TWO_STEP_VERIFICATION -> getSettingsBoolean(key, false)
             Auth.FIND_DEVICES -> getSettingsBoolean(key, false)
+            // RE changes start
+            Auth.TRUST_PACKAGE_OVERRIDE_REQUEST -> getSettingsBoolean(key, false)
+            // RE changes end
             else -> throw IllegalArgumentException("Unknown key: $key")
         }
     }
@@ -303,6 +306,9 @@ class SettingsProvider : ContentProvider() {
                 Auth.STRIP_DEVICE_NAME -> editor.putBoolean(key, value as Boolean)
                 Auth.TWO_STEP_VERIFICATION -> editor.putBoolean(key, value as Boolean)
                 Auth.FIND_DEVICES -> editor.putBoolean(key, value as Boolean)
+                // RE changes start
+                Auth.TRUST_PACKAGE_OVERRIDE_REQUEST -> editor.putBoolean(key, value as Boolean)
+                // RE changes end
                 else -> throw IllegalArgumentException("Unknown key: $key")
             }
         }

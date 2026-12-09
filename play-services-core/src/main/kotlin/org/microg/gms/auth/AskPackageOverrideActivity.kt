@@ -19,6 +19,7 @@ import androidx.core.os.BundleCompat
 import androidx.core.text.HtmlCompat
 import com.google.android.gms.R
 import com.google.android.gms.common.internal.CertData
+import org.microg.gms.auth.AuthPrefs
 import org.microg.gms.auth.loginservice.AccountAuthenticator
 import org.microg.gms.ui.buildAlertDialog
 import org.microg.gms.utils.digest
@@ -53,8 +54,25 @@ class AskPackageOverrideActivity : AppCompatActivity(), OnCancelListener, OnClic
             intent.extras?.getByteArray(AccountAuthenticator.KEY_OVERRIDE_CERTIFICATE)?.let { CertData(it) } ?: return finishResult(RESULT_CANCELED)
         response =
             intent.extras?.let { BundleCompat.getParcelable(it, AccountManager.KEY_ACCOUNT_AUTHENTICATOR_RESPONSE, AccountAuthenticatorResponse::class.java) }
-        showDialog()
+
+        // RE changes start
+        if (AuthPrefs.isTrustPackageOverrideRequestPermitted(this)) {
+            grantRequest()
+        } else {
+            showDialog()
+        }
+        // RE changes end
     }
+
+    // RE changes start
+    private fun grantRequest() {
+        val requestingDigestString = requestingPackageCertificate.digest("SHA-256").toHexString("")
+        val overrideCertificateDigestString = overrideCertificate.digest("SHA-256").toHexString("")
+        val overrideUserDataKey = "override.$requestingPackage:$requestingDigestString:$overridePackage:$overrideCertificateDigestString"
+        AccountManager.get(this).setUserData(Account(accountName, accountType), overrideUserDataKey, "1")
+        finishResult(RESULT_OK, Intent().apply { putExtra("retry", true) })
+    }
+    // RE changes end
 
     private fun finishResult(resultCode: Int, resultData: Intent? = null) {
         setResult(resultCode, resultData)
@@ -70,6 +88,7 @@ class AskPackageOverrideActivity : AppCompatActivity(), OnCancelListener, OnClic
         val overridePackageLabel = when {
             overridePackage == "com.android.vending" -> "Play Store"
             overridePackage == "com.google.android.youtube" -> "YouTube"
+            overridePackage == "com.google.android.apps.youtube.vr" -> "YouTube VR"
             else -> runCatching { packageManager.getApplicationLabel(overridePackage) }.getOrNull() ?: overridePackage
         }
         val overridePackageVendor = runCatching {
@@ -103,11 +122,9 @@ class AskPackageOverrideActivity : AppCompatActivity(), OnCancelListener, OnClic
 
     override fun onClick(dialog: DialogInterface?, which: Int) {
         if (which == DialogInterface.BUTTON_POSITIVE) {
-            val requestingDigestString = requestingPackageCertificate.digest("SHA-256").toHexString("")
-            val overrideCertificateDigestString = overrideCertificate.digest("SHA-256").toHexString("")
-            val overrideUserDataKey = "override.$requestingPackage:$requestingDigestString:$overridePackage:$overrideCertificateDigestString"
-            AccountManager.get(this).setUserData(Account(accountName, accountType), overrideUserDataKey, "1")
-            finishResult(RESULT_OK, Intent().apply { putExtra("retry", true) })
+            // RE changes start
+            grantRequest()
+            // RE changes end
         } else {
             finishResult(RESULT_CANCELED)
         }
