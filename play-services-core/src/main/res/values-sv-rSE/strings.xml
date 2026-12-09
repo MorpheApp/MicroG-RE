@@ -140,6 +140,8 @@ Please set up a password, PIN, or pattern lock screen."</string>
     <string name="pref_auth_two_step_verification_summary">When enabled, the device can receive two-step verification prompts from Google (Cloud Messaging is required).</string>
     <string name="pref_auth_allow_find_devices_title">Allow responding to Google Device Finder</string>
     <string name="pref_auth_allow_find_devices_summary">When enabled, the device can respond to Find My Device notifications from Google (Cloud Messaging is required).</string>
+    <string name="pref_auth_trust_package_override_request_title">Bevilja auktoriseringsförfrågningar automatiskt från alla appar</string>
+    <string name="pref_auth_trust_package_override_request_summary">När detta är aktiverat accepteras dialogrutor som begär åtkomsttoken för Google-konto automatiskt från appar som inte är registrerade med MicroG-RE.</string>
     <string name="pref_checkin_enable_summary">Registrerar din enhet för Googles tjänster och skapar en unik enhetsidentifierare. microG tar bort alla identifierande bitar förutom namnet för ditt Google-konto från registreringsdata.</string>
     <string name="pref_device_registration_android_id">Android-id</string>
     <string name="checkin_not_registered">Inte registrerad</string>

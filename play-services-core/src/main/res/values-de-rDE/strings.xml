@@ -140,6 +140,8 @@ Bitte richten Sie eine Bildschirmsperre mit Passwort, PIN oder Muster ein."</str
     <string name="pref_auth_two_step_verification_summary">Wenn aktiviert, kann das Gerät Zwei-Schritte-Verifizierungsaufforderungen von Google empfangen (Cloud-Messaging ist erforderlich).</string>
     <string name="pref_auth_allow_find_devices_title">Antworten auf Google-Gerätefinder erlauben</string>
     <string name="pref_auth_allow_find_devices_summary">Wenn diese Funktion aktiviert ist, kann das Gerät auf „Mein Gerät finden“-Benachrichtigungen von Google reagieren (Cloud Messaging ist erforderlich).</string>
+    <string name="pref_auth_trust_package_override_request_title">Autorisierungsanfragen aller Apps automatisch gewähren</string>
+    <string name="pref_auth_trust_package_override_request_summary">Wenn aktiviert, werden Dialoge, die Google-Konto-Zugriffstoken von Apps anfordern, die nicht bei MicroG-RE registriert sind, automatisch akzeptiert.</string>
     <string name="pref_checkin_enable_summary">Registriert Ihr Gerät bei den Google-Diensten und erstellt eine eindeutige Gerätekennung. microG entfernt dabei alle Identifikationsmerkmale aus den Registrierungsdaten, mit Ausnahme Ihres Google-Kontonamens.</string>
     <string name="pref_device_registration_android_id">Android-ID</string>
     <string name="checkin_not_registered">Nicht registriert</string>

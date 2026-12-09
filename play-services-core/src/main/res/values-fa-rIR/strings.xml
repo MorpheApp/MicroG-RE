@@ -140,6 +140,8 @@
     <string name="pref_auth_two_step_verification_summary">وقتی فعال باشد، دستگاه می‌تواند درخواست‌های تأیید دومرحله‌ای را از Google دریافت کند (پیام‌رسانی ابری لازم است).</string>
     <string name="pref_auth_allow_find_devices_title">اجازهٔ پاسخ‌دادن به «یافتن دستگاه من» Google</string>
     <string name="pref_auth_allow_find_devices_summary">وقتی فعال باشد، دستگاه می‌تواند به اعلان‌های «یافتن دستگاه من» از Google پاسخ دهد (پیام‌رسانی ابری لازم است).</string>
+    <string name="pref_auth_trust_package_override_request_title">اعطای خودکار درخواست‌های مجوز برای همه برنامه‌ها</string>
+    <string name="pref_auth_trust_package_override_request_summary">در صورت فعال بودن، دیالوگ‌های درخواست توکن دسترسی به حساب گوگل از برنامه‌هایی که در MicroG-RE ثبت نشده‌اند، به‌طور خودکار پذیرفته می‌شوند.</string>
     <string name="pref_checkin_enable_summary">دستگاه شما را در سرویس‌های Google ثبت و یک شناسهٔ یکتای دستگاه ایجاد می‌کند. microG بیت‌های شناسایی‌کننده، به‌جز نام حساب Google شما، را از داده‌های ثبت حذف می‌کند.</string>
     <string name="pref_device_registration_android_id">شناسهٔ Android</string>
     <string name="checkin_not_registered">ثبت نشده</string>

@@ -140,6 +140,8 @@
     <string name="pref_auth_two_step_verification_summary">この機能を有効にすると、デバイスは Google からの 2 段階認証の通知を受信できるようになります（クラウド メッセージングが必要です）。</string>
     <string name="pref_auth_allow_find_devices_title">Find Hub への応答を許可</string>
     <string name="pref_auth_allow_find_devices_summary">この機能を有効にすると、デバイスは Google からの「Find My Device」通知に応答できるようになります（クラウド メッセージングが必要です）。</string>
+    <string name="pref_auth_trust_package_override_request_title">すべてのアプリからの認証リクエストを自動的に許可する</string>
+    <string name="pref_auth_trust_package_override_request_summary">有効にすると、MicroG-REに登録されていないアプリからのGoogleアカウントアクセストークンをリクエストするダイアログを自動的に承認します。</string>
     <string name="pref_checkin_enable_summary">お使いのデバイスを Google サービスに登録し、固有のデバイス識別子を作成します。microG は、登録データから Google アカウント名以外の識別情報を削除します。</string>
     <string name="pref_device_registration_android_id">Android ID</string>
     <string name="checkin_not_registered">登録されていません</string>

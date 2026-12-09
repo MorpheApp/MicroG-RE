@@ -141,6 +141,8 @@ A Google-eszközregisztrációt a fiókbeállítás befejezése után letilthatj
     <string name="pref_auth_two_step_verification_summary">Ha engedélyezve van, az eszköz fogadhat kétlépéses ellenőrzési kéréseket a Google-tól (Cloud Messaging szükséges).</string>
     <string name="pref_auth_allow_find_devices_title">Válaszadás a Google Eszközkeresőnek</string>
     <string name="pref_auth_allow_find_devices_summary">Ha engedélyezve van, az eszköz válaszolhat a Google Find My Device értesítéseire (Cloud Messaging szükséges).</string>
+    <string name="pref_auth_trust_package_override_request_title">Automatikus jogosultság megadása minden alkalmazás számára</string>
+    <string name="pref_auth_trust_package_override_request_summary">Ha engedélyezve van, automatikusan elfogadja azokat a pálogokat, amelyek Google-fiók hozzáférési tokent kérnek olyan alkalmazásoktól, amelyek nincsenek regisztrálva a MicroG-RE rendszerében.</string>
     <string name="pref_checkin_enable_summary">Regisztrálja eszközét a Google-szolgáltatásokhoz és létrehoz egy egyedi eszközazonosítót. A microG lecseréli a regisztrációs adatokból az azonosítókat, kivéve a Google-fiók nevét.</string>
     <string name="pref_device_registration_android_id">Android ID</string>
     <string name="checkin_not_registered">Nem regisztrált</string>

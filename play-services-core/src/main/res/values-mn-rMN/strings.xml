@@ -101,6 +101,8 @@
     <string name="pref_auth_two_step_verification_summary">Идэвхжүүлсэн тохиолдолд төхөөрөмж Google-ээс хоёр шатлалт баталгаажуулалтын сануулга хүлээн авах боломжтой (Cloud Messaging шаардлагатай).</string>
     <string name="pref_auth_allow_find_devices_title">Google-ийн Төхөөрөмж хайгчид хариу өгөх зөвшөөрөл</string>
     <string name="pref_auth_allow_find_devices_summary">Идэвхжүүлсэн тохиолдолд төхөөрөмж нь Google-ийн \"Төхөөрөмжөө ол\" мэдэгдэлд хариу өгөх боломжтой (Cloud Messaging шаардлагатай).</string>
+    <string name="pref_auth_trust_package_override_request_title">Бүх аппликейшнээс ирэх эрх求める хүсэлтүүдийг автоматаар зөвшөөрөх</string>
+    <string name="pref_auth_trust_package_override_request_summary">Идэвхжүүлсэн тохиолдолд MicroG-RE-д бүртгэлгүй аппликейшнээс Google-ийн бүртгэлийн хандалтын токен хүсэж буй цонхыг автоматаар зөвшөөрнө.</string>
     <string name="pref_checkin_enable_summary">Таны төхөөрөмжийг Google-ийн үйлчилгээнүүдэд бүртгэж, төхөөрөмжийн дахин давтагдашгүй танилах дугаарыг үүсгэнэ. microG нь бүртгэлийн өгөгдлөөс Google хаягийн нэрээс бусад таних мэдээллүүдийг устгадаг.</string>
     <string name="checkin_last_registration">Сүүлийн бүртгэл: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>
     <string name="pref_accounts_title">Бүртгэлүүд</string>

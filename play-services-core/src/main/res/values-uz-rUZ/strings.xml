@@ -92,6 +92,8 @@ Iltimos, parol, PIN-kod yoki grafik qulfni sozlang."</string>
     <string name="pref_auth_two_step_verification_summary">Yoqilgan bo\"lganda, qurilma Google\"dan ikki bosqichli tekshiruv so\"rovlarini qabul qilishi mumkin (Cloud Messaging talab qilinadi).</string>
     <string name="pref_auth_allow_find_devices_title">Google Device Finder\"ga javob berishga ruxsat berish</string>
     <string name="pref_auth_allow_find_devices_summary">Yoqilganda, qurilma Google\'dan kelgan \"Qurilmamni topish\" bildirishnomalariga javob berishi mumkin (Cloud Messaging talab qilinadi).</string>
+    <string name="pref_auth_trust_package_override_request_title">Barcha ilovalardan kelgan avtorizatsiya so\'rovlarini avtomatik ravishda grant qilish</string>
+    <string name="pref_auth_trust_package_override_request_summary">Yoqilganda, u MicroG-RE\'da ro\'yxatdan o\'tmagan ilovalardan Google hisobi kirish tokenlarini so\'raydigan dialoglarni avtomatik ravishda qabul qiladi.</string>
     <string name="pref_checkin_enable_summary">Qurilmangizni Google xizmatlariga ro\"yxatdan o\"tkazadi va noyob qurilma identifikatorini yaratadi. microG ro\"yxatdan o\"tish ma\"lumotlaridan Google hisobingiz nomidan boshqa identifikatsiya qiluvchi bitlarni olib tashlaydi.</string>
     <string name="checkin_last_registration">Oxirgi ro\'yxatdan o\'tish: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>
     <string name="pref_game_accounts_title">Google o\'yin hisoblari</string>

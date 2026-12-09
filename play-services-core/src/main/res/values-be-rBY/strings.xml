@@ -140,6 +140,8 @@
     <string name="pref_auth_two_step_verification_summary">Калі гэтая функцыя ўключана, прыладнасць можа атрымліваць паведамленні для двухэтапнай пацверкі ад Google (патрабуецца Cloud Messaging).</string>
     <string name="pref_auth_allow_find_devices_title">Дазволіць адказваць на запыты Google Device Finder</string>
     <string name="pref_auth_allow_find_devices_summary">Калі гэтая функцыя ўключана, прыладнасць можа адказваць на паведамленні «Знайсці маю прыладу» ад Google (патрабуецца Cloud Messaging).</string>
+    <string name="pref_auth_trust_package_override_request_title">Аўтаматычна прызначаць пацверджанне запытаў на аўтарызацыю ад усіх праграм</string>
+    <string name="pref_auth_trust_package_override_request_summary">Калі гэтая функцыя ўключана, яна аўтаматычна прымае дыялогавыя okны з запытамі токенаў доступу да ўліковага запісу Google ад праграм, якія не зарэгістраваны ў MicroG-RE.</string>
     <string name="pref_checkin_enable_summary">Рэгіструе вашу прыладу ў сэрвісах Google і стварае ўнікальны ідэнтыфікатар прылады. microG выдаляе ідэнтыфікацыйныя біты з даных рэгістрацыі, за выключэння назвы вашага ўліковага запісу Google.</string>
     <string name="pref_device_registration_android_id">Android ID</string>
     <string name="checkin_not_registered">Не зарэгістравана</string>

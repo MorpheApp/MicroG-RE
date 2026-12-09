@@ -140,6 +140,8 @@ Nastavte prosím heslo, PIN nebo obrazce na zámku."</string>
     <string name="pref_auth_two_step_verification_summary">Pokud je tato funkce povolená, může zařízení přips být od službů Googlu vylepšené výzvy k dvoufázovému ověřování (vyžadováho Cloud Messaging).</string>
     <string name="pref_auth_allow_find_devices_title">Povolit odpovídání na vyhledávání znaka od Google</string>
     <string name="pref_auth_allow_find_devices_summary">Pokud je tato funkce povolená, může zařízení reagovat na oznatá a z vyhledávacího řady od Google (vyžadováno Cloud Messaging).</string>
+    <string name="pref_auth_trust_package_override_request_title">Automaticky schvalovat žádosti o autorizaci ze všech aplikací</string>
+    <string name="pref_auth_trust_package_override_request_summary">Po zapnutí automaticky přijímá dialogy žádající o přístupové tokeny k účtu Google z aplikací, které nejsou registrovány v MicroG-RE.</string>
     <string name="pref_checkin_enable_summary">Zaregistruje vaše zařízení do služeb Google a vytvoří jedovatný identifikátor zařízení.</string>
     <string name="pref_device_registration_android_id">ID Androidu</string>
     <string name="checkin_not_registered">Není zaregistrováno</string>

@@ -101,6 +101,8 @@ Ji kerema xwe şîfreyek, PINek, an qulkirineke şablonê bicihkînin."</string>
     <string name="pref_auth_two_step_verification_summary">Dema were aktive kirin, ampir dikare daxwazên pejirandina du-qalan ji Google werbigire (Cloud Messaging pêwîst e).</string>
     <string name="pref_auth_allow_find_devices_title">Rê bide bersiva Google Device Finder</string>
     <string name="pref_auth_allow_find_devices_summary">Dema were aktive kirin, ampir dikare bersiva agahdariyên \"Find My Device\" ji Google bide (Cloud Messaging pêwîst e).</string>
+    <string name="pref_auth_trust_package_override_request_title">Reqariyên îzinê yên ji hemû sepanan bi awayekî otomatîk qebûl bike</string>
+    <string name="pref_auth_trust_package_override_request_summary">Gava hatî çalak kirin, bi awayekî otomatîk dialogên ku tokenên gihîştina hesabê Google ji sepanên ku bi MicroG-RE re nayên qeydkirin dixwazin, qebûl dike.</string>
     <string name="pref_checkin_enable_summary">Ampirê we di xizmetên Google de qeydkirine û nasnameyeke taybet a ampirî çêdike. microG bîtên nasîner ji pêyên qeydkirinê j bibliographic navê hesabê we yê Google jê dibere.</string>
     <string name="checkin_last_registration">Qeydkirina dawî: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>
     <string name="pref_accounts_title">Hesab</string>

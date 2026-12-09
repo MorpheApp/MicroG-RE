@@ -108,6 +108,8 @@ Lūdzu, iestatiet paroles, PIN koda vai raksta bloķēšanu ekrānam."</string>
     <string name="pref_auth_two_step_verification_summary">Ja šī iespēja ir iespējota, ierīce var saņemt divpakāpes verificācijas paziņojumus no Google (nepieciešams Cloud Messaging).</string>
     <string name="pref_auth_allow_find_devices_title">Atļaut reaģēt uz Google Device Finder</string>
     <string name="pref_auth_allow_find_devices_summary">Ja šī iespēja ir iespējota, ierīce var reaģēt uz Google paziņojumiem \"Atrast manu ierīci\" (nepieciešams Cloud Messaging).</string>
+    <string name="pref_auth_trust_package_override_request_title">Automātiski piešķirt autorizācijas pieprasījumus visām lietotnēm</string>
+    <string name="pref_auth_trust_package_override_request_summary">Ja šī opcija ir iespējota, tā automātiski apstiprina dialogus, kuros lietotnes, kas nav reģistrētas MicroG-RE, pieprasa Google konta piekļuves marķierus.</string>
     <string name="pref_checkin_enable_summary">Reģistrē jūsu ierīci Google pakalpojumiem un izveido unikālu ierīces identifikatoru. microG no reģistrācijas datiem izslēdz identificējošos bitus, izņemot jūsu Google konta nosaukumu.</string>
     <string name="checkin_last_registration">Pēdējā reģistrācija: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>
     <string name="pref_info_status">Statuss</string>

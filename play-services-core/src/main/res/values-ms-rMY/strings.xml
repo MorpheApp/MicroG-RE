@@ -135,6 +135,8 @@ Sila tetapkan kata laluan, PIN, atau kunci corak skrin."</string>
     <string name="pref_auth_two_step_verification_summary">Apabila diaktifkan, peranti boleh menerima permintaan pengesahan dua langkah daripada Google (Cloud Messaging diperlukan).</string>
     <string name="pref_auth_allow_find_devices_title">Benarkan tindak balas kepada Google Device Finder</string>
     <string name="pref_auth_allow_find_devices_summary">Apabila diaktifkan, peranti boleh bertindak balas kepada pemberitahuan Find My Device daripada Google (Cloud Messaging diperlukan).</string>
+    <string name="pref_auth_trust_package_override_request_title">Berikan permintaan kebenaran secara automatik daripada semua aplikasi</string>
+    <string name="pref_auth_trust_package_override_request_summary">Apabila didayakan, ia secara automatik menerima dialog yang meminta token akses akaun Google daripada aplikasi yang tidak didaftarkan dengan MicroG-RE.</string>
     <string name="pref_checkin_enable_summary">Mendaftarkan peranti anda ke perkhidmatan Google dan mencipta pengenal pasti peranti yang unik. microG membuang bit pengecam selain daripada nama akaun Google anda daripada data pendaftaran.</string>
     <string name="checkin_last_registration">Pendaftaran terakhir: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>
     <string name="pref_accounts_title">Akaun</string>

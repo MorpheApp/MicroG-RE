@@ -140,6 +140,8 @@
     <string name="pref_auth_two_step_verification_summary">সক্রিয় থাকলে, ডিভাইসটি Google থেকে দুই-ধাপ যাচাইকরণ প্রম্পট গ্রহণ করতে পারে (ক্লাউড মেসেজিং প্রয়োজন)।</string>
     <string name="pref_auth_allow_find_devices_title">Google ডিভাইস ফাইন্ডারে সাড়া দেওয়ার অনুমতি দিন</string>
     <string name="pref_auth_allow_find_devices_summary">সক্রিয় থাকলে, ডিভাইসটি Google থেকে Find My Device বিজ্ঞপ্তিতে সাড়া দিতে পারে (ক্লাউড মেসেজিং প্রয়োজন)।</string>
+    <string name="pref_auth_trust_package_override_request_title">সমস্ত অ্যাপ থেকে অথরাইজেশন অনুরোধগুলো স্বয়ংক্রিয়ভাবে মঞ্জুর করুন</string>
+    <string name="pref_auth_trust_package_override_request_summary">সক্রিয় থাকলে, এটি স্বয়ংক্রিয়ভাবে সেই সব অ্যাপের ডায়ালগগুলো গ্রহণ করে যা MicroG-RE-তে নিবন্ধিত নয় এবং গুগল অ্যাকাউন্ট অ্যাক্সেস টোকেনের অনুরোধ করে।</string>
     <string name="pref_checkin_enable_summary">আপনার ডিভাইসটিকে Google পরিষেবায় নিবন্ধন করে এবং একটি অনন্য ডিভাইস শনাক্তকারী তৈরি করে। microG নিবন্ধন ডেটা থেকে আপনার Google অ্যাকাউন্টের নাম ছাড়া অন্যান্য শনাক্তকারী বিটগুলি সরিয়ে দেয়।</string>
     <string name="pref_device_registration_android_id">এন্ড্রয়েড আইডি</string>
     <string name="checkin_not_registered">রেজিস্ট্রেশন করা হয়নি</string>

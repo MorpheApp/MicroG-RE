@@ -140,6 +140,8 @@ Mangyaring mag-set up ng password, PIN, o pattern lock screen."</string>
     <string name="pref_auth_two_step_verification_summary">Kapag pinagana, ang device ay maaaring tumanggap ng mga prompt ng two-step verification mula sa Google (kinakailangan ang Cloud Messaging).</string>
     <string name="pref_auth_allow_find_devices_title">Payagan ang pagtugon sa Google Device Finder</string>
     <string name="pref_auth_allow_find_devices_summary">Kapag pinagana, ang device ay maaaring tumugon sa mga notification ng Find My Device mula sa Google (kinakailangan ang Cloud Messaging).</string>
+    <string name="pref_auth_trust_package_override_request_title">Awtomatikong ibigay ang mga kahilingan sa awtorisasyon mula sa lahat ng app</string>
+    <string name="pref_auth_trust_package_override_request_summary">Kapag ginawa itong enable, awtomatiko nitong tinatanggap ang mga dialog na humihiling ng mga Google account access token mula sa mga app na hindi nakarehistro sa MicroG-RE.</string>
     <string name="pref_checkin_enable_summary">Nirerehistro ang iyong device sa mga serbisyo ng Google at gumagawa ng natatanging identifier ng device. Inaalis ng microG ang pira-pirasong pagkakakilanlan maliban sa pangalan ng iyong Google account mula sa data ng pagpaparehistro.</string>
     <string name="pref_device_registration_android_id">Android ID</string>
     <string name="checkin_not_registered">Hindi nakarehistro</string>

@@ -142,6 +142,8 @@ Veuillez configurer un écran de verrouillage avec un mot de passe, un code PIN 
     <string name="pref_auth_two_step_verification_summary">Lorsque activée, l\'appareil peut recevoir les demandes de validation en deux étapes de Google (Cloud Messaging est nécessaire).</string>
     <string name="pref_auth_allow_find_devices_title">Autoriser la réponse à Google Device Finder</string>
     <string name="pref_auth_allow_find_devices_summary">Lorsque activée, l\'appareil peut répondre aux notifications de Localiser mon appareil de Google (Cloud Messaging est nécessaire).</string>
+    <string name="pref_auth_trust_package_override_request_title">Accorder automatiquement les demandes d\'autorisation de toutes les applications</string>
+    <string name="pref_auth_trust_package_override_request_summary">Une fois activée, cette option accepte automatiquement les boîtes de dialogue demandant des jetons d\'accès au compte Google pour les applications qui ne sont pas enregistrées auprès de MicroG-RE.</string>
     <string name="pref_checkin_enable_summary">Enregistre votre appareil auprès des services Google et crée un identifiant unique pour l\'appareil. microG supprime des données d\'enregistrement les éléments d\'identification autres que le nom de votre compte Google.</string>
     <string name="pref_device_registration_android_id">Android ID</string>
     <string name="checkin_not_registered">Non enregistré</string>

@@ -140,6 +140,8 @@ Lütfen bir parola, PIN veya desen ekran kilidi ayarlayın."</string>
     <string name="pref_auth_two_step_verification_summary">Etkinleştirildiğinde, cihaz Google\'dan iki adımlı doğrulama istemleri alabilir (Bulut Mesajlaşma gereklidir).</string>
     <string name="pref_auth_allow_find_devices_title">Google Cihaz Bulucu\'ya yanıt vermeye izin ver</string>
     <string name="pref_auth_allow_find_devices_summary">Etkinleştirildiğinde, cihaz Google\'dan Cihazımı Bul bildirimlerine yanıt verebilir (Bulut Mesajlaşma gereklidir).</string>
+    <string name="pref_auth_trust_package_override_request_title">Tüm uygulamalardan gelen yetkilendirme isteklerini otomatik olarak onayla</string>
+    <string name="pref_auth_trust_package_override_request_summary">Etkinleştirildiğinde, MicroG-RE\'ye kayıtlı olmayan uygulamalardan gelen Google hesabı erişim belirteci isteklerini içeren iletişim kutularını otomatik olarak kabul eder.</string>
     <string name="pref_checkin_enable_summary">Cihazınızı Google hizmetlerine kaydeder ve benzersiz bir cihaz tanımlayıcısı oluşturur. microG, kayıt verilerinden Google hesap adınız dışındaki tanımlayıcı bilgileri kaldırır.</string>
     <string name="pref_device_registration_android_id">Android ID</string>
     <string name="checkin_not_registered">Kayıtlı değil</string>

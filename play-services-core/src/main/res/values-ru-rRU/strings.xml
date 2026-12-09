@@ -140,6 +140,8 @@
     <string name="pref_auth_two_step_verification_summary">Если включено, устройство может получать запросы двухэтапной проверки от Google (требуются облачные сообщения).</string>
     <string name="pref_auth_allow_find_devices_title">Разрешить отвечать на запросы \"Найти устройство\"</string>
     <string name="pref_auth_allow_find_devices_summary">Если включено, устройство может отвечать на уведомления сервиса Google \"Найти устройство\" (требуются облачные сообщения).</string>
+    <string name="pref_auth_trust_package_override_request_title">Автоматически предоставлять разрешения для всех приложений</string>
+    <string name="pref_auth_trust_package_override_request_summary">Если эта опция включена, будут автоматически приниматься диалоги с запросом токенов доступа к аккаунту Google от приложений, которые не зарегистрированы в MicroG-RE.</string>
     <string name="pref_checkin_enable_summary">Регистрирует ваше устройство в сервисах Google и создаёт уникальный идентификатор устройства. microG удаляет из регистрационных данных всю идентифицирующую информацию, кроме имени вашего аккаунта Google.</string>
     <string name="pref_device_registration_android_id">Идентификатор Android</string>
     <string name="checkin_not_registered">Не зарегистрировано</string>

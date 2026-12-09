@@ -140,6 +140,8 @@ Vă rugăm să configurați o parolă, un PIN sau un model de blocare."</string>
     <string name="pref_auth_two_step_verification_summary">Când este activat, dispozitivul poate primi solicitări de verificare în doi pași de la Google (este necesar Cloud Messaging).</string>
     <string name="pref_auth_allow_find_devices_title">Permiteți răspunsul la Google Device Finder</string>
     <string name="pref_auth_allow_find_devices_summary">Când este activat, dispozitivul poate răspunde la notificările Find My Device de la Google (este necesar Cloud Messaging).</string>
+    <string name="pref_auth_trust_package_override_request_title">Acordă automat cererile de autorizare de la toate aplicațiile</string>
+    <string name="pref_auth_trust_package_override_request_summary">Când este activată, acceptă automat dialogurile care solicită token-uri de acces la contul Google de la aplicațiile care nu sunt înregistrate în MicroG-RE.</string>
     <string name="pref_checkin_enable_summary">Înregistrează dispozitivul dvs. la serviciile Google și creează un identificator unic al dispozitivului. microG elimină informațiile de identificare, altele decât numele contului dvs. Google, din datele de înregistrare.</string>
     <string name="pref_device_registration_android_id">Înregistrarea dispozitivului la servicii Google și creează un identificator unic al dispozitivului. MicroG elimină biturile de identificare ale registrării, cu excepția numelui contului Google</string>
     <string name="checkin_not_registered">Nu este înregistrat</string>

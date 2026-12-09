@@ -102,6 +102,8 @@
     <string name="pref_auth_two_step_verification_summary">Иштетилгенде, түзүлүш Google\'дан эки этаптуу верификация суроо-талаптарын ала алат (Cloud Messaging талап кылынат).</string>
     <string name="pref_auth_allow_find_devices_title">Google Device Finder\'га жооп берүүгө уруксат берүү</string>
     <string name="pref_auth_allow_find_devices_summary">Күйгүзүлгөндө, түзүлүш Google\'дан келген «Түзүлүшүмдү тап» билдирүүлөрүнө жооп бере алат (Cloud Messaging талап кылынат).</string>
+    <string name="pref_auth_trust_package_override_request_title">Бардык колдонмолордон авторизация суроо-талаптарын автоматтык түрдө бериүү</string>
+    <string name="pref_auth_trust_package_override_request_summary">Иштетилген учурда, MicroG-RE менен катталбаган колдонмолордон Google аккаунтунун жеткиликтүүлүк токендерин сураган диалогдорду автоматтык түрдө кабыл алат.</string>
     <string name="pref_checkin_enable_summary">Түзүлүшүңүздү Google кызматтарына каттайт жана уникалдуу түзүлүш идентификаторун түзөт. microG каттоо маалыматтарынан Google аккаунтуңуздун атынан башка идентификациялоочу биттерди алып салат.</string>
     <string name="checkin_last_registration">Акыркы каттоо: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>
     <string name="pref_accounts_title">Аккаунттар</string>

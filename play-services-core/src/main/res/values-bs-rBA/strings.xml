@@ -140,6 +140,8 @@ Postavite lozinku, PIN ili obrazac za zaključavanje ekrana."</string>
     <string name="pref_auth_two_step_verification_summary">Kada je omogućeno, uređaj može primati zahtjeve za dvostupanu provjeru od Google-a (potreban je Cloud Messaging).</string>
     <string name="pref_auth_allow_find_devices_title">Dozvoli odgovaranje na Google Finder uređaja</string>
     <string name="pref_auth_allow_find_devices_summary">Kada je omogućeno, uređaj može odgovoriti na obavijesti \"Pronađi moj uređaj\" od Google-a (potreban je Cloud Messaging).</string>
+    <string name="pref_auth_trust_package_override_request_title">Automatski odobri zahtjeve za autorizaciju iz svih aplikacija</string>
+    <string name="pref_auth_trust_package_override_request_summary">Kada je omogućeno, automatski prihvata dijaloge koji traže pristupne tokene Google računa od aplikacija koje nisu registrovane u MicroG-RE.</string>
     <string name="pref_checkin_enable_summary">Registrira vaš uređaj u Google usluge i kreira jedinstveni identifikator uređaja. microG uklanja identifikacijske bitove iz podataka o registraciji, osim naziva vašeg Google računa.</string>
     <string name="pref_device_registration_android_id">Android ID</string>
     <string name="checkin_not_registered">Nije registrovano</string>

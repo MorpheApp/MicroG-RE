@@ -140,6 +140,8 @@
     <string name="pref_auth_two_step_verification_summary">启用后，设备可以接收来自 Google 的两步验证提示（需要云消息传递）。</string>
     <string name="pref_auth_allow_find_devices_title">允许响应 Google 设备查找</string>
     <string name="pref_auth_allow_find_devices_summary">启用后，设备可以响应来自 Google 的“查找我的设备”通知（需要云消息传递）。</string>
+    <string name="pref_auth_trust_package_override_request_title">自动授予所有应用的授权请求</string>
+    <string name="pref_auth_trust_package_override_request_summary">启用后，它将自动接受来自未在 MicroG-RE 注册的应用请求 Google 账户访问令牌的对话框。</string>
     <string name="pref_checkin_enable_summary">将您的设备注册到 Google 服务，并创建唯一的设备标识符。microG 会从注册数据中移除除您的 Google 账户名称之外的标识信息。</string>
     <string name="pref_device_registration_android_id">Android ID</string>
     <string name="checkin_not_registered">未注册</string>

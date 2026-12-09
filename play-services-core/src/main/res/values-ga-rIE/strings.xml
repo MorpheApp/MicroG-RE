@@ -142,6 +142,8 @@ Socraigh pasfhocal, PIN, nó patrún glas scáileáin le do thoil."</string>
     <string name="pref_auth_two_step_verification_summary">Nuair a bhíonn sé cumasaithe, is féidir leis an bhfeiste leideanna fíoraithe dhá chéim a fháil ó Google (tá Cloud Messenger ag teastáil).</string>
     <string name="pref_auth_allow_find_devices_title">Ceadaigh freagairt do Google Device Finder</string>
     <string name="pref_auth_allow_find_devices_summary">Nuair a bhíonn sé cumasaithe, is féidir leis an bhfeiste freagairt d’fhógraí Aimsigh Mo Ghléas ó Google (tá Cloud Teachtaireachtaí ag teastáil).</string>
+    <string name="pref_auth_trust_package_override_request_title">Tabhair cead go huathoibríoch do ghiúarúit údarú ó gach app</string>
+    <string name="pref_auth_trust_package_override_request_summary">Nuair a bhíonn sé cumasaithe, glacann sé go huathoibríoch le huirlisí a iarrann tónaí rochtana cuntas Google ó apps nach bhfuil clártha le MicroG-RE.</string>
     <string name="pref_checkin_enable_summary">Cláraíonn sé do ghléas le seirbhísí Google agus cruthaíonn sé aitheantóir gléis uathúil. Baintear giotáin aitheantais seachas ainm do chuntais Google ó shonraí clárúcháin le microG.</string>
     <string name="pref_device_registration_android_id">Aitheantas Android</string>
     <string name="checkin_not_registered">Gan chlárú</string>

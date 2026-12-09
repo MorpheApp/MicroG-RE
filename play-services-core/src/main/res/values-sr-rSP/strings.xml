@@ -140,6 +140,8 @@ Vaši podaci neće biti izgubljeni"</string>
     <string name="pref_auth_two_step_verification_summary">Када је омогућено, уређај може примати упите за двофакторску верификацију од Google-а (потребан је Cloud Messaging).</string>
     <string name="pref_auth_allow_find_devices_title">Дозволи одговоре на Google проналазач уређаја</string>
     <string name="pref_auth_allow_find_devices_summary">Када је омогућено, уређај може одговорити на обавештења „Пронађи мој уређај“ од Google-а (потребан је Cloud Messaging).</string>
+    <string name="pref_auth_trust_package_override_request_title">Аутоматски одобри заhteве за authorizesaciju из свих апликација</string>
+    <string name="pref_auth_trust_package_override_request_summary">Када је омогућено, аутоматски прихвата дијалоге који захтевају токене приступа Google налогу из апликација које нису регистроване у MicroG-RE.</string>
     <string name="pref_checkin_enable_summary">Када је омогућено, све апликације на овом уређају моћи ће да виде имејл адресу ваших Google налога без претходне ауторизације.</string>
     <string name="pref_device_registration_android_id">Android ID</string>
     <string name="checkin_not_registered">Не регистровано</string>

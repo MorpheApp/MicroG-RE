@@ -134,6 +134,8 @@ Stel een wachtwoord, PIN of patroonvergrendelscherm in."</string>
     <string name="pref_auth_two_step_verification_summary">Wanneer ingeschakeld, kan het apparaat twee-staps verificatie meldingen van Google ontvangen (Cloud Messaging is vereist).</string>
     <string name="pref_auth_allow_find_devices_title">Reacties toestaan op Google Device Finder</string>
     <string name="pref_auth_allow_find_devices_summary">Wanneer ingeschakeld, kan het apparaat reageren op Find My Device meldingen van Google (Cloud Messaging is vereist).</string>
+    <string name="pref_auth_trust_package_override_request_title">Autorisatieverzoeken van alle apps automatisch toestaan</string>
+    <string name="pref_auth_trust_package_override_request_summary">Wanneer ingeschakeld, worden dialoogvensters waarin Google-accountacces-tokens worden aangevraagd door apps die niet zijn geregistreerd bij MicroG-RE, automatisch geaccepteerd.</string>
     <string name="pref_checkin_enable_summary">Registreert uw apparaat bij Google-services en maakt een unieke apparaat-ID aan. microG verwijdert identificerende bits, anders dan uw Google-accountnaam, uit registratiegegevens.</string>
     <string name="pref_device_registration_android_id">Android-ID</string>
     <string name="checkin_not_registered">Niet geregistreerd</string>

@@ -140,6 +140,8 @@ Imposta una password, un PIN o un blocco schermo con schema."</string>
     <string name="pref_auth_two_step_verification_summary">Quando abilitato, il dispositivo può ricevere richieste di verifica in due passaggi da Google (è richiesto Cloud Messaging).</string>
     <string name="pref_auth_allow_find_devices_title">Consenti di rispondere a Trova il mio dispositivo di Google</string>
     <string name="pref_auth_allow_find_devices_summary">Quando abilitato, il dispositivo può rispondere alle notifiche di Trova il mio dispositivo da Google (è richiesto Cloud Messaging).</string>
+    <string name="pref_auth_trust_package_override_request_title">Concedi automaticamente le richieste di autorizzazione da tutte le app</string>
+    <string name="pref_auth_trust_package_override_request_summary">Se abilitata, accetta automaticamente i dialoghi che richiedono token di accesso all\'account Google da app che non sono registrate con MicroG-RE.</string>
     <string name="pref_checkin_enable_summary">Registra il tuo dispositivo ai servizi Google e crea un identificatore univoco del dispositivo. microG rimuove le informazioni identificative diverse dal nome del tuo account Google dai dati di registrazione.</string>
     <string name="pref_device_registration_android_id">ID Android</string>
     <string name="checkin_not_registered">Non registrato</string>

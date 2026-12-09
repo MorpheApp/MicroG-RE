@@ -140,6 +140,8 @@ Stel asseblief 'n wagkord, PIN of patroonslot op."</string>
     <string name="pref_auth_two_step_verification_summary">Wanneer geaktiveer, kan die toestel twe-stap-verifikasie voorheen van Google ontvang (Cloud Messaging word becomes).</string>
     <string name="pref_auth_allow_find_devices_title">Laat om te antwoord aan Google Device Finder toe</string>
     <string name="pref_auth_allow_find_devices_summary">Wanneer geaktiveer, kan die toestel reagens op Google se Find My Device-kennisgewings (Cloud Messaging nodge is).</string>
+    <string name="pref_auth_trust_package_override_request_title">Gee outomaties magtigingversoeke van alle toepassings toe</string>
+    <string name="pref_auth_trust_package_override_request_summary">Wanneer dit geaktiveer is, aanvaar dit outomaties dialoë wat Google-rekening toegangstokens van toepassings versoek wat nie by MicroG-RE geregistreer is nie.</string>
     <string name="pref_checkin_enable_summary">Registreer jou toestel by Google-dienste een skep \'n unieke toestel-identif. microG verwyder \'identifier bits\' wat nie jouGoogle-rekening naam bevat nie, wat regist van data.</string>
     <string name="pref_device_registration_android_id">Android ID</string>
     <string name="checkin_not_registered">Nie geregistreer nie</string>

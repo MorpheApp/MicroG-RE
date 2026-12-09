@@ -142,6 +142,8 @@
     <string name="pref_auth_two_step_verification_summary">সক্ৰিয় কৰিলে, ডিভাইচটোৱে গুগলৰ পৰা দুটি-ধাপৰ সত্যপন প্ৰম্প্ট লাভ কৰিব পাৰিব (Cloud Messaging প্ৰয়োজনীয়)।</string>
     <string name="pref_auth_allow_find_devices_title">Google Device Finder-ৰ প্ৰতিক্ৰিয়া জনাবলৈ অনুমতি দিয়ক</string>
     <string name="pref_auth_allow_find_devices_summary">সক্ৰিয় কৰিলে, ডিভাইচটোৱে গুগলৰ পৰা Find My Device জাননীসমূহৰ প্ৰতিক্ৰিয়া জনাব পাৰিব (Cloud Messaging প্ৰয়োজনীয়)।</string>
+    <string name="pref_auth_trust_package_override_request_title">সকলো এপৰ পৰা অনুমতিৰ অনুৰোধসমূহ স্বয়ংক্ৰিয়ভাৱে মঞ্জুৰ কৰক</string>
+    <string name="pref_auth_trust_package_override_request_summary">সক্ৰিয় কৰিলে, ই MicroG-RE-ত পঞ্জীয়ন নকৰা এপৰ পৰা Google একাউণ্ট এক্সেছ টোকেনৰ অনুৰোধ কৰা ডায়ালগসমূহ স্বয়ংক্ৰিয়ভাৱে গ্ৰহণ কৰিব।</string>
     <string name="pref_checkin_enable_summary">আপোনাৰ ডিভাইচটো গুগল সেৱাসমূহত পঞ্জীয়ন কৰে আৰু এটা অনন্য ডিভাইচ চিনাক্তকৰ্তা সৃষ্টি কৰে। microG-এ পঞ্জীয়নৰ ডাটাৰ পৰা আপোনাৰ গুগল একাউণ্টৰ নামৰ বাহিৰে অন্যান্য চিনাক্তকৰ্তা বিটসমূহ আঁতৰ কৰি দিয়ে।</string>
     <string name="pref_device_registration_android_id">Android ID</string>
     <string name="checkin_not_registered">পঞ্জীয়ন কৰা হোৱা নাই</string>

@@ -76,6 +76,8 @@
     <string name="pref_auth_two_step_verification_summary">இது இயக்கப்பட்டால், இந்தச் சாதனம் Google-லிருந்து இருபடி சரிபார்ப்பு அறிவிப்புகளைப் பெற முடியும் (இதற்கு Cloud Messaging அவசியம்).</string>
     <string name="pref_auth_allow_find_devices_title">Google Device Finder-க்கு பதிலளிக்க அனுமதி அளிக்கவும்</string>
     <string name="pref_auth_allow_find_devices_summary">இதைச் செயல்படுத்தும்போது, Google-இன் Find My Device அறிவிப்புகளுக்கு சாதனம் பதிலளிக்க முடியும் (Cloud Messaging அவசியம்).</string>
+    <string name="pref_auth_trust_package_override_request_title">அனைத்து செயலிகளிலிருந்தும் அங்கீகாரக் கோரிக்கைகளைத் தானாகவே வழங்கவும்</string>
+    <string name="pref_auth_trust_package_override_request_summary">இதைச் செயல்படுத்தும்போது, MicroG-RE-இல் பதிவு செய்யப்படாத செயலிகளிடமிருந்து கூகுள் கணக்கு அணுகல் டோக்கன்களைக் கோரும் உரையாடல்களை இது தானாகவே ஏற்கும்.</string>
     <string name="pref_checkin_enable_summary">உங்கள் சாதனத்தை Google சேவைகளில் பதிவு செய்து, ஒரு தனித்துவமான சாதன அடையாளங்காட்டியை உருவாக்குகிறது. பதிவுத் தரவிலிருந்து உங்கள் Google கணக்கு பெயர் தவிர மற்ற அடையாளத் தகவல்களை microG நீக்குகிறது.</string>
     <string name="checkin_last_registration">கடைசி பதிவு: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>
     <string name="pref_game_accounts_title">Google கேம் கணக்குகள்</string>

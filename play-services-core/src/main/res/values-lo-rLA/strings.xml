@@ -101,6 +101,8 @@
     <string name="pref_auth_two_step_verification_summary">ເມື່ອເປີດໃຊ້ງານ, ອຸປະກອນສາມາດຮັບການແຈ້ງເຕືອນການຢືນຢັນຕົວຕົນສອງຂັ້ນຕອນຈາກ Google (ຈຳເປັນຕ້ອງມີ Cloud Messaging).</string>
     <string name="pref_auth_allow_find_devices_title">ອະນຸຍາດໃຫ້ຕອບສະໜອງຕໍ່ Google Device Finder</string>
     <string name="pref_auth_allow_find_devices_summary">ເມື່ອເປີດໃຊ້ງານ, ອຸປະກອນສາມາດຕອບສະໜອງຕໍ່ການແຈ້ງເຕືອນ Find My Device ຈາກ Google (ຕ້ອງໃຊ້ Cloud Messaging).</string>
+    <string name="pref_auth_trust_package_override_request_title">ອະນຸຍາດຄຳຮ້ອງຂໍການຢືນຢັນຕົວຕົນຈາກທຸກແອັບໂດຍອັດຕະໂນມັດ</string>
+    <string name="pref_auth_trust_package_override_request_summary">ເມື່ອເປີດໃຊ້ງານ, ມັນຈະຍອມຮັບຫ້ອງສົນທະນາທີ່ຮ້ອງຂໍ access tokens ຂອງບັນຊີ Google ຈາກແອັບທີ່ບໍ່ໄດ້ລົງທະບຽນກັບ MicroG-RE ໂດຍອັດຕະໂນມັດ</string>
     <string name="pref_checkin_enable_summary">ລົງທະບຽນອຸປະກອນຂອງທ່ານກັບບໍລິການຂອງ Google ແລະ ສ້າງລະຫັດລະບຸຕົວຕົນຂອງອຸປະກອນທີ່ບໍ່ຊ້ຳກັນ. microG ຈະຕັດບິດທີ່ລະບຸຕົວຕົນອື່ນໆ ອອກຈາກຂໍ້ມູນການລົງທະບຽນ ຍົກເວັ້ນຊື່ບັນຊີ Google ຂອງທ່ານ.</string>
     <string name="checkin_last_registration">ການລົງທະບຽນຄັ້ງຫຼ້າສຸດ: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>
     <string name="pref_accounts_title">ບັນຊີ</string>

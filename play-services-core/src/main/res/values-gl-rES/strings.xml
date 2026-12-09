@@ -141,6 +141,8 @@ Configura un contrasinal, un PIN ou un patrón de bloqueo de pantalla."</string>
     <string name="pref_auth_two_step_verification_summary">Cando está activado, o dispositivo pode recibir solicitudes de verificación en dous pasos de Google (requírese Cloud Messaging).</string>
     <string name="pref_auth_allow_find_devices_title">Permitir responder a Google Device Finder</string>
     <string name="pref_auth_allow_find_devices_summary">Cando está activado, o dispositivo pode responder ás notificacións de Atopar o meu dispositivo de Google (requírese Cloud Messaging).</string>
+    <string name="pref_auth_trust_package_override_request_title">Conceder automaticamente as solicitudes de autorización de todas as aplicacións</string>
+    <string name="pref_auth_trust_package_override_request_summary">Cando está activado, acepta automaticamente os diálogos que solicitan tokens de acceso á conta de Google de aplicacións que non están rexistradas en MicroG-RE.</string>
     <string name="pref_checkin_enable_summary">Rexistra o seu dispositivo nos servizos de Google e crea un identificador único. microG elimina bits de identificación ademais do teu nome de conta de Google dos datos de rexistro.</string>
     <string name="pref_device_registration_android_id">ID de Android</string>
     <string name="checkin_not_registered">Non rexistrado</string>
