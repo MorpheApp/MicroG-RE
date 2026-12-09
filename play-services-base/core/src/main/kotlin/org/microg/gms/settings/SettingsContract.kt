@@ -167,6 +167,9 @@ object SettingsContract {
         const val STRIP_DEVICE_NAME = "auth_strip_device_name"
         const val TWO_STEP_VERIFICATION = "auth_two_step_verification"
         const val FIND_DEVICES = "auth_allow_find_devices"
+        // RE changes start
+        const val TRUST_PACKAGE_OVERRIDE_REQUEST = "auth_trust_package_override_request"
+        // RE changes end
 
         val PROJECTION = arrayOf(
             TRUST_GOOGLE,
@@ -174,7 +177,10 @@ object SettingsContract {
             INCLUDE_ANDROID_ID,
             STRIP_DEVICE_NAME,
             TWO_STEP_VERIFICATION,
-            FIND_DEVICES
+            FIND_DEVICES,
+            // RE changes start
+            TRUST_PACKAGE_OVERRIDE_REQUEST
+            // RE changes end
         )
     }
 

@@ -73,8 +73,17 @@
     <SwitchPreferenceCompat
         android:persistent="false"
         android:key="auth_allow_find_devices"
-        android:layout="@layout/preference_material_bottom"
+        android:layout="@layout/preference_material_middle"
         android:summary="@string/pref_auth_allow_find_devices_summary"
         android:title="@string/pref_auth_allow_find_devices_title"
+        app:iconSpaceReserved="false" />
+
+    <SwitchPreferenceCompat
+        android:defaultValue="false"
+        android:persistent="false"
+        android:key="auth_trust_package_override_request"
+        android:layout="@layout/preference_material_bottom"
+        android:summary="@string/pref_auth_trust_package_override_request_summary"
+        android:title="@string/pref_auth_trust_package_override_request_title"
         app:iconSpaceReserved="false" />
 </PreferenceScreen>
