@@ -140,8 +140,8 @@
     <string name="pref_auth_two_step_verification_summary">Якщо ввімкнено, пристрій може отримувати запити двоетапної перевірки від Google (потрібен Cloud Messaging).</string>
     <string name="pref_auth_allow_find_devices_title">Дозволити відповідати на запити Google Device Finder</string>
     <string name="pref_auth_allow_find_devices_summary">Якщо ввімкнено, пристрій може реагувати на сповіщення \"Знайти мій пристрій\" від Google (потрібен Cloud Messaging).</string>
-    <string name="pref_auth_trust_package_override_request_title">Автоматично надавати дозволи на запити від усіх додатків</string>
-    <string name="pref_auth_trust_package_override_request_summary">Якщо цю функцію увімкнено, вона автоматично приймає діалогові вікна з запитами на отримання токенів доступу до облікового запису Google від додатків, які не зареєстровані в MicroG-RE.</string>
+    <string name="pref_auth_trust_package_override_request_title">Автоматично надавати дозволи на запити від усіх застосунків</string>
+    <string name="pref_auth_trust_package_override_request_summary">Якщо цю функцію увімкнено, вона автоматично приймає діалоги із запитами на отримання токенів доступу до облікового запису Google від застосунків, які не зареєстровані в MicroG-RE.</string>
     <string name="pref_checkin_enable_summary">Реєструє ваш пристрій у сервісах Google та створює унікальний ідентифікатор пристрою. microG видаляє з реєстраційних даних ідентифікаційні фрагменти, окрім імені вашого облікового запису Google.</string>
     <string name="pref_device_registration_android_id">Android ID</string>
     <string name="checkin_not_registered">Не зареєстровано</string>

@@ -141,7 +141,7 @@
     <string name="pref_auth_allow_find_devices_title">السماح بالاستجابة لخدمة العثور على الجهاز من Google</string>
     <string name="pref_auth_allow_find_devices_summary">عند التفعيل، يمكن للجهاز الاستجابة لإشعارات العثور على الجهاز من Google (يتطلب ذلك Cloud Messaging).</string>
     <string name="pref_auth_trust_package_override_request_title">منح طلبات التفويض تلقائيًا من جميع التطبيقات</string>
-    <string name="pref_auth_trust_package_override_request_summary">عند تمكين هذا الخيار، سيتم قبول مربعات الحوار التي تطلب رموز وصول إلى حساب Google تلقائيًا من التطبيقات غير المسجلة في MicroG-RE.</string>
+    <string name="pref_auth_trust_package_override_request_summary">عند التفعيل، سيتم قبول النوافذ التي تطلب رموز وصول إلى حساب Google تلقائيًا من التطبيقات غير المسجلة في MicroG-RE.</string>
     <string name="pref_checkin_enable_summary">يقوم بتسجيل جهازك في خدمات Google وإنشاء مُعرّف فريد للجهاز. يقوم microG بإزالة البيانات التعريفية الأخرى غير اسم حساب Google الخاص بك من بيانات التسجيل.</string>
     <string name="pref_device_registration_android_id">Android ID</string>
     <string name="checkin_not_registered">غير مسجل</string>

@@ -140,8 +140,8 @@ Seadista parooliga, PIN-koodiga või mustriga ekraanilukk."</string>
     <string name="pref_auth_two_step_verification_summary">Kui see on lubatud, saab seade vastu võtta Google\'i kaheastmelise kinnitamise viipasid (nõuab pilvsõnumsidet).</string>
     <string name="pref_auth_allow_find_devices_title">Luba reageerimine Google\'i seadmeotsingule</string>
     <string name="pref_auth_allow_find_devices_summary">Kui see on lubatud, saab seade vastata Google\'i „Leia minu seade“ märguannetele (nõuab pilvsõnumsidet).</string>
-    <string name="pref_auth_trust_package_override_request_title">Anna automaatselt load kõigile rakendustele</string>
-    <string name="pref_auth_trust_package_override_request_summary">Kui see on aktiveeritud, siis nõustutakse automaatselt dialoogidega, mis küsivad Google\'i konto juurdepääsetokene rakendustelt, kes ei ole registreeritud MicroG-RE-ga.</string>
+    <string name="pref_auth_trust_package_override_request_title">Luba automaatselt autoriseerimistaotlused kõigilt rakendustelt</string>
+    <string name="pref_auth_trust_package_override_request_summary">Kui see on aktiveeritud, siis nõustutakse automaatselt dialoogidega, mis küsivad Google\'i konto juurdepääsetokene rakendustelt, mis ei ole registreeritud MicroG-RE-ga.</string>
     <string name="pref_checkin_enable_summary">Registreerib sinu seadme Google\'i teenustes ja loob unikaalse seadmetunnuse. microG eemaldab registreerimisandmetest muud tuvastavad tunnused peale sinu Google\'i konto nime.</string>
     <string name="pref_device_registration_android_id">Androidi ID</string>
     <string name="checkin_not_registered">Pole registreeritud</string>
