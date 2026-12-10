@@ -1,37 +1,37 @@
 {
-  "created_at": "2026-12-09T10:51:14",
-  "description": "## What's Changed\n* fix(auth): Permission denial issue in Aurora Store by @inotia00 in https://github.com/MorpheApp/MicroG-RE/pull/407\n\n\n**Full Changelog**: https://github.com/MorpheApp/MicroG-RE/compare/7.6.0-dev.2...7.6.0-dev.3\n",
-  "download_url": "https://github.com/MorpheApp/MicroG-RE/releases/download/7.6.0-dev.3/microg-7.6.0-dev.3.apk",
-  "version": "7.6.0-dev.3",
+  "created_at": "2026-12-10T08:48:35",
+  "description": "## What's Changed\n* fix(phenotype): Reduce excess update broadcasts by @zappybiby in https://github.com/MorpheApp/MicroG-RE/pull/396\n* fix(auth): Only rewrite the app name to Play services for microG itself by @balakumardev in https://github.com/MorpheApp/MicroG-RE/pull/401\n* fix(settings): Stop the settings screens overwriting the shared preferences by @ILoveOpenSourceApplications in https://github.com/MorpheApp/MicroG-RE/pull/404\n* fix(auth): Permission denial issue in Aurora Store by @inotia00 in https://github.com/MorpheApp/MicroG-RE/pull/407\n\n## New Contributors\n* @balakumardev made their first contribution in https://github.com/MorpheApp/MicroG-RE/pull/401\n\n**Full Changelog**: https://github.com/MorpheApp/MicroG-RE/compare/7.5.0...7.6.0\n",
+  "download_url": "https://github.com/MorpheApp/MicroG-RE/releases/download/7.6.0/microg-7.6.0.apk",
+  "version": "7.6.0",
   "assets": [
     {
-      "name": "microg-7.6.0-dev.3-icon-arm64-v8a.apk",
-      "download_url": "https://github.com/MorpheApp/MicroG-RE/releases/download/7.6.0-dev.3/microg-7.6.0-dev.3-icon-arm64-v8a.apk",
+      "name": "microg-7.6.0-icon-arm64-v8a.apk",
+      "download_url": "https://github.com/MorpheApp/MicroG-RE/releases/download/7.6.0/microg-7.6.0-icon-arm64-v8a.apk",
       "size": 46216979
     },
     {
-      "name": "microg-7.6.0-dev.3-icon-armeabi-v7a.apk",
-      "download_url": "https://github.com/MorpheApp/MicroG-RE/releases/download/7.6.0-dev.3/microg-7.6.0-dev.3-icon-armeabi-v7a.apk",
+      "name": "microg-7.6.0-icon-armeabi-v7a.apk",
+      "download_url": "https://github.com/MorpheApp/MicroG-RE/releases/download/7.6.0/microg-7.6.0-icon-armeabi-v7a.apk",
       "size": 44013345
     },
     {
-      "name": "microg-7.6.0-dev.3-noicon-arm64-v8a.apk",
-      "download_url": "https://github.com/MorpheApp/MicroG-RE/releases/download/7.6.0-dev.3/microg-7.6.0-dev.3-noicon-arm64-v8a.apk",
+      "name": "microg-7.6.0-noicon-arm64-v8a.apk",
+      "download_url": "https://github.com/MorpheApp/MicroG-RE/releases/download/7.6.0/microg-7.6.0-noicon-arm64-v8a.apk",
       "size": 46216979
     },
     {
-      "name": "microg-7.6.0-dev.3-noicon-armeabi-v7a.apk",
-      "download_url": "https://github.com/MorpheApp/MicroG-RE/releases/download/7.6.0-dev.3/microg-7.6.0-dev.3-noicon-armeabi-v7a.apk",
+      "name": "microg-7.6.0-noicon-armeabi-v7a.apk",
+      "download_url": "https://github.com/MorpheApp/MicroG-RE/releases/download/7.6.0/microg-7.6.0-noicon-armeabi-v7a.apk",
       "size": 44013345
     },
     {
-      "name": "microg-7.6.0-dev.3-noicon.apk",
-      "download_url": "https://github.com/MorpheApp/MicroG-RE/releases/download/7.6.0-dev.3/microg-7.6.0-dev.3-noicon.apk",
+      "name": "microg-7.6.0-noicon.apk",
+      "download_url": "https://github.com/MorpheApp/MicroG-RE/releases/download/7.6.0/microg-7.6.0-noicon.apk",
       "size": 113655175
     },
     {
-      "name": "microg-7.6.0-dev.3.apk",
-      "download_url": "https://github.com/MorpheApp/MicroG-RE/releases/download/7.6.0-dev.3/microg-7.6.0-dev.3.apk",
+      "name": "microg-7.6.0.apk",
+      "download_url": "https://github.com/MorpheApp/MicroG-RE/releases/download/7.6.0/microg-7.6.0.apk",
       "size": 113655175
     }
   ]
