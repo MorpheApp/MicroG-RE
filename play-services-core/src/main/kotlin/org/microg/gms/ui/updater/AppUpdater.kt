@@ -418,11 +418,7 @@ object AppUpdater {
                 notesScroll.layoutParams = notesScroll.layoutParams.apply {
                     height = android.view.ViewGroup.LayoutParams.WRAP_CONTENT
                 }
-                notesScroll.post {
-                    if (notesScroll.height > maxNotesHeight) {
-                        notesScroll.layoutParams = notesScroll.layoutParams.apply { height = maxNotesHeight }
-                    }
-                }
+                notesScroll.post { fitNotes(view as android.view.ViewGroup, notesCard, notesScroll, maxNotesHeight) }
             }
         }
         refreshDialog(current)
@@ -537,6 +533,42 @@ object AppUpdater {
     ) {
         view.findViewById<android.view.View>(rowId).setOnClickListener { switch.toggle() }
         switch.setOnCheckedChangeListener { _, checked -> onChanged(checked) }
+    }
+
+    /**
+     * Sizes the release notes once the sheet is laid out: at most [maxHeight], and no taller than
+     * leaves room for everything below them. The sheet is a vertical list as tall as the screen
+     * allows, so when its content is taller than that, the rows after the notes get only what is
+     * left: on a short screen, with the dev channel row shown, that crushed the Ignore and Later
+     * buttons to a sliver. The notes scroll, so they are the ones to give up the space.
+     */
+    private fun fitNotes(
+        sheet: android.view.ViewGroup,
+        notesCard: android.view.View,
+        notesScroll: android.view.View,
+        maxHeight: Int
+    ) {
+        val width = sheet.width - sheet.paddingLeft - sheet.paddingRight
+        if (width <= 0 || notesScroll.height <= 0) return
+        // How much shorter than they need the rows below the notes were laid out
+        var missing = 0
+        for (i in sheet.indexOfChild(notesCard) + 1 until sheet.childCount) {
+            val child = sheet.getChildAt(i)
+            if (child.visibility == android.view.View.GONE) continue
+            child.measure(
+                android.view.View.MeasureSpec.makeMeasureSpec(width, android.view.View.MeasureSpec.EXACTLY),
+                android.view.View.MeasureSpec.makeMeasureSpec(0, android.view.View.MeasureSpec.UNSPECIFIED)
+            )
+            missing += (child.measuredHeight - child.height).coerceAtLeast(0)
+        }
+        val minHeight = (96 * sheet.resources.displayMetrics.density).toInt()
+        val target = minOf(maxHeight, notesScroll.height - missing).coerceAtLeast(minHeight)
+        if (target < notesScroll.height) {
+            notesScroll.layoutParams = notesScroll.layoutParams.apply { height = target }
+        } else {
+            // The rows were measured above outside a layout pass: measure them again for real
+            sheet.requestLayout()
+        }
     }
 
     private fun showUpToDateDialog(activity: Activity, update: UpdateInfo) {
