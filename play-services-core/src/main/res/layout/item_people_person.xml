@@ -40,6 +40,16 @@
             android:layout_height="match_parent"
             android:visibility="gone" />
 
+        <View
+            android:id="@+id/person_focus_ring"
+            android:layout_width="64dp"
+            android:layout_height="64dp"
+            android:layout_gravity="center"
+            android:alpha="0"
+            android:background="@drawable/people_focus_ring"
+            android:importantForAccessibility="no"
+            android:visibility="gone" />
+
         <TextView
             android:id="@+id/person_initial"
             android:layout_width="56dp"

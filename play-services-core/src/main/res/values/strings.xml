@@ -267,6 +267,8 @@ Please set up a password, PIN, or pattern lock screen."</string>
     <string name="people_more">And %s more</string>
     <string name="people_unavailable">Could not load the list</string>
     <string name="people_prior_development">Prior development</string>
+    <string name="contributor_profile">GitHub profile</string>
+    <string name="contributor_commits_search">Search their commits on GitHub</string>
     <string name="update_include_prerelease">Include dev builds</string>
     <string name="pref_about_summary" translatable="false">Version information and used libraries</string>
 
