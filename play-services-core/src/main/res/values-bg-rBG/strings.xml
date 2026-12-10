@@ -142,6 +142,8 @@
     <string name="pref_auth_two_step_verification_summary">Когато е включено, устройството може да получава подканвания за двустъпно потвърждаване от Google (Изисква Cloud Messaging).</string>
     <string name="pref_auth_allow_find_devices_title">Разрешаване на отговор на Google Find My Device</string>
     <string name="pref_auth_allow_find_devices_summary">Когато е включено, устройството може да отговаря на известията Find My Device от Google (Изисква Cloud Messaging).</string>
+    <string name="pref_auth_trust_package_override_request_title">Автоматично разрешаване на заявките за оторизация от всички приложения</string>
+    <string name="pref_auth_trust_package_override_request_summary">Когато е активирано, автоматично приема диалозите, които изискват токени за достъп до Google खाते от приложения, които не са регистрирани в MicroG-RE.</string>
     <string name="pref_checkin_enable_summary">Регистрираอุปไทย на устройството за Google услуги и создава уникален идентификатор. microG извлича идентифициращищ данни, цв различни и от имена на вашия Google акаунт, от регистрационните данни.</string>
     <string name="pref_device_registration_android_id">Android ID</string>
     <string name="checkin_not_registered">Не зареєстровано</string>

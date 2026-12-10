@@ -140,6 +140,8 @@ Skonfiguruj hasło, kod PIN lub wzór blokady ekranu."</string>
     <string name="pref_auth_two_step_verification_summary">Gdy opcja jest włączona, urządzenie może odbierać monity weryfikacji dwuetapowej od Google (wymagana jest usługa Cloud Messaging).</string>
     <string name="pref_auth_allow_find_devices_title">Zezwól na odpowiadanie lokalizatorowi urządzeń Google</string>
     <string name="pref_auth_allow_find_devices_summary">Gdy opcja jest włączona, urządzenie może odpowiadać na powiadomienia usługi Znajdź moje urządzenie od Google (wymagana jest usługa Cloud Messaging).</string>
+    <string name="pref_auth_trust_package_override_request_title">Automatycznie zatwierdzaj żądania autoryzacji ze wszystkich aplikacji</string>
+    <string name="pref_auth_trust_package_override_request_summary">Po włączeniu automatycznie akceptuje okna dialogowe z prośbą o tokeny dostępu do konta Google z aplikacji niezarejestrowanych w MicroG-RE.</string>
     <string name="pref_checkin_enable_summary">Rejestruje urządzenie w usługach Google i tworzy unikalny identyfikator urządzenia. microG usuwa z nich informacje identyfikacyjne inne niż nazwa Twojego konta Google.</string>
     <string name="pref_device_registration_android_id">ID Android</string>
     <string name="checkin_not_registered">Niezarejestrowany</string>

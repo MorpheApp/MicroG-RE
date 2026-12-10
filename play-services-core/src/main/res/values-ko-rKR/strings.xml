@@ -140,6 +140,8 @@
     <string name="pref_auth_two_step_verification_summary">이 기능이 활성화된 경우에 기기는 Google에서 보내는 2 단계 인증 프롬프트를 수신할 수 있습니다 (클라우드 메시징 필요).</string>
     <string name="pref_auth_allow_find_devices_title">Google 기기 찾기에 응답 허용</string>
     <string name="pref_auth_allow_find_devices_summary">이 기능이 활성화된 경우에 기기는 Google에서 보내는 내 기기 찾기 알림에 응답할 수 있습니다 (클라우드 메시징 필요).</string>
+    <string name="pref_auth_trust_package_override_request_title">모든 앱의 권한 요청을 자동으로 승인</string>
+    <string name="pref_auth_trust_package_override_request_summary">이 설정을 활성화하면 MicroG-RE에 등록되지 않은 앱이 Google 계정 액세스 토큰을 요청하는 대화 상자를 자동으로 수락합니다.</string>
     <string name="pref_checkin_enable_summary">Google 서비스에 기기를 등록하고 고유한 기기 식별자를 생성합니다. microG는 등록 데이터에서 Google 계정 이름 외의 식별 정보를 삭제합니다.</string>
     <string name="pref_device_registration_android_id">Android ID</string>
     <string name="checkin_not_registered">등록되지 않음</string>
@@ -205,7 +207,7 @@
     <string name="people_period">기간</string>
     <string name="people_supporters_description">Open Collective 후원자</string>
     <string name="people_become_supporter">후원자가 되세요</string>
-    <string name="people_more">그 외 %s명 더</string>
+    <string name="people_more">그 외 %s 명 더</string>
     <string name="people_unavailable">목록을 불러올 수 없습니다</string>
     <string name="people_prior_development">이전 개발</string>
     <string name="update_include_prerelease">개발자 빌드 포함</string>
@@ -221,10 +223,10 @@
     <string name="update_new_label">신규</string>
     <string name="update_download_size">다운로드 크기: %s</string>
     <string name="update_download_connecting">연결 중…</string>
-    <string name="update_download_progress">%2$s 단계 중 %1$s 단계</string>
+    <string name="update_download_progress">%2$s 중 %1$s</string>
     <string name="update_download_speed">%s/초</string>
     <string name="update_download_speed_eta">%1$s/초 · %2$s</string>
-    <string name="update_downloading_title">업데이트를 다운로드하는 중…</string>
+    <string name="update_downloading_title">업데이트를 다운로드 중…</string>
     <string name="update_download_failed">다운로드할 수 없습니다. 연결 상태를 확인하고 다시 시도하세요.</string>
     <string name="update_signature_mismatch">앱을 업데이트할 수 없습니다, 서명이 다릅니다.</string>
     <string name="update_failed_title">업데이트 실패</string>
@@ -517,7 +519,7 @@ Conscrypt가 필요한 기능 (계정 로그인, 스트리밍, BotGuard, 동영�
 
 현재 설치된 버전 대신 ARMv7 또는 Universal APK 버전을 설치하세요."</string>
     <string name="abi_mismatch_download_armv7">ARMv7 APK 다운로드</string>
-    <string name="abi_mismatch_downloading_title">올바른 변형을 다운로드하는 중…</string>
+    <string name="abi_mismatch_downloading_title">올바른 변형을 다운로드 중…</string>
     <!-- Toast shown after a crash log file is written -->
     <string name="crash_log_saved_documents">MicroG 충돌 로그가 사용자 문서에 저장됨: %s</string>
     <string name="crash_log_saved">MicroG 충돌 로그가 저장됨: %s</string>

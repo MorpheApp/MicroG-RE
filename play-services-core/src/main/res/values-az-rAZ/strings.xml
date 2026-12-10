@@ -140,6 +140,8 @@ Hesabın qurulması tamamlandıqdan sonra Google cihaz qeydiyyatını qapada bil
     <string name="pref_auth_two_step_verification_summary">Aktiv edildikdə, cihaz Google-dan iki mərhələli təsdiqlənmə sorğularını qəbul edə bilər (Bulud Mesajlaşması tələb olunur).</string>
     <string name="pref_auth_allow_find_devices_title">Google Cihaz Axtarışına cavab verməyə icazə ver</string>
     <string name="pref_auth_allow_find_devices_summary">Aktiv edildikdə, cihaz Google-dan gələn Cihazımı Axtar bildirişlərinə cavab verə bilər (Bulud Mesajlaşması tələb olunur).</string>
+    <string name="pref_auth_trust_package_override_request_title">Bütün tətbiqlərdən gələn avtorizasiya sorğularını avtomatik təsdiqlə</string>
+    <string name="pref_auth_trust_package_override_request_summary">Aktiv edildikdə, MicroG-RE-də qeydiyyatdan keçməmiş tətbiqlərin Google hesabı giriş tokenləri üçün göndərdiyi dialoq pəncərələrini avtomatik qəbul edir.</string>
     <string name="pref_checkin_enable_summary">Cihazınızı Google xidmətlərinə qeyd edir və unikal cihaz kimliyi yaradır. microG qeydiyyat məlumatlarından, Google hesabınızın adından başqa bitləri müəyyən edənləri silir.</string>
     <string name="pref_device_registration_android_id">Android ID</string>
     <string name="checkin_not_registered">Qeydə alınmayıb</string>

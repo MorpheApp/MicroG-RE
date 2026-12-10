@@ -140,6 +140,8 @@ Nustatykite ekrano užraktą naudodami slaptažodį, PIN kodą arba šabloną."<
     <string name="pref_auth_two_step_verification_summary">Kai įjungta, įrenginys gali gauti dviejų veiksmų patvirtinimo raginimus iš Google (reikia Cloud Messaging).</string>
     <string name="pref_auth_allow_find_devices_title">Leisti reaguoti į Google įrenginio paiešką</string>
     <string name="pref_auth_allow_find_devices_summary">Kai įjungta, įrenginys gali reaguoti į „Find My Device“ pranešimus iš Google (reikia Cloud Messaging).</string>
+    <string name="pref_auth_trust_package_override_request_title">Automatiškai sutikti su visų programėlių autorizacijos užklausomis</string>
+    <string name="pref_auth_trust_package_override_request_summary">Įjungus šią funkciją, automatiškai priimami dialogai, kuriuose programėlės, nesregistruotos „MicroG-RE“, prašo „Google“ paskyros prieigimo raktų.</string>
     <string name="pref_checkin_enable_summary">Registruoja jūsų įrenginį Google paslaugose ir sukuria unikalų įrenginio identifikatorių. microG pašalina iš registracijos duomenų identifikuojančias dalis, išskyrus jūsų Google paskyros pavadinimą.</string>
     <string name="pref_device_registration_android_id">„Android“ ID</string>
     <string name="checkin_not_registered">Neužregistruota</string>

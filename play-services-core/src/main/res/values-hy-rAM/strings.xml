@@ -142,6 +142,8 @@
     <string name="pref_auth_two_step_verification_summary">Երբ միացված է, սարքը կարող է ստանալ երկփուլային հավաստիացման հարցումներ Google-ից (պահանջվում է Cloud Messaging):</string>
     <string name="pref_auth_allow_find_devices_title">Թույլ տալ արձագանքել Google Device Finder-ին</string>
     <string name="pref_auth_allow_find_devices_summary">Երբ միացված է, սարքը կարող է արձագանքել Google-ի Find My Device ծանուցումներին (պահանջվում է Cloud Messaging):</string>
+    <string name="pref_auth_trust_package_override_request_title">Ավտոմատ կերպով շնորհել թույլտվության հարցումները բոլոր հավելվածներից</string>
+    <string name="pref_auth_trust_package_override_request_summary">Երբ միացված է, այն ավտոմատ կերպով ընդունում է Google հաշվի մուտքի թոկեններ հայցող երկխոսությունները այն հավելվածներից, որոնք գրանցված չեն MicroG-RE-ում։</string>
     <string name="pref_checkin_enable_summary">Գրանցում է ձեր սարքը Google-ի ծառայություններում և ստեղծում սարքի եզակի նույնացուցիչ: microG-ն գրանցման տվյալներից հեռացնում է նույնացնող բիթերը, բացի ձեր Google հաշվի անվանումից:</string>
     <string name="pref_device_registration_android_id">Android ID</string>
     <string name="checkin_not_registered">Չգրանցված է</string>

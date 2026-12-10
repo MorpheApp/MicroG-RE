@@ -118,6 +118,8 @@
     <string name="pref_auth_two_step_verification_summary">जेव्हा हे सक्षम केले जाते, तेव्हा डिव्हाइस Google कडून दोन-टप्प्यांची पडताळणी प्रॉम्प्ट्स प्राप्त करू शकते (Cloud Messaging आवश्यक आहे).</string>
     <string name="pref_auth_allow_find_devices_title">Google Device Finder ला प्रतिसाद देण्याची परवानगी द्या</string>
     <string name="pref_auth_allow_find_devices_summary">सक्षम केल्यावर, डिव्हाइस Google कडून येणाऱ्या Find My Device सूचनांना प्रतिसाद देऊ शकते (Cloud Messaging आवश्यक आहे).</string>
+    <string name="pref_auth_trust_package_override_request_title">सर्व ॲप्सकडून येणाऱ्या अधिकृती विनंत्यांना स्वयंचलितपणे परवानगी द्या</string>
+    <string name="pref_auth_trust_package_override_request_summary">हे सक्षम केल्यावर, MicroG-RE कडे नोंदणी नसलेल्या ॲप्सकडून Google खाते ॲक्सेस टोकन्ससाठी येणारे संवाद स्वयंचलितपणे स्वीकारले जातात.</string>
     <string name="pref_checkin_enable_summary">तुमचे डिव्हाइस Google सेवांमध्ये नोंदवते आणि एक अद्वितीय डिव्हाइस ओळखकर्ता तयार करते. microG नोंदणी डेटामधून तुमच्या Google खाते नावाशिवाय इतर ओळख पटवणारे बिट्स काढून टाकते.</string>
     <string name="checkin_not_registered">नोंदणीकृत नाही</string>
     <string name="checkin_last_registration">शेवटची नोंदणी: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>

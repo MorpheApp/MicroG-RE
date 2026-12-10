@@ -140,6 +140,8 @@
     <string name="pref_auth_two_step_verification_summary">کاتێک چالاک دەبێت، ئامێرەکە دەتوانێت ئاگادارکەرەوەکانی پشتڕاستکردنەوەی دوو هەنگاو لە گووگڵەوە وەربگرێت (پێویستە Cloud Messaging چالاک بێت).</string>
     <string name="pref_auth_allow_find_devices_title">ڕێگەبدان بە وەڵامدانەوەی Google Device Finder</string>
     <string name="pref_auth_allow_find_devices_summary">کاتێک چالاک دەکرێت، ئامێرەکە دەتوانێت وەڵامی ئاگادارکەرەوەکانی Find My Device لە گووگڵ بداتەوە (Cloud Messaging پێویستە).</string>
+    <string name="pref_auth_trust_package_override_request_title">بە شێوەیەکی ئۆتۆماتیکی ڕێگە بدە بە داواکارییەکانی ڕێپێدان لە هەموو ئەپڵیکەیشنەکانەوە</string>
+    <string name="pref_auth_trust_package_override_request_summary">کاتێک چالاک دەبێت، بە شێوەیەکی ئۆتۆماتیکی ئەو دیالۆگانە قبوڵ دەکات کە داوای تۆکنی دەستگەیشتن بە هەژماری گوگڵ دەکەن لەو ئەپڵیکەیشنانەی کە لە MicroG-RE تۆمار نەکراون.</string>
     <string name="pref_checkin_enable_summary">ئامێرەکەت لە خزمەتگوزارییەکانی گووگڵ تۆمار دەکات و ناسێنەرێکی ناوازەی ئامێرەکە دروست دەکات.  microG بیتەکانی ناسینەوەی جگە لە ناوی هەژماری گووگڵەکەت لە داتاکانی تۆمارکردنەوە دەسڕێتەوە.</string>
     <string name="pref_device_registration_android_id">ناسنامەی ئەندرۆید</string>
     <string name="checkin_not_registered">تۆمارنەکراوە</string>

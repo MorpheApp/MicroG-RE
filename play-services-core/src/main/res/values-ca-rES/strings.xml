@@ -140,6 +140,8 @@ Si us plau, configureu una contrasenya, un PIN o un patró de bloqueig de pantal
     <string name="pref_auth_two_step_verification_summary">Quan està activat, el dispositiu pot rebre sol·licituds de verificació en dos passos de Google (cal disposar de Cloud Messaging).</string>
     <string name="pref_auth_allow_find_devices_title">Permetre respondre a Google Device Finder</string>
     <string name="pref_auth_allow_find_devices_summary">Quan està activat, el dispositiu pot respondre a les notificacions de Troba el meu dispositiu de Google (cal disposar de Cloud Messaging).</string>
+    <string name="pref_auth_trust_package_override_request_title">Concede automàticament les sol·licituds d\'autorització de totes les aplicacions</string>
+    <string name="pref_auth_trust_package_override_request_summary">Quan està activat, accepta automàticament els diàlegs que sol·liciten tokens d\'accés al compte de Google d\'aplicacions que no estan registrades a MicroG-RE.</string>
     <string name="pref_checkin_enable_summary">Registra el teu dispositiu als serveis de Google i crea un identificador de dispositiu únic. microG elimina els bits d\'identificació dels dades de registre, exceptuant el nom del teu compte de Google.</string>
     <string name="pref_device_registration_android_id">ID d\'Android</string>
     <string name="checkin_not_registered">No registrat</string>

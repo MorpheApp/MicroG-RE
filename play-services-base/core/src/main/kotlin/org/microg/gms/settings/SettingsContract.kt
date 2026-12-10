@@ -167,6 +167,9 @@ object SettingsContract {
         const val STRIP_DEVICE_NAME = "auth_strip_device_name"
         const val TWO_STEP_VERIFICATION = "auth_two_step_verification"
         const val FIND_DEVICES = "auth_allow_find_devices"
+        // RE changes start
+        const val TRUST_PACKAGE_OVERRIDE_REQUEST = "auth_trust_package_override_request"
+        // RE changes end
 
         val PROJECTION = arrayOf(
             TRUST_GOOGLE,
@@ -174,7 +177,10 @@ object SettingsContract {
             INCLUDE_ANDROID_ID,
             STRIP_DEVICE_NAME,
             TWO_STEP_VERIFICATION,
-            FIND_DEVICES
+            FIND_DEVICES,
+            // RE changes start
+            TRUST_PACKAGE_OVERRIDE_REQUEST
+            // RE changes end
         )
     }
 
@@ -257,6 +263,13 @@ object SettingsContract {
         const val MAPS_TIMELINE = "location_timeline"
         const val MAPS_TIMELINE_UPLOAD = "location_timeline_upload"
 
+        // RE changes start
+        // Map renderer, under the keys the settings screen used to save them with
+        const val MAP_ENGINE = "pref_map_engine"
+        const val STADIA_API_KEY = "pref_stadia_api_key"
+        const val HMS_API_KEY = "pref_hms_api_key"
+        // RE changes end
+
         val PROJECTION = arrayOf(
             WIFI_ICHNAEA,
             WIFI_MOVING,
@@ -271,6 +284,11 @@ object SettingsContract {
             ICHNAEA_CONTRIBUTE,
             MAPS_TIMELINE,
             MAPS_TIMELINE_UPLOAD,
+            // RE changes start
+            MAP_ENGINE,
+            STADIA_API_KEY,
+            HMS_API_KEY,
+            // RE changes end
         )
     }
 
@@ -327,6 +345,58 @@ object SettingsContract {
             ALLOW_UPLOAD_GAME_PLAYED
         )
     }
+
+    // RE changes start
+    /**
+     * Options about the app itself. They live in the default preferences file, which only the
+     * main process may write: a direct write from another process saves that process's stale
+     * copy of the whole file and drops whatever the main process wrote since.
+     */
+    object App {
+        const val ID = "app"
+        fun getContentUri(context: Context) = Uri.withAppendedPath(getAuthorityUri(context), ID)
+        fun getContentType(context: Context) = "vnd.android.cursor.item/vnd.${getAuthority(context)}.$ID"
+
+        const val PURE_BLACK = "pref_pure_black"
+
+        /** 1 or 0 when set, null while the user never chose. */
+        const val INCLUDE_PRERELEASE = "pref_include_prerelease"
+
+        val PROJECTION = arrayOf(
+            PURE_BLACK,
+            INCLUDE_PRERELEASE
+        )
+    }
+
+    /**
+     * State of the app updater. The settings screens and the background check run in different
+     * processes, so only the main process keeps it, in its own file.
+     */
+    object Updater {
+        const val ID = "updater"
+        fun getContentUri(context: Context) = Uri.withAppendedPath(getAuthorityUri(context), ID)
+        fun getContentType(context: Context) = "vnd.android.cursor.item/vnd.${getAuthority(context)}.$ID"
+
+        const val PREFERENCES_NAME = "org.microg.gms_updater"
+
+        /** The release the user chose to skip, or null. */
+        const val IGNORED_VERSION = "ignored_version"
+        const val LAST_CHECK = "last_check"
+        const val NOTIFICATION_PERMISSION_ASKED = "notif_permission_asked"
+
+        /** The latest release the last check found, or null; and which channel it checked. */
+        const val LATEST_SEEN = "latest_seen_version"
+        const val LATEST_SEEN_PRERELEASE = "latest_seen_prerelease"
+
+        val PROJECTION = arrayOf(
+            IGNORED_VERSION,
+            LAST_CHECK,
+            NOTIFICATION_PERMISSION_ASKED,
+            LATEST_SEEN,
+            LATEST_SEEN_PRERELEASE
+        )
+    }
+    // RE changes end
 
     private fun <T> withoutCallingIdentity(f: () -> T): T {
         val identity = Binder.clearCallingIdentity()

@@ -23,6 +23,7 @@
 
     <SwitchPreferenceCompat
         android:defaultValue="true"
+        android:persistent="false"
         android:key="auth_manager_trust_google"
         android:layout="@layout/preference_material_top"
         android:summary="@string/pref_auth_trust_google_summary"
@@ -31,6 +32,7 @@
 
     <SwitchPreferenceCompat
         android:defaultValue="false"
+        android:persistent="false"
         android:key="auth_manager_visible"
         android:layout="@layout/preference_material_bottom"
         android:summary="@string/pref_auth_visible_summary"
@@ -44,6 +46,7 @@
 
     <SwitchPreferenceCompat
         android:defaultValue="true"
+        android:persistent="false"
         android:key="auth_include_android_id"
         android:layout="@layout/preference_material_top"
         android:summary="@string/pref_auth_include_android_id_summary"
@@ -52,6 +55,7 @@
 
     <SwitchPreferenceCompat
         android:defaultValue="false"
+        android:persistent="false"
         android:key="auth_strip_device_name"
         android:layout="@layout/preference_material_middle"
         android:summary="@string/pref_auth_strip_device_name_summary"
@@ -69,8 +73,17 @@
     <SwitchPreferenceCompat
         android:persistent="false"
         android:key="auth_allow_find_devices"
-        android:layout="@layout/preference_material_bottom"
+        android:layout="@layout/preference_material_middle"
         android:summary="@string/pref_auth_allow_find_devices_summary"
         android:title="@string/pref_auth_allow_find_devices_title"
+        app:iconSpaceReserved="false" />
+
+    <SwitchPreferenceCompat
+        android:defaultValue="false"
+        android:persistent="false"
+        android:key="auth_trust_package_override_request"
+        android:layout="@layout/preference_material_bottom"
+        android:summary="@string/pref_auth_trust_package_override_request_summary"
+        android:title="@string/pref_auth_trust_package_override_request_title"
         app:iconSpaceReserved="false" />
 </PreferenceScreen>

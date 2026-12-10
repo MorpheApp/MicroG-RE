@@ -107,4 +107,19 @@ class LocationSettings(private val context: Context) {
     var mapsTimelineUpload: Boolean
         get() = getSettings(SettingsContract.Location.MAPS_TIMELINE_UPLOAD) { c -> c.getInt(0) != 0 }
         set(value) = setSettings { put(SettingsContract.Location.MAPS_TIMELINE_UPLOAD, value) }
+
+    // RE changes start
+    /** "mapbox", "vtm", "stadia" or "hms"; null until the user picks one. */
+    var mapEngine: String?
+        get() = getSettings(SettingsContract.Location.MAP_ENGINE) { c -> c.getString(0) }
+        set(value) = setSettings { put(SettingsContract.Location.MAP_ENGINE, value) }
+
+    var stadiaApiKey: String?
+        get() = getSettings(SettingsContract.Location.STADIA_API_KEY) { c -> c.getString(0) }
+        set(value) = setSettings { put(SettingsContract.Location.STADIA_API_KEY, value) }
+
+    var hmsApiKey: String?
+        get() = getSettings(SettingsContract.Location.HMS_API_KEY) { c -> c.getString(0) }
+        set(value) = setSettings { put(SettingsContract.Location.HMS_API_KEY, value) }
+    // RE changes end
 }

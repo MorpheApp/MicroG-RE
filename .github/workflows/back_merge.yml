@@ -6,6 +6,12 @@ on:
       - main
   workflow_dispatch:
 
+# Same group as a release of dev (see release.yml), so a back merge never pushes to dev while
+# a dev release is building, which makes the release fail to push its version bump.
+concurrency:
+  group: release-refs/heads/dev
+  cancel-in-progress: false
+
 jobs:
   back-merge:
     name: Back Merge Main to Dev
@@ -35,6 +41,13 @@ jobs:
             if git merge origin/main -m "chore: merge main back into dev [skip ci]"; then
               git push origin dev
               echo "Merge successful."
+            elif [ "$(git diff --name-only --diff-filter=U)" = "app-release.json" ]; then
+              # A pre-release was made on dev since main was released, so its file is newer.
+              git checkout --ours app-release.json
+              git add app-release.json
+              git commit --no-edit
+              git push origin dev
+              echo "Merge successful, kept the dev app-release.json."
             else
               echo "Merge conflicts detected. Manual intervention required."
               exit 1

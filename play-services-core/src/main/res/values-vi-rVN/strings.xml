@@ -128,6 +128,8 @@ Vui lòng thiết lập mật khẩu, mã PIN hoặc khóa màn hình bằng m�
     <string name="pref_auth_two_step_verification_summary">Khi bật, thiết bị có thể nhận lời nhắc xác minh hai bước từ Google (cần Cloud Messaging).</string>
     <string name="pref_auth_allow_find_devices_title">Cho phép phản hồi Google Device Finder</string>
     <string name="pref_auth_allow_find_devices_summary">Khi bật, thiết bị có thể phản hồi thông báo Tìm thiết bị của tôi từ Google (cần Cloud Messaging).</string>
+    <string name="pref_auth_trust_package_override_request_title">Tự động cấp quyền cho các yêu cầu ủy quyền từ tất cả ứng dụng</string>
+    <string name="pref_auth_trust_package_override_request_summary">Khi được bật, tính năng này sẽ tự động chấp nhận các hộp thoại yêu cầu mã thông báo truy cập tài khoản Google từ các ứng dụng không được đăng ký với MicroG-RE.</string>
     <string name="pref_checkin_enable_summary">Đăng ký thiết bị của bạn với dịch vụ Google và tạo mã định danh riêng. microG sẽ loại bỏ các thông tin nhận dạng khác ngoài tên tài khoản Google của bạn khỏi dữ liệu đăng ký.</string>
     <string name="pref_device_registration_android_id">Android ID</string>
     <string name="checkin_not_registered">Chưa đăng ký</string>

@@ -140,6 +140,8 @@
     <string name="pref_auth_two_step_verification_summary">Όταν είναι ενεργοποιημένο, η συσκευή μπορεί να λαμβάνει προτροπές επαλήθευσης δύο βημάτων από το Google (απαιτείται Cloud Messaging).</string>
     <string name="pref_auth_allow_find_devices_title">Να επιτρέπεται η ανταπόκριση στο Google Device Finder</string>
     <string name="pref_auth_allow_find_devices_summary">Όταν είναι ενεργοποιημένο, η συσκευή μπορεί να ανταποκρίνεται σε ειδοποιήσεις Find My Device από το Google (απαιτείται Cloud Messaging).</string>
+    <string name="pref_auth_trust_package_override_request_title">Χειροκίνητη έγκριση αιτημάτων εξουσίωσης από όλες τις εφαρμογές</string>
+    <string name="pref_auth_trust_package_override_request_summary">Όταν είναι ενεργοποιημένο, αποδέχεται αυτόματα τα διαλογικά παράθυρα που ζητούν τοκεν πρόσβασης στον λογαριασμό Google από εφαρμογές που δεν είναι εγγεγραμμένες στο MicroG-RE.</string>
     <string name="pref_checkin_enable_summary">Εγγράφει το τηλέφωνο σας στις υπηρεσίες Google και δημιουργεί έναν μοναδικό αναγνωριστικό συσκευής. Το microG αφαιρεί τα στοιχεία ταυτοποίησης εκτός από το όνομα του λογαριασμού Google από τα δεδομένα εγγραφής.</string>
     <string name="pref_device_registration_android_id">Android ID</string>
     <string name="checkin_not_registered">Μη εγγεγραμμένο</string>

@@ -140,6 +140,8 @@ Vennligst sett opp et passord, en PIN-kode eller et mønsterlås."</string>
     <string name="pref_auth_two_step_verification_summary">Når dette er aktivert, kan enheten motta to-trinns bekreftelsesforespørsler fra Google (Cloud Messaging er nødvendig).</string>
     <string name="pref_auth_allow_find_devices_title">Tillat svar på Google Device Finder</string>
     <string name="pref_auth_allow_find_devices_summary">Når dette er aktivert, kan enheten svare på Finn enheten-varsler fra Google (Cloud Messaging er nødvendig).</string>
+    <string name="pref_auth_trust_package_override_request_title">Gi automatisk autorisasjon til forespørsler fra alle apper</string>
+    <string name="pref_auth_trust_package_override_request_summary">Når dette er aktivert, godtas dialogbokser som ber om Google-kontotilgangstokener fra apper som ikke er registrert i MicroG-RE automatisk.</string>
     <string name="pref_checkin_enable_summary">Registrerer enheten din for Google-tjenester og oppretter en unik enhetsidentifikator. microG fjerner identifiserende opplysninger annet enn Google-kontonavnet ditt fra registreringsdata.</string>
     <string name="pref_device_registration_android_id">Android-ID</string>
     <string name="checkin_not_registered">Ikke registrert</string>

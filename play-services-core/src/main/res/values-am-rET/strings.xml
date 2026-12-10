@@ -140,6 +140,8 @@
     <string name="pref_auth_two_step_verification_summary">ሲበራ፣ መሳሪያው ከጉግል ባለ ሁለት ደረጃ ማረጋገጫ ጥያቄዎችን መቀበል ይችላል (Cloud Messaging ያስፈልጋል)።</string>
     <string name="pref_auth_allow_find_devices_title">ለጉግል መሳሪያ ማሚያ ምላሽ መስጠትን ይፍቀዱ</string>
     <string name="pref_auth_allow_find_devices_summary">ሲበራ፣ መሳሪያው ከጉግል Find My Device ማሳወቂያዎች ላይ ምላሽ መስጠት ይችላል (Cloud Messaging ያስፈልጋል)።</string>
+    <string name="pref_auth_trust_package_override_request_title">ከሁሉም መተግበሪያዎች የሚመጡ የፈቃድ ጥያቄዎችን በራስ-ሰር ይፍቀዱ</string>
+    <string name="pref_auth_trust_package_override_request_summary">ሲበራ፣ በ MicroG-RE ያልተመዘገቡ መተግበሪያዎች የጉግል አካውንት የ erişት ቶከኖችን የሚጠይቁ የውይይት ሳጥኖችን በራስ-ሰር ይቀበላል።</string>
     <string name="pref_checkin_enable_summary">መሳሪያዎን ለጉግል አገልግሎቶች ይመዘግባል እና ልዩ የመሳሪያ መለያ ይፈጥራል። microG ከጉግል አካውንት ስምዎ ውጭ ያሉ መለያ बिटዎችን ከምዝገባ መረጃው ውስጥ ያስወግዳል።</string>
     <string name="pref_device_registration_android_id">የአንድሮይድ መታወቂያ</string>
     <string name="checkin_not_registered">አልተመዘገበም</string>

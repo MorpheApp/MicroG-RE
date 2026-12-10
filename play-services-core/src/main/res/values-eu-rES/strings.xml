@@ -140,6 +140,8 @@ Kontuaren konfigurazioa amaitu ondoren, Google-en gailu-erregistroa desaktibaezu
     <string name="pref_auth_two_step_verification_summary">Gaitzituta dagoenean, gailuak Google-en bi-urratsko berifizazioagoak jaso ditzake (Cloud Messaging beharrezkoa da).</string>
     <string name="pref_auth_allow_find_devices_title">Google Gailuak Bilatzaileari erantzuteko baimena eman</string>
     <string name="pref_auth_allow_find_devices_summary">Gaitzituta dagoenean, gailuak Google-en Nire Gailua Bilatu jakinarazpenak jaso ditzake (Cloud Messaging beharrezkoa da).</string>
+    <string name="pref_auth_trust_package_override_request_title">Aprobatu automatikoki aplikazio guztien baimen eskaerak</string>
+    <string name="pref_auth_trust_package_override_request_summary">Gaitzatuta owndo, automatikoki onartzen ditu MicroG-RE-n erregistratuta ez dauden aplikazioek Google kontuaren sarbide-tokenak eskatzen dituzten elkarrizun-kuadroak.</string>
     <string name="pref_checkin_enable_summary">Zure gailua Google zerbitzuan erregistratzen du eta gailu identifikatzaile unikoki bat sortzen du. microG-k zure Google kontuaren izena ez den informazio identifikatzailea kentzen du erregistratze datuetan.</string>
     <string name="pref_device_registration_android_id">Android ID</string>
     <string name="checkin_not_registered">Ez dago erregistratuta</string>

@@ -85,18 +85,12 @@ class UpdateCheckReceiver : BroadcastReceiver() {
                 val update = AppUpdater.fetchLatestUpdate(noiconVariant, includePrerelease)
                 AppUpdater.rememberLatest(context, update, includePrerelease)
                 if (update == null || !AppUpdater.isNewerThanInstalled(update)) return@Thread
-                val ignored = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
-                    .getString(PREFS_IGNORED_VERSION, null)
+                val ignored = AppUpdater.ignoredVersion(context)
                 if (ignored != null && AppUpdater.compareVersions(update.version, ignored) <= 0) return@Thread
                 AppUpdater.postUpdateNotification(context, update)
             } finally {
                 pendingResult.finish()
             }
         }.start()
-    }
-
-    companion object {
-        private const val PREFS_NAME = "org.microg.gms_updater"
-        private const val PREFS_IGNORED_VERSION = "ignored_version"
     }
 }

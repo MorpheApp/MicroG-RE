@@ -138,6 +138,8 @@ Možete onemogućiti registraciju uređaja na Google nakon što je podešavanje 
     <string name="pref_auth_two_step_verification_summary">Kada je omogućeno, uređaj može primati upite za potvrdu u dva koraka od firme Google (potreban je Cloud Messaging).</string>
     <string name="pref_auth_allow_find_devices_title">Dozvoli odgovaranje na Google Device Finder</string>
     <string name="pref_auth_allow_find_devices_summary">Kada je omogućeno, uređaj može da odgovara na obaveštenja usluge Find My Device od kompanije Google (potreban je Cloud Messaging).</string>
+    <string name="pref_auth_trust_package_override_request_title">Automatski odobri zahteve za autorizaciju iz svih aplikacija</string>
+    <string name="pref_auth_trust_package_override_request_summary">Kada je omogućeno, automatski prihvata dijaloge koji traže Google tokene pristupa od aplikacija koje nisu registrovane u MicroG-RE.</string>
     <string name="pref_checkin_enable_summary">Registruje vaš uređaj za Google usluge i kreira jedinstveni identifikator uređaja. microG uklanja identifikacione delove iz podataka o registraciji osim imena vašeg Google naloga.</string>
     <string name="pref_device_registration_android_id">Android ID</string>
     <string name="checkin_not_registered">Nije registrovano</string>

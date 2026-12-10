@@ -49,11 +49,11 @@
     <string name="auth_action_reauth_notification_title">يلزم اتخاذ إجراء بشأن الحساب</string>
     <string name="auth_action_activity_header">أكمل إعداد حساب Google الخاص بك</string>
     <string name="auth_action_activity_explanation">أكمل الخطوات التالية لتتمكن من استخدام حساب Google %s على هذا الجهاز.</string>
-    <string name="auth_action_step_enable_checkin">تمكين تسجيل الجهاز</string>
+    <string name="auth_action_step_enable_checkin">تفعيل تسجيل الجهاز</string>
     <string name="auth_action_step_enable_checkin_description">"يحتاج جهازك إلى التسجيل في Google لمرة واحدة على الأقل.
 
 بإمكانك تعطيل تسجيل جهازك في Google بعد الانتهاء من إعداد الحساب."</string>
-    <string name="auth_action_step_enable_gcm">تمكين Cloud Messaging</string>
+    <string name="auth_action_step_enable_gcm">تفعيل Cloud Messaging</string>
     <string name="auth_action_step_enable_gcm_description">يمكنك تعطيل Cloud Messaging بعد اكتمال إعداد الحساب.</string>
     <string name="auth_action_step_allow_microg_gcm">السماح لـ microG باستخدام Cloud Messaging</string>
     <string name="auth_action_step_allow_microg_gcm_description">وفقًا لتفضيلاتك، يحتاج microG إلى إذن منك قبل أن يتمكن من تسجيل نفسه في Cloud Messaging.</string>
@@ -121,7 +121,7 @@
     <!-- Settings strings -->
     <string name="prefcat_about">لمحة</string>
     <string name="prefcat_details">التفاصيل</string>
-    <string name="cond_gcm_bat_title">تم تمكين تحسينات البطارية</string>
+    <string name="cond_gcm_bat_title">تم تفعيل تحسينات البطارية</string>
     <string name="cond_gcm_bat_summary">لقد فعّلت Cloud Messaging، لكنّ تحسينات البطارية نشطة لخدمات microG. لكي تصل الإشعارات الفورية، يجب تجاهل تحسينات البطارية.</string>
     <string name="cond_gcm_bat_action">تجاهل التحسينات</string>
     <string name="cond_perm_title">الإذن مفقود</string>
@@ -131,15 +131,17 @@
     <string name="pref_auth_trust_google_title">سماح ل Google بمنح الأذونات للتطبيق</string>
     <string name="pref_auth_trust_google_summary">عند تعطيله، يُطلب من المستخدم الموافقة قبل إرسال طلب تفويض التطبيق إلى Google. بعض التطبيقات ستفشل في استخدام حساب Google إذا تم تعطيل هذا الخيار.</string>
     <string name="pref_auth_visible_title">السماح للتطبيقات بالعثور على الحسابات</string>
-    <string name="pref_auth_visible_summary">عند التمكين، ستتمكن جميع التطبيقات على هذا الجهاز من رؤية عنوان البريد الإلكتروني لحسابات Google الخاصة بك دون إذن مسبق.</string>
+    <string name="pref_auth_visible_summary">عند التفعيل، ستتمكن جميع التطبيقات على هذا الجهاز من رؤية عنوان البريد الإلكتروني لحسابات Google الخاصة بك دون إذن مسبق.</string>
     <string name="pref_auth_include_android_id_title">المصادقة باستخدام تسجيل الجهاز</string>
     <string name="pref_auth_include_android_id_summary">عند تعطيل هذا الخيار، لن تكون طلبات المصادقة مرتبطة بتسجيل الجهاز، مما قد يسمح للأجهزة غير المصرح بها بتسجيل الدخول، لكنه قد تترتب عليه عواقب غير متوقعة.</string>
     <string name="pref_auth_strip_device_name_title">إزالة اسم الجهاز من أجل المصادقة</string>
-    <string name="pref_auth_strip_device_name_summary">عند التمكين، لن تتضمن طلبات المصادقة اسم الجهاز، مما قد يسمح للأجهزة غير المصرح بها بتسجيل الدخول، ولكن قد يكون له عواقب غير متوقعة.</string>
+    <string name="pref_auth_strip_device_name_summary">عند التفعيل، لن تتضمن طلبات المصادقة اسم الجهاز، مما قد يسمح للأجهزة غير المصرح بها بتسجيل الدخول، ولكن قد يكون له عواقب غير متوقعة.</string>
     <string name="pref_auth_two_step_verification_title">تلقي مطالبات التحقق بخطوتين</string>
-    <string name="pref_auth_two_step_verification_summary">عند التمكين، يمكن للجهاز تلقي مطالبات التحقق بخطوتين من Google (يتطلب ذلك Cloud Messaging).</string>
+    <string name="pref_auth_two_step_verification_summary">عند التفعيل، يمكن للجهاز تلقي مطالبات التحقق بخطوتين من Google (يتطلب ذلك Cloud Messaging).</string>
     <string name="pref_auth_allow_find_devices_title">السماح بالاستجابة لخدمة العثور على الجهاز من Google</string>
-    <string name="pref_auth_allow_find_devices_summary">عند التمكين، يمكن للجهاز الاستجابة لإشعارات العثور على الجهاز من Google (يتطلب ذلك Cloud Messaging).</string>
+    <string name="pref_auth_allow_find_devices_summary">عند التفعيل، يمكن للجهاز الاستجابة لإشعارات العثور على الجهاز من Google (يتطلب ذلك Cloud Messaging).</string>
+    <string name="pref_auth_trust_package_override_request_title">منح طلبات التفويض تلقائيًا من جميع التطبيقات</string>
+    <string name="pref_auth_trust_package_override_request_summary">عند التفعيل، سيتم قبول النوافذ التي تطلب رموز وصول إلى حساب Google تلقائيًا من التطبيقات غير المسجلة في MicroG-RE.</string>
     <string name="pref_checkin_enable_summary">يقوم بتسجيل جهازك في خدمات Google وإنشاء مُعرّف فريد للجهاز. يقوم microG بإزالة البيانات التعريفية الأخرى غير اسم حساب Google الخاص بك من بيانات التسجيل.</string>
     <string name="pref_device_registration_android_id">Android ID</string>
     <string name="checkin_not_registered">غير مسجل</string>
@@ -176,12 +178,12 @@
     <string name="prefcat_applications">التطبيقات</string>
     <string name="prefcat_authentication">المصادقة</string>
     <string name="pref_add_account_summary">إضافة حساب Google</string>
-    <string name="pref_gcm_enable_mcs_summary">Cloud Messaging هو مزود إشعارات فورية تستخدمه العديد من تطبيقات الطرف الثالث. لاستخدامه، يجب عليك تمكين تسجيل الجهاز.</string>
+    <string name="pref_gcm_enable_mcs_summary">Cloud Messaging هو مزود إشعارات فورية تستخدمه العديد من تطبيقات الطرف الثالث. لاستخدامه، يجب عليك تفعيل تسجيل الجهاز.</string>
     <string name="pref_gcm_confirm_new_apps_title">تأكيد التطبيقات الجديدة</string>
     <string name="pref_gcm_confirm_new_apps_summary">اسأل قبل تسجيل تطبيق جديد لتلقي الإشعارات الفورية</string>
     <string name="pref_about_title">حول MicroG RE</string>
     <string name="pref_hide_launcher_icon">إخفاء الأيقونة من الشاشة الرئيسية</string>
-    <string name="hide_launcher_icon_dialog_message">عند التمكين، سيتم إخفاء MicroG من مشغل التطبيقات. يمكنك فتح MicroG من صفحة معلومات التطبيق الموجودة في قائمة تطبيقات النظام بجهازك.</string>
+    <string name="hide_launcher_icon_dialog_message">عند التفعيل، سيتم إخفاء MicroG من مشغل التطبيقات. يمكنك فتح MicroG من صفحة معلومات التطبيق الموجودة في قائمة تطبيقات النظام بجهازك.</string>
     <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
     <string name="hide_launcher_icon_switch_title">التبديل إلى الإصدار بدون أيقونة؟</string>
     <string name="hide_launcher_icon_switch_message">هذا الإصدار لا يمكنه إخفاء أيقونته. لإخفائها، سيقوم MicroG RE بتنزيل الإصدار بدون أيقونة من GitHub وتثبيته فوق هذا الإصدار. سيتم الاحتفاظ بحساباتك وإعداداتك.\n\nبعد ذلك، افتح MicroG RE من صفحة معلومات التطبيق في إعدادات جهازك.</string>
@@ -341,17 +343,17 @@
     <string name="backup_disabled">النسخ الاحتياطي غير ممكن حاليًا</string>
     <string name="pref_vending_billing_category">فوترة Google Play</string>
     <string name="pref_vending_billing_enable_switch">معالجة طلبات الفوترة</string>
-    <string name="pref_vending_billing_enable_summary">عند التمكين، يمكن لبعض التطبيقات إتمام عمليات الشراء أو بدء الاشتراكات عبر خدمة فوترة Google Play.</string>
+    <string name="pref_vending_billing_enable_summary">عند التفعيل، يمكن لبعض التطبيقات إتمام عمليات الشراء أو بدء الاشتراكات عبر خدمة فوترة Google Play.</string>
     <string name="pref_vending_billing_note_experimental">هذه الميزة تجريبية وقد تؤدي إلى خسارة مالية. لقد تم تحذيرك.</string>
-    <string name="pref_vending_billing_note_licensing">قد تطلب منك بعض التطبيقات أيضًا تمكين التحقق من الترخيص للتحقق من مشترياتك.</string>
+    <string name="pref_vending_billing_note_licensing">قد تطلب منك بعض التطبيقات أيضًا تفعيل التحقق من الترخيص للتحقق من مشترياتك.</string>
     <string name="pref_vending_asset_delivery_category">تسليم أصول Google Play</string>
-    <string name="pref_vending_asset_delivery_switch">تمكين تسليم الأصول عند الطلب</string>
+    <string name="pref_vending_asset_delivery_switch">تفعيل تسليم الأصول عند الطلب</string>
     <string name="pref_vending_asset_delivery_summary">تنزيل أصول إضافية عندما تتطلبها التطبيقات التي تستخدم تسليم أصول Google Play</string>
     <string name="pref_vending_asset_device_sync_summary">ستقوم التطبيقات التي تستخدم تسليم أصول Google Play بتنزيل أصول إضافية استنادًا إلى معلومات الجهاز المستخدم حاليًا.</string>
-    <string name="pref_vending_asset_device_sync_switch">تمكين مزامنة معلومات الجهاز</string>
+    <string name="pref_vending_asset_device_sync_switch">تفعيل مزامنة معلومات الجهاز</string>
     <string name="pref_workprofile_create_account">السماح بإعداد حساب العمل</string>
     <string name="pref_workprofile_intro">عند إعداد ملف تعريف لبيئة عملك أو مؤسستك التعليمية،
-        قد يحاول الإعداد الاتصال بخدمة Google لتمكين تنزيل التطبيقات على ذلك الملف.</string>
+        قد يحاول الإعداد الاتصال بخدمة Google لتفعيل تنزيل التطبيقات على ذلك الملف.</string>
     <string name="pref_workprofile_disclaimer">من مسؤوليتك ضمان أن استخدامك microG يتوافق مع السياسات المؤسسية.
         يتم تقديم microG على أساس أفضل جهد ممكن ولا يمكن ضمان أن يتصرف بالضبط كما هو متوقع.</string>
     <string name="pref_auto_create_player">السماح بالتسجيل التلقائي لحساب ألعاب Play</string>
@@ -464,7 +466,7 @@
     <string name="family_management_pwd_error">كلمة المرور خاطئة، يرجى إعادة إدخالها</string>
     <string name="barcode_scanner_brand">تم مسح الرمز بواسطة microG نيابةً عن %1$s</string>
     <string name="camera_permission_dialog_button">حسنًا</string>
-    <string name="camera_permission_dialog_message">تحتاج خدمات microG إلى الوصول إلى كاميرا جهازك لمسح رمز لصالح %1$s.\n\nلتمكين ذلك، يرجى منح إذن الكاميرا لخدمات microG في الإعدادات.</string>
+    <string name="camera_permission_dialog_message">تحتاج خدمات microG إلى الوصول إلى كاميرا جهازك لمسح رمز لصالح %1$s.\n\nلتفعيل ذلك، يرجى منح إذن الكاميرا لخدمات microG في الإعدادات.</string>
     <string name="camera_permission_dialog_title">إذن الكاميرا مطلوب</string>
     <string name="pref_app_install_settings_title">إعدادات أداة تثبيت التطبيقات</string>
     <string name="pref_app_install_switch_title">السماح بتثبيت التطبيقات</string>
@@ -483,7 +485,7 @@
     <string name="location_sharing_turn_off_hint">قد تظل تشارك موقعك من أجهزة أخرى مسجلة الدخول إلى حساب Google نفسه أو من تطبيقات غير تابعة لـ Google. تأكد من مراجعة إعدادات مشاركة موقعك في كل مكان ينطبق فيه ذلك.\n\nسيستمر الأشخاص الذين تشارك معهم في رؤية آخر موقع قمت بمشاركته.</string>
     <string name="location_sharing_turn_off_cancel">إبقاؤه مفعلًا</string>
     <string name="location_sharing_turn_off_confirm">إيقاف</string>
-    <string name="location_sharing_confirm_dialog_title">تمكين مشاركة الموقع</string>
+    <string name="location_sharing_confirm_dialog_title">تفعيل مشاركة الموقع</string>
     <string name="location_sharing_confirm_dialog_text">يمكن للأشخاص الذين تشاركهم موقعك دائمًا رؤية:\n·اسمك وصورتك\n·آخر موقع لجهازك، حتى عندما لا تستخدم خدمة Google\n·مستوى بطارية جهازك، وما إذا كانت تشحن\n·وقت وصولك ومغادرتك، إذا أضافوا إشعار مشاركة الموقع</string>
     <!-- Passkey management -->
     <string name="pref_passkey_manager_title">إدارة مفاتيح المرور</string>
@@ -504,7 +506,7 @@
     <string name="self_check_source_alternative">التعديلات البديلة</string>
     <string name="self_check_resolution_patched_app_installed">لم يتم العثور على التطبيقات التي تستخدم %1$s. يرجى تعديل التطبيق وتثبيت النسخة المعدلة</string>
     <string name="self_check_name_notifications">الإشعارات المسموح بها</string>
-    <string name="self_check_resolution_notifications">انقر هنا لفتح إعدادات الإشعارات. تُستخدم الإشعارات للحفاظ على تشغيل خدمة GcmService في الخلفية عند تمكين تحسين البطارية أو في ظروف أخرى.</string>
+    <string name="self_check_resolution_notifications">انقر هنا لفتح إعدادات الإشعارات. تُستخدم الإشعارات للحفاظ على تشغيل خدمة GcmService في الخلفية عند تفعيل تحسين البطارية أو في ظروف أخرى.</string>
     <string name="self_check_name_oem_restriction">قيود عملية الخلفية</string>
     <string name="self_check_resolution_oem_restriction">قد يقيّد نظامك العمليات في الخلفية. انقر هنا لفتح موقع Don\'t Kill My App! وتعلم كيفية تعطيل هذه القيود</string>
     <string name="morphe_sign_in_with_google_microg_label">تسجيل الدخول باستخدام Google عبر MicroG RE</string>

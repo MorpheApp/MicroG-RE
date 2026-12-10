@@ -140,6 +140,8 @@ Nastavte si heslo, PIN alebo zámok obrazovky so vzorom."</string>
     <string name="pref_auth_two_step_verification_summary">Keď je zapnuté, zariadenie môže dostávať výzvy na dvojstupňové overenie od Google (vyžaduje sa Cloud Messaging).</string>
     <string name="pref_auth_allow_find_devices_title">Povoliť odpovedanie na Google Device Finder</string>
     <string name="pref_auth_allow_find_devices_summary">Keď je zapnuté, zariadenie môže odpovedať na notifikácie Find My Device od Google (vyžaduje sa Cloud Messaging).</string>
+    <string name="pref_auth_trust_package_override_request_title">Automaticky udeľovať autorizačné žiadosti zo všetkých aplikácií</string>
+    <string name="pref_auth_trust_package_override_request_summary">Ak je táto možnosť zapnutá, automaticky prijíma dialógové okná žiadajúce tokeny prístupu k účtu Google z aplikácií, ktoré nie sú registrované v MicroG-RE.</string>
     <string name="pref_checkin_enable_summary">Registruje vaše zariadenie do služieb Google a vytvorí jedinečný identifikátor zariadenia. microG z registračných údajov odstráni identifikačné údaje okrem názvu vášho účtu Google.</string>
     <string name="pref_device_registration_android_id">Android ID</string>
     <string name="checkin_not_registered">Nezaregistrované</string>

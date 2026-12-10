@@ -140,6 +140,8 @@
     <string name="pref_auth_two_step_verification_summary">啟用時，裝置可以接收來自 Google 的兩步驟驗證提示（需要雲端訊息）。</string>
     <string name="pref_auth_allow_find_devices_title">允許回應 Google 裝置尋找器</string>
     <string name="pref_auth_allow_find_devices_summary">啟用時，裝置可以回應來自 Google 的「尋找我的裝置」通知（需要雲端訊息）。</string>
+    <string name="pref_auth_trust_package_override_request_title">自動授予所有應用程式的授權請求</string>
+    <string name="pref_auth_trust_package_override_request_summary">啟用後，它會自動接受來自未在 MicroG-RE 註冊的應用程式請求 Google 帳戶存取權杖的對話框。</string>
     <string name="pref_checkin_enable_summary">將您的裝置註冊到 Google 服務，並建立唯一的裝置識別碼。microG 會從註冊資料中移除除您的 Google 帳戶名稱之外的識別資訊。</string>
     <string name="pref_device_registration_android_id">Android ID</string>
     <string name="checkin_not_registered">尚未註冊</string>

@@ -101,6 +101,8 @@ Tafadhali sanidi nywila, PIN, au kufunga skrini kwa mchoro."</string>
     <string name="pref_auth_two_step_verification_summary">Inapowezeshwa, kifaa kinaweza kupokea prompts za uthibitishaji wa hatua mbili kutoka Google (Cloud Messaging inahitajika).</string>
     <string name="pref_auth_allow_find_devices_title">Ruhusu kujibu Google Device Finder</string>
     <string name="pref_auth_allow_find_devices_summary">Inapowezeshwa, kifaa kinaweza kujibu arifa za Find My Device kutoka Google (Cloud Messaging inahitajika).</string>
+    <string name="pref_auth_trust_package_override_request_title">Ruhusu maombi ya idhini kutoka programu zote kiotomatiki</string>
+    <string name="pref_auth_trust_package_override_request_summary">Inapowezeshwa, inakubali kiotomatiki sanduku la mazungumzo linaloomba tokeni za ufikiaji wa akaunti ya Google kutoka programu ambazo hazijasajiliwa na MicroG-RE.</string>
     <string name="pref_checkin_enable_summary">Inasajili kifaa chako kwenye huduma za Google na kutengeneza kitambulisho cha kipekee cha kifaa. microG huondoa sehemu za utambulisho isipokuwa jina la akaunti yako ya Google kutoka kwenye data ya usajili.</string>
     <string name="checkin_last_registration">Usajili wa mwisho: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>
     <string name="pref_accounts_title">Akaunti</string>

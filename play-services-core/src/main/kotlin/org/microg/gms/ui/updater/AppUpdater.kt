@@ -23,10 +23,11 @@ import android.app.Application
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
+import android.content.ContentValues
 import android.content.Context
 import android.content.Intent
-import android.content.SharedPreferences
 import android.content.pm.PackageManager
+import android.database.Cursor
 import android.os.Build
 import android.os.Bundle
 import android.os.Handler
@@ -40,7 +41,6 @@ import androidx.core.app.ActivityCompat
 import androidx.core.app.NotificationCompat
 import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
-import androidx.core.content.edit
 import androidx.core.net.toUri
 import androidx.core.text.HtmlCompat
 import com.google.android.gms.BuildConfig
@@ -51,7 +51,11 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.gson.Gson
 import com.google.gson.JsonArray
 import com.google.gson.JsonObject
+import org.microg.gms.common.PackageUtils
 import org.microg.gms.settings.GmsFileProvider
+import org.microg.gms.settings.SettingsContract
+import org.microg.gms.settings.SettingsContract.App
+import org.microg.gms.settings.SettingsContract.Updater
 import org.microg.gms.ui.MainSettingsActivity
 import org.microg.gms.ui.updater.AppUpdater.UPDATE_COOLDOWN_MS
 import java.io.File
@@ -72,14 +76,14 @@ object AppUpdater {
     /** Intent extra used by the update notification to force the update prompt. */
     const val EXTRA_CHECK_UPDATE = "extra_check_update"
 
-    private const val RELEASES_URL = "https://api.github.com/repos/MorpheApp/MicroG-RE/releases"
-    private const val UPDATE_URL = "$RELEASES_URL/latest"
-    private const val PREFS_NAME = "org.microg.gms_updater"
-    private const val PREFS_IGNORED_VERSION = "ignored_version"
-    private const val PREFS_LAST_CHECK = "last_check"
-    private const val PREFS_NOTIF_ASKED = "notif_permission_asked"
-    private const val PREFS_LATEST_SEEN = "latest_seen_version"
-    private const val PREFS_LATEST_SEEN_PRERELEASE = "latest_seen_prerelease"
+    /**
+     * Latest release of a branch, written by the release workflow: stable releases on main,
+     * pre-releases on dev. A raw file is used instead of the GitHub API, which has a low rate
+     * limit for requests without a login.
+     */
+    private const val RELEASE_JSON_URL = "https://raw.githubusercontent.com/MorpheApp/MicroG-RE/%s/app-release.json"
+    private const val STABLE_BRANCH = "main"
+    private const val PRERELEASE_BRANCH = "dev"
 
     private var pendingAction: ((Activity) -> Unit)? = null
     private var isLifecycleRegistered = false
@@ -87,8 +91,6 @@ object AppUpdater {
     private var isUpdateDialogShowing = false
     private var isDownloadInProgress = false
 
-    /** Settings switch key (default SharedPreferences): include pre-release / dev builds. */
-    const val PREFS_INCLUDE_PRERELEASE = "pref_include_prerelease"
     private const val NOTIFICATION_CHANNEL = "updates"
     private const val NOTIFICATION_ID = 0x5555
     private const val REQUEST_NOTIFICATION_PERMISSION = 0x5556
@@ -103,7 +105,6 @@ object AppUpdater {
     private const val UPDATE_COOLDOWN_MS = 24 * 60 * 60 * 1000L
 
     class UpdateInfo {
-        var tagName: String = ""
         var version: String = ""
         var releaseNotes: String? = null
         var assetName: String = ""
@@ -127,7 +128,7 @@ object AppUpdater {
             check(activity, force = true)
             return
         }
-        if (System.currentTimeMillis() - prefs(activity).getLong(PREFS_LAST_CHECK, 0) < UPDATE_COOLDOWN_MS) {
+        if (System.currentTimeMillis() - readUpdater(activity, Updater.LAST_CHECK, default = 0L) { it.getLong(0) } < UPDATE_COOLDOWN_MS) {
             return
         }
         check(activity, force = false)
@@ -210,7 +211,7 @@ object AppUpdater {
         Thread {
             val candidateUrls = mutableListOf<String>()
 
-            // 1. Query GitHub API for release assets
+            // 1. Release assets from the latest release file
             val update = fetchLatestUpdate(
                 noiconVariant = true,
                 includePrerelease = includePrerelease(activity),
@@ -320,18 +321,19 @@ object AppUpdater {
      */
     @JvmStatic
     fun rememberLatest(context: Context, update: UpdateInfo?, includePrerelease: Boolean) {
-        prefs(context).edit {
-            putString(PREFS_LATEST_SEEN, update?.version)
-            putBoolean(PREFS_LATEST_SEEN_PRERELEASE, includePrerelease)
+        writeUpdater(context) {
+            put(Updater.LATEST_SEEN, update?.version)
+            put(Updater.LATEST_SEEN_PRERELEASE, includePrerelease)
         }
     }
 
     /** The latest release the last check of the chosen channel found, or null before one or after a failed one. */
     @JvmStatic
     fun lastSeenLatest(context: Context): String? {
-        val prefs = prefs(context)
-        if (prefs.getBoolean(PREFS_LATEST_SEEN_PRERELEASE, false) != includePrerelease(context)) return null
-        return prefs.getString(PREFS_LATEST_SEEN, null)
+        val (version, prerelease) = readUpdater(context, Updater.LATEST_SEEN, Updater.LATEST_SEEN_PRERELEASE, default = null to false) {
+            it.getString(0) to (it.getInt(1) != 0)
+        }
+        return version.takeIf { prerelease == includePrerelease(context) }
     }
 
     // -----------------------------------------------------------------------------------
@@ -340,7 +342,7 @@ object AppUpdater {
 
     private fun check(activity: Activity, force: Boolean, manual: Boolean = false) {
         if (!force) {
-            prefs(activity).edit { putLong(PREFS_LAST_CHECK, System.currentTimeMillis()) }
+            writeUpdater(activity) { put(Updater.LAST_CHECK, System.currentTimeMillis()) }
         }
         Thread {
             val update = fetchLatestUpdate(
@@ -358,7 +360,7 @@ object AppUpdater {
                     return@runOnUiThread
                 }
                 if (!force) {
-                    val ignored = prefs(activity).getString(PREFS_IGNORED_VERSION, null)
+                    val ignored = ignoredVersion(activity)
                     if (ignored != null && compareVersions(update.version, ignored) <= 0) {
                         return@runOnUiThread
                     }
@@ -432,7 +434,7 @@ object AppUpdater {
             }
         view.findViewById<com.google.android.material.button.MaterialButton>(R.id.update_action_ignore)
             .setOnClickListener {
-                prefs(activity).edit { putString(PREFS_IGNORED_VERSION, current.version) }
+                writeUpdater(activity) { put(Updater.IGNORED_VERSION, current.version) }
                 dismissUpdateNotification(activity)
                 sheet.dismiss()
             }
@@ -781,8 +783,8 @@ object AppUpdater {
     /**
      * Fetches the newest releasable update from GitHub. Returns null on failure.
      *
-     * With [includePrerelease] the whole release list is scanned (so pre-release / dev
-     * builds are offered); otherwise only the latest stable release is considered.
+     * With [includePrerelease] the newest of the stable and the pre-release builds is offered;
+     * otherwise only the latest stable release is considered.
      */
     @JvmStatic
     @JvmOverloads
@@ -791,26 +793,29 @@ object AppUpdater {
         includePrerelease: Boolean,
         strictVariantMatch: Boolean = false
     ): UpdateInfo? {
-        return try {
-            if (includePrerelease || strictVariantMatch) {
-                val text = httpGet("$RELEASES_URL?per_page=20") ?: return null
-                val all = Gson().fromJson(text, JsonArray::class.java) ?: return null
-                all.asSequence()
-                    // The list is only fetched to find a matching variant, but it still has to
-                    // respect the channel: a newer pre-release outranks the latest stable, so
-                    // without this a stable build is quietly offered a pre-release.
-                    .filter { includePrerelease || it.asJsonObject?.get("prerelease")?.asBoolean != true }
-                    .mapNotNull { el ->
-                        el.asJsonObject?.let { parseReleaseObject(it, noiconVariant, strictVariantMatch) }
-                    }.maxWithOrNull { a, b ->
-                        compareVersions(a.version, b.version)
-                    }
-            } else {
-                val text = httpGet(UPDATE_URL) ?: return null
-                parseReleaseObject(Gson().fromJson(text, JsonObject::class.java) ?: return null, noiconVariant)
+        return fetchReleases(includePrerelease).mapNotNull {
+            parseReleaseObject(it, noiconVariant, strictVariantMatch)
+        }.maxWithOrNull { a, b -> compareVersions(a.version, b.version) }
+    }
+
+    /**
+     * The latest stable release, and with [includePrerelease] also the latest pre-release.
+     * Releases that could not be fetched are left out.
+     */
+    private fun fetchReleases(includePrerelease: Boolean): List<JsonObject> {
+        val branches = if (includePrerelease) listOf(STABLE_BRANCH, PRERELEASE_BRANCH) else listOf(STABLE_BRANCH)
+        return branches.mapNotNull { branch ->
+            val text = httpGet(RELEASE_JSON_URL.format(branch)) ?: return@mapNotNull null
+            try {
+                Gson().fromJson(text, JsonObject::class.java)
+            } catch (e: Exception) {
+                Log.w(TAG, "Could not parse the $branch release", e)
+                null
             }
-        } catch (_: Exception) {
-            null
+        }.filter { release ->
+            // Merging dev into main briefly brings a pre-release to main.
+            val version = release.get("version")?.asString ?: return@filter false
+            includePrerelease || semverParts(version).second.isEmpty()
         }
     }
 
@@ -820,19 +825,19 @@ object AppUpdater {
         strictVariantMatch: Boolean = false
     ): UpdateInfo? {
         return try {
-            val tag = root.get("tag_name")?.asString ?: return null
+            val releaseVersion = root.get("version")?.asString ?: return null
             val assets = root.getAsJsonArray("assets") ?: return null
             val asset = pickAsset(assets, noiconVariant, strictVariantMatch) ?: return null
             UpdateInfo().apply {
-                tagName = tag
-                version = normalizeVersion(tag)
-                releaseNotes = root.get("body")?.asString
+                version = normalizeVersion(releaseVersion)
+                releaseNotes = root.get("description")?.asString
                 assetName = asset.get("name")?.asString ?: ""
-                assetUrl = asset.get("browser_download_url")?.asString ?: ""
+                assetUrl = asset.get("download_url")?.asString ?: ""
                 assetSize = asset.get("size")?.asLong ?: 0
-                prerelease = root.get("prerelease")?.asBoolean ?: false
+                prerelease = semverParts(releaseVersion).second.isNotEmpty()
             }
-        } catch (_: Exception) {
+        } catch (e: Exception) {
+            Log.w(TAG, "Could not read the release", e)
             null
         }
     }
@@ -935,16 +940,36 @@ object AppUpdater {
     // Helpers
     // -----------------------------------------------------------------------------------
 
-    private fun prefs(context: Context): SharedPreferences =
-        context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+    /** The release the user chose to skip, or null. */
+    @JvmStatic
+    fun ignoredVersion(context: Context): String? =
+        readUpdater(context, Updater.IGNORED_VERSION, default = null) { it.getString(0) }
+
+    /**
+     * Updater state is kept by the settings provider: the settings screens (:ui) and the
+     * background check (main process) both use it, so neither may write its file itself.
+     */
+    private fun <T> readUpdater(context: Context, vararg keys: String, default: T, f: (Cursor) -> T): T = try {
+        SettingsContract.getSettings(context, Updater.getContentUri(context), keys, f)
+    } catch (e: Exception) {
+        Log.w(TAG, "Failed to read updater state", e)
+        default
+    }
+
+    private fun writeUpdater(context: Context, v: ContentValues.() -> Unit) {
+        try {
+            SettingsContract.setSettings(context, Updater.getContentUri(context), v)
+        } catch (e: Exception) {
+            Log.w(TAG, "Failed to save updater state", e)
+        }
+    }
 
     private fun isDevBuild(): Boolean = BuildConfig.VERSION_NAME.contains("dev", ignoreCase = true)
 
     /** True when the "include pre-release builds" settings toggle is enabled OR current version is a dev build. */
     @JvmStatic
     fun includePrerelease(context: Context): Boolean =
-        isDevBuild() ||
-                prefsDefault(context).getBoolean(PREFS_INCLUDE_PRERELEASE, false)
+        isDevBuild() || getPrereleasePref(context) == true
 
     /**
      * Records that this installation is on the dev channel.
@@ -956,19 +981,33 @@ object AppUpdater {
      */
     @JvmStatic
     fun persistDevChannelIfNeeded(context: Context) {
-        if (!BuildConfig.VERSION_NAME.contains("dev", ignoreCase = true)) return
-        val prefs = prefsDefault(context)
-        if (!prefs.contains(PREFS_INCLUDE_PRERELEASE)) {
-            prefs.edit { putBoolean(PREFS_INCLUDE_PRERELEASE, true) }
+        if (!isDevBuild()) return
+        // Once is enough; every process runs this, and the main one holds the provider.
+        if (!PackageUtils.isMainProcess(context)) return
+        if (getPrereleasePref(context) == null) setPrereleasePref(context, true)
+    }
+
+    /**
+     * The "include pre-release builds" switch, or null while the user never chose. Kept by the
+     * settings provider: the switch is in the :ui process and the background check in the main
+     * one, so neither may cache or write the default preferences file itself.
+     */
+    private fun getPrereleasePref(context: Context): Boolean? = try {
+        SettingsContract.getSettings(context, App.getContentUri(context), arrayOf(App.INCLUDE_PRERELEASE)) {
+            if (it.isNull(0)) null else it.getInt(0) != 0
         }
+    } catch (e: Exception) {
+        Log.w(TAG, "Failed to read pre-release setting", e)
+        null
     }
 
     private fun setPrereleasePref(context: Context, value: Boolean) {
-        prefsDefault(context).edit { putBoolean(PREFS_INCLUDE_PRERELEASE, value) }
+        try {
+            SettingsContract.setSettings(context, App.getContentUri(context)) { put(App.INCLUDE_PRERELEASE, value) }
+        } catch (e: Exception) {
+            Log.w(TAG, "Failed to save pre-release setting", e)
+        }
     }
-
-    private fun prefsDefault(context: Context): SharedPreferences =
-        androidx.preference.PreferenceManager.getDefaultSharedPreferences(context)
 
     /** Closes a download connection off the main thread, where disconnect() may block on the network. */
     private fun disconnectInBackground(connection: HttpURLConnection?) {
@@ -1114,27 +1153,20 @@ object AppUpdater {
         Thread {
             val candidateUrls = mutableListOf<String>()
 
-            try {
-                val text = httpGet("$RELEASES_URL?per_page=15")
-                if (text != null) {
-                    val all = Gson().fromJson(text, JsonArray::class.java)
-                    all?.forEach { el ->
-                        val root = el.asJsonObject ?: return@forEach
-                        val assets = root.getAsJsonArray("assets") ?: return@forEach
-                        val match = assets.mapNotNull { it.asJsonObject }.firstOrNull { obj ->
-                            val name = obj.get("name")?.asString?.lowercase() ?: return@firstOrNull false
-                            if (!name.endsWith(".apk")) return@firstOrNull false
-                            val hasNoicon = name.contains("noicon")
-                            if (hasNoicon != preferNoicon) return@firstOrNull false
-                            preferredNameContains.isEmpty() || preferredNameContains.any { name.contains(it) }
-                        }
-                        val url = match?.get("browser_download_url")?.asString
-                        if (!url.isNullOrEmpty() && !candidateUrls.contains(url)) {
-                            candidateUrls.add(url)
-                        }
-                    }
+            fetchReleases(includePrerelease(activity)).forEach { root ->
+                val assets = root.getAsJsonArray("assets") ?: return@forEach
+                val match = assets.mapNotNull { it.asJsonObject }.firstOrNull { obj ->
+                    val name = obj.get("name")?.asString?.lowercase() ?: return@firstOrNull false
+                    if (!name.endsWith(".apk")) return@firstOrNull false
+                    val hasNoicon = name.contains("noicon")
+                    if (hasNoicon != preferNoicon) return@firstOrNull false
+                    preferredNameContains.isEmpty() || preferredNameContains.any { name.contains(it) }
                 }
-            } catch (_: Exception) {}
+                val url = match?.get("download_url")?.asString
+                if (!url.isNullOrEmpty() && !candidateUrls.contains(url)) {
+                    candidateUrls.add(url)
+                }
+            }
 
             val cleanVersion = BuildConfig.VERSION_NAME.trim().removePrefix("v").removePrefix("V")
                 .substringBefore(" ").substringBefore("(")
@@ -1188,13 +1220,12 @@ object AppUpdater {
         val permission = Manifest.permission.POST_NOTIFICATIONS
         if (ContextCompat.checkSelfPermission(activity, permission) == PackageManager.PERMISSION_GRANTED) return
 
-        val prefs = prefs(activity)
-        val alreadyAsked = prefs.getBoolean(PREFS_NOTIF_ASKED, false)
+        val alreadyAsked = readUpdater(activity, Updater.NOTIFICATION_PERMISSION_ASKED, default = false) { it.getInt(0) != 0 }
         val canAskAgain = ActivityCompat.shouldShowRequestPermissionRationale(activity, permission)
         when {
             // Never asked before: show the system prompt directly.
             !alreadyAsked -> {
-                prefs.edit { putBoolean(PREFS_NOTIF_ASKED, true) }
+                writeUpdater(activity) { put(Updater.NOTIFICATION_PERMISSION_ASKED, true) }
                 ActivityCompat.requestPermissions(
                     activity, arrayOf(permission), REQUEST_NOTIFICATION_PERMISSION
                 )
@@ -1242,4 +1273,3 @@ object AppUpdater {
         }
     }
 }
-

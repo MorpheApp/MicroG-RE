@@ -140,6 +140,8 @@
     <string name="pref_auth_two_step_verification_summary">כשמופעל, המכשיר יכול לקבל הנחיית אימות דו-שלבי מ-Google (נדרש Cloud Messaging).</string>
     <string name="pref_auth_allow_find_devices_title">אפשר תגובה ל-Google Device Finder</string>
     <string name="pref_auth_allow_find_devices_summary">כשהתל, המח Rest can הגשות הוצדות Find My Device מ-Google (נדרש Cloud Messaging).</string>
+    <string name="pref_auth_trust_package_override_request_title">הענק הרשאות באופן אוטומטי לבקשות מכל האפליקציות</string>
+    <string name="pref_auth_trust_package_override_request_summary">כאשר אפשרות זו מופעלת, היא מאשרת באופן אוטומטי תיבות דו-שיח המבקשות אסימוני גישה לחשבון Google מאפליקציות שאינן רשומות ב-MicroG-RE.</string>
     <string name="pref_checkin_enable_summary">רושם את המכשיר ל-Google, ויוצר מזהה מכשיר ייחודי. microG מרציר את הפרטים המזהים הוצמד לידתאה ברית מהרישום.</string>
     <string name="pref_device_registration_android_id">מזהה אנדרואיד</string>
     <string name="checkin_not_registered">לא רשום</string>

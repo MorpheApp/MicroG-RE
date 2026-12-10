@@ -140,6 +140,8 @@ Vinsamlegast stilltu lykilorð, PIN eða mynsturlás á skjánum."</string>
     <string name="pref_auth_two_step_verification_summary">Þegar virkt er getur tækið fengið tveggja þrepa staðfestingartilkynningar frá Google (krafist er skýjaskilaboða).</string>
     <string name="pref_auth_allow_find_devices_title">Leyfa svörun við Google Device Finder</string>
     <string name="pref_auth_allow_find_devices_summary">Þegar virkt er getur tækið svarað tilkynningum frá Find My Device frá Google (krafist er skýjaskilaboða).</string>
+    <string name="pref_auth_trust_package_override_request_title">Veita sjálfkrafa heimild fyrir beiðnir frá öllum forritum</string>
+    <string name="pref_auth_trust_package_override_request_summary">Þegar þetta er virkt, samþykkir það sjálfkrafa glugga sem biðja um aðgangstókna fyrir Google-reikning frá forritum sem eru ekki skráð hjá MicroG-RE.</string>
     <string name="pref_checkin_enable_summary">Registers your device to Google services and creates a unique device identifier. microG strips identifying bits other than your Google account name from registration data.</string>
     <string name="pref_device_registration_android_id">Android ID</string>
     <string name="checkin_not_registered">Ekki skráð</string>

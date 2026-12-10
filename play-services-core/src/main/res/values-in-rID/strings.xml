@@ -140,6 +140,8 @@ Silakan atur kata sandi, PIN, atau pola kunci layar."</string>
     <string name="pref_auth_two_step_verification_summary">Saat diaktifkan, perangkat dapat menerima permintaan verifikasi dua langkah dari Google (Cloud Messaging diperlukan).</string>
     <string name="pref_auth_allow_find_devices_title">Izinkan respons terhadap Google Device Finder</string>
     <string name="pref_auth_allow_find_devices_summary">Jika diaktifkan, perangkat ini dapat merespons notifikasi Temukan Perangkat Saya dari Google (diperlukan layanan Cloud Messaging).</string>
+    <string name="pref_auth_trust_package_override_request_title">Berikan permintaan otorisasi secara otomatis dari semua aplikasi</string>
+    <string name="pref_auth_trust_package_override_request_summary">Jika diaktifkan, ini akan secara otomatis menerima dialog yang meminta token akses akun Google dari aplikasi yang tidak terdaftar di MicroG-RE.</string>
     <string name="pref_checkin_enable_summary">Daftarkan perangkat Anda ke layanan Google dan membuat identitas perangkat unik. microG menghapus bagian-bagian yang mengidentifikasi selain nama akun Google Anda dari data pendaftaran.</string>
     <string name="pref_device_registration_android_id">ID Android</string>
     <string name="checkin_not_registered">Tidak terdaftar</string>

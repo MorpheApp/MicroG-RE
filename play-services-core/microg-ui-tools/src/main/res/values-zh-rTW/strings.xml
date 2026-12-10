@@ -40,6 +40,6 @@
     <string name="about_morphe_contributors">貢獻者</string>
     <string name="about_morphe_version">版本</string>
     <string name="about_morphe_prerelease">預先發佈</string>
-    <string name="about_morphe_up_to_date">已追上</string>
+    <string name="about_morphe_up_to_date">最新版本</string>
     <string name="about_morphe_close">關閉</string>
 </resources>

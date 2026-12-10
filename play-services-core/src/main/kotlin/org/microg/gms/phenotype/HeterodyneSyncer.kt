@@ -100,7 +100,7 @@ internal class HeterodyneSyncer(private val context: Context) {
                 }
             }
 
-            val syncResult = processSuccessfulSync(result, packages.size, status)
+            val syncResult = processSuccessfulSync(result, packages.size, status, retryAllPending = true)
             Log.d(
                 PHENOTYPE_LOG_TAG, "Configuration synchronization finished: synced=${status.packagesSynced}, " +
                         "failed=${status.packagesFailed}, flags=${status.flagsWritten}, tokens=${status.tokensWritten}"
@@ -151,7 +151,7 @@ internal class HeterodyneSyncer(private val context: Context) {
                 )
             }
 
-            val syncResult = processSuccessfulSync(result, packages.size, status)
+            val syncResult = processSuccessfulSync(result, packages.size, status, retryAllPending = false)
             Log.d(
                 PHENOTYPE_LOG_TAG, "Requested configuration synchronization finished: synced=${status.packagesSynced}, " +
                         "failed=${status.packagesFailed}"
@@ -169,13 +169,14 @@ internal class HeterodyneSyncer(private val context: Context) {
     private suspend fun processSuccessfulSync(
         result: PhenotypeSyncClient.SyncResult,
         packageCount: Int,
-        status: SyncStatus
+        status: SyncStatus,
+        retryAllPending: Boolean
     ): SyncResult {
         currentCoroutineContext().ensureActive()
         val request = requireNotNull(result.request)
         val unavailablePackages = packageCount * result.unavailableAccounts
         status.packagesToSync = request.packages.size + unavailablePackages
-        processSyncResponse(result.response!!, request, result.registrationRevisions, result.users, status)
+        processSyncResponse(result.response!!, request, result.registrationRevisions, result.users, status, retryAllPending)
         status.packagesFailed += unavailablePackages
         val resultCode = if (status.packagesFailed > 0) RESULT_PARTIAL_SUCCESS else RESULT_SUCCESS
         return SyncResult(resultCode, status, retryDelaySeconds = result.retryDelaySeconds)
@@ -200,7 +201,8 @@ internal class HeterodyneSyncer(private val context: Context) {
         request: SyncRequest,
         registrationRevisions: Map<String, Long>,
         users: List<String>,
-        status: SyncStatus
+        status: SyncStatus,
+        retryAllPending: Boolean
     ) {
         val db = database.writableDatabase
         val changedPackages = mutableSetOf<String>()
@@ -272,7 +274,8 @@ internal class HeterodyneSyncer(private val context: Context) {
         } finally {
             db.endTransaction()
         }
-        val pendingUpdates = changedPackages + database.getPendingUpdatePackages()
+        val pending = database.getPendingUpdatePackages()
+        val pendingUpdates = changedPackages + if (retryAllPending) pending else pending.intersect(registrationRevisions.keys)
         try {
             database.publishSharedConfigurations(
                 context,

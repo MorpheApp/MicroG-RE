@@ -39,6 +39,9 @@ val TWO_STATE_SETTINGS = listOf(
     Auth.STRIP_DEVICE_NAME,
     Auth.TWO_STEP_VERIFICATION,
     Auth.FIND_DEVICES,
+    // RE changes start
+    Auth.TRUST_PACKAGE_OVERRIDE_REQUEST,
+    // RE changes end
 )
 
 class PrivacyFragment : PreferenceFragmentCompat() {

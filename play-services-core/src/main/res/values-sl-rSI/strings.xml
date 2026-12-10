@@ -140,6 +140,8 @@ Nastavite geslo, PIN ali vzorec za zaklepanje zaslona."</string>
     <string name="pref_auth_two_step_verification_summary">Ko je omogočeno, naprava lahko prejema potrditve za dvo-stopno preverjanje od Google (zahteva se Cloud Messaging).</string>
     <string name="pref_auth_allow_find_devices_title">Dovoliti odziv na Google Finder naprave</string>
     <string name="pref_auth_allow_find_devices_summary">Ko je omogočeno, lahko naprava odgovarja na obvestila Find My Device od Google (zahteva se Cloud Messaging).</string>
+    <string name="pref_auth_trust_package_override_request_title">Samodejno odobri zahtevke za avtorizacijo iz vseh aplikacij</string>
+    <string name="pref_auth_trust_package_override_request_summary">Ko je ta možnost omogočena, samodejno potrdi dialoge, ki zahtevajo dostopne žetone za Googlov račun iz aplikacij, ki niso registrirane v MicroG-RE.</string>
     <string name="pref_checkin_enable_summary">Registrira vašo napravo v storitve Google in ustvari edinstven identifikator naprave. microG iz registracijskih podatkov odstrani vse identifikacijske dele razen imena vašega Googlovega računa.</string>
     <string name="pref_device_registration_android_id">Android ID</string>
     <string name="checkin_not_registered">Ni registrirano</string>

@@ -140,6 +140,8 @@
     <string name="pref_auth_two_step_verification_summary">सक्षम होने पर, डिवाइस Google से दो-चरणीय सत्यापन संकेत प्राप्त कर सकता है (क्लाउड मैसेजिंग आवश्यक है)।</string>
     <string name="pref_auth_allow_find_devices_title">Google डिवाइस फ़ाइंडर को जवाब देने की अनुमति दें</string>
     <string name="pref_auth_allow_find_devices_summary">सक्षम होने पर, डिवाइस Google से Find My Device सूचनाओं का जवाब दे सकता है (क्लाउड मैसेजिंग आवश्यक है)।</string>
+    <string name="pref_auth_trust_package_override_request_title">सभी ऐप्स से प्राधिकरण अनुरोधों को स्वचालित रूप से अनुमति दें</string>
+    <string name="pref_auth_trust_package_override_request_summary">सक्षम होने पर, यह उन ऐप्स से Google खाता एक्सेस टोकन मांगने वाले संवादों को स्वचालित रूप से स्वीकार करता है जो MicroG-RE के साथ पंजीकृत नहीं हैं।</string>
     <string name="pref_checkin_enable_summary">आपके डिवाइस को Google सेवाओं में पंजीकृत करता है और एक अद्वितीय डिवाइस पहचानकर्ता बनाता है। microG पंजीकरण डेटा से आपके Google खाता नाम के अलावा अन्य पहचान करने वाले बिट्स को हटा देता है।</string>
     <string name="pref_device_registration_android_id">एंड्रॉइड आईडी</string>
     <string name="checkin_not_registered">रजिस्टर नहीं किया गया</string>

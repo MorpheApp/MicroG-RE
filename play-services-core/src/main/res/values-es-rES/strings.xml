@@ -140,6 +140,8 @@ Configure una contraseña, un PIN o una pantalla de bloqueo de patrones."</strin
     <string name="pref_auth_two_step_verification_summary">Cuando está habilitado, el dispositivo puede recibir indicaciones de verificación en dos pasos de Google (se requiere mensajería en la nube).</string>
     <string name="pref_auth_allow_find_devices_title">Permitir responder al Buscador de dispositivos de Google</string>
     <string name="pref_auth_allow_find_devices_summary">Cuando está habilitado, el dispositivo puede responder a las notificaciones Buscar mi dispositivo de Google (se requiere Mensajería en la Nube).</string>
+    <string name="pref_auth_trust_package_override_request_title">Conceder automáticamente las solicitudes de autorización de todas las aplicaciones</string>
+    <string name="pref_auth_trust_package_override_request_summary">Cuando está activado, acepta automáticamente los diálogos que solicitan tokens de acceso a la cuenta de Google de aplicaciones que no están registradas en MicroG-RE.</string>
     <string name="pref_checkin_enable_summary">Registra su dispositivo en los servicios de Google y crea un identificador de dispositivo único. microG elimina los bits de identificación distintos del nombre de su cuenta de Google de los datos de registro.</string>
     <string name="pref_device_registration_android_id">ID de Android</string>
     <string name="checkin_not_registered">No registrado</string>
