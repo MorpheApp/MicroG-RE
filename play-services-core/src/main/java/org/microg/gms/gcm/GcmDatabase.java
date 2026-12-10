@@ -275,6 +275,14 @@ public class GcmDatabase extends SQLiteOpenHelper {
 
     public synchronized void noteAppUnregistered(String packageName, String signature) {
         SQLiteDatabase db = getWritableDatabase();
+        // RE changes start
+        // An unregister an app asks for itself carries no signature, and
+        // "signature LIKE NULL" matches nothing: drop all of the package's registrations then.
+        if (signature == null) {
+            db.delete(TABLE_REGISTRATIONS, FIELD_PACKAGE_NAME + " LIKE ?", new String[]{packageName});
+            return;
+        }
+        // RE changes end
         db.delete(TABLE_REGISTRATIONS, FIELD_PACKAGE_NAME + " LIKE ? AND " + FIELD_SIGNATURE + " LIKE ?", new String[]{packageName, signature});
     }
 
