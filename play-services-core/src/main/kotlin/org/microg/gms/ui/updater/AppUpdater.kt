@@ -1,5 +1,7 @@
 /*
  * Copyright (C) 2026 Morphe.
+ * https://github.com/MorpheApp/MicroG-RE/pull/230
+ * https://github.com/MorpheApp/MicroG-RE/pull/373
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -20,6 +22,7 @@ import android.Manifest
 import android.annotation.SuppressLint
 import android.app.Activity
 import android.app.Application
+import android.app.Dialog
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
@@ -43,6 +46,9 @@ import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
 import androidx.core.net.toUri
 import androidx.core.text.HtmlCompat
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.LifecycleOwner
 import com.google.android.gms.BuildConfig
 import com.google.android.gms.R
 import com.google.android.material.bottomsheet.BottomSheetBehavior
@@ -381,6 +387,7 @@ object AppUpdater {
         sheet.behavior.skipCollapsed = true
         sheet.behavior.state = BottomSheetBehavior.STATE_EXPANDED
         sheet.setOnDismissListener { isUpdateDialogShowing = false }
+        dismissWithActivity(activity, sheet)
 
         var current = update
         val badge = view.findViewById<android.widget.TextView>(R.id.update_prerelease_badge)
@@ -391,9 +398,6 @@ object AppUpdater {
         val notesView = view.findViewById<android.widget.TextView>(R.id.update_notes)
         val notesHeader = view.findViewById<android.view.View>(R.id.update_notes_header)
         val notesCard = view.findViewById<android.view.View>(R.id.update_notes_card)
-        val notesScroll = view.findViewById<android.view.View>(R.id.update_notes_scroll)
-        // Long changelogs scroll inside their card; capping it keeps the actions on screen.
-        val maxNotesHeight = (activity.resources.displayMetrics.heightPixels * 0.35f).toInt()
 
         fun refreshDialog(u: UpdateInfo) {
             badge.visibility = if (u.prerelease) android.view.View.VISIBLE else android.view.View.GONE
@@ -415,14 +419,6 @@ object AppUpdater {
             if (notes != null) {
                 notesView.text = HtmlCompat.fromHtml(notes, HtmlCompat.FROM_HTML_MODE_COMPACT).trimEnd()
                 notesView.movementMethod = LinkMovementMethod.getInstance()
-                notesScroll.layoutParams = notesScroll.layoutParams.apply {
-                    height = android.view.ViewGroup.LayoutParams.WRAP_CONTENT
-                }
-                notesScroll.post {
-                    if (notesScroll.height > maxNotesHeight) {
-                        notesScroll.layoutParams = notesScroll.layoutParams.apply { height = maxNotesHeight }
-                    }
-                }
             }
         }
         refreshDialog(current)
@@ -550,7 +546,7 @@ object AppUpdater {
         // Only a stable build can opt into the dev channel; on a dev build the channel is
         // forced by the version name, so the switch is left out to avoid an unchangeable toggle.
         if (isDevBuild()) {
-            builder.show()
+            dismissWithActivity(activity, builder.show())
             return
         }
         // The dialog's whole content: no parent to inflate it in
@@ -582,7 +578,19 @@ object AppUpdater {
                 }
             }.start()
         }
+        dismissWithActivity(activity, dialog)
         dialog.show()
+    }
+
+    /**
+     * Closes [dialog] when [activity] is destroyed, such as on rotation. A dialog that goes away
+     * with its window never calls its dismiss listener, which would leave it marked as showing
+     * and block it from opening again.
+     */
+    private fun dismissWithActivity(activity: Activity, dialog: Dialog) {
+        (activity as? LifecycleOwner)?.lifecycle?.addObserver(LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_DESTROY) dialog.dismiss()
+        })
     }
 
     private fun showErrorDialog(context: Context, message: String) {
@@ -1096,7 +1104,7 @@ object AppUpdater {
         if (activity.isFinishing) return false
 
         isAbiWarningShowing = true
-        MaterialAlertDialogBuilder(activity)
+        val dialog = MaterialAlertDialogBuilder(activity)
             .setTitle(R.string.abi_mismatch_title)
             .setMessage(R.string.abi_mismatch_message)
             .setCancelable(false)
@@ -1108,6 +1116,7 @@ object AppUpdater {
                 isAbiWarningShowing = false
             }
             .show()
+        dismissWithActivity(activity, dialog)
         return true
     }
 

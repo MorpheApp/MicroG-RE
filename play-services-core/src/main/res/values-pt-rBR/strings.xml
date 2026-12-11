@@ -210,6 +210,8 @@ Configure uma senha, PIN ou padrão de bloqueio de tela."</string>
     <string name="people_more">E mais %s</string>
     <string name="people_unavailable">Não foi possível carregar a lista</string>
     <string name="people_prior_development">Desenvolvimento posterior</string>
+    <string name="contributor_profile">Perfil do GitHub</string>
+    <string name="contributor_commits_search">Pesquisar os commits deles no GitHub</string>
     <string name="update_include_prerelease">Incluir builds de desenvolvimento</string>
     <string name="update_available_title">Atualização disponível</string>
     <string name="update_available_prerelease_title">Atualização disponível (pré-lançamento)</string>

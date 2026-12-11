@@ -209,6 +209,8 @@
     <string name="people_more">И уште %s</string>
     <string name="people_unavailable">Не може да се вчита листата</string>
     <string name="people_prior_development">Претходен развој</string>
+    <string name="contributor_profile">GitHub профил</string>
+    <string name="contributor_commits_search">Пребарај ги нивните комити на GitHub</string>
     <string name="update_include_prerelease">Вклучи dev верзии</string>
     <string name="update_available_title">Достапно ажурирање</string>
     <string name="update_available_prerelease_title">Достапно ажурирање (пре-издание)</string>

@@ -161,6 +161,8 @@ Lūdzu, iestatiet paroles, PIN koda vai raksta bloķēšanu ekrānam."</string>
     <string name="people_more">Un vēl %s</string>
     <string name="people_unavailable">Neizdevās ielādēt sarakstu</string>
     <string name="people_prior_development">Iepriekšējā izstrāde</string>
+    <string name="contributor_profile">GitHub profils</string>
+    <string name="contributor_commits_search">Meklēt viņu commitus GitHub</string>
     <string name="update_include_prerelease">Iekļaut izstrādātāju versijas</string>
     <string name="update_available_title">Pieejams atjauninājums</string>
     <string name="update_available_prerelease_title">Pieejams atjauninājums (priekšversija)</string>

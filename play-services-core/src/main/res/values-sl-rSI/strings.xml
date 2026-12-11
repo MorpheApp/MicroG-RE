@@ -210,6 +210,8 @@ Nastavite geslo, PIN ali vzorec za zaklepanje zaslona."</string>
     <string name="people_more">In še %s</string>
     <string name="people_unavailable">Seznama ni bilo mogoče naložiti</string>
     <string name="people_prior_development">Dosedanji razvoj</string>
+    <string name="contributor_profile">GitHub profil</string>
+    <string name="contributor_commits_search">Iščite njihove commit-e na GitHubu</string>
     <string name="update_include_prerelease">Vključi razvojne različice</string>
     <string name="update_available_title">Na voljo je posodobitev</string>
     <string name="update_available_prerelease_title">Posodobitev je na voljo (predizdaja)</string>

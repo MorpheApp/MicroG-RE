@@ -210,6 +210,8 @@
     <string name="people_more">এবং আরও %s জন</string>
     <string name="people_unavailable">তালিকাটি লোড করা যায়নি</string>
     <string name="people_prior_development">পূর্ববর্তী উন্নয়ন</string>
+    <string name="contributor_profile">GitHub প্রোফাইল</string>
+    <string name="contributor_commits_search">GitHub-এ তাদের কমিটগুলো খুঁজুন</string>
     <string name="update_include_prerelease">ডেভ বিল্ড অন্তর্ভুক্ত করুন</string>
     <string name="update_available_title">আপডেট উপলব্ধ</string>
     <string name="update_available_prerelease_title">আপডেট উপলব্ধ (প্রি-রিলিজ)</string>

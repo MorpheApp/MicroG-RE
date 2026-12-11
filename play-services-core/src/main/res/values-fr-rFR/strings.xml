@@ -212,6 +212,8 @@ Veuillez configurer un écran de verrouillage avec un mot de passe, un code PIN 
     <string name="people_more">Et %s autres</string>
     <string name="people_unavailable">Impossible de charger la liste</string>
     <string name="people_prior_development">Développements antérieurs</string>
+    <string name="contributor_profile">Profil GitHub</string>
+    <string name="contributor_commits_search">Rechercher leurs commits sur GitHub</string>
     <string name="update_include_prerelease">Inclure les builds de développement</string>
     <string name="update_available_title">Mise à jour disponible</string>
     <string name="update_available_prerelease_title">Mise à jour disponible (préversion)</string>

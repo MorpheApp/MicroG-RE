@@ -150,6 +150,8 @@ Ji kerema xwe şîfreyek, PINek, an qulkirineke şablonê bicihkînin."</string>
     <string name="people_more">Û %s din</string>
     <string name="people_unavailable">Lîste nehat barkirin</string>
     <string name="people_prior_development">Pêşdebirina berê</string>
+    <string name="contributor_profile">Profilê GitHub</string>
+    <string name="contributor_commits_search">Li GitHub li commitên wan bigere</string>
     <string name="update_include_prerelease">Avahiyên dev bide nav</string>
     <string name="update_available_title">Nûkariyî heye</string>
     <string name="update_available_prerelease_title">Nûkariyî heye (beriya weşandinê)</string>

@@ -198,6 +198,8 @@ Vui lòng thiết lập mật khẩu, mã PIN hoặc khóa màn hình bằng m�
     <string name="people_more">Và %s người khác</string>
     <string name="people_unavailable">Không thể tải danh sách</string>
     <string name="people_prior_development">Trước đây</string>
+    <string name="contributor_profile">Hồ sơ GitHub</string>
+    <string name="contributor_commits_search">Tìm kiếm các commit của họ trên GitHub</string>
     <string name="update_include_prerelease">Bao gồm các bản dựng dev</string>
     <string name="update_available_title">Đã có bản cập nhật</string>
     <string name="update_available_prerelease_title">Có bản cập nhật (bản phát hành trước)</string>

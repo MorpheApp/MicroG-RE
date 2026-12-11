@@ -15,7 +15,8 @@
   -->
 
 <!-- One person in the grid: round picture over their initial (in a pulsing ring for a Mega
-     Supporter) and their name. The frame leaves room for the ring's waves. -->
+     Supporter) and their name. The frame leaves room for the ring's waves.
+     The inner layout is what fades: the root view's animator belongs to the RecyclerView. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -29,47 +30,65 @@
     android:paddingEnd="2dp"
     android:paddingBottom="8dp">
 
-    <FrameLayout
-        android:id="@+id/person_frame"
-        android:layout_width="72dp"
-        android:layout_height="72dp">
+    <LinearLayout
+        android:id="@+id/person_content"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_horizontal"
+        android:orientation="vertical">
 
-        <org.microg.gms.ui.PulsingRingView
-            android:id="@+id/person_ring"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:visibility="gone" />
+        <FrameLayout
+            android:id="@+id/person_frame"
+            android:layout_width="72dp"
+            android:layout_height="72dp">
+
+            <org.microg.gms.ui.PulsingRingView
+                android:id="@+id/person_ring"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:visibility="gone" />
+
+            <View
+                android:id="@+id/person_focus_ring"
+                android:layout_width="64dp"
+                android:layout_height="64dp"
+                android:layout_gravity="center"
+                android:alpha="0"
+                android:background="@drawable/people_focus_ring"
+                android:importantForAccessibility="no"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/person_initial"
+                android:layout_width="56dp"
+                android:layout_height="56dp"
+                android:layout_gravity="center"
+                android:background="@drawable/people_avatar_placeholder"
+                android:gravity="center"
+                android:textAppearance="?attr/textAppearanceTitleMedium"
+                android:textColor="?attr/colorPrimary"
+                android:textStyle="bold"
+                tools:text="M" />
+
+            <com.google.android.material.imageview.ShapeableImageView
+                android:id="@+id/person_avatar"
+                android:layout_width="56dp"
+                android:layout_height="56dp"
+                android:layout_gravity="center"
+                android:importantForAccessibility="no"
+                android:scaleType="centerCrop"
+                app:shapeAppearanceOverlay="@style/ShapeAppearance.Material3.Corner.Full" />
+        </FrameLayout>
 
         <TextView
-            android:id="@+id/person_initial"
-            android:layout_width="56dp"
-            android:layout_height="56dp"
-            android:layout_gravity="center"
-            android:background="@drawable/people_avatar_placeholder"
-            android:gravity="center"
-            android:textAppearance="?attr/textAppearanceTitleMedium"
-            android:textColor="?attr/colorPrimary"
-            android:textStyle="bold"
-            tools:text="M" />
-
-        <com.google.android.material.imageview.ShapeableImageView
-            android:id="@+id/person_avatar"
-            android:layout_width="56dp"
-            android:layout_height="56dp"
-            android:layout_gravity="center"
-            android:importantForAccessibility="no"
-            android:scaleType="centerCrop"
-            app:shapeAppearanceOverlay="@style/ShapeAppearance.Material3.Corner.Full" />
-    </FrameLayout>
-
-    <TextView
-        android:id="@+id/person_name"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="-4dp"
-        android:ellipsize="end"
-        android:maxLines="1"
-        android:textAppearance="?attr/textAppearanceLabelMedium"
-        android:textColor="?attr/colorOnSurface"
-        tools:text="MarcaDian" />
+            android:id="@+id/person_name"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="-4dp"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textAppearance="?attr/textAppearanceLabelMedium"
+            android:textColor="?attr/colorOnSurface"
+            tools:text="MarcaDian" />
+    </LinearLayout>
 </LinearLayout>

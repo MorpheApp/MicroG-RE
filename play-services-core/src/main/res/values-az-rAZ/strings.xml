@@ -210,6 +210,8 @@ Hesabın qurulması tamamlandıqdan sonra Google cihaz qeydiyyatını qapada bil
     <string name="people_more">Və daha %s</string>
     <string name="people_unavailable">Siyahını yükləmək olmadı</string>
     <string name="people_prior_development">Əvvəlki inkişaf</string>
+    <string name="contributor_profile">GitHub profili</string>
+    <string name="contributor_commits_search">Onların GitHub-dakı komitlərini axtarın</string>
     <string name="update_include_prerelease">Tərtibatçı quruluşlarını daxil et</string>
     <string name="update_available_title">Yenilənmə var</string>
     <string name="update_available_prerelease_title">Yenilənmə mövcuddur (erkən buraxılış)</string>

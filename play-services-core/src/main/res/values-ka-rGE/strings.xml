@@ -210,6 +210,8 @@ Google-ის მოწყობილობის რეგისტრაც�
     <string name="people_more">და კიდევ %s</string>
     <string name="people_unavailable">სიის ჩატვირთვა ვერ მოხერხდა</string>
     <string name="people_prior_development">წინა განვითარება</string>
+    <string name="contributor_profile">GitHub-ის პროფილის გვერდი</string>
+    <string name="contributor_commits_search">მოძებნეთ მათი კომიტები GitHub-ზე</string>
     <string name="update_include_prerelease">შეტევა დეველოპერის ვერსიების</string>
     <string name="update_available_title">ხელმისაწვდომია განახლება</string>
     <string name="update_available_prerelease_title">ხელმისაწვდომია განახლება (წინასწარი ვერსია)</string>

@@ -210,6 +210,8 @@ Registraciju svojeg uređaja na Googleu možete onemogućiti nakon što je posta
     <string name="people_more">I još %s</string>
     <string name="people_unavailable">Popis nije mogao biti učitan</string>
     <string name="people_prior_development">Prijašnji razvoj</string>
+    <string name="contributor_profile">GitHub profil</string>
+    <string name="contributor_commits_search">Pretražite njihove commitove na GitHubu</string>
     <string name="update_include_prerelease">Uključi razvojne verzije</string>
     <string name="update_available_title">Dostupno ažuriranje</string>
     <string name="update_available_prerelease_title">Ažuriranje dostupno (predizdanje)</string>

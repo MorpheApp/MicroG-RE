@@ -212,6 +212,8 @@
     <string name="people_more">И още %s</string>
     <string name="people_unavailable">Списъкът не можа да бъде зареден</string>
     <string name="people_prior_development">Предходна разработка</string>
+    <string name="contributor_profile">GitHub профил</string>
+    <string name="contributor_commits_search">Търсене на техните коммити в GitHub</string>
     <string name="update_include_prerelease">Включване на dev компилации</string>
     <string name="update_available_title">Налична е актуализация</string>
     <string name="update_available_prerelease_title">Налична е актуализация (предварителна версия)</string>

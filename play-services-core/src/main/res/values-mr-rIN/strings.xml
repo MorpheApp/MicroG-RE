@@ -177,6 +177,8 @@
     <string name="people_more">आणि आणखी %s</string>
     <string name="people_unavailable">यादी लोड होऊ शकली नाही</string>
     <string name="people_prior_development">पूर्वीचा विकास</string>
+    <string name="contributor_profile">GitHub प्रोफाइल</string>
+    <string name="contributor_commits_search">GitHub वर त्यांच्या कमिट्स शोधा</string>
     <string name="update_include_prerelease">डेव्ह बिल्ड्स समाविष्ट करा</string>
     <string name="update_available_title">अपडेट उपलब्ध आहे</string>
     <string name="update_available_prerelease_title">अपडेट उपलब्ध आहे (प्री-रिलीज)</string>

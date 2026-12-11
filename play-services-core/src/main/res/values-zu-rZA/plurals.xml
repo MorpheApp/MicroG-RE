@@ -40,4 +40,9 @@
         <item quantity="one">umsebenzisi %s</item>
         <item quantity="other">abasebenzisi %s</item>
     </plurals>
+    <!-- Beside the name on the card a tapped contributor opens, how many commits they made in the period picked. %s is the number. -->
+    <plurals name="contributor_commits">
+        <item quantity="one">+%s commit</item>
+        <item quantity="other">+%s ama-commit</item>
+    </plurals>
 </resources>

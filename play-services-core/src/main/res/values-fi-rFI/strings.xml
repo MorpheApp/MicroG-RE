@@ -208,6 +208,8 @@ Voit poistaa Google-laitteen rekisteröinnin käytöstä tilin asennuksen jälke
     <string name="people_more">Ja %s muuta</string>
     <string name="people_unavailable">Luetteloa ei voitu ladata</string>
     <string name="people_prior_development">Aiempi kehitys</string>
+    <string name="contributor_profile">GitHub-profiili</string>
+    <string name="contributor_commits_search">Hae heidän committejaan GitHubista</string>
     <string name="update_include_prerelease">Sisällytä kehitysversiot</string>
     <string name="update_available_title">Päivitys on saatavilla</string>
     <string name="update_available_prerelease_title">Päivitys on saatavilla (esijulkaisu)</string>

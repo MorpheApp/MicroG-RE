@@ -210,6 +210,8 @@ Vă rugăm să configurați o parolă, un PIN sau un model de blocare."</string>
     <string name="people_more">Și încă %s</string>
     <string name="people_unavailable">Lista nu a putut fi încărcată</string>
     <string name="people_prior_development">Dezvoltare anterioară</string>
+    <string name="contributor_profile">Profil GitHub</string>
+    <string name="contributor_commits_search">Caută commit-urile acestuia pe GitHub</string>
     <string name="update_include_prerelease">Include versiuni de dezvoltare</string>
     <string name="update_available_title">Actualizare disponibilă</string>
     <string name="update_available_prerelease_title">Actualizare disponibilă (pre-lansare)</string>

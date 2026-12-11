@@ -209,6 +209,8 @@ Postavite lozinku, PIN ili obrazac za zaključavanje ekrana."</string>
     <string name="people_more">I još %s</string>
     <string name="people_unavailable">Lista nije mogla biti učitana</string>
     <string name="people_prior_development">Prethodni razvoj</string>
+    <string name="contributor_profile">GitHub profil</string>
+    <string name="contributor_commits_search">Pretražite njihove commitove na GitHubu</string>
     <string name="update_include_prerelease">Uključi razvojne verzije</string>
     <string name="update_available_title">Dostupno ažuriranje</string>
     <string name="update_available_prerelease_title">Dostupno ažuriranje (pre-release)</string>

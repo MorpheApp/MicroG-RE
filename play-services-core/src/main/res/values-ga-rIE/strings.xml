@@ -212,6 +212,8 @@ Socraigh pasfhocal, PIN, nó patrún glas scáileáin le do thoil."</string>
     <string name="people_more">Agus %s eile</string>
     <string name="people_unavailable">Níorbh fhéidir an liosta a luchtú</string>
     <string name="people_prior_development">Forbairt roimhe seo</string>
+    <string name="contributor_profile">Próifíl GitHub</string>
+    <string name="contributor_commits_search">Cuardaigh a gcuid tiomantais ar GitHub</string>
     <string name="update_include_prerelease">Cuir tógálacha forbartha san áireamh</string>
     <string name="update_available_title">Nuashonrú ar fáil</string>
     <string name="update_available_prerelease_title">Nuashonrú ar fáil (réamh-eisiúint)</string>

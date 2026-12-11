@@ -149,6 +149,8 @@
     <string name="people_more">Ба өдгөө %s хүн</string>
     <string name="people_unavailable">Жагсаалтыг ачаалах боломжгүй боллоо</string>
     <string name="people_prior_development">Өмнөх хөгжүүлэлт</string>
+    <string name="contributor_profile">GitHub профайл</string>
+    <string name="contributor_commits_search">GitHub-ээс тэдний коммитуудыг хайх</string>
     <string name="update_include_prerelease">Хөгжүүлэлтийн хувилбаруудыг багтаах</string>
     <string name="update_available_title">Шинэчлэлт боломжтой</string>
     <string name="update_available_prerelease_title">Шинэчлэлт боломжтой (урьдчилсан хувилбар)</string>

@@ -210,6 +210,8 @@ Vaši podaci neće biti izgubljeni"</string>
     <string name="people_more">И још %s</string>
     <string name="people_unavailable">Листа није могућа за учитавање</string>
     <string name="people_prior_development">Претходни развој</string>
+    <string name="contributor_profile">GitHub профил</string>
+    <string name="contributor_commits_search">Претражите њихове коммите на GitHub-у</string>
     <string name="update_include_prerelease">Укључи развојне верзије</string>
     <string name="update_available_title">Ažuriranje je dostupno</string>
     <string name="update_available_prerelease_title">Ažuriranje dostupno (preliminarno)</string>

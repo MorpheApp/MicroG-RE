@@ -119,6 +119,8 @@
     <string name="people_more">மற்றும் மேலும் %s பேர்</string>
     <string name="people_unavailable">பட்டியலை ஏற்ற முடியவில்லை</string>
     <string name="people_prior_development">முந்தைய மேம்பாடு</string>
+    <string name="contributor_profile">GitHub சுயவிவரம்</string>
+    <string name="contributor_commits_search">GitHub-இல் அவர்களின் கமிட்களைத் தேடுங்கள்</string>
     <string name="update_available_title">புதுப்பிப்பு கிடைக்கிறது</string>
     <string name="update_available_prerelease_title">புதுப்பிப்பு கிடைக்கிறது (முன்-வெளியீடு)</string>
     <string name="update_now">புதுப்பி</string>

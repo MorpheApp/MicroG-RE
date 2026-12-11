@@ -210,6 +210,8 @@ Lütfen bir parola, PIN veya desen ekran kilidi ayarlayın."</string>
     <string name="people_more">Ve %s daha</string>
     <string name="people_unavailable">Liste yüklenemedi</string>
     <string name="people_prior_development">Önceki geliştirme</string>
+    <string name="contributor_profile">GitHub profili</string>
+    <string name="contributor_commits_search">GitHub üzerinden commit\'lerini ara</string>
     <string name="update_include_prerelease">Geliştirme yapılarını dahil et</string>
     <string name="update_available_title">Güncelleme mevcut</string>
     <string name="update_available_prerelease_title">Güncelleme mevcut (ön sürüm)</string>

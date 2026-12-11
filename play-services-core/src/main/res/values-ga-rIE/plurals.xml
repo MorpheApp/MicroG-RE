@@ -58,4 +58,12 @@
         <item quantity="many">%s úsáideoir</item>
         <item quantity="other">%s úsáideoir</item>
     </plurals>
+    <!-- Beside the name on the card a tapped contributor opens, how many commits they made in the period picked. %s is the number. -->
+    <plurals name="contributor_commits">
+        <item quantity="one">+%s tiomantas</item>
+        <item quantity="two">+%s tiomantais</item>
+        <item quantity="few">+%s tiomantais</item>
+        <item quantity="many">+%s tiomantais</item>
+        <item quantity="other">+%s tiomantais</item>
+    </plurals>
 </resources>

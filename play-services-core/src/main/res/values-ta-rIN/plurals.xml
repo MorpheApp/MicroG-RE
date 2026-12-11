@@ -28,4 +28,9 @@
         <item quantity="one">%s பயனர்</item>
         <item quantity="other">%s பயனர்கள்</item>
     </plurals>
+    <!-- Beside the name on the card a tapped contributor opens, how many commits they made in the period picked. %s is the number. -->
+    <plurals name="contributor_commits">
+        <item quantity="one">+%s கமிட்</item>
+        <item quantity="other">+%s கமிட்கள்</item>
+    </plurals>
 </resources>

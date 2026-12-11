@@ -210,6 +210,8 @@ Silakan atur kata sandi, PIN, atau pola kunci layar."</string>
     <string name="people_more">Dan %s lainnya</string>
     <string name="people_unavailable">Tidak dapat memuat daftar</string>
     <string name="people_prior_development">Pengembangan sebelumnya</string>
+    <string name="contributor_profile">Profil GitHub</string>
+    <string name="contributor_commits_search">Cari commit mereka di GitHub</string>
     <string name="update_include_prerelease">Sertakan build dev</string>
     <string name="update_available_title">Pembaruan tersedia</string>
     <string name="update_available_prerelease_title">Pembaruan tersedia (pra-rilis)</string>

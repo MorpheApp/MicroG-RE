@@ -1,5 +1,7 @@
 /*
  * Copyright (C) 2026 Morphe.
+ * https://github.com/MorpheApp/MicroG-RE/pull/373
+ * https://github.com/MorpheApp/MicroG-RE/pull/412
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -18,35 +20,58 @@ package org.microg.gms.ui
 
 import android.animation.ValueAnimator
 import android.annotation.SuppressLint
-import android.app.Dialog
 import android.content.Context
 import android.content.Intent
+import android.content.res.ColorStateList
 import android.content.res.Configuration
 import android.graphics.Canvas
 import android.graphics.Color
+import android.graphics.ColorFilter
+import android.graphics.Outline
 import android.graphics.Paint
+import android.graphics.Path
+import android.graphics.PixelFormat
+import android.graphics.Rect
+import android.graphics.RectF
+import android.graphics.drawable.Drawable
 import android.graphics.drawable.GradientDrawable
+import android.graphics.drawable.RippleDrawable
+import android.icu.text.DateIntervalFormat
+import android.icu.util.DateInterval
+import android.icu.util.ULocale
 import android.os.Build
+import android.text.format.DateUtils
 import android.util.AttributeSet
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.Menu
 import android.view.View
 import android.view.ViewGroup
+import android.view.ViewTreeObserver
 import android.view.Window
 import android.view.animation.LinearInterpolator
 import android.view.animation.OvershootInterpolator
+import android.view.animation.PathInterpolator
 import android.widget.ImageView
+import android.widget.LinearLayout
 import android.widget.PopupMenu
 import android.widget.TextView
+import androidx.activity.ComponentDialog
+import androidx.activity.OnBackPressedCallback
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
+import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.content.ContextCompat
+import androidx.core.graphics.ColorUtils
 import androidx.core.net.toUri
+import androidx.core.os.ConfigurationCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
+import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
+import androidx.core.view.doOnNextLayout
+import androidx.core.view.isVisible
 import androidx.core.view.updatePadding
 import androidx.fragment.app.FragmentActivity
 import androidx.lifecycle.Lifecycle
@@ -62,9 +87,15 @@ import com.google.android.gms.R
 import com.google.android.material.color.MaterialColors
 import com.google.android.material.listitem.ListItemLayout
 import kotlinx.coroutines.launch
+import org.microg.gms.ui.MorphePeople.Contribution
 import org.microg.gms.ui.MorphePeople.People
 import org.microg.gms.ui.MorphePeople.Person
+import java.text.FieldPosition
+import java.text.NumberFormat
+import java.util.Formatter
+import java.util.Locale
 import kotlin.math.max
+import kotlin.math.roundToInt
 
 /** Which of the people behind Morphe a [PeopleSheet] lists. */
 enum class PeopleList { CONTRIBUTORS, SUPPORTERS }
@@ -72,7 +103,8 @@ enum class PeopleList { CONTRIBUTORS, SUPPORTERS }
 /**
  * The contributors or the supporters of Morphe, on a full screen page laid out like the people
  * dialogs of Morphe Manager: a grid of pictures from the Morphe API, the contributors by period
- * and followed by the projects MicroG RE grew out of, the supporters by how many back Morphe.
+ * (each opening an inline card of what they committed) and followed by the projects MicroG RE grew
+ * out of, the supporters by how many back Morphe.
  */
 object PeopleSheet {
     private const val TAG = "PeopleSheet"
@@ -92,16 +124,20 @@ object PeopleSheet {
         Project("ReVanced", "ReVanced", "https://github.com/ReVanced/GmsCore/graphs/contributors"),
     )
 
-    private enum class Period(@param:StringRes val label: Int, val contributors: (People) -> List<Person>) {
-        ALL_TIME(R.string.people_all_time, People::contributors),
-        SIX_MONTHS(R.string.people_6_months, People::contributors6Months),
-        THREE_MONTHS(R.string.people_3_months, People::contributors3Months),
+    private enum class Period(
+        @param:StringRes val label: Int,
+        val key: String,
+        val contributors: (People) -> List<Person>,
+    ) {
+        ALL_TIME(R.string.people_all_time, MorphePeople.PERIOD_ALL_TIME, People::contributors),
+        SIX_MONTHS(R.string.people_6_months, MorphePeople.PERIOD_6_MONTHS, People::contributors6Months),
+        THREE_MONTHS(R.string.people_3_months, MorphePeople.PERIOD_3_MONTHS, People::contributors3Months),
     }
 
     @SuppressLint("InflateParams")
     fun show(activity: FragmentActivity, list: PeopleList) {
         val context: Context = activity
-        val dialog = Dialog(context, R.style.ThemeOverlay_MicroG_PeoplePage)
+        val dialog = ComponentDialog(context, R.style.ThemeOverlay_MicroG_PeoplePage)
         val view = LayoutInflater.from(dialog.context).inflate(R.layout.dialog_people, null)
 
         val title = view.findViewById<TextView>(R.id.people_title)
@@ -123,23 +159,80 @@ object PeopleSheet {
         }
         view.findViewById<View>(R.id.people_close).setOnClickListener { dialog.dismiss() }
 
+        val locale = AppCompatDelegate.getApplicationLocales()[0]
+            ?: ConfigurationCompat.getLocales(context.resources.configuration)[0]
+            ?: Locale.getDefault()
         val metrics = context.resources.displayMetrics
-        val widthDp = metrics.widthPixels / metrics.density - 32
-        val columns = max(MIN_COLUMNS, (widthDp / PERSON_CELL_WIDTH_DP).toInt())
-        val adapter = PeopleAdapter { openUrl(context, it) }
-        recycler.layoutManager = GridLayoutManager(context, columns).apply {
+        fun columnsFor(widthPx: Int): Int {
+            val widthDp = widthPx / metrics.density - 32
+            return max(MIN_COLUMNS, (widthDp / PERSON_CELL_WIDTH_DP).toInt())
+        }
+
+        var columns = columnsFor(metrics.widthPixels)
+        var people: People? = null
+        var unavailable = false
+        var period = Period.ALL_TIME
+        var focusedName: String? = null
+        var lastScrolledName: String? = null
+        var currentContributions: Map<String, Contribution> = emptyMap()
+
+        lateinit var render: () -> Unit
+
+        val adapter = PeopleAdapter(
+            onPersonClick = { person ->
+                val contribution = if (list == PeopleList.CONTRIBUTORS) currentContributions[person.name] else null
+                when {
+                    person.name == focusedName -> {
+                        focusedName = null
+                        render()
+                    }
+                    contribution != null -> {
+                        focusedName = person.name
+                        render()
+                    }
+                    else -> person.url.takeIf { it.isNotEmpty() }?.let { openUrl(context, it) }
+                }
+            },
+            onOpenUrl = { openUrl(context, it) },
+            onOpenFromCard = { url ->
+                focusedName = null
+                render()
+                openUrl(context, url)
+            },
+        )
+
+        val layoutManager = GridLayoutManager(dialog.context, columns).apply {
             spanSizeLookup = object : GridLayoutManager.SpanSizeLookup() {
                 override fun getSpanSize(position: Int) =
                     if (adapter.currentList.getOrNull(position) is Item.PersonItem) 1 else columns
             }
         }
+        recycler.layoutManager = layoutManager
         recycler.adapter = adapter
+        recycler.addOnLayoutChangeListener { _, left, _, right, _, oldLeft, _, oldRight, _ ->
+            val newWidth = right - left
+            val oldWidth = oldRight - oldLeft
+            if (newWidth > 0 && newWidth != oldWidth) {
+                val newColumns = columnsFor(newWidth)
+                if (newColumns != columns) {
+                    columns = newColumns
+                    layoutManager.spanCount = columns
+                    focusedName = null
+                    recycler.post { render() }
+                }
+            }
+        }
 
-        var people: People? = null
-        var unavailable = false
-        var period = Period.ALL_TIME
+        // Back closes an open contribution card before closing the dialog
+        val backCallback = object : OnBackPressedCallback(false) {
+            override fun handleOnBackPressed() {
+                focusedName = null
+                render()
+            }
+        }
+        dialog.onBackPressedDispatcher.addCallback(dialog, backCallback)
 
-        fun render() {
+        render = {
             val loaded = people
             loading.visibility = if (loaded == null && !unavailable) View.VISIBLE else View.GONE
             val periods = loaded?.takeIf { list == PeopleList.CONTRIBUTORS }
@@ -147,14 +240,18 @@ object PeopleSheet {
             if (period !in periods) period = Period.ALL_TIME
             periodButton.visibility = if (periods.size > 1) View.VISIBLE else View.GONE
             periodButton.setOnClickListener { anchor ->
-                PopupMenu(context, anchor).apply {
+                PopupMenu(dialog.context, anchor).apply {
                     periods.forEachIndexed { index, option ->
                         menu.add(Menu.NONE, index, index, option.label).isChecked = option == period
                     }
                     menu.setGroupCheckable(Menu.NONE, true, true)
                     setOnMenuItemClickListener { item ->
-                        period = periods[item.itemId]
-                        render()
+                        val picked = periods[item.itemId]
+                        if (picked != period) {
+                            period = picked
+                            focusedName = null
+                            render()
+                        }
                         true
                     }
                 }.show()
@@ -164,6 +261,19 @@ object PeopleSheet {
                 PeopleList.CONTRIBUTORS -> loaded?.let(period.contributors)
                 PeopleList.SUPPORTERS -> loaded?.supporters
             }.orEmpty()
+            currentContributions = loaded?.takeIf { list == PeopleList.CONTRIBUTORS }
+                ?.contributorDetails?.get(period.key)
+                .orEmpty()
+            // Only while the person is still listed with something to show
+            val openName = focusedName?.takeIf { name ->
+                name in currentContributions && persons.any { it.name == name }
+            }
+            if (openName == null) {
+                lastScrolledName = null
+                adapter.animatedCardPerson = null
+            }
+            backCallback.isEnabled = openName != null
+
             val res = context.resources
             subtitle.text = when (list) {
                 PeopleList.CONTRIBUTORS -> persons.size.takeIf { it > 0 }
@@ -182,10 +292,39 @@ object PeopleSheet {
                     icon = R.drawable.ic_cloud_off, url = null
                 )
             }
-            persons.forEachIndexed { index, person ->
-                // Keyed by place for the supporters: two of them may link to the same page
-                val key = if (list == PeopleList.CONTRIBUTORS) "person:" + person.url else "person:$index"
-                items += Item.PersonItem(key, person)
+            val mirrored = recycler.layoutDirection == View.LAYOUT_DIRECTION_RTL
+            var openCardPosition = -1
+            if (list == PeopleList.CONTRIBUTORS) {
+                val rows = persons.chunked(columns)
+                rows.forEachIndexed { rowIndex, row ->
+                    val focusedColumn = row.indexOfFirst { it.name == openName }
+                    row.forEachIndexed { column, person ->
+                        val focused = column == focusedColumn
+                        items += Item.PersonItem(
+                            key = "person:" + person.url,
+                            person = person,
+                            focused = focused,
+                            faded = openName != null && !focused,
+                        )
+                    }
+                    if (focusedColumn >= 0) {
+                        val person = row[focusedColumn]
+                        val middle = (focusedColumn + 0.5f) / columns
+                        openCardPosition = items.size
+                        items += Item.CardItem(
+                            key = "card:$rowIndex:${person.name}",
+                            person = person,
+                            contribution = currentContributions.getValue(person.name),
+                            arrowAt = if (mirrored) 1f - middle else middle,
+                            locale = locale,
+                        )
+                    }
+                }
+            } else {
+                persons.forEachIndexed { index, person ->
+                    // Keyed by place for the supporters: two of them may link to the same page
+                    items += Item.PersonItem(key = "person:$index", person = person)
+                }
             }
             when (list) {
                 PeopleList.CONTRIBUTORS -> if (loaded != null || unavailable) {
@@ -204,14 +343,25 @@ object PeopleSheet {
                     }
                 }
             }
-            adapter.submitList(items)
+
+            val scrollToPosition = if (openName != null && openName != lastScrolledName) {
+                lastScrolledName = openName
+                openCardPosition
+            } else {
+                -1
+            }
+            adapter.submitList(items) {
+                if (scrollToPosition >= 0 && dialog.isShowing) {
+                    scrollCardIntoViewWhenLaidOut(recycler, scrollToPosition)
+                }
+            }
         }
 
         render()
         val job = activity.lifecycleScope.launch {
             // Cached lists show at once, then the network brings them up to date where they aged
-            MorphePeople.cached(context)?.let { people = it; render() }
-            val fresh = MorphePeople.refresh(context)
+            MorphePeople.cached(context, locale)?.let { people = it; render() }
+            val fresh = MorphePeople.refresh(context, locale)
             people = fresh
             unavailable = fresh == null
             render()
@@ -230,6 +380,31 @@ object PeopleSheet {
         dialog.setContentView(view, ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
         dialog.window?.let { layOutFullScreen(it, view, recycler) }
         dialog.show()
+    }
+
+    private fun scrollCardIntoViewWhenLaidOut(recycler: RecyclerView, position: Int) {
+        fun scrollNow() {
+            val holder = recycler.findViewHolderForAdapterPosition(position)
+            if (holder == null) {
+                recycler.smoothScrollToPosition(position)
+                return
+            }
+            val visibleBottom = recycler.height - recycler.paddingBottom
+            val overflowBottom = holder.itemView.bottom - visibleBottom
+            if (overflowBottom > 0) {
+                val maxScroll = holder.itemView.top.coerceAtLeast(0)
+                val scrollBy = overflowBottom.coerceAtMost(maxScroll)
+                if (scrollBy > 0) recycler.smoothScrollBy(0, scrollBy)
+            } else if (holder.itemView.top < 0) {
+                recycler.smoothScrollBy(0, holder.itemView.top)
+            }
+        }
+
+        if (recycler.isLayoutRequested) {
+            recycler.doOnNextLayout { scrollNow() }
+        } else {
+            scrollNow()
+        }
     }
 
     /**
@@ -292,8 +467,23 @@ object PeopleSheet {
     }
 
     private sealed class Item(val key: String) {
-        class PersonItem(key: String, val person: Person) : Item(key)
+        class PersonItem(
+            key: String,
+            val person: Person,
+            val focused: Boolean = false,
+            val faded: Boolean = false,
+        ) : Item(key)
+
+        class CardItem(
+            key: String,
+            val person: Person,
+            val contribution: Contribution,
+            val arrowAt: Float,
+            val locale: Locale,
+        ) : Item(key)
+
         class Section(key: String, @param:StringRes val title: Int, @param:DrawableRes val icon: Int) : Item(key)
+
         class Row(
             key: String,
             val title: String,
@@ -306,49 +496,111 @@ object PeopleSheet {
         ) : Item(key)
     }
 
-    private class PeopleAdapter(private val onOpen: (String) -> Unit) :
-        ListAdapter<Item, RecyclerView.ViewHolder>(object : DiffUtil.ItemCallback<Item>() {
-            override fun areItemsTheSame(oldItem: Item, newItem: Item) = oldItem.key == newItem.key
-            override fun areContentsTheSame(oldItem: Item, newItem: Item) = when (oldItem) {
-                is Item.PersonItem if newItem is Item.PersonItem -> oldItem.person == newItem.person
-                is Item.Row if newItem is Item.Row -> oldItem.title == newItem.title &&
-                        oldItem.position == newItem.position && oldItem.count == newItem.count
+    private class PeopleAdapter(
+        private val onPersonClick: (Person) -> Unit,
+        private val onOpenUrl: (String) -> Unit,
+        private val onOpenFromCard: (String) -> Unit,
+    ) : ListAdapter<Item, RecyclerView.ViewHolder>(object : DiffUtil.ItemCallback<Item>() {
+        override fun areItemsTheSame(oldItem: Item, newItem: Item) = oldItem.key == newItem.key
 
-                is Item.Section if newItem is Item.Section -> oldItem.title == newItem.title &&
-                        oldItem.icon == newItem.icon
+        override fun areContentsTheSame(oldItem: Item, newItem: Item) = when (oldItem) {
+            is Item.PersonItem if newItem is Item.PersonItem ->
+                oldItem.person == newItem.person &&
+                    oldItem.focused == newItem.focused &&
+                    oldItem.faded == newItem.faded
 
-                else -> false
-            }
-        }) {
+            is Item.CardItem if newItem is Item.CardItem ->
+                oldItem.person == newItem.person &&
+                    oldItem.contribution == newItem.contribution &&
+                    oldItem.arrowAt == newItem.arrowAt &&
+                    oldItem.locale == newItem.locale
+
+            is Item.Row if newItem is Item.Row ->
+                oldItem.title == newItem.title &&
+                    oldItem.position == newItem.position && oldItem.count == newItem.count
+
+            is Item.Section if newItem is Item.Section ->
+                oldItem.title == newItem.title &&
+                    oldItem.icon == newItem.icon
+
+            else -> false
+        }
+
+        override fun getChangePayload(oldItem: Item, newItem: Item): Any? = when {
+            oldItem is Item.PersonItem && newItem is Item.PersonItem && oldItem.person == newItem.person ->
+                PAYLOAD_FOCUS
+
+            oldItem is Item.CardItem && newItem is Item.CardItem ->
+                PAYLOAD_CARD_CONTENT
+
+            else -> null
+        }
+    }) {
 
         // People whose picture already came in, so one scrolled away and back does not pop again
         private val entered = HashSet<String>()
 
+        // Contributor whose card last grew open, so updates or scrolling back do not replay it
+        var animatedCardPerson: String? = null
+
+        private val cardOpenInterpolator = PathInterpolator(0.2f, 0.9f, 0.3f, 1.05f)
+
         override fun getItemViewType(position: Int) = when (getItem(position)) {
             is Item.PersonItem -> TYPE_PERSON
+            is Item.CardItem -> TYPE_CARD
             is Item.Section -> TYPE_SECTION
             is Item.Row -> TYPE_ROW
         }
 
         override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder {
             val inflater = LayoutInflater.from(parent.context)
-            val layout = when (viewType) {
-                TYPE_PERSON -> R.layout.item_people_person
-                TYPE_SECTION -> R.layout.item_people_section
-                else -> R.layout.item_people_row
+            return when (viewType) {
+                TYPE_CARD -> CardViewHolder(inflater.inflate(R.layout.item_people_card, parent, false))
+                TYPE_PERSON -> object : RecyclerView.ViewHolder(inflater.inflate(R.layout.item_people_person, parent, false)) {}
+                TYPE_SECTION -> object : RecyclerView.ViewHolder(inflater.inflate(R.layout.item_people_section, parent, false)) {}
+                else -> object : RecyclerView.ViewHolder(inflater.inflate(R.layout.item_people_row, parent, false)) {}
             }
-            return object : RecyclerView.ViewHolder(inflater.inflate(layout, parent, false)) {}
         }
 
         override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
             val view = holder.itemView
             when (val item = getItem(position)) {
                 is Item.PersonItem -> bindPerson(view, item, position)
+                is Item.CardItem -> bindCard(holder as CardViewHolder, item, animateOpen = true)
                 is Item.Section -> {
                     view.findViewById<ImageView>(R.id.section_icon).setImageResource(item.icon)
                     view.findViewById<TextView>(R.id.section_title).setText(item.title)
                 }
                 is Item.Row -> bindRow(view, item)
+            }
+        }
+
+        override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int, payloads: MutableList<Any>) {
+            if (payloads.isEmpty()) {
+                super.onBindViewHolder(holder, position, payloads)
+                return
+            }
+            when (val item = getItem(position)) {
+                is Item.PersonItem -> if (PAYLOAD_FOCUS in payloads) {
+                    bindPersonFocus(holder.itemView, item, animate = true)
+                }
+                is Item.CardItem -> if (PAYLOAD_CARD_CONTENT in payloads) {
+                    bindCard(holder as CardViewHolder, item, animateOpen = false)
+                }
+                else -> super.onBindViewHolder(holder, position, payloads)
+            }
+        }
+
+        override fun onViewRecycled(holder: RecyclerView.ViewHolder) {
+            super.onViewRecycled(holder)
+            if (holder is CardViewHolder) {
+                holder.cancelOpenAnimation()
+                holder.avatar.dispose()
+            } else if (holder.itemViewType == TYPE_PERSON) {
+                holder.itemView.findViewById<View>(R.id.person_content).animate().cancel()
+                holder.itemView.findViewById<View>(R.id.person_focus_ring).animate().cancel()
+                holder.itemView.findViewById<View>(R.id.person_frame).animate().cancel()
+                holder.itemView.findViewById<ImageView>(R.id.person_avatar).dispose()
             }
         }
 
@@ -361,7 +613,8 @@ object PeopleSheet {
             val avatar = view.findViewById<ImageView>(R.id.person_avatar)
             view.findViewById<TextView>(R.id.person_name).text = person.name
             view.contentDescription = person.name
-            view.setOnClickListener { person.url.takeIf { it.isNotEmpty() }?.let(onOpen) }
+            view.setOnClickListener { onPersonClick(person) }
+            bindPersonFocus(view, item, animate = false)
 
             // A Mega Supporter's picture sits inside a ring, smaller by the ring and its gap
             ring.visibility = if (person.mega) View.VISIBLE else View.GONE
@@ -376,17 +629,7 @@ object PeopleSheet {
                 }
             }
 
-            initial.text = person.name.take(1).uppercase()
-            initial.visibility = View.VISIBLE
-            avatar.dispose()
-            avatar.setImageDrawable(null)
-            if (person.avatar != null) {
-                avatar.load(person.avatar) {
-                    crossfade(true)
-                    // Gone once the picture is there, so it does not show through a clear one
-                    listener(onSuccess = { _, _ -> initial.visibility = View.INVISIBLE })
-                }
-            }
+            loadAvatar(avatar, initial, person.name, person.avatar)
 
             // Each picture pops in a moment after the one before it, corner to corner across
             // the first screenful; later ones come in as they are scrolled to
@@ -412,6 +655,113 @@ object PeopleSheet {
             }
         }
 
+        private fun bindPersonFocus(view: View, item: Item.PersonItem, animate: Boolean) {
+            val targetAlpha = if (item.faded) UNFOCUSED_PERSON_ALPHA else 1f
+            val focusRing = view.findViewById<View>(R.id.person_focus_ring)
+            // Not the item view: its animator is the one the RecyclerView moves items with, and
+            // cancelling that from a bind recycles a view that is still detached
+            val content = view.findViewById<View>(R.id.person_content)
+            content.animate().cancel()
+            focusRing.animate().cancel()
+            if (animate) {
+                content.animate().alpha(targetAlpha).setDuration(FOCUS_FADE_MILLIS).start()
+                if (item.focused) {
+                    focusRing.isVisible = true
+                    focusRing.animate().withEndAction(null).alpha(1f).setDuration(FOCUS_FADE_MILLIS).start()
+                } else if (focusRing.isVisible) {
+                    focusRing.animate().alpha(0f).setDuration(FOCUS_FADE_MILLIS)
+                        .withEndAction { focusRing.isVisible = false }
+                        .start()
+                }
+            } else {
+                content.alpha = targetAlpha
+                focusRing.alpha = if (item.focused) 1f else 0f
+                focusRing.isVisible = item.focused
+            }
+        }
+
+        private fun bindCard(holder: CardViewHolder, item: Item.CardItem, animateOpen: Boolean) {
+            val context = holder.itemView.context
+            val density = context.resources.displayMetrics.density
+            holder.cancelOpenAnimation()
+            holder.cardDrawable.arrowAt = item.arrowAt
+            ViewCompat.setAccessibilityPaneTitle(holder.cardRoot, item.person.name)
+
+            loadAvatar(holder.avatar, holder.initial, item.person.name, item.person.avatar)
+            holder.name.text = item.person.name
+
+            val range = monthRange(context, item.contribution, item.locale)
+            holder.range.text = range
+            holder.range.visibility = if (range == null) View.GONE else View.VISIBLE
+
+            val formattedCommits = NumberFormat.getIntegerInstance(item.locale).format(item.contribution.commits)
+            holder.commits.text = context.resources.getQuantityString(
+                R.plurals.contributor_commits,
+                item.contribution.commits,
+                formattedCommits,
+            )
+            ViewCompat.replaceAccessibilityAction(
+                holder.commits,
+                AccessibilityNodeInfoCompat.AccessibilityActionCompat.ACTION_CLICK,
+                context.getString(R.string.contributor_commits_search),
+                null,
+            )
+            holder.commits.setOnClickListener {
+                onOpenFromCard(item.contribution.commitSearchUrl(item.person.name))
+            }
+
+            val summaryLines = item.contribution.summary
+            if (summaryLines.isEmpty()) {
+                holder.summary.visibility = View.GONE
+                holder.summary.removeAllViews()
+            } else {
+                holder.summary.visibility = View.VISIBLE
+                holder.summary.removeAllViews()
+                val inflater = LayoutInflater.from(context)
+                val dotSize = (SUMMARY_DOT_DP * density).toInt()
+                val spacing = (SUMMARY_SPACING_DP * density).toInt()
+                summaryLines.forEachIndexed { index, line ->
+                    val row = inflater.inflate(R.layout.item_people_card_summary, holder.summary, false)
+                    if (index > 0) {
+                        (row.layoutParams as ViewGroup.MarginLayoutParams).topMargin = spacing
+                    }
+                    val textView = row.findViewById<TextView>(R.id.summary_text)
+                    textView.text = line
+                    val dot = row.findViewById<View>(R.id.summary_dot)
+                    val dotTop = ((textView.lineHeight - dotSize) / 2).coerceAtLeast(0)
+                    (dot.layoutParams as ViewGroup.MarginLayoutParams).topMargin = dotTop
+                    holder.summary.addView(row)
+                }
+            }
+
+            holder.profile.setOnClickListener {
+                item.person.url.takeIf { it.isNotEmpty() }?.let(onOpenFromCard)
+            }
+
+            val shouldAnimate = animateOpen && animatedCardPerson != item.person.name
+            if (shouldAnimate) {
+                animatedCardPerson = item.person.name
+                holder.scheduleOpenAnimation(cardOpenInterpolator)
+            } else {
+                holder.cardRoot.scaleX = 1f
+                holder.cardRoot.scaleY = 1f
+            }
+        }
+
+        private fun loadAvatar(avatar: ImageView, initial: TextView, name: String, avatarUrl: String?) {
+            initial.text = name.take(1).uppercase()
+            initial.visibility = View.VISIBLE
+            avatar.dispose()
+            avatar.setImageDrawable(null)
+            if (avatarUrl != null) {
+                avatar.load(avatarUrl) {
+                    crossfade(true)
+                    // Gone once the picture is there, so it does not show through a clear one
+                    listener(onSuccess = { _, _ -> initial.visibility = View.INVISIBLE })
+                }
+            }
+        }
+
         private fun bindRow(view: View, item: Item.Row) {
             view.findViewById<ListItemLayout>(R.id.people_row_layout).updateAppearance(item.position, item.count)
             val initial = view.findViewById<TextView>(R.id.row_initial)
@@ -434,20 +784,280 @@ object PeopleSheet {
             view.findViewById<View>(R.id.row_open).visibility = if (item.url != null) View.VISIBLE else View.GONE
             val card = view.findViewById<View>(R.id.people_row_card)
             card.isClickable = item.url != null
-            card.setOnClickListener(item.url?.let { url -> View.OnClickListener { onOpen(url) } })
+            card.setOnClickListener(item.url?.let { url -> View.OnClickListener { onOpenUrl(url) } })
+        }
+
+        private class CardViewHolder(view: View) : RecyclerView.ViewHolder(view) {
+            val cardRoot: View = view.findViewById(R.id.card_root)
+            val initial: TextView = view.findViewById(R.id.card_initial)
+            val avatar: ImageView = view.findViewById(R.id.card_avatar)
+            val name: TextView = view.findViewById(R.id.card_name)
+            val range: TextView = view.findViewById(R.id.card_range)
+            val commits: TextView = view.findViewById(R.id.card_commits)
+            val summary: LinearLayout = view.findViewById(R.id.card_summary)
+            val profile: View = view.findViewById(R.id.card_profile)
+            val cardDrawable: ContributionCardDrawable
+
+            private var preDrawListener: ViewTreeObserver.OnPreDrawListener? = null
+
+            init {
+                val density = view.resources.displayMetrics.density
+                val surfaceColor = MaterialColors.getColor(
+                    cardRoot,
+                    com.google.android.material.R.attr.colorSurfaceContainer,
+                )
+                val outlineColor = MaterialColors.getColor(
+                    cardRoot,
+                    com.google.android.material.R.attr.colorOutlineVariant,
+                )
+                val primaryColor = MaterialColors.getColor(
+                    cardRoot,
+                    androidx.appcompat.R.attr.colorPrimary,
+                )
+                val highlightColor = MaterialColors.getColor(
+                    cardRoot,
+                    androidx.appcompat.R.attr.colorControlHighlight,
+                )
+
+                cardDrawable = ContributionCardDrawable(surfaceColor, outlineColor, density)
+                cardRoot.background = cardDrawable
+
+                val pillFill = GradientDrawable().apply {
+                    shape = GradientDrawable.RECTANGLE
+                    cornerRadius = PILL_CORNER_DP * density
+                    setColor(ColorUtils.setAlphaComponent(primaryColor, (255 * ACCENT_STEP_ALPHA).roundToInt()))
+                }
+                val pillMask = GradientDrawable().apply {
+                    shape = GradientDrawable.RECTANGLE
+                    cornerRadius = PILL_CORNER_DP * density
+                    setColor(Color.WHITE)
+                }
+                commits.background = RippleDrawable(ColorStateList.valueOf(highlightColor), pillFill, pillMask)
+
+                val corner = CARD_CORNER_DP * density
+                val footerMask = GradientDrawable().apply {
+                    shape = GradientDrawable.RECTANGLE
+                    cornerRadii = floatArrayOf(0f, 0f, 0f, 0f, corner, corner, corner, corner)
+                    setColor(Color.WHITE)
+                }
+                profile.background = RippleDrawable(ColorStateList.valueOf(highlightColor), null, footerMask)
+
+                view.addOnAttachStateChangeListener(object : View.OnAttachStateChangeListener {
+                    override fun onViewAttachedToWindow(v: View) {}
+                    override fun onViewDetachedFromWindow(v: View) = cancelOpenAnimation()
+                })
+            }
+
+            fun scheduleOpenAnimation(interpolator: PathInterpolator) {
+                cardRoot.scaleX = CARD_OPEN_SCALE
+                cardRoot.scaleY = CARD_OPEN_SCALE
+                val listener = object : ViewTreeObserver.OnPreDrawListener {
+                    override fun onPreDraw(): Boolean {
+                        if (cardRoot.width == 0 || itemView.alpha <= 0f) {
+                            if (cardRoot.width > 0) {
+                                cardRoot.pivotX = cardDrawable.arrowX(cardRoot.width.toFloat())
+                                cardRoot.pivotY = 0f
+                            }
+                            return true
+                        }
+                        removePreDraw()
+                        cardRoot.pivotX = cardDrawable.arrowX(cardRoot.width.toFloat())
+                        cardRoot.pivotY = 0f
+                        cardRoot.animate()
+                            .scaleX(1f)
+                            .scaleY(1f)
+                            .setDuration(CARD_OPEN_MILLIS)
+                            .setInterpolator(interpolator)
+                            .start()
+                        return true
+                    }
+
+                    private fun removePreDraw() {
+                        if (preDrawListener === this) {
+                            itemView.viewTreeObserver.removeOnPreDrawListener(this)
+                            preDrawListener = null
+                        }
+                    }
+                }
+                preDrawListener = listener
+                itemView.viewTreeObserver.addOnPreDrawListener(listener)
+            }
+
+            fun cancelOpenAnimation() {
+                preDrawListener?.let {
+                    if (itemView.viewTreeObserver.isAlive) {
+                        itemView.viewTreeObserver.removeOnPreDrawListener(it)
+                    }
+                    preDrawListener = null
+                }
+                cardRoot.animate().cancel()
+                cardRoot.scaleX = 1f
+                cardRoot.scaleY = 1f
+            }
         }
 
         companion object {
             const val TYPE_PERSON = 0
-            const val TYPE_SECTION = 1
-            const val TYPE_ROW = 2
+            const val TYPE_CARD = 1
+            const val TYPE_SECTION = 2
+            const val TYPE_ROW = 3
+
+            val PAYLOAD_FOCUS = Any()
+            val PAYLOAD_CARD_CONTENT = Any()
 
             const val STAGGER_MILLIS = 30L
             const val STAGGERED_ROWS = 8
             const val ENTRANCE_MILLIS = 300L
             const val ENTRANCE_SCALE = 0.6f
+
+            const val UNFOCUSED_PERSON_ALPHA = 0.35f
+            const val FOCUS_FADE_MILLIS = 200L
+
+            const val CARD_CORNER_DP = 20f
+            const val PILL_CORNER_DP = 999f
+            const val ACCENT_STEP_ALPHA = 0.18f
+            const val SUMMARY_DOT_DP = 6f
+            const val SUMMARY_SPACING_DP = 8f
+            const val CARD_OPEN_MILLIS = 200L
+            const val CARD_OPEN_SCALE = 0.9f
         }
     }
+
+    /**
+     * Months of the first and the latest commit of [contribution], such as "Mar – Nov 2026" in
+     * [locale], or null if the API does not say.
+     */
+    private fun monthRange(context: Context, contribution: Contribution, locale: Locale): String? {
+        val first = contribution.firstMillis ?: return null
+        val latest = contribution.latestMillis ?: return null
+        val start = minOf(first, latest)
+        val end = maxOf(first, latest)
+        return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+            DateIntervalFormat.getInstance("yMMM", ULocale.forLocale(locale))
+                .format(DateInterval(start, end), StringBuffer(), FieldPosition(0))
+                .toString()
+        } else {
+            DateUtils.formatDateRange(
+                context,
+                Formatter(StringBuilder(), locale),
+                start,
+                end,
+                DateUtils.FORMAT_SHOW_DATE or
+                    DateUtils.FORMAT_NO_MONTH_DAY or
+                    DateUtils.FORMAT_ABBREV_MONTH or
+                    DateUtils.FORMAT_SHOW_YEAR,
+            ).toString()
+        }
+    }
+}
+
+/**
+ * Fills the contribution card with a surface fill and hairline border, its arrow sticking up out
+ * of the top edge at [arrowAt] of its width. Keeps the outline convex over the body alone so
+ * shadows render on every Android version back to API 21.
+ */
+private class ContributionCardDrawable(
+    fillColor: Int,
+    strokeColor: Int,
+    density: Float,
+) : Drawable() {
+    private val cornerPx = 20f * density
+    private val arrowWidthPx = 16f * density
+    private val arrowHeightPx = 8f * density
+    private val arrowSideInsetPx = 22f * density
+    private val strokeWidthPx = 1f * density
+
+    private val fillPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        style = Paint.Style.FILL
+        color = fillColor
+    }
+    private val strokePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        style = Paint.Style.STROKE
+        strokeWidth = strokeWidthPx
+        color = strokeColor
+    }
+    private val path = Path()
+
+    var arrowAt: Float = 0.5f
+        set(value) {
+            if (field != value) {
+                field = value
+                rebuildPath()
+                invalidateSelf()
+            }
+        }
+
+    fun arrowX(width: Float): Float = if (width > arrowSideInsetPx * 2f) {
+        (arrowAt * width).coerceIn(arrowSideInsetPx, width - arrowSideInsetPx)
+    } else {
+        width / 2f
+    }
+
+    override fun onBoundsChange(bounds: Rect) {
+        super.onBoundsChange(bounds)
+        rebuildPath()
+    }
+
+    private fun rebuildPath() {
+        path.reset()
+        val b = bounds
+        val w = b.width().toFloat()
+        val h = b.height().toFloat()
+        if (w <= 0f || h <= arrowHeightPx) return
+
+        val inset = strokeWidthPx / 2f
+        val top = arrowHeightPx + inset
+        val corner = (cornerPx - inset).coerceAtLeast(0f)
+        val body = Path().apply {
+            addRoundRect(
+                RectF(b.left + inset, b.top + top, b.right - inset, b.bottom - inset),
+                corner,
+                corner,
+                Path.Direction.CW,
+            )
+        }
+
+        val halfArrow = arrowWidthPx / 2f
+        val ax = b.left + arrowX(w)
+        // Base of the arrow reaches slightly into the body so the two join without a seam
+        val overlap = inset + 1f
+        val arrow = Path().apply {
+            moveTo(ax - halfArrow, b.top + top + overlap)
+            lineTo(ax, b.top + inset)
+            lineTo(ax + halfArrow, b.top + top + overlap)
+            close()
+        }
+        path.op(body, arrow, Path.Op.UNION)
+    }
+
+    override fun draw(canvas: Canvas) {
+        if (path.isEmpty) return
+        canvas.drawPath(path, fillPaint)
+        canvas.drawPath(path, strokePaint)
+    }
+
+    override fun getOutline(outline: Outline) {
+        val b = bounds
+        if (b.isEmpty) return
+        // Cast by the body alone, keeping the outline convex as older Android versions require
+        outline.setRoundRect(b.left, (b.top + arrowHeightPx).toInt(), b.right, b.bottom, cornerPx)
+        outline.alpha = 1f
+    }
+
+    override fun setAlpha(alpha: Int) {
+        fillPaint.alpha = alpha
+        strokePaint.alpha = alpha
+        invalidateSelf()
+    }
+
+    override fun setColorFilter(colorFilter: ColorFilter?) {
+        fillPaint.colorFilter = colorFilter
+        strokePaint.colorFilter = colorFilter
+        invalidateSelf()
+    }
+
+    @Deprecated("Deprecated in Java")
+    override fun getOpacity(): Int = PixelFormat.TRANSLUCENT
 }
 
 /**

@@ -210,6 +210,8 @@ Indstil venligst en adgangskode, pinkode eller mønsterlås."</string>
     <string name="people_more">Og %s flere</string>
     <string name="people_unavailable">Kunne ikke indlæse listen</string>
     <string name="people_prior_development">Tidligere udvikling</string>
+    <string name="contributor_profile">GitHub-profil</string>
+    <string name="contributor_commits_search">Søg efter deres commits på GitHub</string>
     <string name="update_include_prerelease">Inkluder udviklingsbuilds</string>
     <string name="update_available_title">Opdatering tilgængelig</string>
     <string name="update_available_prerelease_title">Opdatering tilgængelig (præ-release)</string>

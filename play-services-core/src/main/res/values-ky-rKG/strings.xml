@@ -150,6 +150,8 @@
     <string name="people_more">Жана дагы %s адам</string>
     <string name="people_unavailable">Тизмени жүктөө мүмкүн болгон жок</string>
     <string name="people_prior_development">Мурдагы иштеп чыгуу</string>
+    <string name="contributor_profile">GitHub профили</string>
+    <string name="contributor_commits_search">GitHub\'дан алардын коммиттерин издөө</string>
     <string name="update_include_prerelease">Разработчик версияларын кошуу</string>
     <string name="update_available_title">Жаңыртуу бар</string>
     <string name="update_available_prerelease_title">Жаңыртуу бар (алдын ала версия)</string>

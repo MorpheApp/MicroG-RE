@@ -211,6 +211,8 @@ A Google-eszközregisztrációt a fiókbeállítás befejezése után letilthatj
     <string name="people_more">És további %s</string>
     <string name="people_unavailable">A lista nem tölthető</string>
     <string name="people_prior_development">Korábbi fejlesztők</string>
+    <string name="contributor_profile">GitHub-profil</string>
+    <string name="contributor_commits_search">Keresse a commitjaikat a GitHub-on</string>
     <string name="update_include_prerelease">Fejlesztői buildek belefoglalása</string>
     <string name="update_available_title">Frissítés elérhető</string>
     <string name="update_available_prerelease_title">Frissítés érhető el (előzetes verzió)</string>

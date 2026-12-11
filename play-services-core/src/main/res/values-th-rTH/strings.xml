@@ -210,6 +210,8 @@
     <string name="people_more">และอีก %s คน</string>
     <string name="people_unavailable">ไม่สามารถโหลดรายการได้</string>
     <string name="people_prior_development">การพัฒนาที่ผ่านมา</string>
+    <string name="contributor_profile">โปรไฟล์ GitHub</string>
+    <string name="contributor_commits_search">ค้นหาคอมมิตของพวกเขาบน GitHub</string>
     <string name="update_include_prerelease">รวมบิลด์สำหรับนักพัฒนา</string>
     <string name="update_available_title">มีอัปเดต</string>
     <string name="update_available_prerelease_title">มีอัปเดต (ก่อนวางจำหน่าย)</string>

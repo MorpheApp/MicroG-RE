@@ -211,6 +211,8 @@ other:Buyiselwe ama-akhawunti %1$d</string>
     <string name="people_more">Kanye nabanye abangu-%s</string>
     <string name="people_unavailable">Akukwazanga ukulanda uhlu</string>
     <string name="people_prior_development">Ukuthuthukiswa kwangaphambilini</string>
+    <string name="contributor_profile">Iphrofaili ye-GitHub</string>
+    <string name="contributor_commits_search">Funa ama-commits abo ku-GitHub</string>
     <string name="update_include_prerelease">Faka ama-builds okuthuthukiswa</string>
     <string name="update_available_title">Kukhona ukuvuselelwa okutholakalayo</string>
     <string name="update_available_prerelease_title">Kukhona ukuvuselelwa okutholakalayo (pre-release)</string>

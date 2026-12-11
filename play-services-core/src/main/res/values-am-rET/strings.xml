@@ -209,6 +209,8 @@
     <string name="people_more">እና %s ተጨማሪዎች</string>
     <string name="people_unavailable">ዝርዝሩን መጫን አልተቻለም</string>
     <string name="people_prior_development">ቀድሞ የተከናወነ ልማት</string>
+    <string name="contributor_profile">የGitHub ፕሮፋይል</string>
+    <string name="contributor_commits_search">በGitHub ላይ የሥራ መዝገቦቻቸውን (commits) ፈልግ</string>
     <string name="update_include_prerelease">የልማት ስሪቶችን አካትት</string>
     <string name="update_available_title">የዝመና አማራጭ አለ</string>
     <string name="update_available_prerelease_title">የዝመና አማራጭ አለ (ቅድመ-ልቀቂያ)</string>

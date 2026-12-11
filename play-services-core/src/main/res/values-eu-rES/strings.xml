@@ -209,6 +209,8 @@ Kontuaren konfigurazioa amaitu ondoren, Google-en gailu-erregistroa desaktibaezu
     <string name="people_more">Eta %s gehiago</string>
     <string name="people_unavailable">Ezin izan da zerrenda kargatu</string>
     <string name="people_prior_development">Aurreko garapena</string>
+    <string name="contributor_profile">GitHub profila</string>
+    <string name="contributor_commits_search">Bilatu haien commit-ak GitHuben</string>
     <string name="update_include_prerelease">Sartu garapen bertsioak</string>
     <string name="update_available_title">Eguneratze bat eskuragarri dago</string>
     <string name="update_available_prerelease_title">Eguneratze bat eskuragarri dago (aurre-kaleratzea)</string>
