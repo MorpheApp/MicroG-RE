@@ -22,6 +22,7 @@ import android.Manifest
 import android.annotation.SuppressLint
 import android.app.Activity
 import android.app.Application
+import android.app.Dialog
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
@@ -45,6 +46,9 @@ import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
 import androidx.core.net.toUri
 import androidx.core.text.HtmlCompat
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.LifecycleOwner
 import com.google.android.gms.BuildConfig
 import com.google.android.gms.R
 import com.google.android.material.bottomsheet.BottomSheetBehavior
@@ -383,6 +387,7 @@ object AppUpdater {
         sheet.behavior.skipCollapsed = true
         sheet.behavior.state = BottomSheetBehavior.STATE_EXPANDED
         sheet.setOnDismissListener { isUpdateDialogShowing = false }
+        dismissWithActivity(activity, sheet)
 
         var current = update
         val badge = view.findViewById<android.widget.TextView>(R.id.update_prerelease_badge)
@@ -393,9 +398,6 @@ object AppUpdater {
         val notesView = view.findViewById<android.widget.TextView>(R.id.update_notes)
         val notesHeader = view.findViewById<android.view.View>(R.id.update_notes_header)
         val notesCard = view.findViewById<android.view.View>(R.id.update_notes_card)
-        val notesScroll = view.findViewById<android.view.View>(R.id.update_notes_scroll)
-        // Long changelogs scroll inside their card; capping it keeps the actions on screen.
-        val maxNotesHeight = (activity.resources.displayMetrics.heightPixels * 0.35f).toInt()
 
         fun refreshDialog(u: UpdateInfo) {
             badge.visibility = if (u.prerelease) android.view.View.VISIBLE else android.view.View.GONE
@@ -417,10 +419,6 @@ object AppUpdater {
             if (notes != null) {
                 notesView.text = HtmlCompat.fromHtml(notes, HtmlCompat.FROM_HTML_MODE_COMPACT).trimEnd()
                 notesView.movementMethod = LinkMovementMethod.getInstance()
-                notesScroll.layoutParams = notesScroll.layoutParams.apply {
-                    height = android.view.ViewGroup.LayoutParams.WRAP_CONTENT
-                }
-                notesScroll.post { fitNotes(view as android.view.ViewGroup, notesCard, notesScroll, maxNotesHeight) }
             }
         }
         refreshDialog(current)
@@ -537,42 +535,6 @@ object AppUpdater {
         switch.setOnCheckedChangeListener { _, checked -> onChanged(checked) }
     }
 
-    /**
-     * Sizes the release notes once the sheet is laid out: at most [maxHeight], and no taller than
-     * leaves room for everything below them. The sheet is a vertical list as tall as the screen
-     * allows, so when its content is taller than that, the rows after the notes get only what is
-     * left: on a short screen, with the dev channel row shown, that crushed the Ignore and Later
-     * buttons to a sliver. The notes scroll, so they are the ones to give up the space.
-     */
-    private fun fitNotes(
-        sheet: android.view.ViewGroup,
-        notesCard: android.view.View,
-        notesScroll: android.view.View,
-        maxHeight: Int
-    ) {
-        val width = sheet.width - sheet.paddingLeft - sheet.paddingRight
-        if (width <= 0 || notesScroll.height <= 0) return
-        // How much shorter than they need the rows below the notes were laid out
-        var missing = 0
-        for (i in sheet.indexOfChild(notesCard) + 1 until sheet.childCount) {
-            val child = sheet.getChildAt(i)
-            if (child.visibility == android.view.View.GONE) continue
-            child.measure(
-                android.view.View.MeasureSpec.makeMeasureSpec(width, android.view.View.MeasureSpec.EXACTLY),
-                android.view.View.MeasureSpec.makeMeasureSpec(0, android.view.View.MeasureSpec.UNSPECIFIED)
-            )
-            missing += (child.measuredHeight - child.height).coerceAtLeast(0)
-        }
-        val minHeight = (96 * sheet.resources.displayMetrics.density).toInt()
-        val target = minOf(maxHeight, notesScroll.height - missing).coerceAtLeast(minHeight)
-        if (target < notesScroll.height) {
-            notesScroll.layoutParams = notesScroll.layoutParams.apply { height = target }
-        } else {
-            // The rows were measured above outside a layout pass: measure them again for real
-            sheet.requestLayout()
-        }
-    }
-
     private fun showUpToDateDialog(activity: Activity, update: UpdateInfo) {
         if (isUpdateDialogShowing || isDownloadInProgress || isAbiWarningShowing) return
         isUpdateDialogShowing = true
@@ -584,7 +546,7 @@ object AppUpdater {
         // Only a stable build can opt into the dev channel; on a dev build the channel is
         // forced by the version name, so the switch is left out to avoid an unchangeable toggle.
         if (isDevBuild()) {
-            builder.show()
+            dismissWithActivity(activity, builder.show())
             return
         }
         // The dialog's whole content: no parent to inflate it in
@@ -616,7 +578,19 @@ object AppUpdater {
                 }
             }.start()
         }
+        dismissWithActivity(activity, dialog)
         dialog.show()
+    }
+
+    /**
+     * Closes [dialog] when [activity] is destroyed, such as on rotation. A dialog that goes away
+     * with its window never calls its dismiss listener, which would leave it marked as showing
+     * and block it from opening again.
+     */
+    private fun dismissWithActivity(activity: Activity, dialog: Dialog) {
+        (activity as? LifecycleOwner)?.lifecycle?.addObserver(LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_DESTROY) dialog.dismiss()
+        })
     }
 
     private fun showErrorDialog(context: Context, message: String) {
@@ -1130,7 +1104,7 @@ object AppUpdater {
         if (activity.isFinishing) return false
 
         isAbiWarningShowing = true
-        MaterialAlertDialogBuilder(activity)
+        val dialog = MaterialAlertDialogBuilder(activity)
             .setTitle(R.string.abi_mismatch_title)
             .setMessage(R.string.abi_mismatch_message)
             .setCancelable(false)
@@ -1142,6 +1116,7 @@ object AppUpdater {
                 isAbiWarningShowing = false
             }
             .show()
+        dismissWithActivity(activity, dialog)
         return true
     }
 
