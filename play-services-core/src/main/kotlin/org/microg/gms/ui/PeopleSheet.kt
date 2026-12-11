@@ -597,7 +597,7 @@ object PeopleSheet {
                 holder.cancelOpenAnimation()
                 holder.avatar.dispose()
             } else if (holder.itemViewType == TYPE_PERSON) {
-                holder.itemView.animate().cancel()
+                holder.itemView.findViewById<View>(R.id.person_content).animate().cancel()
                 holder.itemView.findViewById<View>(R.id.person_focus_ring).animate().cancel()
                 holder.itemView.findViewById<View>(R.id.person_frame).animate().cancel()
                 holder.itemView.findViewById<ImageView>(R.id.person_avatar).dispose()
@@ -658,10 +658,13 @@ object PeopleSheet {
         private fun bindPersonFocus(view: View, item: Item.PersonItem, animate: Boolean) {
             val targetAlpha = if (item.faded) UNFOCUSED_PERSON_ALPHA else 1f
             val focusRing = view.findViewById<View>(R.id.person_focus_ring)
-            view.animate().cancel()
+            // Not the item view: its animator is the one the RecyclerView moves items with, and
+            // cancelling that from a bind recycles a view that is still detached
+            val content = view.findViewById<View>(R.id.person_content)
+            content.animate().cancel()
             focusRing.animate().cancel()
             if (animate) {
-                view.animate().alpha(targetAlpha).setDuration(FOCUS_FADE_MILLIS).start()
+                content.animate().alpha(targetAlpha).setDuration(FOCUS_FADE_MILLIS).start()
                 if (item.focused) {
                     focusRing.isVisible = true
                     focusRing.animate().withEndAction(null).alpha(1f).setDuration(FOCUS_FADE_MILLIS).start()
@@ -671,7 +674,7 @@ object PeopleSheet {
                         .start()
                 }
             } else {
-                view.alpha = targetAlpha
+                content.alpha = targetAlpha
                 focusRing.alpha = if (item.focused) 1f else 0f
                 focusRing.isVisible = item.focused
             }
