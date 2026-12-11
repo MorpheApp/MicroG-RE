@@ -210,6 +210,8 @@
     <string name="people_more">以及另外 %s 位</string>
     <string name="people_unavailable">无法加载列表</string>
     <string name="people_prior_development">前期开发</string>
+    <string name="contributor_profile">GitHub 个人资料</string>
+    <string name="contributor_commits_search">在 GitHub 上搜索他们的提交</string>
     <string name="update_include_prerelease">包含开发构建</string>
     <string name="update_available_title">有可用更新</string>
     <string name="update_available_prerelease_title">有可用更新（预发行版）</string>

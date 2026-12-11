@@ -40,4 +40,5 @@
         <item quantity="one">%s usuario</item>
         <item quantity="other">%s usuarios</item>
     </plurals>
+    <!-- Beside the name on the card a tapped contributor opens, how many commits they made in the period picked. %s is the number. -->
 </resources>

@@ -150,6 +150,8 @@
     <string name="people_more">ແລະ ອີກ %s ຄົນ</string>
     <string name="people_unavailable">ບໍ່ສາມາດໂຫຼດລາຍການໄດ້</string>
     <string name="people_prior_development">ການພັດທະນາກ່ອນໜ້ານີ້</string>
+    <string name="contributor_profile">ໂປຣຟາຍ GitHub</string>
+    <string name="contributor_commits_search">ຄົ້ນຫາການຄອມມິດຂອງພວກເຂົາໃນ GitHub</string>
     <string name="update_include_prerelease">ລວມເວີຊັນສຳລັບນັກພັດທະນາ</string>
     <string name="update_available_title">ມີການອັບເດດ</string>
     <string name="update_available_prerelease_title">ມີການອັບເດດ (ເວີຊັນກ່ອນປ່ອຍຕົວຈິງ)</string>

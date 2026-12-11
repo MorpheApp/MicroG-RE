@@ -210,6 +210,8 @@ Please set up a password, PIN, or pattern lock screen."</string>
     <string name="people_more">Och %s till</string>
     <string name="people_unavailable">Kunde inte ladda listan</string>
     <string name="people_prior_development">Tidigare utveckling</string>
+    <string name="contributor_profile">GitHub-profil</string>
+    <string name="contributor_commits_search">Sök efter deras commits på GitHub</string>
     <string name="update_include_prerelease">Inkludera utvecklingsversioner</string>
     <string name="update_available_title">Uppdatering är tillgänglig</string>
     <string name="update_available_prerelease_title">Uppdatering tillgänglig (förhandsversion)</string>

@@ -137,6 +137,8 @@ Iltimos, parol, PIN-kod yoki grafik qulfni sozlang."</string>
     <string name="people_more">Va yana %s kishi</string>
     <string name="people_unavailable">Ro‘yxatni yuklab bo‘lmadi</string>
     <string name="people_prior_development">Avvalgi ishlanmalar</string>
+    <string name="contributor_profile">GitHub profili</string>
+    <string name="contributor_commits_search">Ularning commitlarini GitHub-dan qidirish</string>
     <string name="update_available_title">Yangilanish mavjud</string>
     <string name="update_available_prerelease_title">Yangilanish mavjud (pre-release)</string>
     <string name="update_now">Yangilash</string>

@@ -184,6 +184,8 @@ Sila tetapkan kata laluan, PIN, atau kunci corak skrin."</string>
     <string name="people_more">Dan %s lagi</string>
     <string name="people_unavailable">Tidak dapat memuatkan senarai</string>
     <string name="people_prior_development">Pembangunan terdahulu</string>
+    <string name="contributor_profile">Profil GitHub</string>
+    <string name="contributor_commits_search">Cari komit mereka di GitHub</string>
     <string name="update_include_prerelease">Sertakan binaan pembangunan</string>
     <string name="update_available_title">Kemas kini tersedia</string>
     <string name="update_available_prerelease_title">Kemas kini tersedia (pra-rilis)</string>

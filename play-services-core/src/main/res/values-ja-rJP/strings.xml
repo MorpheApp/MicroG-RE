@@ -210,6 +210,8 @@
     <string name="people_more">他 %s 件</string>
     <string name="people_unavailable">リストを読み込めませんでした</string>
     <string name="people_prior_development">過去の開発</string>
+    <string name="contributor_profile">GitHubプロフィール</string>
+    <string name="contributor_commits_search">GitHubで彼らのコミットを検索</string>
     <string name="update_include_prerelease">開発ビルドを含める</string>
     <string name="update_available_title">更新が利用可能です</string>
     <string name="update_available_prerelease_title">更新が利用可能です（プレリリース）</string>

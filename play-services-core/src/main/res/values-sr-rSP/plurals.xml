@@ -41,4 +41,10 @@
         <item quantity="other">%d минута је преостало</item>
     </plurals>
     <!-- Under the title of the contributors sheet: how many are listed for the period picked. -->
+    <!-- Beside the name on the card a tapped contributor opens, how many commits they made in the period picked. %s is the number. -->
+    <plurals name="contributor_commits">
+        <item quantity="one">+%s коммит</item>
+        <item quantity="few">+%s комита</item>
+        <item quantity="other">+%s комита</item>
+    </plurals>
 </resources>

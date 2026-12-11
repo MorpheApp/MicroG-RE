@@ -212,6 +212,8 @@
     <string name="people_more">আৰু %s জন</string>
     <string name="people_unavailable">তালিকালৈ লোড কৰিব নোৱাৰিল</string>
     <string name="people_prior_development">পূৰ্ব বিকাশ</string>
+    <string name="contributor_profile">GitHub প্ৰফাইল</string>
+    <string name="contributor_commits_search">GitHub-ত তেওঁলোকৰ কমিটসমূহ সন্ধান কৰক</string>
     <string name="update_include_prerelease">ডেভ বিল্ডসমূহ অন্তৰ্ভুক্ত কৰক</string>
     <string name="update_available_title">আপডেট উপলব্ধ</string>
     <string name="update_available_prerelease_title">আপডেট উপলব্ধ (প্ৰি-ৰিলিজ)</string>

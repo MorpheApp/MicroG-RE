@@ -210,6 +210,8 @@ Stel asseblief 'n wagkord, PIN of patroonslot op."</string>
     <string name="people_more">En nog %s</string>
     <string name="people_unavailable">Kon nie die lys laai nie</string>
     <string name="people_prior_development">Vorige ontwikkeling</string>
+    <string name="contributor_profile">GitHub-profiel</string>
+    <string name="contributor_commits_search">Soek hul commits op GitHub</string>
     <string name="update_include_prerelease">Sluit ontwikkelingsweergawes in</string>
     <string name="update_available_title">Opdatering beskikbaar</string>
     <string name="update_available_prerelease_title">Opdatering beskikbaar (pre-release)</string>

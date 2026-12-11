@@ -210,6 +210,8 @@ Vennligst sett opp et passord, en PIN-kode eller et mønsterlås."</string>
     <string name="people_more">Og %s til</string>
     <string name="people_unavailable">Kunne ikke laste listen</string>
     <string name="people_prior_development">Tidligere utvikling</string>
+    <string name="contributor_profile">GitHub-profil</string>
+    <string name="contributor_commits_search">Søk etter commitene deres på GitHub</string>
     <string name="update_include_prerelease">Inkluder utviklingsbygg</string>
     <string name="update_available_title">Oppdatering tilgjengelig</string>
     <string name="update_available_prerelease_title">Oppdatering tilgjengelig (forhåndsutgivelse)</string>

@@ -40,4 +40,9 @@
         <item quantity="one">%s Benutzer</item>
         <item quantity="other">%s Benutzer</item>
     </plurals>
+    <!-- Beside the name on the card a tapped contributor opens, how many commits they made in the period picked. %s is the number. -->
+    <plurals name="contributor_commits">
+        <item quantity="one">+%s Commit</item>
+        <item quantity="other">+%s Commits</item>
+    </plurals>
 </resources>

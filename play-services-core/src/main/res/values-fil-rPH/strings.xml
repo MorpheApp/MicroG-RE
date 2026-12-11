@@ -210,6 +210,8 @@ Mangyaring mag-set up ng password, PIN, o pattern lock screen."</string>
     <string name="people_more">At %s pa</string>
     <string name="people_unavailable">Hindi ma-load ang listahan</string>
     <string name="people_prior_development">Naunang pag-develop</string>
+    <string name="contributor_profile">Profile sa GitHub</string>
+    <string name="contributor_commits_search">Hanapin ang kanilang mga commit sa GitHub</string>
     <string name="update_include_prerelease">Isama ang mga dev builds</string>
     <string name="update_available_title">May available na update</string>
     <string name="update_available_prerelease_title">May available na update (pre-release)</string>

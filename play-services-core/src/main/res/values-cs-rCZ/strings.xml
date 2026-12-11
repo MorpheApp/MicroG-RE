@@ -210,6 +210,8 @@ Nastavte prosím heslo, PIN nebo obrazce na zámku."</string>
     <string name="people_more">A dalších %s</string>
     <string name="people_unavailable">Seznam se nepodařilo načíst</string>
     <string name="people_prior_development">Předchozí vývoj</string>
+    <string name="contributor_profile">Profil na GitHubu</string>
+    <string name="contributor_commits_search">Hledat jejich commity na GitHubu</string>
     <string name="update_include_prerelease">Zahrnout vývojové verze</string>
     <string name="update_available_title">Aktualizace k dispozici</string>
     <string name="update_available_prerelease_title">Aktualizace k dispozici (předběžná)</string>

@@ -211,6 +211,8 @@
     <string name="people_more">Եվ ևս %s հոգի</string>
     <string name="people_unavailable">Չհաջողվեց բեռնել ցուցակը</string>
     <string name="people_prior_development">Նախնական մշակում</string>
+    <string name="contributor_profile">GitHub-ի պրոֆիլ</string>
+    <string name="contributor_commits_search">Փնտրել նրանց կոմիտները GitHub-ում</string>
     <string name="update_include_prerelease">Ներառել մշակembangan տարբերակները</string>
     <string name="update_available_title">Թարմացում հասանելի է</string>
     <string name="update_available_prerelease_title">Թարմացում հասանելի է (նախնական տարբերակ)</string>

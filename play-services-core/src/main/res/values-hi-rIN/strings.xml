@@ -212,6 +212,8 @@
     <string name="people_more">और %s अन्य</string>
     <string name="people_unavailable">सूची लोड नहीं की जा सकी</string>
     <string name="people_prior_development">पूर्व विकास</string>
+    <string name="contributor_profile">GitHub प्रोफ़ाइल</string>
+    <string name="contributor_commits_search">GitHub पर उनके कमिट्स खोजें</string>
     <string name="update_include_prerelease">डेव बिल्ड्स शामिल करें</string>
     <string name="update_available_title">अपडेट उपलब्ध है</string>
     <string name="update_available_prerelease_title">अपडेट उपलब्ध है (प्री-रिलीज़)</string>

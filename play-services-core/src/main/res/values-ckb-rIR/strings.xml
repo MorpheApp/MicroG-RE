@@ -209,6 +209,8 @@
     <string name="people_more">و %s کەسی تریش</string>
     <string name="people_unavailable">نەتوانرا لیستەکە باربکرێت</string>
     <string name="people_prior_development">پەرەپێدانی پێشوو</string>
+    <string name="contributor_profile">پڕۆفایلی GitHub</string>
+    <string name="contributor_commits_search">گەڕان بۆ کۆمیتەکانیان لە GitHub</string>
     <string name="update_include_prerelease">پێوەگذاشتنی وەشانە گەشەپێدەرەکان</string>
     <string name="update_available_title">نوێکردنەوە بەردەستە</string>
     <string name="update_available_prerelease_title">نوێکردنەوە بەردەستە (وەشانی پێشوەختە)</string>

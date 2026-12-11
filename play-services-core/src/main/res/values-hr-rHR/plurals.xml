@@ -46,4 +46,5 @@
         <item quantity="few">%s korisnika</item>
         <item quantity="other">%s korisnika</item>
     </plurals>
+    <!-- Beside the name on the card a tapped contributor opens, how many commits they made in the period picked. %s is the number. -->
 </resources>

@@ -210,6 +210,8 @@
     <string name="people_more">و %s نفر دیگر</string>
     <string name="people_unavailable">بارگذاری لیست ممکن نشد</string>
     <string name="people_prior_development">توسعهٔ پیشین</string>
+    <string name="contributor_profile">پروفایل گیت‌هاب</string>
+    <string name="contributor_commits_search">جستجوی کامیت‌های آن‌ها در گیت‌هاب</string>
     <string name="update_include_prerelease">شامل بیلدهای توسعه‌دهنده</string>
     <string name="update_available_title">به‌روزرسانی در دسترس است</string>
     <string name="update_available_prerelease_title">به‌روزرسانی در دسترس است (پیش‌انتشار)</string>

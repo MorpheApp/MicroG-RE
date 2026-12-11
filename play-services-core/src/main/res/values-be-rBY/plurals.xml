@@ -52,4 +52,11 @@
         <item quantity="many">%s карыстальнікаў</item>
         <item quantity="other">%s карыстальнікаў</item>
     </plurals>
+    <!-- Beside the name on the card a tapped contributor opens, how many commits they made in the period picked. %s is the number. -->
+    <plurals name="contributor_commits">
+        <item quantity="one">+%s каміт</item>
+        <item quantity="few">+%s камітоў</item>
+        <item quantity="many">+%s камітоў</item>
+        <item quantity="other">+%s камітоў</item>
+    </plurals>
 </resources>

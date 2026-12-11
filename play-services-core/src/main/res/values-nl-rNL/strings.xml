@@ -204,6 +204,8 @@ Stel een wachtwoord, PIN of patroonvergrendelscherm in."</string>
     <string name="people_more">En %s meer</string>
     <string name="people_unavailable">Lijst kon niet worden geladen</string>
     <string name="people_prior_development">Eerdere ontwikkeling</string>
+    <string name="contributor_profile">GitHub-profiel</string>
+    <string name="contributor_commits_search">Zoek hun commits op GitHub</string>
     <string name="update_include_prerelease">Ontwikkelbuilds opnemen</string>
     <string name="update_available_title">Update beschikbaar</string>
     <string name="update_available_prerelease_title">Update beschikbaar (pre-release)</string>

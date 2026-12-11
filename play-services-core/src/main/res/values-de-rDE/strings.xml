@@ -211,6 +211,8 @@ Bitte richten Sie eine Bildschirmsperre mit Passwort, PIN oder Muster ein."</str
     <string name="people_more">Und %s weitere</string>
     <string name="people_unavailable">Liste konnte nicht geladen werden</string>
     <string name="people_prior_development">Frühere Entwicklung</string>
+    <string name="contributor_profile">GitHub-Profil</string>
+    <string name="contributor_commits_search">Suche deren Commits auf GitHub</string>
     <string name="update_include_prerelease">Entwickler-Builds einschließen</string>
     <string name="update_available_title">Update verfügbar</string>
     <string name="update_available_prerelease_title">Update verfügbar (Vorabversion)</string>

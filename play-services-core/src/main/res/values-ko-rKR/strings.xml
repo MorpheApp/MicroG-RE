@@ -210,6 +210,8 @@
     <string name="people_more">그 외 %s 명 더</string>
     <string name="people_unavailable">목록을 불러올 수 없습니다</string>
     <string name="people_prior_development">이전 개발</string>
+    <string name="contributor_profile">GitHub 프로필</string>
+    <string name="contributor_commits_search">GitHub에서 해당 커밋 검색</string>
     <string name="update_include_prerelease">개발자 빌드 포함</string>
     <string name="update_available_title">업데이트 사용 가능</string>
     <string name="update_available_prerelease_title">업데이트 사용 가능 (Pre-release)</string>

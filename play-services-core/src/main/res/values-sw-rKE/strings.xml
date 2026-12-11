@@ -150,6 +150,8 @@ Tafadhali sanidi nywila, PIN, au kufunga skrini kwa mchoro."</string>
     <string name="people_more">Na %s zaidi</string>
     <string name="people_unavailable">Hakuweza kupakia orodha</string>
     <string name="people_prior_development">Uendelezaji wa awali</string>
+    <string name="contributor_profile">Wasifu wa GitHub</string>
+    <string name="contributor_commits_search">Tafuta commit zao kwenye GitHub</string>
     <string name="update_available_title">Sasisho linapatikana</string>
     <string name="update_available_prerelease_title">Sasisho linapatikana (toleo la awali)</string>
     <string name="update_now">Sasisha</string>

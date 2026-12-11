@@ -210,6 +210,8 @@
     <string name="people_more">Και άλλοι %s</string>
     <string name="people_unavailable">Δεν ήταν δυνατή η φόρτωση της λίστας</string>
     <string name="people_prior_development">Προηγούμενη ανάπτυξη</string>
+    <string name="contributor_profile">Προφίλ GitHub</string>
+    <string name="contributor_commits_search">Αναζήτηση των commits τους στο GitHub</string>
     <string name="update_include_prerelease">Συμπερίληψη εκδόσεων ανάπτυξης</string>
     <string name="update_available_title">Διαθέσιμη ενημέρωση</string>
     <string name="update_available_prerelease_title">Διαθέσιμη ενημέρωση (πρώιμη έκδοση)</string>

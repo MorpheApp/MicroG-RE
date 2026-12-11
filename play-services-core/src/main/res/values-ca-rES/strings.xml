@@ -209,6 +209,8 @@ Si us plau, configureu una contrasenya, un PIN o un patró de bloqueig de pantal
     <string name="people_more">I %s més</string>
     <string name="people_unavailable">No s\'ha pogut carregar la llista</string>
     <string name="people_prior_development">Desenvolupament previ</string>
+    <string name="contributor_profile">Perfil de GitHub</string>
+    <string name="contributor_commits_search">Cerca els seus commits a GitHub</string>
     <string name="update_include_prerelease">Inclou versions de desenvolupament</string>
     <string name="update_available_title">Actualització disponible</string>
     <string name="update_available_prerelease_title">Actualització disponible (versió preliminar)</string>

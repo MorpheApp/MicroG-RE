@@ -210,6 +210,8 @@ Skonfiguruj hasło, kod PIN lub wzór blokady ekranu."</string>
     <string name="people_more">Oraz %s więcej</string>
     <string name="people_unavailable">Nie udało się wczytać listy</string>
     <string name="people_prior_development">Poprzedni twórcy</string>
+    <string name="contributor_profile">Profil GitHub</string>
+    <string name="contributor_commits_search">Szukaj commitów tej osoby na GitHubie</string>
     <string name="update_include_prerelease">Uwzględniaj wersje deweloperskie</string>
     <string name="update_available_title">Dostępna aktualizacja</string>
     <string name="update_available_prerelease_title">Dostępna aktualizacja (przedpremierowa)</string>

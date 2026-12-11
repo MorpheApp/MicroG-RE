@@ -210,6 +210,8 @@ Nastavte si heslo, PIN alebo zámok obrazovky so vzorom."</string>
     <string name="people_more">A ešte %s ďalších</string>
     <string name="people_unavailable">Nepodarilo sa načítať zoznam</string>
     <string name="people_prior_development">Predchádzajúci vývoj</string>
+    <string name="contributor_profile">Profil na GitHub</string>
+    <string name="contributor_commits_search">Hľadať ich commitov na GitHub</string>
     <string name="update_include_prerelease">Zahrnúť vývojové verzie</string>
     <string name="update_available_title">Aktualizácia je k dispozícii</string>
     <string name="update_available_prerelease_title">Dostupná aktualizácia (predbežná verzia)</string>

@@ -210,6 +210,8 @@
     <string name="people_more"> و %s أخرى</string>
     <string name="people_unavailable">تعذر تحميل القائمة</string>
     <string name="people_prior_development">التطوير السابق</string>
+    <string name="contributor_profile">الملف الشخصي على GitHub</string>
+    <string name="contributor_commits_search">البحث عن اعتماداتهم على GitHub</string>
     <string name="update_include_prerelease">تضمين إصدارات التطوير</string>
     <string name="update_available_title">تحديث متاح</string>
     <string name="update_available_prerelease_title">تحديث متاح (إصدار ما قبل الإطلاق)</string>

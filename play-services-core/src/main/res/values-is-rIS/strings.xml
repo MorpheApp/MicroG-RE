@@ -210,6 +210,8 @@ Vinsamlegast stilltu lykilorð, PIN eða mynsturlás á skjánum."</string>
     <string name="people_more">Og %s fleiri</string>
     <string name="people_unavailable">Gat ekki hlaðið listanum</string>
     <string name="people_prior_development">Fyrri þróun</string>
+    <string name="contributor_profile">GitHub-prófíll</string>
+    <string name="contributor_commits_search">Leita að commitum þeirra á GitHub</string>
     <string name="update_include_prerelease">Taka með þróunarútgáfur</string>
     <string name="update_available_title">Uppfærsla til staðar</string>
     <string name="update_available_prerelease_title">Uppfærsla til staðar (forútgáfa)</string>

@@ -46,4 +46,10 @@
         <item quantity="two">%s משתמשים</item>
         <item quantity="other">%s משתמשים</item>
     </plurals>
+    <!-- Beside the name on the card a tapped contributor opens, how many commits they made in the period picked. %s is the number. -->
+    <plurals name="contributor_commits">
+        <item quantity="one">+%s קומיט</item>
+        <item quantity="two">+%s קומיטים</item>
+        <item quantity="other">+%s קומיטים</item>
+    </plurals>
 </resources>

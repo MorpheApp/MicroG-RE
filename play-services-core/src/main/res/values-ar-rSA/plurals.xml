@@ -64,4 +64,13 @@
         <item quantity="many">%s مستخدمًا</item>
         <item quantity="other">%s مستخدمًا</item>
     </plurals>
+    <!-- Beside the name on the card a tapped contributor opens, how many commits they made in the period picked. %s is the number. -->
+    <plurals name="contributor_commits">
+        <item quantity="zero">+%s اعتماد</item>
+        <item quantity="one">+%s اعتماد</item>
+        <item quantity="two">+%s اعتماد</item>
+        <item quantity="few">+%s اعتماد</item>
+        <item quantity="many">+%s اعتماد</item>
+        <item quantity="other">+%s اعتماد</item>
+    </plurals>
 </resources>

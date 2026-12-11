@@ -149,6 +149,8 @@
     <string name="people_more">Және тағы %s</string>
     <string name="people_unavailable">Тізімді жүктеу мүмкін болмады</string>
     <string name="people_prior_development">Алдыңғы әзірлеу</string>
+    <string name="contributor_profile">GitHub профилі</string>
+    <string name="contributor_commits_search">GitHub-та олардың коммиттерін іздеу</string>
     <string name="update_include_prerelease">Әзірлеуші нұсқаларын қосу</string>
     <string name="update_available_title">Жаңарту қолжетімді</string>
     <string name="update_available_prerelease_title">Жаңарту қолжетімді (алдын ала шығарылым)</string>

@@ -210,6 +210,8 @@ Imposta una password, un PIN o un blocco schermo con schema."</string>
     <string name="people_more">E altri %s</string>
     <string name="people_unavailable">Impossibile caricare l\'elenco</string>
     <string name="people_prior_development">Sviluppo precedente</string>
+    <string name="contributor_profile">Profilo GitHub</string>
+    <string name="contributor_commits_search">Cerca i loro commit su GitHub</string>
     <string name="update_include_prerelease">Includi le versioni di sviluppo</string>
     <string name="update_available_title">Aggiornamento disponibile</string>
     <string name="update_available_prerelease_title">Aggiornamento disponibile (pre-release)</string>

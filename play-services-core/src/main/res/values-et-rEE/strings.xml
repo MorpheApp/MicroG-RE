@@ -210,6 +210,8 @@ Seadista parooliga, PIN-koodiga või mustriga ekraanilukk."</string>
     <string name="people_more">Ja veel %s</string>
     <string name="people_unavailable">Loendit ei õnnestunud laadida</string>
     <string name="people_prior_development">Varasem arendus</string>
+    <string name="contributor_profile">GitHubi profiil</string>
+    <string name="contributor_commits_search">Otsi nende muudatused GitHubist</string>
     <string name="update_include_prerelease">Kaasa arendusversioonid</string>
     <string name="update_available_title">Uuendus on saadaval</string>
     <string name="update_available_prerelease_title">Uuendus on saadaval (eelversioon)</string>

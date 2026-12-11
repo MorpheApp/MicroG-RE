@@ -210,6 +210,8 @@
     <string name="people_more">І яшчэ %s</string>
     <string name="people_unavailable">Не ўдалося загрузіць спіс</string>
     <string name="people_prior_development">Папярэдняя распрацоўка</string>
+    <string name="contributor_profile">Профіль GitHub</string>
+    <string name="contributor_commits_search">Пошук іх камітаў на GitHub</string>
     <string name="update_include_prerelease">Уключаць распрацоўчыя зборкі</string>
     <string name="update_available_title">Даступна абнаўленне</string>
     <string name="update_available_prerelease_title">Даступна абнаўленне (прадыпускная версія)</string>

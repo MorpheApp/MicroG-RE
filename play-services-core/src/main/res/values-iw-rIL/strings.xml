@@ -210,6 +210,8 @@
     <string name="people_more">ועוד %s נוספים</string>
     <string name="people_unavailable">לא ניתן היה לטעון את הרשימה</string>
     <string name="people_prior_development">פיתוח קודם</string>
+    <string name="contributor_profile">פרופיל GitHub</string>
+    <string name="contributor_commits_search">חפש את ה-commits שלהם ב-GitHub</string>
     <string name="update_include_prerelease">כלול גרסאות פיתוח</string>
     <string name="update_available_title">עדכון זמין</string>
     <string name="update_available_prerelease_title">עדכון זמין (פרה-הפצה)</string>

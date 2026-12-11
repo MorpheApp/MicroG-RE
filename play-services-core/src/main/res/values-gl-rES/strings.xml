@@ -210,6 +210,8 @@ Configura un contrasinal, un PIN ou un patrón de bloqueo de pantalla."</string>
     <string name="people_more">E %s máis</string>
     <string name="people_unavailable">Non foi posible cargar a lista</string>
     <string name="people_prior_development">Desenvolvemento previo</string>
+    <string name="contributor_profile">Perfil de GitHub</string>
+    <string name="contributor_commits_search">Buscar os seus commits en GitHub</string>
     <string name="update_include_prerelease">Incluir compilacións de desenvolvemento</string>
     <string name="update_available_title">Actualización dispoñible</string>
     <string name="update_available_prerelease_title">Actualización dispoñible (versión previa)</string>
