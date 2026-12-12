@@ -1,37 +1,37 @@
 {
-  "created_at": "2026-12-11T08:51:05",
-  "description": "## What's Changed\n* fix(updater): Keep the update dialog buttons from being squeezed on short screens by @ILoveOpenSourceApplications in https://github.com/MorpheApp/MicroG-RE/pull/410\n* fix(gcm): Unregister apps that ask for it themselves by @ILoveOpenSourceApplications in https://github.com/MorpheApp/MicroG-RE/pull/406\n* feat(ui): Add inline contributor contribution card and translated summaries by @ILoveOpenSourceApplications in https://github.com/MorpheApp/MicroG-RE/pull/412\n* fix(ui): Fix contributor list crash and update dialog layout by @LisoUseInAIKyrios in https://github.com/MorpheApp/MicroG-RE/pull/414\n\n\n**Full Changelog**: https://github.com/MorpheApp/MicroG-RE/compare/7.6.0...7.6.1\n",
-  "download_url": "https://github.com/MorpheApp/MicroG-RE/releases/download/7.6.1/microg-7.6.1.apk",
-  "version": "7.6.1",
+  "created_at": "2026-12-12T07:11:04",
+  "description": "## What's Changed\n* fix(updater): Keep the daily update check alarm from being postponed by @LisoUseInAIKyrios in https://github.com/MorpheApp/MicroG-RE/pull/415\n* fix(maps): Apply the map renderer setting in apps that show a map by @ILoveOpenSourceApplications in https://github.com/MorpheApp/MicroG-RE/pull/405\n\n\n**Full Changelog**: https://github.com/MorpheApp/MicroG-RE/compare/7.6.1...7.6.2-dev.1\n",
+  "download_url": "https://github.com/MorpheApp/MicroG-RE/releases/download/7.6.2-dev.1/microg-7.6.2-dev.1.apk",
+  "version": "7.6.2-dev.1",
   "assets": [
     {
-      "name": "microg-7.6.1-icon-arm64-v8a.apk",
-      "download_url": "https://github.com/MorpheApp/MicroG-RE/releases/download/7.6.1/microg-7.6.1-icon-arm64-v8a.apk",
+      "name": "microg-7.6.2-dev.1-icon-arm64-v8a.apk",
+      "download_url": "https://github.com/MorpheApp/MicroG-RE/releases/download/7.6.2-dev.1/microg-7.6.2-dev.1-icon-arm64-v8a.apk",
       "size": 46258163
     },
     {
-      "name": "microg-7.6.1-icon-armeabi-v7a.apk",
-      "download_url": "https://github.com/MorpheApp/MicroG-RE/releases/download/7.6.1/microg-7.6.1-icon-armeabi-v7a.apk",
-      "size": 44050433
+      "name": "microg-7.6.2-dev.1-icon-armeabi-v7a.apk",
+      "download_url": "https://github.com/MorpheApp/MicroG-RE/releases/download/7.6.2-dev.1/microg-7.6.2-dev.1-icon-armeabi-v7a.apk",
+      "size": 44054529
     },
     {
-      "name": "microg-7.6.1-noicon-arm64-v8a.apk",
-      "download_url": "https://github.com/MorpheApp/MicroG-RE/releases/download/7.6.1/microg-7.6.1-noicon-arm64-v8a.apk",
+      "name": "microg-7.6.2-dev.1-noicon-arm64-v8a.apk",
+      "download_url": "https://github.com/MorpheApp/MicroG-RE/releases/download/7.6.2-dev.1/microg-7.6.2-dev.1-noicon-arm64-v8a.apk",
       "size": 46258163
     },
     {
-      "name": "microg-7.6.1-noicon-armeabi-v7a.apk",
-      "download_url": "https://github.com/MorpheApp/MicroG-RE/releases/download/7.6.1/microg-7.6.1-noicon-armeabi-v7a.apk",
-      "size": 44050433
+      "name": "microg-7.6.2-dev.1-noicon-armeabi-v7a.apk",
+      "download_url": "https://github.com/MorpheApp/MicroG-RE/releases/download/7.6.2-dev.1/microg-7.6.2-dev.1-noicon-armeabi-v7a.apk",
+      "size": 44054529
     },
     {
-      "name": "microg-7.6.1-noicon.apk",
-      "download_url": "https://github.com/MorpheApp/MicroG-RE/releases/download/7.6.1/microg-7.6.1-noicon.apk",
+      "name": "microg-7.6.2-dev.1-noicon.apk",
+      "download_url": "https://github.com/MorpheApp/MicroG-RE/releases/download/7.6.2-dev.1/microg-7.6.2-dev.1-noicon.apk",
       "size": 113696359
     },
     {
-      "name": "microg-7.6.1.apk",
-      "download_url": "https://github.com/MorpheApp/MicroG-RE/releases/download/7.6.1/microg-7.6.1.apk",
+      "name": "microg-7.6.2-dev.1.apk",
+      "download_url": "https://github.com/MorpheApp/MicroG-RE/releases/download/7.6.2-dev.1/microg-7.6.2-dev.1.apk",
       "size": 113696359
     }
   ]
