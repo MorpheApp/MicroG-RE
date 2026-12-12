@@ -172,6 +172,7 @@ Ji kerema xwe şîfreyek, PINek, an qulkirineke şablonê bicihkînin."</string>
     <string name="update_download_failed">Daxistin bi ser neket. Girêdana xwe kontrol bike û careke din ceribîne.</string>
     <string name="update_signature_mismatch">App nikare bê nûkirin, îmza ne wek hev in.</string>
     <string name="update_failed_title">Nûkirin bi ser neket</string>
+    <string name="update_download_from_website">Nûkirinê ji malpera Morphe daxîne</string>
     <string name="update_permission_required_title">Destûr pêwîst e</string>
     <string name="update_permission_required_message">Ji bo sazkirina nûkirinan, ji kerema xwe rê bide MicroG ku appên nayên naskirin di setingên sîstemê de sazkirine.</string>
     <string name="update_open_settings">Nastîn</string>

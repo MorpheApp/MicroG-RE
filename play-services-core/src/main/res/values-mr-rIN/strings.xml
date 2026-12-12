@@ -199,6 +199,7 @@
     <string name="update_download_failed">डाउनलोड अयशस्वी झाले. तुमचे कनेक्शन तपासा आणि पुन्हा प्रयत्न करा.</string>
     <string name="update_signature_mismatch">ॲप अपडेट करता येत नाही, स्वाक्षऱ्या वेगळ्या आहेत.</string>
     <string name="update_failed_title">सुधारणा अयशस्वी झाली</string>
+    <string name="update_download_from_website">Morphe वेबसाइटवरून अपडेट डाउनलोड करा</string>
     <string name="update_permission_required_title">परवानगी आवश्यक आहे</string>
     <string name="update_permission_required_message">अपडेट स्थापित करण्यासाठी, कृपया सिस्टम सेटिंग्जमध्ये MicroG ला अज्ञात ॲप्स स्थापित करण्याची परवानगी द्या.</string>
     <string name="update_open_settings">सेटिंग्ज</string>

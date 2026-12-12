@@ -232,6 +232,7 @@ Skonfiguruj hasło, kod PIN lub wzór blokady ekranu."</string>
     <string name="update_download_failed">Pobieranie nie powiodło się. Sprawdź połączenie i spróbuj ponownie.</string>
     <string name="update_signature_mismatch">Nie można zaktualizować aplikacji, ponieważ podpisy są różne.</string>
     <string name="update_failed_title">Błąd aktualizacji</string>
+    <string name="update_download_from_website">Pobierz aktualizację ze strony internetowej Morphe</string>
     <string name="update_permission_required_title">Wymagane uprawnienie</string>
     <string name="update_permission_required_message">Aby instalować aktualizacje, zezwól aplikacji MicroG na instalowanie nieznanych aplikacji w ustawieniach systemu.</string>
     <string name="update_open_settings">Ustawienia</string>

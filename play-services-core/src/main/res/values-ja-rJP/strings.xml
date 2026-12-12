@@ -232,6 +232,7 @@
     <string name="update_download_failed">ダウンロードに失敗しました。接続を確認して、もう一度お試しください。</string>
     <string name="update_signature_mismatch">アプリを更新できません。署名が異なります。</string>
     <string name="update_failed_title">更新に失敗しました</string>
+    <string name="update_download_from_website">Morpheのウェブサイトからアップデートをダウンロード</string>
     <string name="update_permission_required_title">権限が必要です</string>
     <string name="update_permission_required_message">更新をインストールするには、システム設定で MicroG に「不明なアプリのインストール」権限を許可してください。</string>
     <string name="update_open_settings">設定</string>

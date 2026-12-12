@@ -232,6 +232,7 @@ Vennligst sett opp et passord, en PIN-kode eller et mønsterlås."</string>
     <string name="update_download_failed">Nedlastingen mislyktes. Sjekk tilkoblingen og prøv igjen.</string>
     <string name="update_signature_mismatch">Appen kan ikke oppdateres, signaturene er forskjellige.</string>
     <string name="update_failed_title">Oppdateringen mislyktes</string>
+    <string name="update_download_from_website">Last ned oppdatering fra Morphe-nettstedet</string>
     <string name="update_permission_required_title">Tillatelse kreves</string>
     <string name="update_permission_required_message">For å installere oppdateringer, vennligst gi MicroG tillatelse til å installere ukjente apper i systeminnstillingene.</string>
     <string name="update_open_settings">Innstillinger</string>

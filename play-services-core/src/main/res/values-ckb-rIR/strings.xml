@@ -231,6 +231,7 @@
     <string name="update_download_failed">داگرتنەکە شکستی هەتا. پەیوەندییەکەت بپشکنە و دووبارە هەوڵ بدەوە.</string>
     <string name="update_signature_mismatch">ئەپەکە ناتوانرێت نوێ بکرێتەوە، واژۆکان جیاوازن.</string>
     <string name="update_failed_title">نوێکردنەوە شکستس هێنا</string>
+    <string name="update_download_from_website">داگرۆیدانی نوێکاری لە وێب سایتی Morphe</string>
     <string name="update_permission_required_title">مۆڵەت پێویستە</string>
     <string name="update_permission_required_message">بۆ دامەزراندنی نوێکارییەکان، تکایە ڕێگە بدە بە MicroG بۆ دامەزراندنی ئەپڵیکەیشنە نەناسراوەکان لە ڕێکخستنەکانی سیستەمدا.</string>
     <string name="update_open_settings">ڕێکخستنەکان</string>

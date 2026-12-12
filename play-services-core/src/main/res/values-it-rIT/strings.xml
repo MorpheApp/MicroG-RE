@@ -232,6 +232,7 @@ Imposta una password, un PIN o un blocco schermo con schema."</string>
     <string name="update_download_failed">Download non riuscito. Controlla la connessione e riprova.</string>
     <string name="update_signature_mismatch">Impossibile aggiornare l\'app, le firme sono diverse.</string>
     <string name="update_failed_title">Aggiornamento non riuscito</string>
+    <string name="update_download_from_website">Scarica l\'aggiornamento dal sito web di Morphe</string>
     <string name="update_permission_required_title">Permesso richiesto</string>
     <string name="update_permission_required_message">Per installare gli aggiornamenti, consenti a MicroG di installare app sconosciute nelle impostazioni di sistema.</string>
     <string name="update_open_settings">Impostazioni</string>

@@ -232,6 +232,7 @@ Nastavte si heslo, PIN alebo zámok obrazovky so vzorom."</string>
     <string name="update_download_failed">Sťahovanie zlyhalo. Skontrolujte pripojenie a skúste to znova.</string>
     <string name="update_signature_mismatch">Aplikáciu nie je možné aktualizovať, podpisy sa líšia.</string>
     <string name="update_failed_title">Aktualizácia zlyhala</string>
+    <string name="update_download_from_website">Stiahnuť aktualizáciu z webovej stránky Morphe</string>
     <string name="update_permission_required_title">Vyžaduje sa povolenie</string>
     <string name="update_permission_required_message">Ak chcete nainštalovať aktualizácie, povoľte MicroG inštalovať neznáme aplikácie v systémových nastaveniach.</string>
     <string name="update_open_settings">Nastavenia</string>

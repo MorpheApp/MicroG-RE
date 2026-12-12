@@ -232,6 +232,7 @@
     <string name="update_download_failed">Η λήψη απέτυχε. Ελέγξτε τη σύνδεσή σας και δοκιμάσττε ξανά.</string>
     <string name="update_signature_mismatch">Η εφαρμογή δεν μπορεί να ενημερωθεί, οι υπογραφές είνα διαφορετικές.</string>
     <string name="update_failed_title">Η ενημέρωση απέτυχε</string>
+    <string name="update_download_from_website">Λήψη ενημέρωσης από τον ιστότοπο της Morphe</string>
     <string name="update_permission_required_title">Απαιτείται άδεια</string>
     <string name="update_permission_required_message">Για να εγκαταστήσετε ενημερώσεις, παρακαλώ επιτρέψτε στο MicroG να εγκαθιστά άγνωστες εφαρμογές στις ρυθμίσεις συστήματоς.</string>
     <string name="update_open_settings">Ρυθμίσεις</string>

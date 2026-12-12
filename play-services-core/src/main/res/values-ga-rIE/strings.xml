@@ -234,6 +234,7 @@ Socraigh pasfhocal, PIN, nó patrún glas scáileáin le do thoil."</string>
     <string name="update_download_failed">Theip ar an íoslódáil. Seiceáil do nasc agus déan iarracht eile.</string>
     <string name="update_signature_mismatch">Ní féidir an aip a nuashonrú, tá sínithe difriúil.</string>
     <string name="update_failed_title">Theip ar an nuashonrú</string>
+    <string name="update_download_from_website">Íoslódáil nuashonrú ó shuíomh gréasáin Morphe</string>
     <string name="update_permission_required_title">Cead ag teastáil</string>
     <string name="update_permission_required_message">Chun nuashonruithe a shuiteáil, lig do MicroG aipeanna anaithnide a shuiteáil i socruithe an chórais.</string>
     <string name="update_open_settings">Settings</string>

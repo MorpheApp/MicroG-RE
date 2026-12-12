@@ -232,6 +232,7 @@
     <string name="update_download_failed">ดาวน์โหลดไม่สำเร็จ ตรวจสอบการเชื่อมต่อของคุณแล้วลองอีกครั้ง</string>
     <string name="update_signature_mismatch">ไม่สามารถอัปเดตแอปได้ เนื่องจากลายเซ็นไม่ตรงกัน</string>
     <string name="update_failed_title">การอัปเดตล้มเหลว</string>
+    <string name="update_download_from_website">ดาวน์โหลดการอัปเดตจากเว็บไซต์ Morphe</string>
     <string name="update_permission_required_title">ต้องได้รับสิทธิ์</string>
     <string name="update_permission_required_message">หากต้องการติดตั้งอัปเดต กรุณาอนุญาตให้ MicroG ติดตั้งแอปที่ไม่รู้จักในการตั้งค่าระบบ</string>
     <string name="update_open_settings">การตั้งค่า</string>

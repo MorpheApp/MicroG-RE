@@ -232,6 +232,7 @@
     <string name="update_download_failed">ডাউনলোড ব্যর্থ হয়েছে। আপনার সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।</string>
     <string name="update_signature_mismatch">অ্যাপ আপডেট করা যাবে না, স্বাক্ষর আলাদা।</string>
     <string name="update_failed_title">আপডেট ব্যর্থ হয়েছে</string>
+    <string name="update_download_from_website">Morphe ওয়েবসাইট থেকে আপডেট ডাউনলোড করুন</string>
     <string name="update_permission_required_title">অনুমতি প্রয়োজন</string>
     <string name="update_permission_required_message">আপডেট ইনস্টল করতে, সিস্টেম সেটিংসে MicroG কে অজানা অ্যাপ ইনস্টল করার অনুমতি দিন।</string>
     <string name="update_open_settings">সেটিংস</string>

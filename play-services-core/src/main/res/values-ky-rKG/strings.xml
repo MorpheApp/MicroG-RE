@@ -172,6 +172,7 @@
     <string name="update_download_failed">Жүктөө катасы. Байланышты текшерип, кайра аракет кылыңыз.</string>
     <string name="update_signature_mismatch">Тиркемени жаңырто올бойт, кол тамгалар беткей келет.</string>
     <string name="update_failed_title">Жаңыртуу катасы</string>
+    <string name="update_download_from_website">Жаңыртууну Morphe веб-сайтынан жүктөп алыңыз</string>
     <string name="update_permission_required_title">Уруксат талап кылынат</string>
     <string name="update_permission_required_message">Жаңыртууларды орнотуу үчүн, системалык жөндөөлөрдөн MicroG колдонмосуна белгисиз тиркемелерди орнотууга уруксат бериңиз.</string>
     <string name="update_open_settings">Оңдоолор </string>

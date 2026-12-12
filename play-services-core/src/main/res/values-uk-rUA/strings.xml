@@ -232,6 +232,7 @@
     <string name="update_download_failed">Помилка завантаження. Перевірте з\'єднання та спробуйте ще раз.</string>
     <string name="update_signature_mismatch">Неможливо оновити застосунок, оскільки підписи відрізняються.</string>
     <string name="update_failed_title">Помилка оновлення</string>
+    <string name="update_download_from_website">Завантажити оновлення з вебсайту Morphe</string>
     <string name="update_permission_required_title">Потрібен дозвіл</string>
     <string name="update_permission_required_message">Щоб встановлювати оновлення, дозвольте MicroG встановлювати невідомі застосунки в налаштуваннях системи.</string>
     <string name="update_open_settings">Налаштування</string>

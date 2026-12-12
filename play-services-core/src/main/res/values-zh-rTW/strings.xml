@@ -232,6 +232,7 @@
     <string name="update_download_failed">下載失敗。請檢查連線後再試一次。</string>
     <string name="update_signature_mismatch">無法更新應用程式，簽章不同。</string>
     <string name="update_failed_title">更新失敗</string>
+    <string name="update_download_from_website">從 Morphe 網站下載更新</string>
     <string name="update_permission_required_title">需要權限</string>
     <string name="update_permission_required_message">若要安裝更新，請在系統設定中允許 MicroG 安裝未知應用程式。</string>
     <string name="update_open_settings">設定</string>

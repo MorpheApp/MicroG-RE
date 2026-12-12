@@ -232,6 +232,7 @@ Vinsamlegast stilltu lykilorð, PIN eða mynsturlás á skjánum."</string>
     <string name="update_download_failed">Niðurhal mistókst. Athugaðu tenginguna og reyndu aftur.</string>
     <string name="update_signature_mismatch">Ekki er hægt að uppfæra forritið, undirskriftir eru mismunandi.</string>
     <string name="update_failed_title">Uppfærsla mistókst</string>
+    <string name="update_download_from_website">Sækja uppfærslu af vefsíðu Morphe</string>
     <string name="update_permission_required_title">Heimild krafist</string>
     <string name="update_permission_required_message">Til að setja upp uppfærslur, leyfðu MicroG að setja upp óþekkt forrit í kerfisstillingum.</string>
     <string name="update_open_settings">Stillingar</string>

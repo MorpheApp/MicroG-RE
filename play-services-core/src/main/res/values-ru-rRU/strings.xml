@@ -232,6 +232,7 @@
     <string name="update_download_failed">Ошибка загрузки. Проверьте подключение и попробуйте снова.</string>
     <string name="update_signature_mismatch">Приложение не может быть обновлено, так как подписи отличаются.</string>
     <string name="update_failed_title">Обновление не удалось</string>
+    <string name="update_download_from_website">Загрузить обновление с сайта Morphe</string>
     <string name="update_permission_required_title">Требуется разрешение</string>
     <string name="update_permission_required_message">Для установки обновлений разрешите MicroG установку неизвестных приложений в системных настройках.</string>
     <string name="update_open_settings">Настройки</string>

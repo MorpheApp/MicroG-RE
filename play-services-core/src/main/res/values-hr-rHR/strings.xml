@@ -232,6 +232,7 @@ Registraciju svojeg uređaja na Googleu možete onemogućiti nakon što je posta
     <string name="update_download_failed">Preuzimanje nije uspjelo. Provjerite vezu i pokušajte ponovno.</string>
     <string name="update_signature_mismatch">Aplikaciju nije moguće ažurirati, potpisi se razlikuju.</string>
     <string name="update_failed_title">Ažuriranje nije uspjelo</string>
+    <string name="update_download_from_website">Preuzmite ažuriranje s Morphe web stranice</string>
     <string name="update_permission_required_title">Potrebna dozvola</string>
     <string name="update_permission_required_message">Da biste instalirali ažuriranja, omogućite MicroG-u instalaciju nepoznatih aplikacija u postavkama sustava.</string>
     <string name="update_open_settings">Postavke</string>

@@ -231,6 +231,7 @@ Kontuaren konfigurazioa amaitu ondoren, Google-en gailu-erregistroa desaktibaezu
     <string name="update_download_failed">Deskarga huts egin du. Egite konexioa eta saiatu berriro.</string>
     <string name="update_signature_mismatch">Aplikazioa ezin da eguneratu, sinatureak desberdinak dira.</string>
     <string name="update_failed_title">Eguneratzea huts egin du</string>
+    <string name="update_download_from_website">Deskargatu eguneratzea Morphe webguneatik</string>
     <string name="update_permission_required_title">Baimena beharrezkoa da</string>
     <string name="update_permission_required_message">Eguneratzeak instalatzeko, MicroG-ri aplikazio ezezagunak instalatzeko baimena eman diezion sistema-konfigurazioan.</string>
     <string name="update_open_settings">Konfigurazioa</string>

@@ -232,6 +232,7 @@ Nastavte prosím heslo, PIN nebo obrazce na zámku."</string>
     <string name="update_download_failed">Stahování selhalo. Zkontrolujte připojení a zkuste to znovu.</string>
     <string name="update_signature_mismatch">Aplikaci nelze aktualizovat, podpisy se liší.</string>
     <string name="update_failed_title">Aktualizace selhala</string>
+    <string name="update_download_from_website">Stáhnout aktualizaci z webových stránek Morphe</string>
     <string name="update_permission_required_title">Je vyžadováno oprávnění</string>
     <string name="update_permission_required_message">Chcete-li instalovat aktualizace, povolte v systémových nastaveních aplikaci MicroG instalaci neznámých aplikací.</string>
     <string name="update_open_settings">Nastavení</string>

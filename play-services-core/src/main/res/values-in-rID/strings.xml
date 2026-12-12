@@ -232,6 +232,7 @@ Silakan atur kata sandi, PIN, atau pola kunci layar."</string>
     <string name="update_download_failed">Unduhan gagal. Periksa koneksi Anda dan coba lagi.</string>
     <string name="update_signature_mismatch">Aplikasi tidak dapat diperbarui karena tanda tangannya berbeda.</string>
     <string name="update_failed_title">Pembaruan gagal</string>
+    <string name="update_download_from_website">Unduh pembaruan dari situs web Morphe</string>
     <string name="update_permission_required_title">Izin diperlukan</string>
     <string name="update_permission_required_message">Untuk memasang pembaruan, harap izinkan MicroG memasang aplikasi tidak dikenal di setelan sistem.</string>
     <string name="update_open_settings">Setelan</string>

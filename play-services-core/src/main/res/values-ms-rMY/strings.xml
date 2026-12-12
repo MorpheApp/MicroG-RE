@@ -206,6 +206,7 @@ Sila tetapkan kata laluan, PIN, atau kunci corak skrin."</string>
     <string name="update_download_failed">Muat turun gagal. Periksa sambungan anda dan cuba lagi.</string>
     <string name="update_signature_mismatch">Aplikasi tidak boleh dikemas kini, tandatangan adalah berbeza.</string>
     <string name="update_failed_title">Kemas kini gagal</string>
+    <string name="update_download_from_website">Muat turun kemas kini daripada laman web Morphe</string>
     <string name="update_permission_required_title">Kebenaran diperlukan</string>
     <string name="update_permission_required_message">Untuk memasang kemas kini, sila benarkan MicroG memasang aplikasi tidak dikenali dalam tetapan sistem.</string>
     <string name="update_open_settings">Tetapan</string>

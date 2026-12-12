@@ -183,6 +183,7 @@ Lūdzu, iestatiet paroles, PIN koda vai raksta bloķēšanu ekrānam."</string>
     <string name="update_download_failed">Lejupielāde neizdevās. Pārbaudiet savu savienojumu un mēģiniet vēlreiz.</string>
     <string name="update_signature_mismatch">Lietotni nevar atjaunināt, jo paraksturi neatsakai.</string>
     <string name="update_failed_title">Atjauninājums neveiksmīgs</string>
+    <string name="update_download_from_website">Lejupielādēt atjauninājumu no Morphe tīmekļa vietnes</string>
     <string name="update_permission_required_title">Nepieciešama atļauja</string>
     <string name="update_permission_required_message">Lai instalētu atjauninājumus, lūdzu, sistēmas iestatījumos atļaujiet MicroG instalēt nezināmas lietotnes.</string>
     <string name="update_open_settings">Iestatījumi</string>

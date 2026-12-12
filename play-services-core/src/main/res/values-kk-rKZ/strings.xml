@@ -171,6 +171,7 @@
     <string name="update_download_failed">Жүктеу сәтсіз аяқталды. Байланысты тексеріп, қайта көріңіз.</string>
     <string name="update_signature_mismatch">Қолданбаны жаңарту мүмкін емес, қолтаңбалар әртүрлі.</string>
     <string name="update_failed_title">Жаңарту сәтсіз аяқталды</string>
+    <string name="update_download_from_website">Жаңартуды Morphe веб-сайтынан жүктеп алу</string>
     <string name="update_permission_required_title">Рұқсат қажет</string>
     <string name="update_permission_required_message">Жаңартуларды орнату үшін, жүйе параметрлерінде MicroG-ге белгісіз қолданбаларды орнатуға рұқсат беріңіз.</string>
     <string name="update_open_settings">Параметрлер</string>

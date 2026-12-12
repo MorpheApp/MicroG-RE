@@ -232,6 +232,7 @@ Mangyaring mag-set up ng password, PIN, o pattern lock screen."</string>
     <string name="update_download_failed">Nabigo ang pag-download. Suriin ang iyong koneksyon at subukang muli.</string>
     <string name="update_signature_mismatch">Hindi ma-update ang app, magkaiba ang mga signature.</string>
     <string name="update_failed_title">Nabigo ang pag-update</string>
+    <string name="update_download_from_website">I-download ang update mula sa website ng Morphe</string>
     <string name="update_permission_required_title">Kinakailangan ang pahintulot</string>
     <string name="update_permission_required_message">Upang mag-install ng mga update, pakiusap payagan ang MicroG na mag-install ng mga hindi kilalang app sa mga setting ng system.</string>
     <string name="update_open_settings">Mga pagpipilian</string>

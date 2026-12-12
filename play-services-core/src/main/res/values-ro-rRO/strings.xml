@@ -232,6 +232,7 @@ Vă rugăm să configurați o parolă, un PIN sau un model de blocare."</string>
     <string name="update_download_failed">Descărcarea a eșuat. Verifică conexiunea și încearcă din nou.</string>
     <string name="update_signature_mismatch">Aplicația nu poate fi actualizată, semnăturile sunt diferite.</string>
     <string name="update_failed_title">Actualizarea a eșuat</string>
+    <string name="update_download_from_website">Descărcați actualizarea de pe site-ul Morphe</string>
     <string name="update_permission_required_title">Permisiune necesară</string>
     <string name="update_permission_required_message">Pentru a instala actualizări, te rugăm să permiți MicroG să instaleze aplicații din surse necunoscute în setările de sistem.</string>
     <string name="update_open_settings">Setări</string>

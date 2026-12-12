@@ -232,6 +232,7 @@ Lütfen bir parola, PIN veya desen ekran kilidi ayarlayın."</string>
     <string name="update_download_failed">İndirme başarısız oldu. Bağlantınızı kontrol edip tekrar deneyin.</string>
     <string name="update_signature_mismatch">Uygulama güncellenemiyor, imzalar farklı.</string>
     <string name="update_failed_title">Güncelleme başarısız</string>
+    <string name="update_download_from_website">Güncellemeyi Morphe web sitesinden indir</string>
     <string name="update_permission_required_title">İzin gerekli</string>
     <string name="update_permission_required_message">Güncellemeleri yüklemek için lütfen sistem ayarlarından MicroG\'nin bilinmeyen uygulamalar yüklemesine izin verin.</string>
     <string name="update_open_settings">Ayarlar</string>

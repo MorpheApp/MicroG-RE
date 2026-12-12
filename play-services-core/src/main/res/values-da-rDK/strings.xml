@@ -232,6 +232,7 @@ Indstil venligst en adgangskode, pinkode eller mønsterlås."</string>
     <string name="update_download_failed">Hentningen mislykkedes. Tjek din forbindelse, og prøv igen.</string>
     <string name="update_signature_mismatch">Appen kan ikke opdateres, signaturerne er forskellige.</string>
     <string name="update_failed_title">Opdateringen mislykkedes</string>
+    <string name="update_download_from_website">Download opdatering fra Morphes hjemmeside</string>
     <string name="update_permission_required_title">Tilladelse kræves</string>
     <string name="update_permission_required_message">For at installere opdateringer skal du give MicroG tilladelse til at installere ukendte apps i systemindstillingerne.</string>
     <string name="update_open_settings">Indstillinger</string>
