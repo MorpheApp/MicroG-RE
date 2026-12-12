@@ -172,6 +172,7 @@
     <string name="update_download_failed">ການດາວໂຫຼດລົ້ມເຫຼວ. ກະລຸນາກວດສອບການເຊື່ອມຕໍ່ຂອງທ່ານ ແລະ ລອງໃໝ່ອີກຄັ້ງ.</string>
     <string name="update_signature_mismatch">ບໍ່ສາມາດອັບເດດແອັບໄດ້, ເນື່ອງຈາກລາຍເຊັນບໍ່ຄືກັນ.</string>
     <string name="update_failed_title">ການອັບເດດລົ້ມເຫຼວ</string>
+    <string name="update_download_from_website">ດາວໂຫຼດການອັບເດດຈາກເວັບໄຊ Morphe</string>
     <string name="update_permission_required_title">ຕ້ອງມີການອະນຸຍາດ</string>
     <string name="update_permission_required_message">ເພື່ອຕິດຕັ້ງການອັບເດດ, ກະລຸນາອະນຸຍາດໃຫ້ MicroG ຕິດຕັ້ງແອັບທີ່ບໍ່ຮູ້ຈັກໃນການຕັ້ງຄ່າລະບົບ.</string>
     <string name="update_open_settings">ການຕັ້ງຄ່າ</string>

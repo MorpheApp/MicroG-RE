@@ -153,6 +153,7 @@ Iltimos, parol, PIN-kod yoki grafik qulfni sozlang."</string>
     <string name="update_download_speed">%s/s</string>
     <string name="update_download_speed_eta">%1$s/s · %2$s</string>
     <string name="update_failed_title">Yangilanishda xatolik</string>
+    <string name="update_download_from_website">Yangilanishni Morphe veb-saytidan yuklab oling</string>
     <string name="update_up_to_date_message">MicroG RE v%s eng so\'nggi versiyadir.</string>
     <string name="about_update_available">Yangilanish mavjud: %s</string>
     <string name="update_notification_permission_message">Yangi yangilanish mavjud bo\'lganda sizga xabar berish uchun MicroG RE\'ga bildirishnomalar yuborish ruxsati kerak. Yangilanish haqidagi ogohlantirishlar sizga yetib borishi uchun, iltimos, bildirishnomalarga ruxsat bering.</string>

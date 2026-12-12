@@ -234,6 +234,7 @@ Veuillez configurer un écran de verrouillage avec un mot de passe, un code PIN 
     <string name="update_download_failed">Échec du téléchargement. Vérifiez votre connexion et réessayez.</string>
     <string name="update_signature_mismatch">L\'application ne peut pas être mise à jour, les signatures sont différentes.</string>
     <string name="update_failed_title">Échec de la mise à jour</string>
+    <string name="update_download_from_website">Télécharger la mise à jour depuis le site web de Morphe</string>
     <string name="update_permission_required_title">Autorisation nécessaire</string>
     <string name="update_permission_required_message">Pour installer les mises à jour, veuillez autoriser MicroG à installer des applications inconnues dans les paramètres du système.</string>
     <string name="update_open_settings">Paramètres</string>

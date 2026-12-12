@@ -232,6 +232,7 @@
     <string name="update_download_failed">ההורדה נכשלה. בדוק את החיבור ונסה שוב.</string>
     <string name="update_signature_mismatch">לא ניתן לעדכן את האפליקציה, החתימות שונות.</string>
     <string name="update_failed_title">העדכון נכשל</string>
+    <string name="update_download_from_website">הורד עדכון מאתר Morphe</string>
     <string name="update_permission_required_title">נדרשת הרשאה</string>
     <string name="update_permission_required_message">כדי להתקין עדכונים, אנא אפשר ל-MicroG להתקין אפליקציות לא ידועות בהגדרות המערכת.</string>
     <string name="update_open_settings">הגדרות</string>

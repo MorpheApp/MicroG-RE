@@ -231,6 +231,7 @@
     <string name="update_download_failed">ማውረድ አልተሳካም። እባክዎ ግንኙነትዎን ያረጋግጡ እና እንደገና ይሞክሩ።</string>
     <string name="update_signature_mismatch">የፊርማዎች ልዩነት ስላለ መተግበሪያውን ማሻሻል አይቻልም።</string>
     <string name="update_failed_title">ማሻሻል አልተሳካም</string>
+    <string name="update_download_from_website">ዘመናትን ከ Morphe ድረ-ገጽ ያውርዱ</string>
     <string name="update_permission_required_title">ፈቃድ ያስፈልጋል</string>
     <string name="update_permission_required_message">ማሻሻያዎችን ለመጫን፣ እባክዎ MicroG የማይታወቁ መተግበሪያዎችን እንዲጫን በሲስተም ቅንብሮች ውስጥ ይፍቀዱለት።</string>
     <string name="update_open_settings">ቅንብሮች</string>

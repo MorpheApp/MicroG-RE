@@ -232,6 +232,7 @@ Configura un contrasinal, un PIN ou un patrón de bloqueo de pantalla."</string>
     <string name="update_download_failed">Erro na descarga. Comprobe a súa conexión e tente de novo.</string>
     <string name="update_signature_mismatch">A aplicación non pode actualizarse, as sinaturas son diferentes.</string>
     <string name="update_failed_title">Erro ao actualizar</string>
+    <string name="update_download_from_website">Descargar a actualización desde a web de Morphe</string>
     <string name="update_permission_required_title">Permiso necesarió</string>
     <string name="update_permission_required_message">Para instalar actualizacións, permite que MicroG instale aplicacións descoñecidas nos axustes do sistema.</string>
     <string name="update_open_settings">Axustes</string>

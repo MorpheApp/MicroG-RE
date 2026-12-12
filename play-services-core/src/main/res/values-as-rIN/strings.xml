@@ -234,6 +234,7 @@
     <string name="update_download_failed">ডাউনলোড বিফল হৈছে। আপোনাৰ সংযোগ পৰীক্ষা কৰক আৰু পুনৰ চেষ্টা কৰক।</string>
     <string name="update_signature_mismatch">এপটো আপডেট কৰিব নোৱাৰি, চহীসমূহ বেলেগ।</string>
     <string name="update_failed_title">আপডেট বিফল হৈছে</string>
+    <string name="update_download_from_website">Morphe ৱেবচাইটৰ পৰা আপডেট ডাউনলোড কৰক</string>
     <string name="update_permission_required_title">অনুমতি প্ৰয়োজনীয়</string>
     <string name="update_permission_required_message">আপডেটসমূহ সংস্থাপন কৰিবলৈ, অনুগ্ৰহ কৰি চিষ্টেম ছেটিংছত MicroG-ক অজ্ঞাত এপ সংস্থাপন কৰিবলৈ অনুমতি দিয়ক।</string>
     <string name="update_open_settings">ছেটিঙচ</string>

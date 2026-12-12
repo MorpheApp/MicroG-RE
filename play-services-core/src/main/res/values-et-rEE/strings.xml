@@ -232,6 +232,7 @@ Seadista parooliga, PIN-koodiga või mustriga ekraanilukk."</string>
     <string name="update_download_failed">Allalaadimine nurjus. Kontrolli ühendust ja proovi uuesti.</string>
     <string name="update_signature_mismatch">Rakendust ei saa värskendada, allkirjad on erinevad.</string>
     <string name="update_failed_title">Uuendamine nurjus</string>
+    <string name="update_download_from_website">Laadi uuendus alla Morphe veebilehelt</string>
     <string name="update_permission_required_title">Vajalik luba</string>
     <string name="update_permission_required_message">Uuenduste paigaldamiseks luba süsteemiseadetes microG-l tundmatuid rakendusi paigaldada.</string>
     <string name="update_open_settings">Seaded</string>

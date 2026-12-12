@@ -230,6 +230,7 @@ Voit poistaa Google-laitteen rekisteröinnin käytöstä tilin asennuksen jälke
     <string name="update_download_failed">Lataus epäonnistui. Tarkista verkkoyhteys ja yritä uudelleen.</string>
     <string name="update_signature_mismatch">Sovellusta ei voi päivittää, koska allekirjoitukset ovat erilaiset.</string>
     <string name="update_failed_title">Päivitys epäonnistui</string>
+    <string name="update_download_from_website">Lataa päivitys Morphen verkkosivustolta</string>
     <string name="update_permission_required_title">Lupa vaaditaan</string>
     <string name="update_permission_required_message">Asentaaksesi päivityksiä, salli MicroG:n asentaa tuntemattomia sovelluksia järjestelmäasetuksissa.</string>
     <string name="update_open_settings">Asetukset</string>

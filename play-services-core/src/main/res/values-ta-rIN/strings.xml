@@ -134,6 +134,7 @@
     <string name="update_download_progress">%2$s இல் %1$s</string>
     <string name="update_download_speed">%s/வி</string>
     <string name="update_download_speed_eta">%1$s/வி · %2$s</string>
+    <string name="update_download_from_website">Morphe இணையதளத்திலிருந்து புதுப்பிப்பை பதிவிறக்கவும்</string>
     <string name="update_up_to_date_message">MicroG RE v%s சமீபத்திய பதிப்பாகும்.</string>
     <string name="about_update_available">புதுப்பிப்பு கிடைக்கிறது: %s</string>
     <string name="update_notification_permission_message">புதிய மேம்படுத்தல் கிடைக்கும்போது உங்களுக்குத் தெரியப்படுத்த, MicroG RE-க்கு அறிவிப்புகளை அனுப்ப அனுமதி தேவை. மேம்படுத்தல் எச்சரிக்கைகள் உங்களை வந்தடைய அறிவிப்புகளுக்கு அனுமதி வழங்கவும்.</string>

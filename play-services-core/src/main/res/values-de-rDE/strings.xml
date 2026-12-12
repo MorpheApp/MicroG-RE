@@ -233,6 +233,7 @@ Bitte richten Sie eine Bildschirmsperre mit Passwort, PIN oder Muster ein."</str
     <string name="update_download_failed">Download fehlgeschlagen. Prüfe deine Verbindung und versuche es erneut.</string>
     <string name="update_signature_mismatch">Die App kann nicht aktualisiert werden, wei die Signaturen unterschiedlich sind.</string>
     <string name="update_failed_title">Update fehlgeschlagen</string>
+    <string name="update_download_from_website">Update von der Morphe-Website herunterladen</string>
     <string name="update_permission_required_title">Berechtigung erforderlich</string>
     <string name="update_permission_required_message">Um Updates zu installieren, erlaube MicroG bitte, in den Systemeinstellungen unbekannte Apps zu installieren.</string>
     <string name="update_open_settings">Einstellungen</string>

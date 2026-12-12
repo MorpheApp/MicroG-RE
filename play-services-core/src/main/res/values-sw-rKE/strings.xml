@@ -170,6 +170,7 @@ Tafadhali sanidi nywila, PIN, au kufunga skrini kwa mchoro."</string>
     <string name="update_download_failed">Pakua imeshindwa. Angalia muunganisho wako na ujaribu tena.</string>
     <string name="update_signature_mismatch">Programu haiwezi kusasishwa, saini ni tofauti.</string>
     <string name="update_failed_title">Sasisho limefeli</string>
+    <string name="update_download_from_website">Pakua sasisho kutoka tovuti ya Morphe</string>
     <string name="update_permission_required_title">Ruhusa inahitajika</string>
     <string name="update_permission_required_message">Ili kusakinisha sasisho, tafadhali ruhusu MicroG kusakinisha programu zisizojulikana katika mipangilio ya mfumo.</string>
     <string name="update_open_settings">Mipangilio</string>

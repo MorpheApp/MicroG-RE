@@ -232,6 +232,7 @@ Please set up a password, PIN, or pattern lock screen."</string>
     <string name="update_download_failed">Nedladdningen misslyckades. Kontrollera din anslutning och försök igen.</string>
     <string name="update_signature_mismatch">Appen kan inte uppdateras, signaturerna är olika.</string>
     <string name="update_failed_title">Uppdatering misslyckades</string>
+    <string name="update_download_from_website">Ladda ner uppdatering från Morphes webbplats</string>
     <string name="update_permission_required_title">Behörighet krävs</string>
     <string name="update_permission_required_message">För att installera uppdateringar, tillåt MicroG att installera okända appar i systeminställningarna.</string>
     <string name="update_open_settings">Inställningar</string>
