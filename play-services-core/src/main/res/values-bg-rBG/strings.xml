@@ -234,6 +234,7 @@
     <string name="update_download_failed">Изтеглянето не успя. Проверете връзката си и опитайте отново.</string>
     <string name="update_signature_mismatch">Приложението не може да бъде актуализирано, подписите са различни.</string>
     <string name="update_failed_title">Неуспешно актуализиране</string>
+    <string name="update_download_from_website">Изтеглете актуализацията от уебсайта на Morphe</string>
     <string name="update_permission_required_title">Изисква се разрешение</string>
     <string name="update_permission_required_message">За да инсталирате актуализации, моля, разрешете на MicroG да инсталира неизвестни приложения в системните настройки.</string>
     <string name="update_open_settings">Настройки</string>

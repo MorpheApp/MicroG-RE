@@ -232,6 +232,7 @@ Nastavite geslo, PIN ali vzorec za zaklepanje zaslona."</string>
     <string name="update_download_failed">Prenos ni uspel. Preverite povezavo in poskusite znova.</string>
     <string name="update_signature_mismatch">Aplikacije ni mogoče posodobiti, ker se podpisi razlikujejo.</string>
     <string name="update_failed_title">Posodobitev ni uspela</string>
+    <string name="update_download_from_website">Prenesite posodobitev s spletne strani Morphe</string>
     <string name="update_permission_required_title">Dovoljenje je potrebno</string>
     <string name="update_permission_required_message">Če želite namestiti posodobitve, v sistemskih nastavitvah dovolite programu MicroG nameščanje neznanih aplikacij.</string>
     <string name="update_open_settings">Nastavitve</string>

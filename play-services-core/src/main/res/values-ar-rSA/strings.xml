@@ -232,6 +232,7 @@
     <string name="update_download_failed">فشل التنزيل. تحقق من الاتصال بالإنترنت ثم أعد المحاولة.</string>
     <string name="update_signature_mismatch">تعذر تحديث التطبيق، التوقيعات الرقمية غير متطابقة.</string>
     <string name="update_failed_title">فشل التحديث</string>
+    <string name="update_download_from_website">تنزيل التحديث من موقع Morphe الإلكتروني</string>
     <string name="update_permission_required_title">الإذن مطلوب</string>
     <string name="update_permission_required_message">لتثبيت التحديثات، يرجى منح MicroG إذن تثبيت التطبيقات غير المعروفة من إعدادات النظام.</string>
     <string name="update_open_settings">الإعدادات</string>

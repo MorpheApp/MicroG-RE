@@ -232,6 +232,7 @@ Hesabın qurulması tamamlandıqdan sonra Google cihaz qeydiyyatını qapada bil
     <string name="update_download_failed">Yükləmə alınmadı. Bağlantınızı yoxlayın və təkrar cəhd edin.</string>
     <string name="update_signature_mismatch">Tətbiq yenilənə bilmir, imzalar fərqlidir.</string>
     <string name="update_failed_title">Yenilənmə uğursuz oldu</string>
+    <string name="update_download_from_website">Yeniləməni Morphe veb saytından yükləyin</string>
     <string name="update_permission_required_title">İcazə tələb olunur</string>
     <string name="update_permission_required_message">Yenilənmələri quraşdırmaq məqsədilə xahiş olunur, sistem tənzimləmələrində MicroG-yə naməlum tətbiqləri quraşdırmaq üçün icazə verəsiniz.</string>
     <string name="update_open_settings">Tənzimləmələr</string>

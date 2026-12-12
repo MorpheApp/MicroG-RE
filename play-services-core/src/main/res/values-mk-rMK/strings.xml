@@ -231,6 +231,7 @@
     <string name="update_download_failed">Преземањето не успеа. Проверете ја вашата конекција и обидете се повторно.</string>
     <string name="update_signature_mismatch">Апликацијата не може да се ажурира, потписите се различни.</string>
     <string name="update_failed_title">Ажурирањето не успеа</string>
+    <string name="update_download_from_website">Преземете ја ажурирањето од веб-страницата на Morphe</string>
     <string name="update_permission_required_title">Потребна е дозвола</string>
     <string name="update_permission_required_message">За да инсталирате ажурирања, ве молиме дозволете MicroG да инсталира непознати апликации во системските поставки.</string>
     <string name="update_open_settings">Поставки</string>

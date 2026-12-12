@@ -19,17 +19,19 @@ import com.google.android.gms.phenotype.Configurations
 import com.google.android.gms.phenotype.ExperimentTokens
 import com.google.android.gms.phenotype.Flag
 import com.google.android.gms.phenotype.FlagOverride
+import java.io.Closeable
 import java.io.File
 import java.security.SecureRandom
 import okio.ByteString
 import okio.ByteString.Companion.toByteString
 
+// SQLiteOpenHelper is only AutoCloseable since API 29, so declare Closeable to make use {} safe.
 internal class PhenotypeDatabase(private val storageContext: Context) : SQLiteOpenHelper(
     storageContext,
     DATABASE_NAME,
     null,
     DATABASE_VERSION
-) {
+), Closeable {
     private val sharedPublicationLock = Any()
     private val syncRegistrations = synchronized(syncRegistrationsByDatabase) {
         syncRegistrationsByDatabase.getOrPut(storageContext.getDatabasePath(DATABASE_NAME).canonicalPath) {

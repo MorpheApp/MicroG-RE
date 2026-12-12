@@ -226,6 +226,7 @@ Stel een wachtwoord, PIN of patroonvergrendelscherm in."</string>
     <string name="update_download_failed">Download mislukt. Controleer je verbinding en probeer het opnieuw.</string>
     <string name="update_signature_mismatch">App kan niet worden bijgewerkt, handtekeningen zijn anders.</string>
     <string name="update_failed_title">Update mislukt</string>
+    <string name="update_download_from_website">Download update van de Morphe-website</string>
     <string name="update_permission_required_title">Toestemming vereist</string>
     <string name="update_permission_required_message">Om updates te installeren, sta MicroG toe om onbekende apps te installeren in de systeeminstellingen.</string>
     <string name="update_open_settings">Instellingen</string>

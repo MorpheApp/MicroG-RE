@@ -171,6 +171,7 @@
     <string name="update_download_failed">Татаж авахад алдаа гарлаа. Интернетийн холболтоо шалгаад дахин оролдоно уу.</string>
     <string name="update_signature_mismatch">Аппликейшныг шинэчилж чадсангүй, гарын үсэг зөрүүтэй байна.</string>
     <string name="update_failed_title">Шинэчлэл амжилтгүй боллоо</string>
+    <string name="update_download_from_website">Шинэчлэлийг Morphe вэбсайтаас татаж авна уу</string>
     <string name="update_permission_required_title">Зөвшөөрөл шаардлагатай</string>
     <string name="update_permission_required_message">Шинэчлэлтүүдийг суулгалахын тулд систем тохиргооноос MicroG-д үл мэдэгдэх апп суулгах зөвшөөрлийг олгоно уу.</string>
     <string name="update_open_settings">Тохиргоо</string>

@@ -231,6 +231,7 @@ Si us plau, configureu una contrasenya, un PIN o un patró de bloqueig de pantal
     <string name="update_download_failed">La descàrrega ha fallat. Comprova la connexió i torna-ho a provar.</string>
     <string name="update_signature_mismatch">L\'aplicació no es pot actualitzar, les signatures són diferents.</string>
     <string name="update_failed_title">Actualització fallida</string>
+    <string name="update_download_from_website">Descarrega l\'actualització des del lloc web de Morphe</string>
     <string name="update_permission_required_title">Permís requerit</string>
     <string name="update_permission_required_message">Per instal·lar les actualitzacions, si us plau, permeteu que MicroG instal·li aplicacions desconegudes en els ajustos del sistema.</string>
     <string name="update_open_settings">Configuració</string>

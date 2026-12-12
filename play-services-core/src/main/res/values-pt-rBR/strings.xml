@@ -232,6 +232,7 @@ Configure uma senha, PIN ou padrão de bloqueio de tela."</string>
     <string name="update_download_failed">Falha no download. Verifique sua conexão e tente novamente.</string>
     <string name="update_signature_mismatch">O aplicativo não pode ser atualizado, as assinaturas são diferentes.</string>
     <string name="update_failed_title">Falha na atualização</string>
+    <string name="update_download_from_website">Baixar atualização do site do Morphe</string>
     <string name="update_permission_required_title">Permissão necessária</string>
     <string name="update_permission_required_message">Para instalar atualizações, permita que o MicroG instale aplicativos desconhecidos nas configurações do sistema.</string>
     <string name="update_open_settings">Configurações</string>

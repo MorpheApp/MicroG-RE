@@ -233,6 +233,7 @@
     <string name="update_download_failed">Ներբեռնումը ձախողվեց: Ստուգեք կապը և փորձեք նորից:</string>
     <string name="update_signature_mismatch">Հավելվածը հնարավոր չէ թարմացնել, ստորագրությունները տարբեր են:</string>
     <string name="update_failed_title">Թարմացումը ձախողվեց</string>
+    <string name="update_download_from_website">Ներբեռնեք թարմացումը Morphe կայքից</string>
     <string name="update_permission_required_title">Պահանջվում է թույլտվություն</string>
     <string name="update_permission_required_message">Թարմացումները տեղադրելու համար, խնդրում ենք համակարգային կարգավորումներում MicroG-ին թույլ տալ տեղադրել անհայտ հավելվածներ:</string>
     <string name="update_open_settings">Կարգավորումներ</string>

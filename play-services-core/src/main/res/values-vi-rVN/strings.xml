@@ -220,6 +220,7 @@ Vui lòng thiết lập mật khẩu, mã PIN hoặc khóa màn hình bằng m�
     <string name="update_download_failed">Tải xuống thất bại. Kiểm tra kết nối của bạn và thử lại.</string>
     <string name="update_signature_mismatch">Không thể cập nhật ứng dụng, do chữ ký khác nhau.</string>
     <string name="update_failed_title">Không thể cập nhật</string>
+    <string name="update_download_from_website">Tải bản cập nhật từ trang web Morphe</string>
     <string name="update_permission_required_title">Yêu cầu quyền</string>
     <string name="update_permission_required_message">Để cài đặt bản cập nhật, vui lòng cho phép MicroG cài đặt ứng dụng không xác định trong cài đặt hệ thống.</string>
     <string name="update_open_settings">Thiết lập</string>

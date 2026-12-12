@@ -232,6 +232,7 @@
     <string name="update_download_failed">Загрузка не ўдалася. Праверце злучэнне і паспрабуйце зноў.</string>
     <string name="update_signature_mismatch">Праграму немагчыма абнавіць, подпісы розныя.</string>
     <string name="update_failed_title">Абнаўленне не ўдалося</string>
+    <string name="update_download_from_website">Спампаваць абнаўленне з сайта Morphe</string>
     <string name="update_permission_required_title">Патрабуецца дазвол</string>
     <string name="update_permission_required_message">Каб усталяваць абнаўленні, дазвольце MicroG усталяваць невядомыя праграмы ў сістэмных наладках.</string>
     <string name="update_open_settings">Налады</string>

@@ -232,6 +232,7 @@ Nustatykite ekrano užraktą naudodami slaptažodį, PIN kodą arba šabloną."<
     <string name="update_download_failed">Nepavyko atsisiųsti. Patikrinkite ryšį ir bandykite dar kartą.</string>
     <string name="update_signature_mismatch">Programa negali būti atnaujinta, nes parašai skiriasi.</string>
     <string name="update_failed_title">Nepavyko atnaujinti</string>
+    <string name="update_download_from_website">Atsisiųsti atnaujinimą iš „Morphe“ svetainės</string>
     <string name="update_permission_required_title">Būtinas leidimas</string>
     <string name="update_permission_required_message">Norėdami įdiegti naujinimus, leiskite MicroG diegti nežinomas programas sistemos nustatymuose.</string>
     <string name="update_open_settings">Nustatymai</string>

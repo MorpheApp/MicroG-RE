@@ -232,6 +232,7 @@
     <string name="update_download_failed">دانلود ناموفق بود. اتصال خود را بررسی و دوباره تلاش کنید.</string>
     <string name="update_signature_mismatch">برنامه قابل به‌روزرسانی نیست؛ امضاها متفاوت‌اند.</string>
     <string name="update_failed_title">به‌روزرسانی ناموفق بود</string>
+    <string name="update_download_from_website">دانلود به‌روزرسانی از وب‌سایت Morphe</string>
     <string name="update_permission_required_title">مجوز لازم است</string>
     <string name="update_permission_required_message">برای نصب به‌روزرسانی‌ها، در تنظیمات سیستم به MicroG اجازه دهید برنامه‌های ناشناس را نصب کند.</string>
     <string name="update_open_settings">تنظیمات</string>

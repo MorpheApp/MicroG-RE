@@ -232,6 +232,7 @@ Stel asseblief 'n wagkord, PIN of patroonslot op."</string>
     <string name="update_download_failed">Aflaai misluk. Kontroleer jou verbinding en probeer weer.</string>
     <string name="update_signature_mismatch">Die toep kan nie opgedateer word nie, die handtekeninge verskil.</string>
     <string name="update_failed_title">Opdatering het misluk</string>
+    <string name="update_download_from_website">Laai opdatering vanaf Morphe-webwerf af</string>
     <string name="update_permission_required_title">Toestemming vereis</string>
     <string name="update_permission_required_message">Om opdaterings te installeer, laat asseblief toe dat MicroG onbekende toeps in stelselinstellings installeer.</string>
     <string name="update_open_settings">Instellings</string>
