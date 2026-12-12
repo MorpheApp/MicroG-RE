@@ -328,6 +328,13 @@
             android:multiprocess="false"
             android:readPermission="android.permission.SUBSCRIBED_FEEDS_READ"
             android:writePermission="android.permission.SUBSCRIBED_FEEDS_WRITE" />
+        <!-- // RE changes start -->
+        <!-- Read-only map renderer choice for the maps code, which runs in the app showing the map -->
+        <provider
+            android:name="org.microg.gms.maps.MapRendererSettingsProvider"
+            android:authorities="${applicationId}.microg.maps"
+            android:exported="true" />
+        <!-- // RE changes end -->
         <provider
             android:authorities="${basePackageName}.android.gms.fileprovider"
             android:name="org.microg.gms.settings.GmsFileProvider"

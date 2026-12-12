@@ -17,8 +17,6 @@
 package com.google.android.gms.maps.internal;
 
 import android.content.Context;
-import android.content.SharedPreferences;
-import android.preference.PreferenceManager;
 import android.os.IBinder;
 import android.os.Parcel;
 import android.os.RemoteException;
@@ -30,6 +28,8 @@ import com.google.android.gms.dynamic.IObjectWrapper;
 import com.google.android.gms.maps.GoogleMapOptions;
 import com.google.android.gms.maps.StreetViewPanoramaOptions;
 import com.google.android.gms.maps.model.internal.IBitmapDescriptorFactoryDelegate;
+
+import org.microg.gms.maps.MapRendererSettings;
 
 /**
  * Single entry point for the Maps API.
@@ -44,14 +44,12 @@ import com.google.android.gms.maps.model.internal.IBitmapDescriptorFactoryDelega
 @Keep
 public class CreatorImpl extends ICreator.Stub {
     private static final String TAG = "GmsMapCreator";
-    // "Map renderer" dropdown in MicroG's Location settings. Stored as a string in the default
-    // shared preferences; the settings ListPreference writes it directly. "stadia" and "hms" are
-    // only offered by the settings UI once the matching API key has been configured.
-    private static final String PREF_MAP_ENGINE = "pref_map_engine";
-    private static final String MAP_ENGINE_MAPBOX = "mapbox";
-    private static final String MAP_ENGINE_VTM = "vtm";
-    private static final String MAP_ENGINE_STADIA = "stadia";
-    private static final String MAP_ENGINE_HMS = "hms";
+    // "Map renderer" dropdown in MicroG's Location settings, asked from MicroG through
+    // MapRendererSettings: this code runs in the app showing the map, which cannot read MicroG's
+    // settings file. "stadia" and "hms" are only offered by the settings UI once the matching
+    // API key has been configured.
+    private static final String MAP_ENGINE_VTM = MapRendererSettings.ENGINE_VTM;
+    private static final String MAP_ENGINE_HMS = MapRendererSettings.ENGINE_HMS;
     private static final String RENDERER_MAPBOX = "org.microg.gms.maps.mapbox.MapboxCreator";
     private static final String RENDERER_VTM = "org.microg.gms.maps.vtm.VtmCreator";
     private static final String RENDERER_HMS = "org.microg.gms.maps.hms.HmsCreator";
@@ -59,14 +57,7 @@ public class CreatorImpl extends ICreator.Stub {
     private final ICreator delegate;
 
     private static String getSelectedRendererClassName() {
-        String selection = MAP_ENGINE_MAPBOX;
-        try {
-            SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(
-                    CreatorImpl.classToContext());
-            selection = prefs.getString(PREF_MAP_ENGINE, MAP_ENGINE_MAPBOX);
-        } catch (Throwable t) {
-            Log.w(TAG, "Could not read map renderer preference, defaulting to mapbox", t);
-        }
+        String selection = MapRendererSettings.get(CreatorImpl.classToContext()).engine;
         if (MAP_ENGINE_VTM.equalsIgnoreCase(selection)) {
             return RENDERER_VTM;
         }
