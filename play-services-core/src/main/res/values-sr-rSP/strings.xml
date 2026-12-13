@@ -248,6 +248,7 @@ Vaši podaci neće biti izgubljeni"</string>
     <string name="update_notification_permission_allow">Дозволите</string>
     <string name="update_notification_permission_not_now">Не сада</string>
     <string name="update_notification_permission_open_settings">Отворите подешавања</string>
+    <string name="update_notification_permission_dont_show_again">Не приказуј поново</string>
     <string name="gcm_unregister_app">Уклонити регистрацију</string>
     <string name="gcm_no_message_yet">До сада није примљено ниједна порука</string>
     <string name="gcm_last_message_at">Последња порука: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>

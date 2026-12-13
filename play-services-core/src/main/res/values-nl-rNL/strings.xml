@@ -242,6 +242,7 @@ Stel een wachtwoord, PIN of patroonvergrendelscherm in."</string>
     <string name="update_notification_permission_allow">Toestaan</string>
     <string name="update_notification_permission_not_now">Niet nu</string>
     <string name="update_notification_permission_open_settings">Instellingen openen</string>
+    <string name="update_notification_permission_dont_show_again">Niet meer tonen</string>
     <string name="gcm_unregister_app">Uitschrijven</string>
     <string name="gcm_no_message_yet">Nog geen berichten ontvangen.</string>
     <string name="gcm_last_message_at">Laatste bericht: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>

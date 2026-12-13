@@ -248,6 +248,7 @@ Configure una contraseña, un PIN o una pantalla de bloqueo de patrones."</strin
     <string name="update_notification_permission_allow">Permitir</string>
     <string name="update_notification_permission_not_now">Ahora no</string>
     <string name="update_notification_permission_open_settings">Abrir configuración</string>
+    <string name="update_notification_permission_dont_show_again">No volver a mostrar</string>
     <string name="gcm_unregister_app">Cancelar registro</string>
     <string name="gcm_no_message_yet">Aún no se han recibido mensajes</string>
     <string name="gcm_last_message_at">Último mensaje: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>

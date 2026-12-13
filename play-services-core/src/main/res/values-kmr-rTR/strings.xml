@@ -188,6 +188,7 @@ Ji kerema xwe şîfreyek, PINek, an qulkirineke şablonê bicihkînin."</string>
     <string name="update_notification_permission_allow">Rê bide</string>
     <string name="update_notification_permission_not_now">Ne niha</string>
     <string name="update_notification_permission_open_settings">Mîhengên veke</string>
+    <string name="update_notification_permission_dont_show_again">Dîsa nîşan nede</string>
     <string name="gcm_last_message_at">Nameya dawî: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>
     <string name="gcm_registered_since">Ji <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g> ve hatî tomarkirin</string>
     <string name="gcm_unregister_confirm_title"><xliff:g example="F-Droid">%1$s</xliff:g> ji tomarkirinê derxe?</string>

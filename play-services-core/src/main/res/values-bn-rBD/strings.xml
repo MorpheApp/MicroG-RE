@@ -248,6 +248,7 @@
     <string name="update_notification_permission_allow">অনুমতি দিন</string>
     <string name="update_notification_permission_not_now">এখন নয়</string>
     <string name="update_notification_permission_open_settings">সেটিংস খুলুন</string>
+    <string name="update_notification_permission_dont_show_again">আর দেখাবেন না</string>
     <string name="gcm_unregister_app">অনুগ্রহ করুন</string>
     <string name="gcm_no_message_yet">আপনার কাছে এখনো কোনো বার্তা পায়নি</string>
     <string name="gcm_last_message_at">শেষ বার্তা: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>

@@ -250,6 +250,7 @@
     <string name="update_notification_permission_allow">অনুমতি দিয়ক</string>
     <string name="update_notification_permission_not_now">এতিয়া নহয়</string>
     <string name="update_notification_permission_open_settings">ছেটিঙ পঠীয়ক</string>
+    <string name="update_notification_permission_dont_show_again">পুনৰ দেখুৱাব নালাগে</string>
     <string name="gcm_unregister_app">পঞ্জীয়ন বাতিল কৰক</string>
     <string name="gcm_no_message_yet">এতিয়ালৈকে কোনো বাৰ্তাহ লাভ কৰা নাই</string>
     <string name="gcm_last_message_at">অন্তিম বাৰ্তা: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>

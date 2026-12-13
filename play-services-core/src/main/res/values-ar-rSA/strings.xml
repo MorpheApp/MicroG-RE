@@ -248,6 +248,7 @@
     <string name="update_notification_permission_allow">السماح</string>
     <string name="update_notification_permission_not_now">ليس الآن</string>
     <string name="update_notification_permission_open_settings">فتح الإعدادات</string>
+    <string name="update_notification_permission_dont_show_again">لا تعرض مرة أخرى</string>
     <string name="gcm_unregister_app">إلغاء التسجيل</string>
     <string name="gcm_no_message_yet">لم تتلقى رسائل حتى الآن</string>
     <string name="gcm_last_message_at">آخر رسالة: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>

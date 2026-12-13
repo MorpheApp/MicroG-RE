@@ -157,6 +157,7 @@ Iltimos, parol, PIN-kod yoki grafik qulfni sozlang."</string>
     <string name="update_up_to_date_message">MicroG RE v%s eng so\'nggi versiyadir.</string>
     <string name="about_update_available">Yangilanish mavjud: %s</string>
     <string name="update_notification_permission_message">Yangi yangilanish mavjud bo\'lganda sizga xabar berish uchun MicroG RE\'ga bildirishnomalar yuborish ruxsati kerak. Yangilanish haqidagi ogohlantirishlar sizga yetib borishi uchun, iltimos, bildirishnomalarga ruxsat bering.</string>
+    <string name="update_notification_permission_dont_show_again">Yana ko\'rsatmaslik</string>
     <string name="gcm_last_message_at">Oxirgi xabar: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>
     <string name="gcm_registered_since">Ro\'yxatdan o\'tgan: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>
     <string name="gcm_unregister_confirm_title">Ro\'yxatdan o\'chirilsinmi: <xliff:g example="F-Droid">%1$s</xliff:g>?</string>

@@ -248,6 +248,7 @@ Seadista parooliga, PIN-koodiga või mustriga ekraanilukk."</string>
     <string name="update_notification_permission_allow">Luba</string>
     <string name="update_notification_permission_not_now">Mitte praegu</string>
     <string name="update_notification_permission_open_settings">Ava seaded</string>
+    <string name="update_notification_permission_dont_show_again">Ära rohkem näita</string>
     <string name="gcm_unregister_app">Tühista registreerimine</string>
     <string name="gcm_no_message_yet">Teateid pole seni vastu võetud</string>
     <string name="gcm_last_message_at">Viimane teade: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>

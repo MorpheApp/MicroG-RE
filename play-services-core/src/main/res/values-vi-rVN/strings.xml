@@ -236,6 +236,7 @@ Vui lòng thiết lập mật khẩu, mã PIN hoặc khóa màn hình bằng m�
     <string name="update_notification_permission_allow">Cho phép</string>
     <string name="update_notification_permission_not_now">Từ từ</string>
     <string name="update_notification_permission_open_settings">Mở cài đặt</string>
+    <string name="update_notification_permission_dont_show_again">Không hiện lại nữa</string>
     <string name="gcm_unregister_app">Hủy đăng ký</string>
     <string name="gcm_no_message_yet">Không có thông báo nào gần đây</string>
     <string name="gcm_last_message_at">Tin nhắn cuối: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>

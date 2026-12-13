@@ -248,6 +248,7 @@ Please set up a password, PIN, or pattern lock screen."</string>
     <string name="update_notification_permission_allow">Tillåt</string>
     <string name="update_notification_permission_not_now">Inte nu</string>
     <string name="update_notification_permission_open_settings">Öppna inställningarna</string>
+    <string name="update_notification_permission_dont_show_again">Visa inte igen</string>
     <string name="gcm_unregister_app">Avregistrera</string>
     <string name="gcm_no_message_yet">Inga meddelanden har tagits emot än</string>
     <string name="gcm_last_message_at">Last message: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>

@@ -248,6 +248,7 @@ Nustatykite ekrano užraktą naudodami slaptažodį, PIN kodą arba šabloną."<
     <string name="update_notification_permission_allow">Leisti</string>
     <string name="update_notification_permission_not_now">Ne dabar</string>
     <string name="update_notification_permission_open_settings">Atidaryti nustatymus</string>
+    <string name="update_notification_permission_dont_show_again">Rodyti daugiau nenumatyti</string>
     <string name="gcm_unregister_app">Atregistruoti</string>
     <string name="gcm_no_message_yet">Nėra gautų pranešimų</string>
     <string name="gcm_last_message_at">Paskutinė žinutė: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>

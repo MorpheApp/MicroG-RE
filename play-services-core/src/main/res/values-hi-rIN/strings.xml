@@ -250,6 +250,7 @@
     <string name="update_notification_permission_allow">अनुमति दें</string>
     <string name="update_notification_permission_not_now">अभी नहीं</string>
     <string name="update_notification_permission_open_settings">सेटिंग खोलें</string>
+    <string name="update_notification_permission_dont_show_again">दोबारा न दिखाएँ</string>
     <string name="gcm_unregister_app">रजिस्टर हटाएं</string>
     <string name="gcm_no_message_yet">अभी तक कोई संदेश प्राप्त नहीं हुआ है</string>
     <string name="gcm_last_message_at">अंतिम संदेश: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>

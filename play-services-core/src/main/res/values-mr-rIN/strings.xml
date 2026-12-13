@@ -215,6 +215,7 @@
     <string name="update_notification_permission_allow">परवानगी द्या</string>
     <string name="update_notification_permission_not_now">आता नको</string>
     <string name="update_notification_permission_open_settings">सेटिंग्ज उघडा</string>
+    <string name="update_notification_permission_dont_show_again">पुन्हा दाखवू नका</string>
     <string name="gcm_unregister_app">नोंदणी रद्द करा</string>
     <string name="gcm_no_message_yet">अजूनपर्यंत कोणताही संदेश मिळाला नाही</string>
     <string name="gcm_last_message_at">शेवटचा संदेश: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>

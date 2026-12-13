@@ -249,6 +249,7 @@ other:Buyiselwe ama-akhawunti %1$d</string>
     <string name="update_notification_permission_allow">Vumela</string>
     <string name="update_notification_permission_not_now">Hhayi manje</string>
     <string name="update_notification_permission_open_settings">Vula izilungiselelo</string>
+    <string name="update_notification_permission_dont_show_again">Ungakukhombisi futhi</string>
     <string name="gcm_unregister_app">Khansela ukubhalisa</string>
     <string name="gcm_no_message_yet">Ayikakhona imilayezo efike okwamanje</string>
     <string name="gcm_last_message_at">Umyalezo wokugcina: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>

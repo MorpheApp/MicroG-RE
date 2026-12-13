@@ -250,6 +250,7 @@ Veuillez configurer un écran de verrouillage avec un mot de passe, un code PIN 
     <string name="update_notification_permission_allow">Autoriser</string>
     <string name="update_notification_permission_not_now">Pas maintenant</string>
     <string name="update_notification_permission_open_settings">Ouvrir les paramètres</string>
+    <string name="update_notification_permission_dont_show_again">Ne plus afficher</string>
     <string name="gcm_unregister_app">Désenregistrer</string>
     <string name="gcm_no_message_yet">Aucun message reçu pour le moment</string>
     <string name="gcm_last_message_at">Dernier message : <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>

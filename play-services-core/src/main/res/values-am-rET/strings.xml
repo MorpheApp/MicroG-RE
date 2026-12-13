@@ -247,6 +247,7 @@
     <string name="update_notification_permission_allow">ፍቀድ</string>
     <string name="update_notification_permission_not_now">አሁን አይደለም</string>
     <string name="update_notification_permission_open_settings">ቅንብሮችን ክፈት</string>
+    <string name="update_notification_permission_dont_show_again">እንደገና አታሳየው</string>
     <string name="gcm_unregister_app">ከምዝገባ አውጣ</string>
     <string name="gcm_no_message_yet">እስካሁን ምንም መልዕክት አልደረሰም</string>
     <string name="gcm_last_message_at">የመጨረሻው መልእክት፡ <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>

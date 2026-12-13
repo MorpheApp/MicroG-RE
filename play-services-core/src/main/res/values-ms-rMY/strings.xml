@@ -222,6 +222,7 @@ Sila tetapkan kata laluan, PIN, atau kunci corak skrin."</string>
     <string name="update_notification_permission_allow">Benarkan</string>
     <string name="update_notification_permission_not_now">Bukan sekarang</string>
     <string name="update_notification_permission_open_settings">Buka tetapan</string>
+    <string name="update_notification_permission_dont_show_again">Jangan tunjukkan lagi</string>
     <string name="gcm_last_message_at">Mesej terakhir: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>
     <string name="gcm_registered_since">Berdaftar sejak: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>
     <string name="gcm_unregister_confirm_title">Batal daftar <xliff:g example="F-Droid">%1$s</xliff:g>?</string>

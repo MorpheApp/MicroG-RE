@@ -248,6 +248,7 @@ Vennligst sett opp et passord, en PIN-kode eller et mønsterlås."</string>
     <string name="update_notification_permission_allow">Tillat</string>
     <string name="update_notification_permission_not_now">Ikke nå</string>
     <string name="update_notification_permission_open_settings">Åpne innstillinger</string>
+    <string name="update_notification_permission_dont_show_again">Ikke vis igjen</string>
     <string name="gcm_unregister_app">Avregistrer</string>
     <string name="gcm_no_message_yet">Ingen meldinger mottatt så langt</string>
     <string name="gcm_last_message_at">Siste melding: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>

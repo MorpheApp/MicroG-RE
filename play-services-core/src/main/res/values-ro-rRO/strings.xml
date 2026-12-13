@@ -248,6 +248,7 @@ Vă rugăm să configurați o parolă, un PIN sau un model de blocare."</string>
     <string name="update_notification_permission_allow">Permite</string>
     <string name="update_notification_permission_not_now">Nu acum</string>
     <string name="update_notification_permission_open_settings">Deschide setările</string>
+    <string name="update_notification_permission_dont_show_again">Nu mai afișa</string>
     <string name="gcm_unregister_app">Dezinstalați aplicația</string>
     <string name="gcm_no_message_yet">Nu au fost primite încă mesaje</string>
     <string name="gcm_last_message_at">Ultimul mesaj: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>

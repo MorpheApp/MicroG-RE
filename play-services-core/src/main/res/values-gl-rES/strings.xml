@@ -248,6 +248,7 @@ Configura un contrasinal, un PIN ou un patrón de bloqueo de pantalla."</string>
     <string name="update_notification_permission_allow">Permitir</string>
     <string name="update_notification_permission_not_now">Agora non</string>
     <string name="update_notification_permission_open_settings">Abrir configuracións</string>
+    <string name="update_notification_permission_dont_show_again">Non amosar de novo</string>
     <string name="gcm_unregister_app">Cancelar rexistro</string>
     <string name="gcm_no_message_yet">Non se recibiron mensaxes ata agora</string>
     <string name="gcm_last_message_at">Última mensaxe: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>

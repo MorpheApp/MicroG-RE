@@ -249,6 +249,7 @@ Bitte richten Sie eine Bildschirmsperre mit Passwort, PIN oder Muster ein."</str
     <string name="update_notification_permission_allow">Erlauben</string>
     <string name="update_notification_permission_not_now">Nicht jetzt</string>
     <string name="update_notification_permission_open_settings">Einstellungen öffnen</string>
+    <string name="update_notification_permission_dont_show_again">Nicht erneut anzeigen</string>
     <string name="gcm_unregister_app">Registrierung aufheben</string>
     <string name="gcm_no_message_yet">Bisher keine Nachrichten erhalten </string>
     <string name="gcm_last_message_at">Letzte Nachricht: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>

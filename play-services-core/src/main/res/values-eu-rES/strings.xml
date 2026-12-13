@@ -247,6 +247,7 @@ Kontuaren konfigurazioa amaitu ondoren, Google-en gailu-erregistroa desaktibaezu
     <string name="update_notification_permission_allow">Baimendu</string>
     <string name="update_notification_permission_not_now">Oraren ez</string>
     <string name="update_notification_permission_open_settings">Ireki konfigurazioa</string>
+    <string name="update_notification_permission_dont_show_again">Ez erakutsi berriz</string>
     <string name="gcm_unregister_app">Ez erregistratu</string>
     <string name="gcm_no_message_yet">Oraindik ez da mezuik jakingo</string>
     <string name="gcm_last_message_at">Azken mezua: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>

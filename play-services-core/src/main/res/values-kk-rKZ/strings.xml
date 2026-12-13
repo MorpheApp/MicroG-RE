@@ -187,6 +187,7 @@
     <string name="update_notification_permission_allow">Рұқсат беру</string>
     <string name="update_notification_permission_not_now">Қазір емес</string>
     <string name="update_notification_permission_open_settings">Баптауларды ашу</string>
+    <string name="update_notification_permission_dont_show_again">Қайта көрсетпеу</string>
     <string name="gcm_last_message_at">Соңғы хабарлама: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>
     <string name="gcm_registered_since">Тіркелген уақыты: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>
     <string name="gcm_unregister_confirm_title"><xliff:g example="F-Droid">%1$s</xliff:g> тіркеуін тоқтату керек пе?</string>

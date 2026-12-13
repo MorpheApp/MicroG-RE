@@ -246,6 +246,7 @@ Možete onemogućiti registraciju uređaja na Google nakon što je podešavanje 
     <string name="update_notification_permission_allow">Dozvoli</string>
     <string name="update_notification_permission_not_now">Ne sada</string>
     <string name="update_notification_permission_open_settings">Otvori postavke</string>
+    <string name="update_notification_permission_dont_show_again">Ne prikazuj ponovo</string>
     <string name="gcm_unregister_app">Ukloni registraciju</string>
     <string name="gcm_no_message_yet">Nema primljenih poruka</string>
     <string name="gcm_last_message_at">Poslednja poruka: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>

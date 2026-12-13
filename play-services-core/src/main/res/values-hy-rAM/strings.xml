@@ -249,6 +249,7 @@
     <string name="update_notification_permission_allow">Թույլ տալ</string>
     <string name="update_notification_permission_not_now">Հիմա ոչ</string>
     <string name="update_notification_permission_open_settings">Բացել կարգավորումները</string>
+    <string name="update_notification_permission_dont_show_again">Այլևս չցուցադրել</string>
     <string name="gcm_unregister_app">Չգրանցել</string>
     <string name="gcm_no_message_yet">Առայժմ հաղորդագրություններ չկան</string>
     <string name="gcm_last_message_at">Վերջին հաղորդագրությունը՝ <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>

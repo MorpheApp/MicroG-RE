@@ -250,6 +250,7 @@
     <string name="update_notification_permission_allow">Разреши</string>
     <string name="update_notification_permission_not_now">Не сега</string>
     <string name="update_notification_permission_open_settings">Отвори настройките</string>
+    <string name="update_notification_permission_dont_show_again">Да не се показва отново</string>
     <string name="gcm_unregister_app">Відключити</string>
     <string name="gcm_no_message_yet">На даний момент немає отриманих повідомлень</string>
     <string name="gcm_last_message_at">Последно съобщение: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>

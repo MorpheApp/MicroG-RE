@@ -248,6 +248,7 @@ Mangyaring mag-set up ng password, PIN, o pattern lock screen."</string>
     <string name="update_notification_permission_allow">Payagan</string>
     <string name="update_notification_permission_not_now">Hindi ngayon</string>
     <string name="update_notification_permission_open_settings">Buksan ang mga setting</string>
+    <string name="update_notification_permission_dont_show_again">Huwag nang ipakita muli</string>
     <string name="gcm_unregister_app">Hindi narehistro</string>
     <string name="gcm_no_message_yet">Walang natanggap na mga mensahe sa ngayon</string>
     <string name="gcm_last_message_at">Huling mensahe: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>

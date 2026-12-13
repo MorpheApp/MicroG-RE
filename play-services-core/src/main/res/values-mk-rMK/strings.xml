@@ -247,6 +247,7 @@
     <string name="update_notification_permission_allow">Дозволи</string>
     <string name="update_notification_permission_not_now">Не сега</string>
     <string name="update_notification_permission_open_settings">Отвори ги поставките</string>
+    <string name="update_notification_permission_dont_show_again">Не прикажувај повторно</string>
     <string name="gcm_unregister_app">Поништете ја регистрацијата</string>
     <string name="gcm_no_message_yet">Досега нема примени пораки</string>
     <string name="gcm_last_message_at">Последна порака: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>

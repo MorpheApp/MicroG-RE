@@ -249,6 +249,7 @@ A Google-eszközregisztrációt a fiókbeállítás befejezése után letilthatj
     <string name="update_notification_permission_allow">Engedélyezés</string>
     <string name="update_notification_permission_not_now">Most nem</string>
     <string name="update_notification_permission_open_settings">Beállítások megnyitása</string>
+    <string name="update_notification_permission_dont_show_again">Ne jelenjen meg többet</string>
     <string name="gcm_unregister_app">Regisztráció törlése</string>
     <string name="gcm_no_message_yet">Eddig nem érkezett üzenet</string>
     <string name="gcm_last_message_at">Utolsó üzenet: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>

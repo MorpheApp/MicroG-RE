@@ -247,6 +247,7 @@
     <string name="update_notification_permission_allow">ڕێگەپێدان</string>
     <string name="update_notification_permission_not_now">ئێستا نا</string>
     <string name="update_notification_permission_open_settings">کردنەوەی ڕێکخستنەکان</string>
+    <string name="update_notification_permission_dont_show_again">دووبارە نیشانی مەدە</string>
     <string name="gcm_unregister_app">تۆمارنەکراو</string>
     <string name="gcm_no_message_yet">تا ئێستا هیچ نامەیەک وەرنەگیراوە</string>
     <string name="gcm_last_message_at">کۆتا پەیام: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>

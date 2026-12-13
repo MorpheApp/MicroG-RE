@@ -248,6 +248,7 @@ Nastavite geslo, PIN ali vzorec za zaklepanje zaslona."</string>
     <string name="update_notification_permission_allow">Dovoli</string>
     <string name="update_notification_permission_not_now">Ne zdaj</string>
     <string name="update_notification_permission_open_settings">Odpri nastavitve</string>
+    <string name="update_notification_permission_dont_show_again">Ne prikazuj več</string>
     <string name="gcm_unregister_app">Odregistriraj</string>
     <string name="gcm_no_message_yet">Do zdaj ni bilo prejetih sporočil</string>
     <string name="gcm_last_message_at">Zadnje sporočilo: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>
