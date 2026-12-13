@@ -1246,13 +1246,16 @@ object AppUpdater {
      * prompt, so this must be asked from a foreground activity (settings open or a
      * download action). Escalates step by step: first the system prompt, then a dialog
      * explaining notifications are required for update alerts, then a deep link to the
-     * app notification settings when the user checked "don't ask again".
+     * app notification settings when the user checked "don't ask again". The user can
+     * turn the explanation dialogs off for good.
      */
     @JvmStatic
     fun ensureUpdateNotificationPermission(activity: Activity) {
         if (Build.VERSION.SDK_INT < 33) return
         val permission = Manifest.permission.POST_NOTIFICATIONS
         if (ContextCompat.checkSelfPermission(activity, permission) == PackageManager.PERMISSION_GRANTED) return
+
+        if (readUpdater(activity, Updater.NOTIFICATION_PROMPT_DISMISSED, default = false) { it.getInt(0) != 0 }) return
 
         val alreadyAsked = readUpdater(activity, Updater.NOTIFICATION_PERMISSION_ASKED, default = false) { it.getInt(0) != 0 }
         val canAskAgain = ActivityCompat.shouldShowRequestPermissionRationale(activity, permission)
@@ -1274,6 +1277,9 @@ object AppUpdater {
                     )
                 }
                 .setNegativeButton(R.string.update_notification_permission_not_now, null)
+                .setNeutralButton(R.string.update_notification_permission_dont_show_again) { _, _ ->
+                    dismissNotificationPrompt(activity)
+                }
                 .show()
             // Permanently denied ("don't ask again"): the system prompt is gone, so the
             // only remaining path is the per-app notification settings screen.
@@ -1291,8 +1297,15 @@ object AppUpdater {
                     }
                 }
                 .setNegativeButton(R.string.update_notification_permission_not_now, null)
+                .setNeutralButton(R.string.update_notification_permission_dont_show_again) { _, _ ->
+                    dismissNotificationPrompt(activity)
+                }
                 .show()
         }
+    }
+
+    private fun dismissNotificationPrompt(context: Context) {
+        writeUpdater(context) { put(Updater.NOTIFICATION_PROMPT_DISMISSED, true) }
     }
 
     private fun ensureNotificationChannel(context: Context) {

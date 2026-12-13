@@ -558,6 +558,7 @@ class SettingsProvider : ContentProvider() {
             Updater.IGNORED_VERSION -> updaterPreferences.getString(key, null)
             Updater.LAST_CHECK -> updaterPreferences.getLong(key, 0)
             Updater.NOTIFICATION_PERMISSION_ASKED -> if (updaterPreferences.getBoolean(key, false)) 1 else 0
+            Updater.NOTIFICATION_PROMPT_DISMISSED -> if (updaterPreferences.getBoolean(key, false)) 1 else 0
             Updater.LATEST_SEEN -> updaterPreferences.getString(key, null)
             Updater.LATEST_SEEN_PRERELEASE -> if (updaterPreferences.getBoolean(key, false)) 1 else 0
             else -> throw IllegalArgumentException("Unknown key: $key")
@@ -573,6 +574,7 @@ class SettingsProvider : ContentProvider() {
                     (value as? String).let { if (it == null) editor.remove(key) else editor.putString(key, it) }
                 Updater.LAST_CHECK -> editor.putLong(key, value as Long)
                 Updater.NOTIFICATION_PERMISSION_ASKED -> editor.putBoolean(key, value as Boolean)
+                Updater.NOTIFICATION_PROMPT_DISMISSED -> editor.putBoolean(key, value as Boolean)
                 Updater.LATEST_SEEN_PRERELEASE -> editor.putBoolean(key, value as Boolean)
                 else -> throw IllegalArgumentException("Unknown key: $key")
             }

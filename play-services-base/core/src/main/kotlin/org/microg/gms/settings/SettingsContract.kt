@@ -383,6 +383,7 @@ object SettingsContract {
         const val IGNORED_VERSION = "ignored_version"
         const val LAST_CHECK = "last_check"
         const val NOTIFICATION_PERMISSION_ASKED = "notif_permission_asked"
+        const val NOTIFICATION_PROMPT_DISMISSED = "notif_prompt_dismissed"
 
         /** The latest release the last check found, or null; and which channel it checked. */
         const val LATEST_SEEN = "latest_seen_version"
@@ -392,6 +393,7 @@ object SettingsContract {
             IGNORED_VERSION,
             LAST_CHECK,
             NOTIFICATION_PERMISSION_ASKED,
+            NOTIFICATION_PROMPT_DISMISSED,
             LATEST_SEEN,
             LATEST_SEEN_PRERELEASE
         )
