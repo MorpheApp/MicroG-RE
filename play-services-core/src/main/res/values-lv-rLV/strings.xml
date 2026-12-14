@@ -183,6 +183,7 @@ Lūdzu, iestatiet paroles, PIN koda vai raksta bloķēšanu ekrānam."</string>
     <string name="update_download_failed">Lejupielāde neizdevās. Pārbaudiet savu savienojumu un mēģiniet vēlreiz.</string>
     <string name="update_signature_mismatch">Lietotni nevar atjaunināt, jo paraksturi neatsakai.</string>
     <string name="update_failed_title">Atjauninājums neveiksmīgs</string>
+    <string name="update_download_from_website">Lejupielādēt atjauninājumu no Morphe tīmekļa vietnes</string>
     <string name="update_permission_required_title">Nepieciešama atļauja</string>
     <string name="update_permission_required_message">Lai instalētu atjauninājumus, lūdzu, sistēmas iestatījumos atļaujiet MicroG instalēt nezināmas lietotnes.</string>
     <string name="update_open_settings">Iestatījumi</string>
@@ -198,6 +199,7 @@ Lūdzu, iestatiet paroles, PIN koda vai raksta bloķēšanu ekrānam."</string>
     <string name="update_notification_permission_allow">Atļaut</string>
     <string name="update_notification_permission_not_now">Tagad nē</string>
     <string name="update_notification_permission_open_settings">Atvērt iestatījumus</string>
+    <string name="update_notification_permission_dont_show_again">Nerādīt vēlreiz</string>
     <string name="gcm_last_message_at">Pēdējais ziņojums: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>
     <string name="gcm_registered_since">Reģistrēts kopš: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>
     <string name="gcm_unregister_confirm_title">Atregistrēt <xliff:g example="F-Droid">%1$s</xliff:g>?</string>

@@ -232,6 +232,7 @@
     <string name="update_download_failed">ההורדה נכשלה. בדוק את החיבור ונסה שוב.</string>
     <string name="update_signature_mismatch">לא ניתן לעדכן את האפליקציה, החתימות שונות.</string>
     <string name="update_failed_title">העדכון נכשל</string>
+    <string name="update_download_from_website">הורד עדכון מאתר Morphe</string>
     <string name="update_permission_required_title">נדרשת הרשאה</string>
     <string name="update_permission_required_message">כדי להתקין עדכונים, אנא אפשר ל-MicroG להתקין אפליקציות לא ידועות בהגדרות המערכת.</string>
     <string name="update_open_settings">הגדרות</string>
@@ -247,6 +248,7 @@
     <string name="update_notification_permission_allow">אפשר</string>
     <string name="update_notification_permission_not_now">לא עכשיו</string>
     <string name="update_notification_permission_open_settings">פתח הגדרות</string>
+    <string name="update_notification_permission_dont_show_again">אל תציג שוב</string>
     <string name="gcm_unregister_app">בטל רישום</string>
     <string name="gcm_no_message_yet">טרם קיבלת הודעות</string>
     <string name="gcm_last_message_at">הודעה אחרונה: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>

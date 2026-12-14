@@ -29,9 +29,8 @@ import org.microg.gms.ui.PureBlack
  * update check on app start so the alarm exists even if the user never opens the settings
  * screen or reboots.
  *
- * [UpdateCheckScheduler.schedule] is idempotent: it registers the same PendingIntent, so
- * re-calling it (from any process or any later launch) refreshes the existing alarm
- * instead of stacking duplicates.
+ * [UpdateCheckScheduler.schedule] is idempotent: calling it again (from any process or any
+ * later launch) leaves the existing alarm and its due time alone.
  */
 class UpdaterApplication : Application() {
 

@@ -233,6 +233,7 @@
     <string name="update_download_failed">Ներբեռնումը ձախողվեց: Ստուգեք կապը և փորձեք նորից:</string>
     <string name="update_signature_mismatch">Հավելվածը հնարավոր չէ թարմացնել, ստորագրությունները տարբեր են:</string>
     <string name="update_failed_title">Թարմացումը ձախողվեց</string>
+    <string name="update_download_from_website">Ներբեռնեք թարմացումը Morphe կայքից</string>
     <string name="update_permission_required_title">Պահանջվում է թույլտվություն</string>
     <string name="update_permission_required_message">Թարմացումները տեղադրելու համար, խնդրում ենք համակարգային կարգավորումներում MicroG-ին թույլ տալ տեղադրել անհայտ հավելվածներ:</string>
     <string name="update_open_settings">Կարգավորումներ</string>
@@ -248,6 +249,7 @@
     <string name="update_notification_permission_allow">Թույլ տալ</string>
     <string name="update_notification_permission_not_now">Հիմա ոչ</string>
     <string name="update_notification_permission_open_settings">Բացել կարգավորումները</string>
+    <string name="update_notification_permission_dont_show_again">Այլևս չցուցադրել</string>
     <string name="gcm_unregister_app">Չգրանցել</string>
     <string name="gcm_no_message_yet">Առայժմ հաղորդագրություններ չկան</string>
     <string name="gcm_last_message_at">Վերջին հաղորդագրությունը՝ <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>

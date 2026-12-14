@@ -232,6 +232,7 @@ Por favor, configure uma senha, PIN ou padrão de bloqueio de tela."</string>
     <string name="update_download_failed">Falhou a transferência. Verifique a sua ligação e tente novamente.</string>
     <string name="update_signature_mismatch">A aplicação não pode ser atualizada, as assinaturas são diferentes.</string>
     <string name="update_failed_title">Falhou a atualização</string>
+    <string name="update_download_from_website">Baixar atualização do site da Morphe</string>
     <string name="update_permission_required_title">Permissão necessária</string>
     <string name="update_permission_required_message">Para instalar atualizações, por favor permita que o MicroG instale aplicações de origens desconhecidas nas definições do sistema.</string>
     <string name="update_open_settings">D​efinições</string>
@@ -247,6 +248,7 @@ Por favor, configure uma senha, PIN ou padrão de bloqueio de tela."</string>
     <string name="update_notification_permission_allow">Permitir</string>
     <string name="update_notification_permission_not_now">Agora não</string>
     <string name="update_notification_permission_open_settings">Abrir definições</string>
+    <string name="update_notification_permission_dont_show_again">Não mostrar novamente</string>
     <string name="gcm_unregister_app">Desregistrar</string>
     <string name="gcm_no_message_yet">Não há mensagens recebidas ainda</string>
     <string name="gcm_last_message_at">Última mensagem: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>

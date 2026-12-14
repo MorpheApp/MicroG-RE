@@ -231,6 +231,7 @@ Postavite lozinku, PIN ili obrazac za zaključavanje ekrana."</string>
     <string name="update_download_failed">Preuzimanje nije uspjelo. Provjerite svoju vezu i pokušajte ponovo.</string>
     <string name="update_signature_mismatch">Aplikacija se ne može ažurirati, potpisi su različiti.</string>
     <string name="update_failed_title">Ažuriranje nije uspjelo</string>
+    <string name="update_download_from_website">Preuzmite ažuriranje sa Morphe web stranice</string>
     <string name="update_permission_required_title">Potrebna dozvola</string>
     <string name="update_permission_required_message">Da biste instalirali ažuriranja, dopustite MicroG-u da instalira nepoznate aplikacije u sistemskim postavkama.</string>
     <string name="update_open_settings">Postavke</string>
@@ -246,6 +247,7 @@ Postavite lozinku, PIN ili obrazac za zaključavanje ekrana."</string>
     <string name="update_notification_permission_allow">Dozvoli</string>
     <string name="update_notification_permission_not_now">Ne sada</string>
     <string name="update_notification_permission_open_settings">Otvori postavke</string>
+    <string name="update_notification_permission_dont_show_again">Ne prikazuj ponovo</string>
     <string name="gcm_unregister_app">Deregistruj</string>
     <string name="gcm_no_message_yet">Dosad nije primljeno poruka</string>
     <string name="gcm_last_message_at">Posljednja poruka: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>

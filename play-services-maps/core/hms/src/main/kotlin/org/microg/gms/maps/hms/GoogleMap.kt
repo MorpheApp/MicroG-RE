@@ -12,7 +12,6 @@ import android.graphics.Bitmap
 import android.location.Location
 import android.os.*
 import android.os.Build.VERSION.SDK_INT
-import android.preference.PreferenceManager
 import android.util.DisplayMetrics
 import android.util.Log
 import android.view.View
@@ -47,6 +46,9 @@ import com.huawei.hms.maps.internal.IOnInfoWindowCloseListener
 import com.huawei.hms.maps.internal.IOnInfoWindowLongClickListener
 import com.huawei.hms.maps.internal.IOnPoiClickListener
 import com.huawei.hms.maps.model.Marker
+// RE changes start
+import org.microg.gms.maps.MapRendererSettings
+// RE changes end
 import org.microg.gms.maps.hms.model.*
 import org.microg.gms.maps.hms.utils.*
 import com.google.android.gms.location.LocationRequest
@@ -77,9 +79,12 @@ fun effectiveHmsKey(): String {
     return try {
         val app = Class.forName("android.app.ActivityThread")
             .getMethod("currentApplication").invoke(null) as? Context ?: return BuildConfig.HMSMAP_KEY
-        PreferenceManager.getDefaultSharedPreferences(app)
-            .getString("pref_hms_api_key", "").orEmpty().trim()
-            .ifEmpty { BuildConfig.HMSMAP_KEY }
+        // RE changes start
+        // Asked from MicroG: this runs in the app showing the map (see MapRendererSettings).
+        val settings = MapRendererSettings.get(app)
+        val key = if (settings.engine == MapRendererSettings.ENGINE_HMS) settings.apiKey.orEmpty().trim() else ""
+        key.ifEmpty { BuildConfig.HMSMAP_KEY }
+        // RE changes end
     } catch (t: Throwable) {
         BuildConfig.HMSMAP_KEY
     }

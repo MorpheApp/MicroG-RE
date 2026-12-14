@@ -328,6 +328,13 @@
             android:multiprocess="false"
             android:readPermission="android.permission.SUBSCRIBED_FEEDS_READ"
             android:writePermission="android.permission.SUBSCRIBED_FEEDS_WRITE" />
+        <!-- // RE changes start -->
+        <!-- Read-only map renderer choice for the maps code, which runs in the app showing the map -->
+        <provider
+            android:name="org.microg.gms.maps.MapRendererSettingsProvider"
+            android:authorities="${applicationId}.microg.maps"
+            android:exported="true" />
+        <!-- // RE changes end -->
         <provider
             android:authorities="${basePackageName}.android.gms.fileprovider"
             android:name="org.microg.gms.settings.GmsFileProvider"
@@ -602,11 +609,14 @@
             android:process=":ui"
             android:theme="@style/Theme.App.Translucent" />
 
+        <!-- An AppCompatActivity that stays open until the redirected activity returns: it
+             needs an AppCompat theme (Theme.NoDisplay crashes it), and a translucent one,
+             since a Theme.NoDisplay activity must finish before onResume. -->
         <activity android:name="org.microg.gms.ui.UnpackingRedirectActivity"
             android:excludeFromRecents="true"
             android:exported="true"
             android:process=":ui"
-            android:theme="@android:style/Theme.NoDisplay">
+            android:theme="@style/Theme.App.Translucent">
             <intent-filter>
                 <action android:name="com.google.android.gms.ui.UNPACKING_REDIRECT" />
                 <category android:name="android.intent.category.DEFAULT"/>

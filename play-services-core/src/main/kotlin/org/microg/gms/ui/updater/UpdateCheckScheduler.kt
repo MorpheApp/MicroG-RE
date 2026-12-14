@@ -37,11 +37,17 @@ object UpdateCheckScheduler {
     private const val REQUEST_CODE = 0x5A17
     private val INTERVAL_MS = TimeUnit.DAYS.toMillis(1)
 
-    /** Schedules (or keeps) the daily background update check. */
+    /**
+     * Schedules the daily background update check, keeping the alarm if one already exists.
+     * Setting it again would restart the 24 hour wait, and this runs on every process start,
+     * so the check would never come due.
+     */
     @JvmStatic
     fun schedule(context: Context) {
+        // The pending intent lasts as long as the alarm: a reboot or force stop clears both.
+        if (findPendingIntent(context, PendingIntent.FLAG_NO_CREATE) != null) return
         val alarmManager = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
-        val pending = pendingIntent(context)
+        val pending = findPendingIntent(context, PendingIntent.FLAG_UPDATE_CURRENT) ?: return
         // Inexact repeating alarm: low battery impact; may be deferred slightly while dozing.
         alarmManager.setInexactRepeating(
             AlarmManager.RTC_WAKEUP,
@@ -51,13 +57,14 @@ object UpdateCheckScheduler {
         )
     }
 
-    private fun pendingIntent(context: Context): PendingIntent {
+    /** Returns null only with [PendingIntent.FLAG_NO_CREATE], when there is no pending intent yet. */
+    private fun findPendingIntent(context: Context, flag: Int): PendingIntent? {
         val intent = Intent(context, UpdateCheckReceiver::class.java).setAction(ACTION_CHECK)
         return PendingIntent.getBroadcast(
             context,
             REQUEST_CODE,
             intent,
-            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+            flag or PendingIntent.FLAG_IMMUTABLE
         )
     }
 }
@@ -66,8 +73,8 @@ object UpdateCheckScheduler {
 class UpdateCheckReceiver : BroadcastReceiver() {
 
     override fun onReceive(context: Context, intent: Intent?) {
-        // Reschedule after reboot or in-place upgrade (AlarmManager alarms survive the
-        // upgrade, but re-register and covers devices that cleared them).
+        // Schedule after a reboot, which clears alarms, or after an in-place upgrade on
+        // devices that cleared them.
         if (intent?.action == Intent.ACTION_BOOT_COMPLETED ||
             intent?.action == Intent.ACTION_MY_PACKAGE_REPLACED
         ) {

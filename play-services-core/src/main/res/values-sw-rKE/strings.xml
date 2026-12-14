@@ -170,6 +170,7 @@ Tafadhali sanidi nywila, PIN, au kufunga skrini kwa mchoro."</string>
     <string name="update_download_failed">Pakua imeshindwa. Angalia muunganisho wako na ujaribu tena.</string>
     <string name="update_signature_mismatch">Programu haiwezi kusasishwa, saini ni tofauti.</string>
     <string name="update_failed_title">Sasisho limefeli</string>
+    <string name="update_download_from_website">Pakua sasisho kutoka tovuti ya Morphe</string>
     <string name="update_permission_required_title">Ruhusa inahitajika</string>
     <string name="update_permission_required_message">Ili kusakinisha sasisho, tafadhali ruhusu MicroG kusakinisha programu zisizojulikana katika mipangilio ya mfumo.</string>
     <string name="update_open_settings">Mipangilio</string>
@@ -181,6 +182,7 @@ Tafadhali sanidi nywila, PIN, au kufunga skrini kwa mchoro."</string>
     <string name="update_notification_text">Toleo jipya la v%s linapatikana, gusa ili sasisha</string>
     <string name="update_notification_channel">Sasisho</string>
     <string name="update_notification_permission_message">Ili kukujulisha wakati sasisho jipya linapopatikana, MicroG RE inahitaji ruhusa ya kutuma arifa. Tafadhali ruhusu arifa ili taarifa za sasisho ziweze kukufikia.</string>
+    <string name="update_notification_permission_dont_show_again">Usionyeshe tena</string>
     <string name="gcm_last_message_at">Ujumbe wa mwisho: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>
     <string name="gcm_registered_since">Imesajiliwa tangu: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>
     <string name="gcm_unregister_confirm_title">Ondolea usajili <xliff:g example="F-Droid">%1$s</xliff:g>?</string>

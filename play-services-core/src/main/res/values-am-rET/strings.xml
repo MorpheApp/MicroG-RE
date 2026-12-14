@@ -231,6 +231,7 @@
     <string name="update_download_failed">ማውረድ አልተሳካም። እባክዎ ግንኙነትዎን ያረጋግጡ እና እንደገና ይሞክሩ።</string>
     <string name="update_signature_mismatch">የፊርማዎች ልዩነት ስላለ መተግበሪያውን ማሻሻል አይቻልም።</string>
     <string name="update_failed_title">ማሻሻል አልተሳካም</string>
+    <string name="update_download_from_website">ዘመናትን ከ Morphe ድረ-ገጽ ያውርዱ</string>
     <string name="update_permission_required_title">ፈቃድ ያስፈልጋል</string>
     <string name="update_permission_required_message">ማሻሻያዎችን ለመጫን፣ እባክዎ MicroG የማይታወቁ መተግበሪያዎችን እንዲጫን በሲስተም ቅንብሮች ውስጥ ይፍቀዱለት።</string>
     <string name="update_open_settings">ቅንብሮች</string>
@@ -246,6 +247,7 @@
     <string name="update_notification_permission_allow">ፍቀድ</string>
     <string name="update_notification_permission_not_now">አሁን አይደለም</string>
     <string name="update_notification_permission_open_settings">ቅንብሮችን ክፈት</string>
+    <string name="update_notification_permission_dont_show_again">እንደገና አታሳየው</string>
     <string name="gcm_unregister_app">ከምዝገባ አውጣ</string>
     <string name="gcm_no_message_yet">እስካሁን ምንም መልዕክት አልደረሰም</string>
     <string name="gcm_last_message_at">የመጨረሻው መልእክት፡ <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>

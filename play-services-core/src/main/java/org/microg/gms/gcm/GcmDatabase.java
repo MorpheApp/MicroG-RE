@@ -12,13 +12,15 @@ import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteOpenHelper;
 import android.text.TextUtils;
 
+import java.io.Closeable;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
 import static android.os.Build.VERSION.SDK_INT;
 
-public class GcmDatabase extends SQLiteOpenHelper {
+// SQLiteOpenHelper is only AutoCloseable since API 29, so declare Closeable to make use {} safe.
+public class GcmDatabase extends SQLiteOpenHelper implements Closeable {
     private static final String TAG = GcmDatabase.class.getSimpleName();
     public static final String DB_NAME = "gcmstatus";
     private static int DB_VERSION = 1;

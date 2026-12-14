@@ -232,6 +232,7 @@ Skonfiguruj hasło, kod PIN lub wzór blokady ekranu."</string>
     <string name="update_download_failed">Pobieranie nie powiodło się. Sprawdź połączenie i spróbuj ponownie.</string>
     <string name="update_signature_mismatch">Nie można zaktualizować aplikacji, ponieważ podpisy są różne.</string>
     <string name="update_failed_title">Błąd aktualizacji</string>
+    <string name="update_download_from_website">Pobierz aktualizację ze strony Morphe</string>
     <string name="update_permission_required_title">Wymagane uprawnienie</string>
     <string name="update_permission_required_message">Aby instalować aktualizacje, zezwól aplikacji MicroG na instalowanie nieznanych aplikacji w ustawieniach systemu.</string>
     <string name="update_open_settings">Ustawienia</string>
@@ -247,6 +248,7 @@ Skonfiguruj hasło, kod PIN lub wzór blokady ekranu."</string>
     <string name="update_notification_permission_allow">Zezwól</string>
     <string name="update_notification_permission_not_now">Nie teraz</string>
     <string name="update_notification_permission_open_settings">Otwórz ustawienia</string>
+    <string name="update_notification_permission_dont_show_again">Nie pokazuj ponownie</string>
     <string name="gcm_unregister_app">Wyrejestruj</string>
     <string name="gcm_no_message_yet">Brak otrzymanych powiadomień</string>
     <string name="gcm_last_message_at">Ostatnia wiadomość: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>

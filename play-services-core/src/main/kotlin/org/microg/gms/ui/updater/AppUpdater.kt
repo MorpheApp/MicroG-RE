@@ -104,6 +104,7 @@ object AppUpdater {
     private const val DOWNLOAD_DIR = "updater"
     private const val DOWNLOAD_FILE = "microg-re-update.apk"
     private const val USER_AGENT = "MicroG-RE-Updater"
+    private const val WEBSITE_DOWNLOAD_URL = "https://morphe.software/microg"
     private const val TIMEOUT_MS = 15000
     private const val TAG = "AppUpdater"
 
@@ -149,8 +150,8 @@ object AppUpdater {
     /** Downloads [update] and hands the APK to the system installer. */
     @JvmStatic
     fun runUpdateFlow(activity: Activity, update: UpdateInfo?) {
-        val url = update?.assetUrl ?: run {
-            toast(activity, R.string.update_download_failed)
+        val url = update?.assetUrl?.takeIf { it.isNotEmpty() } ?: run {
+            showErrorDialog(activity, activity.getString(R.string.update_download_failed))
             return
         }
         if (!ensureInstallPermission(activity) { runUpdateFlow(it, update) }) return
@@ -593,12 +594,29 @@ object AppUpdater {
         })
     }
 
+    /**
+     * Shows an update failure. The only action opens the Morphe website, so the user can still
+     * download and install the update by hand when the in-app update cannot be used.
+     */
     private fun showErrorDialog(context: Context, message: String) {
         MaterialAlertDialogBuilder(context)
             .setTitle(R.string.update_failed_title)
             .setMessage(message)
-            .setPositiveButton(android.R.string.ok, null)
+            .setPositiveButton(R.string.update_download_from_website) { _, _ ->
+                openWebsiteDownload(context)
+            }
             .show()
+    }
+
+    private fun openWebsiteDownload(context: Context) {
+        try {
+            context.startActivity(
+                Intent(Intent.ACTION_VIEW, WEBSITE_DOWNLOAD_URL.toUri())
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            )
+        } catch (e: Exception) {
+            Log.e(TAG, "Opening the website download page failed", e)
+        }
     }
 
     private fun ensureInstallPermission(activity: Activity, action: (Activity) -> Unit): Boolean {
@@ -676,7 +694,14 @@ object AppUpdater {
 
     private fun checkSignaturesMatch(context: Context, apkFile: File): Boolean {
         val pm = context.packageManager
-        val installedSignatures = getSignatures(pm, context.packageName, null)
+        // Read the installed signature from the installed APK file, the same way as the
+        // downloaded APK. ROMs with built-in signature spoofing (such as VoltageOS) return the
+        // spoofed Google signature from getPackageInfo(), even when the app asks about itself,
+        // so it would never match the real signature of the downloaded APK.
+        val installedSignatures = context.applicationInfo.sourceDir
+            ?.let { getSignatures(pm, null, it) }
+            .orEmpty()
+            .ifEmpty { getSignatures(pm, context.packageName, null) }
         val apkSignatures = getSignatures(pm, null, apkFile.absolutePath)
 
         return installedSignatures.isEmpty() || apkSignatures.isEmpty() || apkSignatures.any { apkSig ->
@@ -1221,13 +1246,16 @@ object AppUpdater {
      * prompt, so this must be asked from a foreground activity (settings open or a
      * download action). Escalates step by step: first the system prompt, then a dialog
      * explaining notifications are required for update alerts, then a deep link to the
-     * app notification settings when the user checked "don't ask again".
+     * app notification settings when the user checked "don't ask again". The user can
+     * turn the explanation dialogs off for good.
      */
     @JvmStatic
     fun ensureUpdateNotificationPermission(activity: Activity) {
         if (Build.VERSION.SDK_INT < 33) return
         val permission = Manifest.permission.POST_NOTIFICATIONS
         if (ContextCompat.checkSelfPermission(activity, permission) == PackageManager.PERMISSION_GRANTED) return
+
+        if (readUpdater(activity, Updater.NOTIFICATION_PROMPT_DISMISSED, default = false) { it.getInt(0) != 0 }) return
 
         val alreadyAsked = readUpdater(activity, Updater.NOTIFICATION_PERMISSION_ASKED, default = false) { it.getInt(0) != 0 }
         val canAskAgain = ActivityCompat.shouldShowRequestPermissionRationale(activity, permission)
@@ -1249,6 +1277,9 @@ object AppUpdater {
                     )
                 }
                 .setNegativeButton(R.string.update_notification_permission_not_now, null)
+                .setNeutralButton(R.string.update_notification_permission_dont_show_again) { _, _ ->
+                    dismissNotificationPrompt(activity)
+                }
                 .show()
             // Permanently denied ("don't ask again"): the system prompt is gone, so the
             // only remaining path is the per-app notification settings screen.
@@ -1266,8 +1297,15 @@ object AppUpdater {
                     }
                 }
                 .setNegativeButton(R.string.update_notification_permission_not_now, null)
+                .setNeutralButton(R.string.update_notification_permission_dont_show_again) { _, _ ->
+                    dismissNotificationPrompt(activity)
+                }
                 .show()
         }
+    }
+
+    private fun dismissNotificationPrompt(context: Context) {
+        writeUpdater(context) { put(Updater.NOTIFICATION_PROMPT_DISMISSED, true) }
     }
 
     private fun ensureNotificationChannel(context: Context) {

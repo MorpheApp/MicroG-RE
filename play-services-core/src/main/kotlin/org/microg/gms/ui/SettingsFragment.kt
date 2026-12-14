@@ -19,6 +19,7 @@ import androidx.navigation.fragment.findNavController
 import androidx.preference.Preference
 import androidx.preference.PreferenceCategory
 import com.google.android.gms.R
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 import org.microg.gms.checkin.CheckinPreferences
 import org.microg.gms.common.ForegroundServiceOemUtils
@@ -96,9 +97,20 @@ class SettingsFragment : ResourceSettingsFragment() {
             summary = getString(org.microg.tools.ui.R.string.about_version_str, AboutFragment.getSelfVersion(context))
         }
 
-        for (entry in getAllSettingsProviders(requireContext()).flatMap { it.getEntriesStatic(requireContext()) }) {
-            entry.createPreference()
+        // RE changes start
+        for (provider in getAllSettingsProviders(requireContext())) {
+            // The settings come from a content provider in the main process. If that process
+            // is not available (for example while it restarts) the query fails, which must not
+            // stop the settings screen from opening.
+            val entries = try {
+                provider.getEntriesStatic(requireContext())
+            } catch (e: Exception) {
+                Log.w(TAG, "Failed loading settings entries of ${provider.javaClass.name}", e)
+                continue
+            }
+            for (entry in entries) entry.createPreference()
         }
+        // RE changes end
     }
 
     private fun SettingsProvider.Companion.Entry.createPreference(): Preference? {
@@ -144,23 +156,42 @@ class SettingsFragment : ResourceSettingsFragment() {
                 AppUpdater.maybeWarnWrongAbiVariant(requireActivity())
             }
         }
-        val context = requireContext()
-        if (GcmPrefs.get(requireContext()).isEnabled) {
-            val database = GcmDatabase(context)
-            val regCount = database.registrationList.size
-            database.close()
-            findPreference<Preference>(PREF_GCM)!!.summary = context.getString(org.microg.gms.base.core.R.string.service_status_enabled_short) + " - " + context.resources.getQuantityString(R.plurals.gcm_registered_apps_counter, regCount, regCount)
-        } else {
-            findPreference<Preference>(PREF_GCM)!!.setSummary(org.microg.gms.base.core.R.string.service_status_disabled_short)
+        // RE changes start
+        try {
+            val context = requireContext()
+            if (GcmPrefs.get(requireContext()).isEnabled) {
+                val database = GcmDatabase(context)
+                val regCount = database.registrationList.size
+                database.close()
+                findPreference<Preference>(PREF_GCM)!!.summary = context.getString(org.microg.gms.base.core.R.string.service_status_enabled_short) + " - " + context.resources.getQuantityString(R.plurals.gcm_registered_apps_counter, regCount, regCount)
+            } else {
+                findPreference<Preference>(PREF_GCM)!!.setSummary(org.microg.gms.base.core.R.string.service_status_disabled_short)
+            }
+
+            findPreference<Preference>(PREF_CHECKIN)!!.setSummary(if (CheckinPreferences.isEnabled(requireContext())) org.microg.gms.base.core.R.string.service_status_enabled_short else org.microg.gms.base.core.R.string.service_status_disabled_short)
+            findPreference<Preference>(PREF_SNET)!!.setSummary(if (SafetyNetPreferences.isEnabled(requireContext())) org.microg.gms.base.core.R.string.service_status_enabled_short else org.microg.gms.base.core.R.string.service_status_disabled_short)
+        } catch (e: Exception) {
+            Log.w(TAG, "Failed updating service summaries", e)
         }
 
-        findPreference<Preference>(PREF_CHECKIN)!!.setSummary(if (CheckinPreferences.isEnabled(requireContext())) org.microg.gms.base.core.R.string.service_status_enabled_short else org.microg.gms.base.core.R.string.service_status_disabled_short)
-        findPreference<Preference>(PREF_SNET)!!.setSummary(if (SafetyNetPreferences.isEnabled(requireContext())) org.microg.gms.base.core.R.string.service_status_enabled_short else org.microg.gms.base.core.R.string.service_status_disabled_short)
-
         lifecycleScope.launch {
-            val entries = getAllSettingsProviders(requireContext()).flatMap { it.getEntriesDynamic(requireContext()) }
-            for (preference in createdPreferences) {
-                if (!entries.any { it.key == preference.key }) preference.isVisible = false
+            var allLoaded = true
+            val entries = getAllSettingsProviders(requireContext()).flatMap { provider ->
+                try {
+                    provider.getEntriesDynamic(requireContext())
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    Log.w(TAG, "Failed loading settings entries of ${provider.javaClass.name}", e)
+                    allLoaded = false
+                    emptyList()
+                }
+            }
+            // Only hide entries when every provider answered, as a missing entry may come from a failed one.
+            if (allLoaded) {
+                for (preference in createdPreferences) {
+                    if (!entries.any { it.key == preference.key }) preference.isVisible = false
+                }
             }
             for (entry in entries) {
                 val preference = createdPreferences.find { it.key == entry.key }
@@ -168,6 +199,7 @@ class SettingsFragment : ResourceSettingsFragment() {
                 else entry.createPreference()
             }
         }
+        // RE changes end
     }
 
     private val Context.isIgnoringBatteryOptimizations: Boolean

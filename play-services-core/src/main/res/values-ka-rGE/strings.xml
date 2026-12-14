@@ -232,6 +232,7 @@ Google-ის მოწყობილობის რეგისტრაც�
     <string name="update_download_failed">ჩამოტვირთვა ვერ მოხერხდა. შეამოწმეთ თქვენი კავშირი და სცადეთ თავიდან.</string>
     <string name="update_signature_mismatch">აპლიკაციის განახლება შეუძლებელია, ხელმოწერები განსხვავებულია.</string>
     <string name="update_failed_title">განახლება ვერ მოხერხდა</string>
+    <string name="update_download_from_website">ჩამოტვირთეთ განახლება Morphe-ის ვებგვერდიდან</string>
     <string name="update_permission_required_title">საჭიროა ნებართვა</string>
     <string name="update_permission_required_message">განახლებების დასაინსტალირებლად, გთხოვთ, სისტემურ პარამეტრებში მისცეთ MicroG-ს უცნობი აპლიკაციების ინსტალაციის უფლება.</string>
     <string name="update_open_settings">პარამეტრები</string>
@@ -247,6 +248,7 @@ Google-ის მოწყობილობის რეგისტრაც�
     <string name="update_notification_permission_allow">დართავა</string>
     <string name="update_notification_permission_not_now">არა ახლა</string>
     <string name="update_notification_permission_open_settings">პარამეტრების გახსნა</string>
+    <string name="update_notification_permission_dont_show_again">აღარ გამოჩნდეს</string>
     <string name="gcm_unregister_app">გაუქმება რეგისტრაციიდან</string>
     <string name="gcm_no_message_yet">ჯერჯერობით შეტყობინებები არ არის მიღებული</string>
     <string name="gcm_last_message_at">ბოლო შეტყობინება: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>

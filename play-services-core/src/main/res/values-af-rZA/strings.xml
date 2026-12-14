@@ -232,6 +232,7 @@ Stel asseblief 'n wagkord, PIN of patroonslot op."</string>
     <string name="update_download_failed">Aflaai misluk. Kontroleer jou verbinding en probeer weer.</string>
     <string name="update_signature_mismatch">Die toep kan nie opgedateer word nie, die handtekeninge verskil.</string>
     <string name="update_failed_title">Opdatering het misluk</string>
+    <string name="update_download_from_website">Laai opdatering vanaf Morphe-webwerf af</string>
     <string name="update_permission_required_title">Toestemming vereis</string>
     <string name="update_permission_required_message">Om opdaterings te installeer, laat asseblief toe dat MicroG onbekende toeps in stelselinstellings installeer.</string>
     <string name="update_open_settings">Instellings</string>
@@ -247,6 +248,7 @@ Stel asseblief 'n wagkord, PIN of patroonslot op."</string>
     <string name="update_notification_permission_allow">Laat toe</string>
     <string name="update_notification_permission_not_now">Nie nou nie</string>
     <string name="update_notification_permission_open_settings">Maak instellings oop</string>
+    <string name="update_notification_permission_dont_show_again">Moet nie weer wys nie</string>
     <string name="gcm_unregister_app">Deregistreer</string>
     <string name="gcm_no_message_yet">Geen boodskappe ontvang tot dusver</string>
     <string name="gcm_last_message_at">Laaste eerste: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>

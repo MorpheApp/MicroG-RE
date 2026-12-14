@@ -220,6 +220,7 @@ Vui lòng thiết lập mật khẩu, mã PIN hoặc khóa màn hình bằng m�
     <string name="update_download_failed">Tải xuống thất bại. Kiểm tra kết nối của bạn và thử lại.</string>
     <string name="update_signature_mismatch">Không thể cập nhật ứng dụng, do chữ ký khác nhau.</string>
     <string name="update_failed_title">Không thể cập nhật</string>
+    <string name="update_download_from_website">Tải bản cập nhật từ trang web Morphe</string>
     <string name="update_permission_required_title">Yêu cầu quyền</string>
     <string name="update_permission_required_message">Để cài đặt bản cập nhật, vui lòng cho phép MicroG cài đặt ứng dụng không xác định trong cài đặt hệ thống.</string>
     <string name="update_open_settings">Thiết lập</string>
@@ -235,6 +236,7 @@ Vui lòng thiết lập mật khẩu, mã PIN hoặc khóa màn hình bằng m�
     <string name="update_notification_permission_allow">Cho phép</string>
     <string name="update_notification_permission_not_now">Từ từ</string>
     <string name="update_notification_permission_open_settings">Mở cài đặt</string>
+    <string name="update_notification_permission_dont_show_again">Không hiện lại nữa</string>
     <string name="gcm_unregister_app">Hủy đăng ký</string>
     <string name="gcm_no_message_yet">Không có thông báo nào gần đây</string>
     <string name="gcm_last_message_at">Tin nhắn cuối: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>

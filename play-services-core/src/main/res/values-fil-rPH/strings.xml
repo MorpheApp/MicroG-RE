@@ -232,6 +232,7 @@ Mangyaring mag-set up ng password, PIN, o pattern lock screen."</string>
     <string name="update_download_failed">Nabigo ang pag-download. Suriin ang iyong koneksyon at subukang muli.</string>
     <string name="update_signature_mismatch">Hindi ma-update ang app, magkaiba ang mga signature.</string>
     <string name="update_failed_title">Nabigo ang pag-update</string>
+    <string name="update_download_from_website">I-download ang update mula sa website ng Morphe</string>
     <string name="update_permission_required_title">Kinakailangan ang pahintulot</string>
     <string name="update_permission_required_message">Upang mag-install ng mga update, pakiusap payagan ang MicroG na mag-install ng mga hindi kilalang app sa mga setting ng system.</string>
     <string name="update_open_settings">Mga pagpipilian</string>
@@ -247,6 +248,7 @@ Mangyaring mag-set up ng password, PIN, o pattern lock screen."</string>
     <string name="update_notification_permission_allow">Payagan</string>
     <string name="update_notification_permission_not_now">Hindi ngayon</string>
     <string name="update_notification_permission_open_settings">Buksan ang mga setting</string>
+    <string name="update_notification_permission_dont_show_again">Huwag nang ipakita muli</string>
     <string name="gcm_unregister_app">Hindi narehistro</string>
     <string name="gcm_no_message_yet">Walang natanggap na mga mensahe sa ngayon</string>
     <string name="gcm_last_message_at">Huling mensahe: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>

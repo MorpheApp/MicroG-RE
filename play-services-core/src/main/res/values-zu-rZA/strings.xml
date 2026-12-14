@@ -233,6 +233,7 @@ other:Buyiselwe ama-akhawunti %1$d</string>
     <string name="update_download_failed">Ukulanda kwephuthelwe. Hlola uxhumano lwakho bese uzama futhi.</string>
     <string name="update_signature_mismatch">Uhlelo alukwazi ukuvuselelwa, izigxiviso azifani.</string>
     <string name="update_failed_title">Ukuvuselelwa kuhlulekile</string>
+    <string name="update_download_from_website">Landa ukuvuselelwa kuwebhusayithi yaMorphe</string>
     <string name="update_permission_required_title">Kudingeka imvume</string>
     <string name="update_permission_required_message">Ukuze ufake ukuvuselelwa, sicela uvumele i-MicroG ukufaka izinhlelo ezingaziwa kuzilungiselelo ze-system.</string>
     <string name="update_open_settings">Izilungiselelo</string>
@@ -248,6 +249,7 @@ other:Buyiselwe ama-akhawunti %1$d</string>
     <string name="update_notification_permission_allow">Vumela</string>
     <string name="update_notification_permission_not_now">Hhayi manje</string>
     <string name="update_notification_permission_open_settings">Vula izilungiselelo</string>
+    <string name="update_notification_permission_dont_show_again">Ungakukhombisi futhi</string>
     <string name="gcm_unregister_app">Khansela ukubhalisa</string>
     <string name="gcm_no_message_yet">Ayikakhona imilayezo efike okwamanje</string>
     <string name="gcm_last_message_at">Umyalezo wokugcina: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>

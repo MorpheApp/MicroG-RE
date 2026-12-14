@@ -199,6 +199,7 @@
     <string name="update_download_failed">डाउनलोड अयशस्वी झाले. तुमचे कनेक्शन तपासा आणि पुन्हा प्रयत्न करा.</string>
     <string name="update_signature_mismatch">ॲप अपडेट करता येत नाही, स्वाक्षऱ्या वेगळ्या आहेत.</string>
     <string name="update_failed_title">सुधारणा अयशस्वी झाली</string>
+    <string name="update_download_from_website">Morphe वेबसाइटवरून अपडेट डाउनलोड करा</string>
     <string name="update_permission_required_title">परवानगी आवश्यक आहे</string>
     <string name="update_permission_required_message">अपडेट स्थापित करण्यासाठी, कृपया सिस्टम सेटिंग्जमध्ये MicroG ला अज्ञात ॲप्स स्थापित करण्याची परवानगी द्या.</string>
     <string name="update_open_settings">सेटिंग्ज</string>
@@ -214,6 +215,7 @@
     <string name="update_notification_permission_allow">परवानगी द्या</string>
     <string name="update_notification_permission_not_now">आता नको</string>
     <string name="update_notification_permission_open_settings">सेटिंग्ज उघडा</string>
+    <string name="update_notification_permission_dont_show_again">पुन्हा दाखवू नका</string>
     <string name="gcm_unregister_app">नोंदणी रद्द करा</string>
     <string name="gcm_no_message_yet">अजूनपर्यंत कोणताही संदेश मिळाला नाही</string>
     <string name="gcm_last_message_at">शेवटचा संदेश: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>

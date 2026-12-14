@@ -206,6 +206,7 @@ Sila tetapkan kata laluan, PIN, atau kunci corak skrin."</string>
     <string name="update_download_failed">Muat turun gagal. Periksa sambungan anda dan cuba lagi.</string>
     <string name="update_signature_mismatch">Aplikasi tidak boleh dikemas kini, tandatangan adalah berbeza.</string>
     <string name="update_failed_title">Kemas kini gagal</string>
+    <string name="update_download_from_website">Muat turun kemas kini daripada laman web Morphe</string>
     <string name="update_permission_required_title">Kebenaran diperlukan</string>
     <string name="update_permission_required_message">Untuk memasang kemas kini, sila benarkan MicroG memasang aplikasi tidak dikenali dalam tetapan sistem.</string>
     <string name="update_open_settings">Tetapan</string>
@@ -221,6 +222,7 @@ Sila tetapkan kata laluan, PIN, atau kunci corak skrin."</string>
     <string name="update_notification_permission_allow">Benarkan</string>
     <string name="update_notification_permission_not_now">Bukan sekarang</string>
     <string name="update_notification_permission_open_settings">Buka tetapan</string>
+    <string name="update_notification_permission_dont_show_again">Jangan tunjukkan lagi</string>
     <string name="gcm_last_message_at">Mesej terakhir: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>
     <string name="gcm_registered_since">Berdaftar sejak: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>
     <string name="gcm_unregister_confirm_title">Batal daftar <xliff:g example="F-Droid">%1$s</xliff:g>?</string>

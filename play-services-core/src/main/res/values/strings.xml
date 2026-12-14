@@ -292,6 +292,7 @@ Please set up a password, PIN, or pattern lock screen."</string>
     <string name="update_download_failed">Download failed. Check your connection and try again.</string>
     <string name="update_signature_mismatch">App cannot be updated, signatures are different.</string>
     <string name="update_failed_title">Update failed</string>
+    <string name="update_download_from_website">Download update from Morphe website</string>
     <string name="update_permission_required_title">Permission required</string>
     <string name="update_permission_required_message">To install updates, please allow MicroG to install unknown apps in system settings.</string>
     <string name="update_open_settings">Settings</string>
@@ -307,6 +308,7 @@ Please set up a password, PIN, or pattern lock screen."</string>
     <string name="update_notification_permission_allow">Allow</string>
     <string name="update_notification_permission_not_now">Not now</string>
     <string name="update_notification_permission_open_settings">Open settings</string>
+    <string name="update_notification_permission_dont_show_again">Don\'t show again</string>
 
     <string name="gcm_app_error_unregistering" translatable="false">Error unregistering</string>
     <string name="gcm_app_not_installed_anymore" translatable="false">No longer installed</string>

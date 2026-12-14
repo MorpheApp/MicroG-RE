@@ -234,6 +234,7 @@
     <string name="update_download_failed">डाउनलड विफल हुआ। अपना कनेक्शन जांचें और दोबारा प्रयास करें।</string>
     <string name="update_signature_mismatch">ऐप को अपडेट नहीं किया जा सकता क्ोकि हस्ताक्षर अलग हैं।</string>
     <string name="update_failed_title">उपडेट विफल हुआ</string>
+    <string name="update_download_from_website">Morphe वेबसाइट से अपडेट डाउनलोड करें</string>
     <string name="update_permission_required_title">अनुमति आवश्यक है</string>
     <string name="update_permission_required_message">अपडेट इंस्टॉल करने के लिए, कृपया सिस्टम सेटिंग्स में MicroG को अज्ञात ऐप्स इंस्टॉल करने की अनुमति दें।</string>
     <string name="update_open_settings">सेटिंग्स</string>
@@ -249,6 +250,7 @@
     <string name="update_notification_permission_allow">अनुमति दें</string>
     <string name="update_notification_permission_not_now">अभी नहीं</string>
     <string name="update_notification_permission_open_settings">सेटिंग खोलें</string>
+    <string name="update_notification_permission_dont_show_again">दोबारा न दिखाएँ</string>
     <string name="gcm_unregister_app">रजिस्टर हटाएं</string>
     <string name="gcm_no_message_yet">अभी तक कोई संदेश प्राप्त नहीं हुआ है</string>
     <string name="gcm_last_message_at">अंतिम संदेश: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>

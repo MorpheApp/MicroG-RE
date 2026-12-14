@@ -231,6 +231,7 @@
     <string name="update_download_failed">داگرتنەکە شکستی هەتا. پەیوەندییەکەت بپشکنە و دووبارە هەوڵ بدەوە.</string>
     <string name="update_signature_mismatch">ئەپەکە ناتوانرێت نوێ بکرێتەوە، واژۆکان جیاوازن.</string>
     <string name="update_failed_title">نوێکردنەوە شکستس هێنا</string>
+    <string name="update_download_from_website">داگرۆیدانی نوێکاری لە وێب سایتی Morphe</string>
     <string name="update_permission_required_title">مۆڵەت پێویستە</string>
     <string name="update_permission_required_message">بۆ دامەزراندنی نوێکارییەکان، تکایە ڕێگە بدە بە MicroG بۆ دامەزراندنی ئەپڵیکەیشنە نەناسراوەکان لە ڕێکخستنەکانی سیستەمدا.</string>
     <string name="update_open_settings">ڕێکخستنەکان</string>
@@ -246,6 +247,7 @@
     <string name="update_notification_permission_allow">ڕێگەپێدان</string>
     <string name="update_notification_permission_not_now">ئێستا نا</string>
     <string name="update_notification_permission_open_settings">کردنەوەی ڕێکخستنەکان</string>
+    <string name="update_notification_permission_dont_show_again">دووبارە نیشانی مەدە</string>
     <string name="gcm_unregister_app">تۆمارنەکراو</string>
     <string name="gcm_no_message_yet">تا ئێستا هیچ نامەیەک وەرنەگیراوە</string>
     <string name="gcm_last_message_at">کۆتا پەیام: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>

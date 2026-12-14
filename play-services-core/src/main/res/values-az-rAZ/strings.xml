@@ -232,6 +232,7 @@ Hesabın qurulması tamamlandıqdan sonra Google cihaz qeydiyyatını qapada bil
     <string name="update_download_failed">Yükləmə alınmadı. Bağlantınızı yoxlayın və təkrar cəhd edin.</string>
     <string name="update_signature_mismatch">Tətbiq yenilənə bilmir, imzalar fərqlidir.</string>
     <string name="update_failed_title">Yenilənmə uğursuz oldu</string>
+    <string name="update_download_from_website">Yeniləməni Morphe veb saytından yükləyin</string>
     <string name="update_permission_required_title">İcazə tələb olunur</string>
     <string name="update_permission_required_message">Yenilənmələri quraşdırmaq məqsədilə xahiş olunur, sistem tənzimləmələrində MicroG-yə naməlum tətbiqləri quraşdırmaq üçün icazə verəsiniz.</string>
     <string name="update_open_settings">Tənzimləmələr</string>
@@ -247,6 +248,7 @@ Hesabın qurulması tamamlandıqdan sonra Google cihaz qeydiyyatını qapada bil
     <string name="update_notification_permission_allow">İcazə verin</string>
     <string name="update_notification_permission_not_now">İndi deyil</string>
     <string name="update_notification_permission_open_settings">Tənzimləmələri aç</string>
+    <string name="update_notification_permission_dont_show_again">Təkrar göstərmə</string>
     <string name="gcm_unregister_app">Qeydiyyatı sil</string>
     <string name="gcm_no_message_yet">Bu vaxta qədər heç bir mesaj alınmayıb</string>
     <string name="gcm_last_message_at">Son məlumat: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>
@@ -402,7 +404,7 @@ Bəzi tətbiqlər bu proses sonrası təkrar qeydə alınmaya bilər. Tətbiqlə
     <string name="games_change_button_text">Dəyişdir</string>
     <string name="games_change_default_account_section_title">Oyunlar üçün ilkin hesabı dəyişdir</string>
     <string name="games_change_default_account_description">İlkin hesab: %1$s</string>
-    <string name="games_change_default_account_explanation">Bu hesab sizi oyunlara avtomatik daxil etmək, oyun tərəqqinizi və tənzimləmələrinizi saxlamaq üçün istifadə olunur. İlkin hesabı dəyişmək və ya çıxış etmək oynadığınız oyunlar üzrə tərəqqinizi və tənzimləmələrinizi sıfırlaya bilər.</string>
+    <string name="games_change_default_account_explanation">Bu hesab sizi oyunlara avtomatik daxil etmək, oyun gedişatınızı və tənzimləmələrinizi saxlamaq üçün istifadə olunur. İlkin hesabı dəyişmək və ya çıxış etmək oynadığınız oyunlar üzrə gedişatınızı və tənzimləmələrinizi sıfırlaya bilər.</string>
     <string name="games_change_per_game_title">Hesabı oyuna görə dəyiş</string>
     <string name="games_change_per_game_description">Seçilmiş oyun üçün hesabı dəyişmək və ya çıxış etmək həmin oyun üzrə tərəqqinizi və tənzimləmələrinizi sıfırlaya bilər.</string>
     <string name="games_change_default_account_for_all_games_dialog_title">Yeni ilkin hesab üçün seçim edin</string>

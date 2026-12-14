@@ -232,6 +232,7 @@ Configure una contraseña, un PIN o una pantalla de bloqueo de patrones."</strin
     <string name="update_download_failed">Error al descargar. Comprueba tu conexión e inténtalo de nuevo.</string>
     <string name="update_signature_mismatch">La aplicación no se puede actualizar, las firmas son diferentes.</string>
     <string name="update_failed_title">Error al actualizar</string>
+    <string name="update_download_from_website">Descargar actualización desde el sitio web de Morphe</string>
     <string name="update_permission_required_title">Permiso necesario</string>
     <string name="update_permission_required_message">Para instalar actualizaciones, permite que MicroG instale aplicaciones desconocidas en los ajustes del sistema.</string>
     <string name="update_open_settings">Ajustes</string>
@@ -247,6 +248,7 @@ Configure una contraseña, un PIN o una pantalla de bloqueo de patrones."</strin
     <string name="update_notification_permission_allow">Permitir</string>
     <string name="update_notification_permission_not_now">Ahora no</string>
     <string name="update_notification_permission_open_settings">Abrir configuración</string>
+    <string name="update_notification_permission_dont_show_again">No volver a mostrar</string>
     <string name="gcm_unregister_app">Cancelar registro</string>
     <string name="gcm_no_message_yet">Aún no se han recibido mensajes</string>
     <string name="gcm_last_message_at">Último mensaje: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>

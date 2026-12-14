@@ -234,6 +234,7 @@ Veuillez configurer un écran de verrouillage avec un mot de passe, un code PIN 
     <string name="update_download_failed">Échec du téléchargement. Vérifiez votre connexion et réessayez.</string>
     <string name="update_signature_mismatch">L\'application ne peut pas être mise à jour, les signatures sont différentes.</string>
     <string name="update_failed_title">Échec de la mise à jour</string>
+    <string name="update_download_from_website">Télécharger la mise à jour depuis le site web de Morphe</string>
     <string name="update_permission_required_title">Autorisation nécessaire</string>
     <string name="update_permission_required_message">Pour installer les mises à jour, veuillez autoriser MicroG à installer des applications inconnues dans les paramètres du système.</string>
     <string name="update_open_settings">Paramètres</string>
@@ -249,6 +250,7 @@ Veuillez configurer un écran de verrouillage avec un mot de passe, un code PIN 
     <string name="update_notification_permission_allow">Autoriser</string>
     <string name="update_notification_permission_not_now">Pas maintenant</string>
     <string name="update_notification_permission_open_settings">Ouvrir les paramètres</string>
+    <string name="update_notification_permission_dont_show_again">Ne plus afficher</string>
     <string name="gcm_unregister_app">Désenregistrer</string>
     <string name="gcm_no_message_yet">Aucun message reçu pour le moment</string>
     <string name="gcm_last_message_at">Dernier message : <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>
