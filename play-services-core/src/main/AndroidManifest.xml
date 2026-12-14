@@ -609,11 +609,14 @@
             android:process=":ui"
             android:theme="@style/Theme.App.Translucent" />
 
+        <!-- An AppCompatActivity that stays open until the redirected activity returns: it
+             needs an AppCompat theme (Theme.NoDisplay crashes it), and a translucent one,
+             since a Theme.NoDisplay activity must finish before onResume. -->
         <activity android:name="org.microg.gms.ui.UnpackingRedirectActivity"
             android:excludeFromRecents="true"
             android:exported="true"
             android:process=":ui"
-            android:theme="@android:style/Theme.NoDisplay">
+            android:theme="@style/Theme.App.Translucent">
             <intent-filter>
                 <action android:name="com.google.android.gms.ui.UNPACKING_REDIRECT" />
                 <category android:name="android.intent.category.DEFAULT"/>
