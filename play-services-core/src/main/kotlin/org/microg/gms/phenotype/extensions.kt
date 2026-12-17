@@ -35,6 +35,7 @@ import org.microg.gms.common.PackageUtils
 
 internal const val PHENOTYPE_LOG_TAG = "PhenotypeService"
 internal const val PHENOTYPE_CONTENT_AUTHORITY = "com.google.android.gms.phenotype"
+internal const val PHENOTYPE_PROVIDER_AUTHORITY = "${BuildConfig.BASE_PACKAGE_NAME}.android.gms.phenotype"
 internal const val PHENOTYPE_INTERNAL_PACKAGE_PREFIX = "__internal."
 internal const val PHENOTYPE_WILDCARD_USER = "*"
 internal const val PHENOTYPE_CURRENT_TOKEN_PREFIX = "CURRENT:"
@@ -361,9 +362,9 @@ internal fun <T> LifecycleOwner.runPhenotypeOperation(
 internal fun Context.notifyPhenotypeChange(packageName: String?) {
     try {
         val uri = if (packageName == null) {
-            Uri.parse("content://$PHENOTYPE_CONTENT_AUTHORITY")
+            Uri.parse("content://$PHENOTYPE_PROVIDER_AUTHORITY")
         } else {
-            Uri.parse("content://$PHENOTYPE_CONTENT_AUTHORITY/${Uri.encode(packageName)}")
+            Uri.parse("content://$PHENOTYPE_PROVIDER_AUTHORITY/${Uri.encode(packageName)}")
         }
         contentResolver.notifyChange(uri, null)
     } catch (e: Exception) {
