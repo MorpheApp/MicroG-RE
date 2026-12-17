@@ -61,6 +61,8 @@ class LocationManager(private val context: Context, override val lifecycle: Life
 
     private var currentGpsInterval: Long = -1
     private var currentNetworkInterval: Long = -1
+    private var currentBuiltInNetworkInterval: Long = -1
+    private var currentSystemNetworkInterval: Long = -1
 
     val deviceOrientationManager = DeviceOrientationManager(context, lifecycle) { updateLocationRequests() }
 
@@ -210,16 +212,28 @@ class LocationManager(private val context: Context, override val lifecycle: Life
         }
         val lowPower = requestManager.granularity <= GRANULARITY_COARSE || requestManager.priority >= Priority.PRIORITY_LOW_POWER || (requestManager.priority >= Priority.PRIORITY_BALANCED_POWER_ACCURACY && requestManager.intervalMillis >= BALANCE_LOW_POWER_INTERVAL)
 
-        if (context.hasNetworkLocationServiceBuiltIn() && currentNetworkInterval != networkInterval) {
+        val useBuiltInNetworkLocation = context.useBuiltInNetworkLocation()
+        if (useBuiltInNetworkLocation) {
+            if (currentBuiltInNetworkInterval != networkInterval) {
+                val intent = Intent(ACTION_NETWORK_LOCATION_SERVICE)
+                intent.`package` = context.packageName
+                intent.putExtra(EXTRA_PENDING_INTENT, coarsePendingIntent)
+                intent.putExtra(EXTRA_ENABLE, networkInterval != Long.MAX_VALUE)
+                intent.putExtra(EXTRA_INTERVAL_MILLIS, networkInterval)
+                intent.putExtra(EXTRA_LOW_POWER, lowPower)
+                intent.putExtra(EXTRA_WORK_SOURCE, requestManager.workSource)
+                context.startService(intent)
+                currentBuiltInNetworkInterval = networkInterval
+                currentNetworkInterval = networkInterval
+            }
+        } else if (currentBuiltInNetworkInterval != -1L && currentBuiltInNetworkInterval != Long.MAX_VALUE) {
             val intent = Intent(ACTION_NETWORK_LOCATION_SERVICE)
             intent.`package` = context.packageName
             intent.putExtra(EXTRA_PENDING_INTENT, coarsePendingIntent)
-            intent.putExtra(EXTRA_ENABLE, networkInterval != Long.MAX_VALUE)
-            intent.putExtra(EXTRA_INTERVAL_MILLIS, networkInterval)
-            intent.putExtra(EXTRA_LOW_POWER, lowPower)
-            intent.putExtra(EXTRA_WORK_SOURCE, requestManager.workSource)
+            intent.putExtra(EXTRA_ENABLE, false)
             context.startService(intent)
-            currentNetworkInterval = networkInterval
+            currentBuiltInNetworkInterval = Long.MAX_VALUE
+            currentNetworkInterval = Long.MAX_VALUE
         }
 
         val locationManager = context.getSystemService<SystemLocationManager>() ?: return
@@ -242,23 +256,34 @@ class LocationManager(private val context: Context, override val lifecycle: Life
                 // Ignore
             }
         }
-        if (!context.hasNetworkLocationServiceBuiltIn() && LocationManagerCompat.hasProvider(locationManager, NETWORK_PROVIDER) && currentNetworkInterval != networkInterval) {
-            boundToSystemNetworkLocation = true
-            if (networkInterval == Long.MAX_VALUE) {
-                // Fetch last location from GPS, just to make sure we already considered it
+        if (context.useSystemNetworkLocation()) {
+            if (!boundToSystemNetworkLocation || currentSystemNetworkInterval != networkInterval) {
+                if (networkInterval == Long.MAX_VALUE) {
+                    // Fetch last location from GPS, just to make sure we already considered it
+                    try {
+                        locationManager.getLastKnownLocation(NETWORK_PROVIDER)?.let { updateNetworkLocation(it) }
+                    } catch (e: SecurityException) {
+                        // Ignore
+                    }
+                }
                 try {
-                    locationManager.getLastKnownLocation(NETWORK_PROVIDER)?.let { updateNetworkLocation(it) }
-                } catch (e: SecurityException) {
+                    val quality = if (lowPower) QUALITY_LOW_POWER else QUALITY_BALANCED_POWER_ACCURACY
+                    locationManager.requestSystemProviderUpdates(NETWORK_PROVIDER, networkInterval, quality, networkLocationListener)
+                    boundToSystemNetworkLocation = true
+                    currentSystemNetworkInterval = networkInterval
+                    currentNetworkInterval = networkInterval
+                } catch (e: Exception) {
                     // Ignore
                 }
             }
+        } else if (boundToSystemNetworkLocation) {
             try {
-                val quality = if (lowPower) QUALITY_LOW_POWER else QUALITY_BALANCED_POWER_ACCURACY
-                locationManager.requestSystemProviderUpdates(NETWORK_PROVIDER, networkInterval, quality, networkLocationListener)
-                currentNetworkInterval = networkInterval
-            } catch (e: Exception) {
+                LocationManagerCompat.removeUpdates(locationManager, networkLocationListener)
+            } catch (e: SecurityException) {
                 // Ignore
             }
+            boundToSystemNetworkLocation = false
+            currentSystemNetworkInterval = -1L
         }
     }
 

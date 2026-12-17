@@ -421,6 +421,7 @@ class SettingsProvider : ContentProvider() {
             Location.MAP_ENGINE -> getSettingsString(key, null)
             Location.STADIA_API_KEY -> getSettingsString(key, null)
             Location.HMS_API_KEY -> getSettingsString(key, null)
+            Location.USE_SYSTEM_NETWORK_LOCATION -> getSettingsBoolean(key, false)
             // RE changes end
             else -> throw IllegalArgumentException("Unknown key: $key")
         }
@@ -448,6 +449,7 @@ class SettingsProvider : ContentProvider() {
                 // RE changes start
                 Location.MAP_ENGINE, Location.STADIA_API_KEY, Location.HMS_API_KEY ->
                     (value as? String)?.trim().let { if (it.isNullOrEmpty()) editor.remove(key) else editor.putString(key, it) }
+                Location.USE_SYSTEM_NETWORK_LOCATION -> editor.putBoolean(key, value as Boolean)
                 // RE changes end
                 else -> throw IllegalArgumentException("Unknown key: $key")
             }

@@ -64,6 +64,9 @@
     <string name="pref_location_timeline_upload_summary">"Synchronize location history to Google servers, so it can be displayed on other devices."</string>
 
     <!-- RE strings -->
+    <string name="prefcat_location_network_source_title">Network location</string>
+    <string name="pref_location_use_system_network_title">Use system network location</string>
+    <string name="pref_location_use_system_network_summary">Request network locations from the system location provider instead of the built-in Wi-Fi and cell location service.</string>
     <string name="prefcat_location_maps_title">Google Maps</string>
     <string name="pref_map_engine_title">Map renderer</string>
     <!-- "Mapbox (MapLibre)" must be left untranslated .-->

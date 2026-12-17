@@ -37,7 +37,7 @@ import com.google.android.gms.location.internal.*
 import com.google.android.gms.location.internal.DeviceOrientationRequestUpdateData.REMOVE_UPDATES
 import com.google.android.gms.location.internal.DeviceOrientationRequestUpdateData.REQUEST_UPDATES
 import kotlinx.coroutines.*
-import org.microg.gms.location.hasNetworkLocationServiceBuiltIn
+import org.microg.gms.location.useBuiltInNetworkLocation
 import org.microg.gms.location.settings.*
 import org.microg.gms.utils.warnOnTransactionIssues
 
@@ -223,7 +223,7 @@ class LocationManagerInstance(
             val networkLocationRequested = requests.any { it.first <= Priority.PRIORITY_LOW_POWER && it.second >= Granularity.GRANULARITY_COARSE }
             val bleRequested = settingsRequest?.needBle == true
             // Starting Android 10, fine location permission is required to scan for wifi networks
-            val networkLocationRequiresFine = context.hasNetworkLocationServiceBuiltIn() && SDK_INT >= 29
+            val networkLocationRequiresFine = context.useBuiltInNetworkLocation() && SDK_INT >= 29
             val statusCode = when {
                 // Permission checks
                 gpsRequested && states.gpsPresent && !states.fineLocationPermission -> CommonStatusCodes.RESOLUTION_REQUIRED

@@ -53,6 +53,8 @@ class LocationPreferencesFragment : PreferenceFragmentCompat() {
     private lateinit var locationApps: PreferenceCategory
     private lateinit var locationAppsAll: Preference
     private lateinit var locationAppsNone: Preference
+    private lateinit var networkSourceCategory: PreferenceCategory
+    private lateinit var useSystemNetworkLocation: TwoStatePreference
     private lateinit var networkProviderCategory: PreferenceCategory
     private lateinit var wifiIchnaea: TwoStatePreference
     private lateinit var wifiMoving: TwoStatePreference
@@ -266,6 +268,8 @@ class LocationPreferencesFragment : PreferenceFragmentCompat() {
         locationApps = preferenceScreen.findPreference("prefcat_location_apps") ?: locationApps
         locationAppsAll = preferenceScreen.findPreference("pref_location_apps_all") ?: locationAppsAll
         locationAppsNone = preferenceScreen.findPreference("pref_location_apps_none") ?: locationAppsNone
+        networkSourceCategory = preferenceScreen.findPreference("prefcat_location_network_source") ?: networkSourceCategory
+        useSystemNetworkLocation = preferenceScreen.findPreference("pref_location_use_system_network_location") ?: useSystemNetworkLocation
         networkProviderCategory = preferenceScreen.findPreference("prefcat_location_network_provider") ?: networkProviderCategory
         wifiIchnaea = preferenceScreen.findPreference("pref_location_wifi_mls_enabled") ?: wifiIchnaea
         wifiMoving = preferenceScreen.findPreference("pref_location_wifi_moving_enabled") ?: wifiMoving
@@ -288,6 +292,9 @@ class LocationPreferencesFragment : PreferenceFragmentCompat() {
                 listener(newValue as Boolean)
                 true
             }
+        }
+        configureChangeListener(useSystemNetworkLocation) {
+            LocationSettings(requireContext()).useSystemNetworkLocation = it
         }
         configureChangeListener(wifiIchnaea) {
             val settings = LocationSettings(requireContext())
@@ -351,6 +358,9 @@ class LocationPreferencesFragment : PreferenceFragmentCompat() {
             false
         }
 
+        val hasSystemNetworkLocation = requireContext().hasSystemNetworkLocationProvider()
+        networkSourceCategory.isVisible = hasSystemNetworkLocation
+        useSystemNetworkLocation.isChecked = LocationSettings(requireContext()).useSystemNetworkLocation
         networkProviderCategory.isVisible = requireContext().hasNetworkLocationServiceBuiltIn()
         val hasGps = requireContext().getSystemService<LocationManager>()?.allProviders.orEmpty().contains(LocationManager.GPS_PROVIDER)
         wifiLearning.isVisible = hasGps
@@ -398,6 +408,7 @@ class LocationPreferencesFragment : PreferenceFragmentCompat() {
     private fun updateContent() {
         lifecycleScope.launch {
             val context = requireContext()
+            useSystemNetworkLocation.isChecked = LocationSettings(context).useSystemNetworkLocation
             wifiIchnaea.isChecked = LocationSettings(context).wifiIchnaea
             wifiMoving.isChecked = LocationSettings(context).wifiMoving
             wifiLearning.isChecked = LocationSettings(context).wifiLearning

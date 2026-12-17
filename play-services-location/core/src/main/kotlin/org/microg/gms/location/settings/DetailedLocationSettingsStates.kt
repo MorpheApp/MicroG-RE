@@ -16,7 +16,7 @@ import android.os.Build.VERSION.SDK_INT
 import android.provider.Settings
 import androidx.core.content.getSystemService
 import com.google.android.gms.location.LocationSettingsStates
-import org.microg.gms.location.hasNetworkLocationServiceBuiltIn
+import org.microg.gms.location.useBuiltInNetworkLocation
 
 data class DetailedLocationSettingsStates(
     val gpsSystemFeature: Boolean,
@@ -59,7 +59,7 @@ fun Context.getDetailedLocationSettingsStates(): DetailedLocationSettingsStates 
         bluetoothLeSystemFeature = bluetoothLeSystemFeature,
         gpsProviderEnabled = locationManager?.isProviderEnabled(GPS_PROVIDER) == true,
         networkLocationProviderEnabled = locationManager?.isProviderEnabled(NETWORK_PROVIDER) == true,
-        networkLocationProviderBuiltIn = hasNetworkLocationServiceBuiltIn(),
+        networkLocationProviderBuiltIn = useBuiltInNetworkLocation(),
         fineLocationPermission = packageManager.checkPermission(ACCESS_FINE_LOCATION, packageName) == PERMISSION_GRANTED,
         coarseLocationPermission = packageManager.checkPermission(ACCESS_COARSE_LOCATION, packageName) == PERMISSION_GRANTED,
         backgroundLocationPermission = if (SDK_INT < 29) true else

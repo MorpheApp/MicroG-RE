@@ -268,6 +268,7 @@ object SettingsContract {
         const val MAP_ENGINE = "pref_map_engine"
         const val STADIA_API_KEY = "pref_stadia_api_key"
         const val HMS_API_KEY = "pref_hms_api_key"
+        const val USE_SYSTEM_NETWORK_LOCATION = "location_use_system_network"
         // RE changes end
 
         val PROJECTION = arrayOf(
@@ -288,6 +289,7 @@ object SettingsContract {
             MAP_ENGINE,
             STADIA_API_KEY,
             HMS_API_KEY,
+            USE_SYSTEM_NETWORK_LOCATION,
             // RE changes end
         )
     }

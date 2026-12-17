@@ -121,5 +121,9 @@ class LocationSettings(private val context: Context) {
     var hmsApiKey: String?
         get() = getSettings(SettingsContract.Location.HMS_API_KEY) { c -> c.getString(0) }
         set(value) = setSettings { put(SettingsContract.Location.HMS_API_KEY, value) }
+
+    var useSystemNetworkLocation: Boolean
+        get() = getSettings(SettingsContract.Location.USE_SYSTEM_NETWORK_LOCATION) { c -> c.getInt(0) != 0 }
+        set(value) = setSettings { put(SettingsContract.Location.USE_SYSTEM_NETWORK_LOCATION, value) }
     // RE changes end
 }

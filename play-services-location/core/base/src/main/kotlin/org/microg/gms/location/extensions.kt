@@ -9,9 +9,11 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.location.Location
+import android.location.LocationManager
 import android.os.SystemClock
 import android.text.format.DateUtils
 import androidx.core.location.LocationCompat
+import androidx.core.location.LocationManagerCompat
 
 const val ACTION_NETWORK_LOCATION_SERVICE = "org.microg.gms.location.network.ACTION_NETWORK_LOCATION_SERVICE"
 const val EXTRA_LOCATION = "location"
@@ -87,3 +89,16 @@ fun Context.hasNetworkLocationServiceBuiltIn(): Boolean {
         return flag
     }
 }
+
+fun Context.hasSystemNetworkLocationProvider(): Boolean {
+    val locationManager = getSystemService(Context.LOCATION_SERVICE) as? LocationManager ?: return false
+    return LocationManagerCompat.hasProvider(locationManager, LocationManager.NETWORK_PROVIDER)
+}
+
+fun Context.useBuiltInNetworkLocation(): Boolean =
+    hasNetworkLocationServiceBuiltIn() &&
+            !(LocationSettings(this).useSystemNetworkLocation && hasSystemNetworkLocationProvider())
+
+fun Context.useSystemNetworkLocation(): Boolean =
+    hasSystemNetworkLocationProvider() &&
+            (!hasNetworkLocationServiceBuiltIn() || LocationSettings(this).useSystemNetworkLocation)

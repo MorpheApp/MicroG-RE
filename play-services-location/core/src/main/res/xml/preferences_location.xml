@@ -26,6 +26,19 @@
             android:title="@string/list_item_see_all" />
     </PreferenceCategory>
     <PreferenceCategory
+        android:key="prefcat_location_network_source"
+        android:layout="@layout/preference_material_category"
+        android:title="@string/prefcat_location_network_source_title"
+        app:allowDividerAbove="false">
+        <SwitchPreferenceCompat
+            android:key="pref_location_use_system_network_location"
+            android:layout="@layout/preference_material_single"
+            android:persistent="false"
+            android:title="@string/pref_location_use_system_network_title"
+            android:summary="@string/pref_location_use_system_network_summary"
+            app:iconSpaceReserved="false" />
+    </PreferenceCategory>
+    <PreferenceCategory
         android:key="prefcat_location_network_provider"
         android:layout="@layout/preference_category_no_label"
         app:allowDividerAbove="false">
