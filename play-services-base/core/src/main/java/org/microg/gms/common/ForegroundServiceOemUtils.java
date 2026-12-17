@@ -40,9 +40,14 @@ public class ForegroundServiceOemUtils {
         return Build.MANUFACTURER.toLowerCase(Locale.ROOT).contains("xiaomi");
     }
 
+    public static boolean isMeizu() {
+        return Build.MANUFACTURER.toLowerCase(Locale.ROOT).contains("meizu");
+    }
+
     public static Intent getBatteryOptimizationIntent(Context context) {
         // Temporary fix issues: https://github.com/MorpheApp/MicroG-RE/issues/112
-        if (isXiaomi()) {
+        // Flyme's request screen does not add to the Doze whitelist: MorpheApp/MicroG-RE#311
+        if (isXiaomi() || isMeizu()) {
             return new Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS);
         } else {
             return new Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS)

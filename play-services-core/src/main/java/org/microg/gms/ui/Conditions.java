@@ -19,9 +19,7 @@ package org.microg.gms.ui;
 import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
-import android.net.Uri;
 import android.os.PowerManager;
-import android.provider.Settings;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -32,6 +30,7 @@ import androidx.core.content.ContextCompat;
 
 import com.google.android.gms.R;
 
+import org.microg.gms.common.ForegroundServiceOemUtils;
 import org.microg.gms.gcm.GcmPrefs;
 import org.microg.tools.ui.Condition;
 
@@ -62,9 +61,9 @@ public class Conditions {
             })
             .firstAction(R.string.cond_gcm_bat_action, v -> {
                 if (SDK_INT < 23) return;
-                Intent intent = new Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS);
-                intent.setData(Uri.parse("package:" + v.getContext().getPackageName()));
-                v.getContext().startActivity(intent);
+                Context context = v.getContext();
+                ForegroundServiceOemUtils.openBatteryOptimizationSettings(context, intent ->
+                        context.startActivity(intent));
             }).build();
 
     private static final String[] REQUIRED_PERMISSIONS = requiredPermissions();

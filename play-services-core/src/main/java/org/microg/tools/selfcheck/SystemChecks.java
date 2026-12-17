@@ -19,9 +19,7 @@ package org.microg.tools.selfcheck;
 import android.annotation.TargetApi;
 import android.content.Context;
 import android.content.Intent;
-import android.net.Uri;
 import android.os.PowerManager;
-import android.provider.Settings;
 
 import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
@@ -86,8 +84,9 @@ public class SystemChecks implements SelfCheckGroup, SelfCheckGroup.CheckResolve
 
     @Override
     public void tryResolve(Fragment fragment) {
-        Intent intent = new Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS);
-        intent.setData(Uri.parse("package:" + fragment.getActivity().getPackageName()));
-        fragment.startActivityForResult(intent, REQUEST_IGNORE_BATTERY_OPTIMIZATIONS);
+        Context context = fragment.getContext();
+        if (context == null) return;
+        ForegroundServiceOemUtils.openBatteryOptimizationSettings(context, intent ->
+                fragment.startActivityForResult(intent, REQUEST_IGNORE_BATTERY_OPTIMIZATIONS));
     }
 }
