@@ -214,6 +214,9 @@
         <intent>
             <action android:name="com.google.android.libraries.phenotype.registration.PhenotypeMetadataHolderService" />
         </intent>
+        <intent>
+            <action android:name="com.google.android.gms.phenotype.UPDATE" />
+        </intent>
     </queries>
     <!-- // RE changes end -->
 
