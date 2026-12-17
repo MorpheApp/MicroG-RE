@@ -104,9 +104,10 @@ class PushNotificationAdvancedFragment : PreferenceFragmentCompat() {
     }
 
     private fun updateContent() {
-        val appContext = requireContext().applicationContext
+        val appContext = context?.applicationContext ?: return
         lifecycleScope.launch {
             val serviceInfo = getGcmServiceInfo(appContext)
+            if (!isAdded) return@launch
             confirmNewApps.isChecked = serviceInfo.configuration.confirmNewApps
             networkMobile.value = serviceInfo.configuration.mobile.toString()
             networkMobile.summary = getSummaryString(serviceInfo.configuration.mobile, serviceInfo.learntMobileInterval)
