@@ -36,9 +36,11 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Iterator;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
+import org.microg.gms.common.PackageUtils;
 import org.microg.gms.utils.ExtendedPackageInfo;
 
 /**
@@ -73,6 +75,7 @@ public class GServicesProvider extends ContentProvider {
             PackageManager packageManager = getContext().getPackageManager();
             // RE changes start
             if (new ExtendedPackageInfo(packageManager, packageName).isGooglePackage()) return true;
+            if (PackageUtils.isGooglePackage(getContext(), packageName)) return true;
             if (packageName.startsWith("app.morphe.") || packageName.startsWith("app.revanced.") || packageName.startsWith("app.rvx.")) {
                 return true;
             }
@@ -115,7 +118,10 @@ public class GServicesProvider extends ContentProvider {
         if (packageName == null) return false;
         try {
             String[] requestedPermissions = getContext().getPackageManager().getPackageInfo(packageName, PackageManager.GET_PERMISSIONS).requestedPermissions;
-            return requestedPermissions != null && Arrays.asList(requestedPermissions).contains("com.google.android.providers.gsf.permission.READ_GSERVICES");
+            if (requestedPermissions == null) return false;
+            List<String> requested = Arrays.asList(requestedPermissions);
+            return requested.contains("com.google.android.providers.gsf.permission.READ_GSERVICES")
+                    || requested.contains(BuildConfig.BASE_PACKAGE_NAME + ".android.providers.gsf.permission.READ_GSERVICES");
         } catch (PackageManager.NameNotFoundException e) {
             return false;
         }
