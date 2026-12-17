@@ -19,6 +19,7 @@ package org.microg.gms.ui
 
 import android.content.ComponentName
 import android.content.Context
+import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
 import android.util.Log
@@ -38,7 +39,21 @@ object LauncherEntries {
     private const val INFO = "org.microg.gms.ui.SettingsActivityInfo"
 
     @JvmStatic
-    fun isIconHidden(context: Context): Boolean = !isEnabled(context, LAUNCHER)
+    fun isIconHidden(context: Context): Boolean = try {
+        val launcher = Intent(Intent.ACTION_MAIN)
+            .addCategory(Intent.CATEGORY_LAUNCHER)
+            .setPackage(context.packageName)
+        val launcherComponent = ComponentName(context, LAUNCHER)
+        val entries = context.packageManager.queryIntentActivities(launcher, 0)
+        entries.none { info ->
+            val activity = info.activityInfo ?: return@none false
+            activity.packageName == launcherComponent.packageName &&
+                    activity.name == launcherComponent.className
+        }
+    } catch (e: Exception) {
+        Log.w(TAG, "Failed to query launcher entry", e)
+        !isEnabled(context, LAUNCHER)
+    }
 
     @JvmStatic
     fun setIconHidden(context: Context, hidden: Boolean) {

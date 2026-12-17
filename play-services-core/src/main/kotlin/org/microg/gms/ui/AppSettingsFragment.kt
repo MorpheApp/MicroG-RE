@@ -62,8 +62,10 @@ class AppSettingsFragment : ResourceSettingsFragment() {
                 } else {
                     if (shouldHide) {
                         showHideLauncherIconConfirmationDialog()
+                        false
+                    } else {
+                        true
                     }
-                    false
                 }
             }
         }
