@@ -90,7 +90,10 @@ class SignInProxyActivity : CredentialProviderActivity() {
             putParcelable(GOOGLE_ID_BUNDLE_KEY_PROFILE_PICTURE_URI, signInCredential.profilePictureUri)
         }
 
-        val credential = CustomCredential(TYPE_GOOGLE_ID_TOKEN_CREDENTIAL, credentialData)
+        val credentialType = intent.getStringExtra(GOOGLE_ID_CREDENTIAL_TYPE)
+            ?.takeIf { isGoogleIdTokenCredentialType(it) }
+            ?: STOCK_TYPE_GOOGLE_ID_TOKEN_CREDENTIAL
+        val credential = CustomCredential(credentialType, credentialData)
         val response = GetCredentialResponse(credential)
 
         val resultIntent = Intent()

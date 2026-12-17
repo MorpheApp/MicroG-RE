@@ -50,9 +50,10 @@ open class GoogleIdService : CredentialProviderService() {
         runCatching {
             val credentialEntries = request.beginGetCredentialOptions
                 .flatMap { option ->
-                    when (option.type) {
-                        TYPE_GOOGLE_ID_TOKEN_CREDENTIAL -> handleGoogleIdTokenRequest(option, request)
-                        else -> emptyList<CredentialEntry>().also {
+                    if (isGoogleIdTokenCredentialType(option.type)) {
+                        handleGoogleIdTokenRequest(option, request)
+                    } else {
+                        emptyList<CredentialEntry>().also {
                             Log.d(TAG, "Unsupported credential type: ${option.type}")
                         }
                     }
@@ -105,7 +106,7 @@ open class GoogleIdService : CredentialProviderService() {
         title: String,
         requestCode: Int
     ): CredentialEntry {
-        val intent = createGoogleIdIntent(params, callingPackage, accountName)
+        val intent = createGoogleIdIntent(params, callingPackage, accountName, option.type)
         val pendingIntent = PendingIntent.getActivity(
             this,
             requestCode,
@@ -128,9 +129,11 @@ open class GoogleIdService : CredentialProviderService() {
     private fun createGoogleIdIntent(
         params: GoogleIdRequestParams,
         callingPackage: String,
-        accountName: String?
+        accountName: String?,
+        credentialType: String
     ): Intent = Intent(this, SignInProxyActivity::class.java).apply {
         accountName?.let { putExtra(GOOGLE_ID_SIWG_ACCOUNT_NAME, it) }
+        putExtra(GOOGLE_ID_CREDENTIAL_TYPE, credentialType)
         putExtra(GOOGLE_ID_SIWG_SERVER_CLIENT_ID, params.serverClientId ?: "")
         putExtra(GOOGLE_ID_SIWG_NONCE, params.nonce)
         putExtra(GOOGLE_ID_SIWG_CALLER_PACKAGE, callingPackage)
@@ -174,9 +177,14 @@ const val GOOGLE_ID_BUNDLE_KEY_FAMILY_NAME = "com.google.android.libraries.ident
 const val GOOGLE_ID_BUNDLE_KEY_PHONE_NUMBER = "com.google.android.libraries.identity.googleid.BUNDLE_KEY_PHONE_NUMBER"
 const val GOOGLE_ID_BUNDLE_KEY_PROFILE_PICTURE_URI = "com.google.android.libraries.identity.googleid.BUNDLE_KEY_PROFILE_PICTURE_URI"
 const val GOOGLE_ID_FILTER_BY_AUTHORIZED_ACCOUNTS = "com.google.android.libraries.identity.googleid.BUNDLE_KEY_FILTER_BY_AUTHORIZED_ACCOUNTS"
+const val GOOGLE_ID_CREDENTIAL_TYPE = "org.microg.gms.auth.credentials.provider.GOOGLE_ID_CREDENTIAL_TYPE"
 
 // Credential types
 const val TYPE_GOOGLE_ID_TOKEN_CREDENTIAL = "${BuildConfig.BASE_PACKAGE_NAME}.android.libraries.identity.googleid.TYPE_GOOGLE_ID_TOKEN_CREDENTIAL"
+const val STOCK_TYPE_GOOGLE_ID_TOKEN_CREDENTIAL = "com.google.android.libraries.identity.googleid.TYPE_GOOGLE_ID_TOKEN_CREDENTIAL"
+
+fun isGoogleIdTokenCredentialType(type: String): Boolean =
+    type == TYPE_GOOGLE_ID_TOKEN_CREDENTIAL || type == STOCK_TYPE_GOOGLE_ID_TOKEN_CREDENTIAL
 
 data class GoogleIdRequestParams(
     val isSignInWithGoogle: Boolean,
