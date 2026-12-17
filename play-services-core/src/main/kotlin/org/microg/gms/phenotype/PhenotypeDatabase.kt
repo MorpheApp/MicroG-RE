@@ -2242,7 +2242,7 @@ internal class PhenotypeDatabase(private val storageContext: Context) : SQLiteOp
     fun publishCommittedConfiguration(context: Context, packageName: String) {
         copyCommittedPackageToDeviceStorage(context, packageName)
         context.contentResolver.notifyChange(
-            android.net.Uri.Builder().scheme("content").authority(PHENOTYPE_CONTENT_AUTHORITY)
+            android.net.Uri.Builder().scheme("content").authority(PHENOTYPE_PROVIDER_AUTHORITY)
                 .appendPath(packageName).build(), null
         )
         for (target in listOf("com.google.android.apps.internal.mobdog", "com.google.android.apps.mobileutilities")) {
