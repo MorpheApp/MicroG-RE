@@ -18,8 +18,11 @@
 package org.microg.gms.ui.updater
 
 import android.app.Application
+import android.content.ComponentName
 import android.content.Context
+import android.content.pm.PackageManager
 import android.os.Build
+import android.util.Log
 import com.google.android.material.color.DynamicColors
 import org.microg.gms.crashlog.CrashLogWriter
 import org.microg.gms.ui.PureBlack
@@ -51,5 +54,33 @@ class UpdaterApplication : Application() {
         PureBlack.register(this)
         UpdateCheckScheduler.schedule(this)
         AppUpdater.persistDevChannelIfNeeded(this)
+        syncFidoHybridActivity()
+    }
+
+    /**
+     * Stops MicroG from competing with stock Google Play services for FIDO:/ passkey QR links
+     * when stock GMS is installed. The manifest ships the activity disabled; enable it only
+     * when there is no other GMS to handle the link.
+     */
+    private fun syncFidoHybridActivity() {
+        try {
+            val component = ComponentName(this, FIDO_HYBRID_ACTIVITY)
+            val pm = packageManager
+            val stockGmsInstalled = packageName != "com.google.android.gms" && try {
+                pm.getApplicationInfo("com.google.android.gms", 0).enabled
+            } catch (_: PackageManager.NameNotFoundException) {
+                false
+            }
+            val desired = if (stockGmsInstalled) {
+                PackageManager.COMPONENT_ENABLED_STATE_DISABLED
+            } else {
+                PackageManager.COMPONENT_ENABLED_STATE_ENABLED
+            }
+            if (pm.getComponentEnabledSetting(component) != desired) {
+                pm.setComponentEnabledSetting(component, desired, PackageManager.DONT_KILL_APP)
+            }
+        } catch (e: Exception) {
+            Log.w(TAG, "Failed to sync FIDO hybrid activity state", e)
+        }
     }
 }
