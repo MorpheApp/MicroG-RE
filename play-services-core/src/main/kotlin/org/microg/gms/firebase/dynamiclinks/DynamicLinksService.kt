@@ -31,6 +31,8 @@ import org.microg.gms.fido.core.map
 import org.microg.gms.appinivite.utils.DynamicLinkUtils
 import org.microg.gms.utils.singleInstanceOf
 import org.microg.gms.utils.warnOnTransactionIssues
+import java.net.HttpURLConnection
+import java.net.URL
 import java.net.URLEncoder
 
 private const val TAG = "DynamicLinksService"
@@ -58,9 +60,17 @@ class DynamicLinksServiceImpl(private val context: Context, private val callingP
                 val linkUri = Uri.parse(link)
                 if ("http" == linkUri.scheme || "https" == linkUri.scheme) {
                     val response = runCatching { withContext(Dispatchers.IO) { DynamicLinkUtils.requestLinkResponse(link, queue) } }.getOrNull()
+                    val intentData = response?.data_?.intentData?.takeIf { it.isNotEmpty() }
+                    if (intentData != null) {
+                        val data = DynamicLinkData(link, intentData, (response.data_?.app?.minAppVersion ?: 0).toInt(), System.currentTimeMillis(), null, null)
+                        Log.d(TAG, "getDynamicLink: $link -> $data")
+                        callback.onStatusDynamicLinkData(Status.SUCCESS, data)
+                        return@launchWhenCreated
+                    }
+                    val redirect = runCatching { withContext(Dispatchers.IO) { resolveLinkRedirect(link) } }.getOrNull()
                         ?: throw RuntimeException("requestLinkResponse failed")
-                    val data = DynamicLinkData(link, response.data_?.intentData, (response.data_?.app?.minAppVersion ?: 0).toInt(), System.currentTimeMillis(), null, null)
-                    Log.d(TAG, "getDynamicLink: $link -> $data")
+                    val data = DynamicLinkData(link, redirect, 0, System.currentTimeMillis(), null, null)
+                    Log.d(TAG, "getDynamicLink: $link -> $data (resolved redirect)")
                     callback.onStatusDynamicLinkData(Status.SUCCESS, data)
                     return@launchWhenCreated
                 }
@@ -130,4 +140,30 @@ class DynamicLinksServiceImpl(private val context: Context, private val callingP
     }
 
     override fun onTransact(code: Int, data: Parcel, reply: Parcel?, flags: Int) = warnOnTransactionIssues(code, reply, flags, TAG) { super.onTransact(code, data, reply, flags) }
+
+    private fun resolveLinkRedirect(link: String): String? {
+        val uri = Uri.parse(link)
+        if (uri.scheme != "https") return null
+        val host = uri.host?.lowercase().orEmpty()
+        if (host != "goo.gl" && !host.endsWith(".goo.gl")) return null
+        var connection: HttpURLConnection? = null
+        return try {
+            connection = (URL(link).openConnection() as HttpURLConnection).apply {
+                instanceFollowRedirects = false
+                requestMethod = "GET"
+                connectTimeout = 10_000
+                readTimeout = 10_000
+            }
+            val code = connection.responseCode
+            if (code in 300..399) {
+                val location = connection.getHeaderField("Location")
+                location?.takeIf {
+                    val target = Uri.parse(it)
+                    target.scheme == "https" && !target.host.isNullOrEmpty()
+                }
+            } else null
+        } finally {
+            connection?.disconnect()
+        }
+    }
 }
