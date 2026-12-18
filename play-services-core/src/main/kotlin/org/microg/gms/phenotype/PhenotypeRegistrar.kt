@@ -78,12 +78,12 @@ internal object PhenotypeRegistrar {
     private fun registerForPackage(context: Context, info: PackageInfo): FetchReason {
         val packageName = info.packageName
         // RE changes start
-        val targetPackage = resolveTargetGooglePackage(packageName)
+        val targetPackage = resolveTargetGooglePackage(packageName, context)
         // RE changes end
         @Suppress("DEPRECATION")
         val isGoogle = info.signatures.orEmpty().any { isGooglePackage(targetPackage, CertData(it.toByteArray())) }
         // RE changes start
-        val isModded = isModdedGooglePackage(packageName)
+        val isModded = isModdedGooglePackage(packageName, context)
         if (!isGoogle && !isModded) {
             return FetchReason.UNSPECIFIED
         }
