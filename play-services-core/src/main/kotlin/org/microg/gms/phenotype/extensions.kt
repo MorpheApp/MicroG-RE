@@ -35,7 +35,11 @@ import org.microg.gms.common.PackageUtils
 
 internal const val PHENOTYPE_LOG_TAG = "PhenotypeService"
 internal const val PHENOTYPE_CONTENT_AUTHORITY = "com.google.android.gms.phenotype"
+// RE changes start
+// Authority of our own ConfigurationProvider, as declared in the manifest. Change notifications
+// must use it: notifying the Google authority fails when no app provides it.
 internal const val PHENOTYPE_PROVIDER_AUTHORITY = "${BuildConfig.BASE_PACKAGE_NAME}.android.gms.phenotype"
+// RE changes end
 internal const val PHENOTYPE_INTERNAL_PACKAGE_PREFIX = "__internal."
 internal const val PHENOTYPE_WILDCARD_USER = "*"
 internal const val PHENOTYPE_CURRENT_TOKEN_PREFIX = "CURRENT:"
