@@ -5,6 +5,7 @@
 
 package org.microg.gms.potokens
 
+import android.os.Binder
 import android.util.Log
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleOwner
@@ -30,11 +31,14 @@ class PoTokensService : BaseService(TAG, GmsService.PO_TOKENS) {
 
     override fun handleServiceRequest(callback: IGmsCallbacks, request: GetServiceRequest, service: GmsService) {
         Log.d(TAG, "PoTokensApiService handleServiceRequest")
+        // Resolve the real package while still on the incoming Binder transaction.
+        val uid = Binder.getCallingUid()
+        val caller = PoTokenCaller(uid, request.packageName, packageManager.getPackagesForUid(uid))
         ProfileManager.ensureInitialized(this)
         callback.onPostInitCompleteWithConnectionInfo(
             CommonStatusCodes.SUCCESS,
             // RE changes start
-            PoTokensServiceImpl(request.packageName, singleInstanceOf { PoTokenHelper(applicationContext) }, lifecycle),
+            PoTokensServiceImpl(caller, singleInstanceOf { PoTokenHelper(applicationContext) }, lifecycle),
             // RE changes end
             ConnectionInfo().apply { features = FEATURES }
         )
@@ -42,8 +46,8 @@ class PoTokensService : BaseService(TAG, GmsService.PO_TOKENS) {
 }
 
 
-class PoTokensServiceImpl(
-    private val packageName: String,
+internal class PoTokensServiceImpl(
+    private val caller: PoTokenCaller,
     private val helper: PoTokenHelper,
     override val lifecycle: Lifecycle
 ) : IPoTokensService.Stub(), LifecycleOwner {
@@ -54,11 +58,11 @@ class PoTokensServiceImpl(
     }
 
     override fun responseStatusToken(call: ITokenCallbacks, i: Int, bArr: ByteArray) {
-        Log.d(TAG, "responseStatusToken packageName: $packageName")
+        caller.checkUid(Binder.getCallingUid())
         lifecycleScope.launchWhenStarted {
             Log.d(TAG, "responseStatusToken start")
             runCatching {
-                val bytes = helper.callPoToken(packageName, bArr)
+                val bytes = helper.callPoToken(caller.packageName, bArr)
                 Log.d(TAG, "responseStatusToken result: ${bytes.size}")
                 call.responseToken(Status.SUCCESS, PoToken(bytes))
             // RE changes start
