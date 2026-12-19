@@ -16,10 +16,10 @@
   -->
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <plurals name="gcm_registered_apps_counter">
-        <item quantity="one"><xliff:g example="1">%1$d</xliff:g> zaregistrovaná aplikace</item>
-        <item quantity="few"><xliff:g example="123">%1$d</xliff:g> zaregistrované aplikace</item>
-        <item quantity="many"><xliff:g example="123">%1$d</xliff:g> zaregistrovaných aplikací</item>
-        <item quantity="other"><xliff:g example="123">%1$d</xliff:g> zaregistrovaných aplikací</item>
+        <item quantity="one"><xliff:g example="1">%1$d</xliff:g> registrovaná aplikace</item>
+        <item quantity="few"><xliff:g example="123">%1$d</xliff:g> registrované aplikace</item>
+        <item quantity="many"><xliff:g example="123">%1$d</xliff:g> registrovaných aplikací</item>
+        <item quantity="other"><xliff:g example="123">%1$d</xliff:g> registrovaných aplikací</item>
     </plurals>
     <plurals name="cond_perm_summary">
         <item quantity="one">Oprávnění požadované pro správnou funkci microG nebylo uděleno.</item>
@@ -46,5 +46,17 @@
         <item quantity="other">Zbývá %d minuty</item>
     </plurals>
     <!-- Under the title of the contributors sheet: how many are listed for the period picked. -->
+    <plurals name="people_contributor_count">
+        <item quantity="one">%s uživatel</item>
+        <item quantity="few">%s uživatelů</item>
+        <item quantity="many">%s uživatelů</item>
+        <item quantity="other">%s uživatelů</item>
+    </plurals>
     <!-- Beside the name on the card a tapped contributor opens, how many commits they made in the period picked. %s is the number. -->
+    <plurals name="contributor_commits">
+        <item quantity="one">+%s commit</item>
+        <item quantity="few">+%s commitů</item>
+        <item quantity="many">+%s commitů</item>
+        <item quantity="other">+%s commitů</item>
+    </plurals>
 </resources>

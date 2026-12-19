@@ -87,7 +87,7 @@ Lütfen bir parola, PIN veya desen ekran kilidi ayarlayın."</string>
     <string name="perm_car_mileage_label">Araç kilometresi</string>
     <string name="perm_car_mileage_description">"Aracınızın kilometre bilgisine erişin"</string>
     <string name="perm_car_vendor_extension_label">Araç satıcı kanalı</string>
-    <string name="perm_car_vendor_extension_description">"Araca özgü bilgileri alışverişi için aracınızın satıcı kanalına erişin"</string>
+    <string name="perm_car_vendor_extension_description">"Araca özgü bilgilerin aktarılması için aracınızın satıcı kanalına erişin"</string>
     <string name="service_name_checkin">Cihaz Kaydı</string>
     <string name="service_name_mcs">Bulut Mesajlaşma</string>
     <string name="service_name_device_attestation">Cihaz Kanıtlama</string>
@@ -126,8 +126,8 @@ Lütfen bir parola, PIN veya desen ekran kilidi ayarlayın."</string>
     <string name="cond_gcm_bat_action">Optimizasyonları yoksay</string>
     <string name="cond_perm_title">İzin eksik</string>
     <string name="prefs_account">Hesap tercihleri</string>
-    <string name="prefs_account_privacy">Kişisel bilgiler ve gizlilik</string>
-    <string name="prefs_account_security">Oturum açma ve güvenlik</string>
+    <string name="prefs_account_privacy">Kişisel bilgiler &amp; gizlilik</string>
+    <string name="prefs_account_security">Oturum açma &amp; güvenlik</string>
     <string name="pref_auth_trust_google_title">Uygulama izinleri için Google\'a güven</string>
     <string name="pref_auth_trust_google_summary">Devre dışı bırakıldığında, bir uygulamanın yetkilendirme isteği Google\'a gönderilmeden önce kullanıcıya sorulur. Bazı uygulamalar bu devre dışı bırakıldığında Google hesabını kullanamaz.</string>
     <string name="pref_auth_visible_title">Uygulamalara hesapları bulma izni ver</string>
@@ -182,7 +182,7 @@ Lütfen bir parola, PIN veya desen ekran kilidi ayarlayın."</string>
     <string name="pref_gcm_confirm_new_apps_title">Yeni uygulamaları onayla</string>
     <string name="pref_gcm_confirm_new_apps_summary">Anlık bildirimler almak için yeni bir uygulama kaydederken izin isteyin</string>
     <string name="pref_about_title">MicroG RE hakkında</string>
-    <string name="pref_hide_launcher_icon"> Launcher\'da simgeyi gizle</string>
+    <string name="pref_hide_launcher_icon">Launcher\'da simgeyi gizle</string>
     <string name="hide_launcher_icon_dialog_message">Etkinleştirilirse MicroG, uygulama başlatıcınızda gizlenir. MicroG, cihazınızın sistem uygulama listesindeki uygulama bilgilerinden açılabılir.</string>
     <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
     <string name="hide_launcher_icon_switch_title">Simgesiz sürüme geçilsin mi?</string>
@@ -362,9 +362,9 @@ Bazı uygulamalar bu işlemden sonra tekrar kayıt olamayabilir. Bu uygulamalar�
     <string name="pref_allow_upload_game_played">Oynanan oyunun yüklenmesine izin ver</string>
     <string name="pref_allow_upload_game_played_summary">Devre dışı bırakıldığında, oyun oyuna giriş yaptıktan sonra oynanan oyun durumunu bildirmeyecektir ve bazı oyunlar giriş yapamayabilir.</string>
     <string name="pref_change_default_game_player">Oyunlar için hesap değiştir</string>
-    <string name="pref_change_default_game_player_summary">Oyunlar için varsayılan hesabı değiştirin ve oyuna göre hesabı değiştirin.</string>
+    <string name="pref_change_default_game_player_summary">Oyunlar için varsayılan hesabı değiştirin &amp; oyuna göre hesabı değiştirin.</string>
     <string name="pref_delete_game_account_data">Play Oyunlar verilerini sil</string>
-    <string name="pref_delete_game_account_data_summary">Play Oyunlar hesabını ve tüm verileri silin ve bireysel oyun verilerini silin.</string>
+    <string name="pref_delete_game_account_data_summary">Play Oyunlar hesabını &amp; tüm verileri silin &amp; bireysel oyun verilerini silin.</string>
     <string name="credentials_assisted_cancel">Vazgeç</string>
     <string name="credentials_assisted_continue">Devam et</string>
     <string name="credentials_assisted_confirmation_header">Oturumunuz açılıyor</string>
@@ -391,14 +391,14 @@ Bazı uygulamalar bu işlemden sonra tekrar kayıt olamayabilir. Bu uygulamalar�
     <string name="games_leaderboard_empty_text">Bu oyun için liderlik tablosu yok</string>
     <string name="games_leaderboard_list_title">Sıralamalar</string>
     <string name="games_leaderboards_score_label">Skor: %1$s</string>
-    <string name="games_snapshot_empty_text">No game saves have been saved yet</string>
-    <string name="games_snapshot_choose_btn_text">select</string>
-    <string name="games_snapshot_delete_btn_text">delete</string>
+    <string name="games_snapshot_empty_text">Henüz hiçbir oyun kaydı alınmadı</string>
+    <string name="games_snapshot_choose_btn_text">seç</string>
+    <string name="games_snapshot_delete_btn_text">sil</string>
     <string name="games_delete_snapshot_dialog_title">Kaydedilmiş oyunu sil</string>
     <string name="games_delete_snapshot_dialog_message">Bu kaydedilmiş oyunu silmek istediğinizden emin misiniz?</string>
     <string name="games_delete_snapshot_dialog_cancel">İptal</string>
     <string name="games_delete_snapshot_dialog_ok">Tamam</string>
-    <string name="games_delete_snapshot_error">Deletion failed, please try again later</string>
+    <string name="games_delete_snapshot_error">Silme işlemi başarısız oldu, lütfen daha sonra tekrar deneyin</string>
     <string name="games_state_description_signed_out">Oturum kapatıldı</string>
     <string name="games_state_description_delete">Sil</string>
     <string name="games_change_button_text">Değiştir</string>
@@ -409,11 +409,11 @@ Bazı uygulamalar bu işlemden sonra tekrar kayıt olamayabilir. Bu uygulamalar�
     <string name="games_change_per_game_description">Seçili bir oyun için hesabı değiştirmek veya oturumu kapatmak, o oyundaki ilerlemenizi ve ayarlarınızı sıfırlayabilir.</string>
     <string name="games_change_default_account_for_all_games_dialog_title">Yeni varsayılan hesap için bir seçenek belirleyin</string>
     <string name="games_change_default_account_for_all_games_dialog_description">Geçerli varsayılan hesap: %1$s</string>
-    <string name="games_change_default_account_for_all_games_dialog_option_only_for_new_games_title">Change the default account only for new games </string>
+    <string name="games_change_default_account_for_all_games_dialog_option_only_for_new_games_title">Varsayılan hesabı yalnızca yeni oyunlar için değiştirin </string>
     <string name="games_change_default_account_for_all_games_dialog_option_only_for_new_games_description">Oynadığınız oyunların ilerlemesine ve ayarlarına erişiminizi kaybetmezsiniz. Ancak ilerlemeniz hesaplar arasında bölünecektir.</string>
-    <string name="games_change_default_account_for_all_games_dialog_option_for_all_games_title"> Change the default account for all games </string>
+    <string name="games_change_default_account_for_all_games_dialog_option_for_all_games_title"> Varsayılan hesabı tüm oyunlar için değiştirin </string>
     <string name="games_change_default_account_for_all_games_dialog_option_for_all_games_description">Oynadığınız oyunların ilerlemesine ve ayarlarına erişiminizi kaybedebilirsiniz. Değişiklikleri uygulamak için oyunu yeniden başlatacağız.</string>
-    <string name="games_change_default_account_for_all_games_dialog_option_sign_out_of_all_games_title"> Sign out of all games </string>
+    <string name="games_change_default_account_for_all_games_dialog_option_sign_out_of_all_games_title"> Tüm oyunlardan çıkış yapın </string>
     <string name="games_change_default_account_for_all_games_dialog_option_sign_out_of_all_games_description">Oynadığınız oyunların ilerlemesine ve ayarlarına erişiminizi kaybedebilirsiniz. Değişiklikleri uygulamak için oyunu yeniden başlatacağız.</string>
     <string name="games_change_per_game_dialog_title">Bu oyun için bir seçenek belirleyin</string>
     <string name="games_change_per_game_dialog_description">Hesabı değiştirmek veya oturumu kapatmak, oyunun ilerlemesini ve ayarlarını sıfırlayabilir</string>
@@ -425,7 +425,7 @@ Bazı uygulamalar bu işlemden sonra tekrar kayıt olamayabilir. Bu uygulamalar�
     <string name="games_change_default_account_for_all_games_snackbar_success_message">Tüm oyunlara %1$s ile giriş yapacaksınız</string>
     <string name="games_change_default_account_for_new_games_snackbar_success_message">Yeni oyunlara %1$s ile giriş yapacaksınız</string>
     <string name="games_account_display_content">Geçerli hesap: %1$s</string>
-    <string name="games_delete_profile_header">Delete Play Games account &amp; all data</string>
+    <string name="games_delete_profile_header">Play Games hesabını &amp; tüm verilerini sil</string>
     <string name="games_delete_profile_explanation">Google Play Oyunlar hesabınızı, XP\'nizi ve tüm profil verilerinizi kalıcı olarak silin. Bu işlem, oynadığınız oyunlardaki skorlarınızı, ilerlemenizi (kayıtlı oyunlar) ve ayarlarınızı da silebilir.</string>
     <string name="games_delete_profile_button">Kalıcı olarak sil</string>
     <string name="games_delete_game_data_header">Tek tek oyun verilerini sil</string>
@@ -446,7 +446,7 @@ Bazı uygulamalar bu işlemden sonra tekrar kayıt olamayabilir. Bu uygulamalar�
     <string name="family_management_delete_family_group">Aile grubunu sil</string>
     <string name="family_management_leave_family_password_title">Aile grubundan ayrılmak için şifrenizi onaylayın</string>
     <string name="family_management_delete_family_password_title">Aile grubunu silmek için şifrenizi onaylayın</string>
-    <string name="family_management_remove_member_password_title">\"%s\" öğesini kaldırmak için şifrenizi onaylayın</string>
+    <string name="family_management_remove_member_password_title">\"%s\"yi kaldırmak için şifrenizi onaylayın</string>
     <string name="family_management_invite_family_member">Aile üyelerini davet et</string>
     <string name="family_management_invite_slots_left">%1$d davet hakkı kaldı</string>
     <string name="family_management_cancel_invite">Daveti iptal et</string>
@@ -489,8 +489,8 @@ Bazı uygulamalar bu işlemden sonra tekrar kayıt olamayabilir. Bu uygulamalar�
     <string name="location_sharing_confirm_dialog_title">Konum Paylaşımı\'nı Etkinleştir</string>
     <string name="location_sharing_confirm_dialog_text">Konumunuzu paylaştığınız kişiler her zaman şunları görebilir:\n·Adınız ve fotoğrafınız\n·Cihazınızın son konumu, Google hizmeti kullanmıyor olsanız bile\n·Cihazınızın pil gücü ve şarj olup olmadığı\n·Konum Paylaşımı bildirimi eklerlerse varış ve ayrılış saatiniz</string>
     <!-- Passkey management -->
-    <string name="pref_passkey_manager_title">Anahtarları yönet</string>
-    <string name="pref_passkey_manager_empty_title">Kayıtlı anahtar yok</string>
+    <string name="pref_passkey_manager_title">Geçiş anahtarlarını yönet</string>
+    <string name="pref_passkey_manager_empty_title">Kayıtlı geçiş anahtarı yok</string>
     <string name="pref_passkey_manager_description">Üçüncü taraf uygulamalar anahtar kaydettiğinde microG yerel bir kayıt tutar. Bir uygulama anahtarı microG\'ye bildirmeden silerse kayıt kalıcı olarak kalabilir. Bu tür kalıntı girişleri buradan kaldırabilirsiniz.</string>
     <string name="pref_passkey_manager_delete_dialog_title">Anahtarı sil</string>
     <string name="pref_passkey_manager_delete_dialog_message">\"%2$s\" için \"%1$s\" üzerindeki anahtarı sil. Bu işlem geri alınamaz; tekrar giriş yapmak için yeni bir anahtar kaydetmeniz gerekecek.</string>
