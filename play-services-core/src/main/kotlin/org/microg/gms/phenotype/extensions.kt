@@ -84,8 +84,8 @@ internal fun Context.verifyPhenotypeCaller(callingPackage: String?) {
     if (Binder.getCallingUid() != Process.myUid()) {
         val uidPackages = packageManager.getPackagesForUid(Binder.getCallingUid()).orEmpty()
         // RE changes start
-        if (uidPackages.any { isModdedGooglePackage(it, this) }) return
-        if (callingPackage != null && isModdedGooglePackage(callingPackage, this)) return
+        if (uidPackages.any { isModdedGooglePackage(it) }) return
+        if (callingPackage != null && isModdedGooglePackage(callingPackage)) return
         if (callingPackage != null && uidPackages.any {
             resolveTargetGooglePackage(it, this) == resolveTargetGooglePackage(callingPackage, this)
         }) return
@@ -98,44 +98,22 @@ internal fun Context.assertPhenotypeFirstParty() {
     if (Binder.getCallingUid() != Process.myUid()) {
         val uidPackages = packageManager.getPackagesForUid(Binder.getCallingUid()).orEmpty()
         // RE changes start
-        if (uidPackages.any { isModdedGooglePackage(it, this) }) return
+        if (uidPackages.any { isModdedGooglePackage(it) }) return
         // RE changes end
         PackageUtils.assertGooglePackagePermission(this, GooglePackagePermission.APP_CERT)
     }
 }
 
 // RE changes start
-internal fun isModdedGooglePackage(packageName: String, context: Context? = null): Boolean {
-    if (packageName.startsWith("app.morphe.") ||
-        packageName.startsWith("app.revanced.") ||
-        packageName.startsWith("app.rvx.") ||
-        packageName == "app.morphe.android.apps.photos" ||
-        PackageUtils.KNOWN_GOOGLE_PACKAGES.containsKey(packageName)
-    ) {
-        return true
-    }
-    // Patched apps cloned under a custom package name carry SPOOFED_PACKAGE_NAME metadata
-    // instead of one of the known prefixes (see #423). Trust them when the metadata points
-    // at a Google package, so the phenotype access checks do not lock them out.
-    if (context != null) {
-        val spoofed = PackageSpoofUtils.spoofPackageName(context.packageManager, packageName)
-        if (!spoofed.isNullOrEmpty() && spoofed != packageName &&
-            (spoofed.startsWith("com.google.") || spoofed.startsWith("com.android."))
-        ) {
-            return true
-        }
-    }
-    return false
+internal fun isModdedGooglePackage(packageName: String): Boolean {
+    return packageName.startsWith("app.morphe.") ||
+            packageName.startsWith("app.revanced.") ||
+            packageName.startsWith("app.rvx.") ||
+            packageName == "app.morphe.android.apps.photos" ||
+            PackageUtils.KNOWN_GOOGLE_PACKAGES.containsKey(packageName)
 }
 
 internal fun resolveTargetGooglePackage(packageName: String, context: Context? = null): String {
-    val separator = packageName.indexOf('#')
-    if (separator >= 0) {
-        // owner#package namespaces: spoof only the owner, the namespace is not a package name.
-        val namespace = packageName.substring(0, separator)
-        val owner = packageName.substring(separator + 1)
-        return "$namespace#${resolveTargetGooglePackage(owner, context)}"
-    }
     if (context != null) {
         val spoofed = PackageSpoofUtils.spoofPackageName(context.packageManager, packageName)
         if (!spoofed.isNullOrEmpty() && spoofed != packageName) {
@@ -184,8 +162,8 @@ internal fun Context.assertPhenotypeNamespaceAccess(
     if (Binder.getCallingUid() == Process.myUid()) return
     val uidPackages = packageManager.getPackagesForUid(Binder.getCallingUid()).orEmpty()
     // RE changes start
-    if (uidPackages.any { isModdedGooglePackage(it, this) }) return
-    if (callingPackage != null && isModdedGooglePackage(callingPackage, this)) return
+    if (uidPackages.any { isModdedGooglePackage(it) }) return
+    if (callingPackage != null && isModdedGooglePackage(callingPackage)) return
     if (packageName.isNullOrEmpty()) return
     val targetCaller = resolveTargetGooglePackage(callingPackage.orEmpty(), this)
     val targetPkg = resolveTargetGooglePackage(packageName, this)

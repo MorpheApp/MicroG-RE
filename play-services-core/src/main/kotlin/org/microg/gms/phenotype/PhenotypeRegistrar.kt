@@ -83,7 +83,7 @@ internal object PhenotypeRegistrar {
         @Suppress("DEPRECATION")
         val isGoogle = info.signatures.orEmpty().any { isGooglePackage(targetPackage, CertData(it.toByteArray())) }
         // RE changes start
-        val isModded = isModdedGooglePackage(packageName, context)
+        val isModded = isModdedGooglePackage(packageName)
         if (!isGoogle && !isModded) {
             return FetchReason.UNSPECIFIED
         }
