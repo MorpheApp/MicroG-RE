@@ -30,6 +30,7 @@ import android.os.RemoteException;
 import android.os.ResultReceiver;
 import android.util.Log;
 
+import androidx.annotation.Nullable;
 import androidx.core.app.PendingIntentCompat;
 import androidx.legacy.content.WakefulBroadcastReceiver;
 
@@ -74,11 +75,20 @@ public class CheckinService extends IntentService {
         super(TAG);
     }
 
+    @Override
+    public int onStartCommand(@Nullable Intent intent, int flags, int startId) {
+        // Must run on the main thread for every start. IntentService processes intents one at a
+        // time on a worker thread, so calling startForeground() from onHandleIntent() can be delayed
+        // past the foreground service start timeout while an earlier checkin is still running.
+        ForegroundServiceContext.completeForegroundService(this, intent, TAG);
+        return super.onStartCommand(intent, flags, startId);
+    }
+
     @SuppressWarnings("MissingPermission")
     @Override
-    protected void onHandleIntent(Intent intent) {
+    protected void onHandleIntent(@Nullable Intent intent) {
         try {
-            ForegroundServiceContext.completeForegroundService(this, intent, TAG);
+            if (intent == null) return;
             if (CheckinPreferences.isEnabled(this)) {
                 LastCheckinInfo info = CheckinManager.checkin(this, intent.getBooleanExtra(EXTRA_FORCE_CHECKIN, false));
                 if (info != null) {
@@ -104,8 +114,9 @@ public class CheckinService extends IntentService {
             if (intent != null) {
                 WakefulBroadcastReceiver.completeWakefulIntent(intent);
             }
+            // Do not call stopSelf() here. IntentService stops itself once all queued intents are
+            // handled, and stopping early drops queued foreground starts and crashes the app.
             schedule(this);
-            stopSelf();
         }
     }
 
