@@ -23,9 +23,9 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
-    android:paddingStart="24dp"
-    android:paddingEnd="24dp"
-    android:paddingBottom="24dp">
+    android:paddingStart="16dp"
+    android:paddingEnd="16dp"
+    android:paddingBottom="16dp">
 
     <com.google.android.material.bottomsheet.BottomSheetDragHandleView
         android:layout_width="match_parent"
@@ -57,8 +57,8 @@
                      its theme-following tone (set in AppUpdater). -->
                 <com.google.android.material.imageview.ShapeableImageView
                     android:id="@+id/update_logo"
-                    android:layout_width="56dp"
-                    android:layout_height="56dp"
+                    android:layout_width="64dp"
+                    android:layout_height="64dp"
                     android:importantForAccessibility="no"
                     android:scaleType="fitCenter"
                     android:src="@drawable/ic_microg_logo"
@@ -83,14 +83,14 @@
                         android:id="@+id/update_prerelease_badge"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="6dp"
+                        android:layout_marginTop="4dp"
                         android:background="@drawable/update_badge_background"
-                        android:paddingStart="12dp"
+                        android:paddingStart="8dp"
                         android:paddingTop="4dp"
-                        android:paddingEnd="12dp"
+                        android:paddingEnd="8dp"
                         android:paddingBottom="4dp"
                         android:text="@string/update_prerelease_badge"
-                        android:textAppearance="?attr/textAppearanceLabelLarge"
+                        android:textAppearance="?attr/textAppearanceLabelMedium"
                         android:textColor="?attr/colorOnTertiaryContainer"
                         android:visibility="gone"
                         tools:visibility="visible" />
@@ -102,15 +102,15 @@
                 style="?attr/materialCardViewFilledStyle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
+                android:layout_marginTop="16dp"
                 app:cardBackgroundColor="?attr/colorSurfaceContainerHigh"
-                app:shapeAppearance="?attr/shapeAppearanceCornerExtraLarge">
+                app:shapeAppearance="?attr/shapeAppearanceCornerLargeIncreased">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="20dp">
+                    android:padding="16dp">
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -167,7 +167,7 @@
                                 android:id="@+id/update_version_to"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:textAppearance="?attr/textAppearanceTitleLargeEmphasized"
+                                android:textAppearance="?attr/textAppearanceTitleMediumEmphasized"
                                 android:textColor="?attr/colorOnSurface"
                                 tools:text="v7.4.1" />
                         </LinearLayout>
@@ -177,7 +177,7 @@
                         android:id="@+id/update_size_divider"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="16dp"
+                        android:layout_marginTop="12dp"
                         android:layout_marginBottom="12dp" />
 
                     <TextView
@@ -195,12 +195,12 @@
                 android:id="@+id/update_notes_header"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
+                android:layout_marginTop="16dp"
                 android:layout_marginBottom="8dp"
                 android:paddingStart="4dp"
                 android:paddingEnd="4dp"
                 android:text="@string/update_whats_new"
-                android:textAppearance="?attr/textAppearanceTitleSmall"
+                android:textAppearance="?attr/textAppearanceLabelLarge"
                 android:textColor="?attr/colorOnSurfaceVariant"
                 android:visibility="gone" />
 
@@ -233,7 +233,7 @@
                 style="?attr/materialCardViewFilledStyle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
+                android:layout_marginTop="8dp"
                 android:clickable="true"
                 android:focusable="true"
                 app:cardBackgroundColor="?attr/colorSurfaceContainerHigh"
@@ -243,7 +243,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center_vertical"
-                    android:minHeight="56dp"
+                    android:minHeight="52dp"
                     android:orientation="horizontal"
                     android:paddingStart="16dp"
                     android:paddingEnd="12dp">
@@ -266,19 +266,19 @@
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 
-    <!-- Actions: one prominent primary action, then the two secondary choices side by side.
-         Each button grows when a translated label wraps, so none can be clipped. -->
+    <!-- Actions: the filled primary action, then the two outlined secondary choices side by side,
+         all of one size. Each button grows when a translated label wraps, so none can be clipped. -->
     <com.google.android.material.button.MaterialButton
         android:id="@+id/update_action_update"
         style="?attr/materialButtonStyle"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="20dp"
+        android:layout_marginTop="16dp"
         android:insetTop="0dp"
         android:insetBottom="0dp"
-        android:minHeight="56dp"
+        android:minHeight="52dp"
         android:text="@string/update_now"
-        android:textAppearance="?attr/textAppearanceTitleMedium" />
+        android:textAppearance="?attr/textAppearanceTitleSmall" />
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -288,15 +288,16 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/update_action_ignore"
-            style="?attr/materialButtonTonalStyle"
+            style="?attr/materialButtonOutlinedStyle"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginEnd="4dp"
             android:layout_weight="1"
             android:insetTop="0dp"
             android:insetBottom="0dp"
-            android:minHeight="48dp"
-            android:text="@string/update_ignore" />
+            android:minHeight="52dp"
+            android:text="@string/update_ignore"
+            android:textAppearance="?attr/textAppearanceTitleSmall" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/update_action_cancel"
@@ -307,7 +308,8 @@
             android:layout_weight="1"
             android:insetTop="0dp"
             android:insetBottom="0dp"
-            android:minHeight="48dp"
-            android:text="@string/update_later" />
+            android:minHeight="52dp"
+            android:text="@string/update_later"
+            android:textAppearance="?attr/textAppearanceTitleSmall" />
     </LinearLayout>
 </LinearLayout>

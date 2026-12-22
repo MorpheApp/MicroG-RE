@@ -22,10 +22,10 @@
     android:layout_height="wrap_content"
     android:gravity="center_vertical"
     android:orientation="horizontal"
-    android:paddingStart="8dp"
+    android:paddingStart="18dp"
     android:paddingTop="20dp"
-    android:paddingEnd="8dp"
-    android:paddingBottom="8dp">
+    android:paddingEnd="16dp"
+    android:paddingBottom="18dp">
 
     <ImageView
         android:id="@+id/section_icon"
@@ -39,8 +39,8 @@
         android:id="@+id/section_title"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginStart="8dp"
+        android:layout_marginStart="14dp"
         android:textAppearance="?attr/textAppearanceTitleSmall"
-        android:textColor="?attr/colorPrimary"
+        android:textColor="?attr/colorOnSurfaceVariant"
         tools:text="Prior development" />
 </LinearLayout>

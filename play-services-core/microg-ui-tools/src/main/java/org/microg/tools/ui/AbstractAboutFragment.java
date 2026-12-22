@@ -18,7 +18,6 @@ package org.microg.tools.ui;
 
 import android.content.Context;
 import android.content.Intent;
-import android.graphics.drawable.GradientDrawable;
 import android.net.Uri;
 import android.os.Bundle;
 import android.provider.Settings;
@@ -193,15 +192,13 @@ public abstract class AbstractAboutFragment extends Fragment {
         aboutRoot.findViewById(R.id.about_close).setOnClickListener(v ->
                 requireActivity().getOnBackPressedDispatcher().onBackPressed());
 
-        // Close stays on screen, as on the contributors and supporters pages: on the page's own
-        // background, with the page fading out over a strip above it and scrolling on under it.
+        // Close stays on screen, as on the contributors and supporters pages, with the page
+        // scrolling on under it.
         View content = aboutRoot.findViewById(R.id.main_container);
-        View actions = aboutRoot.findViewById(R.id.about_actions);
         View buttons = aboutRoot.findViewById(R.id.about_buttons);
-        int background = MaterialColors.getColor(aboutRoot, R.attr.colorSettingsPage);
-        buttons.setBackgroundColor(background);
-        aboutRoot.findViewById(R.id.about_actions_fade).setBackground(new GradientDrawable(
-                GradientDrawable.Orientation.TOP_BOTTOM, new int[]{background & 0x00FFFFFF, background}));
+        int page = MaterialColors.getColor(aboutRoot, R.attr.colorSettingsPage);
+        FrostedDrawable.apply(aboutRoot.findViewById(R.id.about_close_glass), aboutRoot.findViewById(R.id.about_scroll),
+                page, page, Float.MAX_VALUE, Float.MAX_VALUE);
 
         // Full screen page: keep content clear of the system bars while scrolling under them, and
         // leave room at its end to bring the last of it out from under Close.
@@ -213,11 +210,11 @@ public abstract class AbstractAboutFragment extends Fragment {
         final int buttonsBottom = buttons.getPaddingBottom();
         ViewCompat.setOnApplyWindowInsetsListener(aboutRoot, (v, insets) -> {
             Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout());
-            content.setPadding(padLeft + bars.left, padTop + bars.top, padRight + bars.right, actions.getHeight());
+            content.setPadding(padLeft + bars.left, padTop + bars.top, padRight + bars.right, buttons.getHeight());
             buttons.setPadding(buttonsLeft + bars.left, buttons.getPaddingTop(), buttonsRight + bars.right, buttonsBottom + bars.bottom);
             return insets;
         });
-        actions.addOnLayoutChangeListener((v, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom) -> {
+        buttons.addOnLayoutChangeListener((v, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom) -> {
             if (bottom - top != oldBottom - oldTop) {
                 content.setPadding(content.getPaddingLeft(), content.getPaddingTop(), content.getPaddingRight(), bottom - top);
             }

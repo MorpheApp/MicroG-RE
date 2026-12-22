@@ -70,7 +70,7 @@
     <style name="ThemeOverlay.MicroG.PeoplePage" parent="">
         <item name="android:windowNoTitle">true</item>
         <item name="android:windowIsFloating">false</item>
-        <item name="android:windowBackground">?android:attr/colorBackground</item>
+        <item name="android:windowBackground">?attr/colorSettingsPage</item>
         <item name="android:backgroundDimEnabled">false</item>
         <item name="android:windowDrawsSystemBarBackgrounds">true</item>
         <item name="android:windowAnimationStyle">@style/Animation.MicroG.PeoplePage</item>
