@@ -334,6 +334,7 @@ Ezinye izinhlelo zingase zingakwazi ukubhalisa futhi ngemuva kwalesi senzo. Kung
     <string name="push_notifications_summary_automatic">VULWE / Ngokuzenzakalela: %s</string>
     <string name="push_notifications_summary_manual">VULWE / Ngokwengeza: %s</string>
     <string name="push_notifications_summary_values_seconds">%s izimisekela</string>
+    <string name="push_notifications_summary_values_minutes">imizuzu u%s</string>
     <string name="pref_vending_licensing_category">I-Google Play Licensing</string>
     <string name="pref_vending_licensing_enable_switch">Phendula izicelo zokuqinisekisa i-license</string>
     <string name="pref_vending_license_enable_summary">Ezamanye izinhlelo zidinga ukuqinisekisa ukuthi uzithengile ku-Google Play. Lapho kucelwa yinhlelo, i-microG ingalanda ubufakazi bokuthenga ku-Google. Uma ikhishwe, nomaUma kungeziwe i-akhawunti ye-Google, izicelo zokuqinisekisa layisense ziyingqayizana.</string>
@@ -450,6 +451,7 @@ Ezinye izinhlelo zingase zingakwazi ukubhalisa futhi ngemuva kwalesi senzo. Kung
     <string name="family_management_delete_family_password_title">Qinisekisa ipasiwedi ukuze ususe iqembu lomndeni</string>
     <string name="family_management_remove_member_password_title">Qinisekisa ipasiwedi ukuze ususe u\"%s\"</string>
     <string name="family_management_invite_family_member">Mema amalungu omndeni</string>
+    <string name="family_management_invite_slots_left">kusale izimemo ezi-%1$d</string>
     <string name="family_management_cancel_invite">Khansela isimemo</string>
     <string name="family_management_cancel_invite_success">Isimemo sikhanselwe ngempumelelo</string>
     <string name="family_management_cancel_invite_error">Kukhona inkinga ekukhanseleni isimemo. Zama futhi.</string>

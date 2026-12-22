@@ -31,17 +31,17 @@
         <item quantity="one">Zahtevajte manjkajoče dovoljenje</item>
         <item quantity="two">Zahtevajte manjkajoči dovoljenji</item>
         <item quantity="few">Zahtevajte manjkajoča dovoljenja</item>
-        <item quantity="other">Zahtevajte manjkajoča dovoljenja</item>
+        <item quantity="other">Zahtevajte manjkajočih dovoljenj</item>
     </plurals>
     <plurals name="update_download_seconds_left">
         <item quantity="one">Še %d sekunda</item>
-        <item quantity="two">Še %d sekunde</item>
+        <item quantity="two">Še %d sekundi</item>
         <item quantity="few">Še %d sekunde</item>
         <item quantity="other">Še %d sekund</item>
     </plurals>
     <plurals name="update_download_minutes_left">
         <item quantity="one">Še %d minuta</item>
-        <item quantity="two">Še %d minute</item>
+        <item quantity="two">Še %d minuti</item>
         <item quantity="few">Še %d minute</item>
         <item quantity="other">Še %d minut</item>
     </plurals>
@@ -49,14 +49,14 @@
     <plurals name="people_contributor_count">
         <item quantity="one">%s uporabnik</item>
         <item quantity="two">%s uporabnika</item>
-        <item quantity="few">%s uporabnikov</item>
+        <item quantity="few">%s uporabniki</item>
         <item quantity="other">%s uporabnikov</item>
     </plurals>
     <!-- Beside the name on the card a tapped contributor opens, how many commits they made in the period picked. %s is the number. -->
     <plurals name="contributor_commits">
-        <item quantity="one">+%s commit</item>
-        <item quantity="two">+%s commitov</item>
-        <item quantity="few">+%s commitov</item>
-        <item quantity="other">+%s commitov</item>
+        <item quantity="one">+%s dodatek</item>
+        <item quantity="two">+%s dodatka</item>
+        <item quantity="few">+%s dodatki</item>
+        <item quantity="other">+%s dodatkov</item>
     </plurals>
 </resources>
