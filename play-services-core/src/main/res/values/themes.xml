@@ -31,6 +31,7 @@
         <item name="popupMenuBackground">@drawable/popup_menu_background</item>
         <item name="actionOverflowMenuStyle">@style/Widget.MicroG.PopupMenu.Overflow</item>
         <item name="materialAlertDialogTheme">@style/Theme.Component.Material.AlertDialog</item>
+        <item name="dialogPanelBackground">@drawable/dialog_panel_background</item>
         <item name="snackbarStyle">@style/Theme.Component.Material.Snackbar</item>
         <item name="switchPreferenceCompatStyle">@style/Theme.Component.Material.SwitchPreferenceCompat</item>
         <item name="switchBarPreferenceStyle">@style/Theme.Component.SwitchBarPreference</item>

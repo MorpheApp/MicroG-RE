@@ -35,7 +35,6 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.lifecycleScope
 import com.google.android.gms.R
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -147,7 +146,7 @@ object LegacyMicroGDialog {
 
     private fun createDialog(activity: AppCompatActivity, state: State): AlertDialog? {
         val preferences = preferences(activity)
-        val builder = MaterialAlertDialogBuilder(activity).setTitle(R.string.legacy_microg_title)
+        val builder = activity.buildAlertDialog().setTitle(R.string.legacy_microg_title)
         if (state.dependentApps.isNotEmpty()) {
             if (preferences.getBoolean(PREF_IN_USE_SHOWN, false)) return null
             preferences.edit().putBoolean(PREF_IN_USE_SHOWN, true).apply()

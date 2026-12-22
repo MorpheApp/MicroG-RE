@@ -34,7 +34,6 @@ import androidx.recyclerview.widget.RecyclerView
 import com.google.android.gms.R
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.google.android.material.bottomsheet.BottomSheetDialog
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import org.microg.gms.ui.updater.AppUpdater
 import org.microg.tools.ui.ResourceSettingsFragment
 import java.util.Locale
@@ -112,7 +111,7 @@ class AppSettingsFragment : ResourceSettingsFragment() {
     }
 
     private fun showHideLauncherIconConfirmationDialog() {
-        MaterialAlertDialogBuilder(requireContext())
+        requireContext().buildAlertDialog()
             .setTitle(R.string.hide_launcher_icon_switch_title)
             .setMessage(R.string.hide_launcher_icon_switch_message)
             .setPositiveButton(R.string.hide_launcher_icon_switch_action) { _, _ ->

@@ -53,7 +53,6 @@ import com.google.android.gms.BuildConfig
 import com.google.android.gms.R
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.google.android.material.bottomsheet.BottomSheetDialog
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.gson.Gson
 import com.google.gson.JsonArray
 import com.google.gson.JsonObject
@@ -63,6 +62,7 @@ import org.microg.gms.settings.SettingsContract
 import org.microg.gms.settings.SettingsContract.App
 import org.microg.gms.settings.SettingsContract.Updater
 import org.microg.gms.ui.MainSettingsActivity
+import org.microg.gms.ui.buildAlertDialog
 import org.microg.gms.ui.updater.AppUpdater.UPDATE_COOLDOWN_MS
 import java.io.File
 import java.io.FileOutputStream
@@ -539,7 +539,7 @@ object AppUpdater {
     private fun showUpToDateDialog(activity: Activity, update: UpdateInfo) {
         if (isUpdateDialogShowing || isDownloadInProgress || isAbiWarningShowing) return
         isUpdateDialogShowing = true
-        val builder = MaterialAlertDialogBuilder(activity)
+        val builder = activity.buildAlertDialog()
             .setTitle(R.string.update_up_to_date_title)
             .setMessage(activity.getString(R.string.update_up_to_date_message, update.version))
             .setPositiveButton(android.R.string.ok, null)
@@ -599,7 +599,7 @@ object AppUpdater {
      * download and install the update by hand when the in-app update cannot be used.
      */
     private fun showErrorDialog(context: Context, message: String) {
-        MaterialAlertDialogBuilder(context)
+        context.buildAlertDialog()
             .setTitle(R.string.update_failed_title)
             .setMessage(message)
             .setPositiveButton(R.string.update_download_from_website) { _, _ ->
@@ -623,7 +623,7 @@ object AppUpdater {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && !activity.packageManager.canRequestPackageInstalls()) {
             pendingAction = action
             ensureLifecycleCallbacks(activity)
-            MaterialAlertDialogBuilder(activity)
+            activity.buildAlertDialog()
                 .setTitle(R.string.update_permission_required_title)
                 .setMessage(R.string.update_permission_required_message)
                 .setPositiveButton(R.string.update_open_settings) { _, _ ->
@@ -1129,7 +1129,7 @@ object AppUpdater {
         if (activity.isFinishing) return false
 
         isAbiWarningShowing = true
-        val dialog = MaterialAlertDialogBuilder(activity)
+        val dialog = activity.buildAlertDialog()
             .setTitle(R.string.abi_mismatch_title)
             .setMessage(R.string.abi_mismatch_message)
             .setCancelable(false)
@@ -1268,7 +1268,7 @@ object AppUpdater {
                 )
             }
             // Denied once: explain why it is needed, then ask again.
-            canAskAgain -> MaterialAlertDialogBuilder(activity)
+            canAskAgain -> activity.buildAlertDialog()
                 .setTitle(R.string.update_notification_permission_title)
                 .setMessage(R.string.update_notification_permission_message)
                 .setPositiveButton(R.string.update_notification_permission_allow) { _, _ ->
@@ -1283,7 +1283,7 @@ object AppUpdater {
                 .show()
             // Permanently denied ("don't ask again"): the system prompt is gone, so the
             // only remaining path is the per-app notification settings screen.
-            else -> MaterialAlertDialogBuilder(activity)
+            else -> activity.buildAlertDialog()
                 .setTitle(R.string.update_notification_permission_title)
                 .setMessage(R.string.update_notification_permission_message)
                 .setPositiveButton(R.string.update_notification_permission_open_settings) { _, _ ->

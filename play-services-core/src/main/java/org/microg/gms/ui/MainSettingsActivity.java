@@ -24,6 +24,7 @@ import org.microg.gms.common.Constants;
 import org.microg.gms.ui.settings.SettingsProvider;
 import org.microg.gms.ui.updater.AppUpdater;
 import org.microg.gms.ui.updater.UpdateCheckScheduler;
+import org.microg.tools.ui.FrostedDrawable;
 import org.microg.tools.ui.WindowInsetsHelper;
 
 import java.util.Objects;
@@ -95,6 +96,9 @@ public class MainSettingsActivity extends AppCompatActivity {
         // the FAB take the navigation bar / IME inset.
         WindowInsetsHelper.applySettingsInsets(findViewById(R.id.root_layout),
                 findViewById(R.id.nested_scroll_view), findViewById(R.id.preference_fab));
+
+        FrostedDrawable.applyAppBar(findViewById(R.id.app_bar), findViewById(R.id.nested_scroll_view));
+        FrostedDrawable.applyFab(findViewById(R.id.preference_fab), findViewById(R.id.nested_scroll_view));
 
         for (SettingsProvider settingsProvider : getAllSettingsProviders(this)) {
             settingsProvider.extendNavigation(getNavController());

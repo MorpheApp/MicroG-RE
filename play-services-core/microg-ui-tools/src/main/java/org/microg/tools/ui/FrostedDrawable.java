@@ -16,8 +16,10 @@
 
 package org.microg.tools.ui;
 
+import android.content.res.ColorStateList;
 import android.graphics.Canvas;
 import android.graphics.ColorFilter;
+import android.graphics.Outline;
 import android.graphics.Path;
 import android.graphics.PixelFormat;
 import android.graphics.RecordingCanvas;
@@ -27,6 +29,9 @@ import android.graphics.RenderEffect;
 import android.graphics.RenderNode;
 import android.graphics.Shader;
 import android.graphics.drawable.Drawable;
+import android.graphics.drawable.GradientDrawable;
+import android.graphics.drawable.LayerDrawable;
+import android.graphics.drawable.RippleDrawable;
 import android.os.Build;
 import android.view.View;
 import android.view.ViewTreeObserver;
@@ -36,40 +41,60 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 import androidx.core.graphics.ColorUtils;
+import androidx.core.widget.NestedScrollView;
 
 import com.google.android.material.color.MaterialColors;
+import com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton;
 
 /**
  * Background of a view floating over content that scrolls on under it, as Morphe Manager draws
  * its own: the content blurred under a thin tint. Solid where the platform cannot blur (before
  * API 31), so the content never reads through sharp.
  */
-public final class FrostedDrawable extends Drawable {
+public class FrostedDrawable extends Drawable {
     private static final int BLUR_RADIUS_DP = 20;
-    private static final int TINT_ALPHA = Math.round(0.55f * 255);
+    static final float TINT_ALPHA = 0.55f;
     private static final int BAND_INK_ALPHA = Math.round(0.06f * 255);
     private static final int BAND_CORNER_DP = 16;
+    private static final int RIPPLE_ALPHA = Math.round(0.1f * 255);
 
     /** Room a page leaves between a header band and its first line, over which the band fades in. */
     public static final int BAND_GAP_DP = 12;
 
-    private final float density;
-    private final int page;
-    private final int fill;
-    private final float topRadius;
-    private final float bottomRadius;
+    private final Backdrop backdrop;
     private final Path shape = new Path();
-    private final Blur blur;
+    private final int[] drawnAt = new int[2];
+    private final int[] hostAt = new int[2];
+    private float density;
+    private int page;
+    private int fill;
+    private int tint;
+    private float topRadius;
+    private float bottomRadius;
+    private Blur blur;
     private int alpha = 255;
 
-    private FrostedDrawable(View host, View content, int page, int fill, float topRadius, float bottomRadius) {
-        this.density = host.getResources().getDisplayMetrics().density;
+    /** What shows through the glass. */
+    interface Backdrop {
+        /** Draws it where it is on screen, in the coordinates of {@code host}, which is at {@code hostAt}. */
+        void draw(View host, int[] hostAt, Canvas canvas);
+
+        /** Whether it changed since it was last drawn. */
+        boolean isDirty(View host);
+    }
+
+    FrostedDrawable(Backdrop backdrop) {
+        this.backdrop = backdrop;
+    }
+
+    final void setGlass(float density, @ColorInt int page, @ColorInt int fill, float tintAlpha, float topRadius, float bottomRadius) {
+        this.density = density;
         this.page = page;
         this.fill = fill;
+        this.tint = ColorUtils.setAlphaComponent(fill, Math.round(tintAlpha * 255));
         this.topRadius = topRadius;
         this.bottomRadius = bottomRadius;
-        this.blur = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
-                ? new Blur(host, content, BLUR_RADIUS_DP * density) : null;
+        this.blur = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S ? new Blur(BLUR_RADIUS_DP * density) : null;
     }
 
     /**
@@ -83,9 +108,16 @@ public final class FrostedDrawable extends Drawable {
     @NonNull
     public static FrostedDrawable apply(@NonNull View host, @NonNull View content, @ColorInt int page, @ColorInt int fill,
                                         float topRadius, float bottomRadius) {
-        FrostedDrawable drawable = new FrostedDrawable(host, content, page, fill, topRadius, bottomRadius);
+        FrostedDrawable drawable = over(host, content, page, fill, topRadius, bottomRadius);
         host.setBackground(drawable);
-        if (drawable.blur != null) followContent(host, content);
+        return drawable;
+    }
+
+    /** The glass of {@link #apply}, for a host that wears it within a background of its own. */
+    private static FrostedDrawable over(View host, View content, int page, int fill, float topRadius, float bottomRadius) {
+        FrostedDrawable drawable = new FrostedDrawable(new ContentBackdrop(content));
+        drawable.setGlass(host.getResources().getDisplayMetrics().density, page, fill, TINT_ALPHA, topRadius, bottomRadius);
+        if (drawable.blur != null) drawable.followBackdrop(host);
         return drawable;
     }
 
@@ -113,11 +145,49 @@ public final class FrostedDrawable extends Drawable {
         setAlpha(Math.round(255 * Math.max(0, Math.min(1, 1 - room / gap))));
     }
 
-    /** The blur is a copy of the content, so it is drawn again whenever the content is. */
-    private static void followContent(View host, View content) {
+    /**
+     * Frosts the collapsing app bar of a settings page as the band of a header. The page scrolls on
+     * out of sight at the edge of the app bar, and shows blurred through it from there.
+     */
+    public static void applyAppBar(View appBar, NestedScrollView scrollView) {
+        FrostedDrawable band = applyBand(appBar, scrollView, MaterialColors.getColor(appBar, R.attr.colorSettingsPage));
+        float gap = BAND_GAP_DP * band.density;
+        appBar.getViewTreeObserver().addOnScrollChangedListener(() -> band.setBandRoom(gap - scrollView.getScrollY()));
+    }
+
+    /**
+     * Frosts the floating button of a settings page as Morphe Manager does its filled buttons: a
+     * tint of the theme's color over the glass, edged in more of it.
+     */
+    public static void applyFab(ExtendedFloatingActionButton fab, NestedScrollView scrollView) {
+        int page = MaterialColors.getColor(fab, R.attr.colorSettingsPage);
+        int accent = MaterialColors.getColor(fab, com.google.android.material.R.attr.colorTertiary);
+        int ink = MaterialColors.getColor(fab, com.google.android.material.R.attr.colorOnSurface);
+        boolean light = MaterialColors.isColorLight(page);
+        float density = fab.getResources().getDisplayMetrics().density;
+        float size = fab.getCollapsedSize();
+        float radius = fab.getShapeAppearanceModel().getTopLeftCornerSize().getCornerSize(new RectF(0, 0, size, size));
+
+        int fill = ColorUtils.compositeColors(ColorUtils.setAlphaComponent(accent, Math.round((light ? 0.25f : 0.3f) * 255)), page);
+        Drawable glass = over(fab, scrollView, page, fill, radius, radius);
+        GradientDrawable edge = new GradientDrawable();
+        edge.setCornerRadius(radius);
+        edge.setStroke(Math.round(density), ColorUtils.setAlphaComponent(accent, Math.round((light ? 0.4f : 0.5f) * 255)));
+        GradientDrawable mask = new GradientDrawable();
+        mask.setCornerRadius(radius);
+        mask.setColor(ink);
+        // The button's own background, replaced by the glass, also drew its edge and ripple. Not a
+        // foreground: the button scrolls its label away as it shrinks, and that would go along.
+        fab.setBackground(new RippleDrawable(ColorStateList.valueOf(ColorUtils.setAlphaComponent(ink, RIPPLE_ALPHA)),
+                new LayerDrawable(new Drawable[]{glass, edge}), mask));
+    }
+
+    /** The blur is a copy of the backdrop, so it is drawn again whenever that changes or the host moves over it. */
+    final void followBackdrop(View host) {
         ViewTreeObserver.OnScrollChangedListener onScroll = host::invalidate;
         ViewTreeObserver.OnPreDrawListener onPreDraw = () -> {
-            if (content.isDirty()) host.invalidate();
+            host.getLocationOnScreen(hostAt);
+            if (hostAt[0] != drawnAt[0] || hostAt[1] != drawnAt[1] || backdrop.isDirty(host)) host.invalidate();
             return true;
         };
         View.OnAttachStateChangeListener onAttach = new View.OnAttachStateChangeListener() {
@@ -152,13 +222,38 @@ public final class FrostedDrawable extends Drawable {
         if (alpha == 0 || bounds.isEmpty()) return;
         int save = alpha < 255 ? canvas.saveLayerAlpha(new RectF(bounds), alpha) : canvas.save();
         canvas.clipPath(shape);
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && blur != null && canvas.isHardwareAccelerated()) {
-            blur.draw(canvas, bounds, page);
-            canvas.drawColor(ColorUtils.setAlphaComponent(fill, TINT_ALPHA));
+        View host = getHost();
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && blur != null && host != null && canvas.isHardwareAccelerated()) {
+            host.getLocationOnScreen(drawnAt);
+            blur.draw(canvas, bounds, page, host, drawnAt, backdrop);
+            canvas.drawColor(tint);
         } else {
             canvas.drawColor(fill);
         }
         canvas.restoreToCount(save);
+    }
+
+    /** The view this is the background of, itself or within another drawable (an inset, a ripple). */
+    @Nullable
+    final View getHost() {
+        Drawable.Callback callback = getCallback();
+        while (callback instanceof Drawable) callback = ((Drawable) callback).getCallback();
+        return callback instanceof View ? (View) callback : null;
+    }
+
+    /** The glass lets no light through from under it, so an elevated host casts its shadow. */
+    @Override
+    public void getOutline(@NonNull Outline outline) {
+        if (shape.isEmpty()) {
+            outline.setEmpty();
+        } else if (topRadius == bottomRadius) {
+            outline.setRoundRect(getBounds(), Math.min(topRadius, getBounds().height() / 2f));
+        } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            outline.setPath(shape);
+        } else if (shape.isConvex()) {
+            outline.setConvexPath(shape);
+        }
+        outline.setAlpha(alpha / 255f);
     }
 
     @Override
@@ -182,31 +277,51 @@ public final class FrostedDrawable extends Drawable {
         return PixelFormat.TRANSLUCENT;
     }
 
+    /** Draws {@code view} where it is on screen, in the coordinates of a view at {@code hostAt}. */
+    static void drawInPlace(View view, int[] hostAt, Canvas canvas) {
+        int[] viewAt = new int[2];
+        view.getLocationOnScreen(viewAt);
+        int save = canvas.save();
+        // A view asked to draw itself leaves its own scroll to the caller
+        canvas.translate(viewAt[0] - hostAt[0] - view.getScrollX(), viewAt[1] - hostAt[1] - view.getScrollY());
+        view.draw(canvas);
+        canvas.restoreToCount(save);
+    }
+
+    /** A view the host floats over. */
+    private static final class ContentBackdrop implements Backdrop {
+        private final View content;
+
+        ContentBackdrop(View content) {
+            this.content = content;
+        }
+
+        @Override
+        public void draw(View host, int[] hostAt, Canvas canvas) {
+            drawInPlace(content, hostAt, canvas);
+        }
+
+        @Override
+        public boolean isDirty(View host) {
+            return content.isDirty();
+        }
+    }
+
     @RequiresApi(Build.VERSION_CODES.S)
     private static final class Blur {
-        private final View host;
-        private final View content;
         private final RenderNode node = new RenderNode("frosted");
-        private final int[] hostAt = new int[2];
-        private final int[] contentAt = new int[2];
 
-        Blur(View host, View content, float radius) {
-            this.host = host;
-            this.content = content;
+        Blur(float radius) {
             node.setRenderEffect(RenderEffect.createBlurEffect(radius, radius, Shader.TileMode.CLAMP));
         }
 
-        void draw(Canvas canvas, Rect bounds, int page) {
-            host.getLocationInWindow(hostAt);
-            content.getLocationInWindow(contentAt);
+        void draw(Canvas canvas, Rect bounds, int page, View host, int[] hostAt, Backdrop backdrop) {
             node.setPosition(bounds);
             RecordingCanvas recording = node.beginRecording();
             try {
                 recording.drawColor(page);
-                // A view asked to draw itself leaves its own scroll to the caller
-                recording.translate(contentAt[0] - hostAt[0] - bounds.left - content.getScrollX(),
-                        contentAt[1] - hostAt[1] - bounds.top - content.getScrollY());
-                content.draw(recording);
+                recording.translate(-bounds.left, -bounds.top);
+                backdrop.draw(host, hostAt, recording);
             } finally {
                 node.endRecording();
             }

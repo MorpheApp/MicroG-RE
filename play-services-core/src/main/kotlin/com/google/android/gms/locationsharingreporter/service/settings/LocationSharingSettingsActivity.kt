@@ -32,7 +32,6 @@ import com.google.android.gms.locationsharingreporter.service.ReportingRequestSt
 import com.google.android.gms.locationsharingreporter.service.readSharesResponseDetail
 import com.google.android.gms.locationsharingreporter.service.requestReadShares
 import com.google.android.gms.locationsharingreporter.service.sendLocationSharingEnable
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -41,6 +40,7 @@ import org.microg.gms.accountsettings.ui.EXTRA_URL
 import org.microg.gms.accountsettings.ui.MainActivity
 import org.microg.gms.auth.AuthConstants
 import org.microg.gms.people.PeopleManager
+import org.microg.gms.ui.buildAlertDialog
 
 class LocationSharingSettingsActivity : AppCompatActivity() {
     companion object {
@@ -157,7 +157,7 @@ class LocationSharingSettingsActivity : AppCompatActivity() {
 
 
     private fun showDialog(switchShare: SwitchCompat, account: Account) {
-        MaterialAlertDialogBuilder(this)
+        buildAlertDialog()
                 .setTitle(R.string.location_sharing_turn_off_title)
                 .setMessage(R.string.location_sharing_turn_off_hint)
                 .setCancelable(false)

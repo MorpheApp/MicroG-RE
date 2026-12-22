@@ -14,15 +14,11 @@
   ~ limitations under the License.
   -->
 
-<!-- Window background of Theme.App.Dialog: the M3 dialog container (surface container high,
-     28dp extra large corners), inset like a platform dialog so it floats clear of the edges. -->
+<!-- Window background of Theme.App.Dialog and of the dialogs AppCompat builds (preferences): the
+     M3 dialog container, inset like a platform dialog so it floats clear of the edges. -->
 <inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:drawable="@drawable/dialog_panel_background"
     android:insetLeft="16dp"
     android:insetTop="16dp"
     android:insetRight="16dp"
-    android:insetBottom="16dp">
-    <shape android:shape="rectangle">
-        <corners android:radius="28dp" />
-        <solid android:color="?attr/colorSurfaceContainerHigh" />
-    </shape>
-</inset>
+    android:insetBottom="16dp" />

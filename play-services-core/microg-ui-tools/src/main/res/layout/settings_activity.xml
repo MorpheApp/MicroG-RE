@@ -24,6 +24,7 @@
     android:orientation="vertical">
 
     <com.google.android.material.appbar.AppBarLayout
+        android:id="@+id/app_bar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="?attr/colorSettingsPage"
@@ -89,6 +90,7 @@
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 
+    <!-- Its glass is set in code. A tint would color that too. -->
     <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
         android:id="@+id/preference_fab"
         style="?attr/extendedFloatingActionButtonSmallStyle"
@@ -97,8 +99,8 @@
         android:layout_gravity="end|bottom"
         android:layout_margin="16dp"
         android:scrollbars="none"
-        android:textColor="?attr/colorOnTertiaryContainer"
+        android:textColor="?attr/colorOnSurface"
         android:visibility="gone"
-        app:backgroundTint="?attr/colorTertiaryContainer"
-        app:iconTint="?attr/colorOnTertiaryContainer" />
+        app:backgroundTint="@null"
+        app:iconTint="?attr/colorOnSurface" />
 </androidx.coordinatorlayout.widget.CoordinatorLayout>
