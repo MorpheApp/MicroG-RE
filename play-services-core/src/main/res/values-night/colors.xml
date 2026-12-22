@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <!-- MicroG-RE material colors (dark) -->
+    <!-- Morphe MicroG material colors (dark) -->
 
     <color name="md_theme_primary">#ADC7FF</color>
     <color name="md_theme_onPrimary">#0F2F60</color>
@@ -51,7 +51,7 @@
     <color name="md_theme_surfaceContainerHigh">#282A2F</color>
     <color name="md_theme_surfaceContainerHighest">#33353A</color>
 
-    <!-- MicroG-RE material colors (dark, medium contrast) -->
+    <!-- Morphe MicroG material colors (dark, medium contrast) -->
 
     <color name="md_theme_primary_mediumContrast">#CEDCFF</color>
     <color name="md_theme_onPrimary_mediumContrast">#002454</color>
@@ -101,7 +101,7 @@
     <color name="md_theme_surfaceContainerHigh_mediumContrast">#313238</color>
     <color name="md_theme_surfaceContainerHighest_mediumContrast">#3C3D43</color>
 
-    <!-- MicroG-RE material colors (dark, high contrast) -->
+    <!-- Morphe MicroG material colors (dark, high contrast) -->
 
     <color name="md_theme_primary_highContrast">#ECEFFF</color>
     <color name="md_theme_onPrimary_highContrast">#000000</color>

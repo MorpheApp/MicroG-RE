@@ -14,6 +14,7 @@
 
 package org.microg.gms.backup
 
+import android.accounts.Account
 import android.accounts.AccountManager
 import android.content.Context
 import com.google.gson.Gson
@@ -55,16 +56,18 @@ object AccountBackup {
     fun serializeAccounts(context: Context): String {
         val accountManager = AccountManager.get(context)
         val accounts = accountManager.getAccountsByType(AuthConstants.DEFAULT_ACCOUNT_TYPE)
-        val backups = accounts.map { account ->
-            val userData = USER_DATA_KEYS.mapNotNull { key ->
-                accountManager.getUserData(account, key)?.let { key to it }
-            }.toMap()
-            val authTokens = AUTH_TOKEN_KEYS.mapNotNull { key ->
-                accountManager.peekAuthToken(account, key)?.let { key to it }
-            }.toMap()
-            AccountBackupData(account.name, account.type, accountManager.getPassword(account), userData, authTokens)
-        }
-        return Gson().toJson(backups)
+        return Gson().toJson(accounts.map { readAccount(accountManager, it) })
+    }
+
+    /** Reads everything needed to add the account again, here or in another MicroG. */
+    fun readAccount(accountManager: AccountManager, account: Account): AccountBackupData {
+        val userData = USER_DATA_KEYS.mapNotNull { key ->
+            accountManager.getUserData(account, key)?.let { key to it }
+        }.toMap()
+        val authTokens = AUTH_TOKEN_KEYS.mapNotNull { key ->
+            accountManager.peekAuthToken(account, key)?.let { key to it }
+        }.toMap()
+        return AccountBackupData(account.name, account.type, accountManager.getPassword(account), userData, authTokens)
     }
 
     /** Parses the account backup JSON, or null if it is invalid or empty. */
@@ -84,20 +87,26 @@ object AccountBackup {
     fun restoreAccounts(context: Context, json: String): Int {
         val accountBackups = parseAccounts(json) ?: return -1
         val accountManager = AccountManager.get(context)
-        var restored = 0
-        for (account in accountBackups) {
-            val newAccount = android.accounts.Account(account.name, account.type)
-            val exists = accountManager.getAccountsByType(account.type).any { it.name == account.name }
-            if (exists) continue
-            if (!accountManager.addAccountExplicitly(newAccount, account.password, null)) continue
-            for ((key, value) in account.userData) {
-                accountManager.setUserData(newAccount, key, value)
-            }
-            for ((key, value) in account.authTokens) {
-                accountManager.setAuthToken(newAccount, key, value)
-            }
-            restored++
+        return accountBackups.count { restoreAccount(accountManager, it) }
+    }
+
+    /**
+     * Adds the account to this app, unless it already has it. The account type of the backup is
+     * not used: backups made before MicroG 8.0 have the account type of the old package name,
+     * which this app cannot add accounts to.
+     *
+     * @return If the account was added.
+     */
+    fun restoreAccount(accountManager: AccountManager, account: AccountBackupData): Boolean {
+        val newAccount = Account(account.name, AuthConstants.DEFAULT_ACCOUNT_TYPE)
+        if (newAccount in accountManager.getAccountsByType(newAccount.type)) return false
+        if (!accountManager.addAccountExplicitly(newAccount, account.password, null)) return false
+        for ((key, value) in account.userData) {
+            accountManager.setUserData(newAccount, key, value)
         }
-        return restored
+        for ((key, value) in account.authTokens) {
+            accountManager.setAuthToken(newAccount, key, value)
+        }
+        return true
     }
 }

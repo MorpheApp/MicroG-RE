@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        # MicroG RE feature request
+        # Morphe MicroG feature request
 
         Before creating a new feature request, please keep the following in mind:
         

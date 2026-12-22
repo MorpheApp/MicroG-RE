@@ -109,7 +109,7 @@ Lūdzu, iestatiet paroles, PIN koda vai raksta bloķēšanu ekrānam."</string>
     <string name="pref_auth_allow_find_devices_title">Atļaut reaģēt uz Google Device Finder</string>
     <string name="pref_auth_allow_find_devices_summary">Ja šī iespēja ir iespējota, ierīce var reaģēt uz Google paziņojumiem \"Atrast manu ierīci\" (nepieciešams Cloud Messaging).</string>
     <string name="pref_auth_trust_package_override_request_title">Automātiski piešķirt autorizācijas pieprasījumus visām lietotnēm</string>
-    <string name="pref_auth_trust_package_override_request_summary">Ja šī opcija ir iespējota, tā automātiski apstiprina dialogus, kuros lietotnes, kas nav reģistrētas MicroG-RE, pieprasa Google konta piekļuves marķierus.</string>
+    <string name="pref_auth_trust_package_override_request_summary">Ja šī opcija ir iespējota, tā automātiski apstiprina dialogus, kuros lietotnes, kas nav reģistrētas MicroG, pieprasa Google konta piekļuves marķierus.</string>
     <string name="pref_checkin_enable_summary">Reģistrē jūsu ierīci Google pakalpojumiem un izveido unikālu ierīces identifikatoru. microG no reģistrācijas datiem izslēdz identificējošos bitus, izņemot jūsu Google konta nosaukumu.</string>
     <string name="checkin_last_registration">Pēdējā reģistrācija: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>
     <string name="pref_info_status">Statuss</string>
@@ -138,7 +138,7 @@ Lūdzu, iestatiet paroles, PIN koda vai raksta bloķēšanu ekrānam."</string>
     <string name="hide_launcher_icon_dialog_message">Ja šī opcija ir iespējota, MicroG tiks slēpts jūsu lietotņu sarakstā. MicroG var atvērt no lietotnes informācijas, kas atrodas jūsu ierīces sistēmas lietotņu sarakstā.</string>
     <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
     <string name="hide_launcher_icon_switch_title">Pāriet uz versiju bez ikonas?</string>
-    <string name="hide_launcher_icon_switch_message">Šī versija nevar slēpt savu ikonu. Lai to slēptu, MicroG RE lejupielādēs versiju bez ikonas no GitHub un instalēs to vietā šai versijai. Jūsu konti un iestatījumi tiks saglabāti.\n\nPēc tam atveriet MicroG RE no lietotnes informācijas lapas jūsu ierīces iestatījumos.</string>
+    <string name="hide_launcher_icon_switch_message">Šī versija nevar slēpt savu ikonu. Lai to slēptu, MicroG lejupielādēs versiju bez ikonas no GitHub un instalēs to vietā šai versijai. Jūsu konti un iestatījumi tiks saglabāti.\n\nPēc tam atveriet MicroG no lietotnes informācijas lapas jūsu ierīces iestatījumos.</string>
     <string name="hide_launcher_icon_switch_action">Lejupielādēt un instalēt</string>
     <string name="hide_launcher_icon_updating_title">Lūdzu, uzgaidiet, kamēr lietotne tiek atjaunināta</string>
     <string name="pref_language_title">Valoda</string>
@@ -189,13 +189,13 @@ Lūdzu, iestatiet paroles, PIN koda vai raksta bloķēšanu ekrānam."</string>
     <string name="update_open_settings">Iestatījumi</string>
     <string name="update_check_failed">Neizdevās pārbaudīt atjauninājumus. Pārbaudiet savu savienojumu un mēģiniet vēlreiz.</string>
     <string name="update_up_to_date_title">Jums ir jaunākā versija</string>
-    <string name="update_up_to_date_message">MicroG RE v%s ir jaunākā versija.</string>
+    <string name="update_up_to_date_message">MicroG v%s ir jaunākā versija.</string>
     <string name="about_update_available">Pieejams atjauninājums: %s</string>
     <string name="update_notification_title">Atjauninājums ir pieejams</string>
     <string name="update_notification_text">Jaunā v%s versija ir pieejama, pieskarcieties, lai atjauninātu</string>
     <string name="update_notification_channel">Atjauninājumi</string>
     <string name="update_notification_permission_title">Paziņojumi</string>
-    <string name="update_notification_permission_message">Lai jūs informētu, kad ir pieejams jauns atjauninājums, MicroG RE ir nepieciešama atļauja sūtīt paziņojumus. Lūdzu, atļaujiet paziņojumus, lai atjauninājumu brīdinājumi varētu sasniegt jūs.</string>
+    <string name="update_notification_permission_message">Lai jūs informētu, kad ir pieejams jauns atjauninājums, MicroG ir nepieciešama atļauja sūtīt paziņojumus. Lūdzu, atļaujiet paziņojumus, lai atjauninājumu brīdinājumi varētu sasniegt jūs.</string>
     <string name="update_notification_permission_allow">Atļaut</string>
     <string name="update_notification_permission_not_now">Tagad nē</string>
     <string name="update_notification_permission_open_settings">Atvērt iestatījumus</string>
@@ -425,11 +425,11 @@ iestatīšanas process var mēģināt savienoties ar Google, lai iespējotu liet
     <string name="pref_passkey_manager_transport_hybrid">Hibrīds</string>
     <string name="pref_passkey_manager_credential_id_format_internal">ID: %1$s</string>
     <string name="self_check_resolution_oem_restriction">Jūsu sistēma var ierobežot fona procesus. Pieskarieties šeit, lai atvērtu vietni Don\'t Kill My App! un uzzinātu, kā izslēgt šos ierobežojumus</string>
-    <string name="morphe_sign_in_with_google_microg_label">Pierakstīties ar Google, izmantojot MicroG RE</string>
+    <string name="morphe_sign_in_with_google_microg_label">Pierakstīties ar Google, izmantojot MicroG</string>
     <string name="self_check_action_download_morphe">Lejupielādēt Morphe</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
     <string name="abi_mismatch_title">Instalēts nepareizs arhitektūras variants</string>
-    <string name="abi_mismatch_message">"Šajā MicroG RE versijā ir tikai 64-bitu (arm64) bibliotēkas, taču šī ierīce izmanto 32-bitu lietotāja vidi.
+    <string name="abi_mismatch_message">"Šajā MicroG versijā ir tikai 64-bitu (arm64) bibliotēkas, taču šī ierīce izmanto 32-bitu lietotāja vidi.
 
 Funkcijas, kurām nepieciešams Conscrypt (konta pieslēgšanās, straumēšana, BotGuard, video straumu spoofing, SponsorBlock, Return YouTube Dislike u.c.), nedarbosies pareizi un var izraisīt atskaītes problēmas vai kļūdu \"Unable to find a default SSL provider\".
 

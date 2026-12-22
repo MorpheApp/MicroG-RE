@@ -71,7 +71,7 @@ import java.net.URL
 import java.util.zip.ZipFile
 
 /**
- * In-app updater for MicroG RE.
+ * In-app updater for Morphe MicroG.
  *
  * Checks GitHub for the latest release, prompts the user on launch (or via a notification
  * when running in the background), and can download and install the new APK through the
@@ -87,7 +87,7 @@ object AppUpdater {
      * pre-releases on dev. A raw file is used instead of the GitHub API, which has a low rate
      * limit for requests without a login.
      */
-    private const val RELEASE_JSON_URL = "https://raw.githubusercontent.com/MorpheApp/MicroG-RE/%s/app-release.json"
+    private const val RELEASE_JSON_URL = "https://raw.githubusercontent.com/MorpheApp/MicroG-RE/%s/microg-release.json"
     private const val STABLE_BRANCH = "main"
     private const val PRERELEASE_BRANCH = "dev"
 
@@ -97,13 +97,13 @@ object AppUpdater {
     private var isUpdateDialogShowing = false
     private var isDownloadInProgress = false
 
-    private const val NOTIFICATION_CHANNEL = "updates"
+    internal const val NOTIFICATION_CHANNEL = "updates"
     private const val NOTIFICATION_ID = 0x5555
     private const val REQUEST_NOTIFICATION_PERMISSION = 0x5556
     private const val MAX_NOTES_LENGTH = 8000
     private const val DOWNLOAD_DIR = "updater"
-    private const val DOWNLOAD_FILE = "microg-re-update.apk"
-    private const val USER_AGENT = "MicroG-RE-Updater"
+    private const val DOWNLOAD_FILE = "microg-update.apk"
+    private const val USER_AGENT = "Morphe-MicroG-Updater"
     private const val WEBSITE_DOWNLOAD_URL = "https://morphe.software/microg"
     private const val TIMEOUT_MS = 15000
     private const val TAG = "AppUpdater"
@@ -165,7 +165,7 @@ object AppUpdater {
         val dialog = DownloadProgressDialog(
             activity,
             R.string.update_downloading_title,
-            "MicroG RE v${update.version}",
+            "Morphe MicroG v${update.version}",
             update.assetSize
         ) {
             isCancelled = true
@@ -245,7 +245,7 @@ object AppUpdater {
             if (!candidateUrls.contains(directUrlTag)) candidateUrls.add(directUrlTag)
             if (!candidateUrls.contains(directUrlLatest)) candidateUrls.add(directUrlLatest)
 
-            val targetFile = File(activity.cacheDir, "$DOWNLOAD_DIR/microg-re-noicon-update.apk")
+            val targetFile = File(activity.cacheDir, "$DOWNLOAD_DIR/microg-noicon-update.apk")
             var downloadedFile: File? = null
 
             for (url in candidateUrls) {
@@ -1211,7 +1211,7 @@ object AppUpdater {
                 "https://github.com/MorpheApp/MicroG-RE/releases/latest/download/$fileName"
             ).forEach { if (!candidateUrls.contains(it)) candidateUrls.add(it) }
 
-            val targetFile = File(activity.cacheDir, "$DOWNLOAD_DIR/microg-re-abi-update.apk")
+            val targetFile = File(activity.cacheDir, "$DOWNLOAD_DIR/microg-abi-update.apk")
             var downloadedFile: File? = null
             for (url in candidateUrls) {
                 if (isCancelled) break
@@ -1308,7 +1308,7 @@ object AppUpdater {
         writeUpdater(context) { put(Updater.NOTIFICATION_PROMPT_DISMISSED, true) }
     }
 
-    private fun ensureNotificationChannel(context: Context) {
+    internal fun ensureNotificationChannel(context: Context) {
         if (Build.VERSION.SDK_INT >= 26) {
             val manager = context.getSystemService(NotificationManager::class.java)
             val channel = NotificationChannel(

@@ -130,7 +130,7 @@ public abstract class AbstractAboutFragment extends Fragment {
     }
 
     /**
-     * Colors the tile behind the MicroG RE logo as Morphe Manager sets off its own: the theme's
+     * Colors the tile behind the Morphe MicroG logo as Morphe Manager sets off its own: the theme's
      * text color, faint. The logo's cut-outs show the tile, so they read light in a light theme
      * and dark in a dark one. Used wherever the logo stands on a tile, the About page and the
      * update sheet.

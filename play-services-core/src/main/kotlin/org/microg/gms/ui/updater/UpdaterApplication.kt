@@ -21,8 +21,11 @@ import android.app.Application
 import android.content.Context
 import android.os.Build
 import com.google.android.material.color.DynamicColors
+import org.microg.gms.common.PackageUtils
 import org.microg.gms.crashlog.CrashLogWriter
+import org.microg.gms.migration.LegacyMicroG
 import org.microg.gms.ui.PureBlack
+import kotlin.concurrent.thread
 
 /**
  * Applies the wallpaper colour scheme on Android 12+, and schedules the daily background
@@ -38,6 +41,10 @@ class UpdaterApplication : Application() {
         super.attachBaseContext(base)
         // Earliest point in every process, before content providers and onCreate run.
         CrashLogWriter.install(this)
+        // Android lets other apps use the content providers before onCreate has run. The first
+        // app that connects must already find the accounts, or it signs the user out. This also
+        // works if the user never opens MicroG.
+        if (PackageUtils.isMainProcess(this)) LegacyMicroG.migrateAccounts(this)
     }
 
     override fun onCreate() {
@@ -51,5 +58,8 @@ class UpdaterApplication : Application() {
         PureBlack.register(this)
         UpdateCheckScheduler.schedule(this)
         AppUpdater.persistDevChannelIfNeeded(this)
+        if (PackageUtils.isMainProcess(this)) {
+            thread(name = "LegacyMicroGSettings") { LegacyMicroG.migrateSettings(this) }
+        }
     }
 }

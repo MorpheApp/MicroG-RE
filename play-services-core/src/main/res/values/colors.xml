@@ -70,7 +70,7 @@
     <color name="gm3_ref_palette_tertiary90">#ffc4eed0</color>
     <color name="gm3_ref_palette_white">#ffffffff</color>
 
-    <!-- MicroG RE material colors (light) -->
+    <!-- Morphe MicroG material colors (light) -->
 
     <color name="md_theme_primary">#435E91</color>
     <color name="md_theme_onPrimary">#FFFFFF</color>
@@ -120,7 +120,7 @@
     <color name="md_theme_surfaceContainerHigh">#E8E7EE</color>
     <color name="md_theme_surfaceContainerHighest">#E2E2E9</color>
 
-    <!-- MicroG RE material colors (light, medium contrast) -->
+    <!-- Morphe MicroG material colors (light, medium contrast) -->
 
     <color name="md_theme_primary_mediumContrast">#173566</color>
     <color name="md_theme_onPrimary_mediumContrast">#FFFFFF</color>
@@ -170,7 +170,7 @@
     <color name="md_theme_surfaceContainerHigh_mediumContrast">#DCDCE3</color>
     <color name="md_theme_surfaceContainerHighest_mediumContrast">#D1D1D8</color>
 
-    <!-- MicroG RE material colors (light, high contrast) -->
+    <!-- Morphe MicroG material colors (light, high contrast) -->
 
     <color name="md_theme_primary_highContrast">#092B5B</color>
     <color name="md_theme_onPrimary_highContrast">#FFFFFF</color>

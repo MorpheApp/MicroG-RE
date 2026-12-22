@@ -141,7 +141,7 @@
     <string name="pref_auth_allow_find_devices_title">اجازهٔ پاسخ‌دادن به «یافتن دستگاه من» Google</string>
     <string name="pref_auth_allow_find_devices_summary">وقتی فعال باشد، دستگاه می‌تواند به اعلان‌های «یافتن دستگاه من» از Google پاسخ دهد (پیام‌رسانی ابری لازم است).</string>
     <string name="pref_auth_trust_package_override_request_title">اعطای خودکار درخواست‌های مجوز برای همه برنامه‌ها</string>
-    <string name="pref_auth_trust_package_override_request_summary">در صورت فعال بودن، دیالوگ‌های درخواست توکن دسترسی به حساب گوگل از برنامه‌هایی که در MicroG-RE ثبت نشده‌اند، به‌طور خودکار پذیرفته می‌شوند.</string>
+    <string name="pref_auth_trust_package_override_request_summary">در صورت فعال بودن، دیالوگ‌های درخواست توکن دسترسی به حساب گوگل از برنامه‌هایی که در MicroG ثبت نشده‌اند، به‌طور خودکار پذیرفته می‌شوند.</string>
     <string name="pref_checkin_enable_summary">دستگاه شما را در سرویس‌های Google ثبت و یک شناسهٔ یکتای دستگاه ایجاد می‌کند. microG بیت‌های شناسایی‌کننده، به‌جز نام حساب Google شما، را از داده‌های ثبت حذف می‌کند.</string>
     <string name="pref_device_registration_android_id">شناسهٔ Android</string>
     <string name="checkin_not_registered">ثبت نشده</string>
@@ -181,12 +181,12 @@
     <string name="pref_gcm_enable_mcs_summary">پیام‌رسانی ابری یک ارائه‌دهندهٔ اعلان فشاری است که بسیاری از برنامه‌های شخص ثالث از آن استفاده می‌کنند. برای استفاده از آن باید ثبت دستگاه را فعال کنید.</string>
     <string name="pref_gcm_confirm_new_apps_title">تأیید برنامه‌های جدید</string>
     <string name="pref_gcm_confirm_new_apps_summary">پیش از ثبت برنامهٔ جدید برای دریافت اعلان‌های فشاری سؤال شود</string>
-    <string name="pref_about_title">دربارهٔ MicroG RE</string>
+    <string name="pref_about_title">دربارهٔ MicroG</string>
     <string name="pref_hide_launcher_icon">پنهان‌کردن آیکون در لانچر</string>
     <string name="hide_launcher_icon_dialog_message">اگر فعال باشد، MicroG در لانچر برنامه‌های شما پنهان می‌شود. می‌توانید MicroG را از اطلاعات برنامه در فهرست برنامه‌های سیستمی دستگاه باز کنید.</string>
     <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
     <string name="hide_launcher_icon_switch_title">تغییر به نسخه بدون آیکون؟</string>
-    <string name="hide_launcher_icon_switch_message">این نسخه نمی‌تواند آیکون خود را مخفی کند. برای مخفی کردن آن، MicroG RE نسخه بدون آیکون را از GitHub دانلود کرده و روی این نسخه نصب می‌کند. حساب‌ها و تنظیمات شما حفظ می‌شوند.\n\nسپس، MicroG RE را از صفحه اطلاعات برنامه در تنظیمات دستگاه خود باز کنید.</string>
+    <string name="hide_launcher_icon_switch_message">این نسخه نمی‌تواند آیکون خود را مخفی کند. برای مخفی کردن آن، MicroG نسخه بدون آیکون را از GitHub دانلود کرده و روی این نسخه نصب می‌کند. حساب‌ها و تنظیمات شما حفظ می‌شوند.\n\nسپس، MicroG را از صفحه اطلاعات برنامه در تنظیمات دستگاه خود باز کنید.</string>
     <string name="hide_launcher_icon_switch_action">دانلود و نصب</string>
     <string name="hide_launcher_icon_updating_title">لطفاً تا به‌روزرسانی برنامه صبر کنید</string>
     <string name="pref_language_title">زبان</string>
@@ -238,13 +238,13 @@
     <string name="update_open_settings">تنظیمات</string>
     <string name="update_check_failed">بررسی به‌روزرسانی‌ها ممکن نشد. اتصال خود را بررسی و دوباره تلاش کنید.</string>
     <string name="update_up_to_date_title">برنامه به‌روز است</string>
-    <string name="update_up_to_date_message">MicroG RE v%s جدیدترین نسخه است.</string>
+    <string name="update_up_to_date_message">MicroG v%s جدیدترین نسخه است.</string>
     <string name="about_update_available">به‌روزرسانی موجود است: %s</string>
     <string name="update_notification_title">به‌روزرسانی در دسترس است</string>
     <string name="update_notification_text">نسخهٔ v%s جدید در دسترس است؛ برای به‌روزرسانی ضربه بزنید</string>
     <string name="update_notification_channel">به‌روزرسانی‌ها</string>
     <string name="update_notification_permission_title">اعلان‌ها</string>
-    <string name="update_notification_permission_message">برای اطلاع‌دادن هنگام در دسترس بودن به‌روزرسانی جدید، MicroG RE به مجوز ارسال اعلان نیاز دارد. لطفاً اعلان‌ها را اجازه دهید تا هشدارهای به‌روزرسانی به شما برسند.</string>
+    <string name="update_notification_permission_message">برای اطلاع‌دادن هنگام در دسترس بودن به‌روزرسانی جدید، MicroG به مجوز ارسال اعلان نیاز دارد. لطفاً اعلان‌ها را اجازه دهید تا هشدارهای به‌روزرسانی به شما برسند.</string>
     <string name="update_notification_permission_allow">اجازه‌دادن</string>
     <string name="update_notification_permission_not_now">اکنون نه</string>
     <string name="update_notification_permission_open_settings">بازکردن تنظیمات</string>
@@ -512,12 +512,12 @@
     <string name="self_check_resolution_notifications">برای باز کردن تنظیمات اعلان اینجا را لمس کنید. اعلان‌ها برای اجرای GcmService در پس‌زمینه استفاده می‌شوند، به‌ویژه زمانی که بهینه‌سازی باتری فعال است یا در شرایط دیگر.</string>
     <string name="self_check_name_oem_restriction">محدودیت‌های پردازش پس‌زمینه</string>
     <string name="self_check_resolution_oem_restriction">ممکن است سیستم شما فرایندهای پس‌زمینه را محدود کند. برای بازکردن وب‌سایت Don’t Kill My App! و یادگیری نحوهٔ غیرفعال‌کردن این محدودیت‌ها، اینجا ضربه بزنید</string>
-    <string name="morphe_sign_in_with_google_microg_label">ورود با Google از طریق MicroG RE</string>
+    <string name="morphe_sign_in_with_google_microg_label">ورود با Google از طریق MicroG</string>
     <string name="self_check_patched_app_installed">در حال اجرا با %1$s</string>
     <string name="self_check_action_download_morphe">دانلود Morphe</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
     <string name="abi_mismatch_title">نوع معماری نصب‌شده اشتباه است</string>
-    <string name="abi_mismatch_message">"این بیلد MicroG RE فقط شامل کتابخانه‌های ۶۴ بیتی (arm64) است، اما این دستگاه از یک فضای کاربر ۳۲ بیتی استفاده می‌کند.
+    <string name="abi_mismatch_message">"این بیلد MicroG فقط شامل کتابخانه‌های ۶۴ بیتی (arm64) است، اما این دستگاه از یک فضای کاربر ۳۲ بیتی استفاده می‌کند.
 
 ویژگی‌هایی که به Conscrypt نیاز دارند (ورود به حساب، استریمینگ، BotGuard، spoof جریان‌های ویدئویی، SponsorBlock، Return YouTube Dislike و غیره) به درستی کار نخواهند کرد و می‌توانند باعث بروز مشکل در پخش یا خطای \"Unable to find a default SSL provider\" شوند.
 

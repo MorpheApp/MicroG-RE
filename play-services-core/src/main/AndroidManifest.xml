@@ -136,6 +136,10 @@
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <!-- To copy the settings of MicroG 7 and older, which has another package name, and then
+         offer to uninstall it. -->
+    <uses-permission android:name="app.revanced.android.gms.permission.READ_SETTINGS" />
+    <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" />
     <!-- Needed to read arbitrary apps' signatures (FIDO2 caller verification, privileged-app
          checks, spoofing lookups). Real GMS gets this as a system app; a sideloaded GMS
          replacement must declare it to stay visible to all packages on API 30+. -->
@@ -240,7 +244,7 @@
              for Google's servers: our release/debug signatures differ from Google's key.
              PackageSpoofUtils reads this exact name (BASE_PACKAGE_NAME.android.gms...). -->
         <meta-data
-            android:name="app.revanced.android.gms.SPOOFED_PACKAGE_SIGNATURE"
+            android:name="${basePackageName}.android.gms.SPOOFED_PACKAGE_SIGNATURE"
             android:value="38918a453d07199354f8b19af05ec6562ced5788" />
 
         <!-- Provision -->

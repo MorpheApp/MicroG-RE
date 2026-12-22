@@ -141,7 +141,7 @@ Nastavte prosím heslo, PIN nebo obrazce na zámku."</string>
     <string name="pref_auth_allow_find_devices_title">Povolit odpovídání na vyhledávání znaka od Google</string>
     <string name="pref_auth_allow_find_devices_summary">Pokud je tato funkce povolená, může zařízení reagovat na oznatá a z vyhledávacího řady od Google (vyžadováno Cloud Messaging).</string>
     <string name="pref_auth_trust_package_override_request_title">Automaticky schvalovat žádosti o autorizaci ze všech aplikací</string>
-    <string name="pref_auth_trust_package_override_request_summary">Po zapnutí automaticky přijímá dialogy žádající o přístupové tokeny k účtu Google z aplikací, které nejsou registrovány v MicroG-RE.</string>
+    <string name="pref_auth_trust_package_override_request_summary">Po zapnutí automaticky přijímá dialogy žádající o přístupové tokeny k účtu Google z aplikací, které nejsou registrovány v MicroG.</string>
     <string name="pref_checkin_enable_summary">Zaregistruje vaše zařízení do služeb Google a vytvoří jedovatný identifikátor zařízení.</string>
     <string name="pref_device_registration_android_id">ID Androidu</string>
     <string name="checkin_not_registered">Není zaregistrováno</string>
@@ -181,12 +181,12 @@ Nastavte prosím heslo, PIN nebo obrazce na zámku."</string>
     <string name="pref_gcm_enable_mcs_summary">Cloud Messaging poskytuje push od notifikace, particularly používané múltiple aplikacemi. K použíe toho by povolit registraci zařízenia.</string>
     <string name="pref_gcm_confirm_new_apps_title">Potvrdit nové aplikace</string>
     <string name="pref_gcm_confirm_new_apps_summary">Zeptejte před registrací nové aplikace pro přijímání oznámení</string>
-    <string name="pref_about_title">O MicroG RE</string>
+    <string name="pref_about_title">O MicroG</string>
     <string name="pref_hide_launcher_icon">Skrýt ikonu ve spouštěči</string>
     <string name="hide_launcher_icon_dialog_message">Pokud povolíte, MicroG bude skryt v seznamu aplikací. MicroG lze otevřít z informací o aplikaci, které naleznete v seznamu systémových aplikací v zařízení.</string>
     <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
     <string name="hide_launcher_icon_switch_title">Přepnout na verzi bez ikony?</string>
-    <string name="hide_launcher_icon_switch_message">Tato verze neumí ikonu skrýt. Pro její skrytí MicroG RE stáhne z GitHubu verzi bez ikony a nainstaluje ji přes tuto. Vaše účty a nastavení budou zachovány.\n\nPoté otevřete MicroG RE ze stránky Informace o aplikaci v nastavení zařízení.</string>
+    <string name="hide_launcher_icon_switch_message">Tato verze neumí ikonu skrýt. Pro její skrytí MicroG stáhne z GitHubu verzi bez ikony a nainstaluje ji přes tuto. Vaše účty a nastavení budou zachovány.\n\nPoté otevřete MicroG ze stránky Informace o aplikaci v nastavení zařízení.</string>
     <string name="hide_launcher_icon_switch_action">Stáhnout a nainstalovat</string>
     <string name="hide_launcher_icon_updating_title">Počkejte prosím, probíhá aktualizace aplikace</string>
     <string name="pref_language_title">Jazyk</string>
@@ -238,13 +238,13 @@ Nastavte prosím heslo, PIN nebo obrazce na zámku."</string>
     <string name="update_open_settings">Nastavení</string>
     <string name="update_check_failed">Nepodařilo se zkontrolovat aktualizace. Zkontrolujte připojení a zkuste to znovu.</string>
     <string name="update_up_to_date_title">Máte nejnovější verzi</string>
-    <string name="update_up_to_date_message">MicroG RE v%s je nejnovější verze.</string>
+    <string name="update_up_to_date_message">MicroG v%s je nejnovější verze.</string>
     <string name="about_update_available">K dispozici je aktualizace: %s</string>
     <string name="update_notification_title">Aktualizace k dispozici</string>
     <string name="update_notification_text">K dispozici je nová verze v%s, klepněte pro aktualizaci</string>
     <string name="update_notification_channel">Aktualizace</string>
     <string name="update_notification_permission_title">Oznámení</string>
-    <string name="update_notification_permission_message">Abychom vás mohli informovat o dostupnosti nové aktualizace, MicroG RE potřebuje oprávnění k odesílání oznámení. Povolte prosím oznámení, aby vám dopady aktualizací mohly doručovat.</string>
+    <string name="update_notification_permission_message">Abychom vás mohli informovat o dostupnosti nové aktualizace, MicroG potřebuje oprávnění k odesílání oznámení. Povolte prosím oznámení, aby vám dopady aktualizací mohly doručovat.</string>
     <string name="update_notification_permission_allow">Povolit</string>
     <string name="update_notification_permission_not_now">Teď ne</string>
     <string name="update_notification_permission_open_settings">Otevřít nastavení</string>
@@ -516,12 +516,12 @@ Některé aplikace nemohou být znovu registrované po této akci. Může být t
     <string name="self_check_resolution_notifications">Klikněte zde pro otevření nastavení oznámení. Oznámení jsou používána pro udržení GcmService v pozadí, když je aktivována optimalizace batérie nebo v jiných podmínkách</string>
     <string name="self_check_name_oem_restriction">Omezdlované omezení procesů v pozadí</string>
     <string name="self_check_resolution_oem_restriction">Váš systém může omezovat procesy na pozadí. Klepnutím zde otevřete web Don\'t Kill My App! a tozvíte, jak toto toto omezení zrušit.</string>
-    <string name="morphe_sign_in_with_google_microg_label">Přihlásit se přes Google pomocí MicroG RE</string>
+    <string name="morphe_sign_in_with_google_microg_label">Přihlásit se přes Google pomocí MicroG</string>
     <string name="self_check_patched_app_installed">Beží s %1$s</string>
     <string name="self_check_action_download_morphe">Stáhnout Morphe</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
     <string name="abi_mismatch_title">Nainstalována chybná varianta architektury.</string>
-    <string name="abi_mismatch_message">"Tato sestava MicroG RE obsahuje pouze 64bitové (arm64) knihovny, ale toto zařízení spouští 32bitové uživatelské prostředí.
+    <string name="abi_mismatch_message">"Tato sestava MicroG obsahuje pouze 64bitové (arm64) knihovny, ale toto zařízení spouští 32bitové uživatelské prostředí.
 
 Funkce, které vyžadují Conscrypt (přihlášení k účtu, streamování, BotGuard, spoofing videostreamů, SponsorBlock, Return YouTube Dislike atd.), nebudou správně fungovat a mohou způsobit problémy s přehráváním nebo chybu \"Unable to find a default SSL provider\".
 

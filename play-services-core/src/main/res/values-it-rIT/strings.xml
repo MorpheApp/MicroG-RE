@@ -141,7 +141,7 @@ Imposta una password, un PIN o un blocco schermo con schema."</string>
     <string name="pref_auth_allow_find_devices_title">Consenti di rispondere a Trova il mio dispositivo di Google</string>
     <string name="pref_auth_allow_find_devices_summary">Quando abilitato, il dispositivo può rispondere alle notifiche di Trova il mio dispositivo da Google (è richiesto Cloud Messaging).</string>
     <string name="pref_auth_trust_package_override_request_title">Concedi automaticamente le richieste di autorizzazione da tutte le app</string>
-    <string name="pref_auth_trust_package_override_request_summary">Se abilitata, accetta automaticamente i dialoghi che richiedono token di accesso all\'account Google da app che non sono registrate con MicroG-RE.</string>
+    <string name="pref_auth_trust_package_override_request_summary">Se abilitata, accetta automaticamente i dialoghi che richiedono token di accesso all\'account Google da app che non sono registrate con MicroG.</string>
     <string name="pref_checkin_enable_summary">Registra il tuo dispositivo ai servizi Google e crea un identificatore univoco del dispositivo. microG rimuove le informazioni identificative diverse dal nome del tuo account Google dai dati di registrazione.</string>
     <string name="pref_device_registration_android_id">ID Android</string>
     <string name="checkin_not_registered">Non registrato</string>
@@ -181,12 +181,12 @@ Imposta una password, un PIN o un blocco schermo con schema."</string>
     <string name="pref_gcm_enable_mcs_summary">Cloud Messaging è un fornitore di notifiche push utilizzato da molte applicazioni di terze parti. Per utilizzarlo, devi abilitare la registrazione del dispositivo.</string>
     <string name="pref_gcm_confirm_new_apps_title">Conferma le nuove app</string>
     <string name="pref_gcm_confirm_new_apps_summary">Chiedi prima di registrare una nuova app per ricevere le notifiche push</string>
-    <string name="pref_about_title">Informazioni su MicroG RE</string>
+    <string name="pref_about_title">Informazioni su MicroG</string>
     <string name="pref_hide_launcher_icon">Nascondi icona nel launcher</string>
     <string name="hide_launcher_icon_dialog_message">Se abilitato, MicroG sarà nascosto nel launcher delle app. MicroG può essere aperto dalle informazioni dell\'app presenti nell\'elenco delle app di sistema del dispositivo.</string>
     <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
     <string name="hide_launcher_icon_switch_title">Passare alla build senza icona?</string>
-    <string name="hide_launcher_icon_switch_message">Questa build non può nascondere la propria icona. Per nasconderla, MicroG RE scaricherà la build senza icona da GitHub e la installerà sopra questa. I tuoi account e le impostazioni verranno mantenuti.\n\nSuccessivamente, apri MicroG RE dalla pagina Informazioni app nelle impostazioni del tuo dispositivo.</string>
+    <string name="hide_launcher_icon_switch_message">Questa build non può nascondere la propria icona. Per nasconderla, MicroG scaricherà la build senza icona da GitHub e la installerà sopra questa. I tuoi account e le impostazioni verranno mantenuti.\n\nSuccessivamente, apri MicroG dalla pagina Informazioni app nelle impostazioni del tuo dispositivo.</string>
     <string name="hide_launcher_icon_switch_action">Scarica e installa</string>
     <string name="hide_launcher_icon_updating_title">Attendere mentre l\'app viene aggiornata</string>
     <string name="pref_language_title">Lingua</string>
@@ -238,13 +238,13 @@ Imposta una password, un PIN o un blocco schermo con schema."</string>
     <string name="update_open_settings">Impostazioni</string>
     <string name="update_check_failed">Impossibile controllare gli aggiornamenti. Controlla la connessione e riprova.</string>
     <string name="update_up_to_date_title">Sei aggiornato</string>
-    <string name="update_up_to_date_message">MicroG RE v%s è l\'ultima versione.</string>
+    <string name="update_up_to_date_message">MicroG v%s è l\'ultima versione.</string>
     <string name="about_update_available">Aggiornamento disponibile: %s</string>
     <string name="update_notification_title">Aggiornamento disponibile</string>
     <string name="update_notification_text">Nuova versione v%s disponibile, tocca per aggiornare</string>
     <string name="update_notification_channel">Aggiornamenti</string>
     <string name="update_notification_permission_title">Notifiche</string>
-    <string name="update_notification_permission_message">Per permetterti di sapere quando è disponibile un nuovo aggiornamento, MicroG RE necessita del permesso di inviare notifiche. Consenti le notifiche in modo che gli avvisi di aggiornamento possano raggiungerti.</string>
+    <string name="update_notification_permission_message">Per permetterti di sapere quando è disponibile un nuovo aggiornamento, MicroG necessita del permesso di inviare notifiche. Consenti le notifiche in modo che gli avvisi di aggiornamento possano raggiungerti.</string>
     <string name="update_notification_permission_allow">Consenti</string>
     <string name="update_notification_permission_not_now">Non ora</string>
     <string name="update_notification_permission_open_settings">Impostazioni avanzate</string>
@@ -512,12 +512,12 @@ Alcune app potrebbero non essere in grado di registrarsi nuovamente dopo questa 
     <string name="self_check_resolution_notifications">Fai clic qui per aprire le impostazioni delle notifiche. Le notifiche sono utilizzate per mantenere GcmService in esecuzione in background quando l\'ottimizzazione della batteria è abilitata o in altre condizioni</string>
     <string name="self_check_name_oem_restriction">Restrizioni dei processi in background</string>
     <string name="self_check_resolution_oem_restriction">Il tuo sistema potrebbe limitare i processi in background. Tocca qui per aprire il sito Don\'t Kill My App! e scopri come disabilitare queste restrizioni</string>
-    <string name="morphe_sign_in_with_google_microg_label">Accedi con Google tramite MicroG RE</string>
+    <string name="morphe_sign_in_with_google_microg_label">Accedi con Google tramite MicroG</string>
     <string name="self_check_patched_app_installed">In esecuzione con %1$s</string>
     <string name="self_check_action_download_morphe">Scarica Morphe</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
     <string name="abi_mismatch_title">Variante di architettura errata installata</string>
-    <string name="abi_mismatch_message">"Questa build di MicroG RE contiene solo librerie a 64 bit (arm64), ma questo dispositivo sta eseguendo uno spazio utente a 32 bit.
+    <string name="abi_mismatch_message">"Questa build di MicroG contiene solo librerie a 64 bit (arm64), ma questo dispositivo sta eseguendo uno spazio utente a 32 bit.
 
 Le funzioni che richiedono Conscrypt (accesso all'account, streaming, BotGuard, spoof dei flussi video, SponsorBlock, Return YouTube Dislike, ecc.) non funzioneranno correttamente e possono causare problemi di riproduzione o l'errore \"Impossibile trovare un provider SSL predefinito\".
 

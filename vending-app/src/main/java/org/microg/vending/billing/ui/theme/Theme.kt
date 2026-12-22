@@ -21,8 +21,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.core.view.WindowCompat
 
-// microG RE palette (md_theme_* in play-services-core), used where the system has no dynamic
-// colors (below Android 12), so the sheet looks like the rest of microG RE over any app.
+// Morphe MicroG palette (md_theme_* in play-services-core), used where the system has no dynamic
+// colors (below Android 12), so the sheet looks like the rest of Morphe MicroG over any app.
 private val LightColorScheme = lightColorScheme(
     primary = Color(0xFF435E91),
     onPrimary = Color(0xFFFFFFFF),

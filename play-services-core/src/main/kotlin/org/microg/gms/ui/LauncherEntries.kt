@@ -24,7 +24,7 @@ import android.os.Build
 import android.util.Log
 
 /**
- * The two ways into MicroG RE from outside: the launcher icon and the app-info entry.
+ * The two ways into Morphe MicroG from outside: the launcher icon and the app-info entry.
  *
  * Android hands out the app-info (INFO) entry before the launcher one as the app's launch
  * intent, and the system installer's "Open" button only starts launcher intents. So the

@@ -141,7 +141,7 @@
     <string name="pref_auth_allow_find_devices_title">อนุญาตให้ตอบกลับ Google Device Finder</string>
     <string name="pref_auth_allow_find_devices_summary">เมื่อเปิดใช้งาน อุปกรณ์จะสามารถตอบสนองต่อการแจ้งเตือน \'ค้นหาอุปกรณ์ของฉัน\' จาก Google (ต้องใช้ Cloud Messaging)</string>
     <string name="pref_auth_trust_package_override_request_title">อนุญาตคำขอการให้สิทธิ์จากแอปทั้งหมดโดยอัตโนมัติ</string>
-    <string name="pref_auth_trust_package_override_request_summary">เมื่อเปิดใช้งาน จะยอมรับไดอะล็อกที่ขอโทเค็นการเข้าถึงบัญชี Google จากแอปที่ไม่ได้ลงทะเบียนกับ MicroG-RE โดยอัตโนมัติ</string>
+    <string name="pref_auth_trust_package_override_request_summary">เมื่อเปิดใช้งาน จะยอมรับไดอะล็อกที่ขอโทเค็นการเข้าถึงบัญชี Google จากแอปที่ไม่ได้ลงทะเบียนกับ MicroG โดยอัตโนมัติ</string>
     <string name="pref_checkin_enable_summary">ลงทะเบียนอุปกรณ์ของคุณกับบริการของ Google และสร้างตัวระบุอุปกรณ์ที่ไม่ซ้ำกัน microG จะลบข้อมูลระบุที่ไม่ใช่ชื่อบัญชี Google ของคุณออกจากข้อมูลการลงทะเบียน.</string>
     <string name="pref_device_registration_android_id">Android ID</string>
     <string name="checkin_not_registered">ยังไม่ได้ลงทะเบียน</string>
@@ -181,12 +181,12 @@
     <string name="pref_gcm_enable_mcs_summary">Cloud Messaging เป็นผู้ให้บริการการแจ้งเตือนแบบพุชที่แอปพลิเคชันของบุคคลที่สามจำนวนมากใช้งาน เพื่อที่จะใช้งาน คุณต้องเปิดใช้งานการลงทะเบียนอุปกรณ์ก่อน</string>
     <string name="pref_gcm_confirm_new_apps_title">ยืนยันแอปใหม่</string>
     <string name="pref_gcm_confirm_new_apps_summary">สอบถามก่อนลงทะเบียนแอปใหม่เพื่อให้รับการแจ้งเตือนแบบพุช</string>
-    <string name="pref_about_title">เกี่ยวกับ MicroG RE</string>
+    <string name="pref_about_title">เกี่ยวกับ MicroG</string>
     <string name="pref_hide_launcher_icon">ซ่อนไอคอนในตัวเรียกใช้งาน</string>
     <string name="hide_launcher_icon_dialog_message">หากเปิดใช้งาน MicroG จะถูกซ่อนในตัวเรียกใช้แอปของคุณ คุณสามารถเปิด MicroG ได้จากข้อมูลแอปพลิเคชันในรายการแอปพลิเคชันระบบของอุปกรณ์</string>
     <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
     <string name="hide_launcher_icon_switch_title">สลับไปใช้เวอร์ชันที่ไม่มีไอคอนหรือไม่?</string>
-    <string name="hide_launcher_icon_switch_message">เวอร์ชันนี้ไม่สามารถซ่อนไอคอนได้ ในการซ่อนไอคอน MicroG RE จะดาวน์โหลดเวอร์ชันที่ไม่มีไอคอนจาก GitHub และติดตั้งทับเวอร์ชันนี้ โดยบัญชีและการตั้งค่าของคุณจะยังคงอยู่\n\nหลังจากนั้น ให้เปิด MicroG RE จากหน้าข้อมูลแอปในตั้งค่าอุปกรณ์ของคุณ</string>
+    <string name="hide_launcher_icon_switch_message">เวอร์ชันนี้ไม่สามารถซ่อนไอคอนได้ ในการซ่อนไอคอน MicroG จะดาวน์โหลดเวอร์ชันที่ไม่มีไอคอนจาก GitHub และติดตั้งทับเวอร์ชันนี้ โดยบัญชีและการตั้งค่าของคุณจะยังคงอยู่\n\nหลังจากนั้น ให้เปิด MicroG จากหน้าข้อมูลแอปในตั้งค่าอุปกรณ์ของคุณ</string>
     <string name="hide_launcher_icon_switch_action">ดาวน์โหลดและติดตั้ง</string>
     <string name="hide_launcher_icon_updating_title">กรุณารอสักครู่ขณะกำลังอัปเดตแอป</string>
     <string name="pref_language_title">ภาษา</string>
@@ -238,13 +238,13 @@
     <string name="update_open_settings">การตั้งค่า</string>
     <string name="update_check_failed">ไม่สามารถตรวจสอบอัปเดตได้ ตรวจสอบการเชื่อมต่อของคุณแล้วลองอีกครั้ง</string>
     <string name="update_up_to_date_title">คุณใช้เวอร์ชันล่าสุดแล้ว</string>
-    <string name="update_up_to_date_message">MicroG RE v%s เป็นเวอร์ชันล่าสุดแล้ว</string>
+    <string name="update_up_to_date_message">MicroG v%s เป็นเวอร์ชันล่าสุดแล้ว</string>
     <string name="about_update_available">มีการอัปเดตพร้อมใช้งาน: %s</string>
     <string name="update_notification_title">มีอัปเดต</string>
     <string name="update_notification_text">มีเวอร์ชันใหม่ v%s ให้ใช้งาน แตะเพื่ออัปเดต</string>
     <string name="update_notification_channel">อัปเดต</string>
     <string name="update_notification_permission_title">การแจ้งเตือน</string>
-    <string name="update_notification_permission_message">เพื่อให้คุณทราบเมื่อมีการอัปเดตใหม่ MicroG RE จำเป็นต้องได้รับอนุญาตในการส่งการแจ้งเตือน โปรดอนุญาตการแจ้งเตือนเพื่อให้การแจ้งเตือนการอัปเดตส่งถึงคุณได้</string>
+    <string name="update_notification_permission_message">เพื่อให้คุณทราบเมื่อมีการอัปเดตใหม่ MicroG จำเป็นต้องได้รับอนุญาตในการส่งการแจ้งเตือน โปรดอนุญาตการแจ้งเตือนเพื่อให้การแจ้งเตือนการอัปเดตส่งถึงคุณได้</string>
     <string name="update_notification_permission_allow">อนุญาต</string>
     <string name="update_notification_permission_not_now">ไม่ใช่ตอนนี้</string>
     <string name="update_notification_permission_open_settings">เปิดการตั้งค่า</string>
@@ -512,12 +512,12 @@
     <string name="self_check_resolution_notifications">แตะเพื่อไปยังการตั้งค่าแจ้งเตือน การแจ้งเตือนใช้เพื่อให้ GcmService ได้ทำงานอยู่ในพื้นหลังเมื่อเปิดการถนอมแบตเตอรี่หรือในสถานการณ์อื่นๆ</string>
     <string name="self_check_name_oem_restriction">การจำกัดการทำงานในพื้นหลัง</string>
     <string name="self_check_resolution_oem_restriction">ระบบของคุณอาจจำกัดกระบวนการเบื้องหลัง แตะที่นี่เพื่อเปิดเว็บไซต์ Don\'t Kill My App! และเรียนรู้วิธีการปิดการจำกัดเหล่านี้</string>
-    <string name="morphe_sign_in_with_google_microg_label">ลงชื่อเข้าใช้ด้วย Google ผ่าน MicroG RE</string>
+    <string name="morphe_sign_in_with_google_microg_label">ลงชื่อเข้าใช้ด้วย Google ผ่าน MicroG</string>
     <string name="self_check_patched_app_installed">ทำงานกับ %1$s</string>
     <string name="self_check_action_download_morphe">ดาวน์โหลด Morphe</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
     <string name="abi_mismatch_title">ติดตั้งสถาปัตยกรรมรุ่นที่ไม่ถูกต้อง</string>
-    <string name="abi_mismatch_message">"MicroG RE เวอร์ชันนี้ประกอบด้วยไลบรารีแบบ 64-bit (arm64) เท่านั้น แต่ตัวเครื่องนี้กำลังทำงานบน userspace แบบ 32-bit
+    <string name="abi_mismatch_message">"MicroG เวอร์ชันนี้ประกอบด้วยไลบรารีแบบ 64-bit (arm64) เท่านั้น แต่ตัวเครื่องนี้กำลังทำงานบน userspace แบบ 32-bit
 
 ฟีเจอร์ที่ต้องใช้ Conscrypt (การเข้าสู่ระบบบัญชี, การสตรีม, BotGuard, การ spoof วิดีโอสตรีม, SponsorBlock, Return YouTube Dislike และอื่นๆ) จะทำงานไม่ถูกต้องและอาจทำให้เกิดปัญหาในการเล่นหรือพบข้อความ \"Unable to find a default SSL provider\"
 

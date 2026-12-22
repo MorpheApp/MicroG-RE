@@ -141,7 +141,7 @@ Silakan atur kata sandi, PIN, atau pola kunci layar."</string>
     <string name="pref_auth_allow_find_devices_title">Izinkan respons terhadap Google Device Finder</string>
     <string name="pref_auth_allow_find_devices_summary">Jika diaktifkan, perangkat ini dapat merespons notifikasi Temukan Perangkat Saya dari Google (diperlukan layanan Cloud Messaging).</string>
     <string name="pref_auth_trust_package_override_request_title">Berikan permintaan otorisasi secara otomatis dari semua aplikasi</string>
-    <string name="pref_auth_trust_package_override_request_summary">Jika diaktifkan, ini akan secara otomatis menerima dialog yang meminta token akses akun Google dari aplikasi yang tidak terdaftar di MicroG-RE.</string>
+    <string name="pref_auth_trust_package_override_request_summary">Jika diaktifkan, ini akan secara otomatis menerima dialog yang meminta token akses akun Google dari aplikasi yang tidak terdaftar di MicroG.</string>
     <string name="pref_checkin_enable_summary">Daftarkan perangkat Anda ke layanan Google dan membuat identitas perangkat unik. microG menghapus bagian-bagian yang mengidentifikasi selain nama akun Google Anda dari data pendaftaran.</string>
     <string name="pref_device_registration_android_id">ID Android</string>
     <string name="checkin_not_registered">Tidak terdaftar</string>
@@ -181,12 +181,12 @@ Silakan atur kata sandi, PIN, atau pola kunci layar."</string>
     <string name="pref_gcm_enable_mcs_summary">Cloud Messaging adalah penyedia notifikasi push yang digunakan oleh banyak aplikasi pihak ketiga. Untuk menggunakannya, Anda harus mengaktifkan pendaftaran perangkat.</string>
     <string name="pref_gcm_confirm_new_apps_title">Konfirmasi aplikasi baru</string>
     <string name="pref_gcm_confirm_new_apps_summary">Tanya sebelum mendaftarkan aplikasi baru untuk menerima notifikasi dorong</string>
-    <string name="pref_about_title">Tentang MicroG RE</string>
+    <string name="pref_about_title">Tentang MicroG</string>
     <string name="pref_hide_launcher_icon">Sembunyikan ikon di peluncur</string>
     <string name="hide_launcher_icon_dialog_message">Jika diaktifkan, MicroG akan disembunyikan di peluncur aplikasi Anda. MicroG dapat dibuka dari info aplikasi yang ada di daftar aplikasi sistem perangkat Anda.</string>
     <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
     <string name="hide_launcher_icon_switch_title">Beralih ke build tanpa ikon?</string>
-    <string name="hide_launcher_icon_switch_message">Build ini tidak dapat menyembunyikan ikonnya. Untuk menyembunyikannya, MicroG RE akan mengunduh build tanpa ikon dari GitHub dan memasangnya di atas build ini. Akun dan setelan Anda akan tetap tersimpan.\n\nSetelah itu, buka MicroG RE dari halaman info aplikasinya di setelan perangkat Anda.</string>
+    <string name="hide_launcher_icon_switch_message">Build ini tidak dapat menyembunyikan ikonnya. Untuk menyembunyikannya, MicroG akan mengunduh build tanpa ikon dari GitHub dan memasangnya di atas build ini. Akun dan setelan Anda akan tetap tersimpan.\n\nSetelah itu, buka MicroG dari halaman info aplikasinya di setelan perangkat Anda.</string>
     <string name="hide_launcher_icon_switch_action">Unduh dan pasang</string>
     <string name="hide_launcher_icon_updating_title">Mohon tunggu sementara aplikasi diperbarui</string>
     <string name="pref_language_title">Bahasa</string>
@@ -238,13 +238,13 @@ Silakan atur kata sandi, PIN, atau pola kunci layar."</string>
     <string name="update_open_settings">Setelan</string>
     <string name="update_check_failed">Tidak dapat memeriksa pembaruan. Periksa koneksi Anda dan coba lagi.</string>
     <string name="update_up_to_date_title">Anda sudah menggunakan versi terbaru</string>
-    <string name="update_up_to_date_message">MicroG RE v%s adalah versi terbaru.</string>
+    <string name="update_up_to_date_message">MicroG v%s adalah versi terbaru.</string>
     <string name="about_update_available">Tersedia pembaruan: %s</string>
     <string name="update_notification_title">Pembaruan tersedia</string>
     <string name="update_notification_text">Versi baru v%s tersedia, ketuk untuk memperbarui</string>
     <string name="update_notification_channel">Pembaruan</string>
     <string name="update_notification_permission_title">Notifikasi</string>
-    <string name="update_notification_permission_message">Untuk memberi tahu Anda saat pembaruan baru tersedia, MicroG RE memerlukan izin untuk mengirim notifikasi. Harap izinkan notifikasi agar peringatan pembaruan dapat sampai kepada Anda.</string>
+    <string name="update_notification_permission_message">Untuk memberi tahu Anda saat pembaruan baru tersedia, MicroG memerlukan izin untuk mengirim notifikasi. Harap izinkan notifikasi agar peringatan pembaruan dapat sampai kepada Anda.</string>
     <string name="update_notification_permission_allow">Izinkan</string>
     <string name="update_notification_permission_not_now">Nanti saja</string>
     <string name="update_notification_permission_open_settings">Buka setelan</string>
@@ -512,12 +512,12 @@ Beberapa aplikasi mungkin tidak dapat mendaftar lagi setelah melakukan ini. Anda
     <string name="self_check_resolution_notifications">Ketuk di sini untuk membuka setelan notifikasi. Notifikasi digunakan untuk menjaga GcmService berjalan di latar belakang ketika optimasi baterai diaktifkan atau dalam keadaan lain</string>
     <string name="self_check_name_oem_restriction">Batasi proses latar belakang</string>
     <string name="self_check_resolution_oem_restriction">Sistem Anda mungkin membatasi proses latar belakang. Klik di sini untuk membuka situs Don’t Kill My App! dan mempelajari bagaimana menonaktifkan batasan ini</string>
-    <string name="morphe_sign_in_with_google_microg_label">Masuk dengan Google melalui MicroG RE</string>
+    <string name="morphe_sign_in_with_google_microg_label">Masuk dengan Google melalui MicroG</string>
     <string name="self_check_patched_app_installed">Berjalan dengan %1$s</string>
     <string name="self_check_action_download_morphe">Unduh Morphe</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
     <string name="abi_mismatch_title">Varian arsitektur yang salah diinstal</string>
-    <string name="abi_mismatch_message">"Build MicroG RE ini hanya berisi pustaka 64-bit (arm64), tetapi perangkat ini menjalankan userspace 32-bit.
+    <string name="abi_mismatch_message">"Build MicroG ini hanya berisi pustaka 64-bit (arm64), tetapi perangkat ini menjalankan userspace 32-bit.
 
 Fitur yang membutuhkan Conscrypt (login akun, streaming, BotGuard, Spoof video streams, SponsorBlock, Return YouTube Dislike, dll.) tidak akan berfungsi dengan benar dan dapat menyebabkan masalah pemutaran atau \"Unable to find a default SSL provider\".
 

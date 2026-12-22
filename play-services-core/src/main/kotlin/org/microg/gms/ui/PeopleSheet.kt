@@ -103,7 +103,7 @@ enum class PeopleList { CONTRIBUTORS, SUPPORTERS }
 /**
  * The contributors or the supporters of Morphe, on a full screen page laid out like the people
  * dialogs of Morphe Manager: a grid of pictures from the Morphe API, the contributors by period
- * (each opening an inline card of what they committed) and followed by the projects MicroG RE grew
+ * (each opening an inline card of what they committed) and followed by the projects Morphe MicroG grew
  * out of, the supporters by how many back Morphe.
  */
 object PeopleSheet {
@@ -118,7 +118,7 @@ object PeopleSheet {
     /** A project credited by a link to the people who wrote it, going by its initial. */
     private class Project(val name: String, val organization: String, val url: String)
 
-    private val currentProject = Project("MicroG RE", "MorpheApp", "https://github.com/MorpheApp/MicroG-RE/graphs/contributors")
+    private val currentProject = Project("Morphe MicroG", "MorpheApp", "https://github.com/MorpheApp/MicroG-RE/graphs/contributors")
     private val priorProjects = listOf(
         Project("microG", "microg", "https://github.com/microg/GmsCore/graphs/contributors"),
         Project("ReVanced", "ReVanced", "https://github.com/ReVanced/GmsCore/graphs/contributors"),

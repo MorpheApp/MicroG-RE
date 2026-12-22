@@ -136,7 +136,7 @@ Sila tetapkan kata laluan, PIN, atau kunci corak skrin."</string>
     <string name="pref_auth_allow_find_devices_title">Benarkan tindak balas kepada Google Device Finder</string>
     <string name="pref_auth_allow_find_devices_summary">Apabila diaktifkan, peranti boleh bertindak balas kepada pemberitahuan Find My Device daripada Google (Cloud Messaging diperlukan).</string>
     <string name="pref_auth_trust_package_override_request_title">Berikan permintaan kebenaran secara automatik daripada semua aplikasi</string>
-    <string name="pref_auth_trust_package_override_request_summary">Apabila didayakan, ia secara automatik menerima dialog yang meminta token akses akaun Google daripada aplikasi yang tidak didaftarkan dengan MicroG-RE.</string>
+    <string name="pref_auth_trust_package_override_request_summary">Apabila didayakan, ia secara automatik menerima dialog yang meminta token akses akaun Google daripada aplikasi yang tidak didaftarkan dengan MicroG.</string>
     <string name="pref_checkin_enable_summary">Mendaftarkan peranti anda ke perkhidmatan Google dan mencipta pengenal pasti peranti yang unik. microG membuang bit pengecam selain daripada nama akaun Google anda daripada data pendaftaran.</string>
     <string name="checkin_last_registration">Pendaftaran terakhir: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>
     <string name="pref_accounts_title">Akaun</string>
@@ -161,7 +161,7 @@ Sila tetapkan kata laluan, PIN, atau kunci corak skrin."</string>
     <string name="hide_launcher_icon_dialog_message">Jika didayakan, MicroG akan disembunyikan dalam pelancar aplikasi anda. MicroG boleh dibuka daripada maklumat aplikasi yang terdapat dalam senarai aplikasi sistem peranti anda.</string>
     <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
     <string name="hide_launcher_icon_switch_title">Tukar ke binaan tanpa ikon?</string>
-    <string name="hide_launcher_icon_switch_message">Binaan ini tidak boleh menyembunyikan ikonnya. Untuk menyembunyikannya, MicroG RE akan memuat turun binaan tanpa ikon daripada GitHub dan memasangnya menggantikan binaan ini. Akaun dan tetapan anda akan dikekalkan.\n\nSelepas itu, buka MicroG RE daripada halaman info Apl dalam tetapan peranti anda.</string>
+    <string name="hide_launcher_icon_switch_message">Binaan ini tidak boleh menyembunyikan ikonnya. Untuk menyembunyikannya, MicroG akan memuat turun binaan tanpa ikon daripada GitHub dan memasangnya menggantikan binaan ini. Akaun dan tetapan anda akan dikekalkan.\n\nSelepas itu, buka MicroG daripada halaman info Apl dalam tetapan peranti anda.</string>
     <string name="hide_launcher_icon_switch_action">Muat turun dan pasang</string>
     <string name="hide_launcher_icon_updating_title">Sila tunggu sementara aplikasi dikemas kini</string>
     <string name="pref_language_title">Bahasa</string>
@@ -212,13 +212,13 @@ Sila tetapkan kata laluan, PIN, atau kunci corak skrin."</string>
     <string name="update_open_settings">Tetapan</string>
     <string name="update_check_failed">Tidak dapat menyemak kemas kini. Periksa sambungan anda dan cuba lagi.</string>
     <string name="update_up_to_date_title">Anda telah dikemas kini</string>
-    <string name="update_up_to_date_message">MicroG RE v%s ialah versi terkini.</string>
+    <string name="update_up_to_date_message">MicroG v%s ialah versi terkini.</string>
     <string name="about_update_available">Kemas kini tersedia: %s</string>
     <string name="update_notification_title">Kemas kini tersedia</string>
     <string name="update_notification_text">v%s baharu tersedia, ketik untuk kemas kini</string>
     <string name="update_notification_channel">Kemas kini</string>
     <string name="update_notification_permission_title">Pemberitahuan</string>
-    <string name="update_notification_permission_message">Untuk memberitahu anda apabila kemas kini baharu tersedia, MicroG RE memerlukan kebenaran untuk menghantar pemberitahuan. Sila benarkan pemberitahuan supaya amaran kemas kini dapat sampai kepada anda.</string>
+    <string name="update_notification_permission_message">Untuk memberitahu anda apabila kemas kini baharu tersedia, MicroG memerlukan kebenaran untuk menghantar pemberitahuan. Sila benarkan pemberitahuan supaya amaran kemas kini dapat sampai kepada anda.</string>
     <string name="update_notification_permission_allow">Benarkan</string>
     <string name="update_notification_permission_not_now">Bukan sekarang</string>
     <string name="update_notification_permission_open_settings">Buka tetapan</string>
@@ -445,10 +445,10 @@ Sila tetapkan kata laluan, PIN, atau kunci corak skrin."</string>
     <string name="pref_passkey_manager_transport_hybrid">Hibrid</string>
     <string name="pref_passkey_manager_credential_id_format_internal">ID: %1$s</string>
     <string name="self_check_resolution_oem_restriction">Sistem anda mungkin menyekat proses latar belakang. Ketik di sini untuk membuka laman web Don\'t Kill My App! dan pelajari cara untuk menyahaktifkan sekatan ini</string>
-    <string name="morphe_sign_in_with_google_microg_label">Log masuk dengan Google melalui MicroG RE</string>
+    <string name="morphe_sign_in_with_google_microg_label">Log masuk dengan Google melalui MicroG</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
     <string name="abi_mismatch_title">Varian seni bina yang salah dipasang</string>
-    <string name="abi_mismatch_message">"Binaan MicroG RE ini hanya mengandungi pustaka 64-bit (arm64), tetapi peranti ini menjalankan ruang pengguna 32-bit.
+    <string name="abi_mismatch_message">"Binaan MicroG ini hanya mengandungi pustaka 64-bit (arm64), tetapi peranti ini menjalankan ruang pengguna 32-bit.
 
 Ciri-ciri yang memerlukan Conscrypt (log masuk akaun, penstriman, BotGuard, spoof penstriman video, SponsorBlock, Return YouTube Dislike, dll.) tidak akan berfungsi dengan betul dan boleh menyebabkan masalah main balik atau \"Unable to find a default SSL provider\".
 

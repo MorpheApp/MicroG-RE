@@ -44,7 +44,7 @@
         android:textAppearance="?attr/textAppearanceBodyMedium"
         android:textColor="?attr/colorOnSurfaceVariant"
         android:visibility="gone"
-        tools:text="MicroG RE v7.4.1"
+        tools:text="Morphe MicroG v7.4.1"
         tools:visibility="visible" />
 
     <!-- Progress card -->

@@ -14,7 +14,7 @@
   ~ limitations under the License.
   -->
 
-<!-- App settings: options about MicroG RE itself rather than a Google service. The keys are
+<!-- App settings: options about Morphe MicroG itself rather than a Google service. The keys are
      the same as when these lived on the start page. Nothing here is persistent: this screen
      runs in the :ui process, which must not write the default preferences file (see
      SettingsContract.App). -->

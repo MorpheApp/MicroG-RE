@@ -143,7 +143,7 @@
     <string name="pref_auth_allow_find_devices_title">Թույլ տալ արձագանքել Google Device Finder-ին</string>
     <string name="pref_auth_allow_find_devices_summary">Երբ միացված է, սարքը կարող է արձագանքել Google-ի Find My Device ծանուցումներին (պահանջվում է Cloud Messaging):</string>
     <string name="pref_auth_trust_package_override_request_title">Ավտոմատ կերպով շնորհել թույլտվության հարցումները բոլոր հավելվածներից</string>
-    <string name="pref_auth_trust_package_override_request_summary">Երբ միացված է, այն ավտոմատ կերպով ընդունում է Google հաշվի մուտքի թոկեններ հայցող երկխոսությունները այն հավելվածներից, որոնք գրանցված չեն MicroG-RE-ում։</string>
+    <string name="pref_auth_trust_package_override_request_summary">Երբ միացված է, այն ավտոմատ կերպով ընդունում է Google հաշվի մուտքի թոկեններ հայցող երկխոսությունները այն հավելվածներից, որոնք գրանցված չեն MicroG-ում։</string>
     <string name="pref_checkin_enable_summary">Գրանցում է ձեր սարքը Google-ի ծառայություններում և ստեղծում սարքի եզակի նույնացուցիչ: microG-ն գրանցման տվյալներից հեռացնում է նույնացնող բիթերը, բացի ձեր Google հաշվի անվանումից:</string>
     <string name="pref_device_registration_android_id">Android ID</string>
     <string name="checkin_not_registered">Չգրանցված է</string>
@@ -182,12 +182,12 @@
     <string name="pref_gcm_enable_mcs_summary">Cloud Messaging-ը push ծանուցումների մատակարար է, որն օգտագործվում է բազմ sayıda երրորդ կողմի հավելվածների կողմից: Այն օգտագործելու համար դուք պետք է միացնեք սարքի գրանցումը:</string>
     <string name="pref_gcm_confirm_new_apps_title">Հաստատել նոր հավելվածները</string>
     <string name="pref_gcm_confirm_new_apps_summary">Հարցնել նախքան push ծանուցումներ ստանալու համար նոր հավելված գրանցելը</string>
-    <string name="pref_about_title">MicroG RE-ի մասին</string>
+    <string name="pref_about_title">MicroG-ի մասին</string>
     <string name="pref_hide_launcher_icon">Թաքցնել սիկոնը գործարկիչում</string>
     <string name="hide_launcher_icon_dialog_message">Եթե ակտիվացվի, MicroG-ն կթաքցվի ձեր հավելվածների ցանկում: MicroG-ն կարելի է բացել սարքի համակարգային հավելվածների ցանկում գտնվող հավելվածի տեղեկությունների բաժնից:</string>
     <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
     <string name="hide_launcher_icon_switch_title">Անցնե՞լ առանց սիկոնի տարբերակին։</string>
-    <string name="hide_launcher_icon_switch_message">Այս տարբերակը չի կարող թաքցնել իր սիկոնը։ Այն թաքցնելու համար MicroG RE-ն կներբեռնի առանց սիկոնի տարբերակը GitHub-ից և կտեղադրի այն ստեղին։ Ձեր հաշիվները և կարգավորումները կպահպանվեն։\n\nԴրանից հետո բացեք MicroG RE-ն ձեր սարքի կարգավորումների «Հավելվածի տեղեկությունների» էջից։</string>
+    <string name="hide_launcher_icon_switch_message">Այս տարբերակը չի կարող թաքցնել իր սիկոնը։ Այն թաքցնելու համար MicroG-ն կներբեռնի առանց սիկոնի տարբերակը GitHub-ից և կտեղադրի այն ստեղին։ Ձեր հաշիվները և կարգավորումները կպահպանվեն։\n\nԴրանից հետո բացեք MicroG-ն ձեր սարքի կարգավորումների «Հավելվածի տեղեկությունների» էջից։</string>
     <string name="hide_launcher_icon_switch_action">Ներբեռնել և տեղադրել</string>
     <string name="hide_launcher_icon_updating_title">Խնդրում ենք սպասել, մինչ հավելվածը թարմացվի</string>
     <string name="pref_language_title">Լեզու</string>
@@ -239,13 +239,13 @@
     <string name="update_open_settings">Կարգավորումներ</string>
     <string name="update_check_failed">Չհաջողվեց ստուգել թարմացումները: Ստուգեք կապը և փորձեք նորից:</string>
     <string name="update_up_to_date_title">Ձեր տարբերակը թարմացված է</string>
-    <string name="update_up_to_date_message">MicroG RE v%s-ը վերջին տարբերակն է։</string>
+    <string name="update_up_to_date_message">MicroG v%s-ը վերջին տարբերակն է։</string>
     <string name="about_update_available">Հասանելի է թարմացում՝ %s</string>
     <string name="update_notification_title">Թարմացում հասանելի է</string>
     <string name="update_notification_text">Հասանելի է նոր v%s տարբերակը, հպեք թարմացնելու համար</string>
     <string name="update_notification_channel">Թարմացումներ</string>
     <string name="update_notification_permission_title">Ծանուցումներ</string>
-    <string name="update_notification_permission_message">Որպեսզի տեղեկացնենք ձեզ նոր թարմացման հասանելիության մասին, MicroG RE-ին անհրաժեշտ է ծանուցումներ ուղարկելու թույլտվություն: Խնդրում ենք թույլատրել ծանուցումները, որպեսզի թարմացումների մասին ավտෝմատ տեղեկացումները հասնեն ձեզ:</string>
+    <string name="update_notification_permission_message">Որպեսզի տեղեկացնենք ձեզ նոր թարմացման հասանելիության մասին, MicroG-ին անհրաժեշտ է ծանուցումներ ուղարկելու թույլտվություն: Խնդրում ենք թույլատրել ծանուցումները, որպեսզի թարմացումների մասին ավտෝմատ տեղեկացումները հասնեն ձեզ:</string>
     <string name="update_notification_permission_allow">Թույլ տալ</string>
     <string name="update_notification_permission_not_now">Հիմա ոչ</string>
     <string name="update_notification_permission_open_settings">Բացել կարգավորումները</string>
@@ -517,12 +517,12 @@
     <string name="self_check_resolution_notifications">Հպեք այստեղ՝ ծանուցումների կարգավորումները բացելու համար: Ծանուցումները օգտագործվում են GcmService-ը ֆոնային ռեժիմում պահպանելու համար, երբ միացված է մարտկոցի օպտիմալացումը կամ այլ պայմաններում</string>
     <string name="self_check_name_oem_restriction">Ֆոնային գործընթացների սահմանափակումներ</string>
     <string name="self_check_resolution_oem_restriction">Ձեր համակարգը կարող է սահմանափակել ֆոնային գործընթացները: Հպեք այստեղ՝ Don\'t Kill My App! կայքը բացելու և իմանալու, թե ինչպես անջատել այդ սահմանափակումները</string>
-    <string name="morphe_sign_in_with_google_microg_label">Մուտք գործեք Google հաշվով MicroG RE-ի միջոցով</string>
+    <string name="morphe_sign_in_with_google_microg_label">Մուտք գործեք Google հաշվով MicroG-ի միջոցով</string>
     <string name="self_check_patched_app_installed">Աշխատում է %1$s-ով</string>
     <string name="self_check_action_download_morphe">Ներբեռնել Morphe</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
     <string name="abi_mismatch_title">Տեղադրված է սխալ ճարտարապետական տարբերակ</string>
-    <string name="abi_mismatch_message">"MicroG RE-ի այս տարբերակը պարունակում է միայն 64-բիթանոց arm64 գրադարաններ, սակայն այս սարքը աշխատում է 32-բիթանոց օգտատիրոջ տիրույթում (userspace):
+    <string name="abi_mismatch_message">"MicroG-ի այս տարբերակը պարունակում է միայն 64-բիթանոց arm64 գրադարաններ, սակայն այս սարքը աշխատում է 32-բիթանոց օգտատիրոջ տիրույթում (userspace):
 
 Այն հնարավորությունները, որոնք պահանջում են Conscrypt (հաշվի մուտք, սթրիմինգ, BotGuard, տեսանյութերի հոսքերի կեղծում, SponsorBlock, Return YouTube Dislike և այլն), չեն աշխատի պատշաճ կերպով և կարող են առաջացնել վերարտադրման խնդիրներ կամ \"Unable to find a default SSL provider\" սխալը:
 

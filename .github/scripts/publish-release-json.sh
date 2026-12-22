@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Writes app-release.json for a release that was just published and pushes it to the branch.
+# Writes microg-release.json for a release that was just published and pushes it to the branch.
 # MicroG and Morphe patches read this file from raw.githubusercontent.com to check for updates,
 # which needs no GitHub API calls and so is never rate limited.
 #
@@ -10,7 +10,9 @@ VERSION="$1"
 NOTES_FILE="$2"
 shift 2
 
-RELEASE_JSON="app-release.json"
+# app-release.json is not written anymore. MicroG 7.6 and apps patched for it read that file, and
+# must not be offered MicroG 8.0 or later: it has a different package name, so it cannot update them.
+RELEASE_JSON="microg-release.json"
 BRANCH="${GITHUB_REF_NAME:-$(git rev-parse --abbrev-ref HEAD)}"
 REPOSITORY="${GITHUB_REPOSITORY:-MorpheApp/MicroG-RE}"
 DOWNLOAD_BASE="https://github.com/${REPOSITORY}/releases/download/${VERSION}"

@@ -22,6 +22,7 @@ import android.app.PendingIntent
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import org.microg.gms.ui.LegacyMicroGDialog
 import java.util.concurrent.TimeUnit
 
 /**
@@ -87,6 +88,7 @@ class UpdateCheckReceiver : BroadcastReceiver() {
         val pendingResult = goAsync()
         Thread {
             try {
+                LegacyMicroGDialog.notifyIfUnused(context)
                 val noiconVariant =
                     context.resources.getBoolean(com.google.android.gms.R.bool.hide_launcher_icon_available)
                 val includePrerelease = AppUpdater.includePrerelease(context)

@@ -7,13 +7,14 @@ on:
         description: >-
           Bump the version, commit it and publish a GitHub release.
           On dev this makes a x.y.z-dev.N pre-release.
-          On main a -dev version only drops the -dev suffix.
+          On main a -dev version only drops the -dev suffix, unless a major update is selected.
         type: choice
         default: "Build only (no release)"
         options:
           - "Build only (no release)"
           - "Release patch update (x.x.N)"
           - "Release minor update (x.N.x)"
+          - "Release major update (N.x.x)"
 
 concurrency:
   group: release-${{ github.ref }}
@@ -45,6 +46,7 @@ jobs:
           case "$RELEASE_TYPE" in
             "Release patch update"*) BUMP=patch ;;
             "Release minor update"*) BUMP=minor ;;
+            "Release major update"*) BUMP=major ;;
             *) echo "::error::Unknown release type: $RELEASE_TYPE"; exit 1 ;;
           esac
 
@@ -71,7 +73,9 @@ jobs:
 
           if [ "$BRANCH" = "main" ]; then
             PRERELEASE=false
-            if [ -n "$DEV" ]; then
+            if [ "$BUMP" = "major" ] && [ -z "$DEV" -o "$MINOR.$PATCH" != "0.0" ]; then
+              NEW_NAME="$((MAJOR + 1)).0.0"
+            elif [ -n "$DEV" ]; then
               # dev was merged to main, release the version dev was working towards.
               echo "::notice::Dropping -dev suffix from $OLD_NAME, the $BUMP selection is not used"
               NEW_NAME="$MAJOR.$MINOR.$PATCH"
@@ -82,7 +86,9 @@ jobs:
             fi
           else
             PRERELEASE=true
-            if [ -z "$DEV" ]; then
+            if [ "$BUMP" = "major" ] && [ -z "$DEV" -o "$MINOR.$PATCH" != "0.0" ]; then
+              NEW_NAME="$((MAJOR + 1)).0.0-dev.1"
+            elif [ -z "$DEV" ]; then
               # Last version was a stable release, start a new dev series.
               if [ "$BUMP" = "minor" ]; then
                 NEW_NAME="$MAJOR.$((MINOR + 1)).0-dev.1"
@@ -335,7 +341,7 @@ jobs:
       - name: "Upload APK (universal icon)"
         uses: actions/upload-artifact@v7
         with:
-          name: MicroG-RE
+          name: Morphe-MicroG
           if-no-files-found: error
           archive: false
           path: dist/microg-${{ steps.version.outputs.tag }}.apk
@@ -343,7 +349,7 @@ jobs:
       - name: "Upload APK (ARM64 icon)"
         uses: actions/upload-artifact@v7
         with:
-          name: MicroG-RE-arm64-v8a
+          name: Morphe-MicroG-arm64-v8a
           if-no-files-found: error
           archive: false
           path: dist/microg-${{ steps.version.outputs.tag }}-icon-arm64-v8a.apk
@@ -351,7 +357,7 @@ jobs:
       - name: "Upload APK (ARMv7 icon)"
         uses: actions/upload-artifact@v7
         with:
-          name: MicroG-RE-armeabi-v7a
+          name: Morphe-MicroG-armeabi-v7a
           if-no-files-found: error
           archive: false
           path: dist/microg-${{ steps.version.outputs.tag }}-icon-armeabi-v7a.apk
@@ -359,7 +365,7 @@ jobs:
       - name: "Upload APK (universal noicon)"
         uses: actions/upload-artifact@v7
         with:
-          name: MicroG-RE-noicon
+          name: Morphe-MicroG-noicon
           if-no-files-found: error
           archive: false
           path: dist/microg-${{ steps.version.outputs.tag }}-noicon.apk
@@ -367,7 +373,7 @@ jobs:
       - name: "Upload APK (ARM64 noicon)"
         uses: actions/upload-artifact@v7
         with:
-          name: MicroG-RE-noicon-arm64-v8a
+          name: Morphe-MicroG-noicon-arm64-v8a
           if-no-files-found: error
           archive: false
           path: dist/microg-${{ steps.version.outputs.tag }}-noicon-arm64-v8a.apk
@@ -375,7 +381,7 @@ jobs:
       - name: "Upload APK (ARMv7 noicon)"
         uses: actions/upload-artifact@v7
         with:
-          name: MicroG-RE-noicon-armeabi-v7a
+          name: Morphe-MicroG-noicon-armeabi-v7a
           if-no-files-found: error
           archive: false
           path: dist/microg-${{ steps.version.outputs.tag }}-noicon-armeabi-v7a.apk

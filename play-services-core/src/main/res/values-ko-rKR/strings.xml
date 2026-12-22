@@ -141,7 +141,7 @@
     <string name="pref_auth_allow_find_devices_title">Google 기기 찾기에 응답 허용</string>
     <string name="pref_auth_allow_find_devices_summary">이 기능이 활성화된 경우에 기기는 Google에서 보내는 내 기기 찾기 알림에 응답할 수 있습니다 (클라우드 메시징 필요).</string>
     <string name="pref_auth_trust_package_override_request_title">모든 앱의 권한 요청을 자동으로 승인</string>
-    <string name="pref_auth_trust_package_override_request_summary">이 설정을 활성화하면 MicroG-RE에 등록되지 않은 앱이 Google 계정 액세스 토큰을 요청하는 대화 상자를 자동으로 수락합니다.</string>
+    <string name="pref_auth_trust_package_override_request_summary">이 설정을 활성화하면 MicroG에 등록되지 않은 앱이 Google 계정 액세스 토큰을 요청하는 대화 상자를 자동으로 수락합니다.</string>
     <string name="pref_checkin_enable_summary">Google 서비스에 기기를 등록하고 고유한 기기 식별자를 생성합니다. microG는 등록 데이터에서 Google 계정 이름 외의 식별 정보를 삭제합니다.</string>
     <string name="pref_device_registration_android_id">Android ID</string>
     <string name="checkin_not_registered">등록되지 않음</string>
@@ -181,12 +181,12 @@
     <string name="pref_gcm_enable_mcs_summary">클라우드 메시징은 여러 서드파티 애플리케이션에서 사용하는 푸시 알림 제공자입니다. 사용하려면 기기 등록을 활성화해야 합니다.</string>
     <string name="pref_gcm_confirm_new_apps_title">새 앱 확인</string>
     <string name="pref_gcm_confirm_new_apps_summary">새 앱을 등록하기 전에 푸시 알림 수신 여부를 확인합니다</string>
-    <string name="pref_about_title">MicroG RE에 대한 정보</string>
+    <string name="pref_about_title">MicroG에 대한 정보</string>
     <string name="pref_hide_launcher_icon">런처에서 앱 아이콘 숨기기</string>
     <string name="hide_launcher_icon_dialog_message">이 기능이 활성화된 경우에 MicroG가 앱 런처에서 숨겨집니다. MicroG는 기기 시스템 앱 목록에 있는 앱 정보에서 열 수 있습니다.</string>
     <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
     <string name="hide_launcher_icon_switch_title">아이콘 없는 빌드로 전환하시겠습니까?</string>
-    <string name="hide_launcher_icon_switch_message">이 빌드는 아이콘을 숨길 수 없습니다. 아이콘을 숨기려면 MicroG RE가 GitHub에서 아이콘 없는 빌드를 다운로드하여 현재 빌드 위에 설치합니다. 계정과 설정은 유지됩니다.\n\n그 후, 기기 설정의 앱 정보 페이지에서 MicroG RE를 여십시오.</string>
+    <string name="hide_launcher_icon_switch_message">이 빌드는 아이콘을 숨길 수 없습니다. 아이콘을 숨기려면 MicroG가 GitHub에서 아이콘 없는 빌드를 다운로드하여 현재 빌드 위에 설치합니다. 계정과 설정은 유지됩니다.\n\n그 후, 기기 설정의 앱 정보 페이지에서 MicroG를 여십시오.</string>
     <string name="hide_launcher_icon_switch_action">다운로드 및 설치</string>
     <string name="hide_launcher_icon_updating_title">앱이 업데이트되는 동안 잠시 기다려 주세요</string>
     <string name="pref_language_title">언어</string>
@@ -238,13 +238,13 @@
     <string name="update_open_settings">설정</string>
     <string name="update_check_failed">업데이트를 확인할 수 없습니다. 연결 상태를 확인하고 다시 시도하세요.</string>
     <string name="update_up_to_date_title">최신 버전입니다</string>
-    <string name="update_up_to_date_message">MicroG RE v%s 버전이 최신입니다.</string>
+    <string name="update_up_to_date_message">MicroG v%s 버전이 최신입니다.</string>
     <string name="about_update_available">업데이트 사용 가능: %s</string>
     <string name="update_notification_title">업데이트 사용 가능</string>
     <string name="update_notification_text">새로운 %s 버전을 사용할 수 있습니다. 업데이트하려면 탭하세요</string>
     <string name="update_notification_channel">업데이트</string>
     <string name="update_notification_permission_title">알림</string>
-    <string name="update_notification_permission_message">새 업데이트가 제공되면 알려드릴 수 있도록 MicroG RE는 알림을 보낼 권한이 필요합니다. 업데이트 알림을 받으려면 알림을 허용해 주세요.</string>
+    <string name="update_notification_permission_message">새 업데이트가 제공되면 알려드릴 수 있도록 MicroG는 알림을 보낼 권한이 필요합니다. 업데이트 알림을 받으려면 알림을 허용해 주세요.</string>
     <string name="update_notification_permission_allow">허용</string>
     <string name="update_notification_permission_not_now">나중에</string>
     <string name="update_notification_permission_open_settings">설정 열기</string>
@@ -512,12 +512,12 @@
     <string name="self_check_resolution_notifications">알림 설정을 열려면 여기를 탭하세요. 알림은 배터리 최적화가 활성화되었거나 다른 조건에서 GcmService가 백그라운드에서 실행되도록 유지하는 데 사용됩니다.</string>
     <string name="self_check_name_oem_restriction">백그라운드 프로세스 제한</string>
     <string name="self_check_resolution_oem_restriction">시스템에서 백그라운드 프로세스를 제한할 수 있습니다. 여기를 탭하여 Don\'t Kill My App! 사이트를 열고 이러한 제한을 해제하는 방법을 알아보세요.</string>
-    <string name="morphe_sign_in_with_google_microg_label">MicroG RE를 통해 Google로 로그인</string>
+    <string name="morphe_sign_in_with_google_microg_label">MicroG를 통해 Google로 로그인</string>
     <string name="self_check_patched_app_installed">\'%1$s\'로 실행하는 중</string>
     <string name="self_check_action_download_morphe">Morphe 다운로드</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
     <string name="abi_mismatch_title">잘못된 아키텍처 변형이 설치됨</string>
-    <string name="abi_mismatch_message">"이 MicroG RE 빌드에는 64비트 (ARM64) 라이브러리만 포함되어 있지만, 현재 사용 중인 기기는 32비트 사용자 환경으로 실행되고 있습니다.
+    <string name="abi_mismatch_message">"이 MicroG 빌드에는 64비트 (ARM64) 라이브러리만 포함되어 있지만, 현재 사용 중인 기기는 32비트 사용자 환경으로 실행되고 있습니다.
 
 Conscrypt가 필요한 기능 (계정 로그인, 스트리밍, BotGuard, 동영상 스트림 속이기, SponsorBlock, Return YouTube Dislike 등)은 정상적으로 작동하지 않을 수 있으며, '기본 SSL 제공자를 찾을 수 없습니다'와 같은 오류가 발생할 수 있습니다.
 

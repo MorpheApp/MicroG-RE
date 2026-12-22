@@ -102,7 +102,7 @@
     <string name="pref_auth_allow_find_devices_title">Google Device Finder-ға жауап беруге рұқсат беру</string>
     <string name="pref_auth_allow_find_devices_summary">Қосылған кезде, құрылғы Google-дың «Құрылғымды тап» хабарламаларына жауап бере алады (Cloud Messaging талап етіледі).</string>
     <string name="pref_auth_trust_package_override_request_title">Барлық қолданбалардан авторизациялау сұраныстарын автоматты түрде беру</string>
-    <string name="pref_auth_trust_package_override_request_summary">Қосылған кезде, ол MicroG-RE-де тіркелмеген қолданбалардан Google аккаунтының қолжетімділік токендерін сұрайтын диалогтарды автоматты түрде қабылдайды.</string>
+    <string name="pref_auth_trust_package_override_request_summary">Қосылған кезде, ол MicroG-де тіркелмеген қолданбалардан Google аккаунтының қолжетімділік токендерін сұрайтын диалогтарды автоматты түрде қабылдайды.</string>
     <string name="pref_checkin_enable_summary">Құрылғыңызды Google сервистеріне тіркейді және бірегей құрылғы идентификаторын жасайды. microG тіркеу деректерінен Google аккаунтыңыздың атауынан басқа сәйкестендіру биттерін алып тастайды.</string>
     <string name="checkin_last_registration">Соңғы тіркеу: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>
     <string name="pref_accounts_title">Есептер</string>
@@ -126,7 +126,7 @@
     <string name="hide_launcher_icon_dialog_message">Егер қосулы болса, MicroG қолданбалар іске қосушысында жасырылады. MicroG-ді құрылғының жүйелік қолданбалар тізіміндегі қолданба туралы ақпарат бөлімінен ашуға болады.</string>
     <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
     <string name="hide_launcher_icon_switch_title">Белгішесіз нұсқаға ауысу керек пе?</string>
-    <string name="hide_launcher_icon_switch_message">Бұл нұсқа белгішесін жасыра алмайды. Оны жасыру үшін MicroG RE GitHub-тан белгішесіз нұсқаны жүктеп, осы нұсқаның үстіне орнатады. Аккаунттарыңыз бен параметрлеріңіз сақталады.\n\nКейінірек MicroG RE қолданбасын құрылғы параметрлеріндегі «Қолданба туралы ақпарат» бетінен ашыңыз.</string>
+    <string name="hide_launcher_icon_switch_message">Бұл нұсқа белгішесін жасыра алмайды. Оны жасыру үшін MicroG GitHub-тан белгішесіз нұсқаны жүктеп, осы нұсқаның үстіне орнатады. Аккаунттарыңыз бен параметрлеріңіз сақталады.\n\nКейінірек MicroG қолданбасын құрылғы параметрлеріндегі «Қолданба туралы ақпарат» бетінен ашыңыз.</string>
     <string name="hide_launcher_icon_switch_action">Жүктеу және орнату</string>
     <string name="hide_launcher_icon_updating_title">Қолданба жаңартылғанша күтіңіз</string>
     <string name="pref_language_title">Тіл</string>
@@ -177,13 +177,13 @@
     <string name="update_open_settings">Параметрлер</string>
     <string name="update_check_failed">Жаңартуларды тексеру мүмкін болмады. Байланысты тексеріп, қайта көріңіз.</string>
     <string name="update_up_to_date_title">Сізде соңғы нұсқа орнатылған</string>
-    <string name="update_up_to_date_message">MicroG RE v%s — ең соңғы нұсқа.</string>
+    <string name="update_up_to_date_message">MicroG v%s — ең соңғы нұсқа.</string>
     <string name="about_update_available">Жаңарту қолжетімді: %s</string>
     <string name="update_notification_title">Жаңарту қолжетімді</string>
     <string name="update_notification_text">Жаңа v%s нұсқасы қолжетімді, жаңарту үшін басыңыз</string>
     <string name="update_notification_channel">Жаңартулар</string>
     <string name="update_notification_permission_title">Хабарландырулар</string>
-    <string name="update_notification_permission_message">Жаңа жаңарту қолжетімді болғанда сізге хабарлау үшін MicroG RE-ге хабарламалар жіберу рұқсаты қажет. Жаңарту туралы ескертулерді алу үшін хабарламаларға рұқсат беріңіз.</string>
+    <string name="update_notification_permission_message">Жаңа жаңарту қолжетімді болғанда сізге хабарлау үшін MicroG-ге хабарламалар жіберу рұқсаты қажет. Жаңарту туралы ескертулерді алу үшін хабарламаларға рұқсат беріңіз.</string>
     <string name="update_notification_permission_allow">Рұқсат беру</string>
     <string name="update_notification_permission_not_now">Қазір емес</string>
     <string name="update_notification_permission_open_settings">Баптауларды ашу</string>
@@ -365,10 +365,10 @@
     <string name="pref_passkey_manager_transport_hybrid">Гибридті</string>
     <string name="pref_passkey_manager_credential_id_format_internal">ID: %1$s</string>
     <string name="self_check_resolution_oem_restriction">Жүйеңіз фондық процестерді шектеуі мүмкін. Осы шектеулерді қалай өшіруді білу үшін осы жерді басып, Don\'t Kill My App! сайтына өтіңіз</string>
-    <string name="morphe_sign_in_with_google_microg_label">MicroG RE арқылы Google-мен кіру</string>
+    <string name="morphe_sign_in_with_google_microg_label">MicroG арқылы Google-мен кіру</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
     <string name="abi_mismatch_title">Қате архитектура нұсқасы орнатылған</string>
-    <string name="abi_mismatch_message">"Бұл MicroG RE нұсқасында тек 64-биттік (arm64) кітапханалар бар, бірақ бұл құрылғыда 32-биттік пайдаланушы кеңістігі жұмыс істеп тұр.
+    <string name="abi_mismatch_message">"Бұл MicroG нұсқасында тек 64-биттік (arm64) кітапханалар бар, бірақ бұл құрылғыда 32-биттік пайдаланушы кеңістігі жұмыс істеп тұр.
 
 Conscrypt қажет болатын функциялар (аккаунтқа кіру, стриминг, BotGuard, бейне ағындарын spoof жасау, SponsorBlock, Return YouTube Dislike және т.б.) дұрыс жұмыс істемейді және ойнату мәселелеріне немесе \"Unable to find a default SSL provider\" қатесіне әкелуі мүмкін.
 

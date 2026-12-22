@@ -160,14 +160,18 @@ public class MainSettingsActivity extends AppCompatActivity {
         LauncherEntries.sync(this);
 
         UpdateCheckScheduler.schedule(this);
-        AppUpdater.checkOnLaunch(this);
+        if (savedInstanceState != null) {
+            AppUpdater.checkOnLaunch(this);
+            return;
+        }
         // The daily update notification needs POST_NOTIFICATIONS on Android 13+; a
         // background receiver can never prompt, so ask while the settings screen is open.
         // Only on a fresh start: not again when the activity is recreated (language change,
         // rotation), where "Not now" was just answered.
-        if (savedInstanceState == null) {
+        LegacyMicroGDialog.showIfNeeded(this, () -> {
+            AppUpdater.checkOnLaunch(this);
             AppUpdater.ensureUpdateNotificationPermission(this);
-        }
+        });
     }
 
     @Override

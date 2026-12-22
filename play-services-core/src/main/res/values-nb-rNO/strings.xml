@@ -141,7 +141,7 @@ Vennligst sett opp et passord, en PIN-kode eller et mønsterlås."</string>
     <string name="pref_auth_allow_find_devices_title">Tillat svar på Google Device Finder</string>
     <string name="pref_auth_allow_find_devices_summary">Når dette er aktivert, kan enheten svare på Finn enheten-varsler fra Google (Cloud Messaging er nødvendig).</string>
     <string name="pref_auth_trust_package_override_request_title">Gi automatisk autorisasjon til forespørsler fra alle apper</string>
-    <string name="pref_auth_trust_package_override_request_summary">Når dette er aktivert, godtas dialogbokser som ber om Google-kontotilgangstokener fra apper som ikke er registrert i MicroG-RE automatisk.</string>
+    <string name="pref_auth_trust_package_override_request_summary">Når dette er aktivert, godtas dialogbokser som ber om Google-kontotilgangstokener fra apper som ikke er registrert i MicroG automatisk.</string>
     <string name="pref_checkin_enable_summary">Registrerer enheten din for Google-tjenester og oppretter en unik enhetsidentifikator. microG fjerner identifiserende opplysninger annet enn Google-kontonavnet ditt fra registreringsdata.</string>
     <string name="pref_device_registration_android_id">Android-ID</string>
     <string name="checkin_not_registered">Ikke registrert</string>
@@ -181,12 +181,12 @@ Vennligst sett opp et passord, en PIN-kode eller et mønsterlås."</string>
     <string name="pref_gcm_enable_mcs_summary">Cloud Messaging er en push-varsel-leverandør som brukes av mange tredjepartsapplikasjoner. For å bruke det må du aktivere enhetsregistrering.</string>
     <string name="pref_gcm_confirm_new_apps_title">Bekreft nye apper</string>
     <string name="pref_gcm_confirm_new_apps_summary">Spør før en ny app registreres for å motta push-varsler</string>
-    <string name="pref_about_title">Om MicroG RE</string>
+    <string name="pref_about_title">Om MicroG</string>
     <string name="pref_hide_launcher_icon">Skjul ikonet i programvelgeren</string>
     <string name="hide_launcher_icon_dialog_message">Hvis det er aktivert, vil MicroG skjules i appstarteren din. MicroG kan åpnes fra appinformasjonen i systemapplisten på enheten.</string>
     <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
     <string name="hide_launcher_icon_switch_title">Bytte til versjon uten ikon?</string>
-    <string name="hide_launcher_icon_switch_message">Denne versjonen kan ikke skjule ikonet sitt. For å skjule det, vil MicroG RE laste ned versjonen uten ikon fra GitHub og installere den over denne. Kontoene og innstillingene dine blir bevart.\n\nÅpne deretter MicroG RE fra appinfo-siden i enhetsinnstillingene dine.</string>
+    <string name="hide_launcher_icon_switch_message">Denne versjonen kan ikke skjule ikonet sitt. For å skjule det, vil MicroG laste ned versjonen uten ikon fra GitHub og installere den over denne. Kontoene og innstillingene dine blir bevart.\n\nÅpne deretter MicroG fra appinfo-siden i enhetsinnstillingene dine.</string>
     <string name="hide_launcher_icon_switch_action">Last ned og installer</string>
     <string name="hide_launcher_icon_updating_title">Vent litt mens appen oppdateres</string>
     <string name="pref_language_title">Språk</string>
@@ -238,13 +238,13 @@ Vennligst sett opp et passord, en PIN-kode eller et mønsterlås."</string>
     <string name="update_open_settings">Innstillinger</string>
     <string name="update_check_failed">Kunne ikke se etter oppdateringer. Sjekk tilkoblingen og prøv igjen.</string>
     <string name="update_up_to_date_title">Du er oppdatert</string>
-    <string name="update_up_to_date_message">MicroG RE v%s er den nyeste versjonen.</string>
+    <string name="update_up_to_date_message">MicroG v%s er den nyeste versjonen.</string>
     <string name="about_update_available">Oppdatering tilgjengelig: %s</string>
     <string name="update_notification_title">Oppdatering tilgjengelig</string>
     <string name="update_notification_text">Ny v%s er tilgjengelig, trykk for å oppdatere</string>
     <string name="update_notification_channel">Oppdateringer</string>
     <string name="update_notification_permission_title">Varsler</string>
-    <string name="update_notification_permission_message">For at kunne varsle deg når en ny oppdatering er tilgjengelig, trenger MicroG RE tillatelse til å sende varsler. Vennligst tillat varsler slik at oppdateringsvarsler kan nå deg.</string>
+    <string name="update_notification_permission_message">For at kunne varsle deg når en ny oppdatering er tilgjengelig, trenger MicroG tillatelse til å sende varsler. Vennligst tillat varsler slik at oppdateringsvarsler kan nå deg.</string>
     <string name="update_notification_permission_allow">Tillat</string>
     <string name="update_notification_permission_not_now">Ikke nå</string>
     <string name="update_notification_permission_open_settings">Åpne innstillinger</string>
@@ -516,12 +516,12 @@ Noen apper kan kanskje ikke registrere seg på nytt etter denne handlingen. Du m
     <string name="self_check_resolution_notifications">Trykk her for å åpne innstillinger for varsler. Varsler brukes til å holde GcmService i gang i bakgrunnen når batterioptimalisering er aktivert eller under andre forhold.</string>
     <string name="self_check_name_oem_restriction">Begrensninger for bakgrunnsprosesser</string>
     <string name="self_check_resolution_oem_restriction">Systemet ditt kan begrense bakgrunnsprosesser. Trykk her for å åpne Don\'t Kill My App!-nettstedet og lære hvordan du deaktiverer disse begrensningene</string>
-    <string name="morphe_sign_in_with_google_microg_label">Logg inn med Google via MicroG RE</string>
+    <string name="morphe_sign_in_with_google_microg_label">Logg inn med Google via MicroG</string>
     <string name="self_check_patched_app_installed">Kjører med %1$s</string>
     <string name="self_check_action_download_morphe">Last ned Morphe</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
     <string name="abi_mismatch_title">Feil arkitekturvariant installert</string>
-    <string name="abi_mismatch_message">"Denne MicroG RE-byggen inneholder kun 64-bits (arm64) biblioteker, men denne enheten kjører et 32-bits brukerområde.
+    <string name="abi_mismatch_message">"Denne MicroG-byggen inneholder kun 64-bits (arm64) biblioteker, men denne enheten kjører et 32-bits brukerområde.
 
 Funksjoner som trenger Conscrypt (kontopålogging, strømming, BotGuard, spoofing av videostrømmer, SponsorBlock, Return YouTube Dislike, osv.) vil ikke fungere ordentlig og kan forårsake avspillingsproblemer eller \"Unable to find a default SSL provider\".
 

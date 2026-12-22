@@ -141,7 +141,7 @@ Kontuaren konfigurazioa amaitu ondoren, Google-en gailu-erregistroa desaktibaezu
     <string name="pref_auth_allow_find_devices_title">Google Gailuak Bilatzaileari erantzuteko baimena eman</string>
     <string name="pref_auth_allow_find_devices_summary">Gaitzituta dagoenean, gailuak Google-en Nire Gailua Bilatu jakinarazpenak jaso ditzake (Cloud Messaging beharrezkoa da).</string>
     <string name="pref_auth_trust_package_override_request_title">Aprobatu automatikoki aplikazio guztien baimen eskaerak</string>
-    <string name="pref_auth_trust_package_override_request_summary">Gaitzatuta owndo, automatikoki onartzen ditu MicroG-RE-n erregistratuta ez dauden aplikazioek Google kontuaren sarbide-tokenak eskatzen dituzten elkarrizun-kuadroak.</string>
+    <string name="pref_auth_trust_package_override_request_summary">Gaitzatuta owndo, automatikoki onartzen ditu MicroG-n erregistratuta ez dauden aplikazioek Google kontuaren sarbide-tokenak eskatzen dituzten elkarrizun-kuadroak.</string>
     <string name="pref_checkin_enable_summary">Zure gailua Google zerbitzuan erregistratzen du eta gailu identifikatzaile unikoki bat sortzen du. microG-k zure Google kontuaren izena ez den informazio identifikatzailea kentzen du erregistratze datuetan.</string>
     <string name="pref_device_registration_android_id">Android ID</string>
     <string name="checkin_not_registered">Ez dago erregistratuta</string>
@@ -180,12 +180,12 @@ Kontuaren konfigurazioa amaitu ondoren, Google-en gailu-erregistroa desaktibaezu
     <string name="pref_gcm_enable_mcs_summary">Cloud Messaging aplikazio hirugarren parteko askok erabiltzen duten push jakinarazpen proveedor bat da. Hura erabiltzeko, gailu erregistroa aktibatu behar duzu.</string>
     <string name="pref_gcm_confirm_new_apps_title">Berrestatu aplikazio berriak</string>
     <string name="pref_gcm_confirm_new_apps_summary">Galdetu push jakinarazpenak jasotzeko aplikazio berri bat erregistratu aurretik</string>
-    <string name="pref_about_title">MicroG RE לגanez</string>
+    <string name="pref_about_title">MicroG לגanez</string>
     <string name="pref_hide_launcher_icon">Ezkutatu ikona abiarazlean</string>
     <string name="hide_launcher_icon_dialog_message">Aktibatuta badago, MicroG ezkutuko da zure aplikazioen abiatzailean. MicroG zure gailuko sistema-aplikazioen zerrendan dagoen aplikazio-informazioatik ireki daiteke.</string>
     <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
     <string name="hide_launcher_icon_switch_title">Aldatu ikonoik gabeko buildera?</string>
-    <string name="hide_launcher_icon_switch_message">Build honek ezin du bere ikonoa ezkutzi. Ezkutzeko, MicroG RE-k deskargatuko du GitHub-tik ikonoik gabeko builda eta honekin ordezkoituko du. Zure kontuak eta konfigurazioak mantenduko dira.\n\nOndoren, ireki MicroG RE zure gailuaren konfigurazioetako App informazio orritik.</string>
+    <string name="hide_launcher_icon_switch_message">Build honek ezin du bere ikonoa ezkutzi. Ezkutzeko, MicroG-k deskargatuko du GitHub-tik ikonoik gabeko builda eta honekin ordezkoituko du. Zure kontuak eta konfigurazioak mantenduko dira.\n\nOndoren, ireki MicroG zure gailuaren konfigurazioetako App informazio orritik.</string>
     <string name="hide_launcher_icon_switch_action">Deskargatu eta instalatu</string>
     <string name="hide_launcher_icon_updating_title">Itxaron beharrezkoa aplikazioa eguneratzen ari den bitartean</string>
     <string name="pref_language_title">Hizkuntza</string>
@@ -237,13 +237,13 @@ Kontuaren konfigurazioa amaitu ondoren, Google-en gailu-erregistroa desaktibaezu
     <string name="update_open_settings">Konfigurazioa</string>
     <string name="update_check_failed">Eguneratzeak ezin dira egitazi. Egite konexioa eta saiatu berriro.</string>
     <string name="update_up_to_date_title">Eguneratuta zaude</string>
-    <string name="update_up_to_date_message">MicroG RE v%s azken bertsioa da.</string>
+    <string name="update_up_to_date_message">MicroG v%s azken bertsioa da.</string>
     <string name="about_update_available">Eguneratzea eskuragarri: %s</string>
     <string name="update_notification_title">Eguneratze bat eskuragarri dago</string>
     <string name="update_notification_text">v%s bertsio berria eskuragarri dago, ukitu eguneratzeko</string>
     <string name="update_notification_channel">Eguneratzeak</string>
     <string name="update_notification_permission_title">Jakinarazpenak</string>
-    <string name="update_notification_permission_message">Eguneratze berri bat eskuragarri denean jakinarazteko, MicroG RE-k jakinarazpenak bidaltzeko baimena behar du. Mesedez, onartu jakinarazpenak eguneratze-abisuak iritsan zaizkizun.</string>
+    <string name="update_notification_permission_message">Eguneratze berri bat eskuragarri denean jakinarazteko, MicroG-k jakinarazpenak bidaltzeko baimena behar du. Mesedez, onartu jakinarazpenak eguneratze-abisuak iritsan zaizkizun.</string>
     <string name="update_notification_permission_allow">Baimendu</string>
     <string name="update_notification_permission_not_now">Oraren ez</string>
     <string name="update_notification_permission_open_settings">Ireki konfigurazioa</string>
@@ -514,7 +514,7 @@ Batzuetan, ekintza honen ondoren aplikazio batzuk ezin dute berriro izen kaydedu
     <string name="self_check_action_download_morphe">Deskarga tu Morphe</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
     <string name="abi_mismatch_title">Arkitektura bertsio okerra instalatuta</string>
-    <string name="abi_mismatch_message">"MicroG RE build honek 64-bit (arm64) libreriak soilik ditu, baina gaileki honek 32-bit erabiltzaile-espazio bat executeatzen ari da.
+    <string name="abi_mismatch_message">"MicroG build honek 64-bit (arm64) libreriak soilik ditu, baina gaileki honek 32-bit erabiltzaile-espazio bat executeatzen ari da.
 
 Conscrypt behar duten funtzionalitateak (kontuan sartzea, streaminga, BotGuard, bideo-streamingak spoof egitea, SponsorBlock, Return YouTube Dislike, etab.) ez dira zuzen funtzionatuko eta erreprodukzio-arazoak edo \"Unable to find a default SSL provider\" erroreak sor ditzakete.
 
