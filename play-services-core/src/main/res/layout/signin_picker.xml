@@ -42,7 +42,7 @@
             android:layout_marginBottom="16dp"
             android:importantForAccessibility="no"
             app:imageDrawable="@{appIcon}"
-            tools:src="@mipmap/ic_launcher" />
+            tools:src="@drawable/ic_launcher" />
 
         <TextView
             style="?attr/textAppearanceTitleLarge"

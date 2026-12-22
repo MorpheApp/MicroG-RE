@@ -17,7 +17,7 @@
 <resources>
     <color name="login_blue_theme_primary">#ff4285f4</color>
 
-    <color name="ic_launcher_background">#FFFFFF</color>
+    <color name="ic_launcher_background">#EEEEEE</color>
     <color name="material_error">#fff44336</color>
     <color name="material_success">#34a853</color>
 

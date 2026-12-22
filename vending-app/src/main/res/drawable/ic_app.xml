@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Icon for Android 7.1 and older, which have no adaptive icons. The negative insets cut the
+     foreground down to the part an adaptive icon shows. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="oval">
+            <size
+                android:width="72dp"
+                android:height="72dp" />
+            <solid android:color="@color/ic_app_background" />
+        </shape>
+    </item>
+    <item
+        android:bottom="-18dp"
+        android:drawable="@drawable/ic_app_foreground"
+        android:left="-18dp"
+        android:right="-18dp"
+        android:top="-18dp" />
+</layer-list>
