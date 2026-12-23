@@ -45,6 +45,8 @@ import java.util.Locale
  */
 class AppSettingsFragment : ResourceSettingsFragment() {
 
+    private var pendingRecreate: Runnable? = null
+
     override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
         super.onCreatePreferences(savedInstanceState, rootKey)
 
@@ -72,7 +74,7 @@ class AppSettingsFragment : ResourceSettingsFragment() {
         ThemeOption.entries.forEach { option ->
             findPreference<SwitchPreferenceCompat>(option.key)?.setOnPreferenceChangeListener { _, newValue ->
                 option.setEnabled(requireContext(), newValue as Boolean)
-                view?.post { activity?.recreate() }
+                recreateAfterSwitchAnimation()
                 true
             }
         }
@@ -91,6 +93,16 @@ class AppSettingsFragment : ResourceSettingsFragment() {
         updateLauncherIconSwitchState()
         updateLanguagePreferenceSummary()
         updateThemeSwitches()
+    }
+
+    // Bound to the activity, not this fragment: leaving the screen before the delay is over must
+    // still restyle the screens behind it.
+    private fun recreateAfterSwitchAnimation() {
+        val activity = requireActivity()
+        val decorView = activity.window.decorView
+        pendingRecreate?.let(decorView::removeCallbacks)
+        pendingRecreate = Runnable { if (!activity.isFinishing && !activity.isDestroyed) activity.recreate() }
+            .also { decorView.postDelayed(it, SWITCH_ANIMATION_MS) }
     }
 
     private fun updateThemeSwitches() {
@@ -280,6 +292,9 @@ class AppSettingsFragment : ResourceSettingsFragment() {
         const val PREF_HIDE_LAUNCHER_ICON = "pref_hide_launcher_icon"
         const val PREF_UPDATE = "pref_update"
         const val PREF_LANGUAGE = "pref_language"
+
+        // The thumb of a SwitchCompat slides for 250 ms
+        private const val SWITCH_ANIMATION_MS = 300L
     }
 
     init {
