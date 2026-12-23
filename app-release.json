@@ -1,37 +1,37 @@
 {
-  "created_at": "2026-12-22T07:26:23",
-  "description": "## What's Changed\n* fix(checkin): Call startForeground before queuing checkin intents by @LisoUseInAIKyrios in https://github.com/MorpheApp/MicroG-RE/pull/439\n\n\n**Full Changelog**: https://github.com/MorpheApp/MicroG-RE/compare/7.6.3-dev.3...7.6.3-dev.4\n",
-  "download_url": "https://github.com/MorpheApp/MicroG-RE/releases/download/7.6.3-dev.4/microg-7.6.3-dev.4.apk",
-  "version": "7.6.3-dev.4",
+  "created_at": "2026-12-23T07:28:54",
+  "description": "## What's Changed\n* fix(maps): Avoid accessing stale annotation layers after style reload by @vi11ain in https://github.com/MorpheApp/MicroG-RE/pull/447\n\n## New Contributors\n* @vi11ain made their first contribution in https://github.com/MorpheApp/MicroG-RE/pull/447\n\n**Full Changelog**: https://github.com/MorpheApp/MicroG-RE/compare/7.6.3-dev.4...7.6.3-dev.5\n",
+  "download_url": "https://github.com/MorpheApp/MicroG-RE/releases/download/7.6.3-dev.5/microg-7.6.3-dev.5.apk",
+  "version": "7.6.3-dev.5",
   "assets": [
     {
-      "name": "microg-7.6.3-dev.4-icon-arm64-v8a.apk",
-      "download_url": "https://github.com/MorpheApp/MicroG-RE/releases/download/7.6.3-dev.4/microg-7.6.3-dev.4-icon-arm64-v8a.apk",
+      "name": "microg-7.6.3-dev.5-icon-arm64-v8a.apk",
+      "download_url": "https://github.com/MorpheApp/MicroG-RE/releases/download/7.6.3-dev.5/microg-7.6.3-dev.5-icon-arm64-v8a.apk",
       "size": 46270451
     },
     {
-      "name": "microg-7.6.3-dev.4-icon-armeabi-v7a.apk",
-      "download_url": "https://github.com/MorpheApp/MicroG-RE/releases/download/7.6.3-dev.4/microg-7.6.3-dev.4-icon-armeabi-v7a.apk",
+      "name": "microg-7.6.3-dev.5-icon-armeabi-v7a.apk",
+      "download_url": "https://github.com/MorpheApp/MicroG-RE/releases/download/7.6.3-dev.5/microg-7.6.3-dev.5-icon-armeabi-v7a.apk",
       "size": 44062721
     },
     {
-      "name": "microg-7.6.3-dev.4-noicon-arm64-v8a.apk",
-      "download_url": "https://github.com/MorpheApp/MicroG-RE/releases/download/7.6.3-dev.4/microg-7.6.3-dev.4-noicon-arm64-v8a.apk",
+      "name": "microg-7.6.3-dev.5-noicon-arm64-v8a.apk",
+      "download_url": "https://github.com/MorpheApp/MicroG-RE/releases/download/7.6.3-dev.5/microg-7.6.3-dev.5-noicon-arm64-v8a.apk",
       "size": 46270451
     },
     {
-      "name": "microg-7.6.3-dev.4-noicon-armeabi-v7a.apk",
-      "download_url": "https://github.com/MorpheApp/MicroG-RE/releases/download/7.6.3-dev.4/microg-7.6.3-dev.4-noicon-armeabi-v7a.apk",
+      "name": "microg-7.6.3-dev.5-noicon-armeabi-v7a.apk",
+      "download_url": "https://github.com/MorpheApp/MicroG-RE/releases/download/7.6.3-dev.5/microg-7.6.3-dev.5-noicon-armeabi-v7a.apk",
       "size": 44062721
     },
     {
-      "name": "microg-7.6.3-dev.4-noicon.apk",
-      "download_url": "https://github.com/MorpheApp/MicroG-RE/releases/download/7.6.3-dev.4/microg-7.6.3-dev.4-noicon.apk",
+      "name": "microg-7.6.3-dev.5-noicon.apk",
+      "download_url": "https://github.com/MorpheApp/MicroG-RE/releases/download/7.6.3-dev.5/microg-7.6.3-dev.5-noicon.apk",
       "size": 113704551
     },
     {
-      "name": "microg-7.6.3-dev.4.apk",
-      "download_url": "https://github.com/MorpheApp/MicroG-RE/releases/download/7.6.3-dev.4/microg-7.6.3-dev.4.apk",
+      "name": "microg-7.6.3-dev.5.apk",
+      "download_url": "https://github.com/MorpheApp/MicroG-RE/releases/download/7.6.3-dev.5/microg-7.6.3-dev.5.apk",
       "size": 113704551
     }
   ]
