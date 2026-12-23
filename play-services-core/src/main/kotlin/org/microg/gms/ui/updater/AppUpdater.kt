@@ -106,6 +106,8 @@ object AppUpdater {
     private const val USER_AGENT = "Morphe-MicroG-Updater"
     private const val WEBSITE_DOWNLOAD_URL = "https://morphe.software/microg"
     private const val TIMEOUT_MS = 15000
+    private const val ABI_ARM64 = "arm64-v8a"
+    private const val ABI_ARMV7 = "armeabi-v7a"
     private const val TAG = "AppUpdater"
 
     /** Automatic checks run at most once every [UPDATE_COOLDOWN_MS]; manual checks always run. */
@@ -200,79 +202,7 @@ object AppUpdater {
     /** Downloads the 'noicon' build variant and prompts the user to update the app. */
     @JvmStatic
     fun downloadAndInstallNoIconVariant(activity: Activity) {
-        if (!ensureInstallPermission(activity) { downloadAndInstallNoIconVariant(it) }) return
-        // No notification prompt here: settings already asks on launch, and a dialog opened
-        // now would collide with the download sheet.
-
-        isDownloadInProgress = true
-        var isCancelled = false
-        var activeConnection: HttpURLConnection? = null
-
-        val dialog = DownloadProgressDialog(activity, R.string.hide_launcher_icon_updating_title, null, 0L) {
-            isCancelled = true
-            isDownloadInProgress = false
-            disconnectInBackground(activeConnection)
-        }
-        dialog.show()
-
-        Thread {
-            val candidateUrls = mutableListOf<String>()
-
-            // 1. Release assets from the latest release file
-            val update = fetchLatestUpdate(
-                noiconVariant = true,
-                includePrerelease = includePrerelease(activity),
-                strictVariantMatch = true
-            )
-            if (isCancelled) {
-                isDownloadInProgress = false
-                return@Thread
-            }
-
-            if (update?.assetUrl?.isNotEmpty() == true && update.assetName.lowercase().contains("noicon")) {
-                candidateUrls.add(update.assetUrl)
-            }
-
-            // 2. Direct GitHub release asset URL fallback
-            val cleanVersion = BuildConfig.VERSION_NAME.trim().removePrefix("v").removePrefix("V")
-            val tag = "v$cleanVersion"
-            val isArm64 = Build.SUPPORTED_ABIS.any { it == "arm64-v8a" }
-            val assetFileName = if (isArm64) "microg-$cleanVersion-noicon-arm64-v8a.apk" else "microg-$cleanVersion-noicon.apk"
-
-            val directUrlTag = "https://github.com/MorpheApp/MicroG-RE/releases/download/$tag/$assetFileName"
-            val directUrlLatest = "https://github.com/MorpheApp/MicroG-RE/releases/latest/download/$assetFileName"
-
-            if (!candidateUrls.contains(directUrlTag)) candidateUrls.add(directUrlTag)
-            if (!candidateUrls.contains(directUrlLatest)) candidateUrls.add(directUrlLatest)
-
-            val targetFile = File(activity.cacheDir, "$DOWNLOAD_DIR/microg-noicon-update.apk")
-            var downloadedFile: File? = null
-
-            for (url in candidateUrls) {
-                if (isCancelled) break
-                Log.i(TAG, "Attempting to download no-icon variant from: $url")
-                val file = downloadUrlCancellable(
-                    url, targetFile, { isCancelled }, { conn -> activeConnection = conn }, dialog::onProgress
-                )
-                if (file != null && file.length() > 0L) {
-                    downloadedFile = file
-                    break
-                }
-            }
-
-            runOnUiThread {
-                dialog.dismiss()
-                isDownloadInProgress = false
-                if (isCancelled) return@runOnUiThread
-                if (downloadedFile == null) {
-                    Log.e(TAG, "No-icon variant download failed for all candidate URLs")
-                    showErrorDialog(activity, activity.getString(R.string.update_download_failed))
-                } else {
-                    Log.i(TAG, "No-icon variant downloaded: ${downloadedFile.length()} bytes -> ${downloadedFile.absolutePath}")
-                    launchInstaller(activity, downloadedFile)
-                }
-            }
-        }.start()
+        downloadAndInstallVariant(activity, R.string.hide_launcher_icon_updating_title, noiconVariant = true, abi = deviceAbi())
     }
 
     /** Posts a notification that an update is available (used by the background worker). */
@@ -824,10 +754,11 @@ object AppUpdater {
     fun fetchLatestUpdate(
         noiconVariant: Boolean,
         includePrerelease: Boolean,
+        abi: String? = deviceAbi(),
         strictVariantMatch: Boolean = false
     ): UpdateInfo? {
         return fetchReleases(includePrerelease).mapNotNull {
-            parseReleaseObject(it, noiconVariant, strictVariantMatch)
+            parseReleaseObject(it, noiconVariant, abi, strictVariantMatch)
         }.maxWithOrNull { a, b -> compareVersions(a.version, b.version) }
     }
 
@@ -855,12 +786,13 @@ object AppUpdater {
     private fun parseReleaseObject(
         root: JsonObject,
         noiconVariant: Boolean,
-        strictVariantMatch: Boolean = false
+        abi: String?,
+        strictVariantMatch: Boolean
     ): UpdateInfo? {
         return try {
             val releaseVersion = root.get("version")?.asString ?: return null
             val assets = root.getAsJsonArray("assets") ?: return null
-            val asset = pickAsset(assets, noiconVariant, strictVariantMatch) ?: return null
+            val asset = pickAsset(assets, noiconVariant, abi, strictVariantMatch) ?: return null
             UpdateInfo().apply {
                 version = normalizeVersion(releaseVersion)
                 releaseNotes = root.get("description")?.asString
@@ -875,33 +807,31 @@ object AppUpdater {
         }
     }
 
+    /** The ABI whose own build this device takes, or null for the universal one (x86). */
+    private fun deviceAbi(): String? =
+        // Only the first: x86 devices also list the ARM ABIs they can translate
+        Build.SUPPORTED_ABIS.firstOrNull()?.takeIf { it == ABI_ARM64 || it == ABI_ARMV7 }
+
     /**
      * Picks the APK matching the installed variant, so an update installs as an upgrade of
-     * the same build: same ABI (arm64-v8a on 64-bit devices, universal otherwise) and the
-     * same launcher-icon variant (normal vs -noicon).
+     * the same build: the build for [abi], or else the universal one, never that of another
+     * ABI; and the same launcher-icon variant (normal vs -noicon), or without
+     * [strictVariantMatch] the other one if the release has no such build.
      */
     private fun pickAsset(
         assets: JsonArray,
         noiconVariant: Boolean,
-        strictVariantMatch: Boolean = false
+        abi: String?,
+        strictVariantMatch: Boolean
     ): JsonObject? {
-        val apks = assets.mapNotNull { it.asJsonObject }.filter { obj ->
-            obj.get("name")?.asString?.lowercase()?.endsWith(".apk") == true
-        }
-        if (apks.isEmpty()) return null
-        val arm64Preferred = Build.SUPPORTED_ABIS.any { it == "arm64-v8a" }
         fun nameOf(asset: JsonObject) = asset.get("name")?.asString?.lowercase() ?: ""
-        val sameAbi = apks.filter {
-            nameOf(it).contains("arm64-v8a") == arm64Preferred
+        fun abiOf(asset: JsonObject) = listOf(ABI_ARM64, ABI_ARMV7).firstOrNull { nameOf(asset).contains(it) }
+        val apks = assets.mapNotNull { it.asJsonObject }.filter { nameOf(it).endsWith(".apk") }
+        fun find(noicon: Boolean): JsonObject? {
+            val sameVariant = apks.filter { nameOf(it).contains("noicon") == noicon }
+            return sameVariant.firstOrNull { abiOf(it) == abi } ?: sameVariant.firstOrNull { abiOf(it) == null }
         }
-        val exact = sameAbi.firstOrNull { nameOf(it).contains("noicon") == noiconVariant }
-        if (strictVariantMatch) {
-            val anyAbiMatch = apks.firstOrNull { nameOf(it).contains("noicon") == noiconVariant }
-            return exact ?: anyAbiMatch
-        }
-        val variantFallback = sameAbi.firstOrNull { nameOf(it).contains("noicon") != noiconVariant }
-        val anyAbi = apks.firstOrNull { nameOf(it).contains("noicon") == noiconVariant }
-        return exact ?: variantFallback ?: anyAbi
+        return find(noiconVariant) ?: if (strictVariantMatch) null else find(!noiconVariant)
     }
 
     private fun httpGet(url: String): String? {
@@ -1148,95 +1078,75 @@ object AppUpdater {
     /** Downloads the armeabi-v7a build and hands it to the system installer. */
     @JvmStatic
     fun downloadAndInstallArmv7Variant(activity: Activity) {
-        downloadAndInstallNamedVariant(
+        downloadAndInstallVariant(
             activity,
-            titleRes = R.string.abi_mismatch_downloading_title,
-            preferredNameContains = listOf("armeabi-v7a"),
-            preferNoicon = activity.resources.getBoolean(R.bool.hide_launcher_icon_available),
-            directFileNameBuilder = { version, noicon ->
-                if (noicon) "microg-$version-noicon-armeabi-v7a.apk"
-                else "microg-$version-armeabi-v7a.apk"
-            }
+            R.string.abi_mismatch_downloading_title,
+            noiconVariant = activity.resources.getBoolean(R.bool.hide_launcher_icon_available),
+            abi = ABI_ARMV7
         )
     }
 
-    private fun downloadAndInstallNamedVariant(
-        activity: Activity,
-        titleRes: Int,
-        preferredNameContains: List<String>,
-        preferNoicon: Boolean,
-        directFileNameBuilder: (version: String, noicon: Boolean) -> String
-    ) {
-        if (!ensureInstallPermission(activity) {
-            downloadAndInstallNamedVariant(
-                it, titleRes, preferredNameContains, preferNoicon, directFileNameBuilder
-            )
-        }) return
+    /** Replaces the installed build with another variant of the latest release, or else of its own version. */
+    private fun downloadAndInstallVariant(activity: Activity, titleRes: Int, noiconVariant: Boolean, abi: String?) {
+        if (!ensureInstallPermission(activity) { downloadAndInstallVariant(it, titleRes, noiconVariant, abi) }) return
         // No notification prompt here: settings already asks on launch, and a dialog opened
         // now would collide with the download sheet.
 
+        isDownloadInProgress = true
         var isCancelled = false
         var activeConnection: HttpURLConnection? = null
 
         val dialog = DownloadProgressDialog(activity, titleRes, null, 0L) {
             isCancelled = true
+            isDownloadInProgress = false
             disconnectInBackground(activeConnection)
         }
         dialog.show()
 
         Thread {
-            val candidateUrls = mutableListOf<String>()
+            // Android refuses to install a version older than the installed one, which the latest
+            // stable release is for a pre-release build.
+            val latest = fetchLatestUpdate(noiconVariant, includePrerelease(activity), abi, strictVariantMatch = true)
+                ?.takeIf { compareVersions(it.version, BuildConfig.VERSION_NAME) >= 0 }
+            val candidateUrls = listOfNotNull(
+                latest?.assetUrl?.takeIf { it.isNotEmpty() },
+                releaseAssetUrl(normalizeVersion(BuildConfig.VERSION_NAME), noiconVariant, abi)
+            ).distinct()
 
-            fetchReleases(includePrerelease(activity)).forEach { root ->
-                val assets = root.getAsJsonArray("assets") ?: return@forEach
-                val match = assets.mapNotNull { it.asJsonObject }.firstOrNull { obj ->
-                    val name = obj.get("name")?.asString?.lowercase() ?: return@firstOrNull false
-                    if (!name.endsWith(".apk")) return@firstOrNull false
-                    val hasNoicon = name.contains("noicon")
-                    if (hasNoicon != preferNoicon) return@firstOrNull false
-                    preferredNameContains.isEmpty() || preferredNameContains.any { name.contains(it) }
-                }
-                val url = match?.get("download_url")?.asString
-                if (!url.isNullOrEmpty() && !candidateUrls.contains(url)) {
-                    candidateUrls.add(url)
-                }
-            }
-
-            val cleanVersion = BuildConfig.VERSION_NAME.trim().removePrefix("v").removePrefix("V")
-                .substringBefore(" ").substringBefore("(")
-            val tag = "v$cleanVersion"
-            val fileName = directFileNameBuilder(cleanVersion, preferNoicon)
-            listOf(
-                "https://github.com/MorpheApp/MicroG-RE/releases/download/$tag/$fileName",
-                "https://github.com/MorpheApp/MicroG-RE/releases/latest/download/$fileName"
-            ).forEach { if (!candidateUrls.contains(it)) candidateUrls.add(it) }
-
-            val targetFile = File(activity.cacheDir, "$DOWNLOAD_DIR/microg-abi-update.apk")
+            val targetFile = File(activity.cacheDir, "$DOWNLOAD_DIR/microg-variant.apk")
             var downloadedFile: File? = null
             for (url in candidateUrls) {
                 if (isCancelled) break
-                Log.i(TAG, "Attempting ABI variant download from: $url")
-                val file = downloadUrlCancellable(
+                Log.i(TAG, "Attempting variant download from: $url")
+                downloadedFile = downloadUrlCancellable(
                     url, targetFile, { isCancelled }, { conn -> activeConnection = conn }, dialog::onProgress
                 )
-                if (file != null && file.length() > 0L) {
-                    downloadedFile = file
-                    break
-                }
+                if (downloadedFile != null) break
             }
 
             runOnUiThread {
                 dialog.dismiss()
                 if (isCancelled) return@runOnUiThread
+                isDownloadInProgress = false
                 if (downloadedFile == null) {
-                    Log.e(TAG, "ABI variant download failed for all candidate URLs")
+                    Log.e(TAG, "Variant download failed for all candidate URLs")
                     showErrorDialog(activity, activity.getString(R.string.update_download_failed))
                 } else {
-                    Log.i(TAG, "ABI variant downloaded: ${downloadedFile.length()} bytes")
+                    Log.i(TAG, "Variant downloaded: ${downloadedFile.length()} bytes -> ${downloadedFile.absolutePath}")
                     launchInstaller(activity, downloadedFile)
                 }
             }
         }.start()
+    }
+
+    /** Address of a release APK, named as in release.yml. */
+    private fun releaseAssetUrl(version: String, noiconVariant: Boolean, abi: String?): String {
+        val variant = when {
+            abi != null -> (if (noiconVariant) "-noicon-" else "-icon-") + abi
+            noiconVariant -> "-noicon"
+            else -> ""
+        }
+        return "https://github.com/MorpheApp/MicroG-RE/releases/download/$version/microg-$version$variant.apk"
     }
 
     /**
