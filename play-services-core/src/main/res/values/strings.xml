@@ -257,6 +257,8 @@ Please set up a password, PIN, or pattern lock screen."</string>
     <string name="prefcat_app_settings_updates">Updates</string>
     <string name="pref_pure_black_title">Pure black</string>
     <string name="pref_pure_black_summary">Uses true black backgrounds in dark mode</string>
+    <string name="pref_blur_effect_title">Blur effect</string>
+    <string name="pref_blur_effect_summary">Blur the content behind menus, dialogs and floating buttons</string>
     <!-- Contributors and supporters sheets (opened from About), as in Morphe Manager -->
     <string name="people_all_time">All time</string>
     <string name="people_6_months">6 months</string>

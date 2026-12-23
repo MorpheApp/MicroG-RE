@@ -66,6 +66,11 @@
         <item name="android:windowExitAnimation">@anim/sheet_slide_out</item>
     </style>
 
+    <!-- "Blur effect" turned off in App settings (see ThemeOption): glass is drawn solid. -->
+    <style name="ThemeOverlay.MicroG.NoBlur" parent="">
+        <item name="blurEffect">false</item>
+    </style>
+
     <!-- Contributors and supporters: a full screen page over the About page, as Morphe Manager
          shows them. An overlay on the activity's theme, so pure black carries over. -->
     <style name="ThemeOverlay.MicroG.PeoplePage" parent="">

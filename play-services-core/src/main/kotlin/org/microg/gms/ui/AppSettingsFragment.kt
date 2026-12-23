@@ -18,6 +18,7 @@
 package org.microg.gms.ui
 
 import android.annotation.SuppressLint
+import android.os.Build
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -66,17 +67,18 @@ class AppSettingsFragment : ResourceSettingsFragment() {
                 }
             }
         }
-        // Saved through the settings provider, not by the preference (see PureBlack); the screen
-        // is recreated so the new background shows.
-        findPreference<SwitchPreferenceCompat>(PureBlack.PREF_KEY)?.apply {
-            isPersistent = false
-            isChecked = PureBlack.isEnabled(requireContext())
-            setOnPreferenceChangeListener { _, newValue ->
-                PureBlack.setEnabled(requireContext(), newValue as Boolean)
+        // Saved through the settings provider, not by the preference (see ThemeOption); the screen
+        // is recreated so the new-look shows.
+        ThemeOption.entries.forEach { option ->
+            findPreference<SwitchPreferenceCompat>(option.key)?.setOnPreferenceChangeListener { _, newValue ->
+                option.setEnabled(requireContext(), newValue as Boolean)
                 view?.post { activity?.recreate() }
                 true
             }
         }
+        updateThemeSwitches()
+        // The platform cannot blur before Android 12
+        findPreference<Preference>(ThemeOption.BLUR_EFFECT.key)?.isVisible = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
         findPreference<Preference>(PREF_UPDATE)?.setOnPreferenceClickListener {
             AppUpdater.checkManually(requireActivity())
             true
@@ -88,7 +90,12 @@ class AppSettingsFragment : ResourceSettingsFragment() {
         super.onResume()
         updateLauncherIconSwitchState()
         updateLanguagePreferenceSummary()
-        findPreference<SwitchPreferenceCompat>(PureBlack.PREF_KEY)?.isChecked = PureBlack.isEnabled(requireContext())
+        updateThemeSwitches()
+    }
+
+    private fun updateThemeSwitches() {
+        val enabled = ThemeOption.getEnabled(requireContext())
+        ThemeOption.entries.forEach { findPreference<SwitchPreferenceCompat>(it.key)?.isChecked = it in enabled }
     }
 
     // Launcher icon
@@ -163,7 +170,7 @@ class AppSettingsFragment : ResourceSettingsFragment() {
         val names = preference.entries?.map { it.toString() } ?: return
         val selected = indexOfLanguage(values, preference.value)
         val uiLocale = resources.configuration.let {
-            if (android.os.Build.VERSION.SDK_INT >= 24) it.locales[0] else @Suppress("DEPRECATION") it.locale
+            if (Build.VERSION.SDK_INT >= 24) it.locales[0] else @Suppress("DEPRECATION") it.locale
         }
         // Second line: the language as named in the current app language, e.g. "Deutsch" over
         // "German". For system default, the language that default currently resolves to.

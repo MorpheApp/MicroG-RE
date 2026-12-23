@@ -197,8 +197,7 @@ public abstract class AbstractAboutFragment extends Fragment {
         View content = aboutRoot.findViewById(R.id.main_container);
         View buttons = aboutRoot.findViewById(R.id.about_buttons);
         int page = MaterialColors.getColor(aboutRoot, R.attr.colorSettingsPage);
-        FrostedDrawable.apply(aboutRoot.findViewById(R.id.about_close_glass), aboutRoot.findViewById(R.id.about_scroll),
-                page, page, Float.MAX_VALUE, Float.MAX_VALUE);
+        FrostedDrawable.applyPill(aboutRoot.findViewById(R.id.about_close_glass), aboutRoot.findViewById(R.id.about_scroll), page, page);
 
         // Full screen page: keep content clear of the system bars while scrolling under them, and
         // leave room at its end to bring the last of it out from under Close.

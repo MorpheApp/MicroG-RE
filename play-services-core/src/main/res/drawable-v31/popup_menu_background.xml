@@ -15,8 +15,8 @@
   -->
 
 <!-- Popup and overflow menus where the platform can blur: the container of drawable/popup_menu_background,
-     as glass over the page. The color is that of the settings cards. -->
+     as glass over the page. -->
 <org.microg.tools.ui.FrostedPanelDrawable xmlns:android="http://schemas.android.com/apk/res/android"
-    android:color="?attr/colorSurfaceContainerLowest"
+    android:color="?attr/colorSettingsCard"
     android:padding="8dp"
     android:radius="16dp" />

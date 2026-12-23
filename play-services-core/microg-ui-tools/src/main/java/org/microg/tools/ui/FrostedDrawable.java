@@ -17,6 +17,7 @@
 package org.microg.tools.ui;
 
 import android.content.res.ColorStateList;
+import android.content.res.Resources;
 import android.graphics.Canvas;
 import android.graphics.ColorFilter;
 import android.graphics.Outline;
@@ -33,6 +34,7 @@ import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.LayerDrawable;
 import android.graphics.drawable.RippleDrawable;
 import android.os.Build;
+import android.util.TypedValue;
 import android.view.View;
 import android.view.ViewTreeObserver;
 
@@ -49,7 +51,7 @@ import com.google.android.material.floatingactionbutton.ExtendedFloatingActionBu
 /**
  * Background of a view floating over content that scrolls on under it, as Morphe Manager draws
  * its own: the content blurred under a thin tint. Solid where the platform cannot blur (before
- * API 31), so the content never reads through sharp.
+ * API 31) or the theme turns it off (blurEffect), so the content never reads through sharp.
  */
 public class FrostedDrawable extends Drawable {
     private static final int BLUR_RADIUS_DP = 20;
@@ -71,6 +73,8 @@ public class FrostedDrawable extends Drawable {
     private int tint;
     private float topRadius;
     private float bottomRadius;
+    private boolean blurred;
+    private boolean following;
     private Blur blur;
     private int alpha = 255;
 
@@ -87,37 +91,53 @@ public class FrostedDrawable extends Drawable {
         this.backdrop = backdrop;
     }
 
-    final void setGlass(float density, @ColorInt int page, @ColorInt int fill, float tintAlpha, float topRadius, float bottomRadius) {
+    /** Whether glass is blurred in {@code theme}, which it is unless the theme says otherwise. */
+    static boolean isBlurred(Resources.Theme theme) {
+        TypedValue value = new TypedValue();
+        return !theme.resolveAttribute(R.attr.blurEffect, value, true) || value.data != 0;
+    }
+
+    final void setGlass(boolean blurred, float density, @ColorInt int page, @ColorInt int fill, float tintAlpha, float topRadius, float bottomRadius) {
+        this.blurred = blurred;
         this.density = density;
         this.page = page;
         this.fill = fill;
         this.tint = ColorUtils.setAlphaComponent(fill, Math.round(tintAlpha * 255));
         this.topRadius = topRadius;
         this.bottomRadius = bottomRadius;
-        this.blur = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S ? new Blur(BLUR_RADIUS_DP * density) : null;
+        this.blur = null;
     }
 
     /**
-     * Frosts {@code host} over {@code content}, which must be drawn before it and not contain it.
+     * Frosts {@code host} as a button with fully rounded ends over {@code content}, which must be
+     * drawn before it and not contain it.
      *
-     * @param page         color of the page the content is on
-     * @param fill         opaque color of the host where nothing scrolls under it
-     * @param topRadius    top corners in pixels, held to half the height
-     * @param bottomRadius bottom corners in pixels, held to half the height
+     * @param page color of the page the content is on
+     * @param fill opaque color of the host where nothing scrolls under it
      */
-    @NonNull
-    public static FrostedDrawable apply(@NonNull View host, @NonNull View content, @ColorInt int page, @ColorInt int fill,
-                                        float topRadius, float bottomRadius) {
-        FrostedDrawable drawable = over(host, content, page, fill, topRadius, bottomRadius);
-        host.setBackground(drawable);
-        return drawable;
+    public static void applyPill(@NonNull View host, @NonNull View content, @ColorInt int page, @ColorInt int fill) {
+        host.setBackground(over(host, content, page, fill, Float.MAX_VALUE, Float.MAX_VALUE));
     }
 
-    /** The glass of {@link #apply}, for a host that wears it within a background of its own. */
+    /** Fill of a filled button on glass, as in Morphe Manager: a tint of {@code accent} over the page. */
+    @ColorInt
+    public static int accentFill(@ColorInt int accent, @ColorInt int page) {
+        float alpha = MaterialColors.isColorLight(page) ? 0.25f : 0.3f;
+        return ColorUtils.compositeColors(ColorUtils.setAlphaComponent(accent, Math.round(alpha * 255)), page);
+    }
+
+    /** Edge of a button filled with {@link #accentFill}. */
+    @ColorInt
+    public static int accentEdge(@ColorInt int accent, @ColorInt int page) {
+        float alpha = MaterialColors.isColorLight(page) ? 0.4f : 0.5f;
+        return ColorUtils.setAlphaComponent(accent, Math.round(alpha * 255));
+    }
+
+    /** Glass for {@code host} to wear, its corners in pixels and held to half its height. */
     private static FrostedDrawable over(View host, View content, int page, int fill, float topRadius, float bottomRadius) {
         FrostedDrawable drawable = new FrostedDrawable(new ContentBackdrop(content));
-        drawable.setGlass(host.getResources().getDisplayMetrics().density, page, fill, TINT_ALPHA, topRadius, bottomRadius);
-        if (drawable.blur != null) drawable.followBackdrop(host);
+        drawable.setGlass(isBlurred(host.getContext().getTheme()), host.getResources().getDisplayMetrics().density,
+                page, fill, TINT_ALPHA, topRadius, bottomRadius);
         return drawable;
     }
 
@@ -130,8 +150,9 @@ public class FrostedDrawable extends Drawable {
         int ink = MaterialColors.getColor(host, com.google.android.material.R.attr.colorOnSurface);
         int fill = ColorUtils.compositeColors(ColorUtils.setAlphaComponent(ink, BAND_INK_ALPHA), page);
         float density = host.getResources().getDisplayMetrics().density;
-        FrostedDrawable band = apply(host, content, page, fill, 0, BAND_CORNER_DP * density);
+        FrostedDrawable band = over(host, content, page, fill, 0, BAND_CORNER_DP * density);
         band.setAlpha(0);
+        host.setBackground(band);
         return band;
     }
 
@@ -156,23 +177,20 @@ public class FrostedDrawable extends Drawable {
     }
 
     /**
-     * Frosts the floating button of a settings page as Morphe Manager does its filled buttons: a
-     * tint of the theme's color over the glass, edged in more of it.
+     * Frosts the floating button of a settings page as a filled button on glass.
      */
     public static void applyFab(ExtendedFloatingActionButton fab, NestedScrollView scrollView) {
         int page = MaterialColors.getColor(fab, R.attr.colorSettingsPage);
         int accent = MaterialColors.getColor(fab, com.google.android.material.R.attr.colorTertiary);
         int ink = MaterialColors.getColor(fab, com.google.android.material.R.attr.colorOnSurface);
-        boolean light = MaterialColors.isColorLight(page);
         float density = fab.getResources().getDisplayMetrics().density;
         float size = fab.getCollapsedSize();
         float radius = fab.getShapeAppearanceModel().getTopLeftCornerSize().getCornerSize(new RectF(0, 0, size, size));
 
-        int fill = ColorUtils.compositeColors(ColorUtils.setAlphaComponent(accent, Math.round((light ? 0.25f : 0.3f) * 255)), page);
-        Drawable glass = over(fab, scrollView, page, fill, radius, radius);
+        Drawable glass = over(fab, scrollView, page, accentFill(accent, page), radius, radius);
         GradientDrawable edge = new GradientDrawable();
         edge.setCornerRadius(radius);
-        edge.setStroke(Math.round(density), ColorUtils.setAlphaComponent(accent, Math.round((light ? 0.4f : 0.5f) * 255)));
+        edge.setStroke(Math.round(density), accentEdge(accent, page));
         GradientDrawable mask = new GradientDrawable();
         mask.setCornerRadius(radius);
         mask.setColor(ink);
@@ -183,7 +201,8 @@ public class FrostedDrawable extends Drawable {
     }
 
     /** The blur is a copy of the backdrop, so it is drawn again whenever that changes or the host moves over it. */
-    final void followBackdrop(View host) {
+    private void followBackdrop(View host) {
+        following = true;
         ViewTreeObserver.OnScrollChangedListener onScroll = host::invalidate;
         ViewTreeObserver.OnPreDrawListener onPreDraw = () -> {
             host.getLocationOnScreen(hostAt);
@@ -223,7 +242,9 @@ public class FrostedDrawable extends Drawable {
         int save = alpha < 255 ? canvas.saveLayerAlpha(new RectF(bounds), alpha) : canvas.save();
         canvas.clipPath(shape);
         View host = getHost();
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && blur != null && host != null && canvas.isHardwareAccelerated()) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && blurred && host != null && canvas.isHardwareAccelerated()) {
+            if (!following) followBackdrop(host);
+            if (blur == null) blur = new Blur(BLUR_RADIUS_DP * density);
             host.getLocationOnScreen(drawnAt);
             blur.draw(canvas, bounds, page, host, drawnAt, backdrop);
             canvas.drawColor(tint);
@@ -235,13 +256,14 @@ public class FrostedDrawable extends Drawable {
 
     /** The view this is the background of, itself or within another drawable (an inset, a ripple). */
     @Nullable
-    final View getHost() {
+    private View getHost() {
         Drawable.Callback callback = getCallback();
         while (callback instanceof Drawable) callback = ((Drawable) callback).getCallback();
         return callback instanceof View ? (View) callback : null;
     }
 
     /** The glass lets no light through from under it, so an elevated host casts its shadow. */
+    @SuppressWarnings("deprecation") // Outline.setPath only exists from API 30
     @Override
     public void getOutline(@NonNull Outline outline) {
         if (shape.isEmpty()) {

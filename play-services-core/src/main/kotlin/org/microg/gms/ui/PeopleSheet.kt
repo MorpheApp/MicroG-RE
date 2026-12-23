@@ -447,20 +447,17 @@ object PeopleSheet {
 
         val density = view.resources.displayMetrics.density
         val page = MaterialColors.getColor(view, org.microg.gms.base.core.R.attr.colorSettingsPage)
-        FrostedDrawable.apply(view.findViewById(R.id.people_close_glass), recycler, page, page, Float.MAX_VALUE, Float.MAX_VALUE)
+        FrostedDrawable.applyPill(view.findViewById(R.id.people_close_glass), recycler, page, page)
 
         val primary = MaterialColors.getColor(view, androidx.appcompat.R.attr.colorPrimary)
         view.findViewById<View>(R.id.people_icon_tile).backgroundTintList =
             ColorStateList.valueOf(ColorUtils.setAlphaComponent(primary, (255 * HEADER_ICON_TILE_ALPHA).roundToInt()))
 
-        // The filled button is a tint of the theme's color over the glass, edged in more of it
-        val supporterFill = ColorUtils.setAlphaComponent(primary, (255 * if (night) 0.3f else 0.25f).roundToInt())
-        FrostedDrawable.apply(
-            view.findViewById(R.id.people_become_supporter_glass), recycler, page,
-            ColorUtils.compositeColors(supporterFill, page), Float.MAX_VALUE, Float.MAX_VALUE
+        FrostedDrawable.applyPill(
+            view.findViewById(R.id.people_become_supporter_glass), recycler, page, FrostedDrawable.accentFill(primary, page)
         )
         view.findViewById<MaterialButton>(R.id.people_become_supporter).strokeColor =
-            ColorStateList.valueOf(ColorUtils.setAlphaComponent(primary, (255 * if (night) 0.5f else 0.4f).roundToInt()))
+            ColorStateList.valueOf(FrostedDrawable.accentEdge(primary, page))
 
         val band = FrostedDrawable.applyBand(header, recycler, page)
         fun updateBand() {
@@ -556,11 +553,11 @@ object PeopleSheet {
             else -> false
         }
 
-        override fun getChangePayload(oldItem: Item, newItem: Item): Any? = when {
-            oldItem is Item.PersonItem && newItem is Item.PersonItem && oldItem.person == newItem.person ->
+        override fun getChangePayload(oldItem: Item, newItem: Item): Any? = when (oldItem) {
+            is Item.PersonItem if newItem is Item.PersonItem && oldItem.person == newItem.person ->
                 PAYLOAD_FOCUS
 
-            oldItem is Item.CardItem && newItem is Item.CardItem ->
+            is Item.CardItem if newItem is Item.CardItem ->
                 PAYLOAD_CARD_CONTENT
 
             else -> null
@@ -1086,7 +1083,7 @@ private class ContributionCardDrawable(
         invalidateSelf()
     }
 
-    @Deprecated("Deprecated in Java")
+    @Deprecated("Deprecated in Java", ReplaceWith("PixelFormat.TRANSLUCENT", "android.graphics.PixelFormat"))
     override fun getOpacity(): Int = PixelFormat.TRANSLUCENT
 }
 

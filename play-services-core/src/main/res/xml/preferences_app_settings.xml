@@ -44,6 +44,14 @@
             android:summary="@string/pref_pure_black_summary"
             android:title="@string/pref_pure_black_title" />
         <SwitchPreferenceCompat
+            android:defaultValue="true"
+            android:icon="@drawable/ic_blur"
+            android:key="pref_blur_effect"
+            android:layout="@layout/preference_material_middle"
+            android:persistent="false"
+            android:summary="@string/pref_blur_effect_summary"
+            android:title="@string/pref_blur_effect_title" />
+        <SwitchPreferenceCompat
             android:defaultValue="false"
             android:icon="@drawable/ic_hide_icon"
             android:key="pref_hide_launcher_icon"

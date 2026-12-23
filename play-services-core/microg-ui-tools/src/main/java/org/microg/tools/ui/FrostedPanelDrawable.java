@@ -32,6 +32,7 @@ import android.view.inspector.WindowInspector;
 import androidx.annotation.Keep;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.annotation.RequiresApi;
 import androidx.core.content.res.ResourcesCompat;
 
 import org.xmlpull.v1.XmlPullParser;
@@ -42,15 +43,15 @@ import java.io.IOException;
 /**
  * Frosted background of a menu, dialog, sheet or snackbar. These are made by the platform or the
  * Material library, most in a window of their own, so the theme gives them this as a drawable
- * resource and it finds what is behind it by itself: whatever the app has on screen under it.
+ * resource, and it finds what is behind it by itself: whatever the app has on screen under it.
  *
  * <p>Over another app there is nothing of ours to blur, and the panel is as solid as without glass.
  * Only for resources of API 31 and later, where the platform can blur.
  */
 @Keep
+@RequiresApi(Build.VERSION_CODES.S)
 public final class FrostedPanelDrawable extends FrostedDrawable {
     private PanelState state;
-    private boolean following;
 
     /** For the resource inflater. */
     public FrostedPanelDrawable() {
@@ -64,7 +65,7 @@ public final class FrostedPanelDrawable extends FrostedDrawable {
 
     private void setState(PanelState state) {
         this.state = state;
-        setGlass(state.density, state.fill, state.fill, state.tintAlpha, state.topRadius, state.bottomRadius);
+        setGlass(state.blurred, state.density, state.fill, state.fill, state.tintAlpha, state.topRadius, state.bottomRadius);
     }
 
     @Override
@@ -72,8 +73,7 @@ public final class FrostedPanelDrawable extends FrostedDrawable {
                         @Nullable Resources.Theme theme) throws XmlPullParserException, IOException {
         super.inflate(r, parser, attrs, theme);
         // Resources are inflated without a theme, which is applied to them after
-        TypedArray a = r.obtainAttributes(attrs, R.styleable.FrostedPanelDrawable);
-        try {
+        try (TypedArray a = r.obtainAttributes(attrs, R.styleable.FrostedPanelDrawable)) {
             PanelState inflated = new PanelState();
             inflated.density = r.getDisplayMetrics().density;
             TypedValue color = a.peekValue(R.styleable.FrostedPanelDrawable_android_color);
@@ -87,25 +87,26 @@ public final class FrostedPanelDrawable extends FrostedDrawable {
             inflated.bottomRadius = a.getDimension(R.styleable.FrostedPanelDrawable_frostedBottomRadius, inflated.topRadius);
             inflated.verticalPadding = a.getDimensionPixelSize(R.styleable.FrostedPanelDrawable_android_padding, 0);
             setState(inflated);
-        } finally {
-            a.recycle();
         }
         if (theme != null) applyTheme(theme);
     }
 
+    /** Always: whether the glass is blurred is up to the theme. */
     @Override
     public boolean canApplyTheme() {
-        return state.canApplyTheme();
+        return true;
     }
 
     @Override
     public void applyTheme(@NonNull Resources.Theme theme) {
         super.applyTheme(theme);
-        TypedValue color = new TypedValue();
-        if (state.fillAttr == 0 || !theme.resolveAttribute(state.fillAttr, color, true)) return;
         // In the state it has: one this is wrapped in (an inset) makes copies from that
-        state.fill = color.resourceId != 0
-                ? ResourcesCompat.getColor(theme.getResources(), color.resourceId, theme) : color.data;
+        state.blurred = isBlurred(theme);
+        TypedValue color = new TypedValue();
+        if (state.fillAttr != 0 && theme.resolveAttribute(state.fillAttr, color, true)) {
+            state.fill = color.resourceId != 0
+                    ? ResourcesCompat.getColor(theme.getResources(), color.resourceId, theme) : color.data;
+        }
         setState(state);
     }
 
@@ -135,18 +136,9 @@ public final class FrostedPanelDrawable extends FrostedDrawable {
         return state.verticalPadding != 0;
     }
 
-    @Override
-    public void draw(@NonNull Canvas canvas) {
-        View host = getHost();
-        if (!following && host != null) {
-            following = true;
-            followBackdrop(host);
-        }
-        super.draw(canvas);
-    }
-
     /** What the resource says, shared by the drawables made from it. */
     private static final class PanelState extends ConstantState {
+        private boolean blurred = true;
         private float density;
         private int fillAttr;
         private int fill;
@@ -160,6 +152,7 @@ public final class FrostedPanelDrawable extends FrostedDrawable {
         }
 
         PanelState(PanelState other) {
+            blurred = other.blurred;
             density = other.density;
             fillAttr = other.fillAttr;
             fill = other.fill;
@@ -167,6 +160,7 @@ public final class FrostedPanelDrawable extends FrostedDrawable {
             topRadius = other.topRadius;
             bottomRadius = other.bottomRadius;
             verticalPadding = other.verticalPadding;
+            changingConfigurations = other.changingConfigurations;
         }
 
         @NonNull
@@ -177,7 +171,7 @@ public final class FrostedPanelDrawable extends FrostedDrawable {
 
         @Override
         public boolean canApplyTheme() {
-            return fillAttr != 0;
+            return true;
         }
 
         @Override
@@ -190,13 +184,11 @@ public final class FrostedPanelDrawable extends FrostedDrawable {
     private static final class ScreenBackdrop implements Backdrop {
         @Override
         public void draw(View host, int[] hostAt, Canvas canvas) {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                View ownWindow = host.getRootView();
-                // Listed in the order they were opened. Those of activities left behind are hidden.
-                for (View window : WindowInspector.getGlobalWindowViews()) {
-                    if (window == ownWindow) break;
-                    if (window.isShown()) drawInPlace(window, hostAt, canvas);
-                }
+            View ownWindow = host.getRootView();
+            // Listed in the order they were opened. Those of activities left behind are hidden.
+            for (View window : WindowInspector.getGlobalWindowViews()) {
+                if (window == ownWindow) break;
+                if (window.isShown()) drawInPlace(window, hostAt, canvas);
             }
             drawEarlier(host, hostAt, canvas);
         }

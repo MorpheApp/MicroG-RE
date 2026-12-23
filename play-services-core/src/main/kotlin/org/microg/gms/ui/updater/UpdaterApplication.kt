@@ -24,11 +24,11 @@ import com.google.android.material.color.DynamicColors
 import org.microg.gms.common.PackageUtils
 import org.microg.gms.crashlog.CrashLogWriter
 import org.microg.gms.migration.LegacyMicroG
-import org.microg.gms.ui.PureBlack
+import org.microg.gms.ui.ThemeOption
 import kotlin.concurrent.thread
 
 /**
- * Applies the wallpaper colour scheme on Android 12+, and schedules the daily background
+ * Applies the wallpaper color scheme on Android 12+, and schedules the daily background
  * update check on app start so the alarm exists even if the user never opens the settings
  * screen or reboots.
  *
@@ -50,12 +50,12 @@ class UpdaterApplication : Application() {
     override fun onCreate() {
         super.onCreate()
         // The values-v31 theme pins the md_theme palette, and this overlay is applied on
-        // top of it, so the wallpaper colours win wherever the system provides them.
+        // top of it, so the wallpaper colors win wherever the system provides them.
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             DynamicColors.applyToActivitiesIfAvailable(this)
         }
         // After DynamicColors, so pure black lands on top of the wallpaper colors.
-        PureBlack.register(this)
+        ThemeOption.register(this)
         UpdateCheckScheduler.schedule(this)
         AppUpdater.persistDevChannelIfNeeded(this)
         if (PackageUtils.isMainProcess(this)) {

@@ -8,6 +8,9 @@
     <attr name="colorSettingsPage" format="color" />
     <attr name="colorSettingsCard" format="color" />
 
+    <!-- Whether glass (see FrostedDrawable) blurs what is under it, or is solid. Blurred if unset. -->
+    <attr name="blurEffect" format="boolean" />
+
     <!-- Glass of a menu, dialog, sheet or snackbar (see FrostedPanelDrawable): its color, its
          corners (all alike unless the bottom ones are given), the space above and below its
          content, and how much of the color covers what is blurred under it. -->
