@@ -27,7 +27,11 @@ internal class PhenotypeSyncClient(private val context: Context) {
     companion object {
         private const val TAG = "PhenotypeSyncClient"
 
-        private const val PRIMARY_URL = "https://www.googleapis.com/experimentsandconfigs/v1/getExperimentsAndConfigs"
+        // RE changes start
+        internal const val SERVER_HOST = "www.googleapis.com"
+        internal const val SERVER_PORT = 443
+        internal const val PRIMARY_URL = "https://www.googleapis.com/experimentsandconfigs/v1/getExperimentsAndConfigs"
+        // RE changes end
         private const val AUTH_SCOPE = "oauth2:https://www.googleapis.com/auth/experimentsandconfigs"
         private const val PSEUDONYMOUS_ID_PREFS = "PseudonymousIdIntentService"
         private const val PSEUDONYMOUS_ID_KEY = "pseudonymousId"
