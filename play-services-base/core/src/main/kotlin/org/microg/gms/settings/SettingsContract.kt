@@ -17,6 +17,7 @@ import android.net.Uri
 import android.os.Binder
 import android.os.Build.VERSION.SDK_INT
 import android.os.Bundle
+import android.os.RemoteException
 import android.os.UserManager
 import android.util.Log
 import androidx.core.net.toUri
@@ -400,11 +401,28 @@ object SettingsContract {
 
     @JvmStatic
     fun <T> getSettings(context: Context, uri: Uri, projection: Array<out String>?, f: (Cursor) -> T): T = withoutCallingIdentity {
-        val cursor = context.contentResolver.query(uri, projection, null, null, null)
-        requireNotNull(cursor) { "Cursor for query $uri ${projection?.toList()} was null" }.use { c ->
-            if (!c.moveToFirst()) error("Cursor for query $uri ${projection?.toList()} was empty")
-            f.invoke(c)
+        // RE changes start
+        // The provider always returns one row. It is missing if the system killed the provider's
+        // process before the row was read. The next query may still reach the dead process, and the
+        // one after it starts the process again.
+        repeat(3) {
+            // ContentResolver.query() holds a stable reference to the provider while the cursor is
+            // open, and the system then kills this process together with the provider's.
+            val client = context.contentResolver.acquireUnstableContentProviderClient(uri)
+            requireNotNull(client) { "No provider for $uri" }
+            try {
+                client.query(uri, projection, null, null, null)?.use { c ->
+                    if (c.moveToFirst()) return@withoutCallingIdentity f.invoke(c)
+                }
+            } catch (e: RemoteException) {
+                Log.w(TAG, "Settings provider died during query for $uri", e)
+            } finally {
+                @Suppress("DEPRECATION") // close() needs API 24
+                client.release()
+            }
         }
+        error("Query for $uri ${projection?.toList()} returned no row")
+        // RE changes end
     }
 
     @JvmStatic
