@@ -107,6 +107,11 @@ class GoogleMapImpl(context: Context, var options: GoogleMapOptions) : AbstractG
     val lines = mutableMapOf<Long, PolylineImpl>()
     var lineId = 0L
 
+    // A style reload can free the native layers before the annotation plugin
+    // rebinds them. Keep only immutable IDs across style changes.
+    private var annotationLayerIds: Set<String> = emptySet()
+    private var symbolLayerId: String? = null
+
     var fillManager: FillManager? = null
     val pendingFills = mutableSetOf<Markup<Fill, FillOptions>>()
     val polygons = mutableMapOf<Long, PolygonImpl>()
@@ -369,11 +374,7 @@ class GoogleMapImpl(context: Context, var options: GoogleMapOptions) : AbstractG
 
     // RE changes start
     fun getLowestAnnotationLayerId(style: Style): String? {
-        val candidateIds = setOfNotNull(
-            fillManager?.layerId,
-            lineManager?.layerId,
-            symbolManager?.layerId
-        )
+        val candidateIds = annotationLayerIds
         if (candidateIds.isEmpty()) return null
         for (layer in style.layers) {
             if (layer.id in candidateIds) {
@@ -384,6 +385,7 @@ class GoogleMapImpl(context: Context, var options: GoogleMapOptions) : AbstractG
     }
 
     fun reorderTileOverlays(style: Style) {
+        if (tileOverlays.isEmpty()) return
         val sortedOverlays = tileOverlays.values.sortedBy { it.zIndex }
         val targetBelowId = getLowestAnnotationLayerId(style)
             ?: style.layers.firstOrNull { it is SymbolLayer }?.id
@@ -649,7 +651,8 @@ class GoogleMapImpl(context: Context, var options: GoogleMapOptions) : AbstractG
 
     private fun hasSymbolAt(latlng: com.mapbox.mapboxsdk.geometry.LatLng): Boolean {
         val point = map?.projection?.toScreenLocation(latlng) ?: return false
-        val features = map?.queryRenderedFeatures(point, symbolManager?.layerId)
+        val id = symbolLayerId ?: return false
+        val features = map?.queryRenderedFeatures(point, id)
                 ?: return false
         return features.isNotEmpty()
     }
@@ -758,6 +761,8 @@ class GoogleMapImpl(context: Context, var options: GoogleMapOptions) : AbstractG
                     this.symbolManager = symbolManager
                     this.lineManager = lineManager
                     this.fillManager = fillManager
+                    symbolLayerId = symbolManager.layerId
+                    annotationLayerIds = setOfNotNull(fillManager.layerId, lineManager.layerId, symbolLayerId)
                 }
                 symbolManager.iconAllowOverlap = true
                 symbolManager.addClickListener {
@@ -944,6 +949,8 @@ class GoogleMapImpl(context: Context, var options: GoogleMapOptions) : AbstractG
     override fun onDestroy() {
         Log.d(TAG, "onDestroy");
         userOnInitializedCallbackList.clear()
+        annotationLayerIds = emptySet()
+        symbolLayerId = null
         lineManager?.onDestroy()
         lineManager = null
         lines.clear()
