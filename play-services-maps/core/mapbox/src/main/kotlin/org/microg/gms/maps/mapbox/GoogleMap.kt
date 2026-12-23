@@ -755,7 +755,8 @@ class GoogleMapImpl(context: Context, var options: GoogleMapOptions) : AbstractG
                 synchronized(mapLock) {
                     fillManager = FillManager(view, map, it)
                     symbolManager = SymbolManager(view, map, it)
-                    lineManager = LineManager(view, map, it)
+                    // Draw lines below markers while keeping symbol click handling ahead of lines.
+                    lineManager = LineManager(view, map, it, symbolManager.layerId, null)
                     lineManager.lineCap = LINE_CAP_ROUND
 
                     this.symbolManager = symbolManager
