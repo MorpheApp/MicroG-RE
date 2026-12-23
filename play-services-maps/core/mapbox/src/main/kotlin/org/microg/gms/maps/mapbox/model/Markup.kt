@@ -17,8 +17,12 @@
 package org.microg.gms.maps.mapbox.model
 
 import android.util.Log
+import com.google.android.gms.maps.model.PatternItem
 import com.mapbox.mapboxsdk.plugins.annotation.Annotation
 import com.mapbox.mapboxsdk.plugins.annotation.AnnotationManager
+import com.mapbox.mapboxsdk.plugins.annotation.Line
+import com.mapbox.mapboxsdk.plugins.annotation.LineManager
+import com.mapbox.mapboxsdk.plugins.annotation.LineOptions
 import com.mapbox.mapboxsdk.plugins.annotation.Options
 
 interface Markup<T : Annotation<*>, S : Options<T>> {
@@ -43,3 +47,23 @@ interface Markup<T : Annotation<*>, S : Options<T>> {
         private val TAG = "GmsMapMarkup"
     }
 }
+
+// RE changes start
+/** A line that is drawn by a different manager depending on whether it has a pattern. */
+interface LineMarkup : Markup<Line, LineOptions> {
+    /** Empty for a solid line. */
+    val linePattern: List<PatternItem>
+    val lineColor: Int
+    /** In pixels. */
+    val lineWidth: Float
+
+    /** The manager that holds [annotation]. */
+    var owner: LineManager?
+
+    fun detach() {
+        annotation?.let { owner?.delete(it) }
+        annotation = null
+        owner = null
+    }
+}
+// RE changes end

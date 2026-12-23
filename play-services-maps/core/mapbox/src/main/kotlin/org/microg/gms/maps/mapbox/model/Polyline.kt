@@ -16,10 +16,12 @@ import com.mapbox.mapboxsdk.plugins.annotation.AnnotationManager
 import com.mapbox.mapboxsdk.plugins.annotation.Fill
 import com.mapbox.mapboxsdk.plugins.annotation.FillOptions
 import com.mapbox.mapboxsdk.plugins.annotation.Line
+import com.mapbox.mapboxsdk.plugins.annotation.LineManager
 import com.mapbox.mapboxsdk.plugins.annotation.LineOptions
 import com.mapbox.mapboxsdk.utils.ColorUtils
 import org.microg.gms.maps.mapbox.GoogleMapImpl
 import org.microg.gms.maps.mapbox.LiteGoogleMapImpl
+import org.microg.gms.maps.mapbox.getName
 import org.microg.gms.maps.mapbox.utils.toMapbox
 import org.microg.gms.utils.warnOnTransactionIssues
 import com.google.android.gms.maps.model.PolylineOptions as GmsLineOptions
@@ -44,6 +46,9 @@ abstract class AbstractPolylineImpl(private val id: String, options: GmsLineOpti
             .withLineWidth(width / dpiFactor.invoke())
             .withLineColor(ColorUtils.colorToRgbaString(color))
             .withLineOpacity(if (visible) 1f else 0f)
+            // RE changes start
+            .apply { if (pattern.isNotEmpty()) withLinePattern(pattern.getName(color, width)) }
+            // RE changes end
 
     internal abstract fun update()
 
@@ -119,6 +124,9 @@ abstract class AbstractPolylineImpl(private val id: String, options: GmsLineOpti
 
     override fun setPattern(pattern: MutableList<PatternItem>?) {
         this.pattern = ArrayList(pattern.orEmpty())
+        // RE changes start
+        update()
+        // RE changes end
     }
 
     override fun getPattern(): MutableList<PatternItem> = pattern
@@ -152,14 +160,29 @@ abstract class AbstractPolylineImpl(private val id: String, options: GmsLineOpti
 }
 
 class PolylineImpl(private val map: GoogleMapImpl, id: String, options: GmsLineOptions) :
-    AbstractPolylineImpl(id, options, { map.dpiFactor }), Markup<Line, LineOptions> {
+    AbstractPolylineImpl(id, options, { map.dpiFactor }), LineMarkup {
 
     override var annotation: Line? = null
     override var removed: Boolean = false
 
+    // RE changes start
+    override val linePattern: List<PatternItem>
+        get() = pattern
+    override val lineColor: Int
+        get() = color
+    override val lineWidth: Float
+        get() = width
+    override var owner: LineManager? = null
+
+    override fun detach() {
+        annotation?.let { map.polylinesOf(owner).remove(it.id) }
+        super.detach()
+    }
+    // RE changes end
+
     override fun remove() {
         removed = true
-        map.lineManager?.let { update(it) }
+        map.updateLine(this)
     }
 
     override fun update() {
@@ -169,19 +192,19 @@ class PolylineImpl(private val map: GoogleMapImpl, id: String, options: GmsLineO
             setLineColor(color)
             lineOpacity = if (visible) 1f else 0f
         }
-        map.lineManager?.let { update(it) }
+        map.updateLine(this)
     }
 
     override fun update(manager: AnnotationManager<*, Line, LineOptions, *, *, *>) {
         synchronized(this) {
             val id = annotation?.id
             if (removed && id != null) {
-                map.lines.remove(id)
+                map.polylinesOf(manager).remove(id)
             }
             super.update(manager)
             val annotation = annotation
             if (annotation != null && id == null) {
-                map.lines[annotation.id] = this
+                map.polylinesOf(manager)[annotation.id] = this
             }
         }
     }

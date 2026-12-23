@@ -103,9 +103,20 @@ class GoogleMapImpl(context: Context, var options: GoogleMapOptions) : AbstractG
     private var markerDragListener: IOnMarkerDragListener? = null
 
     var lineManager: LineManager? = null
-    val pendingLines = mutableSetOf<Markup<Line, LineOptions>>()
+    val pendingLines = mutableSetOf<LineMarkup>()
     val lines = mutableMapOf<Long, PolylineImpl>()
     var lineId = 0L
+
+    // RE changes start
+    // MapLibre does not draw lines without a pattern in a layer that uses line-pattern, and the
+    // annotation plugin enables it for the whole layer once any line has a pattern. Patterned lines
+    // therefore need their own manager. Annotation IDs are only unique within one manager.
+    private var patternLineManager: LineManager? = null
+    private val patternLines = mutableMapOf<Long, PolylineImpl>()
+
+    // Kept because a style change drops all images.
+    private val linePatternBitmaps = mutableMapOf<String, Bitmap>()
+    // RE changes end
 
     // A style reload can free the native layers before the annotation plugin
     // rebinds them. Keep only immutable IDs across style changes.
@@ -313,15 +324,37 @@ class GoogleMapImpl(context: Context, var options: GoogleMapOptions) : AbstractG
     override fun addPolyline(options: PolylineOptions): IPolylineDelegate? {
         val line = PolylineImpl(this, "l${lineId++}", options)
         synchronized(this) {
-            val lineManager = lineManager
             if (lineManager == null) {
                 pendingLines.add(line)
             } else {
-                line.update(lineManager)
+                updateLine(line)
             }
         }
         return line
     }
+
+    // RE changes start
+    internal fun polylinesOf(manager: AnnotationManager<*, Line, LineOptions, *, *, *>?) =
+        if (manager != null && manager === patternLineManager) patternLines else lines
+
+    /** Applies [line] to the map, moving it to the other manager if it gained or lost its pattern. */
+    internal fun updateLine(line: LineMarkup) {
+        val pattern = line.linePattern
+        val manager = (if (pattern.isEmpty()) lineManager else patternLineManager) ?: return
+        if (line.owner !== manager) line.detach()
+        if (pattern.isNotEmpty() && !line.removed) {
+            val name = pattern.getName(line.lineColor, line.lineWidth)
+            if (name !in linePatternBitmaps) {
+                val bitmap = pattern.makeBitmap(line.lineColor, line.lineWidth)
+                linePatternBitmaps[name] = bitmap
+                addBitmap(name, bitmap)
+            }
+            line.annotation?.linePattern = name
+        }
+        line.owner = manager
+        line.update(manager)
+    }
+    // RE changes end
 
 
     override fun addPolygon(options: PolygonOptions): IPolygonDelegate? {
@@ -334,11 +367,10 @@ class GoogleMapImpl(context: Context, var options: GoogleMapOptions) : AbstractG
                 fill.update(fillManager)
             }
 
-            val lineManager = lineManager
             if (lineManager == null) {
                 pendingLines.addAll(fill.strokes)
             } else {
-                for (stroke in fill.strokes) stroke.update(lineManager)
+                for (stroke in fill.strokes) updateLine(stroke)
             }
         }
         return fill
@@ -406,17 +438,10 @@ class GoogleMapImpl(context: Context, var options: GoogleMapOptions) : AbstractG
             } else {
                 circle.update(fillManager)
             }
-            val lineManager = lineManager
             if (lineManager == null) {
                 pendingLines.add(circle.line)
             } else {
-                circle.line.update(lineManager)
-            }
-            circle.strokePattern?.let {
-                addBitmap(
-                    it.getName(circle.strokeColor, circle.strokeWidth),
-                    it.makeBitmap(circle.strokeColor, circle.strokeWidth)
-                )
+                updateLine(circle.line)
             }
         }
         return circle
@@ -424,6 +449,9 @@ class GoogleMapImpl(context: Context, var options: GoogleMapOptions) : AbstractG
 
     override fun clear() {
         lineManager?.let { clear(it) }
+        // RE changes start
+        patternLineManager?.let { clear(it) }
+        // RE changes end
         fillManager?.let { clear(it) }
         symbolManager?.let { clear(it) }
         // RE changes start
@@ -454,10 +482,18 @@ class GoogleMapImpl(context: Context, var options: GoogleMapOptions) : AbstractG
 
     fun applyMapStyle() {
         val lines = lineManager?.annotations?.values()
+        // RE changes start
+        val patternLines = patternLineManager?.annotations?.values()
+        // Drop bitmaps that no line uses anymore
+        patternLines?.let { lines -> linePatternBitmaps.keys.retainAll(lines.map { it.linePattern }.toSet()) }
+        // RE changes end
         val fills = fillManager?.annotations?.values()
         val symbols = symbolManager?.annotations?.values()
         val update: (Style) -> Unit = {
             lines?.let { runCatching { lineManager?.update(it) } }
+            // RE changes start
+            patternLines?.let { runCatching { patternLineManager?.update(it) } }
+            // RE changes end
             fills?.let { runCatching { fillManager?.update(it) } }
             symbols?.let { runCatching { symbolManager?.update(it) } }
             // RE changes start
@@ -466,7 +502,11 @@ class GoogleMapImpl(context: Context, var options: GoogleMapOptions) : AbstractG
         }
 
         map?.setStyle(
-            getStyle(mapContext, storedMapType, mapStyle),
+            // RE changes start
+            getStyle(mapContext, storedMapType, mapStyle).apply {
+                linePatternBitmaps.forEach { (name, bitmap) -> withImage(name, bitmap) }
+            },
+            // RE changes end
             update
         )
 
@@ -751,6 +791,7 @@ class GoogleMapImpl(context: Context, var options: GoogleMapOptions) : AbstractG
                 val symbolManager: SymbolManager
                 val lineManager: LineManager
                 val fillManager: FillManager
+                val patternLineManager: LineManager
 
                 synchronized(mapLock) {
                     fillManager = FillManager(view, map, it)
@@ -758,12 +799,17 @@ class GoogleMapImpl(context: Context, var options: GoogleMapOptions) : AbstractG
                     // Draw lines below markers while keeping symbol click handling ahead of lines.
                     lineManager = LineManager(view, map, it, symbolManager.layerId, null)
                     lineManager.lineCap = LINE_CAP_ROUND
+                    // RE changes start
+                    // Below solid lines, so that dashes do not cover polygon outlines.
+                    patternLineManager = LineManager(view, map, it, lineManager.layerId, null)
+                    // RE changes end
 
                     this.symbolManager = symbolManager
                     this.lineManager = lineManager
+                    this.patternLineManager = patternLineManager
                     this.fillManager = fillManager
                     symbolLayerId = symbolManager.layerId
-                    annotationLayerIds = setOfNotNull(fillManager.layerId, lineManager.layerId, symbolLayerId)
+                    annotationLayerIds = setOfNotNull(fillManager.layerId, lineManager.layerId, patternLineManager.layerId, symbolLayerId)
                 }
                 symbolManager.iconAllowOverlap = true
                 symbolManager.addClickListener {
@@ -837,9 +883,9 @@ class GoogleMapImpl(context: Context, var options: GoogleMapOptions) : AbstractG
                     }
                     false
                 }
-                lineManager.addClickListener { line ->
+                for (manager in listOf(lineManager, patternLineManager)) manager.addClickListener { line ->
                     try {
-                        lines[line.id]?.let { polyline ->
+                        polylinesOf(manager)[line.id]?.let { polyline ->
                             if (polyline.isClickable) {
                                 polylineClickListener?.let {
                                     it.onPolylineClick(polyline)
@@ -854,7 +900,7 @@ class GoogleMapImpl(context: Context, var options: GoogleMapOptions) : AbstractG
                 }
                 pendingFills.forEach { it.update(fillManager) }
                 pendingFills.clear()
-                pendingLines.forEach { it.update(lineManager) }
+                pendingLines.forEach { updateLine(it) }
                 pendingLines.clear()
                 pendingMarkers.forEach { it.update(symbolManager) }
                 pendingMarkers.clear()
@@ -955,6 +1001,10 @@ class GoogleMapImpl(context: Context, var options: GoogleMapOptions) : AbstractG
         lineManager?.onDestroy()
         lineManager = null
         lines.clear()
+        patternLineManager?.onDestroy()
+        patternLineManager = null
+        patternLines.clear()
+        linePatternBitmaps.clear()
         fillManager?.onDestroy()
         fillManager = null
         polygons.clear()
