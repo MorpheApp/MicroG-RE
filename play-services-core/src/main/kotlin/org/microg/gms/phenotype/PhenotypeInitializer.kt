@@ -43,9 +43,6 @@ class PhenotypeInitializer : Initializer<Unit> {
         )
         PhenotypePackageWorker.enqueue(app)
         PhenotypeSyncDebouncer.schedulePeriodic(app)
-        // RE changes start
-        PhenotypeReachability.initialize(app)
-        // RE changes end
     }
 
     override fun dependencies(): List<Class<out Initializer<*>>> = listOf(WorkManagerInitializer::class.java)

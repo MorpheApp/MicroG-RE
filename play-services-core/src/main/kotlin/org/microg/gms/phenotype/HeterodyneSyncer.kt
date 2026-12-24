@@ -78,26 +78,11 @@ internal class HeterodyneSyncer(private val context: Context) {
             val packages = collectPackagesToSync()
             status.packagesToSync = packages.size
 
-            // RE changes start
-            val probeRequired = PhenotypeReachability.isProbeRequired(context)
-            // RE changes end
             if (packages.isEmpty()) {
-                // RE changes start
-                if (probeRequired) PhenotypeReachability.setProbeRequired(context, false)
-                // RE changes end
                 return SyncResult(RESULT_NO_PACKAGES, status)
             }
-            // RE changes start
-            if (probeRequired && !PhenotypeReachability.isServerReachable()) {
-                Log.w(PHENOTYPE_LOG_TAG, "Skipping phenotype sync: ${PhenotypeSyncClient.SERVER_HOST}:${PhenotypeSyncClient.SERVER_PORT} is unreachable")
-                return SyncResult(RESULT_NETWORK_ERROR, status, "Server unreachable")
-            }
-            // RE changes end
 
             val result = syncClient.sync(packages, fetchReason, user)
-            // RE changes start
-            if (probeRequired) PhenotypeReachability.setProbeRequired(context, false)
-            // RE changes end
 
             if (!result.isSuccess) {
                 Log.e(PHENOTYPE_LOG_TAG, "Configuration synchronization failed: HTTP ${result.httpStatusCode}")
@@ -126,9 +111,6 @@ internal class HeterodyneSyncer(private val context: Context) {
         } catch (e: CancellationException) {
             throw e
         } catch (e: IOException) {
-            // RE changes start
-            PhenotypeReachability.setProbeRequired(context, true)
-            // RE changes end
             Log.e(PHENOTYPE_LOG_TAG, "Network error during configuration synchronization (${e.javaClass.simpleName})")
             return SyncResult(RESULT_NETWORK_ERROR, status, e.message)
         } catch (e: Exception) {
@@ -155,26 +137,11 @@ internal class HeterodyneSyncer(private val context: Context) {
 
             status.packagesToSync = packages.size
 
-            // RE changes start
-            val probeRequired = PhenotypeReachability.isProbeRequired(context)
-            // RE changes end
             if (packages.isEmpty()) {
-                // RE changes start
-                if (probeRequired) PhenotypeReachability.setProbeRequired(context, false)
-                // RE changes end
                 return SyncResult(RESULT_NO_PACKAGES, status, "No valid packages found")
             }
-            // RE changes start
-            if (probeRequired && !PhenotypeReachability.isServerReachable()) {
-                Log.w(PHENOTYPE_LOG_TAG, "Skipping requested phenotype sync: ${PhenotypeSyncClient.SERVER_HOST}:${PhenotypeSyncClient.SERVER_PORT} is unreachable")
-                return SyncResult(RESULT_NETWORK_ERROR, status, "Server unreachable")
-            }
-            // RE changes end
 
             val result = syncClient.sync(packages, fetchReason, user)
-            // RE changes start
-            if (probeRequired) PhenotypeReachability.setProbeRequired(context, false)
-            // RE changes end
 
             if (!result.isSuccess) {
                 Log.e(PHENOTYPE_LOG_TAG, "Requested configuration synchronization failed: HTTP ${result.httpStatusCode}")
@@ -193,12 +160,6 @@ internal class HeterodyneSyncer(private val context: Context) {
 
         } catch (e: CancellationException) {
             throw e
-        // RE changes start
-        } catch (e: IOException) {
-            PhenotypeReachability.setProbeRequired(context, true)
-            Log.e(PHENOTYPE_LOG_TAG, "Network error during requested configuration synchronization (${e.javaClass.simpleName})")
-            return SyncResult(RESULT_NETWORK_ERROR, status, e.message)
-        // RE changes end
         } catch (e: Exception) {
             Log.e(PHENOTYPE_LOG_TAG, "Requested configuration synchronization failed (${e.javaClass.simpleName})")
             return SyncResult(RESULT_SERVER_ERROR, status, e.message)
