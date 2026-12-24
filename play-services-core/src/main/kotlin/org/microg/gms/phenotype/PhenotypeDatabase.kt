@@ -2241,10 +2241,16 @@ internal class PhenotypeDatabase(private val storageContext: Context) : SQLiteOp
 
     fun publishCommittedConfiguration(context: Context, packageName: String) {
         copyCommittedPackageToDeviceStorage(context, packageName)
-        context.contentResolver.notifyChange(
-            android.net.Uri.Builder().scheme("content").authority(PHENOTYPE_CONTENT_AUTHORITY)
-                .appendPath(packageName).build(), null
-        )
+        try {
+            context.contentResolver.notifyChange(
+                android.net.Uri.Builder().scheme("content").authority(PHENOTYPE_CONTENT_AUTHORITY)
+                    .appendPath(packageName).build(), null
+            )
+        } catch (e: SecurityException) {
+            # Stock com.google.android.gms.phenotype ContentProvider may not exist
+            # on de-Googled ROMs. The configuration was already committed to
+            # device storage; notifyChange is non-critical.
+        }
         for (target in listOf("com.google.android.apps.internal.mobdog", "com.google.android.apps.mobileutilities")) {
             try {
                 context.packageManager.getApplicationInfo(target, 0)
