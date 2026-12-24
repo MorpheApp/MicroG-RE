@@ -239,6 +239,8 @@ class AccountsFragment : PreferenceFragmentCompat() {
                         PeopleManager.getOwnerAvatarBitmap(context, account.name, true)
                     }
                     if (hdPhoto != null) {
+                        // The name of a copied or imported account is loaded together with its avatar
+                        preference.title = getDisplayName(account) ?: account.name
                         preference.accountAvatar = getCircleDrawable(hdPhoto)
                     }
                 }

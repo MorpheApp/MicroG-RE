@@ -28,6 +28,7 @@ import android.util.Log;
 import com.google.android.gms.common.Scopes;
 
 import org.json.JSONObject;
+import org.microg.gms.auth.AuthConstants;
 import org.microg.gms.auth.AuthManager;
 import org.microg.gms.auth.AuthResponse;
 import org.microg.gms.common.Constants;
@@ -77,7 +78,8 @@ public class PeopleManager {
         return displayName;
     }
 
-    public static File getOwnerAvatarFile(Context context, String accountName, boolean network) {
+    // RE changes start
+    private static String getOwnerAvatarUrl(Context context, String accountName) {
         DatabaseHelper databaseHelper = new DatabaseHelper(context);
         Cursor cursor = databaseHelper.getOwner(accountName);
         String url = null;
@@ -87,6 +89,20 @@ public class PeopleManager {
         }
         cursor.close();
         databaseHelper.close();
+        return url;
+    }
+    // RE changes end
+
+    public static File getOwnerAvatarFile(Context context, String accountName, boolean network) {
+        // RE changes start
+        String url = getOwnerAvatarUrl(context, accountName);
+        if (url == null && network) {
+            // Only signing in and the check-in load the name and the avatar. An account that was copied from
+            // the old MicroG, imported or restored from a backup does not have them yet.
+            loadUserInfo(context, new Account(accountName, AuthConstants.DEFAULT_ACCOUNT_TYPE));
+            url = getOwnerAvatarUrl(context, accountName);
+        }
+        // RE changes end
         if (url == null) return null;
         String urlLastPart = url.replaceFirst(REGEX_SEARCH_USER_PHOTO, "");
         File file = new File(context.getCacheDir(), urlLastPart);
