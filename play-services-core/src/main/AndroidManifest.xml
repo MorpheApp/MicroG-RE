@@ -1219,6 +1219,22 @@
             </intent-filter>
         </service>
 
+        <!-- These actions do not depend on the package name of MicroG, so they stay the same if that changes. -->
+        <service
+            android:name="org.microg.gms.potokens.MorpheApiPoTokensService"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="app.morphe.microg.api.potokens.service.START" />
+            </intent-filter>
+        </service>
+        <service
+            android:name="org.microg.gms.potokens.MorpheLocalPoTokensService"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="app.morphe.microg.local.potokens.service.START" />
+            </intent-filter>
+        </service>
+
         <!-- backup -->
 
         <activity

@@ -58,13 +58,20 @@ object UpdateCheckScheduler {
         )
     }
 
+    /** Runs the update check in the background now, which shows a notification if there is an update. */
+    fun checkNow(context: Context) {
+        context.sendBroadcast(checkIntent(context))
+    }
+
+    private fun checkIntent(context: Context) =
+        Intent(context, UpdateCheckReceiver::class.java).setAction(ACTION_CHECK)
+
     /** Returns null only with [PendingIntent.FLAG_NO_CREATE], when there is no pending intent yet. */
     private fun findPendingIntent(context: Context, flag: Int): PendingIntent? {
-        val intent = Intent(context, UpdateCheckReceiver::class.java).setAction(ACTION_CHECK)
         return PendingIntent.getBroadcast(
             context,
             REQUEST_CODE,
-            intent,
+            checkIntent(context),
             flag or PendingIntent.FLAG_IMMUTABLE
         )
     }
