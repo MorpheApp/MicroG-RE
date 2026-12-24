@@ -88,7 +88,7 @@ class UpdateCheckReceiver : BroadcastReceiver() {
         Thread {
             try {
                 val noiconVariant =
-                    context.resources.getBoolean(com.google.android.gms.R.bool.hide_launcher_icon_available)
+                    isNoIconVariantInstalled(context)
                 val includePrerelease = AppUpdater.includePrerelease(context)
                 val update = AppUpdater.fetchLatestUpdate(noiconVariant, includePrerelease)
                 AppUpdater.rememberLatest(context, update, includePrerelease)

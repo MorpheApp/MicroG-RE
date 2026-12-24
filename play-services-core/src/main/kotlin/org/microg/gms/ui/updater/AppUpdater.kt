@@ -121,6 +121,17 @@ object AppUpdater {
     }
 
     // -----------------------------------------------------------------------------------
+
+    /**
+     * Detects at runtime whether the installed variant is the no-icon build.
+     * Checks if the app's launcher activity can be resolved - if not, the no-icon variant is installed.
+     */
+    internal fun isNoIconVariantInstalled(context: Context): Boolean {
+        val pm = context.packageManager
+        val intent = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER)
+        intent.package = context.packageName
+        return pm.queryIntentActivities(intent, 0).isEmpty()
+    }
     // Public API (Java-friendly)
     // -----------------------------------------------------------------------------------
 
@@ -353,7 +364,7 @@ object AppUpdater {
         }
         Thread {
             val update = fetchLatestUpdate(
-                activity.resources.getBoolean(R.bool.hide_launcher_icon_available),
+                isNoIconVariantInstalled(activity),
                 includePrerelease(activity)
             )
             rememberLatest(activity, update, includePrerelease(activity))
@@ -451,7 +462,7 @@ object AppUpdater {
             setPrereleasePref(activity, checked)
             Thread {
                 val candidate = fetchLatestUpdate(
-                    activity.resources.getBoolean(R.bool.hide_launcher_icon_available),
+                    isNoIconVariantInstalled(activity),
                     checked
                 )
                 runOnUiThread {
@@ -565,7 +576,7 @@ object AppUpdater {
             if (!checked) return@bindPrereleaseRow
             Thread {
                 val candidate = fetchLatestUpdate(
-                    activity.resources.getBoolean(R.bool.hide_launcher_icon_available),
+                    isNoIconVariantInstalled(activity),
                     includePrerelease = true
                 )
                 runOnUiThread {
@@ -1152,7 +1163,7 @@ object AppUpdater {
             activity,
             titleRes = R.string.abi_mismatch_downloading_title,
             preferredNameContains = listOf("armeabi-v7a"),
-            preferNoicon = activity.resources.getBoolean(R.bool.hide_launcher_icon_available),
+            preferNoicon = isNoIconVariantInstalled(activity),
             directFileNameBuilder = { version, noicon ->
                 if (noicon) "microg-$version-noicon-armeabi-v7a.apk"
                 else "microg-$version-armeabi-v7a.apk"

@@ -73,7 +73,7 @@ class AboutActivity : AppCompatActivity() {
  */
 fun bindAboutUpdateStatus(activity: Activity, status: TextView, divider: View) {
     showAboutUpdateStatus(activity, status, divider, AppUpdater.lastSeenLatest(activity))
-    val noIconVariant = activity.resources.getBoolean(R.bool.hide_launcher_icon_available)
+    val noIconVariant = isNoIconVariantInstalled(activity)
     val includePrerelease = AppUpdater.includePrerelease(activity)
     Thread {
         val update = AppUpdater.fetchLatestUpdate(noIconVariant, includePrerelease)
