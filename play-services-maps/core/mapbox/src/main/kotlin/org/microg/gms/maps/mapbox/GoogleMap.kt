@@ -376,8 +376,9 @@ class GoogleMapImpl(context: Context, var options: GoogleMapOptions) : AbstractG
         )
         if (candidateIds.isEmpty()) return null
         for (layer in style.layers) {
-            if (layer.id in candidateIds) {
-                return layer.id
+                        val layerId: String? = try { layer.id } catch (e: Exception) { null }
+            if (layerId != null && layerId in candidateIds) {
+                return layerId
             }
         }
         return null
