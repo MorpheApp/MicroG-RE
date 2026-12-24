@@ -222,6 +222,14 @@ public class McsService extends Service implements Handler.Callback {
                 handlerThread.start();
             }
         }
+
+        # After process restart (e.g. killed by Xiaomi HyperOS memory management),
+        # automatically reconnect to GCM if enabled. Without this, the connection
+        # stays dead until the next connectivity change or user action.
+        if (GcmPrefs.get(this).isEnabled() && !isConnected(this)) {
+            logd(this, "Process restarted, scheduling GCM reconnect");
+            scheduleReconnect(this);
+        }
     }
 
     public static void stop(Context context) {
