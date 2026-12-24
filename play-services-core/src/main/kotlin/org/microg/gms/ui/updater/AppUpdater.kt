@@ -202,7 +202,8 @@ object AppUpdater {
                     showErrorDialog(activity, activity.getString(R.string.update_download_failed))
                 } else {
                     Log.i(TAG, "Update downloaded: ${file.length()} bytes -> ${file.absolutePath}")
-                    launchInstaller(activity, file)
+                    val ctx = if (activity.isDestroyed || activity.isFinishing) activity.applicationContext else activity
+                    launchInstaller(ctx, file)
                 }
             }
         }.start()
@@ -280,7 +281,8 @@ object AppUpdater {
                     showErrorDialog(activity, activity.getString(R.string.update_download_failed))
                 } else {
                     Log.i(TAG, "No-icon variant downloaded: ${downloadedFile.length()} bytes -> ${downloadedFile.absolutePath}")
-                    launchInstaller(activity, downloadedFile)
+                    val ctx = if (activity.isDestroyed || activity.isFinishing) activity.applicationContext else activity
+                    launchInstaller(ctx, downloadedFile)
                 }
             }
         }.start()
@@ -1194,6 +1196,7 @@ object AppUpdater {
             disconnectInBackground(activeConnection)
         }
         dialog.show()
+        isDownloadInProgress = true
 
         Thread {
             val candidateUrls = mutableListOf<String>()
@@ -1239,12 +1242,14 @@ object AppUpdater {
             runOnUiThread {
                 dialog.dismiss()
                 if (isCancelled) return@runOnUiThread
+                isDownloadInProgress = false
                 if (downloadedFile == null) {
                     Log.e(TAG, "ABI variant download failed for all candidate URLs")
                     showErrorDialog(activity, activity.getString(R.string.update_download_failed))
                 } else {
                     Log.i(TAG, "ABI variant downloaded: ${downloadedFile.length()} bytes")
-                    launchInstaller(activity, downloadedFile)
+                    val ctx = if (activity.isDestroyed || activity.isFinishing) activity.applicationContext else activity
+                    launchInstaller(ctx, downloadedFile)
                 }
             }
         }.start()
