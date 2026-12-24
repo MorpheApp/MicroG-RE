@@ -17,7 +17,9 @@ import android.net.Uri
 import android.os.Binder
 import android.os.Build.VERSION.SDK_INT
 import android.os.Bundle
+// Morphe start
 import android.os.RemoteException
+// Morphe end
 import android.os.UserManager
 import android.util.Log
 import androidx.core.net.toUri
@@ -401,7 +403,7 @@ object SettingsContract {
 
     @JvmStatic
     fun <T> getSettings(context: Context, uri: Uri, projection: Array<out String>?, f: (Cursor) -> T): T = withoutCallingIdentity {
-        // RE changes start
+        // Morphe start
         // The provider always returns one row. It is missing if the system killed the provider's
         // process before the row was read. The next query may still reach the dead process, and the
         // one after it starts the process again.
@@ -422,7 +424,7 @@ object SettingsContract {
             }
         }
         error("Query for $uri ${projection?.toList()} returned no row")
-        // RE changes end
+        // Morphe end
     }
 
     @JvmStatic
