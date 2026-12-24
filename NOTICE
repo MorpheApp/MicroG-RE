@@ -9,3 +9,9 @@ https://github.com/microg/GmsCore
 The Apache License 2.0 (section 6) does not give permission to use the name
 "Morphe" or the Morphe logos, except to describe the origin of this software.
 It gives no right to release a modified version under the Morphe name.
+
+The Apache License does not cover:
+- The libpot.so files. Copyright 2026 Morphe, all rights reserved.
+  Forks and derivative works may not use or distribute them.
+- The Morphe token API. It is a private service, only for official Morphe
+  releases, and may not be used by any other project.
