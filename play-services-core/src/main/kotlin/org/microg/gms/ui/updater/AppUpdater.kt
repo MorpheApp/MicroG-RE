@@ -193,7 +193,8 @@ object AppUpdater {
                     showErrorDialog(activity, activity.getString(R.string.update_download_failed))
                 } else {
                     Log.i(TAG, "Update downloaded: ${file.length()} bytes -> ${file.absolutePath}")
-                    launchInstaller(activity, file)
+                    val ctx = if (activity.isDestroyed || activity.isFinishing) activity.applicationContext else activity
+                    launchInstaller(ctx, file)
                 }
             }
         }.start()
@@ -1133,7 +1134,8 @@ object AppUpdater {
                     showErrorDialog(activity, activity.getString(R.string.update_download_failed))
                 } else {
                     Log.i(TAG, "Variant downloaded: ${downloadedFile.length()} bytes -> ${downloadedFile.absolutePath}")
-                    launchInstaller(activity, downloadedFile)
+                    val ctx = if (activity.isDestroyed || activity.isFinishing) activity.applicationContext else activity
+                    launchInstaller(ctx, downloadedFile)
                 }
             }
         }.start()
