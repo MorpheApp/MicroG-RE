@@ -43,19 +43,38 @@ data class GcmPrefs(
 
         @JvmStatic
         fun get(context: Context): GcmPrefs {
-            return SettingsContract.getSettings(context, Gcm.getContentUri(context), Gcm.PROJECTION) { c ->
+            return try {
+                SettingsContract.getSettings(context, Gcm.getContentUri(context), Gcm.PROJECTION) { c ->
+                    GcmPrefs(
+                        isGcmLogEnabled = c.getInt(0) != 0,
+                        lastPersistedId = c.getString(1),
+                        confirmNewApps = c.getInt(2) != 0,
+                        gcmEnabled = c.getInt(3) != 0,
+                        networkMobile = c.getInt(4),
+                        networkWifi = c.getInt(5),
+                        networkRoaming = c.getInt(6),
+                        networkOther = c.getInt(7),
+                        learntMobileInterval = c.getInt(8),
+                        learntWifiInterval = c.getInt(9),
+                        learntOtherInterval = c.getInt(10),
+                    )
+                }
+            } catch (exception: Exception) {
+                // Settings row does not exist yet (e.g. fresh install before first settings open).
+                // Return defaults instead of crashing the GCM service.
+                Log.d("GmsGcmPrefs", "Settings row missing, using defaults: $exception")
                 GcmPrefs(
-                    isGcmLogEnabled = c.getInt(0) != 0,
-                    lastPersistedId = c.getString(1),
-                    confirmNewApps = c.getInt(2) != 0,
-                    gcmEnabled = c.getInt(3) != 0,
-                    networkMobile = c.getInt(4),
-                    networkWifi = c.getInt(5),
-                    networkRoaming = c.getInt(6),
-                    networkOther = c.getInt(7),
-                    learntMobileInterval = c.getInt(8),
-                    learntWifiInterval = c.getInt(9),
-                    learntOtherInterval = c.getInt(10),
+                    isGcmLogEnabled = false,
+                    lastPersistedId = null,
+                    confirmNewApps = false,
+                    gcmEnabled = true,
+                    networkMobile = 0,
+                    networkWifi = 0,
+                    networkRoaming = 0,
+                    networkOther = 0,
+                    learntMobileInterval = MIN_INTERVAL,
+                    learntWifiInterval = MIN_INTERVAL,
+                    learntOtherInterval = MIN_INTERVAL,
                 )
             }
         }
