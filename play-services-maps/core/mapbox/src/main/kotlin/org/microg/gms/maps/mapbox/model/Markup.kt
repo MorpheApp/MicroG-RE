@@ -48,7 +48,7 @@ interface Markup<T : Annotation<*>, S : Options<T>> {
     }
 }
 
-// RE changes start
+// Morphe start
 /** A line that is drawn by a different manager depending on whether it has a pattern. */
 interface LineMarkup : Markup<Line, LineOptions> {
     /** Empty for a solid line. */
@@ -61,9 +61,13 @@ interface LineMarkup : Markup<Line, LineOptions> {
     var owner: LineManager?
 
     fun detach() {
-        annotation?.let { owner?.delete(it) }
+        annotation?.let {
+            // clear() deletes annotations without the line knowing. Do not draw such a line again.
+            if (owner?.annotations?.containsKey(it.id) == false) removed = true
+            owner?.delete(it)
+        }
         annotation = null
         owner = null
     }
 }
-// RE changes end
+// Morphe end

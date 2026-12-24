@@ -24,10 +24,10 @@ import org.microg.gms.maps.mapbox.LiteGoogleMapImpl
 import org.microg.gms.maps.mapbox.utils.toMapbox
 import org.microg.gms.utils.warnOnTransactionIssues
 
-// RE changes start
+// Morphe start
 /** Repeats the first point at the end, since an outline is drawn as an open line. */
 private fun List<LatLng>.closed(): List<LatLng> = this + take(1)
-// RE changes end
+// Morphe end
 
 abstract class AbstractPolygon(private val id: String, options: PolygonOptions) : IPolygonDelegate.Stub() {
     internal var points = ArrayList(options.points.orEmpty())
@@ -60,9 +60,9 @@ abstract class AbstractPolygon(private val id: String, options: PolygonOptions) 
 
     override fun setPoints(points: List<LatLng>) {
         this.points = ArrayList(points)
-        // RE changes start
+        // Morphe start
         strokes[0].setPoints(points.closed())
-        // RE changes end
+        // Morphe end
         update()
     }
 
@@ -77,9 +77,9 @@ abstract class AbstractPolygon(private val id: String, options: PolygonOptions) 
             last.remove()
             strokes.remove(last)
         }
-        // RE changes start
+        // Morphe start
         strokes.forEachIndexed { idx, it -> if (idx > 0) it.setPoints(this.holes[idx - 1].closed()) }
-        // RE changes end
+        // Morphe end
         if (this.holes.size + 1 > strokes.size) {
             try {
                 this.holes.subList(strokes.size, this.holes.size - 1).mapIndexed { idx, it ->
@@ -92,6 +92,9 @@ abstract class AbstractPolygon(private val id: String, options: PolygonOptions) 
                 Log.w(TAG, e)
             }
         }
+        // Morphe start
+        update()
+        // Morphe end
     }
 
     override fun getHoles(): List<List<LatLng>> = holes
