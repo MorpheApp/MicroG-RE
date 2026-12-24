@@ -51,13 +51,14 @@ class AppSettingsFragment : ResourceSettingsFragment() {
         // Switch state is controlled exclusively by the launcher alias enabled state. A value
         // saved by older versions is dropped by SettingsProvider, as only the main process may
         // write the default preferences file.
-        findPreference<SwitchPreferenceCompat>(PREF_HIDE_LAUNCHER_ICON)?.apply {
+        findPreference<SwitchPreferenceCompat>(PREF_HIDE_LAUNCHER_ICON)?.also { pref ->
             isPersistent = false
             isChecked = isLauncherIconHidden()
             setOnPreferenceChangeListener { _, newValue ->
                 val shouldHide = newValue as Boolean
                 if (resources.getBoolean(R.bool.hide_launcher_icon_available)) {
                     toggleLauncherIconVisibility(hide = shouldHide)
+                    pref.isChecked = isLauncherIconHidden()
                     true
                 } else {
                     if (shouldHide) {
@@ -100,7 +101,7 @@ class AppSettingsFragment : ResourceSettingsFragment() {
     }
 
     private fun updateLauncherIconSwitchState() {
-        findPreference<SwitchPreferenceCompat>(PREF_HIDE_LAUNCHER_ICON)?.apply {
+        findPreference<SwitchPreferenceCompat>(PREF_HIDE_LAUNCHER_ICON)?.also { pref ->
             isPersistent = false
             isChecked = isLauncherIconHidden()
         }
