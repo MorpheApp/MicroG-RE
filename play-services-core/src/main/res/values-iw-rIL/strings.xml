@@ -141,7 +141,7 @@
     <string name="pref_auth_allow_find_devices_title">אפשר תגובה ל-Google Device Finder</string>
     <string name="pref_auth_allow_find_devices_summary">כשהתל, המח Rest can הגשות הוצדות Find My Device מ-Google (נדרש Cloud Messaging).</string>
     <string name="pref_auth_trust_package_override_request_title">הענק הרשאות באופן אוטומטי לבקשות מכל האפליקציות</string>
-    <string name="pref_auth_trust_package_override_request_summary">כאשר אפשרות זו מופעלת, היא מאשרת באופן אוטומטי תיבות דו-שיח המבקשות אסימוני גישה לחשבון Google מאפליקציות שאינן רשומות ב-MicroG-RE.</string>
+    <string name="pref_auth_trust_package_override_request_summary">כאשר אפשרות זו מופעלת, היא מאשרת באופן אוטומטי תיבות דו-שיח המבקשות אסימוני גישה לחשבון Google מאפליקציות שאינן רשומות ב-MicroG.</string>
     <string name="pref_checkin_enable_summary">רושם את המכשיר ל-Google, ויוצר מזהה מכשיר ייחודי. microG מרציר את הפרטים המזהים הוצמד לידתאה ברית מהרישום.</string>
     <string name="pref_device_registration_android_id">מזהה אנדרואיד</string>
     <string name="checkin_not_registered">לא רשום</string>
@@ -181,12 +181,12 @@
     <string name="pref_gcm_enable_mcs_summary">Cloud Messaging הוא ספק הודעות push שבו משתמשות יישומים many. כדי להשתמש בו, עליך להפעיל רישום מכשיר.</string>
     <string name="pref_gcm_confirm_new_apps_title">אישור אפליקציות חדשות</string>
     <string name="pref_gcm_confirm_new_apps_summary">שאלה לפני רישום אפליקציה חדשה להודעות דחיפה</string>
-    <string name="pref_about_title">אודות MicroG RE</string>
+    <string name="pref_about_title">אודות MicroG</string>
     <string name="pref_hide_launcher_icon">הסתר סמל במשגר</string>
     <string name="hide_launcher_icon_dialog_message">אם מופעל, MicroG יוסתר במפעיל האפליקציות. ניתן לפתוח את MicroG ממידע האפליקציה שנמצא ברשימת אפליקציות המערכת של המכשיר.</string>
     <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
     <string name="hide_launcher_icon_switch_title">לעבור לגרסה ללא סמל?</string>
-    <string name="hide_launcher_icon_switch_message">גרסה זו אינה יכולה להסתיר את הסמל שלה. כדי להסתיר אותו, MicroG RE יוריד את הגרסה ללא הסמל מ-GitHub ויתקין אותה על פני זו. החשבונות וההגדרות שלך יישמרו.\n\nלאחר מכן, פתח את MicroG RE מדף מידע האפליקציה בהגדרות המכשיר שלך.</string>
+    <string name="hide_launcher_icon_switch_message">גרסה זו אינה יכולה להסתיר את הסמל שלה. כדי להסתיר אותו, MicroG יוריד את הגרסה ללא הסמל מ-GitHub ויתקין אותה על פני זו. החשבונות וההגדרות שלך יישמרו.\n\nלאחר מכן, פתח את MicroG מדף מידע האפליקציה בהגדרות המכשיר שלך.</string>
     <string name="hide_launcher_icon_switch_action">הורדה והתקנה</string>
     <string name="hide_launcher_icon_updating_title">אנא המתן בזמן שהאפליקציה מתעדכנת</string>
     <string name="pref_language_title">שפה</string>
@@ -238,13 +238,13 @@
     <string name="update_open_settings">הגדרות</string>
     <string name="update_check_failed">לא ניתן היה לבדוק עדכונים. בדוק את החיבור ונסה שוב.</string>
     <string name="update_up_to_date_title">התוכנה מעודכנת</string>
-    <string name="update_up_to_date_message">MicroG RE גרסה %s היא הגרסה העדכנית ביותר.</string>
+    <string name="update_up_to_date_message">MicroG גרסה %s היא הגרסה העדכנית ביותר.</string>
     <string name="about_update_available">עדכון זמין: %s</string>
     <string name="update_notification_title">עדכון זמין</string>
     <string name="update_notification_text">גרסה חדשה v%s זמינה, הקש לעדכון</string>
     <string name="update_notification_channel">עדכונים</string>
     <string name="update_notification_permission_title">עדכונים</string>
-    <string name="update_notification_permission_message">כדי שנוכל לעדכן אותך כשגרסה חדשה זמינה, MicroG RE זקוק להרשאה לשליחת התראות. אנא אפשר התראות כדי שהודעות על עדכונים יגיעו אליך.</string>
+    <string name="update_notification_permission_message">כדי שנוכל לעדכן אותך כשגרסה חדשה זמינה, MicroG זקוק להרשאה לשליחת התראות. אנא אפשר התראות כדי שהודעות על עדכונים יגיעו אליך.</string>
     <string name="update_notification_permission_allow">אפשר</string>
     <string name="update_notification_permission_not_now">לא עכשיו</string>
     <string name="update_notification_permission_open_settings">פתח הגדרות</string>
@@ -518,12 +518,12 @@
 התראות משמשות כדי לשמור על GcmService פועל ברקע כאשר אופטימיזציית הסוללה מופעלת או בתנאים אחרים</string>
     <string name="self_check_name_oem_restriction">הגבלות תהליכי רקע</string>
     <string name="self_check_resolution_oem_restriction">המערכת שלך עשוי stacking processes. לחץ על לתאם כדי על את האתר? Don\'t Kill My כדי?App? site to...</string>
-    <string name="morphe_sign_in_with_google_microg_label">התחבר עם Google באמצעות MicroG RE</string>
+    <string name="morphe_sign_in_with_google_microg_label">התחבר עם Google באמצעות MicroG</string>
     <string name="self_check_patched_app_installed">רץ עם %1$s</string>
     <string name="self_check_action_download_morphe">הורד Morphe</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
     <string name="abi_mismatch_title">הותקן גרסת ארכיטקטורה שגויה</string>
-    <string name="abi_mismatch_message">"גרסת MicroG RE זו מכילה ספריות של 64 סיביות (arm64) בלבד, אך מכשיר זה מריץ מרחב משתמש של 32 סיביות.
+    <string name="abi_mismatch_message">"גרסת MicroG זו מכילה ספריות של 64 סיביות (arm64) בלבד, אך מכשיר זה מריץ מרחב משתמש של 32 סיביות.
 
 תכונות שדורשות את Conscrypt (התחברות לחשבון, הזרמה, BotGuard, זיוף הזרמות וידאו, SponsorBlock, Return YouTube Dislike וכו') לא יעבדו כראוי ועלולים לגרום לבעיות בניגון או להודעה \"Unable to find a default SSL provider\".
 

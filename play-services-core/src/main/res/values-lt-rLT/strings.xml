@@ -141,7 +141,7 @@ Nustatykite ekrano užraktą naudodami slaptažodį, PIN kodą arba šabloną."<
     <string name="pref_auth_allow_find_devices_title">Leisti reaguoti į Google įrenginio paiešką</string>
     <string name="pref_auth_allow_find_devices_summary">Kai įjungta, įrenginys gali reaguoti į „Find My Device“ pranešimus iš Google (reikia Cloud Messaging).</string>
     <string name="pref_auth_trust_package_override_request_title">Automatiškai sutikti su visų programėlių autorizacijos užklausomis</string>
-    <string name="pref_auth_trust_package_override_request_summary">Įjungus šią funkciją, automatiškai priimami dialogai, kuriuose programėlės, nesregistruotos „MicroG-RE“, prašo „Google“ paskyros prieigimo raktų.</string>
+    <string name="pref_auth_trust_package_override_request_summary">Įjungus šią funkciją, automatiškai priimami dialogai, kuriuose programėlės, nesregistruotos „MicroG“, prašo „Google“ paskyros prieigimo raktų.</string>
     <string name="pref_checkin_enable_summary">Registruoja jūsų įrenginį Google paslaugose ir sukuria unikalų įrenginio identifikatorių. microG pašalina iš registracijos duomenų identifikuojančias dalis, išskyrus jūsų Google paskyros pavadinimą.</string>
     <string name="pref_device_registration_android_id">„Android“ ID</string>
     <string name="checkin_not_registered">Neužregistruota</string>
@@ -181,12 +181,12 @@ Nustatykite ekrano užraktą naudodami slaptažodį, PIN kodą arba šabloną."<
     <string name="pref_gcm_enable_mcs_summary">Cloud Messaging yra stumiamųjų pranešimų teikėjas, kurį naudoja daug trečiųjų šalių programų. Norėdami naudotis šia paslauga, turite įjungti įrenginio registraciją.</string>
     <string name="pref_gcm_confirm_new_apps_title">Patvirtinti naujas programėles</string>
     <string name="pref_gcm_confirm_new_apps_summary">Klausti prieš registruojant naują programėlę stumimo pranešimų gavimui</string>
-    <string name="pref_about_title">Apie MicroG RE</string>
+    <string name="pref_about_title">Apie MicroG</string>
     <string name="pref_hide_launcher_icon">Slėpti piktogramą programų sąraše</string>
     <string name="hide_launcher_icon_dialog_message">Jei įjungta, MicroG bus paslėptas programų sąraše. MicroG galima atidaryti iš programos informacijos, esančios įrenginio sistemos programų sąraše.</string>
     <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
     <string name="hide_launcher_icon_switch_title">Pereйти prie versijos be piktogramos?</string>
-    <string name="hide_launcher_icon_switch_message">Ši versija negali paslėpti savo piktogramos. Norėdami ją paslėpti, \"MicroG RE\" atsisiųs versiją be piktogramos iš \"GitHub\" ir įdiegs ją vietoje šios. Jūsų paskyros ir nustatymai bus išsaugoti.\n\nPo to atidarykite \"MicroG RE\" iš programėlės informacijos puslapio savo įrenginio nustatymuose.</string>
+    <string name="hide_launcher_icon_switch_message">Ši versija negali paslėpti savo piktogramos. Norėdami ją paslėpti, \"MicroG\" atsisiųs versiją be piktogramos iš \"GitHub\" ir įdiegs ją vietoje šios. Jūsų paskyros ir nustatymai bus išsaugoti.\n\nPo to atidarykite \"MicroG\" iš programėlės informacijos puslapio savo įrenginio nustatymuose.</string>
     <string name="hide_launcher_icon_switch_action">Atsisiųsti ir įdiegti</string>
     <string name="hide_launcher_icon_updating_title">Palaukite, kol programa atnaujinama</string>
     <string name="pref_language_title">Kalba</string>
@@ -238,13 +238,13 @@ Nustatykite ekrano užraktą naudodami slaptažodį, PIN kodą arba šabloną."<
     <string name="update_open_settings">Nustatymai</string>
     <string name="update_check_failed">Nepavyko patikrinti naujinimų. Patikrinkite ryšį ir bandykite dar kartą.</string>
     <string name="update_up_to_date_title">Turite naujausią versiją</string>
-    <string name="update_up_to_date_message">MicroG RE v%s yra naujausia versija.</string>
+    <string name="update_up_to_date_message">MicroG v%s yra naujausia versija.</string>
     <string name="about_update_available">Yra atnaujinimas: %s</string>
     <string name="update_notification_title">Galimas naujinimas</string>
     <string name="update_notification_text">Galima nauja v%s versija – bakstelėkite, kad atnaujintumėte</string>
     <string name="update_notification_channel">Atnaujinimai</string>
     <string name="update_notification_permission_title">Pranešimai</string>
-    <string name="update_notification_permission_message">Kad galėtume pranešti, kai pasirodytų naujas atnaujinimas, „MicroG RE“ reikia leidimo siųsti pranešimus. Prašome leisti pranešimus, kad gautumėte pranešimus apie atnaujinimus.</string>
+    <string name="update_notification_permission_message">Kad galėtume pranešti, kai pasirodytų naujas atnaujinimas, „MicroG“ reikia leidimo siųsti pranešimus. Prašome leisti pranešimus, kad gautumėte pranešimus apie atnaujinimus.</string>
     <string name="update_notification_permission_allow">Leisti</string>
     <string name="update_notification_permission_not_now">Ne dabar</string>
     <string name="update_notification_permission_open_settings">Atidaryti nustatymus</string>
@@ -512,12 +512,12 @@ Kai kurios programėlės po šio veiksmo gali nebegalėti registruotis. Prieš s
     <string name="self_check_resolution_notifications">Bakstelėkite čia, kad atidarytumėte pranešimų nustatymus. Pranešimai naudojami, kad „GcmService“ veiktų fonine režimu, kai įjungta baterijos optimizavimas arba kitomis sąlygomis</string>
     <string name="self_check_name_oem_restriction">Foninių procesų apribojimai</string>
     <string name="self_check_resolution_oem_restriction">Jūsų sistema gali apriboti foninius procesus. Bakstelėkite čia, kad atidarytumėte svetainę „Don\'t Kill My App!“ ir sužinotumėte, kaip išjungti šiuos apribojimus</string>
-    <string name="morphe_sign_in_with_google_microg_label">Prisijunkite su „Google“ per „MicroG RE“</string>
+    <string name="morphe_sign_in_with_google_microg_label">Prisijunkite su „Google“ per „MicroG“</string>
     <string name="self_check_patched_app_installed">Veikia su %1$s</string>
     <string name="self_check_action_download_morphe">Atsisiųsti „Morphe“</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
     <string name="abi_mismatch_title">Įdiegtas netinkamas architektūros variantas</string>
-    <string name="abi_mismatch_message">"Šiame „MicroG RE“ versijoje yra tik 64 bitų (arm64) bibliotekos, tačiau ši įrenginio vartotojo erdvė yra 32 bitų.
+    <string name="abi_mismatch_message">"Šiame „MicroG“ versijoje yra tik 64 bitų (arm64) bibliotekos, tačiau ši įrenginio vartotojo erdvė yra 32 bitų.
 
 Funkcijos, kurioms reikia „Conscrypt“ (prisijungimas prie paskyros, srautinio perdavimo, „BotGuard“, vaizdo srautų imitavimo, „SponsorBlock“, „Return YouTube Dislike“ ir kt.), neveiks tinkamai ir gali sukelti problemų atkuriant vaizdą arba klaidą „Unable to find a default SSL provider“.
 

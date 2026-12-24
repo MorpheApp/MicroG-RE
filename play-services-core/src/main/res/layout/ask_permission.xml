@@ -74,7 +74,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:importantForAccessibility="no"
-                tools:src="@mipmap/ic_launcher" />
+                tools:src="@drawable/ic_launcher" />
         </FrameLayout>
     </LinearLayout>
 

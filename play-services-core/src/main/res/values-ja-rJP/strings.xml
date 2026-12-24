@@ -141,7 +141,7 @@
     <string name="pref_auth_allow_find_devices_title">Find Hub への応答を許可</string>
     <string name="pref_auth_allow_find_devices_summary">この機能を有効にすると、デバイスは Google からの「Find My Device」通知に応答できるようになります（クラウド メッセージングが必要です）。</string>
     <string name="pref_auth_trust_package_override_request_title">すべてのアプリからの認証リクエストを自動的に許可する</string>
-    <string name="pref_auth_trust_package_override_request_summary">有効にすると、MicroG-REに登録されていないアプリからのGoogleアカウントアクセストークンをリクエストするダイアログを自動的に承認します。</string>
+    <string name="pref_auth_trust_package_override_request_summary">有効にすると、MicroGに登録されていないアプリからのGoogleアカウントアクセストークンをリクエストするダイアログを自動的に承認します。</string>
     <string name="pref_checkin_enable_summary">お使いのデバイスを Google サービスに登録し、固有のデバイス識別子を作成します。microG は、登録データから Google アカウント名以外の識別情報を削除します。</string>
     <string name="pref_device_registration_android_id">Android ID</string>
     <string name="checkin_not_registered">登録されていません</string>
@@ -181,12 +181,12 @@
     <string name="pref_gcm_enable_mcs_summary">クラウド メッセージングは​​、多くのサードパーティ製アプリで使用されているプッシュ通知プロバイダーです。利用するには、デバイス登録を有効にする必要があります。</string>
     <string name="pref_gcm_confirm_new_apps_title">新しいアプリの確認</string>
     <string name="pref_gcm_confirm_new_apps_summary">新しいアプリをプッシュ通知登録する前に確認します</string>
-    <string name="pref_about_title">MicroG RE について</string>
+    <string name="pref_about_title">MicroG について</string>
     <string name="pref_hide_launcher_icon">ランチャーにアイコンを表示しない</string>
     <string name="hide_launcher_icon_dialog_message">この機能を有効にすると、MicroG はアプリ ランチャーから非表示になります。MicroG は、デバイスのシステムアプリ一覧にあるアプリ情報から開くことができます。</string>
     <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
     <string name="hide_launcher_icon_switch_title">アイコンなしビルドに切り替えますか？</string>
-    <string name="hide_launcher_icon_switch_message">このビルドではアイコンを非表示にできません。非表示にするには、MicroG REがGitHubからアイコンなしビルドをダウンロードし、このビルドに上書きインストールします。アカウントと設定は保持されます。\n\n完了後、デバイスの設定にあるアプリ情報ページからMicroG REを開いてください。</string>
+    <string name="hide_launcher_icon_switch_message">このビルドではアイコンを非表示にできません。非表示にするには、MicroGがGitHubからアイコンなしビルドをダウンロードし、このビルドに上書きインストールします。アカウントと設定は保持されます。\n\n完了後、デバイスの設定にあるアプリ情報ページからMicroGを開いてください。</string>
     <string name="hide_launcher_icon_switch_action">ダウンロードしてインストール</string>
     <string name="hide_launcher_icon_updating_title">アプリの更新が完了するまでしばらくお待ちください。</string>
     <string name="pref_language_title">言語</string>
@@ -238,7 +238,7 @@
     <string name="update_open_settings">設定</string>
     <string name="update_check_failed">アップデートを確認できませんでした。接続を確認して、もう一度お試しください。</string>
     <string name="update_up_to_date_title">最新版です</string>
-    <string name="update_up_to_date_message">MicroG RE v%s は最新バージョンです。</string>
+    <string name="update_up_to_date_message">MicroG v%s は最新バージョンです。</string>
     <string name="about_update_available">利用可能な更新があります: %s</string>
     <string name="update_notification_title">更新が利用可能です</string>
     <string name="update_notification_text">新しいバージョン v%s が利用可能です。タップして更新してください</string>
@@ -511,12 +511,12 @@
     <string name="self_check_resolution_notifications">ここをタップして通知設定を開いてください。通知は、バッテリーの最適化が有効になっている場合やその他の条件下で GcmService をバックグラウンドで実行し続けるために使用されます</string>
     <string name="self_check_name_oem_restriction">バックグラウンド処理の制限</string>
     <string name="self_check_resolution_oem_restriction">お使いのシステムによっては、バックグラウンド プロセスが制限されている場合があります。ここをタップして「Don\'t Kill My App!」サイトを開き、これらの制限を無効にする方法をご確認ください</string>
-    <string name="morphe_sign_in_with_google_microg_label">MicroG RE 経由で Google アカウントでログイン</string>
+    <string name="morphe_sign_in_with_google_microg_label">MicroG 経由で Google アカウントでログイン</string>
     <string name="self_check_patched_app_installed">%1$s が適用されたアプリのインストール</string>
     <string name="self_check_action_download_morphe">Morphe をダウンロード</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
     <string name="abi_mismatch_title">誤ったアーキテクチャ バリアントがインストールされています</string>
-    <string name="abi_mismatch_message">"この MicroG RE ビルドには 64 ビット (arm64) ライブラリのみが含まれていますが、このデバイスは 32 ビットのユーザー空間で動作しています。
+    <string name="abi_mismatch_message">"この MicroG ビルドには 64 ビット (arm64) ライブラリのみが含まれていますが、このデバイスは 32 ビットのユーザー空間で動作しています。
 
 Conscrypt を必要とする機能（アカウント ログイン、ストリーミング、BotGuard、動画ストリームの偽装、SponsorBlock、Return YouTube Dislike など）は正しく動作せず、再生の問題や \"Unable to find a default SSL provider\" というエラーが発生する可能性があります。
 

@@ -141,7 +141,7 @@ Hesabın qurulması tamamlandıqdan sonra Google cihaz qeydiyyatını qapada bil
     <string name="pref_auth_allow_find_devices_title">Google Cihaz Axtarışına cavab verməyə icazə ver</string>
     <string name="pref_auth_allow_find_devices_summary">Aktiv edildikdə, cihaz Google-dan gələn Cihazımı Axtar bildirişlərinə cavab verə bilər (Bulud Mesajlaşması tələb olunur).</string>
     <string name="pref_auth_trust_package_override_request_title">Bütün tətbiqlərdən gələn avtorizasiya sorğularını avtomatik təsdiqlə</string>
-    <string name="pref_auth_trust_package_override_request_summary">Aktiv edildikdə, MicroG-RE-də qeydiyyatdan keçməmiş tətbiqlərin Google hesabı giriş tokenləri üçün göndərdiyi dialoq pəncərələrini avtomatik qəbul edir.</string>
+    <string name="pref_auth_trust_package_override_request_summary">Aktiv edildikdə, MicroG-də qeydiyyatdan keçməmiş tətbiqlərin Google hesabı giriş tokenləri üçün göndərdiyi dialoq pəncərələrini avtomatik qəbul edir.</string>
     <string name="pref_checkin_enable_summary">Cihazınızı Google xidmətlərinə qeyd edir və unikal cihaz kimliyi yaradır. microG qeydiyyat məlumatlarından, Google hesabınızın adından başqa bitləri müəyyən edənləri silir.</string>
     <string name="pref_device_registration_android_id">Android ID</string>
     <string name="checkin_not_registered">Qeydə alınmayıb</string>
@@ -181,12 +181,12 @@ Hesabın qurulması tamamlandıqdan sonra Google cihaz qeydiyyatını qapada bil
     <string name="pref_gcm_enable_mcs_summary">Bulud Mesajlaşması çoxlu üçüncü tərəf tətbiqləri tərəfindən istifadə olunan təkan bildirişi təminatçısıdır. İstifadə etmək üçün cihaz qeydiyyatını aktiv etməlisiniz.</string>
     <string name="pref_gcm_confirm_new_apps_title">Yeni tətbiqləri təsdiqlə</string>
     <string name="pref_gcm_confirm_new_apps_summary">Təkan bildirişləri almaq üçün yeni tətbiqi qeydə almazdan əvvəl soruş</string>
-    <string name="pref_about_title">MicroG RE Haqqında</string>
+    <string name="pref_about_title">MicroG Haqqında</string>
     <string name="pref_hide_launcher_icon">Başlanğıcda simvolu gizlət</string>
     <string name="hide_launcher_icon_dialog_message">Aktiv edildikdə, MicroG tətbiq menyunuzda gizlədiləcək. MicroG cihaz sisteminizin tətbiq siyahısındakı tətbiq məlumatlarından açıla bilər.</string>
     <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
     <string name="hide_launcher_icon_switch_title">Simvolsuz quruluşa keçilsin?</string>
-    <string name="hide_launcher_icon_switch_message">Bu quruluş simvolunu gizlədə bilmir. Onu gizlətmək üçün MicroG RE GitHub-dan simvolsuz quruluşu yükləyəcək və bunun üzərinə quraşdıracaq. Hesablarınız və tənzimləmələriniz saxlanılır.\n\nSonra cihazınızın tənzimləmələrindəki Tətbiq məlumatı səhifəsindən MicroG RE-ni açın.</string>
+    <string name="hide_launcher_icon_switch_message">Bu quruluş simvolunu gizlədə bilmir. Onu gizlətmək üçün MicroG GitHub-dan simvolsuz quruluşu yükləyəcək və bunun üzərinə quraşdıracaq. Hesablarınız və tənzimləmələriniz saxlanılır.\n\nSonra cihazınızın tənzimləmələrindəki Tətbiq məlumatı səhifəsindən MicroG-ni açın.</string>
     <string name="hide_launcher_icon_switch_action">Yüklə və quraşdır</string>
     <string name="hide_launcher_icon_updating_title">Xahiş olunur, tətbiq yenilənərkən gözlə</string>
     <string name="pref_language_title">Dil</string>
@@ -238,13 +238,13 @@ Hesabın qurulması tamamlandıqdan sonra Google cihaz qeydiyyatını qapada bil
     <string name="update_open_settings">Tənzimləmələr</string>
     <string name="update_check_failed">Yeniləmələri yoxlamaq olmadı. Bağlantınızı yoxlayın və təkrar cəhd edin.</string>
     <string name="update_up_to_date_title">Versiyanız güncəldir</string>
-    <string name="update_up_to_date_message">MicroG RE v%s ən son versiyadır.</string>
+    <string name="update_up_to_date_message">MicroG v%s ən son versiyadır.</string>
     <string name="about_update_available">Yeniləmə var: %s</string>
     <string name="update_notification_title">Yenilənmə var</string>
     <string name="update_notification_text">Yeni v%s mövcuddur, yeniləmək üçün toxun</string>
     <string name="update_notification_channel">Yenilənmələr</string>
     <string name="update_notification_permission_title">Bildirişlər</string>
-    <string name="update_notification_permission_message">Yenilənmə mövcud olduqda sizə xəbər vermək üçün MicroG RE-nin bildiriş göndərmək üçün icazəyə ehtiyacı var. Xahiş olunur, yenilənmə xəbərdarlıqlarını sizə çatdırması üçün bildirişlərə icazə verin.</string>
+    <string name="update_notification_permission_message">Yenilənmə mövcud olduqda sizə xəbər vermək üçün MicroG-nin bildiriş göndərmək üçün icazəyə ehtiyacı var. Xahiş olunur, yenilənmə xəbərdarlıqlarını sizə çatdırması üçün bildirişlərə icazə verin.</string>
     <string name="update_notification_permission_allow">İcazə verin</string>
     <string name="update_notification_permission_not_now">İndi deyil</string>
     <string name="update_notification_permission_open_settings">Tənzimləmələri aç</string>
@@ -510,12 +510,12 @@ Bəzi tətbiqlər bu proses sonrası təkrar qeydə alınmaya bilər. Tətbiqlə
     <string name="self_check_resolution_notifications">Bildiriş tənzimləmələrini açmaq üçün bura toxun. Bildirişlər, batareya optimallaşması işləkdirsə yaxud digər şərtlər altında GcmService-in fonda işləməsini saxlamaq üçün istifadə olunur.</string>
     <string name="self_check_name_oem_restriction">Fon prosesi məhdudiyyətləri</string>
     <string name="self_check_resolution_oem_restriction">Sisteminiz fon proseslərini məhdudlaşdıra bilər. \"Tətbiqimi Öldürməyin!\" saytını açmaq və bu məhdudiyyətləri necə bağlayacağınızı öyrənmək üçün bura toxunun</string>
-    <string name="morphe_sign_in_with_google_microg_label">MicroG RE vasitəsilə Google ilə daxil olun</string>
+    <string name="morphe_sign_in_with_google_microg_label">MicroG vasitəsilə Google ilə daxil olun</string>
     <string name="self_check_patched_app_installed">%1$s ilə işləyir</string>
     <string name="self_check_action_download_morphe">Morphe-ni Yüklə</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
     <string name="abi_mismatch_title">Səhv quruluş variantı quraşdırılıb</string>
-    <string name="abi_mismatch_message">"Bu MicroG RE quruluşu yalnız 64-bit (arm64) kitabxanalarını ehtiva edir, lakin bu cihaz 32-bit istifadəçi mühitində işləyir.
+    <string name="abi_mismatch_message">"Bu MicroG quruluşu yalnız 64-bit (arm64) kitabxanalarını ehtiva edir, lakin bu cihaz 32-bit istifadəçi mühitində işləyir.
 
 ​Conscrypt tələb edən xüsusiyyətlər (hesaba giriş, yayımlama, BotGuard, Video yayımlarını saxtalaşdır, SponsorBlock, Return YouTube Dislike və s.) düzgün işləməyəcək və oynatma problemlərinə və ya \"Standart SSL provayderi tapılmadı\" xətasına səbəb ola bilər.
 

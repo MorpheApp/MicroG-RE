@@ -141,7 +141,7 @@ Stel asseblief 'n wagkord, PIN of patroonslot op."</string>
     <string name="pref_auth_allow_find_devices_title">Laat om te antwoord aan Google Device Finder toe</string>
     <string name="pref_auth_allow_find_devices_summary">Wanneer geaktiveer, kan die toestel reagens op Google se Find My Device-kennisgewings (Cloud Messaging nodge is).</string>
     <string name="pref_auth_trust_package_override_request_title">Gee outomaties magtigingversoeke van alle toepassings toe</string>
-    <string name="pref_auth_trust_package_override_request_summary">Wanneer dit geaktiveer is, aanvaar dit outomaties dialoë wat Google-rekening toegangstokens van toepassings versoek wat nie by MicroG-RE geregistreer is nie.</string>
+    <string name="pref_auth_trust_package_override_request_summary">Wanneer dit geaktiveer is, aanvaar dit outomaties dialoë wat Google-rekening toegangstokens van toepassings versoek wat nie by MicroG geregistreer is nie.</string>
     <string name="pref_checkin_enable_summary">Registreer jou toestel by Google-dienste een skep \'n unieke toestel-identif. microG verwyder \'identifier bits\' wat nie jouGoogle-rekening naam bevat nie, wat regist van data.</string>
     <string name="pref_device_registration_android_id">Android ID</string>
     <string name="checkin_not_registered">Nie geregistreer nie</string>
@@ -181,12 +181,12 @@ Stel asseblief 'n wagkord, PIN of patroonslot op."</string>
     <string name="pref_gcm_enable_mcs_summary">Cloud Messaging is a push-literaar per by deur totale dees party toepassings. Om dit te gebruik, moet jy toestetime. aktif</string>
     <string name="pref_gcm_confirm_new_apps_title">Bevestig nuwe toepassings</string>
     <string name="pref_gcm_confirm_new_apps_summary">Vra voor die registrasie van \'n nuwe app om stootkennisgewings te ontvang</string>
-    <string name="pref_about_title">Oor MicroG RE</string>
+    <string name="pref_about_title">Oor MicroG</string>
     <string name="pref_hide_launcher_icon">Verberg ikoon in launcher</string>
     <string name="hide_launcher_icon_dialog_message">Indien geaktiveer, sal MicroG in jou toepassingslaaier versteek word. MicroG kan geopen word vanaf die toep-inligting in jou toestel se stelseltoep-lys.</string>
     <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
     <string name="hide_launcher_icon_switch_title">Skakel oor na die bou sonder-ikoon?</string>
-    <string name="hide_launcher_icon_switch_message">Hierdie bou kan nie sy ikoon wegsteek nie. Om dit weg te steek, sal MicroG RE die bou sonder-ikoon vanaf GitHub aflaai en dit oor hierdie een installeer. Jou rekenings en instellings word behou.\n\nMaak daarna MicroG RE oop vanaf sy Toepassing-info-blad in jou toestelinstellings.</string>
+    <string name="hide_launcher_icon_switch_message">Hierdie bou kan nie sy ikoon wegsteek nie. Om dit weg te steek, sal MicroG die bou sonder-ikoon vanaf GitHub aflaai en dit oor hierdie een installeer. Jou rekenings en instellings word behou.\n\nMaak daarna MicroG oop vanaf sy Toepassing-info-blad in jou toestelinstellings.</string>
     <string name="hide_launcher_icon_switch_action">Laai af en installeer</string>
     <string name="hide_launcher_icon_updating_title">Wag asseblief terwyl die toep opgedateer word.</string>
     <string name="pref_language_title">Taal</string>
@@ -238,13 +238,13 @@ Stel asseblief 'n wagkord, PIN of patroonslot op."</string>
     <string name="update_open_settings">Instellings</string>
     <string name="update_check_failed">Kon nie vir opdaterings kyk nie. Kontroleer jou verbinding en probeer weer.</string>
     <string name="update_up_to_date_title">Jy is op datum</string>
-    <string name="update_up_to_date_message">MicroG RE v%s is die nuutste weergawe.</string>
+    <string name="update_up_to_date_message">MicroG v%s is die nuutste weergawe.</string>
     <string name="about_update_available">Opdatering beskikbaar: %s</string>
     <string name="update_notification_title">Opdatering beskikbaar</string>
     <string name="update_notification_text">Nuut v%s is beskikbaar, tik om op te dateer</string>
     <string name="update_notification_channel">Opdaterings</string>
     <string name="update_notification_permission_title">Kennisgewings</string>
-    <string name="update_notification_permission_message">Om jou te laat weet wanneer \'n nuwe opdatering beskikbaar is, benodig MicroG RE toestemming om kennisgewings te stuur. Laat asseblief kennisgewings toe sodat opdateringswaarskuwings jou kan bereik.</string>
+    <string name="update_notification_permission_message">Om jou te laat weet wanneer \'n nuwe opdatering beskikbaar is, benodig MicroG toestemming om kennisgewings te stuur. Laat asseblief kennisgewings toe sodat opdateringswaarskuwings jou kan bereik.</string>
     <string name="update_notification_permission_allow">Laat toe</string>
     <string name="update_notification_permission_not_now">Nie nou nie</string>
     <string name="update_notification_permission_open_settings">Maak instellings oop</string>
@@ -515,12 +515,12 @@ Sommige programme kan nie na hierdie aksie weer registreer nie. Jy moet moontlik
     <string name="self_check_resolution_notifications">Tik hier om instellings vir kennisgewings te open. Kennisgewings word gebruik om GcmService in die agtergrond te hou wanneer batteryoptimalisering geaktiveer is of onder ander toestande</string>
     <string name="self_check_name_oem_restriction">Beperkings op agtergrondproses</string>
     <string name="self_check_resolution_oem_restriction">ID: %1$s</string>
-    <string name="morphe_sign_in_with_google_microg_label">Teken in met Google via MicroG RE</string>
+    <string name="morphe_sign_in_with_google_microg_label">Teken in met Google via MicroG</string>
     <string name="self_check_patched_app_installed">Loop met %1$s</string>
     <string name="self_check_action_download_morphe">Laai Morphe af</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
     <string name="abi_mismatch_title">Verkeerde argitektuurvariant geïnstalleer</string>
-    <string name="abi_mismatch_message">"Hierdie MicroG RE-bou bevat slegs 64-bis (arm64) biblioteke, maar hierdie toestel hardloop 'n 32-bis gebruikersruimte.
+    <string name="abi_mismatch_message">"Hierdie MicroG-bou bevat slegs 64-bis (arm64) biblioteke, maar hierdie toestel hardloop 'n 32-bis gebruikersruimte.
 
 Kenmerke wat Conscrypt benodig (rekeningintekening, streaming, BotGuard, spoof video-strome, SponsorBlock, Return YouTube Dislike, ens.) sal nie korrek werk nie en kan terugspeelprobleme of \"Unable to find a default SSL provider\" veroorsaak.
 

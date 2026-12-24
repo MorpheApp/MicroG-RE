@@ -50,6 +50,8 @@ public abstract class AbstractSettingsActivity extends AppCompatActivity {
         NestedScrollView nestedScrollView = findViewById(R.id.nested_scroll_view);
         WindowInsetsHelper.applySettingsInsets(findViewById(R.id.root_layout), nestedScrollView, fab);
         WindowInsetsHelper.shrinkFabOnScroll(nestedScrollView, fab);
+        FrostedDrawable.applyAppBar(findViewById(R.id.app_bar), nestedScrollView);
+        FrostedDrawable.applyFab(fab, nestedScrollView);
     }
 
     public void setCustomBarLayout(int layout) {

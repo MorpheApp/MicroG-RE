@@ -108,6 +108,9 @@
     <attr name="colorSettingsPage" format="color" />
     <attr name="colorSettingsCard" format="color" />
 
+    <!-- Container of the dialogs made by buildAlertDialog(). The Material one if not set. -->
+    <attr name="dialogPanelBackground" format="reference" />
+
     <!-- Switch Bar -->
 
     <declare-styleable name="PreferenceTheme">

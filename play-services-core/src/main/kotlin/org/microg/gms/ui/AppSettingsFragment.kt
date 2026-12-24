@@ -18,6 +18,7 @@
 package org.microg.gms.ui
 
 import android.annotation.SuppressLint
+import android.os.Build
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -34,7 +35,6 @@ import androidx.recyclerview.widget.RecyclerView
 import com.google.android.gms.R
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.google.android.material.bottomsheet.BottomSheetDialog
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import org.microg.gms.ui.updater.AppUpdater
 import org.microg.tools.ui.ResourceSettingsFragment
 import java.util.Locale
@@ -44,6 +44,8 @@ import java.util.Locale
  * the start page; the preference keys and behavior are unchanged.
  */
 class AppSettingsFragment : ResourceSettingsFragment() {
+
+    private var pendingRecreate: Runnable? = null
 
     override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
         super.onCreatePreferences(savedInstanceState, rootKey)
@@ -67,17 +69,18 @@ class AppSettingsFragment : ResourceSettingsFragment() {
                 }
             }
         }
-        // Saved through the settings provider, not by the preference (see PureBlack); the screen
-        // is recreated so the new background shows.
-        findPreference<SwitchPreferenceCompat>(PureBlack.PREF_KEY)?.apply {
-            isPersistent = false
-            isChecked = PureBlack.isEnabled(requireContext())
-            setOnPreferenceChangeListener { _, newValue ->
-                PureBlack.setEnabled(requireContext(), newValue as Boolean)
-                view?.post { activity?.recreate() }
+        // Saved through the settings provider, not by the preference (see ThemeOption); the screen
+        // is recreated so the new-look shows.
+        ThemeOption.entries.forEach { option ->
+            findPreference<SwitchPreferenceCompat>(option.key)?.setOnPreferenceChangeListener { _, newValue ->
+                option.setEnabled(requireContext(), newValue as Boolean)
+                recreateAfterSwitchAnimation()
                 true
             }
         }
+        updateThemeSwitches()
+        // The platform cannot blur before Android 12
+        findPreference<Preference>(ThemeOption.BLUR_EFFECT.key)?.isVisible = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
         findPreference<Preference>(PREF_UPDATE)?.setOnPreferenceClickListener {
             AppUpdater.checkManually(requireActivity())
             true
@@ -89,7 +92,22 @@ class AppSettingsFragment : ResourceSettingsFragment() {
         super.onResume()
         updateLauncherIconSwitchState()
         updateLanguagePreferenceSummary()
-        findPreference<SwitchPreferenceCompat>(PureBlack.PREF_KEY)?.isChecked = PureBlack.isEnabled(requireContext())
+        updateThemeSwitches()
+    }
+
+    // Bound to the activity, not this fragment: leaving the screen before the delay is over must
+    // still restyle the screens behind it.
+    private fun recreateAfterSwitchAnimation() {
+        val activity = requireActivity()
+        val decorView = activity.window.decorView
+        pendingRecreate?.let(decorView::removeCallbacks)
+        pendingRecreate = Runnable { if (!activity.isFinishing && !activity.isDestroyed) activity.recreate() }
+            .also { decorView.postDelayed(it, SWITCH_ANIMATION_MS) }
+    }
+
+    private fun updateThemeSwitches() {
+        val enabled = ThemeOption.getEnabled(requireContext())
+        ThemeOption.entries.forEach { findPreference<SwitchPreferenceCompat>(it.key)?.isChecked = it in enabled }
     }
 
     // Launcher icon
@@ -112,7 +130,7 @@ class AppSettingsFragment : ResourceSettingsFragment() {
     }
 
     private fun showHideLauncherIconConfirmationDialog() {
-        MaterialAlertDialogBuilder(requireContext())
+        requireContext().buildAlertDialog()
             .setTitle(R.string.hide_launcher_icon_switch_title)
             .setMessage(R.string.hide_launcher_icon_switch_message)
             .setPositiveButton(R.string.hide_launcher_icon_switch_action) { _, _ ->
@@ -164,7 +182,7 @@ class AppSettingsFragment : ResourceSettingsFragment() {
         val names = preference.entries?.map { it.toString() } ?: return
         val selected = indexOfLanguage(values, preference.value)
         val uiLocale = resources.configuration.let {
-            if (android.os.Build.VERSION.SDK_INT >= 24) it.locales[0] else @Suppress("DEPRECATION") it.locale
+            if (Build.VERSION.SDK_INT >= 24) it.locales[0] else @Suppress("DEPRECATION") it.locale
         }
         // Second line: the language as named in the current app language, e.g. "Deutsch" over
         // "German". For system default, the language that default currently resolves to.
@@ -274,6 +292,9 @@ class AppSettingsFragment : ResourceSettingsFragment() {
         const val PREF_HIDE_LAUNCHER_ICON = "pref_hide_launcher_icon"
         const val PREF_UPDATE = "pref_update"
         const val PREF_LANGUAGE = "pref_language"
+
+        // The thumb of a SwitchCompat slides for 250 ms
+        private const val SWITCH_ANIMATION_MS = 300L
     }
 
     init {

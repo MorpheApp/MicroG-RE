@@ -141,7 +141,7 @@ Mangyaring mag-set up ng password, PIN, o pattern lock screen."</string>
     <string name="pref_auth_allow_find_devices_title">Payagan ang pagtugon sa Google Device Finder</string>
     <string name="pref_auth_allow_find_devices_summary">Kapag pinagana, ang device ay maaaring tumugon sa mga notification ng Find My Device mula sa Google (kinakailangan ang Cloud Messaging).</string>
     <string name="pref_auth_trust_package_override_request_title">Awtomatikong ibigay ang mga kahilingan sa awtorisasyon mula sa lahat ng app</string>
-    <string name="pref_auth_trust_package_override_request_summary">Kapag ginawa itong enable, awtomatiko nitong tinatanggap ang mga dialog na humihiling ng mga Google account access token mula sa mga app na hindi nakarehistro sa MicroG-RE.</string>
+    <string name="pref_auth_trust_package_override_request_summary">Kapag ginawa itong enable, awtomatiko nitong tinatanggap ang mga dialog na humihiling ng mga Google account access token mula sa mga app na hindi nakarehistro sa MicroG.</string>
     <string name="pref_checkin_enable_summary">Nirerehistro ang iyong device sa mga serbisyo ng Google at gumagawa ng natatanging identifier ng device. Inaalis ng microG ang pira-pirasong pagkakakilanlan maliban sa pangalan ng iyong Google account mula sa data ng pagpaparehistro.</string>
     <string name="pref_device_registration_android_id">Android ID</string>
     <string name="checkin_not_registered">Hindi nakarehistro</string>
@@ -181,12 +181,12 @@ Mangyaring mag-set up ng password, PIN, o pattern lock screen."</string>
     <string name="pref_gcm_enable_mcs_summary">Ang Cloud Messaging ay isang provider ng push notification na ginagamit ng maraming third-party na application. Upang magamit ito, dapat mong paganahin ang pagrerehistro ng device.</string>
     <string name="pref_gcm_confirm_new_apps_title">Kumpirmahin ang mga bagong aplikasyon</string>
     <string name="pref_gcm_confirm_new_apps_summary">Tanungin bago magrehistro ng bagong aplikasyon upang makatanggap ng mga abiso</string>
-    <string name="pref_about_title">Tungkol sa MicroG RE</string>
+    <string name="pref_about_title">Tungkol sa MicroG</string>
     <string name="pref_hide_launcher_icon">Itago ang icon sa launcher</string>
     <string name="hide_launcher_icon_dialog_message">Kung pinagana, itatago ang MicroG sa iyong app launcher. Maaaring buksan ang MicroG mula sa app info na matatagpuan sa listahan ng system app ng iyong device.</string>
     <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
     <string name="hide_launcher_icon_switch_title">Lilipat sa no-icon build?</string>
-    <string name="hide_launcher_icon_switch_message">Hindi maitatago ng build na ito ang icon nito. Upang itago ito, mag-da-download ang MicroG RE ng no-icon build mula sa GitHub at i-i-install ito sa ibabaw nito. Mananatili ang iyong mga account at setting.\n\nPagkatapos, buksan ang MicroG RE mula sa App info page nito sa mga setting ng iyong device.</string>
+    <string name="hide_launcher_icon_switch_message">Hindi maitatago ng build na ito ang icon nito. Upang itago ito, mag-da-download ang MicroG ng no-icon build mula sa GitHub at i-i-install ito sa ibabaw nito. Mananatili ang iyong mga account at setting.\n\nPagkatapos, buksan ang MicroG mula sa App info page nito sa mga setting ng iyong device.</string>
     <string name="hide_launcher_icon_switch_action">I-download at i-install</string>
     <string name="hide_launcher_icon_updating_title">Mangyaring maghintay habang ina-update ang app</string>
     <string name="pref_language_title">Wika</string>
@@ -238,13 +238,13 @@ Mangyaring mag-set up ng password, PIN, o pattern lock screen."</string>
     <string name="update_open_settings">Mga pagpipilian</string>
     <string name="update_check_failed">Hindi ma-check ang mga update. Suriin ang iyong koneksyon at subukang muli.</string>
     <string name="update_up_to_date_title">Ikaw ay napapanahon</string>
-    <string name="update_up_to_date_message">Ang MicroG RE v%s ang pinakabagong bersyon.</string>
+    <string name="update_up_to_date_message">Ang MicroG v%s ang pinakabagong bersyon.</string>
     <string name="about_update_available">May available na update: %s</string>
     <string name="update_notification_title">May available na update</string>
     <string name="update_notification_text">May bagong v%s na available, i-tap upang i-update</string>
     <string name="update_notification_channel">Mga update</string>
     <string name="update_notification_permission_title">Mga abiso</string>
-    <string name="update_notification_permission_message">Para malaman mo kung kailan may available na bagong update, kailangan ng MicroG RE ng pahintulot na magpadala ng mga notification. Mangyaring payagan ang mga notification para makarating sa iyo ang mga alert ng update.</string>
+    <string name="update_notification_permission_message">Para malaman mo kung kailan may available na bagong update, kailangan ng MicroG ng pahintulot na magpadala ng mga notification. Mangyaring payagan ang mga notification para makarating sa iyo ang mga alert ng update.</string>
     <string name="update_notification_permission_allow">Payagan</string>
     <string name="update_notification_permission_not_now">Hindi ngayon</string>
     <string name="update_notification_permission_open_settings">Buksan ang mga setting</string>
@@ -512,12 +512,12 @@ Maaaring hindi na muling makapagrehistro ang ilang aplikasyon pagkatapos ng pagk
     <string name="self_check_resolution_notifications">Pindutin dito upang buksan ang mga pagpipilian ng notipikasyon. Ginagamit ang mga notipikasyon upang panatilihing tumatakbo ang GcmService sa likuran kapag pinagana ang pag-optimize ng baterya o sa ilalim ng iba pang mga kundisyon</string>
     <string name="self_check_name_oem_restriction">Mga paghihigpit sa proseso sa likuran</string>
     <string name="self_check_resolution_oem_restriction">Maaaring higpitan ng iyong system ang mga proseso sa background. I-tap dito upang buksan ang site ng Don\'t Kill My App! at alamin kung paano i-disable ang mga paghihigpit na ito.</string>
-    <string name="morphe_sign_in_with_google_microg_label">Mag-sign in sa Google sa pamamagitan ng MicroG RE</string>
+    <string name="morphe_sign_in_with_google_microg_label">Mag-sign in sa Google sa pamamagitan ng MicroG</string>
     <string name="self_check_patched_app_installed">Tumatakbo kasama ang %1$s</string>
     <string name="self_check_action_download_morphe">I-download ang Morphe</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
     <string name="abi_mismatch_title">Maling variant ng arkitektura ang naka-install</string>
-    <string name="abi_mismatch_message">"Ang MicroG RE build na ito ay naglalaman lamang ng 64-bit (arm64) libraries, ngunit ang device na ito ay gumagamit ng 32-bit userspace.
+    <string name="abi_mismatch_message">"Ang MicroG build na ito ay naglalaman lamang ng 64-bit (arm64) libraries, ngunit ang device na ito ay gumagamit ng 32-bit userspace.
 
 Ang mga feature na nangangailangan ng Conscrypt (account login, streaming, BotGuard, spoof video streams, SponsorBlock, Return YouTube Dislike, atbp.) ay hindi gagana nang maayos at maaaring magsanhi ng mga isyu sa playback o \"Unable to find a default SSL provider\".
 

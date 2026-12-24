@@ -141,7 +141,7 @@ Seadista parooliga, PIN-koodiga või mustriga ekraanilukk."</string>
     <string name="pref_auth_allow_find_devices_title">Luba reageerimine Google\'i seadmeotsingule</string>
     <string name="pref_auth_allow_find_devices_summary">Kui see on lubatud, saab seade vastata Google\'i „Leia minu seade“ märguannetele (nõuab pilvsõnumsidet).</string>
     <string name="pref_auth_trust_package_override_request_title">Luba automaatselt autoriseerimistaotlused kõigilt rakendustelt</string>
-    <string name="pref_auth_trust_package_override_request_summary">Kui see on aktiveeritud, siis nõustutakse automaatselt dialoogidega, mis küsivad Google\'i konto juurdepääsetokene rakendustelt, mis ei ole registreeritud MicroG-RE-ga.</string>
+    <string name="pref_auth_trust_package_override_request_summary">Kui see on aktiveeritud, siis nõustutakse automaatselt dialoogidega, mis küsivad Google\'i konto juurdepääsetokene rakendustelt, mis ei ole registreeritud MicroG-ga.</string>
     <string name="pref_checkin_enable_summary">Registreerib sinu seadme Google\'i teenustes ja loob unikaalse seadmetunnuse. microG eemaldab registreerimisandmetest muud tuvastavad tunnused peale sinu Google\'i konto nime.</string>
     <string name="pref_device_registration_android_id">Androidi ID</string>
     <string name="checkin_not_registered">Pole registreeritud</string>
@@ -181,12 +181,12 @@ Seadista parooliga, PIN-koodiga või mustriga ekraanilukk."</string>
     <string name="pref_gcm_enable_mcs_summary">Pilvsõnumside on tõukemärguannete teenusepakkuja, mida kasutavad paljud kolmandate osapoolte rakendused. Selle kasutamiseks pead lubama seadme registreerimise.</string>
     <string name="pref_gcm_confirm_new_apps_title">Kinnita uued rakendused</string>
     <string name="pref_gcm_confirm_new_apps_summary">Küsi enne uue rakenduse registreerimist tõukemärguannete vastuvõtmiseks</string>
-    <string name="pref_about_title">MicroG RE kohta</string>
+    <string name="pref_about_title">MicroG kohta</string>
     <string name="pref_hide_launcher_icon">Peida ikoon käivitajast</string>
     <string name="hide_launcher_icon_dialog_message">Kui see on lubatud, peidetakse microG sinu rakenduste käivitajas. microG-d saab avada sinu seadme süsteemirakenduste loendis olevast rakenduse teabest.</string>
     <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
     <string name="hide_launcher_icon_switch_title">Lülitada versioonile ilma ikoonita?</string>
-    <string name="hide_launcher_icon_switch_message">Selle versiooni ikooni ei saa peita. Selleks, et see oleks peidetud, laadib MicroG RE GitHubist alla versiooni ilma ikoonita ja installib selle praeguse peale. Teie kontod ja seaded säilivad.\n\nPärast seda avage MicroG RE seadete rakenduse teavolehelt.</string>
+    <string name="hide_launcher_icon_switch_message">Selle versiooni ikooni ei saa peita. Selleks, et see oleks peidetud, laadib MicroG GitHubist alla versiooni ilma ikoonita ja installib selle praeguse peale. Teie kontod ja seaded säilivad.\n\nPärast seda avage MicroG seadete rakenduse teavolehelt.</string>
     <string name="hide_launcher_icon_switch_action">Laada alla ja installi</string>
     <string name="hide_launcher_icon_updating_title">Palun oodata, kuni rakendust uuendatakse</string>
     <string name="pref_language_title">Keel</string>
@@ -238,13 +238,13 @@ Seadista parooliga, PIN-koodiga või mustriga ekraanilukk."</string>
     <string name="update_open_settings">Seaded</string>
     <string name="update_check_failed">Uuenduste kontrollimine ebaõnnestus. Kontrolli ühendust ja proovi uuesti.</string>
     <string name="update_up_to_date_title">Sinu versioon on värske</string>
-    <string name="update_up_to_date_message">MicroG RE v%s on uusim versioon.</string>
+    <string name="update_up_to_date_message">MicroG v%s on uusim versioon.</string>
     <string name="about_update_available">Uuendus on saadaval: %s</string>
     <string name="update_notification_title">Uuendus on saadaval</string>
     <string name="update_notification_text">Saadaval on uus versioon v%s, puuduta uuendamiseks</string>
     <string name="update_notification_channel">Uuendused</string>
     <string name="update_notification_permission_title">Teavitused</string>
-    <string name="update_notification_permission_message">Et anda teada, kui saadaval on uus uuendus, vajab MicroG RE luba märguannete saatmiseks. Palun luba märguanded, et uuendusteated jõuaksid sinuni.</string>
+    <string name="update_notification_permission_message">Et anda teada, kui saadaval on uus uuendus, vajab MicroG luba märguannete saatmiseks. Palun luba märguanded, et uuendusteated jõuaksid sinuni.</string>
     <string name="update_notification_permission_allow">Luba</string>
     <string name="update_notification_permission_not_now">Mitte praegu</string>
     <string name="update_notification_permission_open_settings">Ava seaded</string>
@@ -511,12 +511,12 @@ Mõned rakendused ei saa pärast seda tegevust uuesti registreeruda. Enne uut re
     <string name="self_check_resolution_notifications">Puudutage siia, et avada teavituste seaded. Teavitusi kasutatakse GcmService\'i taustamil tööletamiseks, kui akkumahavõrdimine on aktiveeritud või muude tingimuste korral</string>
     <string name="self_check_name_oem_restriction">Taustaprotsesside piirangud</string>
     <string name="self_check_resolution_oem_restriction">Teie süsteem võib piirata taustaprotsesse. Puudutage siid, et avada leht Don\'t Kill My App! ja saada teada, kuidas need piirangud keelata</string>
-    <string name="morphe_sign_in_with_google_microg_label">Logi sisse Googleiga läbi MicroG RE</string>
+    <string name="morphe_sign_in_with_google_microg_label">Logi sisse Googleiga läbi MicroG</string>
     <string name="self_check_patched_app_installed">Käib %1$s-iga</string>
     <string name="self_check_action_download_morphe">Laadi alla Morphe</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
     <string name="abi_mismatch_title">Installitud on vale arhitektuuri variant</string>
-    <string name="abi_mismatch_message">"Selles MicroG RE versioonis on ainult 64-bitised (arm64) raamatukoonad, kuid see seade kasutab 32-bitist kasutajaruumi.
+    <string name="abi_mismatch_message">"Selles MicroG versioonis on ainult 64-bitised (arm64) raamatukoonad, kuid see seade kasutab 32-bitist kasutajaruumi.
 
 Funktsioonid, mis vajavad Conscrypti (konto sisselogimine, striiming, BotGuard, videovoogude imiteerimine, SponsorBlock, Return YouTube Dislike jne), ei tööta korralikult ja need võivad põhjustada taasestamise probleemid või vea \"Unable to find a default SSL provider\".
 

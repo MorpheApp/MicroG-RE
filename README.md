@@ -12,7 +12,7 @@
 </p>
 &nbsp;
 
-# ⚙️ MicroG RE (GmsCore Redesign)
+# ⚙️ Morphe MicroG
 
 microG Services is a FLOSS (Free/Libre Open Source Software) framework to allow applications designed for Google Play Services to run on systems, where Play Services is not available.
 
@@ -41,7 +41,7 @@ If you are unsure which variant to use, download the universal APK (`microg-vers
 <summary>APK signature</summary>
 
 ```
-app.revanced.android.gms
+app.morphe.android.gms
 0B:6C:95:15:AF:B1:95:FA:C5:96:01:69:6B:A0:A7:90:7A:0B:21:7C:CF:72:0B:43:14:84:27:CC:F6:43:43:E7
 ```
 

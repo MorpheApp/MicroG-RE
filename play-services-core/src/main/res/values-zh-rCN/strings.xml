@@ -141,7 +141,7 @@
     <string name="pref_auth_allow_find_devices_title">允许响应 Google 设备查找</string>
     <string name="pref_auth_allow_find_devices_summary">启用后，设备可以响应来自 Google 的“查找我的设备”通知（需要云消息传递）。</string>
     <string name="pref_auth_trust_package_override_request_title">自动授予所有应用的授权请求</string>
-    <string name="pref_auth_trust_package_override_request_summary">启用后，它将自动接受来自未在 MicroG-RE 注册的应用请求 Google 账户访问令牌的对话框。</string>
+    <string name="pref_auth_trust_package_override_request_summary">启用后，它将自动接受来自未在 MicroG 注册的应用请求 Google 账户访问令牌的对话框。</string>
     <string name="pref_checkin_enable_summary">将您的设备注册到 Google 服务，并创建唯一的设备标识符。microG 会从注册数据中移除除您的 Google 账户名称之外的标识信息。</string>
     <string name="pref_device_registration_android_id">Android ID</string>
     <string name="checkin_not_registered">未注册</string>
@@ -181,12 +181,12 @@
     <string name="pref_gcm_enable_mcs_summary">云消息传递是许多第三方应用使用的推送通知提供商。要使用它，您必须启用设备注册。</string>
     <string name="pref_gcm_confirm_new_apps_title">确认新应用</string>
     <string name="pref_gcm_confirm_new_apps_summary">在注册新应用以接收推送通知之前，请求确认</string>
-    <string name="pref_about_title">关于 MicroG RE</string>
+    <string name="pref_about_title">关于 MicroG</string>
     <string name="pref_hide_launcher_icon">隐藏在启动器中的图标</string>
     <string name="hide_launcher_icon_dialog_message">如果启用，MicroG 将从您的应用程序启动器中隐藏。您可以在设备系统应用列表中的应用信息中找到并打开 MicroG。</string>
     <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
     <string name="hide_launcher_icon_switch_title">切换到无图标版本？</string>
-    <string name="hide_launcher_icon_switch_message">此版本无法隐藏图标。要隐藏图标，MicroG RE 将从 GitHub 下载无图标版本并覆盖安装。您的账户和设置将予以保留。\n\n之后，请从设备设置中的“应用信息”页面打开 MicroG RE。</string>
+    <string name="hide_launcher_icon_switch_message">此版本无法隐藏图标。要隐藏图标，MicroG 将从 GitHub 下载无图标版本并覆盖安装。您的账户和设置将予以保留。\n\n之后，请从设备设置中的“应用信息”页面打开 MicroG。</string>
     <string name="hide_launcher_icon_switch_action">下载并安装</string>
     <string name="hide_launcher_icon_updating_title">正在更新应用程序，请稍候</string>
     <string name="pref_language_title">语言</string>
@@ -238,13 +238,13 @@
     <string name="update_open_settings">设置</string>
     <string name="update_check_failed">无法检查更新。请检查您的连接并重试。</string>
     <string name="update_up_to_date_title">您已是最新版本</string>
-    <string name="update_up_to_date_message">MicroG RE v%s 是最新版本。</string>
+    <string name="update_up_to_date_message">MicroG v%s 是最新版本。</string>
     <string name="about_update_available">有可用更新：%s</string>
     <string name="update_notification_title">有可用更新</string>
     <string name="update_notification_text">新版本 v%s 可用，点击更新</string>
     <string name="update_notification_channel">更新</string>
     <string name="update_notification_permission_title">通知</string>
-    <string name="update_notification_permission_message">为了在有新更新时通知您，MicroG RE 需要发送通知的权限。请允许通知，以便您能收到更新提醒。</string>
+    <string name="update_notification_permission_message">为了在有新更新时通知您，MicroG 需要发送通知的权限。请允许通知，以便您能收到更新提醒。</string>
     <string name="update_notification_permission_allow">允许</string>
     <string name="update_notification_permission_not_now">暂不</string>
     <string name="update_notification_permission_open_settings">打开设置</string>
@@ -512,12 +512,12 @@
     <string name="self_check_resolution_notifications">点击此处打开通知设置。启用通知以在启用电池优化时保持 GcmService 在后台运行</string>
     <string name="self_check_name_oem_restriction">系统可能会限制后台进程。点击此处打开“Don’t Kill My App!”网站，了解如何禁用这些限制</string>
     <string name="self_check_resolution_oem_restriction">您的系统可能限制后台进程。点击此处打开“Don\'t Kill My App!”网站，了解如何禁用这些限制</string>
-    <string name="morphe_sign_in_with_google_microg_label">通过 MicroG RE 使用 Google 登录</string>
+    <string name="morphe_sign_in_with_google_microg_label">通过 MicroG 使用 Google 登录</string>
     <string name="self_check_patched_app_installed">使用 %1$s 运行</string>
     <string name="self_check_action_download_morphe">下载 Morphe</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
     <string name="abi_mismatch_title">已安装错误的架构变体</string>
-    <string name="abi_mismatch_message">"此 MicroG RE 版本仅包含 64 位 (arm64) 库，但此设备运行的是 32 位用户空间。
+    <string name="abi_mismatch_message">"此 MicroG 版本仅包含 64 位 (arm64) 库，但此设备运行的是 32 位用户空间。
 
 需要 Conscrypt 的功能（账户登录、流媒体、BotGuard、模拟视频流、SponsorBlock、Return YouTube Dislike 等）将无法正常工作，并可能导致播放问题或出现 \"Unable to find a default SSL provider\" 错误。
 

@@ -96,8 +96,7 @@ object SettingsContract {
 
     object CheckIn {
         const val ID = "check-in"
-        fun getContentUri(context: Context) = Uri.withAppendedPath(getAuthorityUri(context), ID)
-        fun getContentType(context: Context) = "vnd.android.cursor.item/vnd.${getAuthority(context)}.$ID"
+        fun getContentUri(context: Context): Uri = Uri.withAppendedPath(getAuthorityUri(context), ID)
 
         const val ENABLED = "checkin_enable_service"
         const val ANDROID_ID = "androidId"
@@ -124,8 +123,7 @@ object SettingsContract {
 
     object Gcm {
         const val ID = "gcm"
-        fun getContentUri(context: Context) = Uri.withAppendedPath(getAuthorityUri(context), ID)
-        fun getContentType(context: Context) = "vnd.android.cursor.item/vnd.${getAuthority(context)}.$ID"
+        fun getContentUri(context: Context): Uri = Uri.withAppendedPath(getAuthorityUri(context), ID)
 
         const val FULL_LOG = "gcm_full_log"
         const val LAST_PERSISTENT_ID = "gcm_last_persistent_id"
@@ -158,8 +156,7 @@ object SettingsContract {
 
     object Auth {
         const val ID = "auth"
-        fun getContentUri(context: Context) = Uri.withAppendedPath(getAuthorityUri(context), ID)
-        fun getContentType(context: Context) = "vnd.android.cursor.item/vnd.${getAuthority(context)}.$ID"
+        fun getContentUri(context: Context): Uri = Uri.withAppendedPath(getAuthorityUri(context), ID)
 
         const val TRUST_GOOGLE = "auth_manager_trust_google"
         const val VISIBLE = "auth_manager_visible"
@@ -186,8 +183,7 @@ object SettingsContract {
 
     object Exposure {
         const val ID = "exposureNotification"
-        fun getContentUri(context: Context) = Uri.withAppendedPath(getAuthorityUri(context), ID)
-        fun getContentType(context: Context) = "vnd.android.cursor.item/vnd.${getAuthority(context)}.$ID"
+        fun getContentUri(context: Context): Uri = Uri.withAppendedPath(getAuthorityUri(context), ID)
 
         const val SCANNER_ENABLED = "exposure_scanner_enabled"
         const val LAST_CLEANUP = "exposure_last_cleanup"
@@ -200,8 +196,7 @@ object SettingsContract {
 
     object SafetyNet {
         const val ID = "safety-net"
-        fun getContentUri(context: Context) = Uri.withAppendedPath(getAuthorityUri(context), ID)
-        fun getContentType(context: Context) = "vnd.android.cursor.item/vnd.${getAuthority(context)}.$ID"
+        fun getContentUri(context: Context): Uri = Uri.withAppendedPath(getAuthorityUri(context), ID)
 
         const val ENABLED = "safetynet_enabled"
 
@@ -212,8 +207,7 @@ object SettingsContract {
 
     object DroidGuard {
         const val ID = "droidguard"
-        fun getContentUri(context: Context) = Uri.withAppendedPath(getAuthorityUri(context), ID)
-        fun getContentType(context: Context) = "vnd.android.cursor.item/vnd.${getAuthority(context)}.$ID"
+        fun getContentUri(context: Context): Uri = Uri.withAppendedPath(getAuthorityUri(context), ID)
 
         const val ENABLED = "droidguard_enabled"
         const val MODE = "droidguard_mode"
@@ -232,8 +226,7 @@ object SettingsContract {
 
     object Profile {
         const val ID = "profile"
-        fun getContentUri(context: Context) = Uri.withAppendedPath(getAuthorityUri(context), ID)
-        fun getContentType(context: Context) = "vnd.android.cursor.item/vnd.${getAuthority(context)}.$ID"
+        fun getContentUri(context: Context): Uri = Uri.withAppendedPath(getAuthorityUri(context), ID)
 
         const val PROFILE = "device_profile"
         const val SERIAL = "device_profile_serial"
@@ -246,8 +239,7 @@ object SettingsContract {
 
     object Location {
         const val ID = "location"
-        fun getContentUri(context: Context) = Uri.withAppendedPath(getAuthorityUri(context), ID)
-        fun getContentType(context: Context) = "vnd.android.cursor.item/vnd.${getAuthority(context)}.$ID"
+        fun getContentUri(context: Context): Uri = Uri.withAppendedPath(getAuthorityUri(context), ID)
 
         const val WIFI_ICHNAEA = "location_wifi_mls"
         const val WIFI_MOVING = "location_wifi_moving"
@@ -294,8 +286,7 @@ object SettingsContract {
 
     object Vending {
         const val ID = "vending"
-        fun getContentUri(context: Context) = Uri.withAppendedPath(getAuthorityUri(context), ID)
-        fun getContentType(context: Context) = "vnd.android.cursor.item/vnd.${getAuthority(context)}.$ID"
+        fun getContentUri(context: Context): Uri = Uri.withAppendedPath(getAuthorityUri(context), ID)
 
         const val LICENSING = "vending_licensing"
         const val LICENSING_PURCHASE_FREE_APPS = "vending_licensing_purchase_free_apps"
@@ -322,8 +313,7 @@ object SettingsContract {
 
     object WorkProfile {
         const val ID = "workprofile"
-        fun getContentUri(context: Context) = Uri.withAppendedPath(getCrossProfileSharedAuthorityUri(context), ID)
-        fun getContentType(context: Context) = "vnd.android.cursor.item/vnd.${getAuthority(context)}.$ID"
+        fun getContentUri(context: Context): Uri = Uri.withAppendedPath(getCrossProfileSharedAuthorityUri(context), ID)
 
         const val CREATE_WORK_ACCOUNT = "workprofile_allow_create_work_account"
 
@@ -334,8 +324,7 @@ object SettingsContract {
 
     object GameProfile {
         const val ID = "gameprofile"
-        fun getContentUri(context: Context) = Uri.withAppendedPath(getCrossProfileSharedAuthorityUri(context), ID)
-        fun getContentType(context: Context) = "vnd.android.cursor.item/vnd.${getAuthority(context)}.$ID"
+        fun getContentUri(context: Context): Uri = Uri.withAppendedPath(getCrossProfileSharedAuthorityUri(context), ID)
 
         const val ALLOW_CREATE_PLAYER = "game_allow_create_player"
         const val ALLOW_UPLOAD_GAME_PLAYED = "allow_upload_game_played"
@@ -354,16 +343,17 @@ object SettingsContract {
      */
     object App {
         const val ID = "app"
-        fun getContentUri(context: Context) = Uri.withAppendedPath(getAuthorityUri(context), ID)
-        fun getContentType(context: Context) = "vnd.android.cursor.item/vnd.${getAuthority(context)}.$ID"
+        fun getContentUri(context: Context): Uri = Uri.withAppendedPath(getAuthorityUri(context), ID)
 
         const val PURE_BLACK = "pref_pure_black"
+        const val BLUR_EFFECT = "pref_blur_effect"
 
         /** 1 or 0 when set, null while the user never chose. */
         const val INCLUDE_PRERELEASE = "pref_include_prerelease"
 
         val PROJECTION = arrayOf(
             PURE_BLACK,
+            BLUR_EFFECT,
             INCLUDE_PRERELEASE
         )
     }
@@ -374,8 +364,7 @@ object SettingsContract {
      */
     object Updater {
         const val ID = "updater"
-        fun getContentUri(context: Context) = Uri.withAppendedPath(getAuthorityUri(context), ID)
-        fun getContentType(context: Context) = "vnd.android.cursor.item/vnd.${getAuthority(context)}.$ID"
+        fun getContentUri(context: Context): Uri = Uri.withAppendedPath(getAuthorityUri(context), ID)
 
         const val PREFERENCES_NAME = "org.microg.gms_updater"
 
@@ -411,13 +400,10 @@ object SettingsContract {
 
     @JvmStatic
     fun <T> getSettings(context: Context, uri: Uri, projection: Array<out String>?, f: (Cursor) -> T): T = withoutCallingIdentity {
-        val c = context.contentResolver.query(uri, projection, null, null, null)
-        try {
-            require(c != null) { "Cursor for query $uri ${projection?.toList()} was null" }
+        val cursor = context.contentResolver.query(uri, projection, null, null, null)
+        requireNotNull(cursor) { "Cursor for query $uri ${projection?.toList()} was null" }.use { c ->
             if (!c.moveToFirst()) error("Cursor for query $uri ${projection?.toList()} was empty")
             f.invoke(c)
-        } finally {
-            c?.close()
         }
     }
 

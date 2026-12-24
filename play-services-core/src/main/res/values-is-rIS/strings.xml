@@ -141,7 +141,7 @@ Vinsamlegast stilltu lykilorð, PIN eða mynsturlás á skjánum."</string>
     <string name="pref_auth_allow_find_devices_title">Leyfa svörun við Google Device Finder</string>
     <string name="pref_auth_allow_find_devices_summary">Þegar virkt er getur tækið svarað tilkynningum frá Find My Device frá Google (krafist er skýjaskilaboða).</string>
     <string name="pref_auth_trust_package_override_request_title">Veita sjálfkrafa heimild fyrir beiðnir frá öllum forritum</string>
-    <string name="pref_auth_trust_package_override_request_summary">Þegar þetta er virkt, samþykkir það sjálfkrafa glugga sem biðja um aðgangstókna fyrir Google-reikning frá forritum sem eru ekki skráð hjá MicroG-RE.</string>
+    <string name="pref_auth_trust_package_override_request_summary">Þegar þetta er virkt, samþykkir það sjálfkrafa glugga sem biðja um aðgangstókna fyrir Google-reikning frá forritum sem eru ekki skráð hjá MicroG.</string>
     <string name="pref_checkin_enable_summary">Registers your device to Google services and creates a unique device identifier. microG strips identifying bits other than your Google account name from registration data.</string>
     <string name="pref_device_registration_android_id">Android ID</string>
     <string name="checkin_not_registered">Ekki skráð</string>
@@ -181,12 +181,12 @@ Vinsamlegast stilltu lykilorð, PIN eða mynsturlás á skjánum."</string>
     <string name="pref_gcm_enable_mcs_summary">Skýjaskilaboð eru veitandi ýtitilkynninga sem notuð er af mörgum þriðja aðila forritum. Til að nota það verður þú að virkja skráningu tækis.</string>
     <string name="pref_gcm_confirm_new_apps_title">Staðfesta ný forrit</string>
     <string name="pref_gcm_confirm_new_apps_summary">Spurja áður en forrit er skráð til að taka á móti ýta tilkynningum</string>
-    <string name="pref_about_title">Um MicroG RE</string>
+    <string name="pref_about_title">Um MicroG</string>
     <string name="pref_hide_launcher_icon">Fela táknið í ræsiforriti</string>
     <string name="hide_launcher_icon_dialog_message">Ef virkt er, verður MicroG falið í forritavalmyndinni þinni. Hægt er að opna MicroG úr forritaupplýsingum í kerfisforritalistanum á tækinu þínu.</string>
     <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
     <string name="hide_launcher_icon_switch_title">Skipta yfir á útgáfu án tákns?</string>
-    <string name="hide_launcher_icon_switch_message">Þessi útgáfa getur ekki falið tákn sitt. Til að fela það mun MicroG RE sækja útgáfu án tákns frá GitHub og uppsetja hana yfir þessa. Reikningar og stillingar þínar varðveitast.\n\nEftir það skal opna MicroG RE frá upplýsingarsíðu appsins í stillingum tækisins.</string>
+    <string name="hide_launcher_icon_switch_message">Þessi útgáfa getur ekki falið tákn sitt. Til að fela það mun MicroG sækja útgáfu án tákns frá GitHub og uppsetja hana yfir þessa. Reikningar og stillingar þínar varðveitast.\n\nEftir það skal opna MicroG frá upplýsingarsíðu appsins í stillingum tækisins.</string>
     <string name="hide_launcher_icon_switch_action">Sækja og uppsetja</string>
     <string name="hide_launcher_icon_updating_title">Bíddu aðeins meðan forritið er uppfært</string>
     <string name="pref_language_title">Language</string>
@@ -238,13 +238,13 @@ Vinsamlegast stilltu lykilorð, PIN eða mynsturlás á skjánum."</string>
     <string name="update_open_settings">Stillingar</string>
     <string name="update_check_failed">Ekki tókst að leita að uppfærslum. Athugaðu tenginguna og reyndu aftur.</string>
     <string name="update_up_to_date_title">Þú ert uppfærð(ur)</string>
-    <string name="update_up_to_date_message">MicroG RE v%s er nýjasta útgáfan.</string>
+    <string name="update_up_to_date_message">MicroG v%s er nýjasta útgáfan.</string>
     <string name="about_update_available">Uppfærsla tiltæk: %s</string>
     <string name="update_notification_title">Uppfærsla til staðar</string>
     <string name="update_notification_text">Ný útgáfa v%s er til staðar, pikkaðu til að uppfæra</string>
     <string name="update_notification_channel">Uppfærslur</string>
     <string name="update_notification_permission_title">Tilkynningar</string>
-    <string name="update_notification_permission_message">Til þess að láta þig vita þegar ný uppfærsla er til staðar þarf MicroG RE leyfi til að senda tilkynningar. Vinsamlegast leyfðu tilkynningar svo uppfærðu-viðvörunir komist til þín.</string>
+    <string name="update_notification_permission_message">Til þess að láta þig vita þegar ný uppfærsla er til staðar þarf MicroG leyfi til að senda tilkynningar. Vinsamlegast leyfðu tilkynningar svo uppfærðu-viðvörunir komist til þín.</string>
     <string name="update_notification_permission_allow">Leyfa</string>
     <string name="update_notification_permission_not_now">Ekki núna</string>
     <string name="update_notification_permission_open_settings">Opna stillingar</string>
@@ -513,12 +513,12 @@ Sum forrit geta ekki skráð sig á nýtt eftir þennan aðgerð. Þú gætir þ
     <string name="self_check_resolution_notifications">Banka hér til að opna stillingar tilkynninga. Tilkynningar eru notaðar til að halda GcmService gangandi á bakgrunni þegar rafhlöðu sparnaður er virkaður eða undir öðrum aðstæðum</string>
     <string name="self_check_name_oem_restriction">Takmarkanir á bakgrunnsferlum</string>
     <string name="self_check_resolution_oem_restriction">Your system may restrict background processes. Tap here to open Don\'t Kill My App! site and learn how to disable these restrictions</string>
-    <string name="morphe_sign_in_with_google_microg_label">Skráðu þig inn með Google í gegnum MicroG RE</string>
+    <string name="morphe_sign_in_with_google_microg_label">Skráðu þig inn með Google í gegnum MicroG</string>
     <string name="self_check_patched_app_installed">Keyra með %1$s</string>
     <string name="self_check_action_download_morphe">Niðurhala Morphe</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
     <string name="abi_mismatch_title">Rangt arkitektúr-afbrigði sett upp</string>
-    <string name="abi_mismatch_message">"Þessi MicroG RE útgáfa inniheldur aðeins 64-bit (arm64) bókasafna, en þetta tæki keyrir 32-bit notendahlið.
+    <string name="abi_mismatch_message">"Þessi MicroG útgáfa inniheldur aðeins 64-bit (arm64) bókasafna, en þetta tæki keyrir 32-bit notendahlið.
 
 Eiginleikar sem þurfa Conscrypt (innskráning á reikning, streyming, BotGuard, herma eftir myndstreymingu, SponsorBlock, Return YouTube Dislike o.fl.) munu ekki virka rétt og geta valdið spilunarvandamálum eða \"Unable to find a default SSL provider\".
 

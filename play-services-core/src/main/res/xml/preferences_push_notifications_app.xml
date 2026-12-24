@@ -6,7 +6,7 @@
     <org.microg.gms.ui.AppHeadingPreference
         android:key="pref_push_app_heading"
         app:allowDividerBelow="false"
-        tools:icon="@mipmap/ic_launcher"
+        tools:icon="@drawable/ic_launcher"
         tools:title="@string/gms_settings_name" />
 
     <PreferenceCategory
