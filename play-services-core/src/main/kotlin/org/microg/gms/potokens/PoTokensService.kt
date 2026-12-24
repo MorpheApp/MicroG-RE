@@ -5,7 +5,6 @@
 
 package org.microg.gms.potokens
 
-import android.os.Binder
 import android.util.Log
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleOwner
@@ -22,6 +21,7 @@ import com.google.android.gms.potokens.internal.IPoTokensService
 import com.google.android.gms.potokens.internal.ITokenCallbacks
 import org.microg.gms.BaseService
 import org.microg.gms.common.GmsService
+import org.microg.gms.common.PackageUtils
 import org.microg.gms.profile.ProfileManager
 import org.microg.gms.utils.singleInstanceOf
 
@@ -31,14 +31,16 @@ class PoTokensService : BaseService(TAG, GmsService.PO_TOKENS) {
 
     override fun handleServiceRequest(callback: IGmsCallbacks, request: GetServiceRequest, service: GmsService) {
         Log.d(TAG, "PoTokensApiService handleServiceRequest")
-        // Resolve the real package while still on the incoming Binder transaction.
-        val uid = Binder.getCallingUid()
-        val caller = PoTokenCaller(uid, request.packageName, packageManager.getPackagesForUid(uid))
+        // Morphe start
+        // The token is made for the installed package and its certificate, so the name must not be spoofed
+        val callerPackageName = PackageUtils.getAndCheckCallingPackageWithoutSpoofing(this, request.packageName)
+            ?: throw IllegalArgumentException("Missing package name")
+        // Morphe end
         ProfileManager.ensureInitialized(this)
         callback.onPostInitCompleteWithConnectionInfo(
             CommonStatusCodes.SUCCESS,
             // RE changes start
-            PoTokensServiceImpl(caller, singleInstanceOf { PoTokenHelper(applicationContext) }, lifecycle),
+            PoTokensServiceImpl(callerPackageName, singleInstanceOf { PoTokenHelper(applicationContext) }, lifecycle),
             // RE changes end
             ConnectionInfo().apply { features = FEATURES }
         )
@@ -46,8 +48,8 @@ class PoTokensService : BaseService(TAG, GmsService.PO_TOKENS) {
 }
 
 
-internal class PoTokensServiceImpl(
-    private val caller: PoTokenCaller,
+class PoTokensServiceImpl(
+    private val packageName: String,
     private val helper: PoTokenHelper,
     override val lifecycle: Lifecycle
 ) : IPoTokensService.Stub(), LifecycleOwner {
@@ -58,11 +60,11 @@ internal class PoTokensServiceImpl(
     }
 
     override fun responseStatusToken(call: ITokenCallbacks, i: Int, bArr: ByteArray) {
-        caller.checkUid(Binder.getCallingUid())
+        Log.d(TAG, "responseStatusToken packageName: $packageName")
         lifecycleScope.launchWhenStarted {
             Log.d(TAG, "responseStatusToken start")
             runCatching {
-                val bytes = helper.callPoToken(caller.packageName, bArr)
+                val bytes = helper.callPoToken(packageName, bArr)
                 Log.d(TAG, "responseStatusToken result: ${bytes.size}")
                 call.responseToken(Status.SUCCESS, PoToken(bytes))
             // RE changes start

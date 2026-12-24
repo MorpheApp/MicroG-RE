@@ -135,6 +135,9 @@ class PoTokenHelper(val context: Context) {
         ) {
 
             override fun deliverResponse(response: GetPoIntegrityTokenResponse?) {
+                // Morphe start
+                // The response has the tokens, so it is not logged
+                // Morphe end
                 future.onResponse(response)
             }
 
@@ -223,6 +226,9 @@ class PoTokenHelper(val context: Context) {
             KeySet.ADAPTER.decode(result)
         }
 
+        // Morphe start
+        // The key and the tokens are secret, so they are not logged
+        // Morphe end
         if (TextUtils.isEmpty(tokenDesc) || TextUtils.isEmpty(tokenBackup)) {
             throw RuntimeException("buildPoToken -> tokenDesc or tokenBackup is null")
         }
