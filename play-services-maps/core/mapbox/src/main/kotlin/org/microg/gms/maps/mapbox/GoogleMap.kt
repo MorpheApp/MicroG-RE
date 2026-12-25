@@ -67,6 +67,9 @@ import org.microg.gms.maps.mapbox.utils.MultiArchLoader
 import org.microg.gms.maps.mapbox.utils.toGms
 import org.microg.gms.maps.mapbox.utils.toMapbox
 import java.util.concurrent.atomic.AtomicBoolean
+// Morphe start
+import kotlin.math.roundToInt
+// Morphe end
 
 private fun <T : Any> LongSparseArray<T>.values() = (0 until size()).mapNotNull { valueAt(it) }
 
@@ -639,7 +642,11 @@ class GoogleMapImpl(context: Context, var options: GoogleMapOptions) : AbstractG
     override fun setPadding(left: Int, top: Int, right: Int, bottom: Int) = afterInitialize { map ->
         Log.d(TAG, "setPadding: $left $top $right $bottom")
         val padding = map.cameraPosition.padding
-        if (padding == null || padding[0] != left.toDouble() || padding[1] != top.toDouble() || padding[2] != right.toDouble() || padding[3] != bottom.toDouble()) {
+        // Morphe start
+        // MapLibre converts the padding with the pixel ratio of the display, so 366 can come back as
+        // 365.99999999999994. Setting the same padding again moves the map back while it is dragged.
+        if (padding == null || padding[0].roundToInt() != left || padding[1].roundToInt() != top || padding[2].roundToInt() != right || padding[3].roundToInt() != bottom) {
+            // Morphe end
             // Don't send camera update if we already got these paddings
             CameraUpdateFactory.paddingTo(left.toDouble(), top.toDouble(), right.toDouble(), bottom.toDouble())
                 .let { map.moveCamera(it) }
