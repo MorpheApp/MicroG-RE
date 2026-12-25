@@ -20,7 +20,7 @@ object AppPatcherDetector {
 
     private val BLACKLIST_PACKAGES = listOf(
         "app.revanced.android.gms",
-        "app.morphe.android.gms", // If it's happening in future
+        "app.morphe.android.gms",
         "app.morphe.manager",
         "app.revanced.manager",
         "app.rvx.manager"

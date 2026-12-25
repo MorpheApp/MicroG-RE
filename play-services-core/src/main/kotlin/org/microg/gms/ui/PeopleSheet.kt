@@ -54,13 +54,13 @@ import android.view.animation.OvershootInterpolator
 import android.view.animation.PathInterpolator
 import android.widget.ImageView
 import android.widget.LinearLayout
-import android.widget.PopupMenu
 import android.widget.TextView
 import androidx.activity.ComponentDialog
 import androidx.activity.OnBackPressedCallback
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.appcompat.app.AppCompatDelegate
+import androidx.appcompat.widget.PopupMenu
 import androidx.core.content.ContextCompat
 import androidx.core.graphics.ColorUtils
 import androidx.core.net.toUri
@@ -71,6 +71,7 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import androidx.core.view.doOnNextLayout
+import androidx.core.view.isEmpty
 import androidx.core.view.isVisible
 import androidx.core.view.updatePadding
 import androidx.fragment.app.FragmentActivity
@@ -84,12 +85,14 @@ import androidx.recyclerview.widget.RecyclerView
 import coil.dispose
 import coil.load
 import com.google.android.gms.R
+import com.google.android.material.button.MaterialButton
 import com.google.android.material.color.MaterialColors
 import com.google.android.material.listitem.ListItemLayout
 import kotlinx.coroutines.launch
 import org.microg.gms.ui.MorphePeople.Contribution
 import org.microg.gms.ui.MorphePeople.People
 import org.microg.gms.ui.MorphePeople.Person
+import org.microg.tools.ui.FrostedDrawable
 import java.text.FieldPosition
 import java.text.NumberFormat
 import java.util.Formatter
@@ -103,7 +106,7 @@ enum class PeopleList { CONTRIBUTORS, SUPPORTERS }
 /**
  * The contributors or the supporters of Morphe, on a full screen page laid out like the people
  * dialogs of Morphe Manager: a grid of pictures from the Morphe API, the contributors by period
- * (each opening an inline card of what they committed) and followed by the projects MicroG RE grew
+ * (each opening an inline card of what they committed) and followed by the projects Morphe MicroG grew
  * out of, the supporters by how many back Morphe.
  */
 object PeopleSheet {
@@ -115,10 +118,12 @@ object PeopleSheet {
     private const val PERSON_CELL_WIDTH_DP = 84
     private const val MIN_COLUMNS = 3
 
+    private const val HEADER_ICON_TILE_ALPHA = 0.2f
+
     /** A project credited by a link to the people who wrote it, going by its initial. */
     private class Project(val name: String, val organization: String, val url: String)
 
-    private val currentProject = Project("MicroG RE", "MorpheApp", "https://github.com/MorpheApp/MicroG-RE/graphs/contributors")
+    private val currentProject = Project("Morphe MicroG", "MorpheApp", "https://github.com/MorpheApp/MicroG-RE/graphs/contributors")
     private val priorProjects = listOf(
         Project("microG", "microg", "https://github.com/microg/GmsCore/graphs/contributors"),
         Project("ReVanced", "ReVanced", "https://github.com/ReVanced/GmsCore/graphs/contributors"),
@@ -153,10 +158,8 @@ object PeopleSheet {
             if (list == PeopleList.CONTRIBUTORS) org.microg.tools.ui.R.string.about_morphe_contributors
             else org.microg.tools.ui.R.string.about_morphe_supporters
         )
-        view.findViewById<View>(R.id.people_become_supporter).apply {
-            visibility = if (list == PeopleList.SUPPORTERS) View.VISIBLE else View.GONE
-            setOnClickListener { openUrl(context, DONATE_URL) }
-        }
+        view.findViewById<View>(R.id.people_become_supporter_glass).isVisible = list == PeopleList.SUPPORTERS
+        view.findViewById<View>(R.id.people_become_supporter).setOnClickListener { openUrl(context, DONATE_URL) }
         view.findViewById<View>(R.id.people_close).setOnClickListener { dialog.dismiss() }
 
         val locale = AppCompatDelegate.getApplicationLocales()[0]
@@ -392,11 +395,11 @@ object PeopleSheet {
             val visibleBottom = recycler.height - recycler.paddingBottom
             val overflowBottom = holder.itemView.bottom - visibleBottom
             if (overflowBottom > 0) {
-                val maxScroll = holder.itemView.top.coerceAtLeast(0)
+                val maxScroll = (holder.itemView.top - recycler.paddingTop).coerceAtLeast(0)
                 val scrollBy = overflowBottom.coerceAtMost(maxScroll)
                 if (scrollBy > 0) recycler.smoothScrollBy(0, scrollBy)
-            } else if (holder.itemView.top < 0) {
-                recycler.smoothScrollBy(0, holder.itemView.top)
+            } else if (holder.itemView.top < recycler.paddingTop) {
+                recycler.smoothScrollBy(0, holder.itemView.top - recycler.paddingTop)
             }
         }
 
@@ -409,8 +412,8 @@ object PeopleSheet {
 
     /**
      * Spreads the page under the system bars, as the About page under it is: the header clears
-     * the status bar, the buttons the navigation bar, and the grid scrolls on under the actions,
-     * fading out above them, with room at its end to scroll its last row out from under them.
+     * the status bar, the buttons the navigation bar, and the grid scrolls on under both, with
+     * room at its ends to bring its first and last rows out from under them.
      */
     private fun layOutFullScreen(window: Window, view: View, recycler: RecyclerView) {
         window.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)
@@ -427,7 +430,6 @@ object PeopleSheet {
         }
 
         val header = view.findViewById<View>(R.id.people_header)
-        val actions = view.findViewById<View>(R.id.people_actions)
         val buttons = view.findViewById<View>(R.id.people_buttons)
         val headerTop = header.paddingTop
         val buttonsBottom = buttons.paddingBottom
@@ -439,17 +441,42 @@ object PeopleSheet {
             WindowInsetsCompat.CONSUMED
         }
 
-        // Solid behind the buttons, so names do not read through the outlined one, and fading out
-        // over a fixed strip above them, the same however many buttons show; Manager blurs what
-        // passes under its buttons instead
-        val background = MaterialColors.getColor(view, android.R.attr.colorBackground)
-        buttons.setBackgroundColor(background)
-        view.findViewById<View>(R.id.people_actions_fade).background = GradientDrawable(
-            GradientDrawable.Orientation.TOP_BOTTOM,
-            intArrayOf(background and 0x00FFFFFF, background)
-        )
-        actions.addOnLayoutChangeListener { _, _, top, _, bottom, _, oldTop, _, oldBottom ->
+        buttons.addOnLayoutChangeListener { _, _, top, _, bottom, _, oldTop, _, oldBottom ->
             if (bottom - top != oldBottom - oldTop) recycler.updatePadding(bottom = bottom - top)
+        }
+
+        val density = view.resources.displayMetrics.density
+        val page = MaterialColors.getColor(view, org.microg.gms.base.core.R.attr.colorSettingsPage)
+        FrostedDrawable.applyPill(view.findViewById(R.id.people_close_glass), recycler, page, page)
+
+        val primary = MaterialColors.getColor(view, androidx.appcompat.R.attr.colorPrimary)
+        view.findViewById<View>(R.id.people_icon_tile).backgroundTintList =
+            ColorStateList.valueOf(ColorUtils.setAlphaComponent(primary, (255 * HEADER_ICON_TILE_ALPHA).roundToInt()))
+
+        FrostedDrawable.applyPill(
+            view.findViewById(R.id.people_become_supporter_glass), recycler, page, FrostedDrawable.accentFill(primary, page)
+        )
+        view.findViewById<MaterialButton>(R.id.people_become_supporter).strokeColor =
+            ColorStateList.valueOf(FrostedDrawable.accentEdge(primary, page))
+
+        val band = FrostedDrawable.applyBand(header, recycler, page)
+        fun updateBand() {
+            if (recycler.isEmpty()) return
+            // A first row scrolled out of the grid is well past the header
+            val first = recycler.layoutManager?.findViewByPosition(0)
+            band.setBandRoom(if (first != null) (first.top - header.height).toFloat() else 0f)
+        }
+        recycler.addOnScrollListener(object : RecyclerView.OnScrollListener() {
+            override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) = updateBand()
+        })
+        recycler.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ -> updateBand() }
+        header.addOnLayoutChangeListener { _, _, top, _, bottom, _, oldTop, _, oldBottom ->
+            if (bottom - top != oldBottom - oldTop) {
+                val atStart = !recycler.canScrollVertically(-1)
+                recycler.updatePadding(top = bottom - top + (FrostedDrawable.BAND_GAP_DP * density).roundToInt())
+                // Rows already laid out would stay where they are, under the header
+                if (atStart) recycler.scrollToPosition(0)
+            }
         }
     }
 
@@ -526,11 +553,11 @@ object PeopleSheet {
             else -> false
         }
 
-        override fun getChangePayload(oldItem: Item, newItem: Item): Any? = when {
-            oldItem is Item.PersonItem && newItem is Item.PersonItem && oldItem.person == newItem.person ->
+        override fun getChangePayload(oldItem: Item, newItem: Item): Any? = when (oldItem) {
+            is Item.PersonItem if newItem is Item.PersonItem && oldItem.person == newItem.person ->
                 PAYLOAD_FOCUS
 
-            oldItem is Item.CardItem && newItem is Item.CardItem ->
+            is Item.CardItem if newItem is Item.CardItem ->
                 PAYLOAD_CARD_CONTENT
 
             else -> null
@@ -804,7 +831,7 @@ object PeopleSheet {
                 val density = view.resources.displayMetrics.density
                 val surfaceColor = MaterialColors.getColor(
                     cardRoot,
-                    com.google.android.material.R.attr.colorSurfaceContainer,
+                    org.microg.gms.base.core.R.attr.colorSettingsCard,
                 )
                 val outlineColor = MaterialColors.getColor(
                     cardRoot,
@@ -1056,7 +1083,7 @@ private class ContributionCardDrawable(
         invalidateSelf()
     }
 
-    @Deprecated("Deprecated in Java")
+    @Deprecated("Deprecated in Java", ReplaceWith("PixelFormat.TRANSLUCENT", "android.graphics.PixelFormat"))
     override fun getOpacity(): Int = PixelFormat.TRANSLUCENT
 }
 

@@ -18,6 +18,7 @@ import androidx.annotation.AttrRes
 import androidx.annotation.ColorInt
 import androidx.annotation.IdRes
 import androidx.appcompat.app.AlertDialog
+import androidx.appcompat.content.res.AppCompatResources
 import androidx.core.content.ContextCompat
 import androidx.databinding.BindingAdapter
 import androidx.navigation.NavController
@@ -61,7 +62,12 @@ val Context.systemAnimationsEnabled: Boolean
 
 fun Context.buildAlertDialog() = try {
     // Try material design first
-    MaterialAlertDialogBuilder(this)
+    MaterialAlertDialogBuilder(this).also { builder ->
+        val panel = TypedValue()
+        if (theme.resolveAttribute(R.attr.dialogPanelBackground, panel, true)) {
+            builder.setBackground(AppCompatResources.getDrawable(builder.context, panel.resourceId))
+        }
+    }
 } catch (e: Exception) {
     AlertDialog.Builder(this)
 }

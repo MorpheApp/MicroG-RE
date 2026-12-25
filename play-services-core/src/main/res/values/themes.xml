@@ -6,7 +6,7 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
 
     <!-- ============================================================
-         MicroG RE Material 3 Expressive theme system
+         Morphe MicroG Material 3 Expressive theme system
          Theme.Base carries the full md_theme palette (light colors in
          values/colors.xml, dark in values-night/colors.xml). On API 31+
          UpdaterApplication applies DynamicColors over it at runtime, so
@@ -31,6 +31,7 @@
         <item name="popupMenuBackground">@drawable/popup_menu_background</item>
         <item name="actionOverflowMenuStyle">@style/Widget.MicroG.PopupMenu.Overflow</item>
         <item name="materialAlertDialogTheme">@style/Theme.Component.Material.AlertDialog</item>
+        <item name="dialogPanelBackground">@drawable/dialog_panel_background</item>
         <item name="snackbarStyle">@style/Theme.Component.Material.Snackbar</item>
         <item name="switchPreferenceCompatStyle">@style/Theme.Component.Material.SwitchPreferenceCompat</item>
         <item name="switchBarPreferenceStyle">@style/Theme.Component.SwitchBarPreference</item>
@@ -195,7 +196,7 @@
         <item name="colorSurfaceContainerHighest">@color/md_theme_surfaceContainerHighest</item>
     </style>
 
-    <!-- MicroG RE aliases -->
+    <!-- Morphe MicroG aliases -->
     <style name="AppTheme" parent="@style/Theme.Base.DayNight.NoActionBar" />
     <style name="AppTheme.Base" parent="@style/Theme.Base.DayNight.NoActionBar" />
     <style name="AppTheme.Login" parent="@style/AppTheme.Base" />

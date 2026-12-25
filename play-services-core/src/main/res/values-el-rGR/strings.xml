@@ -141,7 +141,7 @@
     <string name="pref_auth_allow_find_devices_title">Να επιτρέπεται η ανταπόκριση στο Google Device Finder</string>
     <string name="pref_auth_allow_find_devices_summary">Όταν είναι ενεργοποιημένο, η συσκευή μπορεί να ανταποκρίνεται σε ειδοποιήσεις Find My Device από το Google (απαιτείται Cloud Messaging).</string>
     <string name="pref_auth_trust_package_override_request_title">Χειροκίνητη έγκριση αιτημάτων εξουσίωσης από όλες τις εφαρμογές</string>
-    <string name="pref_auth_trust_package_override_request_summary">Όταν είναι ενεργοποιημένο, αποδέχεται αυτόματα τα διαλογικά παράθυρα που ζητούν τοκεν πρόσβασης στον λογαριασμό Google από εφαρμογές που δεν είναι εγγεγραμμένες στο MicroG-RE.</string>
+    <string name="pref_auth_trust_package_override_request_summary">Όταν είναι ενεργοποιημένο, αποδέχεται αυτόματα τα διαλόγα που ζητούν διακριτικά πρόσβασης στον λογαριασμό Google από εφαρμογές που δεν είναι εγγεγραμμένες στο MicroG.</string>
     <string name="pref_checkin_enable_summary">Εγγράφει το τηλέφωνο σας στις υπηρεσίες Google και δημιουργεί έναν μοναδικό αναγνωριστικό συσκευής. Το microG αφαιρεί τα στοιχεία ταυτοποίησης εκτός από το όνομα του λογαριασμού Google από τα δεδομένα εγγραφής.</string>
     <string name="pref_device_registration_android_id">Android ID</string>
     <string name="checkin_not_registered">Μη εγγεγραμμένο</string>
@@ -181,12 +181,12 @@
     <string name="pref_gcm_enable_mcs_summary">Το Cloud Messaging είναι πάροχος ειδοποιήσεων push που χρησιμοποιείται από πολλές εφαρμογές τρίτων. Για να το χρησιμοποιήσετε, πρέπει να ενεργοποιήσετε την εγγραφή συσκευής.</string>
     <string name="pref_gcm_confirm_new_apps_title">Επιβεβαίωση νέων εφαρμογών</string>
     <string name="pref_gcm_confirm_new_apps_summary">Ερωτηθείτε πριν από την εγγραφή μιας νέας εφαρμογής για να λάβετε ειδοποιήσεις</string>
-    <string name="pref_about_title">Πληροφορίες για το MicroG RE</string>
+    <string name="pref_about_title">Πληροφορίες για το MicroG</string>
     <string name="pref_hide_launcher_icon">Απόκρυψη εικονιδίου στο launcher</string>
     <string name="hide_launcher_icon_dialog_message">Εάν ενεργοποιηθεί, το MicroG θα κρυφτεί στоν εκκινητή εφαρμογών σας. Το MicroG μπορεί να ανоιχτεί από τις πληροφορίες εφαρμογής στη λίστα εφαρμογών συστήματоς της συσκευής σας.</string>
     <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
     <string name="hide_launcher_icon_switch_title">Μεταключение στην έκδοση χωρίς εικονίδιο;</string>
-    <string name="hide_launcher_icon_switch_message">Αυτή η έκδοση δεν μπορεί να κρύψει το εικονίδιό της. Για να το κρύψει, το MicroG RE θα κατεβάσει την έκδοση χωρίς εικονίδιο από το GitHub και θα την εγκαταστήσει πάνω από αυτήν. Οι λογαριασμοί και οι ρυθμίσεις σας διατηρούνται.\n\nΣτη συνέχεια, ανοίξτε το MicroG RE από τη σελίδα Πληροφορίες εφαρμογής στις ρυθμίσεις της συσκευής σας.</string>
+    <string name="hide_launcher_icon_switch_message">Αυτή η έκδοση δεν μπορεί να κρύψει το εικονίδιό της. Για να το κρύψει, το MicroG θα κατεβάσει την έκδοση χωρίς εικονίδιο από το GitHub και θα την εγκαταστήσει πάνω από αυτήν. Οι λογαριασμοί και οι ρυθμίσεις σας διατηρούνται.\n\nΣτη συνέχεια, ανοίξτε το MicroG από τη σελίδα Πληροφοριών εφαρμογής στις ρυθμίσεις της συσκευής σας.</string>
     <string name="hide_launcher_icon_switch_action">Λήψη και εγκατάσταση</string>
     <string name="hide_launcher_icon_updating_title">Παρακαλώ περιμένετε όσο ενημερώνεται η εφαρμογή</string>
     <string name="pref_language_title">Γλώσσα</string>
@@ -200,6 +200,8 @@
     <string name="prefcat_app_settings_updates">Ενημερώσεις</string>
     <string name="pref_pure_black_title">Καθαρό μαύρο</string>
     <string name="pref_pure_black_summary">Χρήση αληθινών μαύρων φόντων στη σκοτεινή λειτουργία</string>
+    <string name="pref_blur_effect_title">Εφέ θολώματος</string>
+    <string name="pref_blur_effect_summary">Θόλωμα του περιεχομένου πίσω από μενού, διαλόγους και πλωτά κουμπιά</string>
     <!-- Contributors and supporters sheets (opened from About), as in Morphe Manager -->
     <string name="people_all_time">Όλος ο χρόνος</string>
     <string name="people_6_months">6 μήνες</string>
@@ -238,13 +240,13 @@
     <string name="update_open_settings">Ρυθμίσεις</string>
     <string name="update_check_failed">Δεν ήταν δυνατός ο έλεγχος για ενημερώσεις. Ελέγξτε τη σύνδεσή σας και δοκιμάσττε ξανά.</string>
     <string name="update_up_to_date_title">Είστε ενημερωμένоι</string>
-    <string name="update_up_to_date_message">Το MicroG RE v%s είναι η τελευταία έκδοση.</string>
+    <string name="update_up_to_date_message">Το MicroG v%s είναι η τελευταία έκδοση.</string>
     <string name="about_update_available">Διαθέσιμη ενημέρωση: %s</string>
     <string name="update_notification_title">Διαθέσιμη ενημέρωση</string>
     <string name="update_notification_text">Νέα έκδοση v%s είναι διαθέσιμη. Πατήστε για ενημέρωση</string>
     <string name="update_notification_channel">Ενημερώσεις</string>
     <string name="update_notification_permission_title">Ειδοποιήσεις</string>
-    <string name="update_notification_permission_message">Για να σας ενημερώσουμε όταν είναι διαθέσιμη μια νέα ενημέρωση, το MicroG RE χρειάζεται άδεια για την αποστολή ειδοποιήσεων. Παρακαλούμε επιτρέψτε τις ειδοποιήσεις ώστε να λαμβάνετε ειδοποιήσεις ενημέρωσης.</string>
+    <string name="update_notification_permission_message">Για να σας ενημερώσουμε όταν είναι διαθέσιμη μια νέα ενημέρωση, το MicroG χρειάζεται άδεια για να στέλνει ειδοποιήσεις. Παρακαλούμε επιτρέψτε τις ειδοποιήσεις ώστε να λαμβάνετε ειδοποιήσεις για ενημερώσεις.</string>
     <string name="update_notification_permission_allow">Να επιτρέπεται</string>
     <string name="update_notification_permission_not_now">Όχι τώρα</string>
     <string name="update_notification_permission_open_settings">Άνοιγμα ρυθμίσεων</string>
@@ -512,16 +514,22 @@
     <string name="self_check_resolution_notifications">Πατήστε εδώ για να ανοίξετε τις ρυθμίσεις ειδοποιήσεων. Οι ειδοποιήσεις χρησιμοποιούνται για να διατηρήσουν το GcmService ενεργό στο παρασκήνιο όταν είναι ενεργή η βελτιστοποίηση μπαταρίας ή σε άλλες συνθήκες</string>
     <string name="self_check_name_oem_restriction">Περιορισμοί διεργασιών παρασκηνίου</string>
     <string name="self_check_resolution_oem_restriction">Το σύστημά σας ενδέχεται να περιορίζει τις διαδικασίες παρασκηνίου. Πατήστε εδώ για να ανοίξετε τον ιστότοπο Don\'t Kill My App! και να μάθετε πώς να απενεργοποιήσετε αυτούς τους περιορισμούς</string>
-    <string name="morphe_sign_in_with_google_microg_label">Σύνδεση με Google μέσω MicroG RE</string>
+    <!-- Shown when MicroG 7 or older, which has another package name, is still installed. -->
+    <string name="legacy_microg_title">Το παλιό MicroG είναι ακόμα εγκατεστημένο</string>
+    <string name="legacy_microg_uninstall_message">Οι λογαριασμοί σας αντιγράφηκαν από το παλιό MicroG v%1$s και καμία εγκατεστημένη εφαρμογή δεν φαίνεται να το χρησιμοποιεί πλέον.\n\nΘέλετε να απεγκαταστήσετε το παλιό MicroG;</string>
+    <string name="legacy_microg_in_use_message">Οι λογαριασμοί σας αντιγράφηκαν από το παλιό MicroG v%1$s, αλλά αυτές οι εφαρμογές το χρησιμοποιούν ακόμα:\n\n%2$s\n\nΕφαρμόστε ξανά τα τελευταία patches για να χρησιμοποιήσετε το νέο MicroG. Στη συνέχεια, το παλιό MicroG μπορεί να απεγκατασταθεί.</string>
+    <string name="legacy_microg_uninstall">Απεγκατάσταση</string>
+    <string name="legacy_microg_notification_text">Καμία εφαρμογή δεν φαίνεται να το χρησιμοποιεί πλέον. Πατήστε για να το απεγκαταστήσετε.</string>
+    <string name="morphe_sign_in_with_google_microg_label">Σύνδεση με Google μέσω MicroG</string>
     <string name="self_check_patched_app_installed">Εκτελείται με %1$s</string>
     <string name="self_check_action_download_morphe">Λήψη του Morphe</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
     <string name="abi_mismatch_title">Εγκαταστάθηκε λάθος παραλλαγή αρχιτεκτονικής</string>
-    <string name="abi_mismatch_message">"Αυτή η έκδοση του MicroG RE περιέχει μόνο βιβλιοθήκες 64-bit (arm64), αλλά αυτή η συσκευή εκτελεί έναν χώρο χρηστών 32-bit.
+    <string name="abi_mismatch_message">"Αυτή η έκδοση του MicroG περιλαμβάνει μόνο βιβλιοθήκες 64-bit (arm64), αλλά αυτή η συσκευή εκτελεί έναν χώρο χρηστών 32-bit.
 
-Οι λειτουργίες που απαιτούν Conscrypt (σύνδεση σε λογαριασμό, streaming, BotGuard, spoof ροών βίντεο, SponsorBlock, Return YouTube Dislike κ.λπ.) δεν θα λειτουργήσουν σωστά και μπορεί να προκαλέσουν προβλήματα αναπαραγωγής ή το μήνυμα \"Unable to find a default SSL provider\".
+Οι λειτουργίες που απαιτούν Conscrypt (σύνδεση λογαριασμού, streaming, BotGuard, spoof ροών βίντεο, SponsorBlock, Return YouTube Dislike κ.λπ.) δεν θα λειτουργήσουν σωστά και μπορεί να προκαλέσουν προβλήματα αναπαραγωγής ή το μήνυμα \"Unable to find a default SSL provider\".
 
-Εγκαταστήστε αντί για αυτό το APK ARMv7 ή το Universal APK."</string>
+Εγκαταστήστε αντί για αυτό το ARMv7 ή το Universal APK."</string>
     <string name="abi_mismatch_download_armv7">Λήψη ARMv7 APK</string>
     <string name="abi_mismatch_downloading_title">Λήψη σωστής παραλλαγής…</string>
     <!-- Toast shown after a crash log file is written -->

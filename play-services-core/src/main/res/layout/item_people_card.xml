@@ -21,12 +21,14 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    android:layout_marginBottom="-8dp"
     android:clipChildren="false"
     android:clipToPadding="false"
     android:paddingBottom="10dp">
 
     <!-- Outer wrapper reserves unclipped room for the card's bottom shadow and keeps
          RecyclerView's item alpha animation separate from card_root's scale animation.
+         The negative margin gives most of that room back to the row below.
          8dp top padding leaves room for the arrow rising out of the card's top edge. -->
     <LinearLayout
         android:id="@+id/card_root"

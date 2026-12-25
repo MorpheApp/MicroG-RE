@@ -136,6 +136,10 @@
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <!-- To copy the settings of MicroG 7 and older, which has another package name, and then
+         offer to uninstall it. -->
+    <uses-permission android:name="app.revanced.android.gms.permission.READ_SETTINGS" />
+    <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" />
     <!-- Needed to read arbitrary apps' signatures (FIDO2 caller verification, privileged-app
          checks, spoofing lookups). Real GMS gets this as a system app; a sideloaded GMS
          replacement must declare it to stay visible to all packages on API 30+. -->
@@ -225,8 +229,8 @@
         android:forceQueryable="true"
         android:fullBackupContent="@xml/backup_rules"
         android:fullBackupOnly="true"
-        android:icon="@mipmap/ic_launcher"
-        android:roundIcon="@mipmap/ic_launcher_round"
+        android:icon="@drawable/ic_launcher"
+        android:roundIcon="@drawable/ic_launcher_round"
         android:label="${appLabel}"
         android:localeConfig="@xml/locales_config"
         android:multiArch="true"
@@ -240,7 +244,7 @@
              for Google's servers: our release/debug signatures differ from Google's key.
              PackageSpoofUtils reads this exact name (BASE_PACKAGE_NAME.android.gms...). -->
         <meta-data
-            android:name="app.revanced.android.gms.SPOOFED_PACKAGE_SIGNATURE"
+            android:name="${basePackageName}.android.gms.SPOOFED_PACKAGE_SIGNATURE"
             android:value="38918a453d07199354f8b19af05ec6562ced5788" />
 
         <!-- Provision -->
@@ -826,7 +830,7 @@
         <service
             android:name="com.google.android.gms.auth.api.credentials.credman.service.GoogleIdService"
             android:exported="true"
-            android:icon="@mipmap/ic_launcher"
+            android:icon="@drawable/ic_launcher"
             android:label="@string/morphe_sign_in_with_google_microg_label"
             android:permission="android.permission.BIND_CREDENTIAL_PROVIDER_SERVICE"
             tools:targetApi="34">
@@ -950,10 +954,10 @@
         <activity
             android:name="org.microg.gms.ui.MainSettingsActivity"
             android:exported="true"
-            android:icon="@mipmap/ic_launcher"
+            android:icon="@drawable/ic_launcher"
             android:label="@string/gms_settings_name"
             android:process=":ui"
-            android:roundIcon="@mipmap/ic_launcher_round"
+            android:roundIcon="@drawable/ic_launcher_round"
             android:taskAffinity="org.microg.gms.settings">
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
@@ -989,9 +993,9 @@
             android:name="org.microg.gms.ui.SettingsActivityLauncher"
             android:enabled="${launcherIconEnabled}"
             android:exported="true"
-            android:icon="@mipmap/ic_launcher"
+            android:icon="@drawable/ic_launcher"
             android:label="@string/gms_app_name"
-            android:roundIcon="@mipmap/ic_launcher_round"
+            android:roundIcon="@drawable/ic_launcher_round"
             android:targetActivity="org.microg.gms.ui.MainSettingsActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -1029,17 +1033,17 @@
 
         <activity
             android:name="org.microg.gms.ui.SettingsDashboardActivity"
-            android:icon="@mipmap/ic_launcher"
+            android:icon="@drawable/ic_launcher"
             android:label="Legacy microG Settings"
             android:process=":ui"
-            android:roundIcon="@mipmap/ic_launcher_round"
+            android:roundIcon="@drawable/ic_launcher_round"
             android:taskAffinity="org.microg.gms.settings" />
 
         <!-- microG Settings embedded in System Settings on SDK 23 and newer -->
         <activity-alias
             android:name="org.microg.gms.ui.SettingsActivityLink"
             android:exported="true"
-            android:icon="@mipmap/ic_launcher"
+            android:icon="@drawable/ic_launcher"
             android:label="@string/gms_settings_name"
             android:targetActivity="org.microg.gms.ui.MainSettingsActivity">
             <intent-filter>
@@ -1212,6 +1216,22 @@
             android:exported="true">
             <intent-filter>
                 <action android:name="${basePackageName}.android.gms.potokens.service.START" />
+            </intent-filter>
+        </service>
+
+        <!-- These actions do not depend on the package name of MicroG, so they stay the same if that changes. -->
+        <service
+            android:name="org.microg.gms.potokens.MorpheApiPoTokensService"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="app.morphe.microg.api.potokens.service.START" />
+            </intent-filter>
+        </service>
+        <service
+            android:name="org.microg.gms.potokens.MorpheLocalPoTokensService"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="app.morphe.microg.local.potokens.service.START" />
             </intent-filter>
         </service>
 

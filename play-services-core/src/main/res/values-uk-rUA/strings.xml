@@ -141,7 +141,7 @@
     <string name="pref_auth_allow_find_devices_title">Дозволити відповідати на запити Google Device Finder</string>
     <string name="pref_auth_allow_find_devices_summary">Якщо ввімкнено, пристрій може реагувати на сповіщення \"Знайти мій пристрій\" від Google (потрібен Cloud Messaging).</string>
     <string name="pref_auth_trust_package_override_request_title">Автоматично надавати дозволи на запити від усіх застосунків</string>
-    <string name="pref_auth_trust_package_override_request_summary">Якщо цю функцію увімкнено, вона автоматично приймає діалоги із запитами на отримання токенів доступу до облікового запису Google від застосунків, які не зареєстровані в MicroG-RE.</string>
+    <string name="pref_auth_trust_package_override_request_summary">Якщо цю функцію увімкнено, вона автоматично приймає діалоги із запитами на отримання токенів доступу до облікового запису Google від застосунків, які не зареєстровані в MicroG.</string>
     <string name="pref_checkin_enable_summary">Реєструє ваш пристрій у сервісах Google та створює унікальний ідентифікатор пристрою. microG видаляє з реєстраційних даних ідентифікаційні фрагменти, окрім імені вашого облікового запису Google.</string>
     <string name="pref_device_registration_android_id">Android ID</string>
     <string name="checkin_not_registered">Не зареєстровано</string>
@@ -181,12 +181,12 @@
     <string name="pref_gcm_enable_mcs_summary">Cloud Messaging - це постачальник push-сповіщень, який використовують багато сторонніх застосунків. Щоб його використовувати, потрібно ввімкнути реєстрацію пристрою.</string>
     <string name="pref_gcm_confirm_new_apps_title">Підтвердити нові застосунки</string>
     <string name="pref_gcm_confirm_new_apps_summary">Запитувати перед реєстрацією нового застосунку для отримання push-сповіщень</string>
-    <string name="pref_about_title">Про MicroG RE</string>
+    <string name="pref_about_title">Про MicroG</string>
     <string name="pref_hide_launcher_icon">Приховати значок у лаунчері</string>
     <string name="hide_launcher_icon_dialog_message">Якщо увімкнено, MicroG буде приховано в лаунчері. MicroG можна відкрити через інформацію про застосунок у системному списку застосунків пристрою.</string>
     <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
     <string name="hide_launcher_icon_switch_title">Перейти на збірку без значка?</string>
-    <string name="hide_launcher_icon_switch_message">Ця збірка не може приховати свій значок. Щоб приховати його, MicroG RE завантажить збірку без значка з GitHub і встановить її поверх цієї. Ваші облікові записи та налаштування буде збережено.\n\nПісля цього відкрийте MicroG RE зі сторінки \"Про застосунок\" у налаштуваннях пристрою.</string>
+    <string name="hide_launcher_icon_switch_message">Ця збірка не може приховати свій значок. Щоб приховати його, MicroG завантажить збірку без значка з GitHub і встановить її поверх цієї. Ваші облікові записи та налаштування буде збережено.\n\nПісля цього відкрийте MicroG зі сторінки \"Про застосунок\" у налаштуваннях пристрою.</string>
     <string name="hide_launcher_icon_switch_action">Завантажити та встановити</string>
     <string name="hide_launcher_icon_updating_title">Зачекайте, поки застосунок оновлюється</string>
     <string name="pref_language_title">Мова</string>
@@ -200,6 +200,8 @@
     <string name="prefcat_app_settings_updates">Оновлення</string>
     <string name="pref_pure_black_title">Чисто чорний</string>
     <string name="pref_pure_black_summary">Використовує справді чорний фон у темному режимі</string>
+    <string name="pref_blur_effect_title">Ефект розмиття</string>
+    <string name="pref_blur_effect_summary">Розмити вміст за меню, діалогами та плаваючими кнопками</string>
     <!-- Contributors and supporters sheets (opened from About), as in Morphe Manager -->
     <string name="people_all_time">За весь час</string>
     <string name="people_6_months">6 місяців</string>
@@ -238,13 +240,13 @@
     <string name="update_open_settings">Налаштування</string>
     <string name="update_check_failed">Не вдалося перевірити наявність оновлень. Перевірте з\'єднання та спробуйте ще раз.</string>
     <string name="update_up_to_date_title">У вас актуальна версія</string>
-    <string name="update_up_to_date_message">MicroG RE v%s - остання версія.</string>
+    <string name="update_up_to_date_message">MicroG v%s - остання версія.</string>
     <string name="about_update_available">Доступне оновлення: %s</string>
     <string name="update_notification_title">Доступне оновлення</string>
     <string name="update_notification_text">Доступна нова версія v%s, натисніть, щоб оновити</string>
     <string name="update_notification_channel">Оновлення</string>
     <string name="update_notification_permission_title">Сповіщення</string>
-    <string name="update_notification_permission_message">Щоб повідомляти вас про нові оновлення, MicroG RE потребує дозволу на надсилання сповіщень. Дозвольте сповіщення, щоб оповіщення про оновлення доходили до вас.</string>
+    <string name="update_notification_permission_message">Щоб повідомляти вас про нові оновлення, MicroG потребує дозволу на надсилання сповіщень. Дозвольте сповіщення, щоб оповіщення про оновлення доходили до вас.</string>
     <string name="update_notification_permission_allow">Дозволити</string>
     <string name="update_notification_permission_not_now">Не зараз</string>
     <string name="update_notification_permission_open_settings">Відкрити налаштування</string>
@@ -512,16 +514,22 @@
     <string name="self_check_resolution_notifications">Натисніть тут, щоб відкрити налаштування сповіщень. Сповіщення використовуються для того, щоб GcmService працював у фоновому режимі, коли ввімкнено оптимізацію батареї або за інших умов</string>
     <string name="self_check_name_oem_restriction">Обмеження фонових процесів</string>
     <string name="self_check_resolution_oem_restriction">Ваша система може обмежувати фонові процеси. Натисніть тут, щоб відкрити сайт Don\'t Kill My App! і дізнатися, як вимкнути ці обмеження</string>
-    <string name="morphe_sign_in_with_google_microg_label">Увійти через Google за допомогою MicroG RE</string>
+    <!-- Shown when MicroG 7 or older, which has another package name, is still installed. -->
+    <string name="legacy_microg_title">Стара версія MicroG все ще встановлена</string>
+    <string name="legacy_microg_uninstall_message">Ваші облікові записи були скопійовані зі старого MicroG v%1$s, і, схоже, жоден зі встановлених застосунків більше його не використовує.\n\nБажаєте видалити старий MicroG?</string>
+    <string name="legacy_microg_in_use_message">Ваші облікові записи були скопійовані зі старого MicroG v%1$s, але ці застосунки все ще використовують його:\n\n%2$s\n\nПропатчіть їх знову за допомогою останніх патчів, щоб використовувати новий MicroG. Після цього старий MicroG можна буде видалити.</string>
+    <string name="legacy_microg_uninstall">Видалити</string>
+    <string name="legacy_microg_notification_text">Схоже, жоден застосунок більше його не використовує. Натисніть, щоб видалити його.</string>
+    <string name="morphe_sign_in_with_google_microg_label">Увійти через Google за допомогою MicroG</string>
     <string name="self_check_patched_app_installed">Працює з %1$s</string>
     <string name="self_check_action_download_morphe">Завантажити Morphe</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
     <string name="abi_mismatch_title">Встановлено неправильний варіант архітектури</string>
-    <string name="abi_mismatch_message">"Ця збірка MicroG RE містить лише 64-бітні (arm64) бібліотеки, але цей пристрій використовує 32-бітний користувацький простір.
+    <string name="abi_mismatch_message">"Ця збірка MicroG містить лише 64-бітні (arm64) бібліотеки, але цей пристрій використовує 32-бітний користувацький простір.
 
-Функції, яким потрібен Conscrypt (вхід в обліковий запис, потокове відтворення, BotGuard, Підміна відеопотоків, SponsorBlock, Return YouTube Dislike тощо), працюватимуть некоректно й можуть спричинити проблеми з відтворенням або помилку \"Unable to find a default SSL provider\".
+Функції, яким потрібен Conscrypt (вхід в обліковий запис, стрімінг, BotGuard, підміна відеопотоків, SponsorBlock, Return YouTube Dislike тощо), працюватимуть некоректно і можуть спричинити проблеми з відтворенням або помилку \"Unable to find a default SSL provider\".
 
-Замість цього встановіть APK ARMv7 або Universal."</string>
+Замість цього встановіть файл APK для ARMv7 або універсальний."</string>
     <string name="abi_mismatch_download_armv7">Завантажити APK ARMv7</string>
     <string name="abi_mismatch_downloading_title">Завантаження правильного варіанту…</string>
     <!-- Toast shown after a crash log file is written -->

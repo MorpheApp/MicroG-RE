@@ -141,7 +141,7 @@ Nastavite geslo, PIN ali vzorec za zaklepanje zaslona."</string>
     <string name="pref_auth_allow_find_devices_title">Dovoliti odziv na Google Finder naprave</string>
     <string name="pref_auth_allow_find_devices_summary">Ko je omogočeno, lahko naprava odgovarja na obvestila Find My Device od Google (zahteva se Cloud Messaging).</string>
     <string name="pref_auth_trust_package_override_request_title">Samodejno odobri zahtevke za avtorizacijo iz vseh aplikacij</string>
-    <string name="pref_auth_trust_package_override_request_summary">Ko je ta možnost omogočena, samodejno potrdi dialoge, ki zahtevajo dostopne žetone za Googlov račun iz aplikacij, ki niso registrirane v MicroG-RE.</string>
+    <string name="pref_auth_trust_package_override_request_summary">Ko je omogočeno, samodejno sprejme dialoge, ki zahtevajo dostopne žetone za Google račun iz aplikacij, ki niso registrirane v MicroG.</string>
     <string name="pref_checkin_enable_summary">Registrira vašo napravo v storitve Google in ustvari edinstven identifikator naprave. microG iz registracijskih podatkov odstrani vse identifikacijske dele razen imena vašega Googlovega računa.</string>
     <string name="pref_device_registration_android_id">Android ID</string>
     <string name="checkin_not_registered">Ni registrirano</string>
@@ -181,12 +181,12 @@ Nastavite geslo, PIN ali vzorec za zaklepanje zaslona."</string>
     <string name="pref_gcm_enable_mcs_summary">Cloud Messaging je ponudnik potisnih obvestil, ki ga uporabljajo številne tretje aplikacije. Za njegovo uporabo morate omogočiti registracijo naprave.</string>
     <string name="pref_gcm_confirm_new_apps_title">Potrdite nove aplikacije</string>
     <string name="pref_gcm_confirm_new_apps_summary">Vprašaj pred registracijo nove aplikacije za prejem potisnih obvestil</string>
-    <string name="pref_about_title">O programu MicroG RE</string>
+    <string name="pref_about_title">O MicroG</string>
     <string name="pref_hide_launcher_icon">Skrij ikono v lanserju</string>
     <string name="hide_launcher_icon_dialog_message">Če je omogočeno, bo MicroG skrit v zaganjalniku aplikacij. MicroG lahko odprete iz podatkov o aplikaciji, ki jih najdete na seznamu sistemskih aplikacij v vaši napravi.</string>
     <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
     <string name="hide_launcher_icon_switch_title">Preklopite na različico brez ikone?</string>
-    <string name="hide_launcher_icon_switch_message">Ta različica ne more skriti svoje ikone. Da jo skrijete, bo MicroG RE različico brez ikone prevedel z GitHub-a in jo namestil čez trenutno. Vaši računi in nastavitve bodo ohranjeni.\n\nNato MicroG RE odprite na strani z informacijami o aplikaciji v nastavitvah napravy.</string>
+    <string name="hide_launcher_icon_switch_message">Ta različica ne more skriti svoje ikone. Da jo skrije, bo MicroG s strani GitHub prenزل različico brez ikone in jo namestil čez trenutno. Vaši računi in nastavitve bodo ohranjeni.\n\nNato MicroG odprite na strani z informacijami o aplikaciji v nastavitvah naprave.</string>
     <string name="hide_launcher_icon_switch_action">Prenesi in namesti</string>
     <string name="hide_launcher_icon_updating_title">Počakajte, da se aplikacija posodobi</string>
     <string name="pref_language_title">Jezik</string>
@@ -200,6 +200,8 @@ Nastavite geslo, PIN ali vzorec za zaklepanje zaslona."</string>
     <string name="prefcat_app_settings_updates">Posodobitve</string>
     <string name="pref_pure_black_title">Čisto črno</string>
     <string name="pref_pure_black_summary">V temi modi uporablja prava črna ozadja</string>
+    <string name="pref_blur_effect_title">Efekt zamegljivanja</string>
+    <string name="pref_blur_effect_summary">Zamegli vsebino za meniji, dialogi in plutajoči gumbi</string>
     <!-- Contributors and supporters sheets (opened from About), as in Morphe Manager -->
     <string name="people_all_time">Vse čas</string>
     <string name="people_6_months">6 mesecev</string>
@@ -238,13 +240,13 @@ Nastavite geslo, PIN ali vzorec za zaklepanje zaslona."</string>
     <string name="update_open_settings">Nastavitve</string>
     <string name="update_check_failed">Posodobitev ni bilo mogoče preveriti. Preverite povezavo in poskusite znova.</string>
     <string name="update_up_to_date_title">Na tekočem ste</string>
-    <string name="update_up_to_date_message">MicroG RE v%s je najnovija različica.</string>
+    <string name="update_up_to_date_message">MicroG v%s je najnovejša različica.</string>
     <string name="about_update_available">Na voljo je posodobitev: %s</string>
     <string name="update_notification_title">Na voljo je posodobitev</string>
     <string name="update_notification_text">Na voljo je nova različica v%s, tapnite za posodobitev</string>
     <string name="update_notification_channel">Posodobitve</string>
     <string name="update_notification_permission_title">Obvestila</string>
-    <string name="update_notification_permission_message">Da bi vas obvestili, ko je na voljo nova posodobitev, MicroG RE potrebuje dovoljenje za pošiljanje obvestil. Prosimo, dovolite obvestila, da vas lahko dosežejo opozorila o posodobitvah.</string>
+    <string name="update_notification_permission_message">Da bi vas obvestili, ko je na voljo nova posodobitev, potrebuje MicroG dovoljenje za pošiljanje obvestil. Prosimo, dovolite obvestila, da vas bodo opomniki o posodobitvah dosegli.</string>
     <string name="update_notification_permission_allow">Dovoli</string>
     <string name="update_notification_permission_not_now">Ne zdaj</string>
     <string name="update_notification_permission_open_settings">Odpri nastavitve</string>
@@ -513,14 +515,20 @@ Nekatere aplikacije se morda ne bodo mogle ponovno registrirati po tej akciji. P
     <string name="self_check_resolution_notifications">Kliknite tukaj, da odprete nastavitve obvestil. Obvestila se uporabljajo za ohranjanje GcmService v ozadju, ko je vključena optimizacija baterije ali v drugih pogojih</string>
     <string name="self_check_name_oem_restriction">Omejitve procesov v ozadju</string>
     <string name="self_check_resolution_oem_restriction">Vaš sistem lahko omejuje ozadnje procese. Tapnite tukaj, da odprete spletno mesto Don\'t Kill My App! in se naučite, kako onemogočiti te omejitve</string>
-    <string name="morphe_sign_in_with_google_microg_label">Prijava z Googlom prek MicroG RE</string>
+    <!-- Shown when MicroG 7 or older, which has another package name, is still installed. -->
+    <string name="legacy_microg_title">Stari MicroG je še vedno nameščen</string>
+    <string name="legacy_microg_uninstall_message">Vaši računi so bili kopirani iz starega MicroG v%1$s in se zdi, da ga nobena nameščena aplikacija več ne uporablja.\n\nŽelite odmeščiti stari MicroG?</string>
+    <string name="legacy_microg_in_use_message">Vaši računi so bili kopirani iz starega MicroG v%1$s, vendar ga te aplikacije še vedno uporabljajo:\n\n%2$s\n\nPonovite njihovo zakrpo z najnovejšimi zakrpami, da boste lahko uporabili novi MicroG. Potem bo mogoče odmeščiti stari MicroG.</string>
+    <string name="legacy_microg_uninstall">Odmešči</string>
+    <string name="legacy_microg_notification_text">Zdi se, da aplikacija več ne uporablja. Tapnite za odnamev.</string>
+    <string name="morphe_sign_in_with_google_microg_label">Prijava z Googlom preko MicroG</string>
     <string name="self_check_patched_app_installed">Deluje z %1$s</string>
     <string name="self_check_action_download_morphe">Prenesi Morphe</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
     <string name="abi_mismatch_title">Nameščena je napačna arhitekturna različica</string>
-    <string name="abi_mismatch_message">"Ta različica MicroG RE vsebuje le 64-bitne (arm64) knjižnice, vendar ta naprava uporablja 32-bitni uporabniški prostor.
+    <string name="abi_mismatch_message">"Ta različica MicroG vsebuje samo 64-bitne (arm64) knjižnice, vendar ta naprava uporablja 32-bitni uporabniški prostor.
 
-Funkcije, ki potrebujejo Conscrypt (prijava v račun, pretakanje, BotGuard, simulacija videopostokov, SponsorBlock, Return YouTube Dislike itd.), ne bodo delovale pravilno in lahko povzročijo težave pri predvajanju ali napako \"Unable to find a default SSL provider\".
+Funkcije, ki potrebujejo Conscrypt (prijava v račun, pretakanje, BotGuard, simulacija videopostavkov, SponsorBlock, Return YouTube Dislike itd.), ne bodo delovale pravilno in lahko povzročijo težave pri predvajanju ali napako \"Unable to find a default SSL provider\".
 
 Namesto tega namestite ARMv7 ali Universal APK."</string>
     <string name="abi_mismatch_download_armv7">Prenesi ARMv7 APK</string>

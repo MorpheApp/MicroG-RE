@@ -141,7 +141,7 @@
     <string name="pref_auth_allow_find_devices_title">Find Hub への応答を許可</string>
     <string name="pref_auth_allow_find_devices_summary">この機能を有効にすると、デバイスは Google からの「Find My Device」通知に応答できるようになります（クラウド メッセージングが必要です）。</string>
     <string name="pref_auth_trust_package_override_request_title">すべてのアプリからの認証リクエストを自動的に許可する</string>
-    <string name="pref_auth_trust_package_override_request_summary">有効にすると、MicroG-REに登録されていないアプリからのGoogleアカウントアクセストークンをリクエストするダイアログを自動的に承認します。</string>
+    <string name="pref_auth_trust_package_override_request_summary">この機能を有効にすると、MicroG に登録されていないアプリから Google アカウントのアクセス トークンを要求するダイアログが自動的に承認されます。</string>
     <string name="pref_checkin_enable_summary">お使いのデバイスを Google サービスに登録し、固有のデバイス識別子を作成します。microG は、登録データから Google アカウント名以外の識別情報を削除します。</string>
     <string name="pref_device_registration_android_id">Android ID</string>
     <string name="checkin_not_registered">登録されていません</string>
@@ -181,12 +181,12 @@
     <string name="pref_gcm_enable_mcs_summary">クラウド メッセージングは​​、多くのサードパーティ製アプリで使用されているプッシュ通知プロバイダーです。利用するには、デバイス登録を有効にする必要があります。</string>
     <string name="pref_gcm_confirm_new_apps_title">新しいアプリの確認</string>
     <string name="pref_gcm_confirm_new_apps_summary">新しいアプリをプッシュ通知登録する前に確認します</string>
-    <string name="pref_about_title">MicroG RE について</string>
+    <string name="pref_about_title">MicroG について</string>
     <string name="pref_hide_launcher_icon">ランチャーにアイコンを表示しない</string>
     <string name="hide_launcher_icon_dialog_message">この機能を有効にすると、MicroG はアプリ ランチャーから非表示になります。MicroG は、デバイスのシステムアプリ一覧にあるアプリ情報から開くことができます。</string>
     <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
     <string name="hide_launcher_icon_switch_title">アイコンなしビルドに切り替えますか？</string>
-    <string name="hide_launcher_icon_switch_message">このビルドではアイコンを非表示にできません。非表示にするには、MicroG REがGitHubからアイコンなしビルドをダウンロードし、このビルドに上書きインストールします。アカウントと設定は保持されます。\n\n完了後、デバイスの設定にあるアプリ情報ページからMicroG REを開いてください。</string>
+    <string name="hide_launcher_icon_switch_message">このビルドではアイコンを非表示にできません。非表示にするには、MicroGがGitHubからアイコンなしのビルドをダウンロードし、上書きインストールします。アカウントと設定は保持されます。\n\nその後、デバイス設定のアプリ情報ページからMicroGを開いてください。</string>
     <string name="hide_launcher_icon_switch_action">ダウンロードしてインストール</string>
     <string name="hide_launcher_icon_updating_title">アプリの更新が完了するまでしばらくお待ちください。</string>
     <string name="pref_language_title">言語</string>
@@ -200,6 +200,8 @@
     <string name="prefcat_app_settings_updates">アップデート</string>
     <string name="pref_pure_black_title">ピュアブラック</string>
     <string name="pref_pure_black_summary">ダークモードで真っ黒な背景を使用します</string>
+    <string name="pref_blur_effect_title">ぼかし効果</string>
+    <string name="pref_blur_effect_summary">メニュー、ダイアログ、フローティングボタンの背後にあるコンテンツをぼかします</string>
     <!-- Contributors and supporters sheets (opened from About), as in Morphe Manager -->
     <string name="people_all_time">全期間</string>
     <string name="people_6_months">6ヶ月</string>
@@ -232,19 +234,19 @@
     <string name="update_download_failed">ダウンロードに失敗しました。接続を確認して、もう一度お試しください。</string>
     <string name="update_signature_mismatch">アプリを更新できません。署名が異なります。</string>
     <string name="update_failed_title">更新に失敗しました</string>
-    <string name="update_download_from_website">Morpheのウェブサイトからアップデートをダウンロード</string>
+    <string name="update_download_from_website">Morphe のウェブサイトからアップデートをダウンロード</string>
     <string name="update_permission_required_title">権限が必要です</string>
     <string name="update_permission_required_message">更新をインストールするには、システム設定で MicroG に「不明なアプリのインストール」権限を許可してください。</string>
     <string name="update_open_settings">設定</string>
     <string name="update_check_failed">アップデートを確認できませんでした。接続を確認して、もう一度お試しください。</string>
     <string name="update_up_to_date_title">最新版です</string>
-    <string name="update_up_to_date_message">MicroG RE v%s は最新バージョンです。</string>
+    <string name="update_up_to_date_message">MicroG v%s は最新バージョンです。</string>
     <string name="about_update_available">利用可能な更新があります: %s</string>
     <string name="update_notification_title">更新が利用可能です</string>
     <string name="update_notification_text">新しいバージョン v%s が利用可能です。タップして更新してください</string>
     <string name="update_notification_channel">アップデート</string>
     <string name="update_notification_permission_title">通知</string>
-    <string name="update_notification_permission_message">新しいアップデートが利用可能になったときにお知らせするためには、MicroG に通知の送信権限が必要です。アップデート通知を受け取れるように、通知を許可してください。</string>
+    <string name="update_notification_permission_message">新しいアップデートが利用可能になった際にお知らせするため、MicroG に通知権限が必要です。アップデート通知を受け取れるよう、通知を許可してください。</string>
     <string name="update_notification_permission_allow">許可</string>
     <string name="update_notification_permission_not_now">今はしない</string>
     <string name="update_notification_permission_open_settings">「設定」を開く</string>
@@ -511,14 +513,20 @@
     <string name="self_check_resolution_notifications">ここをタップして通知設定を開いてください。通知は、バッテリーの最適化が有効になっている場合やその他の条件下で GcmService をバックグラウンドで実行し続けるために使用されます</string>
     <string name="self_check_name_oem_restriction">バックグラウンド処理の制限</string>
     <string name="self_check_resolution_oem_restriction">お使いのシステムによっては、バックグラウンド プロセスが制限されている場合があります。ここをタップして「Don\'t Kill My App!」サイトを開き、これらの制限を無効にする方法をご確認ください</string>
-    <string name="morphe_sign_in_with_google_microg_label">MicroG RE 経由で Google アカウントでログイン</string>
+    <!-- Shown when MicroG 7 or older, which has another package name, is still installed. -->
+    <string name="legacy_microg_title">旧バージョンの MicroG がまだインストールされています</string>
+    <string name="legacy_microg_uninstall_message">アカウントは旧バージョンの MicroG v%1$s からコピーされましたが、インストール済みのアプリではもう使用されていません。\n\n旧バージョンの MicroG をアンインストールしますか？</string>
+    <string name="legacy_microg_in_use_message">アカウントは旧バージョンの MicroG v%1$s からコピーされましたが、これらのアプリではまだ旧バージョンが使用されています：\n\n%2$s\n\n新しい MicroG を使用するには、最新のパッチで再度パッチを適用してください。その後、旧バージョンの MicroG をアンインストールできます。</string>
+    <string name="legacy_microg_uninstall">アンインストール</string>
+    <string name="legacy_microg_notification_text">このアプリはもう使用されていないようです。タップしてアンインストールしてください。</string>
+    <string name="morphe_sign_in_with_google_microg_label">MicroG 経由で Google にサインイン</string>
     <string name="self_check_patched_app_installed">%1$s が適用されたアプリのインストール</string>
     <string name="self_check_action_download_morphe">Morphe をダウンロード</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
     <string name="abi_mismatch_title">誤ったアーキテクチャ バリアントがインストールされています</string>
-    <string name="abi_mismatch_message">"この MicroG RE ビルドには 64 ビット (arm64) ライブラリのみが含まれていますが、このデバイスは 32 ビットのユーザー空間で動作しています。
+    <string name="abi_mismatch_message">"この MicroG ビルドには 64 ビット（arm64）のライブラリのみが含まれていますが、このデバイスは 32 ビットのユーザースペースで動作しています。
 
-Conscrypt を必要とする機能（アカウント ログイン、ストリーミング、BotGuard、動画ストリームの偽装、SponsorBlock、Return YouTube Dislike など）は正しく動作せず、再生の問題や \"Unable to find a default SSL provider\" というエラーが発生する可能性があります。
+Conscrypt が必要な機能（アカウント ログイン、ストリーミング、BotGuard、動画ストリームの偽装、SponsorBlock、Return YouTube Dislike など）は正常に動作せず、再生トラブルや「デフォルトの SSL プロバイダーが見つかりません」といったエラーが発生する可能性があります。
 
 代わりに ARMv7 または Universal APK をインストールしてください。"</string>
     <string name="abi_mismatch_download_armv7">ARMv7 APK をダウンロード</string>

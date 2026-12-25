@@ -141,7 +141,7 @@ Vă rugăm să configurați o parolă, un PIN sau un model de blocare."</string>
     <string name="pref_auth_allow_find_devices_title">Permiteți răspunsul la Google Device Finder</string>
     <string name="pref_auth_allow_find_devices_summary">Când este activat, dispozitivul poate răspunde la notificările Find My Device de la Google (este necesar Cloud Messaging).</string>
     <string name="pref_auth_trust_package_override_request_title">Acordă automat cererile de autorizare de la toate aplicațiile</string>
-    <string name="pref_auth_trust_package_override_request_summary">Când este activată, acceptă automat dialogurile care solicită token-uri de acces la contul Google de la aplicațiile care nu sunt înregistrate în MicroG-RE.</string>
+    <string name="pref_auth_trust_package_override_request_summary">Când este activată, acceptă automat dialogurile care solicită tokenuri de acces pentru contul Google de la aplicații care nu sunt înregistrate în MicroG.</string>
     <string name="pref_checkin_enable_summary">Înregistrează dispozitivul dvs. la serviciile Google și creează un identificator unic al dispozitivului. microG elimină informațiile de identificare, altele decât numele contului dvs. Google, din datele de înregistrare.</string>
     <string name="pref_device_registration_android_id">Înregistrarea dispozitivului la servicii Google și creează un identificator unic al dispozitivului. MicroG elimină biturile de identificare ale registrării, cu excepția numelui contului Google</string>
     <string name="checkin_not_registered">Nu este înregistrat</string>
@@ -181,12 +181,12 @@ Vă rugăm să configurați o parolă, un PIN sau un model de blocare."</string>
     <string name="pref_gcm_enable_mcs_summary">Cloud Messaging este un furnizor de notificări push utilizat de multe aplicații terțe. Pentru a-l utiliza, trebuie să activați înregistrarea dispozitivului.</string>
     <string name="pref_gcm_confirm_new_apps_title">Confirmă aplicații noi</string>
     <string name="pref_gcm_confirm_new_apps_summary">Pergăteți înainte de a înregistra o aplicație nouă pentru a primi notificări push</string>
-    <string name="pref_about_title">Despre MicroG RE</string>
+    <string name="pref_about_title">Despre MicroG</string>
     <string name="pref_hide_launcher_icon">Ascunde pictograma din lansator</string>
     <string name="hide_launcher_icon_dialog_message">Dacă este activată, MicroG va fi ascuns din lansatorul de aplicații. MicroG poate fi deschis din informațiile aplicației găsite în lista de aplicații de sistem a dispozitivului.</string>
     <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
     <string name="hide_launcher_icon_switch_title">Treci la versiunea fără iconiță?</string>
-    <string name="hide_launcher_icon_switch_message">Această versiune nu poate ascunde iconița. Pentru a o ascunde, MicroG RE va descărca versiunea fără iconiță de pe GitHub și o va instala peste aceasta. Conturile și setările tale sunt păstrate.\n\nUlterior, deschide MicroG RE din pagina Info aplicație din setările dispozitivului tău.</string>
+    <string name="hide_launcher_icon_switch_message">Această versiune nu își poate ascunde pictograma. Pentru a o ascunde, MicroG va descărca versiunea fără pictogramă de pe GitHub și o va instala peste aceasta. Conturile și setările tale sunt păstrate.\n\nUlterior, deschide MicroG din pagina Info aplicație din setările dispozitivului tău.</string>
     <string name="hide_launcher_icon_switch_action">Descărcare și instalare</string>
     <string name="hide_launcher_icon_updating_title">Te rugăm să aștepți în timp ce aplicația este actualizată</string>
     <string name="pref_language_title">Limbă</string>
@@ -200,6 +200,8 @@ Vă rugăm să configurați o parolă, un PIN sau un model de blocare."</string>
     <string name="prefcat_app_settings_updates">Actualizări</string>
     <string name="pref_pure_black_title">Negru pur</string>
     <string name="pref_pure_black_summary">Folosește fundaluri negre pure în modul întunecat</string>
+    <string name="pref_blur_effect_title">Efect de blur</string>
+    <string name="pref_blur_effect_summary">Aplică blur conținutului din spatele meniurilor, dialogurilor și butoanelor plutitoare</string>
     <!-- Contributors and supporters sheets (opened from About), as in Morphe Manager -->
     <string name="people_all_time">Tot timpul</string>
     <string name="people_6_months">6 luni</string>
@@ -238,13 +240,13 @@ Vă rugăm să configurați o parolă, un PIN sau un model de blocare."</string>
     <string name="update_open_settings">Setări</string>
     <string name="update_check_failed">Nu s-a putut verifica existența actualizărilor. Verifică conexiunea și încearcă din nou.</string>
     <string name="update_up_to_date_title">Ești la zi</string>
-    <string name="update_up_to_date_message">MicroG RE v%s este cea mai recentă versiune.</string>
+    <string name="update_up_to_date_message">MicroG v%s este cea mai recentă versiune.</string>
     <string name="about_update_available">Actualizare disponibilă: %s</string>
     <string name="update_notification_title">Actualizare disponibilă</string>
     <string name="update_notification_text">Noua versiune v%s este disponibila. Atinge pentru a actualiza</string>
     <string name="update_notification_channel">Actualizări</string>
     <string name="update_notification_permission_title">Notificări</string>
-    <string name="update_notification_permission_message">Pentru a vă informa când este disponibilă o nouă actualizare, MicroG RE are nevoie de permisiunea de a trimite notificări. Vă rugăm să permiteți notificările pentru ca alertele de actualizare să vă ajungă.</string>
+    <string name="update_notification_permission_message">Pentru a vă informa când este disponibilă o nouă actualizare, MicroG are nevoie de permisiunea de a trimite notificări. Vă rugăm să permiteți notificările pentru a primi alertele de actualizare.</string>
     <string name="update_notification_permission_allow">Permite</string>
     <string name="update_notification_permission_not_now">Nu acum</string>
     <string name="update_notification_permission_open_settings">Deschide setările</string>
@@ -512,16 +514,22 @@ Unele aplicații pot nu mai putea fi înregistrate din nou după această acțiu
     <string name="self_check_resolution_notifications">Apăsați aici pentru a deschide setările de notificări. Notificările sunt utilizate pentru a menține GcmService activ în fundal când optimizarea bateriei este activă sau în alte condiții</string>
     <string name="self_check_name_oem_restriction">Restricții de procese de fundal</string>
     <string name="self_check_resolution_oem_restriction">Sistemul dvs. poate restricționa procesele de fundal. Atingeți aici pentru a deschide site-ul Don\'t Kill My App! și a afla cum să dezactivați aceste restricții</string>
-    <string name="morphe_sign_in_with_google_microg_label">Conectează-te cu Google prin MicroG RE</string>
+    <!-- Shown when MicroG 7 or older, which has another package name, is still installed. -->
+    <string name="legacy_microg_title">Vechea versiune MicroG este încă instalată</string>
+    <string name="legacy_microg_uninstall_message">Conturile dvs. au fost copiate din vechiul MicroG v%1$s, iar nicio aplicație instalată nu mai pare să îl utilizeze.\n\nDoriți să dezinstalați vechiul MicroG?</string>
+    <string name="legacy_microg_in_use_message">Conturile dvs. au fost copiate din vechiul MicroG v%1$s, dar aceste aplicații încă îl utilizează:\n\n%2$s\n\nPatchați-le din nou cu cele mai recente patch-uri pentru a utiliza noul MicroG. Apoi, vechiul MicroG poate fi dezinstalat.</string>
+    <string name="legacy_microg_uninstall">Dezinstalează</string>
+    <string name="legacy_microg_notification_text">Nicio aplicație nu mai pare să îl utilizeze. Apăsați pentru a îl dezinstala.</string>
+    <string name="morphe_sign_in_with_google_microg_label">Autentifică-te cu Google prin MicroG</string>
     <string name="self_check_patched_app_installed">Funcționează cu %1$s</string>
     <string name="self_check_action_download_morphe">Descărcați Morphe</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
     <string name="abi_mismatch_title">A fost instalată o variantă de arhitectură greșită</string>
-    <string name="abi_mismatch_message">"Această versiune MicroG RE conține doar bibliteci de 64 de biți (arm64), dar acest dispozitiv rulează un userspace de 32 de biți.
+    <string name="abi_mismatch_message">"Această versiune de MicroG conține doar bibliteci de 64 de biți (arm64), însă acest dispozitiv rulează un userspace de 32 de biți.
 
 Funcțiile care necesită Conscrypt (autentificarea în cont, streaming, BotGuard, spoof de fluxuri video, SponsorBlock, Return YouTube Dislike etc.) nu vor funcționa corect și pot cauza probleme de redare sau eroarea \"Unable to find a default SSL provider\".
 
-Instalați în schimb APK-ul ARMv7 sau cel Universal."</string>
+Instalează în schimb APK-ul ARMv7 sau cel Universal."</string>
     <string name="abi_mismatch_download_armv7">Descărcați APK-ul ARMv7</string>
     <string name="abi_mismatch_downloading_title">Se descarcă varianta corectă…</string>
     <!-- Toast shown after a crash log file is written -->

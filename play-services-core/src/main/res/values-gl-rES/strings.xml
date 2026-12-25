@@ -142,7 +142,7 @@ Configura un contrasinal, un PIN ou un patrón de bloqueo de pantalla."</string>
     <string name="pref_auth_allow_find_devices_title">Permitir responder a Google Device Finder</string>
     <string name="pref_auth_allow_find_devices_summary">Cando está activado, o dispositivo pode responder ás notificacións de Atopar o meu dispositivo de Google (requírese Cloud Messaging).</string>
     <string name="pref_auth_trust_package_override_request_title">Conceder automaticamente as solicitudes de autorización de todas as aplicacións</string>
-    <string name="pref_auth_trust_package_override_request_summary">Cando está activado, acepta automaticamente os diálogos que solicitan tokens de acceso á conta de Google de aplicacións que non están rexistradas en MicroG-RE.</string>
+    <string name="pref_auth_trust_package_override_request_summary">Cando está activado, acepta automaticamente os diálogos que solicitan tokens de acceso á conta de Google desde aplicacións que non están rexistradas en MicroG.</string>
     <string name="pref_checkin_enable_summary">Rexistra o seu dispositivo nos servizos de Google e crea un identificador único. microG elimina bits de identificación ademais do teu nome de conta de Google dos datos de rexistro.</string>
     <string name="pref_device_registration_android_id">ID de Android</string>
     <string name="checkin_not_registered">Non rexistrado</string>
@@ -181,12 +181,12 @@ Configura un contrasinal, un PIN ou un patrón de bloqueo de pantalla."</string>
     <string name="pref_gcm_enable_mcs_summary">A mensaxería na nube é un provedor de notificacións push empregado por moitas aplicacións de terceiros. Para usalo debe activar o rexistro do dispositivo.</string>
     <string name="pref_gcm_confirm_new_apps_title">Confirmar novas aplicacións</string>
     <string name="pref_gcm_confirm_new_apps_summary">Preguntar antes de rexistrar unha nova aplicación para recibir notificacións push</string>
-    <string name="pref_about_title">Acerca de MicroG RE</string>
+    <string name="pref_about_title">Acerca de MicroG</string>
     <string name="pref_hide_launcher_icon">Ocultar icona no lanzador</string>
     <string name="hide_launcher_icon_dialog_message">Se está activado, MicroG estará oculto no lanzador de aplicacións. MicroG pode abrirse desde a información da aplicación que se atopa na lista de aplicacións do sistema do dispositivo.</string>
     <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
     <string name="hide_launcher_icon_switch_title">Cambiar á versión sen icona?</string>
-    <string name="hide_launcher_icon_switch_message">Esta versión non pode ocultar o seu icona. Para ocultalo, MicroG RE descargaría a versión sen icona desde GitHub e instalaríaa sobre esta. Mantéñense as súas contas e axustes.\n\nDespois, abra MicroG RE desde a súa páxina de Información da aplicación nos axustes do dispositivo.</string>
+    <string name="hide_launcher_icon_switch_message">Esta versión non pode ocultar o seu icona. Para ocultalo, MicroG descargar a versión sen icona desde GitHub e instalala sobre esta. As súas contas e axustes mantéñense.\n\nDespois, abra MicroG desde a súa páxina de Información da aplicación nos axustes do seu dispositivo.</string>
     <string name="hide_launcher_icon_switch_action">Descargar e instalar</string>
     <string name="hide_launcher_icon_updating_title">Agarda mentres se actualiza a aplicación</string>
     <string name="pref_language_title">Idioma</string>
@@ -200,6 +200,8 @@ Configura un contrasinal, un PIN ou un patrón de bloqueo de pantalla."</string>
     <string name="prefcat_app_settings_updates">Actualizacións</string>
     <string name="pref_pure_black_title">Preto puro</string>
     <string name="pref_pure_black_summary">Usa fondos negros reais no modo escuro</string>
+    <string name="pref_blur_effect_title">Efecto de desenfoque</string>
+    <string name="pref_blur_effect_summary">Desenfocar o contido detrás dos menus, diálogos e botóns flotantes</string>
     <!-- Contributors and supporters sheets (opened from About), as in Morphe Manager -->
     <string name="people_all_time">Todo o tempo</string>
     <string name="people_6_months">6 meses</string>
@@ -238,13 +240,13 @@ Configura un contrasinal, un PIN ou un patrón de bloqueo de pantalla."</string>
     <string name="update_open_settings">Axustes</string>
     <string name="update_check_failed">Non se puido comprobar se hai actualizacións. Comprobe a súa conexión e tente de novo.</string>
     <string name="update_up_to_date_title">Está actualizado</string>
-    <string name="update_up_to_date_message">MicroG RE v%s é a última versión.</string>
+    <string name="update_up_to_date_message">MicroG v%s é a versión máis recente.</string>
     <string name="about_update_available">Actualización dispoñible: %s</string>
     <string name="update_notification_title">Actualización dispoñible</string>
     <string name="update_notification_text">Hai unha nova v%s dispoñible, toca para actualizar</string>
     <string name="update_notification_channel">Actualizacións</string>
     <string name="update_notification_permission_title">Notificacións</string>
-    <string name="update_notification_permission_message">Para avisarte cando haia unha nova actualización dispoñible, MicroG RE necesita permiso para enviar notificacións. Por favor, permite as notificacións para que as alertas de actualización che cheguen.</string>
+    <string name="update_notification_permission_message">Para avisarlle cando haia unha nova actualización dispoñible, MicroG precisa permiso para enviar notificacións. Por favor, permita as notificacións para que os avisos de actualización che cheguen.</string>
     <string name="update_notification_permission_allow">Permitir</string>
     <string name="update_notification_permission_not_now">Agora non</string>
     <string name="update_notification_permission_open_settings">Abrir configuracións</string>
@@ -512,16 +514,22 @@ a configuración pode intentar conectarse a Google para permitir a descarga de a
     <string name="self_check_resolution_notifications">Toque aquí para abrir os axustes de notificación. As notificacións son empregadas para manter GcmService en execución en segundo plano cando a optimización de batería é activada ou baixo outras condicións</string>
     <string name="self_check_name_oem_restriction">Restricións de procesos en segundo plano</string>
     <string name="self_check_resolution_oem_restriction">O seu sistema podería restrinxir os procesos en segundo plano. Toque aquí para abrir o sitio Don\'t Kill My App! e aprender como desactivar estas restricións</string>
-    <string name="morphe_sign_in_with_google_microg_label">Iniciar sesión con Google a través de MicroG RE</string>
+    <!-- Shown when MicroG 7 or older, which has another package name, is still installed. -->
+    <string name="legacy_microg_title">O MicroG antigo aínda está instalado</string>
+    <string name="legacy_microg_uninstall_message">As súas contas foron copiadas do antigo MicroG v%1$s, e non parece que ningunha aplicación instalada o use xa.\n\nQuere desinstalar o antigo MicroG?</string>
+    <string name="legacy_microg_in_use_message">As súas contas foron copiadas do antigo MicroG v%1$s, pero estas aplicacións aínda o usan:\n\n%2$s\n\nAplíquelles os últimos parches para usar o novo MicroG. Despois, o antigo MicroG poderá ser desinstalado.</string>
+    <string name="legacy_microg_uninstall">Desinstalar</string>
+    <string name="legacy_microg_notification_text">Non parece que ningunha aplicación o use xa. Toque para desinstalalo.</string>
+    <string name="morphe_sign_in_with_google_microg_label">Inicia sesión con Google a través de MicroG</string>
     <string name="self_check_patched_app_installed">Executando con %1$s</string>
     <string name="self_check_action_download_morphe">Descargar Morphe</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
     <string name="abi_mismatch_title">Variante de arquitectura incorrecta instalada</string>
-    <string name="abi_mismatch_message">"Esta compilación de MicroG RE só contén bibliotecas de 64 bits (arm64), pero este dispositivo está executando un espazo de usuario de 32 bits.
+    <string name="abi_mismatch_message">"Esta versión de MicroG só contén bibliotecas de 64 bits (arm64), pero este dispositivo está executando un espazo de usuario de 32 bits.
 
-As funcións que precisan Conscrypt (inicio de sesión na conta, streaming, BotGuard, spoof de fluxos de vídeo, SponsorBlock, Return YouTube Dislike, etc.) non funcionarán correctamente e poden causar problemas de reprodución ou \"Unable to find a default SSL provider\".
+As funcións que necesitan Conscrypt (inicio de sesión na conta, streaming, BotGuard, simular fluxos de vídeo, SponsorBlock, Return YouTube Dislike, etc.) non funcionarán correctamente e poden causar problemas de reprodución ou \"Unable to find a default SSL provider\".
 
-Instale en seu lugar o APK ARMv7 ou o Universal."</string>
+Instala o APK ARMv7 ou Universal en seu lugar."</string>
     <string name="abi_mismatch_download_armv7">Descargar APK ARMv7</string>
     <string name="abi_mismatch_downloading_title">Descargando a variante correcta…</string>
     <!-- Toast shown after a crash log file is written -->

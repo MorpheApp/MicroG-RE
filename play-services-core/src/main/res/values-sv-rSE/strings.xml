@@ -141,7 +141,7 @@ Please set up a password, PIN, or pattern lock screen."</string>
     <string name="pref_auth_allow_find_devices_title">Allow responding to Google Device Finder</string>
     <string name="pref_auth_allow_find_devices_summary">When enabled, the device can respond to Find My Device notifications from Google (Cloud Messaging is required).</string>
     <string name="pref_auth_trust_package_override_request_title">Bevilja auktoriseringsförfrågningar automatiskt från alla appar</string>
-    <string name="pref_auth_trust_package_override_request_summary">När detta är aktiverat accepteras dialogrutor som begär åtkomsttoken för Google-konto automatiskt från appar som inte är registrerade med MicroG-RE.</string>
+    <string name="pref_auth_trust_package_override_request_summary">När den är aktiverad accepteras dialogrutor som begär åtkomsttoken för Google-konto från appar som inte är registrerade med MicroG automatiskt.</string>
     <string name="pref_checkin_enable_summary">Registrerar din enhet för Googles tjänster och skapar en unik enhetsidentifierare. microG tar bort alla identifierande bitar förutom namnet för ditt Google-konto från registreringsdata.</string>
     <string name="pref_device_registration_android_id">Android-id</string>
     <string name="checkin_not_registered">Inte registrerad</string>
@@ -181,12 +181,12 @@ Please set up a password, PIN, or pattern lock screen."</string>
     <string name="pref_gcm_enable_mcs_summary">Cloud Messaging is a push notification provider used by many third-party applications. To use it you must enable device registration.</string>
     <string name="pref_gcm_confirm_new_apps_title">Bekräfta nya appar</string>
     <string name="pref_gcm_confirm_new_apps_summary">Fråga innan en ny app registreras för att ta emot pushmeddelanden</string>
-    <string name="pref_about_title">Om MicroG RE</string>
+    <string name="pref_about_title">Om MicroG</string>
     <string name="pref_hide_launcher_icon">Dölj ikonen i startprogrammet</string>
     <string name="hide_launcher_icon_dialog_message">Om det är aktiverat kommer MicroG att döljas i applanseraren. MicroG kan öppnas från appinformationen i enhetens lista över systemappar.</string>
     <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
     <string name="hide_launcher_icon_switch_title">Byt till versionen utan ikon?</string>
-    <string name="hide_launcher_icon_switch_message">Denna version kan inte dölja sin ikon. För att dölja den kommer MicroG RE att ladda ner versionen utan ikon från GitHub och installera den över denna. Dina konton och inställningar behålls.\n\nÖppna därefter MicroG RE från dess appinfo-sida i enhetens inställningar.</string>
+    <string name="hide_launcher_icon_switch_message">Denna version kan inte dölja sin ikon. För att dölja den kommer MicroG att ladda ner versionen utan ikon från GitHub och installera den över denna. Dina konton och inställningar behålls.\n\nÖppna sedan MicroG från dess appinfo-sida i enhetsinställningarna.</string>
     <string name="hide_launcher_icon_switch_action">Ladda ner och installera</string>
     <string name="hide_launcher_icon_updating_title">Vänta medan appen uppdateras</string>
     <string name="pref_language_title">Language</string>
@@ -200,6 +200,8 @@ Please set up a password, PIN, or pattern lock screen."</string>
     <string name="prefcat_app_settings_updates">Uppdateringar</string>
     <string name="pref_pure_black_title">Rent svart</string>
     <string name="pref_pure_black_summary">Använder rent svarta bakgrunder i mörkt läge</string>
+    <string name="pref_blur_effect_title">Suddig effekt</string>
+    <string name="pref_blur_effect_summary">Gör innehållet bakom menyer, dialogrutor och flytande knappar suddigt</string>
     <!-- Contributors and supporters sheets (opened from About), as in Morphe Manager -->
     <string name="people_all_time">Hela tiden</string>
     <string name="people_6_months">6 månader</string>
@@ -238,13 +240,13 @@ Please set up a password, PIN, or pattern lock screen."</string>
     <string name="update_open_settings">Inställningar</string>
     <string name="update_check_failed">Det gick inte att söka efter uppdateringar. Kontrollera din anslutning och försök igen.</string>
     <string name="update_up_to_date_title">Du är uppdaterad</string>
-    <string name="update_up_to_date_message">MicroG RE v%s är den senaste versionen.</string>
+    <string name="update_up_to_date_message">MicroG v%s är den senaste versionen.</string>
     <string name="about_update_available">Uppdatering tillgänglig: %s</string>
     <string name="update_notification_title">Uppdatering är tillgänglig</string>
     <string name="update_notification_text">Ny v%s är tillgänglig, tryck för att uppdatera</string>
     <string name="update_notification_channel">Uppdateringar</string>
     <string name="update_notification_permission_title">Aviseringar</string>
-    <string name="update_notification_permission_message">För att kunna meddela dig när en ny uppdatering är tillgänglig behöver MicroG RE tillåtelse att skicka aviseringar. Vänligen tillåt aviseringar så att uppdateringsvarningar kan nå dig.</string>
+    <string name="update_notification_permission_message">För att kunna meddela dig när en ny uppdatering är tillgänglig behöver MicroG tillåtelse att skicka aviseringar. Vänligen tillåt aviseringar så att uppdateringsvarningar kan nå dig.</string>
     <string name="update_notification_permission_allow">Tillåt</string>
     <string name="update_notification_permission_not_now">Inte nu</string>
     <string name="update_notification_permission_open_settings">Öppna inställningarna</string>
@@ -512,14 +514,20 @@ Vissa appar kanske inte kan registrera sig igen efter denna åtgärd. Du kan beh
     <string name="self_check_resolution_notifications">Tryck här för att öppna aviseringsinställningarna. Aviseringar används för att hålla GcmService igång i bakgrunden när batterioptimering är aktiverad eller under andra omständigheter</string>
     <string name="self_check_name_oem_restriction">Begränsningar för bakgrundsprocesser</string>
     <string name="self_check_resolution_oem_restriction">Your system may restrict background processes. Tap here to open Don\'t Kill My App! site and learn how to disable these restrictions</string>
-    <string name="morphe_sign_in_with_google_microg_label">Logga in med Google via MicroG RE</string>
+    <!-- Shown when MicroG 7 or older, which has another package name, is still installed. -->
+    <string name="legacy_microg_title">Gammal MicroG är fortfarande installerad</string>
+    <string name="legacy_microg_uninstall_message">Dina konton kopierades från den gamla MicroG v%1$s, och ingen installerad app verkar använda den längre.\n\nVill du avinstallera den gamla MicroG?</string>
+    <string name="legacy_microg_in_use_message">Dina konton kopierades från den gamla MicroG v%1$s, men dessa appar använder den fortfarande:\n\n%2$s\n\nPatcha dem igen med de senaste patcharna för att använda den nya MicroG. Därefter kan den gamla MicroG avinstalleras.</string>
+    <string name="legacy_microg_uninstall">Avinstallera</string>
+    <string name="legacy_microg_notification_text">Det verkar som att ingen app använder den längre. Tryck för att avinstallera den.</string>
+    <string name="morphe_sign_in_with_google_microg_label">Logga in med Google via MicroG</string>
     <string name="self_check_patched_app_installed">Körs med %1$s</string>
     <string name="self_check_action_download_morphe">Ladda ned Morphe</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
     <string name="abi_mismatch_title">Fel arkitekturvariant är installerad</string>
-    <string name="abi_mismatch_message">"Denna MicroG RE-build innehåller endast 64-bitars (arm64) bibliotek, men den här enheten kör ett 32-bitars användarläge.
+    <string name="abi_mismatch_message">"Detta MicroG-bygge innehåller endast 64-bitars (arm64) bibliotek, men den här enheten kör ett 32-bitars användarmode.
 
-Funktioner som kräver Conscrypt (kontoinloggning, streaming, BotGuard, spoofa videoströmmar, SponsorBlock, Return YouTube Dislike, etc.) kommer inte att fungera korrekt och kan orsaka uppspelningsproblem eller \"Unable to find a default SSL provider\".
+Funktioner som kräver Conscrypt (kontologgning, streaming, BotGuard, spoofa videoströmmar, SponsorBlock, Return YouTube Dislike, etc.) kommer inte att fungera korrekt och kan orsaka uppspelningsproblem eller \"Kunde inte hitta en standard-SSL-leverantör\".
 
 Installera ARMv7 eller Universal APK istället."</string>
     <string name="abi_mismatch_download_armv7">Ladda ner ARMv7-APK</string>

@@ -67,6 +67,9 @@ import org.microg.gms.maps.mapbox.utils.MultiArchLoader
 import org.microg.gms.maps.mapbox.utils.toGms
 import org.microg.gms.maps.mapbox.utils.toMapbox
 import java.util.concurrent.atomic.AtomicBoolean
+// Morphe start
+import kotlin.math.roundToInt
+// Morphe end
 
 private fun <T : Any> LongSparseArray<T>.values() = (0 until size()).mapNotNull { valueAt(it) }
 
@@ -103,9 +106,27 @@ class GoogleMapImpl(context: Context, var options: GoogleMapOptions) : AbstractG
     private var markerDragListener: IOnMarkerDragListener? = null
 
     var lineManager: LineManager? = null
-    val pendingLines = mutableSetOf<Markup<Line, LineOptions>>()
+    // Morphe start
+    val pendingLines = mutableSetOf<LineMarkup>()
+    // Morphe end
     val lines = mutableMapOf<Long, PolylineImpl>()
     var lineId = 0L
+
+    // Morphe start
+    // MapLibre does not draw lines without a pattern in a layer that uses line-pattern, and the
+    // annotation plugin enables it for the whole layer once any line has a pattern. Patterned lines
+    // therefore need their own manager. Annotation IDs are only unique within one manager.
+    private var patternLineManager: LineManager? = null
+    private val patternLines = mutableMapOf<Long, PolylineImpl>()
+
+    // Kept because a style change drops all images.
+    private val linePatternBitmaps = mutableMapOf<String, Bitmap>()
+    // Morphe end
+
+    // A style reload can free the native layers before the annotation plugin
+    // rebinds them. Keep only immutable IDs across style changes.
+    private var annotationLayerIds: Set<String> = emptySet()
+    private var symbolLayerId: String? = null
 
     var fillManager: FillManager? = null
     val pendingFills = mutableSetOf<Markup<Fill, FillOptions>>()
@@ -312,11 +333,36 @@ class GoogleMapImpl(context: Context, var options: GoogleMapOptions) : AbstractG
             if (lineManager == null) {
                 pendingLines.add(line)
             } else {
-                line.update(lineManager)
+                // Morphe start
+                updateLine(line)
+                // Morphe end
             }
         }
         return line
     }
+
+    // Morphe start
+    internal fun polylinesOf(manager: AnnotationManager<*, Line, LineOptions, *, *, *>?) =
+        if (manager != null && manager === patternLineManager) patternLines else lines
+
+    /** Applies [line] to the map, moving it to the other manager if it gained or lost its pattern. */
+    internal fun updateLine(line: LineMarkup) {
+        val pattern = line.linePattern
+        val manager = (if (pattern.isEmpty()) lineManager else patternLineManager) ?: return
+        if (line.owner !== manager) line.detach()
+        if (pattern.isNotEmpty() && !line.removed) {
+            val name = pattern.getName(line.lineColor, line.lineWidth)
+            if (name !in linePatternBitmaps) {
+                val bitmap = pattern.makeBitmap(line.lineColor, line.lineWidth)
+                linePatternBitmaps[name] = bitmap
+                addBitmap(name, bitmap)
+            }
+            line.annotation?.linePattern = name
+        }
+        line.owner = manager
+        line.update(manager)
+    }
+    // Morphe end
 
 
     override fun addPolygon(options: PolygonOptions): IPolygonDelegate? {
@@ -333,7 +379,9 @@ class GoogleMapImpl(context: Context, var options: GoogleMapOptions) : AbstractG
             if (lineManager == null) {
                 pendingLines.addAll(fill.strokes)
             } else {
-                for (stroke in fill.strokes) stroke.update(lineManager)
+                // Morphe start
+                for (stroke in fill.strokes) updateLine(stroke)
+                // Morphe end
             }
         }
         return fill
@@ -369,11 +417,7 @@ class GoogleMapImpl(context: Context, var options: GoogleMapOptions) : AbstractG
 
     // RE changes start
     fun getLowestAnnotationLayerId(style: Style): String? {
-        val candidateIds = setOfNotNull(
-            fillManager?.layerId,
-            lineManager?.layerId,
-            symbolManager?.layerId
-        )
+        val candidateIds = annotationLayerIds
         if (candidateIds.isEmpty()) return null
         for (layer in style.layers) {
             if (layer.id in candidateIds) {
@@ -384,6 +428,7 @@ class GoogleMapImpl(context: Context, var options: GoogleMapOptions) : AbstractG
     }
 
     fun reorderTileOverlays(style: Style) {
+        if (tileOverlays.isEmpty()) return
         val sortedOverlays = tileOverlays.values.sortedBy { it.zIndex }
         val targetBelowId = getLowestAnnotationLayerId(style)
             ?: style.layers.firstOrNull { it is SymbolLayer }?.id
@@ -408,13 +453,9 @@ class GoogleMapImpl(context: Context, var options: GoogleMapOptions) : AbstractG
             if (lineManager == null) {
                 pendingLines.add(circle.line)
             } else {
-                circle.line.update(lineManager)
-            }
-            circle.strokePattern?.let {
-                addBitmap(
-                    it.getName(circle.strokeColor, circle.strokeWidth),
-                    it.makeBitmap(circle.strokeColor, circle.strokeWidth)
-                )
+                // Morphe start
+                updateLine(circle.line)
+                // Morphe end
             }
         }
         return circle
@@ -422,6 +463,9 @@ class GoogleMapImpl(context: Context, var options: GoogleMapOptions) : AbstractG
 
     override fun clear() {
         lineManager?.let { clear(it) }
+        // Morphe start
+        patternLineManager?.let { clear(it) }
+        // Morphe end
         fillManager?.let { clear(it) }
         symbolManager?.let { clear(it) }
         // RE changes start
@@ -452,6 +496,12 @@ class GoogleMapImpl(context: Context, var options: GoogleMapOptions) : AbstractG
 
     fun applyMapStyle() {
         val lines = lineManager?.annotations?.values()
+        // Morphe start
+        // Drop bitmaps that no line uses anymore
+        patternLineManager?.annotations?.values()?.let { annotations ->
+            linePatternBitmaps.keys.retainAll(annotations.map { it.linePattern }.toSet())
+        }
+        // Morphe end
         val fills = fillManager?.annotations?.values()
         val symbols = symbolManager?.annotations?.values()
         val update: (Style) -> Unit = {
@@ -464,7 +514,11 @@ class GoogleMapImpl(context: Context, var options: GoogleMapOptions) : AbstractG
         }
 
         map?.setStyle(
-            getStyle(mapContext, storedMapType, mapStyle),
+            // Morphe start
+            getStyle(mapContext, storedMapType, mapStyle).apply {
+                linePatternBitmaps.forEach { (name, bitmap) -> withImage(name, bitmap) }
+            },
+            // Morphe end
             update
         )
 
@@ -588,7 +642,11 @@ class GoogleMapImpl(context: Context, var options: GoogleMapOptions) : AbstractG
     override fun setPadding(left: Int, top: Int, right: Int, bottom: Int) = afterInitialize { map ->
         Log.d(TAG, "setPadding: $left $top $right $bottom")
         val padding = map.cameraPosition.padding
-        if (padding == null || padding[0] != left.toDouble() || padding[1] != top.toDouble() || padding[2] != right.toDouble() || padding[3] != bottom.toDouble()) {
+        // Morphe start
+        // MapLibre converts the padding with the pixel ratio of the display, so 366 can come back as
+        // 365.99999999999994. Setting the same padding again moves the map back while it is dragged.
+        if (padding == null || padding[0].roundToInt() != left || padding[1].roundToInt() != top || padding[2].roundToInt() != right || padding[3].roundToInt() != bottom) {
+            // Morphe end
             // Don't send camera update if we already got these paddings
             CameraUpdateFactory.paddingTo(left.toDouble(), top.toDouble(), right.toDouble(), bottom.toDouble())
                 .let { map.moveCamera(it) }
@@ -649,7 +707,8 @@ class GoogleMapImpl(context: Context, var options: GoogleMapOptions) : AbstractG
 
     private fun hasSymbolAt(latlng: com.mapbox.mapboxsdk.geometry.LatLng): Boolean {
         val point = map?.projection?.toScreenLocation(latlng) ?: return false
-        val features = map?.queryRenderedFeatures(point, symbolManager?.layerId)
+        val id = symbolLayerId ?: return false
+        val features = map?.queryRenderedFeatures(point, id)
                 ?: return false
         return features.isNotEmpty()
     }
@@ -748,16 +807,27 @@ class GoogleMapImpl(context: Context, var options: GoogleMapOptions) : AbstractG
                 val symbolManager: SymbolManager
                 val lineManager: LineManager
                 val fillManager: FillManager
+                // Morphe start
+                val patternLineManager: LineManager
+                // Morphe end
 
                 synchronized(mapLock) {
                     fillManager = FillManager(view, map, it)
                     symbolManager = SymbolManager(view, map, it)
-                    lineManager = LineManager(view, map, it)
+                    // Draw lines below markers while keeping symbol click handling ahead of lines.
+                    lineManager = LineManager(view, map, it, symbolManager.layerId, null)
                     lineManager.lineCap = LINE_CAP_ROUND
+                    // Morphe start
+                    // Below solid lines, so that dashes do not cover polygon outlines.
+                    patternLineManager = LineManager(view, map, it, lineManager.layerId, null)
+                    this.patternLineManager = patternLineManager
+                    // Morphe end
 
                     this.symbolManager = symbolManager
                     this.lineManager = lineManager
                     this.fillManager = fillManager
+                    symbolLayerId = symbolManager.layerId
+                    annotationLayerIds = setOfNotNull(fillManager.layerId, lineManager.layerId, patternLineManager.layerId, symbolLayerId)
                 }
                 symbolManager.iconAllowOverlap = true
                 symbolManager.addClickListener {
@@ -831,9 +901,11 @@ class GoogleMapImpl(context: Context, var options: GoogleMapOptions) : AbstractG
                     }
                     false
                 }
-                lineManager.addClickListener { line ->
+                // Morphe start
+                for (manager in listOf(lineManager, patternLineManager)) manager.addClickListener { line ->
                     try {
-                        lines[line.id]?.let { polyline ->
+                        polylinesOf(manager)[line.id]?.let { polyline ->
+                            // Morphe end
                             if (polyline.isClickable) {
                                 polylineClickListener?.let {
                                     it.onPolylineClick(polyline)
@@ -848,7 +920,9 @@ class GoogleMapImpl(context: Context, var options: GoogleMapOptions) : AbstractG
                 }
                 pendingFills.forEach { it.update(fillManager) }
                 pendingFills.clear()
-                pendingLines.forEach { it.update(lineManager) }
+                // Morphe start
+                pendingLines.forEach { updateLine(it) }
+                // Morphe end
                 pendingLines.clear()
                 pendingMarkers.forEach { it.update(symbolManager) }
                 pendingMarkers.clear()
@@ -944,9 +1018,17 @@ class GoogleMapImpl(context: Context, var options: GoogleMapOptions) : AbstractG
     override fun onDestroy() {
         Log.d(TAG, "onDestroy");
         userOnInitializedCallbackList.clear()
+        annotationLayerIds = emptySet()
+        symbolLayerId = null
         lineManager?.onDestroy()
         lineManager = null
         lines.clear()
+        // Morphe start
+        patternLineManager?.onDestroy()
+        patternLineManager = null
+        patternLines.clear()
+        linePatternBitmaps.clear()
+        // Morphe end
         fillManager?.onDestroy()
         fillManager = null
         polygons.clear()

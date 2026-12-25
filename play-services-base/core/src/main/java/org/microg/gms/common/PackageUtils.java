@@ -52,7 +52,7 @@ public class PackageUtils {
     private static final String[] GOOGLE_PRIMARY_KEYS = {GOOGLE_PLATFORM_KEY, GOOGLE_PLATFORM_KEY_2, GOOGLE_APP_KEY};
 
     // Additional Google packages whose (re-signed) forks are identified by their real
-    // Google signature digest. Mirrors MicroG RE so extended access / account access
+    // Google signature digest. Mirrors Morphe MicroG so extended access / account access
     // works for apps like YouTube Music, whose digest is not in GOOGLE_PRIMARY_KEYS.
     public static final Map<String, String> KNOWN_GOOGLE_PACKAGES;
 
@@ -65,7 +65,7 @@ public class PackageUtils {
         KNOWN_GOOGLE_PACKAGES.put("com.google.android.apps.tycho", "01b844184e360686aa98b48eb16e05c76d4a72ad");
         KNOWN_GOOGLE_PACKAGES.put("com.google.android.contacts", "ee3e2b5d95365c5a1ccc2d8dfe48d94eb33b3ebe");
         KNOWN_GOOGLE_PACKAGES.put("com.google.android.wearable.app", "a197f9212f2fed64f0ff9c2a4edf24b9c8801c8c");
-        KNOWN_GOOGLE_PACKAGES.put("com.google.android.apps.youtube", "24bb24c05e47e0aefa68a58a766179d9b613a600");
+        KNOWN_GOOGLE_PACKAGES.put("com.google.android.youtube", "24bb24c05e47e0aefa68a58a766179d9b613a600");
         KNOWN_GOOGLE_PACKAGES.put("com.google.android.apps.youtube.music", "afb0fed5eeaebdd86f56a97742f4b6b33ef59875");
         KNOWN_GOOGLE_PACKAGES.put("com.google.android.vr.home", "fc1edc68f7e3e4963c998e95fc38f3de8d1bfc96");
         KNOWN_GOOGLE_PACKAGES.put("com.google.vr.cyclops", "188c5ca3863fa121216157a5baa80755ceda70ab");
@@ -95,7 +95,7 @@ public class PackageUtils {
         if (packageName == null) return false;
         // Re-signed Google forks declare their original identity via SPOOFED_PACKAGE_NAME;
         // look the digest up under that name so KNOWN_GOOGLE_PACKAGES matches. Mirrors
-        // MicroG RE (which also handles known Google packages that aren't installed under
+        // Morphe MicroG (which also handles known Google packages that aren't installed under
         // the real name, e.g. intent targets like com.google.android.youtube).
         String signatureDigest = firstSignatureDigest(context, packageName);
         String spoofedPackageName = PackageSpoofUtils.spoofPackageName(context.getPackageManager(), packageName);
@@ -131,7 +131,7 @@ public class PackageUtils {
         }
 
         // TODO: Replace with explicit permission instead of generic "extended access"
-        // Fall back to the spoof-aware extended-access check (MicroG RE parity) so
+        // Fall back to the spoof-aware extended-access check (Morphe MicroG parity) so
         // re-signed Google forks whose digest is not in GOOGLE_PRIMARY_KEYS (e.g.
         // YouTube Music) still pass GooglePackagePermission gates like ACCOUNT.
         if (callerHasExtendedAccess(context)) return true;
@@ -177,7 +177,7 @@ public class PackageUtils {
     @Nullable
     public static String firstSignatureDigest(@NonNull PackageManager packageManager, String packageName, boolean useSigningInfo) {
         // Spoof the signature of known Google apps (ReVanced forks of Google packages
-        // are re-signed, so their real digest no longer matches). Mirrors MicroG RE.
+        // are re-signed, so their real digest no longer matches). Mirrors Morphe MicroG.
         if (packageName.endsWith(".youtube")) {
             return GOOGLE_APP_KEY;
         } else if (packageName.endsWith(".youtube.music")) {
@@ -215,7 +215,7 @@ public class PackageUtils {
             for (String packageName : packagesForUid) {
                 // Re-signed Google forks (e.g. Morphe apps) declare their original Google
                 // identity via SPOOFED_PACKAGE_NAME metadata; look the digest up under the
-                // spoofed name so KNOWN_GOOGLE_PACKAGES matches. Mirrors MicroG RE.
+                // spoofed name so KNOWN_GOOGLE_PACKAGES matches. Mirrors Morphe MicroG.
                 String spoofedPackageName = PackageSpoofUtils.spoofPackageName(context.getPackageManager(), packageName);
                 if (isGooglePackage(spoofedPackageName != null ? spoofedPackageName : packageName, firstSignatureDigest(context, packageName))
                         || Constants.GMS_PACKAGE_NAME.equals(packageName))

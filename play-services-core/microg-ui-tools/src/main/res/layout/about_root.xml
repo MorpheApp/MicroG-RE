@@ -1,10 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- About page, laid out like the About screen of Morphe Manager and shown full screen:
      app header (opens the app info page), version card with update status, Morphe's
-     official links and the included libraries, with Close pinned at the bottom. The top padding
+     official links and the included libraries, with Close floating at the bottom. The top padding
      puts the header's content 96dp below the status bar, level with the large title of the other
-     pages. System bar insets, the content's room for Close and the colors behind Close are set in
-     AbstractAboutFragment. -->
+     pages. System bar insets and the content's room for Close are set in AbstractAboutFragment. -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -75,8 +74,8 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="@string/about_microg_re"
-                        android:textAppearance="?attr/textAppearanceBodyLarge"
+                        android:text="@string/about_microg"
+                        android:textAppearance="?attr/textAppearanceBodyMedium"
                         android:textColor="?attr/colorOnSurfaceVariant" />
                 </LinearLayout>
             </LinearLayout>
@@ -86,7 +85,7 @@
                 style="?attr/materialCardViewFilledStyle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
+                android:layout_marginTop="8dp"
                 app:cardBackgroundColor="?attr/colorSettingsCard"
                 app:shapeAppearance="?attr/shapeAppearanceCornerLargeIncreased">
 
@@ -115,12 +114,12 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:background="@drawable/badge_warning_background"
-                            android:paddingStart="12dp"
+                            android:paddingStart="8dp"
                             android:paddingTop="4dp"
-                            android:paddingEnd="12dp"
+                            android:paddingEnd="8dp"
                             android:paddingBottom="4dp"
                             android:text="@string/about_morphe_prerelease"
-                            android:textAppearance="?attr/textAppearanceLabelLarge"
+                            android:textAppearance="?attr/textAppearanceLabelMedium"
                             android:textColor="?attr/colorOnTertiaryContainer"
                             android:visibility="gone"
                             tools:visibility="visible" />
@@ -141,7 +140,7 @@
                         android:id="@+id/about_status_divider"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="12dp"
+                        android:layout_marginTop="8dp"
                         android:visibility="gone"
                         tools:visibility="visible" />
 
@@ -152,7 +151,7 @@
                         android:id="@+id/about_status"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="12dp"
+                        android:layout_marginTop="8dp"
                         android:fontFamily="sans-serif-medium"
                         android:textFontWeight="600"
                         android:textAppearance="?attr/textAppearanceBodyMedium"
@@ -166,7 +165,7 @@
                         android:id="@+id/about_update_row"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="12dp"
+                        android:layout_marginTop="8dp"
                         android:gravity="center_vertical"
                         android:orientation="horizontal"
                         android:visibility="gone">
@@ -211,12 +210,12 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="24dp"
-                android:layout_marginBottom="12dp"
-                android:paddingStart="8dp"
-                android:paddingEnd="8dp"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="8dp"
+                android:paddingStart="4dp"
+                android:paddingEnd="4dp"
                 android:text="@string/about_morphe_links"
-                android:textAppearance="?attr/textAppearanceTitleMedium"
+                android:textAppearance="?attr/textAppearanceLabelLarge"
                 android:textColor="?attr/colorOnSurfaceVariant" />
 
             <com.google.android.material.button.MaterialButton
@@ -309,12 +308,12 @@
                 android:id="@+id/libraries_title"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="24dp"
-                android:layout_marginBottom="12dp"
-                android:paddingStart="8dp"
-                android:paddingEnd="8dp"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="8dp"
+                android:paddingStart="4dp"
+                android:paddingEnd="4dp"
                 android:text="@string/about_root_libraries"
-                android:textAppearance="?attr/textAppearanceTitleMedium"
+                android:textAppearance="?attr/textAppearanceLabelLarge"
                 android:textColor="?attr/colorOnSurfaceVariant" />
 
             <LinearLayout
@@ -325,27 +324,19 @@
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 
-    <!-- Close, always on screen: solid behind the button, the page fading out over a fixed
-         strip above it. -->
-    <LinearLayout
-        android:id="@+id/about_actions"
+    <!-- Close, always on screen, floating over the page as it scrolls on under it, on glass set in
+         AbstractAboutFragment. -->
+    <FrameLayout
+        android:id="@+id/about_buttons"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_gravity="bottom"
-        android:orientation="vertical">
-
-        <View
-            android:id="@+id/about_actions_fade"
-            android:layout_width="match_parent"
-            android:layout_height="32dp" />
+        android:padding="16dp">
 
         <FrameLayout
-            android:id="@+id/about_buttons"
+            android:id="@+id/about_close_glass"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:paddingStart="16dp"
-            android:paddingEnd="16dp"
-            android:paddingBottom="16dp">
+            android:layout_height="wrap_content">
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/about_close"
@@ -354,9 +345,9 @@
                 android:layout_height="wrap_content"
                 android:insetTop="0dp"
                 android:insetBottom="0dp"
-                android:minHeight="56dp"
+                android:minHeight="52dp"
                 android:text="@string/about_morphe_close"
-                android:textAppearance="?attr/textAppearanceTitleMedium" />
+                android:textAppearance="?attr/textAppearanceTitleSmall" />
         </FrameLayout>
-    </LinearLayout>
+    </FrameLayout>
 </FrameLayout>

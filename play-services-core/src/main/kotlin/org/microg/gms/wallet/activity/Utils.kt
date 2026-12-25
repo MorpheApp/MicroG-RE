@@ -220,7 +220,7 @@ fun getBasicSupportedFeatures(context: Context): List<BasicDeviceFeature> {
 
     val intent = Intent("com.google.android.gms.ocr.ACTION_CARD_CAPTURE").apply {
         // Probe for our own card capture activity: the installed package is not always
-        // com.google.android.gms (this build ships as app.revanced.android.gms), so a literal
+        // com.google.android.gms (this build ships as app.morphe.android.gms), so a literal
         // name finds real Google Play services or nothing at all.
         setPackage(Constants.GMS_PACKAGE_NAME)
     }

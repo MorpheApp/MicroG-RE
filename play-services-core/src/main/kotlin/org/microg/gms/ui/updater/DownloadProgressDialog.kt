@@ -93,7 +93,8 @@ internal class DownloadProgressDialog(
 
     fun dismiss() {
         handler.removeCallbacksAndMessages(null)
-        if (dialog.isShowing && !activity.isFinishing) dialog.dismiss()
+        // The window of a destroyed activity is already gone, and dismissing it again crashes.
+        if (dialog.isShowing && !activity.isFinishing && !activity.isDestroyed) dialog.dismiss()
     }
 
     /** Download thread callback. [reportedTotal] is the Content-Length, or -1 if unknown. */

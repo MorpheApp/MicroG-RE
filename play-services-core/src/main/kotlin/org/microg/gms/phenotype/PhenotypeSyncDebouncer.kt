@@ -7,7 +7,11 @@
 package org.microg.gms.phenotype
 
 import android.content.Context
+import android.net.ConnectivityManager
+import android.net.Network
+import android.os.Build
 import android.util.Log
+import androidx.core.content.getSystemService
 import androidx.work.BackoffPolicy
 import androidx.work.Constraints
 import androidx.work.CoroutineWorker
@@ -32,6 +36,7 @@ internal object PhenotypeSyncDebouncer {
     private const val RETRY_MAX_SECONDS = 86400L
     internal const val FETCH_REASON = "fetchReason"
     private val networkConstraints = Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build()
+    private var networkCallback: ConnectivityManager.NetworkCallback? = null
 
     fun trigger(context: Context, reason: FetchReason) {
         val request = OneTimeWorkRequest.Builder(PhenotypeSyncWorker::class.java)
@@ -41,6 +46,33 @@ internal object PhenotypeSyncDebouncer {
             .setBackoffCriteria(BackoffPolicy.EXPONENTIAL, 30, TimeUnit.SECONDS)
             .build()
         WorkManager.getInstance(context).enqueueUniqueWork(IMMEDIATE_WORK_NAME, ExistingWorkPolicy.REPLACE, request)
+    }
+
+    /**
+     * Syncs once the default network is a different one, such as after turning on a VPN on a network that blocks
+     * Google. The retry of WorkManager can be up to 5 hours away.
+     */
+    @Synchronized
+    fun triggerOnNetworkChange(context: Context) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.N || networkCallback != null) return
+        val manager = context.getSystemService<ConnectivityManager>() ?: return
+        val failedNetwork = manager.activeNetwork ?: return
+        val callback = object : ConnectivityManager.NetworkCallback() {
+            override fun onAvailable(network: Network) {
+                if (network == failedNetwork) return
+                synchronized(PhenotypeSyncDebouncer) {
+                    manager.unregisterNetworkCallback(this)
+                    networkCallback = null
+                }
+                trigger(context, FetchReason.PERIODIC)
+            }
+        }
+        try {
+            manager.registerDefaultNetworkCallback(callback)
+            networkCallback = callback
+        } catch (e: RuntimeException) {
+            Log.w(PHENOTYPE_LOG_TAG, "Could not wait for a network change", e)
+        }
     }
 
     fun schedulePeriodic(context: Context) {
@@ -83,6 +115,9 @@ class PhenotypeSyncWorker(context: Context, parameters: WorkerParameters) : Coro
         if (result.retryDelaySeconds > 0) {
             PhenotypeSyncDebouncer.scheduleRetryAfter(applicationContext, result.retryDelaySeconds)
             return Result.success()
+        }
+        if (result.resultCode == HeterodyneSyncer.RESULT_NETWORK_ERROR) {
+            PhenotypeSyncDebouncer.triggerOnNetworkChange(applicationContext)
         }
         return when (result.resultCode) {
             HeterodyneSyncer.RESULT_SUCCESS, HeterodyneSyncer.RESULT_NO_PACKAGES -> Result.success()

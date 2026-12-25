@@ -102,7 +102,7 @@
     <string name="pref_auth_allow_find_devices_title">ອະນຸຍາດໃຫ້ຕອບສະໜອງຕໍ່ Google Device Finder</string>
     <string name="pref_auth_allow_find_devices_summary">ເມື່ອເປີດໃຊ້ງານ, ອຸປະກອນສາມາດຕອບສະໜອງຕໍ່ການແຈ້ງເຕືອນ Find My Device ຈາກ Google (ຕ້ອງໃຊ້ Cloud Messaging).</string>
     <string name="pref_auth_trust_package_override_request_title">ອະນຸຍາດຄຳຮ້ອງຂໍການຢືນຢັນຕົວຕົນຈາກທຸກແອັບໂດຍອັດຕະໂນມັດ</string>
-    <string name="pref_auth_trust_package_override_request_summary">ເມື່ອເປີດໃຊ້ງານ, ມັນຈະຍອມຮັບຫ້ອງສົນທະນາທີ່ຮ້ອງຂໍ access tokens ຂອງບັນຊີ Google ຈາກແອັບທີ່ບໍ່ໄດ້ລົງທະບຽນກັບ MicroG-RE ໂດຍອັດຕະໂນມັດ</string>
+    <string name="pref_auth_trust_package_override_request_summary">ເມື່ອເປີດໃຊ້ງານ, ມັນຈະຍອມຮັບບ່ອນໂต้ຕອບທີ່ຮ້ອງຂໍ access tokens ຂອງບັນຊີ Google ຈາກແອັບທີ່ບໍ່ໄດ້ລົງທະບຽນກັບ MicroG ໂດຍອັດຕະໂນມັດ.</string>
     <string name="pref_checkin_enable_summary">ລົງທະບຽນອຸປະກອນຂອງທ່ານກັບບໍລິການຂອງ Google ແລະ ສ້າງລະຫັດລະບຸຕົວຕົນຂອງອຸປະກອນທີ່ບໍ່ຊ້ຳກັນ. microG ຈະຕັດບິດທີ່ລະບຸຕົວຕົນອື່ນໆ ອອກຈາກຂໍ້ມູນການລົງທະບຽນ ຍົກເວັ້ນຊື່ບັນຊີ Google ຂອງທ່ານ.</string>
     <string name="checkin_last_registration">ການລົງທະບຽນຄັ້ງຫຼ້າສຸດ: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>
     <string name="pref_accounts_title">ບັນຊີ</string>
@@ -123,11 +123,12 @@
     <string name="auth_add_account">ເພີ່ມບັນຊີ</string>
     <string name="pref_add_account_summary">ເພີ່ມບັນຊີ Google</string>
     <string name="pref_gcm_enable_mcs_summary">Cloud Messaging ແມ່ນຜູ້ໃຫ້ບໍລິການການແຈ້ງເຕືອນແບບ push ທີ່ຖືກນຳໃຊ້ໂດຍແອັບພລິເຄຊັນພາຍນອກຫຼາຍຢ່າງ. ເພື່ອໃຊ້ງານມັນ ທ່ານຕ້ອງເປີດໃຊ້ການລົງທະບຽນອຸປະກອນ.</string>
+    <string name="pref_about_title">ກ່ຽວກັບ MicroG</string>
     <string name="pref_hide_launcher_icon">ເຊື່ອງໄອຄອນໃນ launcher</string>
     <string name="hide_launcher_icon_dialog_message">ຖ້າເປີດໃຊ້ງານ, MicroG ຈະຖືກເຊື່ອງໄວ້ໃນຕົວເລືອກແອັບ. MicroG ສາມາດເປີດໄດ້ຈາກຂໍ້ມູນແອັບທີ່ຢູ່ໃນລາຍການແອັບລະບົບຂອງອຸປະກອນຂອງທ່ານ.</string>
     <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
     <string name="hide_launcher_icon_switch_title">ປ່ຽນໄປໃຊ້ເວີຊັນທີ່ບໍ່ມີໄອຄອນບໍ?</string>
-    <string name="hide_launcher_icon_switch_message">ເວີຊັນນີ້ບໍ່ສາມາດເຊື່ອງໄອຄອນໄດ້. ເພື່ອເຊື່ອງມັນ, MicroG RE ຈະດາວໂຫຼດເວີຊັນທີ່ບໍ່ມີໄອຄອນຈາກ GitHub ແລະ ຕິດຕັ້ງທັບເວີຊັນນີ້. ບັນຊີ ແລະ ການຕັ້ງຄ່າຂອງທ່ານຈະຖືກເກັບຮັກສາໄວ້.\n\nຫຼັງຈາກນັ້ນ, ເປີດ MicroG RE ຈາກໜ້າຂໍ້ມູນແອັບໃນການຕັ້ງຄ່າອຸປະກອນຂອງທ່ານ.</string>
+    <string name="hide_launcher_icon_switch_message">ເວີຊັນນີ້ບໍ່ສາມາດເຊື່ອງໄອຄອນຂອງມັນໄດ້. ເພື່ອເຊື່ອງມັນ, MicroG ຈະດາວໂຫຼດເວີຊັນທີ່ບໍ່ມີໄອຄອນຈາກ GitHub ແລະ ຕິດຕັ້ງທັບເວີຊັນນີ້. ບັນຊີ ແລະ ການຕັ້ງຄ່າຂອງທ່ານຈະຖືກເກັບຮັກສາໄວ້.\n\nຫຼັງຈາກນັ້ນ, ໃຫ້ເປີດ MicroG ຈາກໜ້າຂໍ້ມູນແອັບໃນການຕັ້ງຄ່າອຸປະກອນຂອງທ່ານ.</string>
     <string name="hide_launcher_icon_switch_action">ດາວໂຫຼດ ແລະ ຕິດຕັ້ງ</string>
     <string name="hide_launcher_icon_updating_title">ກະລຸນາລໍຖ້າໃນຂະນະທີ່ແອັບກຳລັງອັບເດດ</string>
     <string name="pref_language_title">ພາສາ</string>
@@ -140,6 +141,8 @@
     <string name="prefcat_app_settings_updates">ການອັບເດດ</string>
     <string name="pref_pure_black_title">ສີດຳທຽບ</string>
     <string name="pref_pure_black_summary">ໃຊ້ພື້ນຫຼັງສີດຳແທ້ໃນໂໝດມືດ</string>
+    <string name="pref_blur_effect_title">ເອັບເຟັກເບລີ</string>
+    <string name="pref_blur_effect_summary">ເຮັດໃຫ້ເນື້ອໃນທີ່ຢູ່ຫຼັງເມນູ, ບ່ອນໂต้ຕອບ ແລະ ປຸ່ມລອຍ ເບລີ</string>
     <!-- Contributors and supporters sheets (opened from About), as in Morphe Manager -->
     <string name="people_all_time">ທັງໝົດ</string>
     <string name="people_6_months">6 ເດືອນ</string>
@@ -178,13 +181,13 @@
     <string name="update_open_settings">ການຕັ້ງຄ່າ</string>
     <string name="update_check_failed">ບໍ່ສາມາດກວດສອບການອັບເດດໄດ້. ກະລຸນາກວດສອບການເຊື່ອມຕໍ່ຂອງທ່ານ ແລະ ລອງໃໝ່ອີກຄັ້ງ.</string>
     <string name="update_up_to_date_title">ທ່ານໄດ້ຮັບເວີຊັນຫຼ້າສຸດແລ້ວ</string>
-    <string name="update_up_to_date_message">MicroG RE v%s ແມ່ນເວີຊັນຫຼ້າສຸດ.</string>
+    <string name="update_up_to_date_message">MicroG v%s ແມ່ນເວີຊັນຫຼ້າສຸດ.</string>
     <string name="about_update_available">ມີການອັບເດດ: %s</string>
     <string name="update_notification_title">ມີການອັບເດດໃໝ່</string>
     <string name="update_notification_text">ມີ v%s ໃໝ່ ແຕະເພື່ອອັບເດດ</string>
     <string name="update_notification_channel">ການອັບເດດ</string>
     <string name="update_notification_permission_title">ການແຈ້ງເຕືອນ</string>
-    <string name="update_notification_permission_message">ເພື່ອແຈ້ງໃຫ້ທ່ານຊາບເມື່ອມີການອັບເດດໃໝ່, MicroG RE ຕ້ອງການອະນຸຍາດໃນການສົ່ງການແຈ້ງເຕືອນ. ກະລຸນາອະນຸຍາດການແຈ້ງເຕືອນເພື່ອໃຫ້ທ່ານໄດ້ຮັບການແຈ້ງເຕືອນການອັບເດດ.</string>
+    <string name="update_notification_permission_message">ເພື່ອໃຫ້ທ່ານຊາບເມື່ອມີການອັບເດດໃໝ່, MicroG ຕ້ອງການການອະນຸຍາດໃນການສົ່ງການແຈ້ງເຕືອນ. ກະລຸນາອະນຸຍາດການແຈ້ງເຕືອນ ເພື່ອໃຫ້ການແຈ້ງເຕືອນການອັບເດດສົ່ງເຖິງທ່ານ.</string>
     <string name="update_notification_permission_allow">ອະນຸຍາດ</string>
     <string name="update_notification_permission_not_now">ຍັງບໍ່ທັນແມ່ນຕອນນີ້</string>
     <string name="update_notification_permission_open_settings">ເປີດການຕັ້ງຄ່າ</string>
@@ -409,12 +412,18 @@
     <string name="pref_passkey_manager_transport_hybrid">ແບບປະສົມ (Hybrid)</string>
     <string name="pref_passkey_manager_credential_id_format_internal">ໄອດີ (ID): %1$s</string>
     <string name="self_check_resolution_oem_restriction">ລະບົບຂອງທ່ານອາດຈະຈຳກັດຂະບວນການເບื้องຫຼັງ. ແຕະທີ່ນີ້ເພື່ອເປີດໄຊທ໌ Don\'t Kill My App! ແລະ ຮຽນຮູ້ວິທີປິດການຈຳກັດເຫຼົ່ານີ້</string>
-    <string name="morphe_sign_in_with_google_microg_label">ລົງຊື່ເຂົ້າໃຊ້ດ້ວຍ Google ຜ່ານ MicroG RE</string>
+    <!-- Shown when MicroG 7 or older, which has another package name, is still installed. -->
+    <string name="legacy_microg_title">MicroG ເວີຊັນເກົ່າ ຍັງຖືກຕິດຕັ້ງຢູ່</string>
+    <string name="legacy_microg_uninstall_message">ບັນຊີຂອງທ່ານຖືກຄັດລອກມາຈາກ MicroG ເວີຊັນເກົ່າ v%1$s, ແລະ ບໍ່ມີແອັບທີ່ຕິດຕັ້ງໄວ້ທີ່ໃຊ້ງານມັນອີກຕໍ່ໄປ.\n\nທ່ານຕ້ອງການຖອນການຕິດຕັ້ງ MicroG ເວີຊັນເກົ່າບໍ?</string>
+    <string name="legacy_microg_in_use_message">ບັນຊີຂອງທ່ານຖືກຄັດລອກມາຈາກ MicroG ເວີຊັນເກົ່າ v%1$s, ແຕ່ແອັບເຫຼົ່ານີ້ຍັງໃຊ້ງານມັນຢູ່:\n\n%2$s\n\nໃຫ້ Patch ພວກມັນອີກຄັ້ງດ້ວຍ Patch ຫຼ້າສຸດເພື່ອໃຊ້ງານ MicroG ໂຕໃໝ່. ຫຼັງຈາກນັ້ນ MicroG ເວີຊັນເກົ່າຈຶ່ງຈະສາມາດຖອນການຕິດຕັ້ງໄດ້.</string>
+    <string name="legacy_microg_uninstall">ຖອນການຕິດຕັ້ງ</string>
+    <string name="legacy_microg_notification_text">ບໍ່ມີແອັບທີ່ໃຊ້ງານມັນອີກຕໍ່ໄປ. ແຕະເພື່ອຖອນການຕິດຕັ້ງ.</string>
+    <string name="morphe_sign_in_with_google_microg_label">ເຂົ້າສູ່ລະບົບດ້ວຍ Google ຜ່ານ MicroG</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
     <string name="abi_mismatch_title">ຕິດຕັ້ງເວີຊັນສະຖາປັດຕະຍະກຳທີ່ບໍ່ຖືກຕ້ອງ</string>
-    <string name="abi_mismatch_message">"MicroG RE build ນີ້ມີພຽງແຕ່ library 64-bit (arm64), ແຕ່ອຸປະກອນນີ້ກຳລັງໃຊ້ userspace 32-bit.
+    <string name="abi_mismatch_message">"MicroG build ນີ້ມີພຽງແຕ່ library 64-bit (arm64), ແຕ່ອຸປະກອນນີ້ກຳລັງໃຊ້ userspace 32-bit.
 
-ຄຸນສົມບັດທີ່ຕ້ອງການ Conscrypt (ການເຂົ້າສູ່ລະບົບບັນຊີ, ການສະຕີມມິງ, BotGuard, ການ spoof ວິດີໂອສະຕີມ, SponsorBlock, Return YouTube Dislike, ແລະ ອື່ນໆ) ຈະບໍ່ເຮັດວຽກຢ່າງຖືກຕ້ອງ ແລະ ອາດເຮັດໃຫ້ເກີດບັນຫາໃນການຫຼິ້ນ ຫຼື \"Unable to find a default SSL provider\".
+ຄຸນສົມບັດທີ່ຕ້ອງໃຊ້ Conscrypt (ການເຂົ້າສູ່ລະບົບບັນຊີ, ການສະຕຣີມ, BotGuard, Spoof video streams, SponsorBlock, Return YouTube Dislike, ແລະ ອື່ນໆ) ຈະບໍ່ສາມາດເຮັດວຽກໄດ້ຢ່າງຖືກຕ້ອງ ແລະ ອາດເຮັດໃຫ້ເກີດບັນຫາໃນການຫຼິ້ນ ຫຼື \"Unable to find a default SSL provider\".
 
 ກະລຸນາຕິດຕັ້ງ ARMv7 ຫຼື Universal APK ແທນ."</string>
     <string name="abi_mismatch_download_armv7">ດາວໂຫຼດ ARMv7 APK</string>

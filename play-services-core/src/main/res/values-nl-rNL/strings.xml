@@ -135,7 +135,7 @@ Stel een wachtwoord, PIN of patroonvergrendelscherm in."</string>
     <string name="pref_auth_allow_find_devices_title">Reacties toestaan op Google Device Finder</string>
     <string name="pref_auth_allow_find_devices_summary">Wanneer ingeschakeld, kan het apparaat reageren op Find My Device meldingen van Google (Cloud Messaging is vereist).</string>
     <string name="pref_auth_trust_package_override_request_title">Autorisatieverzoeken van alle apps automatisch toestaan</string>
-    <string name="pref_auth_trust_package_override_request_summary">Wanneer ingeschakeld, worden dialoogvensters waarin Google-accountacces-tokens worden aangevraagd door apps die niet zijn geregistreerd bij MicroG-RE, automatisch geaccepteerd.</string>
+    <string name="pref_auth_trust_package_override_request_summary">Wanneer ingeschakeld, worden dialoogvensters die toegangstokens voor Google-accounts aanvragen van apps die niet bij MicroG zijn geregistreerd, automatisch geaccepteerd.</string>
     <string name="pref_checkin_enable_summary">Registreert uw apparaat bij Google-services en maakt een unieke apparaat-ID aan. microG verwijdert identificerende bits, anders dan uw Google-accountnaam, uit registratiegegevens.</string>
     <string name="pref_device_registration_android_id">Android-ID</string>
     <string name="checkin_not_registered">Niet geregistreerd</string>
@@ -175,12 +175,12 @@ Stel een wachtwoord, PIN of patroonvergrendelscherm in."</string>
     <string name="pref_gcm_enable_mcs_summary">Cloud Messaging is een push notificatie provider die door veel third-party applicaties wordt gebruikt. Om dit te gebruiken, moet u apparaatregistratie inschakelen.</string>
     <string name="pref_gcm_confirm_new_apps_title">Bevestig nieuwe apps</string>
     <string name="pref_gcm_confirm_new_apps_summary">Vraag vooraf of je pushmeldingen wilt ontvangen voordat je een nieuwe app registreert</string>
-    <string name="pref_about_title">Over MicroG RE</string>
+    <string name="pref_about_title">Over MicroG</string>
     <string name="pref_hide_launcher_icon">Verberg pictogram in launcher</string>
     <string name="hide_launcher_icon_dialog_message">Als dit is ingeschakeld, wordt MicroG verborgen in je app-launcher. MicroG kan worden geopend via de app-info die je in de lijst met systeemapps van je apparaat vindt.</string>
     <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
     <string name="hide_launcher_icon_switch_title">Overschakelen naar de build zonder icoon?</string>
-    <string name="hide_launcher_icon_switch_message">Deze build kan het icoon niet verbergen. Om dit te doen, zal MicroG RE de build zonder icoon downloaden van GitHub en over deze installeren. Je accounts en instellingen blijven behouden.\n\nOpen daarna MicroG RE via de App-info pagina in de instellingen van je apparaat.</string>
+    <string name="hide_launcher_icon_switch_message">Deze build kan zijn pictogram niet verbergen. Om dit te doen, zal MicroG de build zonder pictogram downloaden van GitHub en deze over de huidige installeren. Je accounts en instellingen blijven bewaard.\n\nOpen MicroG daarna via de App-info pagina in de instellingen van je apparaat.</string>
     <string name="hide_launcher_icon_switch_action">Downloaden en installeren</string>
     <string name="hide_launcher_icon_updating_title">Wacht even terwijl de app wordt bijgewerkt</string>
     <string name="pref_language_title">Taal</string>
@@ -194,6 +194,8 @@ Stel een wachtwoord, PIN of patroonvergrendelscherm in."</string>
     <string name="prefcat_app_settings_updates">Updates</string>
     <string name="pref_pure_black_title">Puur zwart</string>
     <string name="pref_pure_black_summary">Gebruikt echt zwarte achtergronden in de donkere modus</string>
+    <string name="pref_blur_effect_title">Blur-effect</string>
+    <string name="pref_blur_effect_summary">Vervaag de inhoud achter menu\'s, dialoogvensters en zwevende knoppen</string>
     <!-- Contributors and supporters sheets (opened from About), as in Morphe Manager -->
     <string name="people_all_time">Alle tijden</string>
     <string name="people_6_months">6 maanden</string>
@@ -232,13 +234,13 @@ Stel een wachtwoord, PIN of patroonvergrendelscherm in."</string>
     <string name="update_open_settings">Instellingen</string>
     <string name="update_check_failed">Kan niet controleren op updates. Controleer je verbinding en probeer het opnieuw.</string>
     <string name="update_up_to_date_title">Je bent up-to-date</string>
-    <string name="update_up_to_date_message">MicroG RE v%s is de nieuwste versie.</string>
+    <string name="update_up_to_date_message">MicroG v%s is de nieuwste versie.</string>
     <string name="about_update_available">Update beschikbaar: %s</string>
     <string name="update_notification_title">Update beschikbaar</string>
     <string name="update_notification_text">Nieuwe v%s is beschikbaar, tik om te updaten</string>
     <string name="update_notification_channel">Updates</string>
     <string name="update_notification_permission_title">Meldingen</string>
-    <string name="update_notification_permission_message">Om je op de hoogte te stellen wanneer er een nieuwe update beschikbaar is, heeft MicroG RE toestemming nodig om meldingen te verzenden. Sta meldingen toe, zodat updatemeldingen je kunnen bereiken.</string>
+    <string name="update_notification_permission_message">Om je te laten weten wanneer er een nieuwe update beschikbaar is, heeft MicroG toestemming nodig om meldingen te verzenden. Sta meldingen toe, zodat update-meldingen je kunnen bereiken.</string>
     <string name="update_notification_permission_allow">Toestaan</string>
     <string name="update_notification_permission_not_now">Niet nu</string>
     <string name="update_notification_permission_open_settings">Instellingen openen</string>
@@ -514,16 +516,22 @@ Mensen met wie u deelt, blijven uw laatste gedeelde locatie zien.</string>
 Meldingen worden gebruikt om GcmService op de achtergrond te laten draaien wanneer batterijoptimalisatie is ingeschakeld of onder andere omstandigheden</string>
     <string name="self_check_name_oem_restriction">Google Services</string>
     <string name="self_check_resolution_oem_restriction">Uw systeem kan achtergrondprocessen beperken. Tik hier om de site Don\'t Kill My App! te openen en te leren hoe u deze beperkingen kunt uitschakelen</string>
-    <string name="morphe_sign_in_with_google_microg_label">Inloggen met Google via MicroG RE</string>
+    <!-- Shown when MicroG 7 or older, which has another package name, is still installed. -->
+    <string name="legacy_microg_title">Oude MicroG is nog steeds geïnstalleerd</string>
+    <string name="legacy_microg_uninstall_message">Je accounts zijn gekopieerd van de oude MicroG v%1$s, en het lijkt erop dat geen enkele geïnstalleerde app deze nog gebruikt.\n\nWil je de oude MicroG verwijderen?</string>
+    <string name="legacy_microg_in_use_message">Je accounts zijn gekopieerd van de oude MicroG v%1$s, maar deze apps gebruiken deze nog steeds:\n\n%2$s\n\nPatch ze opnieuw met de nieuwste patches om de nieuwe MicroG te gebruiken. Daarna kan de oude MicroG worden verwijderd.</string>
+    <string name="legacy_microg_uninstall">Verwijderen</string>
+    <string name="legacy_microg_notification_text">Het lijkt erop dat geen enkele app deze nog gebruikt. Tik om deze te verwijderen.</string>
+    <string name="morphe_sign_in_with_google_microg_label">Meld je aan bij Google via MicroG</string>
     <string name="self_check_patched_app_installed">Wordt uitgevoerd met %1$s</string>
     <string name="self_check_action_download_morphe">Tap hier om deze permissie toe te kennen. Deze permissie is vereist om pop-up waarschuwingen te tonen op bovenliggende apps</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
     <string name="abi_mismatch_title">Verkeerde architectuurvariant geïnstalleerd</string>
-    <string name="abi_mismatch_message">"Deze MicroG RE-build bevat alleen 64-bits (arm64) bibliotheken, maar dit apparaat gebruikt een 32-bits userspace.
+    <string name="abi_mismatch_message">"Deze MicroG-build bevat alleen 64-bit (arm64) bibliotheken, maar dit apparaat gebruikt een 32-bit userspace.
 
-Functies die Conscrypt nodig hebben (accountlogin, streaming, BotGuard, videostreams spoofen, SponsorBlock, Return YouTube Dislike, etc.) zullen niet correct werken en kunnen afspeelproblemen of \"Unable to find a default SSL provider\" veroorzaken.
+Functies die Conscrypt nodig hebben (account login, streaming, BotGuard, videostreams spoofen, SponsorBlock, Return YouTube Dislike, etc.) zullen niet correct werken en kunnen afspeelproblemen veroorzaken of de melding \"Unable to find a default SSL provider\".
 
-Installeer in plaats daarvan de ARMv7 of Universal APK."</string>
+Installeer in plaats daarvan de ARMv7- of Universal APK."</string>
     <string name="abi_mismatch_download_armv7">ARMv7 APK downloaden</string>
     <string name="abi_mismatch_downloading_title">Bezig met downloaden van de juiste variant…</string>
     <!-- Toast shown after a crash log file is written -->

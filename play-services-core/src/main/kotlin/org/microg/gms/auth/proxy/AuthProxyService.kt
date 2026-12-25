@@ -8,6 +8,7 @@ package org.microg.gms.auth.proxy
 import android.content.Context
 import android.os.Bundle
 import android.os.Parcel
+import android.os.RemoteException
 import android.util.Log
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleOwner
@@ -46,7 +47,11 @@ class AuthServiceImpl(private val context: Context, override val lifecycle: Life
     override fun performProxyRequest(callbacks: IAuthCallbacks, request: ProxyRequest) {
         Log.d(TAG, "performProxyRequest($packageName, $request)")
         lifecycleScope.launchWhenStarted {
-            callbacks.onProxyResponse(ProxyResponse().apply { gmsStatusCode = CommonStatusCodes.CANCELED })
+            try {
+                callbacks.onProxyResponse(ProxyResponse().apply { gmsStatusCode = CommonStatusCodes.CANCELED })
+            } catch (e: RemoteException) {
+                Log.w(TAG, "Auth proxy callback client is unavailable", e)
+            }
         }
     }
 
@@ -55,7 +60,11 @@ class AuthServiceImpl(private val context: Context, override val lifecycle: Life
         lifecycleScope.launchWhenStarted {
             val result = withContext(Dispatchers.IO) { AppCertManager(context).getSpatulaHeader(packageName) }
             Log.d(TAG, "Result: $result")
-            callbacks.onSpatulaHeader(result)
+            try {
+                callbacks.onSpatulaHeader(result)
+            } catch (e: RemoteException) {
+                Log.w(TAG, "Auth proxy callback client is unavailable", e)
+            }
         }
     }
 

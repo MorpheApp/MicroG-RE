@@ -48,7 +48,7 @@ public class InstalledPackagesChecks implements SelfCheckGroup {
         addPackageInstalledAndSignedResult(context, collector, context.getString(R.string.self_check_pkg_gms), Constants.GMS_PACKAGE_NAME, Constants.GMS_PACKAGE_SIGNATURE_SHA1);
         addPackageInstalledAndSignedResult(context, collector, context.getString(R.string.self_check_pkg_vending), Constants.VENDING_PACKAGE_NAME, Constants.GMS_PACKAGE_SIGNATURE_SHA1);
         addPackageInstalledResult(context, collector, context.getString(R.string.self_check_pkg_gsf), Constants.GSF_PACKAGE_NAME);
-        // Re-signed Google app forks (MicroG RE parity)
+        // Re-signed Google app forks (Morphe MicroG parity)
         checkInstalledPackage(context, collector, context.getString(R.string.about_morphe), ".morphe.android");
         // Other patchers are informational only: whether apps for them are installed or not
         // must not affect the self-check result, which is driven by the Morphe patcher.
@@ -77,7 +77,8 @@ public class InstalledPackagesChecks implements SelfCheckGroup {
         List<PackageInfo> packages = pm.getInstalledPackages(0);
         for (PackageInfo packageInfo : packages) {
             String packageName = packageInfo.packageName;
-            if (packageName.contains(packageNameSubstring)) {
+            // MicroG itself has the package name prefix of the patched apps.
+            if (packageName.contains(packageNameSubstring) && !packageName.endsWith(".android.gms")) {
                 return true;
             }
         }

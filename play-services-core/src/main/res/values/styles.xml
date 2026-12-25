@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- MicroG RE components theme styles -->
+    <!-- Morphe MicroG components theme styles -->
 
     <style name="Theme.Component.Material.SwitchPreferenceCompat" parent="@style/Preference.SwitchPreferenceCompat.Material">
         <item name="widgetLayout">@layout/preference_material_switch</item>
@@ -22,11 +22,12 @@
 
     <!-- M3 dialogs sit on colorSurfaceContainerHigh with the 28dp extra-large corner. The title
          is start-aligned: M3 centers it only for dialogs with a hero icon, which these lack.
-         MaterialAlertDialogBuilder reads backgroundTint from the M3 dialog style (already
-         colorSurfaceContainerHigh); android:colorBackground covers the AppCompat fallback
-         used by buildAlertDialog() when the context is not Material-themed. -->
+         buildAlertDialog() gives them dialogPanelBackground, which MaterialAlertDialogBuilder does
+         not read from the theme; android:windowBackground covers the dialogs of preferences and
+         the AppCompat fallback used when the context is not Material-themed. -->
     <style name="Theme.Component.Material.AlertDialog" parent="@style/ThemeOverlay.Material3Expressive.MaterialAlertDialog">
         <item name="android:colorBackground">?attr/colorSurfaceContainerHigh</item>
+        <item name="android:windowBackground">@drawable/dialog_window_background</item>
         <item name="android:windowAnimationStyle">@style/MaterialAlertDialog.Material3.Animation</item>
         <item name="android:windowSoftInputMode">adjustResize</item>
         <item name="dialogCornerRadius">28dp</item>
@@ -65,12 +66,17 @@
         <item name="android:windowExitAnimation">@anim/sheet_slide_out</item>
     </style>
 
+    <!-- "Blur effect" turned off in App settings (see ThemeOption): glass is drawn solid. -->
+    <style name="ThemeOverlay.MicroG.NoBlur" parent="">
+        <item name="blurEffect">false</item>
+    </style>
+
     <!-- Contributors and supporters: a full screen page over the About page, as Morphe Manager
          shows them. An overlay on the activity's theme, so pure black carries over. -->
     <style name="ThemeOverlay.MicroG.PeoplePage" parent="">
         <item name="android:windowNoTitle">true</item>
         <item name="android:windowIsFloating">false</item>
-        <item name="android:windowBackground">?android:attr/colorBackground</item>
+        <item name="android:windowBackground">?attr/colorSettingsPage</item>
         <item name="android:backgroundDimEnabled">false</item>
         <item name="android:windowDrawsSystemBarBackgrounds">true</item>
         <item name="android:windowAnimationStyle">@style/Animation.MicroG.PeoplePage</item>

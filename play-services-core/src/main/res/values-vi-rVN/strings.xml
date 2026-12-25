@@ -129,7 +129,7 @@ Vui lòng thiết lập mật khẩu, mã PIN hoặc khóa màn hình bằng m�
     <string name="pref_auth_allow_find_devices_title">Cho phép phản hồi Google Device Finder</string>
     <string name="pref_auth_allow_find_devices_summary">Khi bật, thiết bị có thể phản hồi thông báo Tìm thiết bị của tôi từ Google (cần Cloud Messaging).</string>
     <string name="pref_auth_trust_package_override_request_title">Tự động cấp quyền cho các yêu cầu ủy quyền từ tất cả ứng dụng</string>
-    <string name="pref_auth_trust_package_override_request_summary">Khi được bật, tính năng này sẽ tự động chấp nhận các hộp thoại yêu cầu mã thông báo truy cập tài khoản Google từ các ứng dụng không được đăng ký với MicroG-RE.</string>
+    <string name="pref_auth_trust_package_override_request_summary">Khi được bật, nó sẽ tự động chấp nhận các hộp thoại yêu cầu mã thông báo truy cập tài khoản Google từ các ứng dụng không được đăng ký với MicroG.</string>
     <string name="pref_checkin_enable_summary">Đăng ký thiết bị của bạn với dịch vụ Google và tạo mã định danh riêng. microG sẽ loại bỏ các thông tin nhận dạng khác ngoài tên tài khoản Google của bạn khỏi dữ liệu đăng ký.</string>
     <string name="pref_device_registration_android_id">Android ID</string>
     <string name="checkin_not_registered">Chưa đăng ký</string>
@@ -169,12 +169,12 @@ Vui lòng thiết lập mật khẩu, mã PIN hoặc khóa màn hình bằng m�
     <string name="pref_gcm_enable_mcs_summary">Cloud Messaging là nhà cung cấp thông báo đẩy được sử dụng bởi nhiều ứng dụng bên thứ ba. Để sử dụng, bạn phải bật đăng ký thiết bị.</string>
     <string name="pref_gcm_confirm_new_apps_title">Xác nhận ứng dụng mới</string>
     <string name="pref_gcm_confirm_new_apps_summary">Hỏi trước khi cho phép ứng dụng nhận thông báo đẩy</string>
-    <string name="pref_about_title">Giới thiệu về microG RE</string>
+    <string name="pref_about_title">Giới thiệu về MicroG</string>
     <string name="pref_hide_launcher_icon">Ẩn ứng dụng</string>
     <string name="hide_launcher_icon_dialog_message">Nếu bật, MicroG sẽ bị ẩn trong trình khởi chạy ứng dụng của bạn. MicroG có thể được mở từ thông tin ứng dụng trong danh sách ứng dụng hệ thống trên thiết bị của bạn.</string>
     <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
     <string name="hide_launcher_icon_switch_title">Chuyển sang bản build không có biểu tượng?</string>
-    <string name="hide_launcher_icon_switch_message">Bản build này không thể ẩn biểu tượng. Để ẩn, MicroG RE sẽ tải bản build không biểu tượng từ GitHub và cài đặt đè lên bản này. Các tài khoản và cài đặt của bạn sẽ được giữ nguyên.\n\nSau đó, hãy mở MicroG RE từ trang Thông tin ứng dụng trong cài đặt thiết bị.</string>
+    <string name="hide_launcher_icon_switch_message">Bản build này không thể ẩn biểu tượng. Để ẩn, MicroG sẽ tải bản build không biểu tượng từ GitHub và cài đặt đè lên bản này. Các tài khoản và cài đặt của bạn sẽ được giữ nguyên.\n\nSau đó, hãy mở MicroG từ trang Thông tin ứng dụng trong cài đặt thiết bị.</string>
     <string name="hide_launcher_icon_switch_action">Tải xuống và cài đặt</string>
     <string name="hide_launcher_icon_updating_title">Vui lòng đợi trong khi ứng dụng đang được cập nhật</string>
     <string name="pref_language_title">Ngôn ngữ</string>
@@ -188,6 +188,8 @@ Vui lòng thiết lập mật khẩu, mã PIN hoặc khóa màn hình bằng m�
     <string name="prefcat_app_settings_updates">Cập nhật</string>
     <string name="pref_pure_black_title">Đen tuyền</string>
     <string name="pref_pure_black_summary">Sử dụng nền đen thuần trong chế độ tối</string>
+    <string name="pref_blur_effect_title">Hiệu ứng làm mờ</string>
+    <string name="pref_blur_effect_summary">Làm mờ nội dung phía sau menu, hộp thoại và các nút nổi</string>
     <!-- Contributors and supporters sheets (opened from About), as in Morphe Manager -->
     <string name="people_all_time">Mọi thời điểm</string>
     <string name="people_6_months">6 tháng</string>
@@ -226,13 +228,13 @@ Vui lòng thiết lập mật khẩu, mã PIN hoặc khóa màn hình bằng m�
     <string name="update_open_settings">Thiết lập</string>
     <string name="update_check_failed">Không thể kiểm tra bản cập nhật. Kiểm tra kết nối của bạn và thử lại.</string>
     <string name="update_up_to_date_title">Bạn đang dùng phiên bản mới nhất</string>
-    <string name="update_up_to_date_message">MicroG RE v%s là phiên bản mới nhất.</string>
+    <string name="update_up_to_date_message">MicroG v%s là phiên bản mới nhất.</string>
     <string name="about_update_available">Đã có bản cập nhật: %s</string>
     <string name="update_notification_title">Đã có bản cập nhật</string>
     <string name="update_notification_text">Có bản v%s mới, nhấn để cập nhật</string>
     <string name="update_notification_channel">Cập nhật</string>
     <string name="update_notification_permission_title">Thông báo</string>
-    <string name="update_notification_permission_message">Để thông báo cho bạn khi có bản cập nhật mới, MicroG RE cần quyền gửi thông báo. Vui lòng cho phép thông báo để bạn có thể nhận được các cảnh báo cập nhật.</string>
+    <string name="update_notification_permission_message">Để thông báo cho bạn khi có bản cập nhật mới, MicroG cần quyền gửi thông báo. Vui lòng cho phép thông báo để bạn có thể nhận được các cảnh báo cập nhật.</string>
     <string name="update_notification_permission_allow">Cho phép</string>
     <string name="update_notification_permission_not_now">Từ từ</string>
     <string name="update_notification_permission_open_settings">Mở cài đặt</string>
@@ -500,14 +502,20 @@ Một số ứng dụng có thể không đăng ký lại được và sẽ cầ
     <string name="self_check_resolution_notifications">Bấm vào đây để mở cài đặt thông báo. Bật thông báo để giữ cho GcmService chạy trong nền khi bật tối ưu hóa hoặc tương tự</string>
     <string name="self_check_name_oem_restriction">Hạn chế hoạt động nền</string>
     <string name="self_check_resolution_oem_restriction">Hệ thống của bạn có thể hạn chế các tiến trình nền. Chạm vào đây để mở trang Don\'t Kill My App! và tìm hiểu cách tắt các hạn chế này</string>
-    <string name="morphe_sign_in_with_google_microg_label">Đăng nhập bằng Google qua MicroG RE</string>
+    <!-- Shown when MicroG 7 or older, which has another package name, is still installed. -->
+    <string name="legacy_microg_title">MicroG cũ vẫn đang được cài đặt</string>
+    <string name="legacy_microg_uninstall_message">Các tài khoản của bạn đã được sao chép từ MicroG v%1$s cũ, và không có ứng dụng nào được cài đặt có vẻ như còn sử dụng nó.\n\nBạn có muốn gỡ cài đặt MicroG cũ không?</string>
+    <string name="legacy_microg_in_use_message">Các tài khoản của bạn đã được sao chép từ MicroG v%1$s cũ, nhưng các ứng dụng này vẫn đang sử dụng nó:\n\n%2$s\n\nHãy vá chúng một lần nữa với các bản vá mới nhất để sử dụng MicroG mới. Sau đó, MicroG cũ có thể được gỡ cài đặt.</string>
+    <string name="legacy_microg_uninstall">Gỡ</string>
+    <string name="legacy_microg_notification_text">Không có ứng dụng nào có vẻ như còn sử dụng nó. Nhấn để gỡ cài đặt.</string>
+    <string name="morphe_sign_in_with_google_microg_label">Đăng nhập bằng Google thông qua MicroG</string>
     <string name="self_check_patched_app_installed">Chạy với %1$s</string>
     <string name="self_check_action_download_morphe">Tải Morphe</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
     <string name="abi_mismatch_title">Đã cài đặt biến thể kiến trúc không đúng.</string>
-    <string name="abi_mismatch_message">"Bản build MicroG RE này chỉ chứa các thư viện 64-bit (arm64), nhưng thiết bị này đang chạy userspace 32-bit.
+    <string name="abi_mismatch_message">"Bản build MicroG này chỉ chứa các thư viện 64-bit (arm64), nhưng thiết bị này đang chạy không gian người dùng 32-bit.
 
-Các tính năng cần Conscrypt (đăng nhập tài khoản, phát trực tuyến, BotGuard, spoof luồng video, SponsorBlock, Return YouTube Dislike, v.v.) sẽ không hoạt động bình thường và có thể gây ra sự cố phát lại hoặc \"Không tìm thấy nhà cung cấp SSL mặc định\".
+Các tính năng cần Conscrypt (đăng nhập tài khoản, phát luồng, BotGuard, giả mạo luồng video, SponsorBlock, Return YouTube Dislike, v.v.) sẽ không hoạt động bình thường và có thể gây ra sự cố phát lại hoặc \"Không thể tìm thấy nhà cung cấp SSL mặc định\".
 
 Hãy cài đặt APK ARMv7 hoặc Universal thay thế."</string>
     <string name="abi_mismatch_download_armv7">Tải xuống APK ARMv7</string>

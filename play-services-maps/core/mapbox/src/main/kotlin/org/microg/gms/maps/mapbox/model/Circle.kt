@@ -38,7 +38,6 @@ import org.microg.gms.maps.mapbox.GoogleMapImpl
 import org.microg.gms.maps.mapbox.LiteGoogleMapImpl
 import org.microg.gms.maps.mapbox.utils.toPoint
 import org.microg.gms.maps.mapbox.getName
-import org.microg.gms.maps.mapbox.makeBitmap
 import com.google.android.gms.maps.model.CircleOptions as GmsCircleOptions
 
 val NORTH_POLE: Point = Point.fromLngLat(0.0, 90.0)
@@ -63,8 +62,17 @@ abstract class AbstractCircle(
     internal var strokePattern: MutableList<PatternItem>? = options.strokePattern
     internal var tag: Any? = null
 
-    internal val line: Markup<Line, LineOptions> = object : Markup<Line, LineOptions> {
+    // Morphe start
+    internal val line: LineMarkup = object : LineMarkup {
         override var annotation: Line? = null
+        override val linePattern: List<PatternItem>
+            get() = strokePattern.orEmpty()
+        override val lineColor: Int
+            get() = strokeColor
+        override val lineWidth: Float
+            get() = strokeWidth
+        override var owner: LineManager? = null
+        // Morphe end
         override val annotationOptions: LineOptions
             get() = LineOptions()
                 .withGeometry(
@@ -75,7 +83,9 @@ abstract class AbstractCircle(
                 .withLineColor(ColorUtils.colorToRgbaString(strokeColor))
                 .withLineOpacity(if (visible) 1f else 0f)
                 .apply {
-                    strokePattern?.let {
+                    // Morphe start
+                    strokePattern?.takeIf { it.isNotEmpty() }?.let {
+                        // Morphe end
                         withLinePattern(it.getName(strokeColor, strokeWidth))
                     }
                 }
@@ -285,25 +295,22 @@ class CircleImpl(private val map: GoogleMapImpl, private val id: String, options
 
             it.lineWidth = strokeWidth / map.dpiFactor
 
-            (strokePattern ?: emptyList()).let { pattern ->
-                val bitmapName = pattern.getName(strokeColor, strokeWidth)
-                map.addBitmap(bitmapName, pattern.makeBitmap(strokeColor, strokeWidth))
-                line.annotation?.linePattern = bitmapName
-            }
-            map.lineManager?.let { line.update(it) }
-
             it.setLineColor(strokeColor)
         }
 
         map.fillManager?.let { update(it) }
-        map.lineManager?.let { line.update(it) }
+        // Morphe start
+        map.updateLine(line)
+        // Morphe end
     }
 
     override fun remove() {
         removed = true
         line.removed = true
         map.fillManager?.let { update(it) }
-        map.lineManager?.let { line.update(it) }
+        // Morphe start
+        map.updateLine(line)
+        // Morphe end
     }
 
 

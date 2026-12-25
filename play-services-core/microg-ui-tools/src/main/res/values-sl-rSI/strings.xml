@@ -15,11 +15,11 @@
   ~ limitations under the License.
   -->
 <resources>
-    <string name="lib_name">microG orodja UI</string>
+    <string name="lib_name">Orodja za uporabniški vmesnik microG</string>
     <string name="lib_license">Licenca Apache 2.0, ekipa microG</string>
     <string name="about_version_str">Različica %1$s</string>
     <string name="about_default_license">Vse pravice pridržane.</string>
-    <string name="prefcat_setup">Nastavitev</string>
+    <string name="prefcat_setup">Nastavitve</string>
     <string name="self_check_title">Samopreverjanje</string>
     <string name="self_check_desc">Preverite, ali je sistem pravilno nastavljen za uporabo microG.</string>
     <string name="self_check_cat_permissions">Podeljena dovoljenja</string>
@@ -36,8 +36,8 @@
     <string name="about_morphe_donate">Doniraj</string>
     <string name="about_morphe_website">Spletna stran</string>
     <string name="about_morphe_translations">Prevajanja</string>
-    <string name="about_morphe_supporters">Prisporci</string>
-    <string name="about_morphe_contributors">Prispevalci</string>
+    <string name="about_morphe_supporters">Podporniki</string>
+    <string name="about_morphe_contributors">Prispevajoči</string>
     <string name="about_morphe_version">Različica</string>
     <string name="about_morphe_prerelease">Pred izdajo</string>
     <string name="about_morphe_up_to_date">Posodobljeno</string>

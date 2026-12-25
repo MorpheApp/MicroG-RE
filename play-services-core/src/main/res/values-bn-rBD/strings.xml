@@ -141,7 +141,7 @@
     <string name="pref_auth_allow_find_devices_title">Google ডিভাইস ফাইন্ডারে সাড়া দেওয়ার অনুমতি দিন</string>
     <string name="pref_auth_allow_find_devices_summary">সক্রিয় থাকলে, ডিভাইসটি Google থেকে Find My Device বিজ্ঞপ্তিতে সাড়া দিতে পারে (ক্লাউড মেসেজিং প্রয়োজন)।</string>
     <string name="pref_auth_trust_package_override_request_title">সমস্ত অ্যাপ থেকে অথরাইজেশন অনুরোধগুলো স্বয়ংক্রিয়ভাবে মঞ্জুর করুন</string>
-    <string name="pref_auth_trust_package_override_request_summary">সক্রিয় থাকলে, এটি স্বয়ংক্রিয়ভাবে সেই সব অ্যাপের ডায়ালগগুলো গ্রহণ করে যা MicroG-RE-তে নিবন্ধিত নয় এবং গুগল অ্যাকাউন্ট অ্যাক্সেস টোকেনের অনুরোধ করে।</string>
+    <string name="pref_auth_trust_package_override_request_summary">সক্রিয় করা হলে, এটি স্বয়ংক্রিয়ভাবে সেইসব অ্যাপের জন্য Google অ্যাকাউন্ট অ্যাক্সেস টোকেন অনুরোধকারী ডায়ালগগুলো গ্রহণ করবে যা MicroG-এর সাথে নিবন্ধিত নয়।</string>
     <string name="pref_checkin_enable_summary">আপনার ডিভাইসটিকে Google পরিষেবায় নিবন্ধন করে এবং একটি অনন্য ডিভাইস শনাক্তকারী তৈরি করে। microG নিবন্ধন ডেটা থেকে আপনার Google অ্যাকাউন্টের নাম ছাড়া অন্যান্য শনাক্তকারী বিটগুলি সরিয়ে দেয়।</string>
     <string name="pref_device_registration_android_id">এন্ড্রয়েড আইডি</string>
     <string name="checkin_not_registered">রেজিস্ট্রেশন করা হয়নি</string>
@@ -181,12 +181,12 @@
     <string name="pref_gcm_enable_mcs_summary">ক্লাউড মেসেজিং একটি পুশ বিজ্ঞপ্তি প্রদানকারী যা অনেক তৃতীয়-পক্ষ অ্যাপ্লিকেশন ব্যবহার করে। এটি ব্যবহার করতে আপনাকে ডিভাইস নিবন্ধন সক্রিয় করতে হবে।</string>
     <string name="pref_gcm_confirm_new_apps_title">নতুন অ্যাপগুলির জন্য অনুমতি চান</string>
     <string name="pref_gcm_confirm_new_apps_summary">এক নতুন অ্যাপকে পুষ নোটিফিকেশনগুলির জন্য রেজিস্ট্রেশন করার জন্য অনুমতি চান, অনুমতি দেওয়া হবে না</string>
-    <string name="pref_about_title">মাইক্রোজি রি সম্পর্কে</string>
+    <string name="pref_about_title">MicroG সম্পর্কে</string>
     <string name="pref_hide_launcher_icon">লঞ্চারে আইকন লুকান</string>
     <string name="hide_launcher_icon_dialog_message">সক্ষম করা থাকলে, MicroG আপনার অ্যাপ লঞ্চারে লুকানো থাকবে। MicroG আপনার ডিভাইসের সিস্টেম অ্যাপ তালিকায় থাকা অ্যাপ তথ্য থেকে খোলা যাবে।</string>
     <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
     <string name="hide_launcher_icon_switch_title">আইকন-হীন বিল্ডে পরিবর্তন করবেন?</string>
-    <string name="hide_launcher_icon_switch_message">এই বিল্ডটি তার আইকন লুকাতে পারে না। এটি লুকাতে, MicroG RE গিটহাব থেকে আইকন-হীন বিল্ডটি ডাউনলোড করবে এবং এটির উপর ইনস্টল করবে। আপনার অ্যাকাউন্ট এবং সেটিংস সংরক্ষিত থাকবে।\n\nএরপর, আপনার ডিভাইসের সেটিংস থেকে অ্যাপ ইনফো পেজ থেকে MicroG RE খুলুন।</string>
+    <string name="hide_launcher_icon_switch_message">এই বিল্ডটি তার আইকন লুকাতে পারে না। এটি লুকাতে, MicroG GitHub থেকে no-icon বিল্ডটি ডাউনলোড করবে এবং এটিকে এর ওপর ইনস্টল করবে। আপনার অ্যাকাউন্ট এবং সেটিংস সংরক্ষিত থাকবে।\n\nপরবর্তীতে, আপনার ডিভাইসের সেটিংসের অ্যাপ ইনফো পেজ থেকে MicroG খুলুন।</string>
     <string name="hide_launcher_icon_switch_action">ডাউনলোড এবং ইনস্টল করুন</string>
     <string name="hide_launcher_icon_updating_title">অ্যাপ আপডেট হওয়ার সময় অপেক্ষা করুন</string>
     <string name="pref_language_title">ভাষা</string>
@@ -200,6 +200,8 @@
     <string name="prefcat_app_settings_updates">আপডেট</string>
     <string name="pref_pure_black_title">খাঁটি কালো</string>
     <string name="pref_pure_black_summary">ডার্ক মোডে খাঁটি কালো ব্যাকগ্রাউন্ড ব্যবহার করে</string>
+    <string name="pref_blur_effect_title">ব্লার ইফেক্ট</string>
+    <string name="pref_blur_effect_summary">মেনু, ডায়ালগ এবং ফ্লোটিং বাটনের পেছনের কন্টেন্ট ব্লার করুন</string>
     <!-- Contributors and supporters sheets (opened from About), as in Morphe Manager -->
     <string name="people_all_time">সব সময়ের</string>
     <string name="people_6_months">৬ মাস</string>
@@ -238,13 +240,13 @@
     <string name="update_open_settings">সেটিংস</string>
     <string name="update_check_failed">আপডেটের জন্য পরীক্ষা করা যায়নি। আপনার সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।</string>
     <string name="update_up_to_date_title">আপনি সর্বশেষ সংস্করণে আছেন</string>
-    <string name="update_up_to_date_message">MicroG RE v%s হলো সর্বশেষ সংস্করণ।</string>
+    <string name="update_up_to_date_message">MicroG v%s হলো সর্বশেষ সংস্করণ।</string>
     <string name="about_update_available">আপডেট উপলব্ধ: %s</string>
     <string name="update_notification_title">আপডেট উপলব্ধ</string>
     <string name="update_notification_text">নতুন v%s উপলব্ধ, আপডেট করতে ট্যাপ করুন</string>
     <string name="update_notification_channel">আপডেট</string>
     <string name="update_notification_permission_title">নোটিস্য়াসেগ</string>
-    <string name="update_notification_permission_message">নতুন আপডেট উপলব্ধ হলে আপনাকে জানানোর জন্য, MicroG RE-এর নোটিফিকেশন পাঠানোর অনুমতি প্রয়োজন। দয়া করে নোটিফিকেশন অনুমতি দিন যাতে আপডেট অ্যালার্ট আপনার কাছে পৌঁছাতে পারে।</string>
+    <string name="update_notification_permission_message">নতুন আপডেট উপলব্ধ হলে আপনাকে জানানোর জন্য, MicroG-এর নোটিফিকেশন পাঠানোর অনুমতি প্রয়োজন। আপডেট অ্যালার্টগুলি আপনার কাছে পৌঁছানোর জন্য অনুগ্রহ করে নোটিফিকেশনের অনুমতি দিন।</string>
     <string name="update_notification_permission_allow">অনুমতি দিন</string>
     <string name="update_notification_permission_not_now">এখন নয়</string>
     <string name="update_notification_permission_open_settings">সেটিংস খুলুন</string>
@@ -522,14 +524,20 @@
     <string name="self_check_resolution_notifications">নোটিফিকেশনগুলি চালু করতে, ডিভাইসের ব্যাটারি অপ্টিমাইজেশনকে অক্ষরিক করুন</string>
     <string name="self_check_name_oem_restriction">সিস্টেম স্পুফিং সিগনচার সমর্থন</string>
     <string name="self_check_resolution_oem_restriction">আপনার সিস্টেম ব্যাকগ্রাউন্ড প্রসেস সীমাবদ্ধ করতে পারে। Don\'t Kill My App! সাইট খুলতে এখানে ট্যাপ করুন এবং কীভাবে এই সীমাবদ্ধতাগুলি নিষ্ক্রিয় করা যায় তা শিখুন।</string>
-    <string name="morphe_sign_in_with_google_microg_label">MicroG RE এর মাধ্যমে Google দিয়ে সাইন ইন করুন</string>
+    <!-- Shown when MicroG 7 or older, which has another package name, is still installed. -->
+    <string name="legacy_microg_title">পুরানো MicroG এখনও ইনস্টল করা আছে</string>
+    <string name="legacy_microg_uninstall_message">আপনার অ্যাকাউন্টগুলি পুরানো MicroG v%1$s থেকে কপি করা হয়েছে, এবং মনে হচ্ছে ইনস্টল করা কোনো অ্যাপ আর এটি ব্যবহার করছে না।\n\nআপনি কি পুরানো MicroG আনইনস্টল করতে চান?</string>
+    <string name="legacy_microg_in_use_message">আপনার অ্যাকাউন্টগুলি পুরানো MicroG v%1$s থেকে কপি করা হয়েছে, তবে এই অ্যাপগুলি এখনও এটি ব্যবহার করছে:\n\n%2$s\n\nনতুন MicroG ব্যবহার করতে সেগুলিকে সর্বশেষ প্যাচ দিয়ে আবার প্যাচ করুন। তারপর পুরানো MicroG আনইনস্টল করা যাবে।</string>
+    <string name="legacy_microg_uninstall">আনইনস্টল</string>
+    <string name="legacy_microg_notification_text">মনে হচ্ছে কোনো অ্যাপই আর এটি ব্যবহার করছে না। এটি আনইনস্টল করতে ট্যাপ করুন।</string>
+    <string name="morphe_sign_in_with_google_microg_label">MicroG-এর মাধ্যমে Google-এ সাইন ইন করুন</string>
     <string name="self_check_patched_app_installed">%1$S-এ রানিং</string>
     <string name="self_check_action_download_morphe">ডাউনলোড মর্ফে</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
     <string name="abi_mismatch_title">ভুল আর্কিটেকচার ভেরিয়েন্ট ইনস্টল করা হয়েছে</string>
-    <string name="abi_mismatch_message">"এই MicroG RE বিল্ডটিতে শুধুমাত্র ৬৪-বিট (arm64) লাইব্রেরি রয়েছে, কিন্তু এই ডিভাইসটি একটি ৩২-বিট ইউজারস্পেসে চলছে।
+    <string name="abi_mismatch_message">"এই MicroG বিল্ডটিতে শুধুমাত্র ৬৪-বিট (arm64) লাইব্রেরি রয়েছে, কিন্তু এই ডিভাইসটি একটি ৩২-বিট ইউজারস্পেস চালাচ্ছে।
 
-যেসব ফিচারের জন্য Conscrypt প্রয়োজন (অ্যাকাউন্ট লগইন, স্ট্রিমিং, BotGuard, ভিডিও স্ট্রিম spoof করা, SponsorBlock, Return YouTube Dislike ইত্যাদি) সেগুলো সঠিকভাবে কাজ করবে না এবং প্লেব্যাক সমস্যা বা \"Unable to find a default SSL provider\" দেখাতে পারে।
+যেসব ফিচারের জন্য Conscrypt প্রয়োজন (অ্যাকাউন্ট লগইন, স্ট্রিমিং, BotGuard, ভিডিও স্ট্রিম স্পুফ করা, SponsorBlock, Return YouTube Dislike ইত্যাদি) তা সঠিকভাবে কাজ করবে না এবং এর ফলে প্লেব্যাক সমস্যা হতে পারে অথবা \"Unable to find a default SSL provider\" দেখাতে পারে।
 
 এর পরিবর্তে ARMv7 বা Universal APK ইনস্টল করুন।"</string>
     <string name="abi_mismatch_download_armv7">ARMv7 APK ডাউনলোড করুন</string>

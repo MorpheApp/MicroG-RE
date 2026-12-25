@@ -141,7 +141,7 @@
     <string name="pref_auth_allow_find_devices_title">允許回應 Google 裝置尋找器</string>
     <string name="pref_auth_allow_find_devices_summary">啟用時，裝置可以回應來自 Google 的「尋找我的裝置」通知（需要雲端訊息）。</string>
     <string name="pref_auth_trust_package_override_request_title">自動授予所有應用程式的授權請求</string>
-    <string name="pref_auth_trust_package_override_request_summary">啟用後，它會自動接受來自未在 MicroG-RE 註冊的應用程式請求 Google 帳戶存取權杖的對話框。</string>
+    <string name="pref_auth_trust_package_override_request_summary">啟用後，它會自動接受來自未在 MicroG 註冊之應用程式請求 Google 帳戶存取令牌的對話框。</string>
     <string name="pref_checkin_enable_summary">將您的裝置註冊到 Google 服務，並建立唯一的裝置識別碼。microG 會從註冊資料中移除除您的 Google 帳戶名稱之外的識別資訊。</string>
     <string name="pref_device_registration_android_id">Android ID</string>
     <string name="checkin_not_registered">尚未註冊</string>
@@ -181,12 +181,12 @@
     <string name="pref_gcm_enable_mcs_summary">雲端訊息是許多第三方應用程式使用的推播通知供應商。要使用它，您必須啟用裝置註冊。</string>
     <string name="pref_gcm_confirm_new_apps_title">確認新的應用程式</string>
     <string name="pref_gcm_confirm_new_apps_summary">在重新註冊應用程式以接收推播通知前詢問。</string>
-    <string name="pref_about_title">關於 MicroG RE</string>
+    <string name="pref_about_title">關於 MicroG</string>
     <string name="pref_hide_launcher_icon">隱藏啟動器圖示</string>
     <string name="hide_launcher_icon_dialog_message">若啟用，MicroG 將在應用程式啟動器中隱藏。可從裝置系統應用程式清單中的應用程式資訊開啟 MicroG。</string>
     <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
     <string name="hide_launcher_icon_switch_title">切換至無圖示版本？</string>
-    <string name="hide_launcher_icon_switch_message">此版本無法隱藏圖示。若要隱藏，MicroG RE 將從 GitHub 下載無圖示版本並覆蓋安裝。您的帳戶與設定將會保留。\n\n完成後，請從裝置設定中的「應用程式資訊」頁面開啟 MicroG RE。</string>
+    <string name="hide_launcher_icon_switch_message">此版本無法隱藏圖示。若要隱藏，MicroG 將從 GitHub 下載無圖示版本並覆蓋安裝。您的帳戶和設定將予以保留。\n\n之後，請從裝置設定中的「應用程式資訊」頁面開啟 MicroG。</string>
     <string name="hide_launcher_icon_switch_action">下載並安裝</string>
     <string name="hide_launcher_icon_updating_title">請稍候，應用程式正在更新</string>
     <string name="pref_language_title">語言</string>
@@ -200,6 +200,8 @@
     <string name="prefcat_app_settings_updates">更新</string>
     <string name="pref_pure_black_title">純黑</string>
     <string name="pref_pure_black_summary">在深色模式中使用純黑背景</string>
+    <string name="pref_blur_effect_title">模糊效果</string>
+    <string name="pref_blur_effect_summary">模糊選單、對話框和浮動按鈕後方的內容</string>
     <!-- Contributors and supporters sheets (opened from About), as in Morphe Manager -->
     <string name="people_all_time">所有時間</string>
     <string name="people_6_months">6 個月</string>
@@ -238,13 +240,13 @@
     <string name="update_open_settings">設定</string>
     <string name="update_check_failed">無法檢查更新。請檢查連線後再試一次。</string>
     <string name="update_up_to_date_title">您已是最新版本</string>
-    <string name="update_up_to_date_message">MicroG RE v%s 是最新版本。</string>
+    <string name="update_up_to_date_message">MicroG v%s 是最新版本。</string>
     <string name="about_update_available">可用更新：%s</string>
     <string name="update_notification_title">有可用更新</string>
     <string name="update_notification_text">新版本 v%s 可用，點擊以更新</string>
     <string name="update_notification_channel">更新</string>
     <string name="update_notification_permission_title">通知</string>
-    <string name="update_notification_permission_message">為了在有新更新可用時通知您，MicroG RE 需要傳送通知的權限。請允許通知，以便接收更新提醒。</string>
+    <string name="update_notification_permission_message">為了在有新更新時通知您，MicroG 需要發送通知的權限。請允許通知，以便您能收到更新提醒。</string>
     <string name="update_notification_permission_allow">允許</string>
     <string name="update_notification_permission_not_now">以後再說</string>
     <string name="update_notification_permission_open_settings">開啟設定</string>
@@ -517,14 +519,20 @@ microG 以「盡力而為」的基礎提供，無法保證行為完全符合預�
     <string name="self_check_resolution_notifications">點選此處開啟通知設定。通知用於在啟用電池最佳化時或其他情況下保持 GcmService 在後台執行。</string>
     <string name="self_check_name_oem_restriction">背景程式限制</string>
     <string name="self_check_resolution_oem_restriction">您的系統可能會限制背景程式。點擊此處開啟「Don\'t Kill My App!」網站並了解如何停用這些限制</string>
-    <string name="morphe_sign_in_with_google_microg_label">透過 MicroG RE 使用 Google 登入</string>
+    <!-- Shown when MicroG 7 or older, which has another package name, is still installed. -->
+    <string name="legacy_microg_title">舊版 MicroG 仍已安裝</string>
+    <string name="legacy_microg_uninstall_message">您的帳戶已從舊版 MicroG v%1$s 複製，且似乎沒有已安裝的應用程式再使用它了。\n\n您想要卸載舊版 MicroG 嗎？</string>
+    <string name="legacy_microg_in_use_message">您的帳戶已從舊版 MicroG v%1$s 複製，但以下應用程式仍在延用：\n\n%2$s\n\n請使用最新補丁對其再次進行補丁，以使用新版 MicroG。之後即可卸載舊版 MicroG。</string>
+    <string name="legacy_microg_uninstall">解除安裝</string>
+    <string name="legacy_microg_notification_text">似乎沒有應用程式再使用它了。點擊以卸載。</string>
+    <string name="morphe_sign_in_with_google_microg_label">透過 MicroG 使用 Google 帳號登入</string>
     <string name="self_check_patched_app_installed">使用 %1$s 執行</string>
     <string name="self_check_action_download_morphe">下載 Morphe</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
     <string name="abi_mismatch_title">安裝了錯誤的架構變體</string>
-    <string name="abi_mismatch_message">"此 MicroG RE 版本僅包含 64 位元 (arm64) 函式庫，但此裝置正執行 32 位元使用者空間。
+    <string name="abi_mismatch_message">"此 MicroG 版本僅包含 64 位元 (arm64) 函式庫，但此裝置運行的是 32 位元使用者空間。
 
-需要 Conscrypt 的功能（帳號登入、串流、BotGuard、偽裝視訊串流、SponsorBlock、Return YouTube Dislike 等）將無法正常運作，並可能導致播放問題或 \"Unable to find a default SSL provider\"。
+需要 Conscrypt 的功能（帳號登入、串流、BotGuard、偽裝影片串流、SponsorBlock、Return YouTube Dislike 等）將無法正常運作，並可能導致播放問題或 \"Unable to find a default SSL provider\"。
 
 請改安裝 ARMv7 或通用 APK。"</string>
     <string name="abi_mismatch_download_armv7">下載ARMv7 APK</string>

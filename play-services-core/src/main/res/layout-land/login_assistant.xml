@@ -59,7 +59,7 @@
 
             <com.google.android.material.imageview.ShapeableImageView
                 android:id="@+id/logo_view"
-                android:layout_width="100dp"
+                android:layout_width="75dp"
                 android:layout_height="wrap_content"
                 android:adjustViewBounds="true"
                 android:importantForAccessibility="no"

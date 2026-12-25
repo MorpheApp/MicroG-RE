@@ -135,7 +135,9 @@ class PoTokenHelper(val context: Context) {
         ) {
 
             override fun deliverResponse(response: GetPoIntegrityTokenResponse?) {
-                Log.d(TAG, "PoTokenHelper postPoTokenForGms response: $response")
+                // Morphe start
+                // The response has the tokens, so it is not logged
+                // Morphe end
                 future.onResponse(response)
             }
 
@@ -224,7 +226,9 @@ class PoTokenHelper(val context: Context) {
             KeySet.ADAPTER.decode(result)
         }
 
-        Log.d(TAG, "buildPoToken: keySetStr: $keySetStr tokenDesc: $tokenDesc tokenBackup: $tokenBackup")
+        // Morphe start
+        // The key and the tokens are secret, so they are not logged
+        // Morphe end
         if (TextUtils.isEmpty(tokenDesc) || TextUtils.isEmpty(tokenBackup)) {
             throw RuntimeException("buildPoToken -> tokenDesc or tokenBackup is null")
         }

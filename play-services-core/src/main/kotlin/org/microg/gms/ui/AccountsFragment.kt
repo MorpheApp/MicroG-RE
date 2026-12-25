@@ -36,7 +36,6 @@ import androidx.preference.PreferenceFragmentCompat
 import com.google.android.gms.R
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.color.MaterialColors
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
 import com.google.android.material.imageview.ShapeableImageView
 import com.google.android.material.snackbar.Snackbar
@@ -149,7 +148,7 @@ class AccountsFragment : PreferenceFragmentCompat() {
     }
 
     private fun showExportWarningDialog() {
-        MaterialAlertDialogBuilder(requireContext())
+        requireContext().buildAlertDialog()
             .setTitle(R.string.pref_accounts_backup_warning_title)
             .setMessage(R.string.pref_accounts_backup_warning_message)
             .setPositiveButton(R.string.button_backup_accounts) { _, _ ->
@@ -240,6 +239,8 @@ class AccountsFragment : PreferenceFragmentCompat() {
                         PeopleManager.getOwnerAvatarBitmap(context, account.name, true)
                     }
                     if (hdPhoto != null) {
+                        // The name of a copied or imported account is loaded together with its avatar
+                        preference.title = getDisplayName(account) ?: account.name
                         preference.accountAvatar = getCircleDrawable(hdPhoto)
                     }
                 }
@@ -269,7 +270,7 @@ class AccountsFragment : PreferenceFragmentCompat() {
             }
         }
 
-        val dialog = MaterialAlertDialogBuilder(requireContext()).setView(dialogView).create()
+        val dialog = requireContext().buildAlertDialog().setView(dialogView).create()
         buttonRemove.setOnClickListener {
             removeAccount(account)
             dialog.dismiss()

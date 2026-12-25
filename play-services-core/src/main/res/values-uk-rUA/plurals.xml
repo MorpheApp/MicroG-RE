@@ -55,8 +55,8 @@
     <!-- Beside the name on the card a tapped contributor opens, how many commits they made in the period picked. %s is the number. -->
     <plurals name="contributor_commits">
         <item quantity="one">+%s коміт</item>
-        <item quantity="few">+%s комітів</item>
+        <item quantity="few">+%s коміти</item>
         <item quantity="many">+%s комітів</item>
-        <item quantity="other">+%s комітів</item>
+        <item quantity="other">+%s коміта</item>
     </plurals>
 </resources>
