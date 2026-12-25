@@ -21,6 +21,7 @@ import com.google.android.gms.potokens.internal.IPoTokensService
 import com.google.android.gms.potokens.internal.ITokenCallbacks
 import org.microg.gms.BaseService
 import org.microg.gms.common.GmsService
+import org.microg.gms.common.PackageUtils
 import org.microg.gms.profile.ProfileManager
 import org.microg.gms.utils.singleInstanceOf
 
@@ -30,11 +31,16 @@ class PoTokensService : BaseService(TAG, GmsService.PO_TOKENS) {
 
     override fun handleServiceRequest(callback: IGmsCallbacks, request: GetServiceRequest, service: GmsService) {
         Log.d(TAG, "PoTokensApiService handleServiceRequest")
+        // Morphe start
+        // The token is made for the installed package and its certificate, so the name must not be spoofed
+        val callerPackageName = PackageUtils.getAndCheckCallingPackageWithoutSpoofing(this, request.packageName)
+            ?: throw IllegalArgumentException("Missing package name")
+        // Morphe end
         ProfileManager.ensureInitialized(this)
         callback.onPostInitCompleteWithConnectionInfo(
             CommonStatusCodes.SUCCESS,
             // RE changes start
-            PoTokensServiceImpl(request.packageName, singleInstanceOf { PoTokenHelper(applicationContext) }, lifecycle),
+            PoTokensServiceImpl(callerPackageName, singleInstanceOf { PoTokenHelper(applicationContext) }, lifecycle),
             // RE changes end
             ConnectionInfo().apply { features = FEATURES }
         )
