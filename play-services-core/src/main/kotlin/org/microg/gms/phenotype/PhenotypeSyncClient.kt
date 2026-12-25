@@ -13,11 +13,15 @@ import android.accounts.OperationCanceledException
 import android.annotation.SuppressLint
 import android.content.Context
 import android.util.Log
+import java.io.ByteArrayOutputStream
 import java.io.IOException
-import java.net.HttpURLConnection
-import java.net.URL
-import java.util.zip.GZIPInputStream
+import java.util.concurrent.TimeUnit
 import java.util.zip.GZIPOutputStream
+import okhttp3.Dns
+import okhttp3.MediaType.Companion.toMediaType
+import okhttp3.OkHttpClient
+import okhttp3.Request
+import okhttp3.RequestBody.Companion.toRequestBody
 import org.microg.gms.profile.Build
 import androidx.core.content.edit
 import com.google.android.gms.BuildConfig
@@ -50,8 +54,25 @@ internal class PhenotypeSyncClient(private val context: Context) {
             }
         }
 
-        private const val CONNECT_TIMEOUT = 30000
-        private const val READ_TIMEOUT = 60000
+        private const val TOKEN_TIMEOUT_SECONDS = 10L
+
+        /**
+         * Limits the time of the whole request, because the device stays awake for it. HttpURLConnection cannot do
+         * that: it tries every address of the host in turn, each with the full timeout, which adds up to minutes
+         * on a network that blocks Google.
+         */
+        private val httpClient by lazy {
+            OkHttpClient.Builder()
+                .dns(object : Dns {
+                    // Two addresses of each IP version. If these do not answer, the others are most likely blocked too.
+                    override fun lookup(hostname: String) = Dns.SYSTEM.lookup(hostname)
+                        .groupBy { it.javaClass }.values.flatMap { it.take(2) }
+                })
+                .connectTimeout(5, TimeUnit.SECONDS)
+                .readTimeout(30, TimeUnit.SECONDS)
+                .callTimeout(60, TimeUnit.SECONDS)
+                .build()
+        }
 
         private const val USER_AGENT_FORMAT = "GoogleAuth/1.4 (%s %s); gzip"
     }
@@ -83,7 +104,9 @@ internal class PhenotypeSyncClient(private val context: Context) {
             if (name.isEmpty()) continue
             val account = available.find { it.name == name }
             val token = if (account == null) null else try {
-                manager.blockingGetAuthToken(account, AUTH_SCOPE, false)
+                // Like blockingGetAuthToken(), which has no timeout
+                manager.getAuthToken(account, AUTH_SCOPE, null, false, null, null)
+                    .getResult(TOKEN_TIMEOUT_SECONDS, TimeUnit.SECONDS)?.getString(AccountManager.KEY_AUTHTOKEN)
             } catch (_: IOException) {
                 Log.w(TAG, "Account credential temporarily unavailable")
                 null
@@ -91,7 +114,7 @@ internal class PhenotypeSyncClient(private val context: Context) {
                 Log.w(TAG, "Account credential unavailable")
                 null
             } catch (_: OperationCanceledException) {
-                Log.w(TAG, "Account credential request canceled")
+                Log.w(TAG, "Account credential request canceled or timed out")
                 null
             }
             if (token.isNullOrEmpty()) unavailable++ else credentials[requireNotNull(account)] = token
@@ -122,41 +145,27 @@ internal class PhenotypeSyncClient(private val context: Context) {
     ): SyncResult {
         val fetchReason = request.fetchReason?.value ?: FetchReason.UNSPECIFIED.value
         val apiVersion = request.apiVersion ?: 0
-        val url = "$PRIMARY_URL?r=$fetchReason&c=$apiVersion"
+        val body = ByteArrayOutputStream()
+        GZIPOutputStream(body).use { it.write(request.encode()) }
 
-        var connection: HttpURLConnection? = null
-        try {
-            connection = (URL(url).openConnection() as HttpURLConnection).apply {
-                requestMethod = "POST"
-                doInput = true
-                doOutput = true
-                connectTimeout = CONNECT_TIMEOUT
-                readTimeout = READ_TIMEOUT
+        val httpRequest = Request.Builder()
+            .url("$PRIMARY_URL?r=$fetchReason&c=$apiVersion")
+            .header("Content-Encoding", "gzip")
+            .header("User-Agent", USER_AGENT_FORMAT.format(Build.DEVICE, Build.ID))
+            .apply { if (authToken.isNotEmpty()) header("Authorization", "Bearer $authToken") }
+            .post(body.toByteArray().toRequestBody("application/x-protobuf".toMediaType()))
+            .build()
 
-                setRequestProperty("Content-Type", "application/x-protobuf")
-                setRequestProperty("Content-Encoding", "gzip")
-                setRequestProperty("Accept-Encoding", "gzip")
-                setRequestProperty("User-Agent", USER_AGENT_FORMAT.format(Build.DEVICE, Build.ID))
-
-                if (authToken.isNotEmpty()) {
-                    setRequestProperty("Authorization", "Bearer $authToken")
-                }
-            }
-
-            GZIPOutputStream(connection.outputStream).use { it.write(request.encode()) }
-
-            val responseCode = connection.responseCode
+        httpClient.newCall(httpRequest).execute().use { httpResponse ->
+            val responseCode = httpResponse.code
             Log.d(TAG, "Response code: $responseCode")
-            val retryAfter = connection.getHeaderField("Retry-After")?.toIntOrNull() ?: 0
+            val retryAfter = httpResponse.header("Retry-After")?.toIntOrNull() ?: 0
 
             if (responseCode !in 200..299) {
                 return SyncResult(null, retryAfter, responseCode)
             }
 
-            val input = connection.inputStream.let {
-                if (connection.contentEncoding?.equals("gzip", ignoreCase = true) == true) GZIPInputStream(it) else it
-            }
-            val response = input.use { SyncResponse.ADAPTER.decode(it) }
+            val response = SyncResponse.ADAPTER.decode(httpResponse.body!!.source())
             updatePseudonymousId(request.clientInfo?.deviceState, response.deviceState)
 
             return SyncResult(
@@ -164,9 +173,6 @@ internal class PhenotypeSyncClient(private val context: Context) {
                 retryDelaySeconds = retryAfter,
                 httpStatusCode = responseCode
             )
-
-        } finally {
-            connection?.disconnect()
         }
     }
 
