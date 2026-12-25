@@ -92,6 +92,9 @@ object AppUpdater {
     private const val PRERELEASE_BRANCH = "dev"
 
     private var pendingAction: ((Activity) -> Unit)? = null
+    /** The activity in the foreground, or null if there is none. Tracked from the first download on. */
+    @SuppressLint("StaticFieldLeak")
+    private var resumedActivity: Activity? = null
     private var isLifecycleRegistered = false
     private var isAbiWarningShowing = false
     private var isUpdateDialogShowing = false
@@ -190,11 +193,10 @@ object AppUpdater {
                 if (isCancelled) return@runOnUiThread
                 if (file == null) {
                     Log.e(TAG, "Update download failed: $url")
-                    showErrorDialog(activity, activity.getString(R.string.update_download_failed))
                 } else {
                     Log.i(TAG, "Update downloaded: ${file.length()} bytes -> ${file.absolutePath}")
-                    launchInstaller(activity, file)
                 }
+                finishDownload(file)
             }
         }.start()
     }
@@ -550,9 +552,9 @@ object AppUpdater {
     }
 
     private fun ensureInstallPermission(activity: Activity, action: (Activity) -> Unit): Boolean {
+        ensureLifecycleCallbacks(activity)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && !activity.packageManager.canRequestPackageInstalls()) {
             pendingAction = action
-            ensureLifecycleCallbacks(activity)
             activity.buildAlertDialog()
                 .setTitle(R.string.update_permission_required_title)
                 .setMessage(R.string.update_permission_required_message)
@@ -572,12 +574,15 @@ object AppUpdater {
         return true
     }
 
-    private fun ensureLifecycleCallbacks(context: Context) {
+    /** Must be called with the activity in the foreground. */
+    private fun ensureLifecycleCallbacks(foreground: Activity) {
         if (isLifecycleRegistered) return
-        val app = context.applicationContext as? Application ?: return
+        val app = foreground.applicationContext as? Application ?: return
+        resumedActivity = foreground
         app.registerActivityLifecycleCallbacks(object : Application.ActivityLifecycleCallbacks {
             override fun onActivityResumed(activity: Activity) {
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && activity.packageManager.canRequestPackageInstalls()) {
+                resumedActivity = activity
+                if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O || activity.packageManager.canRequestPackageInstalls()) {
                     val action = pendingAction ?: return
                     pendingAction = null
                     action(activity)
@@ -585,12 +590,37 @@ object AppUpdater {
             }
             override fun onActivityCreated(activity: Activity, savedInstanceState: Bundle?) {}
             override fun onActivityStarted(activity: Activity) {}
-            override fun onActivityPaused(activity: Activity) {}
+            override fun onActivityPaused(activity: Activity) {
+                if (resumedActivity === activity) resumedActivity = null
+            }
             override fun onActivityStopped(activity: Activity) {}
             override fun onActivitySaveInstanceState(activity: Activity, outState: Bundle) {}
             override fun onActivityDestroyed(activity: Activity) {}
         })
         isLifecycleRegistered = true
+    }
+
+    /**
+     * Opens the installer for the downloaded [file], or shows an error if the download failed and
+     * it is null. If the app was minimized during the download, this waits until the user returns
+     * to it, as Android 10+ silently blocks starting an activity from the background. The activity
+     * the download was started from may be destroyed by now, so the current one is used.
+     */
+    private fun finishDownload(file: File?) {
+        val action = { activity: Activity ->
+            if (file == null) {
+                showErrorDialog(activity, activity.getString(R.string.update_download_failed))
+            } else {
+                launchInstaller(activity, file)
+            }
+        }
+        val activity = resumedActivity
+        if (activity != null) {
+            action(activity)
+        } else {
+            Log.i(TAG, "App is in the background, continuing when the user returns")
+            pendingAction = action
+        }
     }
 
     private fun launchInstaller(context: Context, file: File) {
@@ -1130,11 +1160,10 @@ object AppUpdater {
                 isDownloadInProgress = false
                 if (downloadedFile == null) {
                     Log.e(TAG, "Variant download failed for all candidate URLs")
-                    showErrorDialog(activity, activity.getString(R.string.update_download_failed))
                 } else {
                     Log.i(TAG, "Variant downloaded: ${downloadedFile.length()} bytes -> ${downloadedFile.absolutePath}")
-                    launchInstaller(activity, downloadedFile)
                 }
+                finishDownload(downloadedFile)
             }
         }.start()
     }
