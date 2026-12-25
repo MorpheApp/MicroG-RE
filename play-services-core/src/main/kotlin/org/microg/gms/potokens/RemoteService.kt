@@ -154,11 +154,11 @@ class RemoteService(private val context: Context) {
         if (waitTime > 0) {
             return Result.failure(Exception("The last request failed, not using the API for $waitTime ms"))
         }
-        return request(statement, inputData, retryDelay).onSuccess { retryDelay.onSuccess() }
+        return request(packageName, statement, inputData, retryDelay).onSuccess { retryDelay.onSuccess() }
     }
 
     private suspend fun request(
-        statement: String, inputData: ByteArray, retryDelay: ApiRetryDelay
+        packageName: String, statement: String, inputData: ByteArray, retryDelay: ApiRetryDelay
     ): Result<MorpheToken> = withContext(Dispatchers.IO) {
         val response = try {
             val client = OkHttpClient.Builder()
@@ -172,6 +172,7 @@ class RemoteService(private val context: Context) {
             val signing = attestation.signAsync(identifier, day)
             val unfinishedBody = JSONObject().apply {
                 put("clientVersion", CLIENT_VERSION)
+                put("packageName", packageName)
                 put("statement", statement)
                 put("identifier", identifier)
                 put("day", day)
