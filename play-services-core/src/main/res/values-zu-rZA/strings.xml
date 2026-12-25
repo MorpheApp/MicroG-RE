@@ -141,7 +141,7 @@ Sicela usethele ipasiwedi, i-PIN, noma ukuvalwa kwesikrini kwephethamu."</string
     <string name="pref_auth_allow_find_devices_title">Vumela ukuphendula i-Google Device Finder</string>
     <string name="pref_auth_allow_find_devices_summary">Uma kuvunyelwe, i-device ingaphendula izaziso ze-Find My Device ku-Google (Cloud Messaging idingeka).</string>
     <string name="pref_auth_trust_package_override_request_title">Nikela ngokuzenzakalelayo izicelo zokunikeza imvume kuzo zonke izinhlelo</string>
-    <string name="pref_auth_trust_package_override_request_summary">Uma kuvunyelwe, amadiyalogi acela ama-token okungena ku-akawunti ye-Google ezinhlelweni ezingabhaliswanga ku-MicroG ayamukelwa ngokuzenzakalelayo.</string>
+    <string name="pref_auth_trust_package_override_request_summary">Uma kuvunyelwe, yamukela ngokuzenzakalelayo amadialogi acele ama-access tokens e-akhawunti ye-Google kusuka ezinhlelweni ezingabhaliswanga ku-MicroG.</string>
     <string name="pref_checkin_enable_summary">Ibhalisa i-device yakho ezinsizweni ze-Google futhi idala u-identifier we-device okungavamile. I-microG isusa ama-bits okuhlonza ngaphandle kwegama le-Google account yakho kudatha yokubhalisa.</string>
     <string name="pref_device_registration_android_id">I-Android ID</string>
     <string name="checkin_not_registered">Ayibhaliswanga</string>
@@ -187,7 +187,7 @@ other:Buyiselwe ama-akhawunti %1$d</string>
     <string name="hide_launcher_icon_dialog_message">Uma ikhishwe, i-MicroG izofihla ku-app launcher yakho. I-MicroG ingavulwa ku-app info etholakala ohlwini lwe-system app lwedivayisi yakho.</string>
     <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
     <string name="hide_launcher_icon_switch_title">Shintshela kuvifakelo okunazo-ayikho-izithombe?</string>
-    <string name="hide_launcher_icon_switch_message">Lolu vakashi alukwazi ukufihla isithombe salo. Ukuze usifihle, iMicroG izolandela uvifakelo okunazo-ayikho-izithombe ku-GitHub bese ilufaka phezu kwalolu. Ama-akhawunti akho nezilungiselelo ziyagcinwa.\n\nNgemva kwalokho, vula iMicroG ekhasini layo lemininingwane yoHlelo ezilungiselelweni zedivayisi yakho.</string>
+    <string name="hide_launcher_icon_switch_message">Leli build alikwazi ukufihla i-icon yalo. Ukuze liyifihle, i-MicroG izolandela i-build engenaso i-icon ku-GitHub bese iyifaka phezu kwale. Ama-akhawunti akho nezilungiselelo zakho zigcinwe.\n\nNgemuva kwalokho, vula i-MicroG ekhasini layo le-App info ezilungiselelweni ze-device yakho.</string>
     <string name="hide_launcher_icon_switch_action">Landa ufake</string>
     <string name="hide_launcher_icon_updating_title">Sicela ulinde ngenkathi uhlelo luvuselelwa</string>
     <string name="pref_language_title">Ulimi</string>
@@ -201,6 +201,8 @@ other:Buyiselwe ama-akhawunti %1$d</string>
     <string name="prefcat_app_settings_updates">Izivuselelo</string>
     <string name="pref_pure_black_title">Okumnyama ngokuphelele</string>
     <string name="pref_pure_black_summary">Isebenzisa izingemuva ezimnyama ngempela emodini emnyama</string>
+    <string name="pref_blur_effect_title">Umphumela we-blur</string>
+    <string name="pref_blur_effect_summary">Blur okuqukethwe ngemuva kwemenu, amadialogi nama-floating buttons</string>
     <!-- Contributors and supporters sheets (opened from About), as in Morphe Manager -->
     <string name="people_all_time">Isikhathi sonke</string>
     <string name="people_6_months">Izinyanga ezingu-6</string>
@@ -239,13 +241,13 @@ other:Buyiselwe ama-akhawunti %1$d</string>
     <string name="update_open_settings">Izilungiselelo</string>
     <string name="update_check_failed">Kungekenzeki ukuhlola ukuvuselelwa. Hlola uxhumano lwakho bese uzama futhi.</string>
     <string name="update_up_to_date_title">Ususebenzisa inguqulo yakamuva</string>
-    <string name="update_up_to_date_message">MicroG v%s yinguqulo yakamuva.</string>
+    <string name="update_up_to_date_message">I-MicroG v%s iyinguqulo yakamuva.</string>
     <string name="about_update_available">Ukuvuselelwa kutholakalayo: %s</string>
     <string name="update_notification_title">Kukhona ukuvuselelwa okutholakalayo</string>
     <string name="update_notification_text">I-v%s entsha itholakalayo, chofoza ukuze uvuselele</string>
     <string name="update_notification_channel">Izivuselelo</string>
     <string name="update_notification_permission_title">Izaziso</string>
-    <string name="update_notification_permission_message">Ukuze ukwaziswe lapho kutholakala ukuvuselelwa okusha, iMicroG idinga imvume yokuthumela izaziso. Sicela uvume izaziso ukuze izixwayiso zokuvuselelwa zikufikelele.</string>
+    <string name="update_notification_permission_message">Ukuze sikwazise lapho kutholakala ukuvuselelwa okusha, iMicroG idinga imvume yokuthumela izaziso. Sicela uvume izaziso ukuze izixwayiso zokuvuselelwa zikufikelele.</string>
     <string name="update_notification_permission_allow">Vumela</string>
     <string name="update_notification_permission_not_now">Hhayi manje</string>
     <string name="update_notification_permission_open_settings">Vula izilungiselelo</string>
@@ -513,14 +515,20 @@ Ezinye izinhlelo zingase zingakwazi ukubhalisa futhi ngemuva kwalesi senzo. Kung
     <string name="self_check_resolution_notifications">Thinta lapha ukuze uvule izilungiselelo zezaziso. Izaziso zisetshenziswa ukuze iGcmService iqhubeke isebenza ngemuva lapho ukulungiswa kwebhethri kuvunyelwe noma ngaphansi kwezinye izimo</string>
     <string name="self_check_name_oem_restriction">Izinketho zokuvimbela inqubo yangemuva</string>
     <string name="self_check_resolution_oem_restriction">Uhlelo lwakho lungase luvinyele izinhlelo ezisebenza ngemuva. Chofoza lapha ukuze uvule isayithi ye-Don\'t Kill My App! futhi ufunde ukuthi ungazikhansela kanjani lezi zvimbelo</string>
+    <!-- Shown when MicroG 7 or older, which has another package name, is still installed. -->
+    <string name="legacy_microg_title">I-MicroG endala isafakile</string>
+    <string name="legacy_microg_uninstall_message">Ama-akhawunti akho akophelwe kuMicroG endala v%1$s, futhi kubonakala sengathi ayikho i-app efakile esiyisebenzisa.\n\nUyafuna ukususa iMicroG endala?</string>
+    <string name="legacy_microg_in_use_message">Ama-akhawunti akho akophelwe kuMicroG endala v%1$s, kodwa lezi zinhlelo zisayisebenzisa:\n\n%2$s\n\nZivuselele futhi ngama-patch akamuva ukuze usebenzise iMicroG entsha. Ngemva kwalokho, iMicroG endala ingasuswa.</string>
+    <string name="legacy_microg_uninstall">Susa</string>
+    <string name="legacy_microg_notification_text">Kubonakala sengathi ayikho i-app esayisebenzisa. Thinta ukuze uyisuse.</string>
     <string name="morphe_sign_in_with_google_microg_label">Ngena nge-Google usebenzisa i-MicroG</string>
     <string name="self_check_patched_app_installed">Sisebenza nge-%1$s</string>
     <string name="self_check_action_download_morphe">Landa iMorphe</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
     <string name="abi_mismatch_title">Ifakwe uhlobo lwe-architecture olungashiyi</string>
-    <string name="abi_mismatch_message">"Leli MicroG build linama-library ama-64-bit (arm64) kuphela, kodwa leli device lihamba nge-32-bit userspace.
+    <string name="abi_mismatch_message">"Lolu build lwe-MicroG lunama-library ama-64-bit (arm64) kuphela, kodwa leli device lisebenzisa i-32-bit userspace.
 
-Izici ezidinga iConscrypt (ukungena ku-account, i-streaming, iBotGuard, ukufaka i-spoof kuma-video stream, iSponsorBlock, iReturn YouTube Dislike, njll.) ngeke zisebenze ngendlela efanele futhi zingabangela izinkinga zokudlala noma \"Unable to find a default SSL provider\".
+Izici ezidinga i-Conscrypt (ukungena ku-account, i-streaming, i-BotGuard, i-Spoof video streams, i-SponsorBlock, i-Return YouTube Dislike, njll.) ngeke zisebenze ngokufanele futhi zingadala izinkinga zokudlala noma i-\"Unable to find a default SSL provider\".
 
 Faka i-ARMv7 noma i-Universal APK esikhundleni sayo."</string>
     <string name="abi_mismatch_download_armv7">Landa i-ARMv7 APK</string>

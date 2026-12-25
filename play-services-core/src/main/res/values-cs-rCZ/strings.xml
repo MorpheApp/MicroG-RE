@@ -141,7 +141,7 @@ Nastavte prosím heslo, PIN nebo obrazce na zámku."</string>
     <string name="pref_auth_allow_find_devices_title">Povolit odpovídání na vyhledávání znaka od Google</string>
     <string name="pref_auth_allow_find_devices_summary">Pokud je tato funkce povolená, může zařízení reagovat na oznatá a z vyhledávacího řady od Google (vyžadováno Cloud Messaging).</string>
     <string name="pref_auth_trust_package_override_request_title">Automaticky schvalovat žádosti o autorizaci ze všech aplikací</string>
-    <string name="pref_auth_trust_package_override_request_summary">Po zapnutí automaticky přijímá dialogy žádající o přístupové tokeny k účtu Google z aplikací, které nejsou registrovány v MicroG.</string>
+    <string name="pref_auth_trust_package_override_request_summary">Pokud je tato funkce zapnuta, automaticky potvrzuje dialogy požadující přístupové tokeny k účtu Google od aplikací, které nejsou registrovany v MicroG.</string>
     <string name="pref_checkin_enable_summary">Zaregistruje vaše zařízení do služeb Google a vytvoří jedovatný identifikátor zařízení.</string>
     <string name="pref_device_registration_android_id">ID Androidu</string>
     <string name="checkin_not_registered">Není zaregistrováno</string>
@@ -186,7 +186,7 @@ Nastavte prosím heslo, PIN nebo obrazce na zámku."</string>
     <string name="hide_launcher_icon_dialog_message">Pokud povolíte, MicroG bude skryt v seznamu aplikací. MicroG lze otevřít z informací o aplikaci, které naleznete v seznamu systémových aplikací v zařízení.</string>
     <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
     <string name="hide_launcher_icon_switch_title">Přepnout na verzi bez ikony?</string>
-    <string name="hide_launcher_icon_switch_message">Tato verze neumí ikonu skrýt. Pro její skrytí MicroG stáhne z GitHubu verzi bez ikony a nainstaluje ji přes tuto. Vaše účty a nastavení budou zachovány.\n\nPoté otevřete MicroG ze stránky Informace o aplikaci v nastavení zařízení.</string>
+    <string name="hide_launcher_icon_switch_message">Tato verze neumí skrýt svou ikonu. Pro její skrytí MicroG stáhne z GitHubu verzi bez ikony a nainstaluje ji přes tuto. Vaše účty a nastavení budou zachovány.\n\nNásledně otevřete MicroG ze stránky Informace o aplikaci v nastavení vašeho zařízení.</string>
     <string name="hide_launcher_icon_switch_action">Stáhnout a nainstalovat</string>
     <string name="hide_launcher_icon_updating_title">Počkejte prosím, probíhá aktualizace aplikace</string>
     <string name="pref_language_title">Jazyk</string>
@@ -200,6 +200,8 @@ Nastavte prosím heslo, PIN nebo obrazce na zámku."</string>
     <string name="prefcat_app_settings_updates">Aktualizace</string>
     <string name="pref_pure_black_title">Čistá černá</string>
     <string name="pref_pure_black_summary">Používá skutečně černé pozadí v tmavém režimu</string>
+    <string name="pref_blur_effect_title">Efekt rozostření</string>
+    <string name="pref_blur_effect_summary">Rozostření obsahu za menu, dialogy a plovoucími tlačítky</string>
     <!-- Contributors and supporters sheets (opened from About), as in Morphe Manager -->
     <string name="people_all_time">Za celou dobu</string>
     <string name="people_6_months">6 měsíců</string>
@@ -244,7 +246,7 @@ Nastavte prosím heslo, PIN nebo obrazce na zámku."</string>
     <string name="update_notification_text">K dispozici je nová verze v%s, klepněte pro aktualizaci</string>
     <string name="update_notification_channel">Aktualizace</string>
     <string name="update_notification_permission_title">Oznámení</string>
-    <string name="update_notification_permission_message">Abychom vás mohli informovat o dostupnosti nové aktualizace, MicroG potřebuje oprávnění k odesílání oznámení. Povolte prosím oznámení, aby vám dopady aktualizací mohly doručovat.</string>
+    <string name="update_notification_permission_message">Abychom vám mohli oznámit, když je k dispozici nová aktualizace, potřebuje MicroG oprávnění k odesílání oznámení. Povolte prosím oznámení, aby vám dopady na aktualizace mohly dorazit.</string>
     <string name="update_notification_permission_allow">Povolit</string>
     <string name="update_notification_permission_not_now">Teď ne</string>
     <string name="update_notification_permission_open_settings">Otevřít nastavení</string>
@@ -516,16 +518,22 @@ Některé aplikace nemohou být znovu registrované po této akci. Může být t
     <string name="self_check_resolution_notifications">Klikněte zde pro otevření nastavení oznámení. Oznámení jsou používána pro udržení GcmService v pozadí, když je aktivována optimalizace batérie nebo v jiných podmínkách</string>
     <string name="self_check_name_oem_restriction">Omezdlované omezení procesů v pozadí</string>
     <string name="self_check_resolution_oem_restriction">Váš systém může omezovat procesy na pozadí. Klepnutím zde otevřete web Don\'t Kill My App! a tozvíte, jak toto toto omezení zrušit.</string>
-    <string name="morphe_sign_in_with_google_microg_label">Přihlásit se přes Google pomocí MicroG</string>
+    <!-- Shown when MicroG 7 or older, which has another package name, is still installed. -->
+    <string name="legacy_microg_title">Staré MicroG je stále nainstalováno</string>
+    <string name="legacy_microg_uninstall_message">Vaše účty byly zkopírovány ze starého MicroG v%1$s a zdá se, že jej již žádná nainstalovaná aplikace nepoužívá.\n\nChcete staré MicroG odinstalovat?</string>
+    <string name="legacy_microg_in_use_message">Vaše účty byly zkopírovány ze starého MicroG v%1$s, ale tyto aplikace jej stále používají:\n\n%2$s\n\nOpět je zapatchujte nejnovějšími patchemi, abyste mohli používat nové MicroG. Poté lze staré MicroG odinstalovat.</string>
+    <string name="legacy_microg_uninstall">Odinstalovat</string>
+    <string name="legacy_microg_notification_text">Zdá se, že jej již žádná aplikace nepoužívá. Klepnutím jej odinstalujete.</string>
+    <string name="morphe_sign_in_with_google_microg_label">Přihlásit se k Google přes MicroG</string>
     <string name="self_check_patched_app_installed">Beží s %1$s</string>
     <string name="self_check_action_download_morphe">Stáhnout Morphe</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
     <string name="abi_mismatch_title">Nainstalována chybná varianta architektury.</string>
-    <string name="abi_mismatch_message">"Tato sestava MicroG obsahuje pouze 64bitové (arm64) knihovny, ale toto zařízení spouští 32bitové uživatelské prostředí.
+    <string name="abi_mismatch_message">"Tato verze MicroG obsahuje pouze 64bitové (arm64) knihovny, ale toto zařízení spouští 32bitový uživatelský prostor.
 
-Funkce, které vyžadují Conscrypt (přihlášení k účtu, streamování, BotGuard, spoofing videostreamů, SponsorBlock, Return YouTube Dislike atd.), nebudou správně fungovat a mohou způsobit problémy s přehráváním nebo chybu \"Unable to find a default SSL provider\".
+Funkce, které vyžadují Conscrypt (přihlášení k účtu, streamování, BotGuard, spoof videostreamů, SponsorBlock, Return YouTube Dislike atd.), nebudou fungovat správně a mohou způsobit problémy s přehráváním nebo chybu \"Unable to find a default SSL provider\".
 
-Namiště nainstalujte ARMv7 nebo Universal APK."</string>
+Namiast toho nainstalujte APK ARMv7 nebo Universal."</string>
     <string name="abi_mismatch_download_armv7">Stáhnout ARMv7 APK</string>
     <string name="abi_mismatch_downloading_title">Stahuji správnou variantu…</string>
     <!-- Toast shown after a crash log file is written -->

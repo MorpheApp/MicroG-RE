@@ -200,6 +200,8 @@ Skonfiguruj hasło, kod PIN lub wzór blokady ekranu."</string>
     <string name="prefcat_app_settings_updates">Aktualizacje</string>
     <string name="pref_pure_black_title">Głęboka czerń</string>
     <string name="pref_pure_black_summary">Używa prawdziwie czarnego tła w trybie ciemnym</string>
+    <string name="pref_blur_effect_title">Efekt rozmycia</string>
+    <string name="pref_blur_effect_summary">Rozmywa zawartość za menu, oknami dialogowymi i pływającymi przyciskami</string>
     <!-- Contributors and supporters sheets (opened from About), as in Morphe Manager -->
     <string name="people_all_time">Cały okres</string>
     <string name="people_6_months">6 miesięcy</string>
@@ -244,7 +246,7 @@ Skonfiguruj hasło, kod PIN lub wzór blokady ekranu."</string>
     <string name="update_notification_text">Dostępna jest nowa wersja v%s. Dotknij, aby zaktualizować.</string>
     <string name="update_notification_channel">Aktualizacje</string>
     <string name="update_notification_permission_title">Powiadomienia</string>
-    <string name="update_notification_permission_message">Aby informować Cię o dostępności nowej aktualizacji, MicroG potrzebuje uprawnienia do wysyłania powiadomień. Zezwól na powiadomienia, aby alerty o aktualizacjach mogły do Ciebie docierać.</string>
+    <string name="update_notification_permission_message">Aby informować Cię o dostępnych aktualizacjach, MicroG wymaga uprawnienia do wysyłania powiadomień. Zezwól na nie, aby otrzymywać alerty o aktualizacjach.</string>
     <string name="update_notification_permission_allow">Zezwól</string>
     <string name="update_notification_permission_not_now">Nie teraz</string>
     <string name="update_notification_permission_open_settings">Otwórz ustawienia</string>
@@ -512,16 +514,22 @@ Niektóre aplikacje mogą nie być w stanie zarejestrować się ponownie. Koniec
     <string name="self_check_resolution_notifications">Dotknij tutaj, aby otworzyć ustawienia powiadomień. Powiadomienia służą do utrzymania GcmService w tle, gdy optymalizacja baterii jest włączona lub w innych przypadkach</string>
     <string name="self_check_name_oem_restriction">Ograniczenia procesów w tle</string>
     <string name="self_check_resolution_oem_restriction">Twoje urządzenie może ograniczać procesy w tle. Dotknij tutaj, aby otworzyć stronę \"Don’t Kill My App!\" i dowiedzieć się, jak wyłączyć te ograniczenia</string>
+    <!-- Shown when MicroG 7 or older, which has another package name, is still installed. -->
+    <string name="legacy_microg_title">Stary MicroG jest nadal zainstalowany</string>
+    <string name="legacy_microg_uninstall_message">Twoje konta zostały skopiowane ze starego MicroG v%1$s i wygląda na to, że żadna zainstalowana aplikacja już go nie używa.\n\nCzy chcesz odinstalować stary MicroG?</string>
+    <string name="legacy_microg_in_use_message">Twoje konta zostały skopiowane ze starego MicroG v%1$s, ale te aplikacje nadal go używają:\n\n%2$s\n\nZmodyfikuj je ponownie najnowszymi modyfikacjami, aby używały nowego MicroG. Następnie stary MicroG będzie można odinstalować.</string>
+    <string name="legacy_microg_uninstall">Odinstaluj</string>
+    <string name="legacy_microg_notification_text">Wygląda na to, że żadna aplikacja już go nie używa. Dotknij, aby go odinstalować.</string>
     <string name="morphe_sign_in_with_google_microg_label">Zaloguj się w Google przez MicroG</string>
     <string name="self_check_patched_app_installed">Działa przy użyciu %1$s</string>
     <string name="self_check_action_download_morphe">Pobierz Morphe</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
     <string name="abi_mismatch_title">Zainstalowano niewłaściwą architekturę</string>
-    <string name="abi_mismatch_message">"Ta wersja MicroG zawiera wyłącznie biblioteki 64-bitowe (arm64), ale to urządzenie korzysta z 32-bitowej przestrzeni użytkownika.
+    <string name="abi_mismatch_message">"Ta kompilacja MicroG zawiera wyłącznie biblioteki 64-bitowe (arm64), ale to urządzenie korzysta z 32-bitowego środowiska.
 
-​Funkcje wymagające Conscrypt (logowanie na konto, strumieniowanie, BotGuard, Fałszowanie strumieni filmów, SponsorBlock, Return YouTube Dislike itp.) nie będą działać poprawnie i mogą powodować problemy z odtwarzaniem lub błąd \"Unable to find a default SSL provider\".
+Funkcje wymagające biblioteki Conscrypt (logowanie na konto, odtwarzanie, BotGuard, opcja \"Fałszowanie strumieni filmów\", SponsorBlock, Return YouTube Dislike itp.) nie będą działać prawidłowo. Może to powodować problemy z działaniem aplikacji lub błąd \"Unable to find a default SSL provider\".
 
-​Zainstaluj zamiast tego plik APK ARMv7 lub Universal."</string>
+Zainstaluj zamiast tego plik APK w wersji ARMv7 lub Universal."</string>
     <string name="abi_mismatch_download_armv7">Pobierz plik APK ARMv7</string>
     <string name="abi_mismatch_downloading_title">Pobieranie właściwej wersji…</string>
     <!-- Toast shown after a crash log file is written -->

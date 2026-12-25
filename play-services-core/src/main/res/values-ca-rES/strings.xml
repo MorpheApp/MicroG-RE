@@ -185,7 +185,7 @@ Si us plau, configureu una contrasenya, un PIN o un patró de bloqueig de pantal
     <string name="hide_launcher_icon_dialog_message">Si s\'activa, MicroG estarà ocult al llançador d\'aplicacions. MicroG es pot obrir des de la informació de l\'aplicació que es troba a la llista d\'aplicacions del sistema del dispositiu.</string>
     <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
     <string name="hide_launcher_icon_switch_title">Passar a la versió sense icona?</string>
-    <string name="hide_launcher_icon_switch_message">Aquesta versió no pot amagar la seva icona. Per amagar-la, MicroG descarregarà la versió sense icona des de GitHub i l\'instal·larà sobre aquesta. Els vostres comptes i la configuració es conservaran.\n\nDesprés, obriu MicroG des de la seva pàgina d\'informació de l\'aplicació a la configuració del dispositiu.</string>
+    <string name="hide_launcher_icon_switch_message">Aquesta versió no pot amagar la seva icona. Per amagar-la, MicroG descarregarà la versió sense icona des de GitHub i l\'instal·larà sobre aquesta. Els vostres comptes i configuracions es conservaran.\n\nDesprés, obriu MicroG des de la seva pàgina d\'informació de l\'aplicació a la configuració del dispositiu.</string>
     <string name="hide_launcher_icon_switch_action">Descarregar i instal·lar</string>
     <string name="hide_launcher_icon_updating_title">Si us plau, espereu mentre s\'actualitza l\'aplicació</string>
     <string name="pref_language_title">Idioma</string>
@@ -199,6 +199,8 @@ Si us plau, configureu una contrasenya, un PIN o un patró de bloqueig de pantal
     <string name="prefcat_app_settings_updates">Actualitzacions</string>
     <string name="pref_pure_black_title">Negre pur</string>
     <string name="pref_pure_black_summary">Utilitza fons negres reals en el mode fosc</string>
+    <string name="pref_blur_effect_title">Efecte de desenfocament</string>
+    <string name="pref_blur_effect_summary">Desenfoca el contingut darrere dels menus, els diàlegs i els botons flotants</string>
     <!-- Contributors and supporters sheets (opened from About), as in Morphe Manager -->
     <string name="people_all_time">Tot el temps</string>
     <string name="people_6_months">6 mesos</string>
@@ -243,7 +245,7 @@ Si us plau, configureu una contrasenya, un PIN o un patró de bloqueig de pantal
     <string name="update_notification_text">La nova v%s està disponible, toca per actualitzar</string>
     <string name="update_notification_channel">Actualitzacions</string>
     <string name="update_notification_permission_title">Notificacions</string>
-    <string name="update_notification_permission_message">Per avisar-te quan hi hagi una nova actualització disponible, MicroG necessita permís per enviar notificacions. Permet les notificacions perquè et arribin els avisos d\'actualització.</string>
+    <string name="update_notification_permission_message">Per avisar-vos quan hi hagi una nova actualització disponible, MicroG necessita permís per enviar notificacions. Si us plau, permeteu les notificacions perquè us arribin els avisos d\'actualització.</string>
     <string name="update_notification_permission_allow">Permetre</string>
     <string name="update_notification_permission_not_now">Ara no</string>
     <string name="update_notification_permission_open_settings">Obrir la configuració</string>
@@ -508,16 +510,22 @@ Potser algunes aplicacions no puguin tornar a registrar-se després d'aquesta ac
     <string name="self_check_resolution_notifications">Toca aquí per obrir la configuració de notificacions. Les notificacions s\'utilitzen per mantenir GcmService funcionant en second pla quan l\'optimització de la bateria està activada o sota altres condicions</string>
     <string name="self_check_name_oem_restriction">Restriccions dels processos en second pla</string>
     <string name="self_check_resolution_oem_restriction">El vostre sistema pot restringir els processos en segon pla. Toqueu aquí per obrir el lloc Don\'t Kill My App! i aprendre com desactivar aquestes restriccions</string>
-    <string name="morphe_sign_in_with_google_microg_label">Inicia sessió amb Google via MicroG</string>
+    <!-- Shown when MicroG 7 or older, which has another package name, is still installed. -->
+    <string name="legacy_microg_title">El MicroG antic encara està instal·lat</string>
+    <string name="legacy_microg_uninstall_message">Els vostres comptes s\'han copiat del MicroG antic v%1$s, i no sembla que cap aplicació instal·lada l\'utilitzi més.\n\nVoleu desinstal·lar el MicroG antic?</string>
+    <string name="legacy_microg_in_use_message">Els vostres comptes s\'han copiat del MicroG antic v%1$s, però aquestes aplicacions encara l\'utilitzen:\n\n%2$s\n\nTorneu a aplicar-les amb els últims paquets per utilitzar el nou MicroG. Aleshores es podrà desinstal·lar el MicroG antic.</string>
+    <string name="legacy_microg_uninstall">Desinstal·lar</string>
+    <string name="legacy_microg_notification_text">Sembla que cap aplicació l\'utilitzi més. Toqueu per desinstal·lar-la.</string>
+    <string name="morphe_sign_in_with_google_microg_label">Inicia sessió amb Google a través de MicroG</string>
     <string name="self_check_patched_app_installed">S\'està executant amb %1$s</string>
     <string name="self_check_action_download_morphe">Descarrega Morphe</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
     <string name="abi_mismatch_title">Variant d\'arquitectura incorrecta instal·lada</string>
-    <string name="abi_mismatch_message">"Aquesta compilació de MicroG només conté llibreries de 64 bits (arm64), però aquest dispositiu s'està executant amb un espai d'usuari de 32 bits.
+    <string name="abi_mismatch_message">"Aquesta versió de MicroG només conté llibreries de 64 bits (arm64), però aquest dispositiu executa un espai d'usuari de 32 bits.
 
-Les funcions que necessiten Conscrypt (inici de sessió del compte, streaming, BotGuard, emular streams de vídeo, SponsorBlock, Return YouTube Dislike, etc.) no funcionaran correctament i poden causar problemes de reproducció o \"No es pot trobar un proveïdor SSL per defecte\".
+Les funcions que requereixen Conscrypt (inici de sessió del compte, streaming, BotGuard, simular fluxos de vídeo, SponsorBlock, Return YouTube Dislike, etc.) no funcionaran correctament i poden causar problemes de reproducció o l'error \"Unable to find a default SSL provider\".
 
-Instal·la l'APK ARMv7 o Universal en el seu lloc."</string>
+Instal·la l'APK ARMv7 o l'Universal en el seu lloc."</string>
     <string name="abi_mismatch_download_armv7">Descarrega l\'APK ARMv7</string>
     <string name="abi_mismatch_downloading_title">Descarregant la variant correcta…</string>
     <!-- Toast shown after a crash log file is written -->

@@ -10,6 +10,7 @@
     <string name="prefcat_app_settings_general">ជាទូទៅ</string>
     <!-- Contributors and supporters sheets (opened from About), as in Morphe Manager -->
     <!-- Passkey management -->
+    <!-- Shown when MicroG 7 or older, which has another package name, is still installed. -->
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
     <!-- Toast shown after a crash log file is written -->
 </resources>

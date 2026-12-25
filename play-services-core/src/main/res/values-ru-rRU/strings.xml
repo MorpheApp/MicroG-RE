@@ -141,7 +141,7 @@
     <string name="pref_auth_allow_find_devices_title">Разрешить отвечать на запросы \"Найти устройство\"</string>
     <string name="pref_auth_allow_find_devices_summary">Если включено, устройство может отвечать на уведомления сервиса Google \"Найти устройство\" (требуются облачные сообщения).</string>
     <string name="pref_auth_trust_package_override_request_title">Автоматически предоставлять разрешения для всех приложений</string>
-    <string name="pref_auth_trust_package_override_request_summary">Если эта опция включена, будут автоматически приниматься диалоги с запросом токенов доступа к аккаунту Google от приложений, которые не зарегистрированы в MicroG.</string>
+    <string name="pref_auth_trust_package_override_request_summary">При включении эта опция автоматически принимает диалоговые окна с запросом токенов доступа к аккаунту Google от приложений, которые не зарегистрированы в MicroG.</string>
     <string name="pref_checkin_enable_summary">Регистрирует ваше устройство в сервисах Google и создаёт уникальный идентификатор устройства. microG удаляет из регистрационных данных всю идентифицирующую информацию, кроме имени вашего аккаунта Google.</string>
     <string name="pref_device_registration_android_id">Идентификатор Android</string>
     <string name="checkin_not_registered">Не зарегистрировано</string>
@@ -200,6 +200,8 @@
     <string name="prefcat_app_settings_updates">Обновления</string>
     <string name="pref_pure_black_title">Чисто чёрный</string>
     <string name="pref_pure_black_summary">Использовать по-настоящему чёрный фон в тёмной теме</string>
+    <string name="pref_blur_effect_title">Эффект размытия</string>
+    <string name="pref_blur_effect_summary">Размывать содержимое за меню, диалогами и плавающими кнопками</string>
     <!-- Contributors and supporters sheets (opened from About), as in Morphe Manager -->
     <string name="people_all_time">За все время</string>
     <string name="people_6_months">6 месяцев</string>
@@ -238,13 +240,13 @@
     <string name="update_open_settings">Настройки</string>
     <string name="update_check_failed">Не удалось проверить наличие обновлений. Проверьте подключение к интернету и попробуйте снова.</string>
     <string name="update_up_to_date_title">Установлена последняя версия</string>
-    <string name="update_up_to_date_message">MicroG v%s - последняя версия.</string>
+    <string name="update_up_to_date_message">MicroG v%s — последняя версия.</string>
     <string name="about_update_available">Доступно обновление: %s</string>
     <string name="update_notification_title">Доступно обновление</string>
     <string name="update_notification_text">Доступна новая версия v%s, нажмите для обновления</string>
     <string name="update_notification_channel">Обновления</string>
     <string name="update_notification_permission_title">Уведомления</string>
-    <string name="update_notification_permission_message">Чтобы уведомлять вас о выходе новых обновлений, MicroG требуется разрешение на отправку уведомлений. Пожалуйста, разрешите уведомления, чтобы получать оповещения об обновлениях.</string>
+    <string name="update_notification_permission_message">Чтобы уведомлять вас о выходе новых обновлений, MicroG требуется разрешение на отправку уведомлений. Пожалуйста, разрешите уведомления, чтобы вы могли получать оповещения об обновлениях.</string>
     <string name="update_notification_permission_allow">Разрешить</string>
     <string name="update_notification_permission_not_now">Не сейчас</string>
     <string name="update_notification_permission_open_settings">Открыть настройки</string>
@@ -512,14 +514,20 @@
     <string name="self_check_resolution_notifications">Нажмите здесь, чтобы открыть настройки уведомлений. Уведомления используются для поддержания GcmService в фоновом режиме, когда включена оптимизация батареи или в других условиях</string>
     <string name="self_check_name_oem_restriction">Ограничения на фоновые процессы</string>
     <string name="self_check_resolution_oem_restriction">Ваша система может ограничивать фоновые процессы. Нажмите здесь, чтобы открыть сайт \"Don\'t Kill My App!\" и узнать, как отключить эти ограничения</string>
-    <string name="morphe_sign_in_with_google_microg_label">Вход через Google с помощью MicroG</string>
+    <!-- Shown when MicroG 7 or older, which has another package name, is still installed. -->
+    <string name="legacy_microg_title">Старая версия MicroG всё еще установлена</string>
+    <string name="legacy_microg_uninstall_message">Ваши аккаунты были скопированы из старой версии MicroG v%1$s, и, похоже, ни одно установленное приложение больше её не использует.\n\nВы хотите удалить старую версию MicroG?</string>
+    <string name="legacy_microg_in_use_message">Ваши аккаунты были скопированы из старой версии MicroG v%1$s, но эти приложения всё ещё используют её:\n\n%2$s\n\nПримените к ним последние патчи, чтобы использовать новый MicroG. После этого старый MicroG можно будет удалить.</string>
+    <string name="legacy_microg_uninstall">Удалить</string>
+    <string name="legacy_microg_notification_text">Похоже, ни одно приложение больше её не использует. Нажмите, чтобы удалить её.</string>
+    <string name="morphe_sign_in_with_google_microg_label">Войти через Google с помощью MicroG</string>
     <string name="self_check_patched_app_installed">Работает с %1$s</string>
     <string name="self_check_action_download_morphe">Скачать Morphe</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
     <string name="abi_mismatch_title">Установлен неверный вариант архитектуры</string>
-    <string name="abi_mismatch_message">"Эта сборка MicroG содержит только 64-битные (arm64) библиотеки, но на данном устройстве используется 32-битное пользовательское пространство.
+    <string name="abi_mismatch_message">"Эта сборка MicroG содержит только 64-битные (arm64) библиотеки, но на этом устройстве используется 32-битное пользовательское пространство.
 
-Функции, требующие Conscrypt (вход в аккаунт, стриминг, BotGuard, подмена видеопотоков, SponsorBlock, Return YouTube Dislike и т. д.), будут работать некорректно и могут вызвать проблемы с воспроизведением или ошибку \"Unable to find a default SSL provider\".
+Функции, которым требуется Conscrypt (вход в аккаунт, стриминг, BotGuard, подмена видеопотоков, SponsorBlock, Return YouTube Dislike и т. д.), будут работать некорректно и могут вызвать проблемы с воспроизведением или ошибку \"Unable to find a default SSL provider\".
 
 Вместо этого установите ARMv7 или Universal APK."</string>
     <string name="abi_mismatch_download_armv7">Скачать ARMv7 APK</string>

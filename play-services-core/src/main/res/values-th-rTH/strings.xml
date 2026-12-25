@@ -186,7 +186,7 @@
     <string name="hide_launcher_icon_dialog_message">หากเปิดใช้งาน MicroG จะถูกซ่อนในตัวเรียกใช้แอปของคุณ คุณสามารถเปิด MicroG ได้จากข้อมูลแอปพลิเคชันในรายการแอปพลิเคชันระบบของอุปกรณ์</string>
     <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
     <string name="hide_launcher_icon_switch_title">สลับไปใช้เวอร์ชันที่ไม่มีไอคอนหรือไม่?</string>
-    <string name="hide_launcher_icon_switch_message">เวอร์ชันนี้ไม่สามารถซ่อนไอคอนได้ ในการซ่อนไอคอน MicroG จะดาวน์โหลดเวอร์ชันที่ไม่มีไอคอนจาก GitHub และติดตั้งทับเวอร์ชันนี้ โดยบัญชีและการตั้งค่าของคุณจะยังคงอยู่\n\nหลังจากนั้น ให้เปิด MicroG จากหน้าข้อมูลแอปในตั้งค่าอุปกรณ์ของคุณ</string>
+    <string name="hide_launcher_icon_switch_message">บิลด์นี้ไม่สามารถซ่อนไอคอนได้ ในการซ่อนไอคอน MicroG จะดาวน์โหลดบิลด์แบบไม่มีไอคอนจาก GitHub และติดตั้งทับบิลด์นี้ โดยบัญชีและการตั้งค่าของคุณจะยังคงอยู่\n\nหลังจากนั้น ให้เปิด MicroG จากหน้าข้อมูลแอปใน การตั้งค่า ของอุปกรณ์</string>
     <string name="hide_launcher_icon_switch_action">ดาวน์โหลดและติดตั้ง</string>
     <string name="hide_launcher_icon_updating_title">กรุณารอสักครู่ขณะกำลังอัปเดตแอป</string>
     <string name="pref_language_title">ภาษา</string>
@@ -200,6 +200,8 @@
     <string name="prefcat_app_settings_updates">อัปเดต</string>
     <string name="pref_pure_black_title">ดำสนิท</string>
     <string name="pref_pure_black_summary">ใช้พื้นหลังสีดำสนิทในโหมดมืด</string>
+    <string name="pref_blur_effect_title">เอฟเฟกต์เบลอ</string>
+    <string name="pref_blur_effect_summary">ทำให้เนื้อหาด้านหลังเมนู ไดอะล็อก และปุ่มลอยเบลอ</string>
     <!-- Contributors and supporters sheets (opened from About), as in Morphe Manager -->
     <string name="people_all_time">ตลอดเวลา</string>
     <string name="people_6_months">6 เดือน</string>
@@ -244,7 +246,7 @@
     <string name="update_notification_text">มีเวอร์ชันใหม่ v%s ให้ใช้งาน แตะเพื่ออัปเดต</string>
     <string name="update_notification_channel">อัปเดต</string>
     <string name="update_notification_permission_title">การแจ้งเตือน</string>
-    <string name="update_notification_permission_message">เพื่อให้คุณทราบเมื่อมีการอัปเดตใหม่ MicroG จำเป็นต้องได้รับอนุญาตในการส่งการแจ้งเตือน โปรดอนุญาตการแจ้งเตือนเพื่อให้การแจ้งเตือนการอัปเดตส่งถึงคุณได้</string>
+    <string name="update_notification_permission_message">เพื่อให้คุณทราบเมื่อมีการอัปเดตใหม่ MicroG จำเป็นต้องได้รับอนุญาตให้ส่งการแจ้งเตือน โปรดอนุญาตการแจ้งเตือนเพื่อให้การแจ้งเตือนการอัปเดตส่งถึงคุณได้</string>
     <string name="update_notification_permission_allow">อนุญาต</string>
     <string name="update_notification_permission_not_now">ไม่ใช่ตอนนี้</string>
     <string name="update_notification_permission_open_settings">เปิดการตั้งค่า</string>
@@ -512,14 +514,20 @@
     <string name="self_check_resolution_notifications">แตะเพื่อไปยังการตั้งค่าแจ้งเตือน การแจ้งเตือนใช้เพื่อให้ GcmService ได้ทำงานอยู่ในพื้นหลังเมื่อเปิดการถนอมแบตเตอรี่หรือในสถานการณ์อื่นๆ</string>
     <string name="self_check_name_oem_restriction">การจำกัดการทำงานในพื้นหลัง</string>
     <string name="self_check_resolution_oem_restriction">ระบบของคุณอาจจำกัดกระบวนการเบื้องหลัง แตะที่นี่เพื่อเปิดเว็บไซต์ Don\'t Kill My App! และเรียนรู้วิธีการปิดการจำกัดเหล่านี้</string>
+    <!-- Shown when MicroG 7 or older, which has another package name, is still installed. -->
+    <string name="legacy_microg_title">ยังคงมีการติดตั้ง MicroG เวอร์ชันเก่าอยู่</string>
+    <string name="legacy_microg_uninstall_message">บัญชีของคุณถูกคัดลอกมาจาก MicroG v%1$s เวอร์ชันเก่า และดูเหมือนว่าไม่มีแอปที่ติดตั้งไว้ใช้งานแอปดังกล่าวแล้ว\n\nคุณต้องการถอนการติดตั้ง MicroG เวอร์ชันเก่าหรือไม่?</string>
+    <string name="legacy_microg_in_use_message">บัญชีของคุณถูกคัดลอกมาจาก MicroG v%1$s เวอร์ชันเก่า แต่แอปเหล่านี้ยังคงใช้งานอยู่:\n\n%2$s\n\nโปรดแพตช์แอปเหล่านี้อีกครั้งด้วยแพตช์ล่าสุดเพื่อใช้งาน MicroG เวอร์ชันใหม่ จากนั้นจึงจะสามารถถอนการติดตั้ง MicroG เวอร์ชันเก่าได้</string>
+    <string name="legacy_microg_uninstall">ถอนการติดตั้ง</string>
+    <string name="legacy_microg_notification_text">ดูเหมือนว่าจะไม่มีแอปใดใช้งานสิ่งนี้แล้ว แตะเพื่อถอนการติดตั้ง</string>
     <string name="morphe_sign_in_with_google_microg_label">ลงชื่อเข้าใช้ด้วย Google ผ่าน MicroG</string>
     <string name="self_check_patched_app_installed">ทำงานกับ %1$s</string>
     <string name="self_check_action_download_morphe">ดาวน์โหลด Morphe</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
     <string name="abi_mismatch_title">ติดตั้งสถาปัตยกรรมรุ่นที่ไม่ถูกต้อง</string>
-    <string name="abi_mismatch_message">"MicroG เวอร์ชันนี้ประกอบด้วยไลบรารีแบบ 64-bit (arm64) เท่านั้น แต่ตัวเครื่องนี้กำลังทำงานบน userspace แบบ 32-bit
+    <string name="abi_mismatch_message">"MicroG เวอร์ชันนี้มีเพียงไลบรารีแบบ 64 บิต (arm64) แต่ตัวเครื่องนี้กำลังรัน userspace แบบ 32 บิต
 
-ฟีเจอร์ที่ต้องใช้ Conscrypt (การเข้าสู่ระบบบัญชี, การสตรีม, BotGuard, การ spoof วิดีโอสตรีม, SponsorBlock, Return YouTube Dislike และอื่นๆ) จะทำงานไม่ถูกต้องและอาจทำให้เกิดปัญหาในการเล่นหรือพบข้อความ \"Unable to find a default SSL provider\"
+ฟีเจอร์ที่ต้องใช้ Conscrypt (การเข้าสู่ระบบบัญชี, การสตรีม, BotGuard, การปลอมแปลงวิดีโอสตรีม, SponsorBlock, Return YouTube Dislike และอื่นๆ) จะทำงานไม่ถูกต้อง และอาจทำให้เกิดปัญหาในการเล่น หรือ \"Unable to find a default SSL provider\"
 
 โปรดติดตั้ง APK แบบ ARMv7 หรือ Universal แทน"</string>
     <string name="abi_mismatch_download_armv7">ดาวน์โหลด ARMv7 APK</string>

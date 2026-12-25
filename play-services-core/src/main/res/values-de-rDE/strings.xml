@@ -187,7 +187,7 @@ Bitte richten Sie eine Bildschirmsperre mit Passwort, PIN oder Muster ein."</str
     <string name="hide_launcher_icon_dialog_message">Wenn aktiviert, wird MicroG in deinem App-Launcher ausgeblendet. MicroG kann über die App-Info geöffnet werden, die du in der System-App-Liste deines Geräts findest.</string>
     <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
     <string name="hide_launcher_icon_switch_title">Zur Build ohne Icon wechseln?</string>
-    <string name="hide_launcher_icon_switch_message">Diese Build kann ihr Icon nicht ausblenden. Um dies zu tun, wird MicroG die Build ohne Icon von GitHub herunterladen und über diese installieren. Deine Konten und Einstellungen bleiben erhalten.\n\nÖffne MicroG danach über die App-Info-Seite in deinen Geräteeinstellungen.</string>
+    <string name="hide_launcher_icon_switch_message">Diese Version kann ihr Symbol nicht ausblenden. Um es auszublenden, wird MicroG die Version ohne Symbol von GitHub herunterladen und über diese installieren. Ihre Konten und Einstellungen bleiben erhalten.\n\nÖffnen Sie MicroG danach über die App-Info-Seite in Ihren Geräteeinstellungen.</string>
     <string name="hide_launcher_icon_switch_action">Herunterladen und installieren</string>
     <string name="hide_launcher_icon_updating_title">Bitte warten, während die App aktualisiert wird</string>
     <string name="pref_language_title">Sprache</string>
@@ -201,6 +201,8 @@ Bitte richten Sie eine Bildschirmsperre mit Passwort, PIN oder Muster ein."</str
     <string name="prefcat_app_settings_updates">Updates</string>
     <string name="pref_pure_black_title">Tiefschwarz</string>
     <string name="pref_pure_black_summary">Verwendet echte schwarze Hintergründe im Dunkelmodus</string>
+    <string name="pref_blur_effect_title">Blur-Effekt</string>
+    <string name="pref_blur_effect_summary">Inhalte hinter Menüs, Dialogen und schwebenden Schaltflächen weichzeichnen</string>
     <!-- Contributors and supporters sheets (opened from About), as in Morphe Manager -->
     <string name="people_all_time">Gesamte Zeit</string>
     <string name="people_6_months">6 Monate</string>
@@ -513,16 +515,22 @@ Einige Apps können danach möglicherweise nicht erneut registriert werden. Sie 
     <string name="self_check_resolution_notifications">Tippe hier, um die Benachrichtigungseinstellungen zu öffnen. Benachrichtigungen werden verwendet, um GcmService im Hintergrund laufen zu lassen, wenn die Akkuoptimierung aktiviert ist oder unter anderen Bedingungen</string>
     <string name="self_check_name_oem_restriction">Hintergrundeinschränkungen des Prozesses </string>
     <string name="self_check_resolution_oem_restriction">Ihr System kann Hintergrundprozesse einschränken. Tippen Sie hier, um die Website Don\'t Kill My App! zu öffnen und erfahren Sie, wie Sie diese Einschränkungen deaktivieren können</string>
-    <string name="morphe_sign_in_with_google_microg_label">Mit Google über MicroG anmelden</string>
+    <!-- Shown when MicroG 7 or older, which has another package name, is still installed. -->
+    <string name="legacy_microg_title">Altes MicroG ist noch installiert</string>
+    <string name="legacy_microg_uninstall_message">Deine Konten wurden vom alten MicroG v%1$s kopiert, und es scheint, dass keine installierte App es mehr verwendet.\n\nMöchtest du das alte MicroG deinstallieren?</string>
+    <string name="legacy_microg_in_use_message">Deine Konten wurden vom alten MicroG v%1$s kopiert, aber diese Apps verwenden es noch:\n\n%2$s\n\nPatche sie erneut mit den neuesten Patches, um das neue MicroG zu verwenden. Dann kann das alte MicroG deinstalliert werden.</string>
+    <string name="legacy_microg_uninstall">Deinstallieren</string>
+    <string name="legacy_microg_notification_text">Es scheint, dass keine App es mehr verwendet. Zum Deinstallieren tippen.</string>
+    <string name="morphe_sign_in_with_google_microg_label">Mit Google via MicroG anmelden</string>
     <string name="self_check_patched_app_installed">Läuft mit %1$s</string>
     <string name="self_check_action_download_morphe">Morphe herunterladen</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
     <string name="abi_mismatch_title">Falsche Architekturvariante installiert</string>
     <string name="abi_mismatch_message">"Dieser MicroG-Build enthält nur 64-Bit (arm64)-Bibliotheken, aber dieses Gerät verwendet einen 32-Bit-Userspace.
 
-Funktionen, die Conscrypt benötigen (Konto-Login, Streaming, BotGuard, Video-Streams spoofen, SponsorBlock, Return YouTube Dislike usw.), werden nicht ordnungsgemäß funktionieren und können zu Wiedergabeproblemen oder der Meldung \"Unable to find a default SSL provider\" führen.
+Funktionen, die Conscrypt benötigen (Konto-Login, Streaming, BotGuard, Video-Streams spoofen, SponsorBlock, Return YouTube Dislike usw.), werden nicht ordnungsgemäß funktionieren und können Wiedergabeprobleme oder \"Unable to find a default SSL provider\" verursachen.
 
-Installiere stattdessen die ARMv7- oder Universal-APK."</string>
+Installieren Sie stattdessen die ARMv7- oder Universal-APK."</string>
     <string name="abi_mismatch_download_armv7">ARMv7-APK herunterladen</string>
     <string name="abi_mismatch_downloading_title">Richtige Variante wird heruntergeladen…</string>
     <!-- Toast shown after a crash log file is written -->

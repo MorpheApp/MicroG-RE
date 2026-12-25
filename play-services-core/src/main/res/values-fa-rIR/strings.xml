@@ -141,7 +141,7 @@
     <string name="pref_auth_allow_find_devices_title">اجازهٔ پاسخ‌دادن به «یافتن دستگاه من» Google</string>
     <string name="pref_auth_allow_find_devices_summary">وقتی فعال باشد، دستگاه می‌تواند به اعلان‌های «یافتن دستگاه من» از Google پاسخ دهد (پیام‌رسانی ابری لازم است).</string>
     <string name="pref_auth_trust_package_override_request_title">اعطای خودکار درخواست‌های مجوز برای همه برنامه‌ها</string>
-    <string name="pref_auth_trust_package_override_request_summary">در صورت فعال بودن، دیالوگ‌های درخواست توکن دسترسی به حساب گوگل از برنامه‌هایی که در MicroG ثبت نشده‌اند، به‌طور خودکار پذیرفته می‌شوند.</string>
+    <string name="pref_auth_trust_package_override_request_summary">در صورت فعال‌سازی، به‌طور خودکار دیالوگ‌های درخواست توکن دسترسی حساب گوگل از برنامه‌هایی که در MicroG ثبت نشده‌اند را می‌پذیرد.</string>
     <string name="pref_checkin_enable_summary">دستگاه شما را در سرویس‌های Google ثبت و یک شناسهٔ یکتای دستگاه ایجاد می‌کند. microG بیت‌های شناسایی‌کننده، به‌جز نام حساب Google شما، را از داده‌های ثبت حذف می‌کند.</string>
     <string name="pref_device_registration_android_id">شناسهٔ Android</string>
     <string name="checkin_not_registered">ثبت نشده</string>
@@ -186,7 +186,7 @@
     <string name="hide_launcher_icon_dialog_message">اگر فعال باشد، MicroG در لانچر برنامه‌های شما پنهان می‌شود. می‌توانید MicroG را از اطلاعات برنامه در فهرست برنامه‌های سیستمی دستگاه باز کنید.</string>
     <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
     <string name="hide_launcher_icon_switch_title">تغییر به نسخه بدون آیکون؟</string>
-    <string name="hide_launcher_icon_switch_message">این نسخه نمی‌تواند آیکون خود را مخفی کند. برای مخفی کردن آن، MicroG نسخه بدون آیکون را از GitHub دانلود کرده و روی این نسخه نصب می‌کند. حساب‌ها و تنظیمات شما حفظ می‌شوند.\n\nسپس، MicroG را از صفحه اطلاعات برنامه در تنظیمات دستگاه خود باز کنید.</string>
+    <string name="hide_launcher_icon_switch_message">این نسخه نمی‌تواند آیکون خود را مخفی کند. برای مخفی کردن آن، MicroG نسخه بدون آیکون را از GitHub دانلود کرده و روی این نسخه نصب می‌کند. حساب‌ها و تنظیمات شما حفظ می‌شوند.\n\nپس از آن، MicroG را از صفحه اطلاعات برنامه در تنظیمات دستگاه خود باز کنید.</string>
     <string name="hide_launcher_icon_switch_action">دانلود و نصب</string>
     <string name="hide_launcher_icon_updating_title">لطفاً تا به‌روزرسانی برنامه صبر کنید</string>
     <string name="pref_language_title">زبان</string>
@@ -200,6 +200,8 @@
     <string name="prefcat_app_settings_updates">به‌روزرسانی‌ها</string>
     <string name="pref_pure_black_title">سیاه خالص</string>
     <string name="pref_pure_black_summary">از پس‌زمینه‌های کاملاً سیاه در حالت تاریک استفاده می‌کند</string>
+    <string name="pref_blur_effect_title">افکت مات‌کننده</string>
+    <string name="pref_blur_effect_summary">مات کردن محتوای پشت منوها، دیالوگ‌ها و دکمه‌های شناور</string>
     <!-- Contributors and supporters sheets (opened from About), as in Morphe Manager -->
     <string name="people_all_time">کل زمان</string>
     <string name="people_6_months">۶ ماه</string>
@@ -512,14 +514,20 @@
     <string name="self_check_resolution_notifications">برای باز کردن تنظیمات اعلان اینجا را لمس کنید. اعلان‌ها برای اجرای GcmService در پس‌زمینه استفاده می‌شوند، به‌ویژه زمانی که بهینه‌سازی باتری فعال است یا در شرایط دیگر.</string>
     <string name="self_check_name_oem_restriction">محدودیت‌های پردازش پس‌زمینه</string>
     <string name="self_check_resolution_oem_restriction">ممکن است سیستم شما فرایندهای پس‌زمینه را محدود کند. برای بازکردن وب‌سایت Don’t Kill My App! و یادگیری نحوهٔ غیرفعال‌کردن این محدودیت‌ها، اینجا ضربه بزنید</string>
+    <!-- Shown when MicroG 7 or older, which has another package name, is still installed. -->
+    <string name="legacy_microg_title">نسخه قدیمی MicroG هنوز نصب است</string>
+    <string name="legacy_microg_uninstall_message">حساب‌های شما از MicroG قدیمی نسخه %1$s کپی شدند و به نظر می‌رسد هیچ برنامه نصبی دیگر از آن استفاده نمی‌کند.\n\nآیا می‌خواهید MicroG قدیمی را حذف نصب کنید؟</string>
+    <string name="legacy_microg_in_use_message">حساب‌های شما از MicroG قدیمی نسخه %1$s کپی شدند، اما این برنامه‌ها هنوز از آن استفاده می‌کنند:\n\n%2$s\n\nبرای استفاده از MicroG جدید، آن‌ها را دوباره با آخرین پچ‌ها پچ کنید. سپس MicroG قدیمی را می‌توان حذف نصب کرد.</string>
+    <string name="legacy_microg_uninstall">حذف</string>
+    <string name="legacy_microg_notification_text">به نظر می‌رسد دیگر هیچ برنامه‌ای از آن استفاده نمی‌کند. برای حذف نصب روی آن ضربه بزنید.</string>
     <string name="morphe_sign_in_with_google_microg_label">ورود با Google از طریق MicroG</string>
     <string name="self_check_patched_app_installed">در حال اجرا با %1$s</string>
     <string name="self_check_action_download_morphe">دانلود Morphe</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
     <string name="abi_mismatch_title">نوع معماری نصب‌شده اشتباه است</string>
-    <string name="abi_mismatch_message">"این بیلد MicroG فقط شامل کتابخانه‌های ۶۴ بیتی (arm64) است، اما این دستگاه از یک فضای کاربر ۳۲ بیتی استفاده می‌کند.
+    <string name="abi_mismatch_message">"این نسخه MicroG فقط شامل کتابخانه‌های ۶۴ بیتی (arm64) است، اما این دستگاه از فضای کاربری ۳۲ بیتی استفاده می‌کند.
 
-ویژگی‌هایی که به Conscrypt نیاز دارند (ورود به حساب، استریمینگ، BotGuard، spoof جریان‌های ویدئویی، SponsorBlock، Return YouTube Dislike و غیره) به درستی کار نخواهند کرد و می‌توانند باعث بروز مشکل در پخش یا خطای \"Unable to find a default SSL provider\" شوند.
+ویژگی‌هایی که به Conscrypt نیاز دارند (ورود به حساب، استریم، BotGuard، spoof جریان‌های ویدئویی، SponsorBlock، Return YouTube Dislike و غیره) به درستی کار نخواهند کرد و می‌توانند باعث بروز مشکلات در پخش یا خطای \"Unable to find a default SSL provider\" شوند.
 
 به جای آن، APK نسخه ARMv7 یا Universal را نصب کنید."</string>
     <string name="abi_mismatch_download_armv7">دانلود ARMv7 APK</string>

@@ -141,7 +141,7 @@
     <string name="pref_auth_allow_find_devices_title">Google डिवाइस फ़ाइंडर को जवाब देने की अनुमति दें</string>
     <string name="pref_auth_allow_find_devices_summary">सक्षम होने पर, डिवाइस Google से Find My Device सूचनाओं का जवाब दे सकता है (क्लाउड मैसेजिंग आवश्यक है)।</string>
     <string name="pref_auth_trust_package_override_request_title">सभी ऐप्स से प्राधिकरण अनुरोधों को स्वचालित रूप से अनुमति दें</string>
-    <string name="pref_auth_trust_package_override_request_summary">सक्षम होने पर, यह उन ऐप्स से Google खाता एक्सेस टोकन मांगने वाले संवादों को स्वचालित रूप से स्वीकार करता है जो MicroG के साथ पंजीकृत नहीं हैं।</string>
+    <string name="pref_auth_trust_package_override_request_summary">सक्षम होने पर, यह उन ऐप्स से Google खाता एक्सेस टोकन अनुरोध करने वाले संवादों को स्वचालित रूप से स्वीकार करता है जो MicroG के साथ पंजीकृत नहीं हैं।</string>
     <string name="pref_checkin_enable_summary">आपके डिवाइस को Google सेवाओं में पंजीकृत करता है और एक अद्वितीय डिवाइस पहचानकर्ता बनाता है। microG पंजीकरण डेटा से आपके Google खाता नाम के अलावा अन्य पहचान करने वाले बिट्स को हटा देता है।</string>
     <string name="pref_device_registration_android_id">एंड्रॉइड आईडी</string>
     <string name="checkin_not_registered">रजिस्टर नहीं किया गया</string>
@@ -181,14 +181,12 @@
     <string name="pref_gcm_enable_mcs_summary">क्लाउड मैसेजिंग एक पुश सूचना प्रदाता है जिसका उपयोग कई तृतीय-पक्ष एप्लिकेशन करते हैं। इसका उपयोग करने के लिए आपको डिवाइस पंजीकरण सक्षम करना होगा।</string>
     <string name="pref_gcm_confirm_new_apps_title">नए ऐप के लिए सत्यापन मांगें</string>
     <string name="pref_gcm_confirm_new_apps_summary">एक नए ऐप को पुश नोटिफिकेशन के लिए रजिस्टर करने की अनुमति मांगें</string>
-    <string name="pref_about_title">माइक्रोजी RE के बारे में</string>
+    <string name="pref_about_title">MicroG के बारे में</string>
     <string name="pref_hide_launcher_icon">लॉन्चर में आइकन छुपाएं</string>
     <string name="hide_launcher_icon_dialog_message">यद सकषम किया जाता है, तो MicroG आपके ऐप लॉन्चर में छिपा दिया जाएगा। MicroG को आपके डिवाइस सिस्टम ऐप सूची में मौजूद ऐप जानकारी से खोला जा सकता है।</string>
     <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
     <string name="hide_launcher_icon_switch_title">बिना-आइकन वाले बिल्ड पर स्विच करें?</string>
-    <string name="hide_launcher_icon_switch_message">यह बिल्ड अपने आइकन को नहीं छिपा सकता। इसे छिपाने के लिए, MicroG गिटहब से बिना-आइकन वाला बिल्ड डाउनलोड करेगा और इसे इसके ऊपर इंस्टॉल करेगा। आपके अकाउंट और सेटिंग्स सुरक्षित रहेंगे।
-
-इसके बाद, अपने डिवाइस की सेटिंग्स में ऐप इन्फो पेज से MicroG खोलें।</string>
+    <string name="hide_launcher_icon_switch_message">यह बिल्ड अपने आइकन को नहीं छिपा सकता। इसे छिपाने के लिए, MicroG GitHub से बिना-आइकन वाला बिल्ड डाउनलोड करेगा और इसे इसके ऊपर इंस्टॉल करेगा। आपके खाते और सेटिंग्स सुरक्षित रहेंगे।\n\nइसके बाद, अपने डिवाइस की सेटिंग्स में इसके ऐप जानकारी पेज से MicroG खोलें।</string>
     <string name="hide_launcher_icon_switch_action">डाउनलोड और इंस्टॉल करें</string>
     <string name="hide_launcher_icon_updating_title">ऐप अपडेट होने तक कृपया परतीक्षा करें</string>
     <string name="pref_language_title">भाषा</string>
@@ -202,6 +200,8 @@
     <string name="prefcat_app_settings_updates">अपडेट</string>
     <string name="pref_pure_black_title">एकदम काला</string>
     <string name="pref_pure_black_summary">डार्क मोड में असली ब्लैक बैकग्राउंड का उपयोग करता है</string>
+    <string name="pref_blur_effect_title">ब्लर प्रभाव</string>
+    <string name="pref_blur_effect_summary">मेनू, संवादों और फ्लोटिंग बटन के पीछे की सामग्री को ब्लर करें</string>
     <!-- Contributors and supporters sheets (opened from About), as in Morphe Manager -->
     <string name="people_all_time">हर समय</string>
     <string name="people_6_months">6 महीने</string>
@@ -240,13 +240,13 @@
     <string name="update_open_settings">सेटिंग्स</string>
     <string name="update_check_failed">अपडेट की जांच नहीं हो सकी। अपना कनेकशन जांचें और दोबारा परयास करें।</string>
     <string name="update_up_to_date_title">आप अप-टू-डेट हैं</string>
-    <string name="update_up_to_date_message">MicroG v%s नवीनतम वर्ज़न है।</string>
+    <string name="update_up_to_date_message">MicroG v%s नवीनतम संस्करण है।</string>
     <string name="about_update_available">अपडेट उपलब्ध है: %s</string>
     <string name="update_notification_title">अपडेट उपलब्ध है</string>
     <string name="update_notification_text">नया v%s उपलब्ध है, अपडेट करने के लिए टैप करें</string>
     <string name="update_notification_channel">अपडेट</string>
     <string name="update_notification_permission_title">सूचनाएँ</string>
-    <string name="update_notification_permission_message">जब नया अपडेट उपलब्ध हो तब आपको सूचित करने के लिए, MicroG को नोटिफिकेशन भेजने की अनुमति चाहिए। कृपया नोटिफिकेशन की अनुमति दें ताकि अपडेट अलर्ट आप तक पहुँच सकें।</string>
+    <string name="update_notification_permission_message">जब नया अपडेट उपलब्ध हो, तो आपको सूचित करने के लिए, MicroG को नोटिफिकेशन भेजने की अनुमति की आवश्यकता है। कृपया नोटिफिकेशन की अनुमति दें ताकि अपडेट अलर्ट आप तक पहुँच सकें।</string>
     <string name="update_notification_permission_allow">अनुमति दें</string>
     <string name="update_notification_permission_not_now">अभी नहीं</string>
     <string name="update_notification_permission_open_settings">सेटिंग खोलें</string>
@@ -512,14 +512,20 @@
     <string name="self_check_resolution_notifications">यहाँ क्लिक करें और नोटिफिकेशन सेटिंग्स खोलें। नोटिफिकेशन गूगल सर्विस को रन करने के लिए आवश्यक है जब बैटरी ऑप्टिमाइज़ेशन सक्षम है या अन्य स्थितियों में</string>
     <string name="self_check_name_oem_restriction">सिस्टम साइनच्यूरिटी स्पोफ करता है</string>
     <string name="self_check_resolution_oem_restriction">आपकी प्रणाली पृष्ठभूमि प्रक्रियाओं को प्रतिबंधित कर सकती है। इन प्रतिबंधों को अक्षम करने के तरीके के बारे में जानने के लिए यहां Don\'t Kill My App! साइट खोलें टैप करें</string>
-    <string name="morphe_sign_in_with_google_microg_label">MicroG के माध्यम से Google से साइन इन करें</string>
+    <!-- Shown when MicroG 7 or older, which has another package name, is still installed. -->
+    <string name="legacy_microg_title">पुराना MicroG अभी भी इंस्टॉल है</string>
+    <string name="legacy_microg_uninstall_message">आपके अकाउंट पुराने MicroG v%1$s से कॉपी किए गए थे, और ऐसा लगता है कि अब कोई भी इंस्टॉल किया गया ऐप इसका उपयोग नहीं कर रहा है।\n\nक्या आप पुराना MicroG अनइंस्टॉल करना चाहते हैं?</string>
+    <string name="legacy_microg_in_use_message">आपके अकाउंट पुराने MicroG v%1$s से कॉपी किए गए थे, लेकिन ये ऐप्स अभी भी इसका उपयोग कर रहे हैं:\n\n%2$s\n\nनया MicroG उपयोग करने के लिए उन्हें नवीनतम पैच के साथ फिर से पैच करें। उसके बाद पुराने MicroG को अनइंस्टॉल किया जा सकता है।</string>
+    <string name="legacy_microg_uninstall">अनइंस्टॉल करें</string>
+    <string name="legacy_microg_notification_text">ऐसा लगता है कि अब कोई भी ऐप इसका उपयोग नहीं कर रहा है। इसे अनइंस्टॉल करने के लिए टैप करें।</string>
+    <string name="morphe_sign_in_with_google_microg_label">MicroG के माध्यम से Google के साथ साइन इन करें</string>
     <string name="self_check_patched_app_installed">%1$s स्थापित किया गया है</string>
     <string name="self_check_action_download_morphe">मोरफे डाउनलोड करें</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
     <string name="abi_mismatch_title">गलत आर्किटेक्चर वैरिएंट स्थापित है</string>
-    <string name="abi_mismatch_message">"इस MicroG बिल्ड में केवल 64-बिट (arm64) लाइब्रेरीज़ हैं, लेकिन यह डिवाइस 32-बिट यूज़रस्पेस पर चल रहा है।
+    <string name="abi_mismatch_message">"इस MicroG बिल्ड में केवल 64-बिट (arm64) लाइब्रेरीज़ हैं, लेकिन यह डिवाइस 32-बिट userspace चला रहा है।
 
-वे फ़ीचर्स जिन्हें Conscrypt की आवश्यकता है (अकाउंट लॉगिन, स्ट्रीमिंग, BotGuard, वीडियो स्ट्रीम्स को spoof करना, SponsorBlock, Return YouTube Dislike, आदि) ठीक से काम नहीं करेंगे और इससे प्लेबैक संबंधी समस्याएँ या \"Unable to find a default SSL provider\" त्रुटि आ सकती है।
+वे फीचर्स जिन्हें Conscrypt की आवश्यकता है (अकाउंट लॉगिन, स्ट्रीमिंग, BotGuard, वीडियो स्ट्रीम स्पूफ करना, SponsorBlock, Return YouTube Dislike, आदि) ठीक से काम नहीं करेंगे और प्लेबैक समस्याओं या \"Unable to find a default SSL provider\" का कारण बन सकते हैं।
 
 इसके बजाय ARMv7 या Universal APK इंस्टॉल करें।"</string>
     <string name="abi_mismatch_download_armv7">ARMv7 APK डाउनलोड करें</string>

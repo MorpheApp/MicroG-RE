@@ -141,7 +141,7 @@
     <string name="pref_auth_allow_find_devices_title">Дозволи одговарање на Google Device Finder</string>
     <string name="pref_auth_allow_find_devices_summary">Кога е овозможено, уредот може да одговори на известувањата Find My Device од Google (потребно е Cloud Messaging).</string>
     <string name="pref_auth_trust_package_override_request_title">Автоматски одобри барања за авторитација од сите апликации</string>
-    <string name="pref_auth_trust_package_override_request_summary">Кога е овозможено, автоматски ги прифаќа дијалозите што бараат токени за пристап до Google сметка од апликации кои не се регистрирани во MicroG.</string>
+    <string name="pref_auth_trust_package_override_request_summary">Кога е овозможено, автоматски ги прифаќа дијалозите што бараат токени за пристап до Google сметката од апликации што не се регистрирани во MicroG.</string>
     <string name="pref_checkin_enable_summary">Го регистрира вашиот уред на Google services и креира уникатен идентификатор на уред. microG ги отстранува идентификациските делови освен името на вашата сметка на Google од податоците за регистрација.</string>
     <string name="pref_device_registration_android_id">Android ID</string>
     <string name="checkin_not_registered">Нерегистриран</string>
@@ -180,7 +180,7 @@
     <string name="pref_gcm_enable_mcs_summary">Cloud Messaging е давател на push известувања што се користи од многу апликации од трети страни. За да го користите, мора да овозможите регистрација на уредот.</string>
     <string name="pref_gcm_confirm_new_apps_title">Потврди ги новите апликации</string>
     <string name="pref_gcm_confirm_new_apps_summary">Прашајте пред да регистрирате нова апликација за да примате push известувања</string>
-    <string name="pref_about_title">За “MicroG„</string>
+    <string name="pref_about_title">За MicroG</string>
     <string name="pref_hide_launcher_icon">Сокриј ја иконата во launcher-от</string>
     <string name="hide_launcher_icon_dialog_message">Ако е овозможено, MicroG ќе биде skjалан во вашиот ланчер за апликации. MicroG може да се отвори од информациите за апликацијата што се наоѓаат во листата на системски апликации на вашиот уред.</string>
     <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
@@ -199,6 +199,8 @@
     <string name="prefcat_app_settings_updates">Ажурирања</string>
     <string name="pref_pure_black_title">Чиста црна</string>
     <string name="pref_pure_black_summary">Користи вистински црни позадини во темна мода</string>
+    <string name="pref_blur_effect_title">Ефект на заматнување</string>
+    <string name="pref_blur_effect_summary">Заматете ја содржината зад менијата, дијалозите и плувачките копчиња</string>
     <!-- Contributors and supporters sheets (opened from About), as in Morphe Manager -->
     <string name="people_all_time">Цело време</string>
     <string name="people_6_months">6 месеци</string>
@@ -243,7 +245,7 @@
     <string name="update_notification_text">Достапна е нова верзија v%s, допрете за да ажурирате</string>
     <string name="update_notification_channel">Ажурирања</string>
     <string name="update_notification_permission_title">Известувања</string>
-    <string name="update_notification_permission_message">За да ве известиме кога е достапно ново ажурирање, на MicroG му е потребна дозвола за испраќање известувања. Ве молиме дозволете ги известувањата за да можете да ги добивате известувањата за ажурирање.</string>
+    <string name="update_notification_permission_message">За да ве известиме кога е достапно ново ажурирање, MicroG треба дозвола за испраќање известувања. Ве молиме дозволете ги известувањата за да можете да ги добивате известувањата за ажурирање.</string>
     <string name="update_notification_permission_allow">Дозволи</string>
     <string name="update_notification_permission_not_now">Не сега</string>
     <string name="update_notification_permission_open_settings">Отвори ги поставките</string>
@@ -510,6 +512,12 @@
     <string name="self_check_resolution_notifications">Притиснете тука за да ги отворите поставките за известувања. Известувањата се користат за да се одржи GcmService да работи во позадина кога е овозможена оптимизацијата на батеријата или под други услови.</string>
     <string name="self_check_name_oem_restriction">Ограничувања на процесите во позадина</string>
     <string name="self_check_resolution_oem_restriction">Вашиот систем може да ги ограничи процесите во позадина. Допрете тука за да ја отворите страницата „Don’t Kill My App!“ за да дознаете како да ги оневозможите овие ограничувања</string>
+    <!-- Shown when MicroG 7 or older, which has another package name, is still installed. -->
+    <string name="legacy_microg_title">Стариот MicroG сè уште е инсталиран</string>
+    <string name="legacy_microg_uninstall_message">Вашите сметки беа копирани од стариот MicroG v%1$s и изгледа дека ниту една инсталирана апликација повеќе не го користи.\n\nДали сакате да го деинсталирате стариот MicroG?</string>
+    <string name="legacy_microg_in_use_message">Вашите сметки беа копирани од стариот MicroG v%1$s, но овие апликации сè уште го користат:\n\n%2$s\n\nПовторно примените ги најновите закрпи за да го користите новиот MicroG. Потоа стариот MicroG може да се деинсталира.</string>
+    <string name="legacy_microg_uninstall">Деинсталирај</string>
+    <string name="legacy_microg_notification_text">Изгледа дека ниту една апликација повеќе не го користи. Допрете за да го деинсталирате.</string>
     <string name="morphe_sign_in_with_google_microg_label">Најавете се со Google преку MicroG</string>
     <string name="self_check_patched_app_installed">Running with %1$s</string>
     <string name="self_check_action_download_morphe">Преземи Morphe</string>
@@ -517,9 +525,9 @@
     <string name="abi_mismatch_title">Инсталирана е погрешна варијанта на архитектурата</string>
     <string name="abi_mismatch_message">"Оваа MicroG верзија содржи само 64-битни (arm64) библиотеки, но овој уред користи 32-битен кориснички простор.
 
-Функциите на кои им е потребен Conscrypt (најава во профил, стриминг, BotGuard, лажирање на видео стримови, SponsorBlock, Return YouTube Dislike итн.) нема да работат правилно и можат да предизвикаат проблеми при репродукцијата или пораката \"Не може да се најде стандарден SSL провајдер\".
+Функциите на кои им е потребен Conscrypt (најава во сметка, стриминг, BotGuard, лажирање на видео стримови, SponsorBlock, Return YouTube Dislike итн.) нема да работат правилно и можат да предизвикаат проблеми при репродукцијата или порака \"Unable to find a default SSL provider\".
 
-Наместо тоа, инсталирајте го ARMv7 или Универзалниот APK."</string>
+Инсталирајте го ARMv7 или Universal APK наместо ова."</string>
     <string name="abi_mismatch_download_armv7">Преземете го ARMv7 APK</string>
     <string name="abi_mismatch_downloading_title">Преземање на точната варијанта…</string>
     <!-- Toast shown after a crash log file is written -->

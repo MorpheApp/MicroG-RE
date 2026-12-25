@@ -202,6 +202,8 @@ Veuillez configurer un écran de verrouillage avec un mot de passe, un code PIN 
     <string name="prefcat_app_settings_updates">Mises à jour</string>
     <string name="pref_pure_black_title">Noir pur</string>
     <string name="pref_pure_black_summary">Utilise des fonds véritablement noirs en mode sombre</string>
+    <string name="pref_blur_effect_title">Effet de flou</string>
+    <string name="pref_blur_effect_summary">Flouter le contenu derrière les menus, boîtes de dialogue et boutons flottants</string>
     <!-- Contributors and supporters sheets (opened from About), as in Morphe Manager -->
     <string name="people_all_time">Depuis toujours</string>
     <string name="people_6_months">6 mois</string>
@@ -525,14 +527,20 @@ Vérifiez le statut d'enregistrement de l'appareil. Certaines applications pourr
     <string name="self_check_resolution_notifications">Appuyez ici pour ouvrir les paramètres de notifications. Les notifications sont utilisées pour maintenir GcmService en exécution en arrière-plan lorsque l\'optimisation de la batterie est activée ou dans d\'autres conditions</string>
     <string name="self_check_name_oem_restriction">Restrictions des processus en arrière-plan</string>
     <string name="self_check_resolution_oem_restriction">Votre système peut restreindre les processus en arrière-plan. Appuyez ici pour ouvrir le site Don\'t Kill My App! et savoir comment désactiver ces restrictions</string>
+    <!-- Shown when MicroG 7 or older, which has another package name, is still installed. -->
+    <string name="legacy_microg_title">L\'ancienne version de MicroG est toujours installée</string>
+    <string name="legacy_microg_uninstall_message">Vos comptes ont été copiés depuis l\'ancien MicroG v%1$s, et aucune application installée ne semble encore l\'utiliser.\n\nVoulez-vous désinstaller l\'ancien MicroG ?</string>
+    <string name="legacy_microg_in_use_message">Vos comptes ont été copiés depuis l\'ancien MicroG v%1$s, mais ces applications l\'utilisent toujours :\n\n%2$s\n\nPatchez-les à nouveau avec les derniers patchs pour utiliser le nouveau MicroG. L\'ancien MicroG pourra alors être désinstallé.</string>
+    <string name="legacy_microg_uninstall">Désinstaller</string>
+    <string name="legacy_microg_notification_text">Aucune application ne semble encore l\'utiliser. Appuyez pour le désinstaller.</string>
     <string name="morphe_sign_in_with_google_microg_label">Se connecter avec Google via MicroG</string>
     <string name="self_check_patched_app_installed">Exécuté avec %1$s</string>
     <string name="self_check_action_download_morphe">Télécharger Morphe</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
     <string name="abi_mismatch_title">Mauvaise variante d\'architecture installée</string>
-    <string name="abi_mismatch_message">"Ce build MicroG ne contient que des bibliothèques 64 bits (arm64), mais cet appareil exécute un espace utilisateur 32 bits.
+    <string name="abi_mismatch_message">"Ce build de MicroG ne contient que des bibliothèques 64 bits (arm64), mais cet appareil exécute un espace utilisateur 32 bits.
 
-Les fonctionnalités qui nécessitent Conscrypt (connexion au compte, streaming, BotGuard, Spoof video streams, SponsorBlock, Return YouTube Dislike, etc.) ne fonctionneront pas correctement et peuvent causer des problèmes de lecture ou l'erreur \"Unable to find a default SSL provider\".
+Les fonctionnalités qui nécessitent Conscrypt (connexion aux comptes, streaming, BotGuard, Falsifier les flux vidéo, SponsorBlock, Return YouTube Dislike, etc.) ne fonctionneront pas correctement et peuvent entraîner des problèmes de lecture ou l'erreur \"Unable to find a default SSL provider\".
 
 Installez plutôt l'APK ARMv7 ou Universal."</string>
     <string name="abi_mismatch_download_armv7">Télécharger l\'APK ARMv7</string>

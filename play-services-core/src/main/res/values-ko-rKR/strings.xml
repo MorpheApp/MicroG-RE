@@ -141,7 +141,7 @@
     <string name="pref_auth_allow_find_devices_title">Google 기기 찾기에 응답 허용</string>
     <string name="pref_auth_allow_find_devices_summary">이 기능이 활성화된 경우에 기기는 Google에서 보내는 내 기기 찾기 알림에 응답할 수 있습니다 (클라우드 메시징 필요).</string>
     <string name="pref_auth_trust_package_override_request_title">모든 앱의 권한 요청을 자동으로 승인</string>
-    <string name="pref_auth_trust_package_override_request_summary">이 설정을 활성화하면 MicroG에 등록되지 않은 앱이 Google 계정 액세스 토큰을 요청하는 대화 상자를 자동으로 수락합니다.</string>
+    <string name="pref_auth_trust_package_override_request_summary">활성화하면, MicroG에 등록되지 않은 앱에서 요청하는 Google 계정 액세스 토큰 대화 상자를 자동으로 수락합니다.</string>
     <string name="pref_checkin_enable_summary">Google 서비스에 기기를 등록하고 고유한 기기 식별자를 생성합니다. microG는 등록 데이터에서 Google 계정 이름 외의 식별 정보를 삭제합니다.</string>
     <string name="pref_device_registration_android_id">Android ID</string>
     <string name="checkin_not_registered">등록되지 않음</string>
@@ -186,7 +186,7 @@
     <string name="hide_launcher_icon_dialog_message">이 기능이 활성화된 경우에 MicroG가 앱 런처에서 숨겨집니다. MicroG는 기기 시스템 앱 목록에 있는 앱 정보에서 열 수 있습니다.</string>
     <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
     <string name="hide_launcher_icon_switch_title">아이콘 없는 빌드로 전환하시겠습니까?</string>
-    <string name="hide_launcher_icon_switch_message">이 빌드는 아이콘을 숨길 수 없습니다. 아이콘을 숨기려면 MicroG가 GitHub에서 아이콘 없는 빌드를 다운로드하여 현재 빌드 위에 설치합니다. 계정과 설정은 유지됩니다.\n\n그 후, 기기 설정의 앱 정보 페이지에서 MicroG를 여십시오.</string>
+    <string name="hide_launcher_icon_switch_message">이 빌드는 아이콘을 숨길 수 없습니다. 아이콘을 숨기려면 MicroG가 GitHub에서 아이콘이 없는 빌드를 다운로드하여 현재 빌드 위에 설치합니다. 계정과 설정은 유지됩니다.\n\n설치 후, 기기 설정의 앱 정보 페이지에서 MicroG를 여십시오.</string>
     <string name="hide_launcher_icon_switch_action">다운로드 및 설치</string>
     <string name="hide_launcher_icon_updating_title">앱이 업데이트되는 동안 잠시 기다려 주세요</string>
     <string name="pref_language_title">언어</string>
@@ -200,6 +200,8 @@
     <string name="prefcat_app_settings_updates">업데이트</string>
     <string name="pref_pure_black_title">순수 검정</string>
     <string name="pref_pure_black_summary">어두운 테마에서 순수 검정 배경을 사용합니다</string>
+    <string name="pref_blur_effect_title">블러 효과</string>
+    <string name="pref_blur_effect_summary">메뉴, 대화 상자 및 플로팅 버튼 뒤의 콘텐츠를 블러 처리합니다</string>
     <!-- Contributors and supporters sheets (opened from About), as in Morphe Manager -->
     <string name="people_all_time">전체 기간</string>
     <string name="people_6_months">6 개월</string>
@@ -512,16 +514,22 @@
     <string name="self_check_resolution_notifications">알림 설정을 열려면 여기를 탭하세요. 알림은 배터리 최적화가 활성화되었거나 다른 조건에서 GcmService가 백그라운드에서 실행되도록 유지하는 데 사용됩니다.</string>
     <string name="self_check_name_oem_restriction">백그라운드 프로세스 제한</string>
     <string name="self_check_resolution_oem_restriction">시스템에서 백그라운드 프로세스를 제한할 수 있습니다. 여기를 탭하여 Don\'t Kill My App! 사이트를 열고 이러한 제한을 해제하는 방법을 알아보세요.</string>
+    <!-- Shown when MicroG 7 or older, which has another package name, is still installed. -->
+    <string name="legacy_microg_title">이전 버전의 MicroG가 여전히 설치되어 있습니다</string>
+    <string name="legacy_microg_uninstall_message">계정이 이전 MicroG v%1$s에서 복사되었으며, 더 이상 이를 사용하는 설치된 앱이 없는 것으로 보입니다.\n\n이전 MicroG를 삭제하시겠습니까?</string>
+    <string name="legacy_microg_in_use_message">계정이 이전 MicroG v%1$s에서 복사되었지만, 다음 앱들이 여전히 이를 사용하고 있습니다:\n\n%2$s\n\n새로운 MicroG를 사용하려면 최신 패치로 다시 패치하십시오. 그 후 이전 MicroG를 삭제할 수 있습니다.</string>
+    <string name="legacy_microg_uninstall">제거</string>
+    <string name="legacy_microg_notification_text">더 이상 이를 사용하는 앱이 없는 것 같습니다. 탭하여 삭제하십시오.</string>
     <string name="morphe_sign_in_with_google_microg_label">MicroG를 통해 Google로 로그인</string>
     <string name="self_check_patched_app_installed">\'%1$s\'로 실행하는 중</string>
     <string name="self_check_action_download_morphe">Morphe 다운로드</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
     <string name="abi_mismatch_title">잘못된 아키텍처 변형이 설치됨</string>
-    <string name="abi_mismatch_message">"이 MicroG 빌드에는 64비트 (ARM64) 라이브러리만 포함되어 있지만, 현재 사용 중인 기기는 32비트 사용자 환경으로 실행되고 있습니다.
+    <string name="abi_mismatch_message">"이 MicroG 빌드에는 64비트(arm64) 라이브러리만 포함되어 있지만, 이 기기는 32비트 사용자 공간에서 실행 중입니다.
 
-Conscrypt가 필요한 기능 (계정 로그인, 스트리밍, BotGuard, 동영상 스트림 속이기, SponsorBlock, Return YouTube Dislike 등)은 정상적으로 작동하지 않을 수 있으며, '기본 SSL 제공자를 찾을 수 없습니다'와 같은 오류가 발생할 수 있습니다.
+Conscrypt가 필요한 기능(계정 로그인, 스트리밍, BotGuard, 비디오 스트림 스푸핑, SponsorBlock, Return YouTube Dislike 등)이 제대로 작동하지 않으며, 재생 문제나 \"기본 SSL 공급자를 찾을 수 없음\" 오류가 발생할 수 있습니다.
 
-현재 설치된 버전 대신 ARMv7 또는 Universal APK 버전을 설치하세요."</string>
+대신 ARMv7 또는 Universal APK를 설치하십시오."</string>
     <string name="abi_mismatch_download_armv7">ARMv7 APK 다운로드</string>
     <string name="abi_mismatch_downloading_title">올바른 변형을 다운로드 중…</string>
     <!-- Toast shown after a crash log file is written -->

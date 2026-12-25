@@ -102,7 +102,7 @@ Ji kerema xwe şîfreyek, PINek, an qulkirineke şablonê bicihkînin."</string>
     <string name="pref_auth_allow_find_devices_title">Rê bide bersiva Google Device Finder</string>
     <string name="pref_auth_allow_find_devices_summary">Dema were aktive kirin, ampir dikare bersiva agahdariyên \"Find My Device\" ji Google bide (Cloud Messaging pêwîst e).</string>
     <string name="pref_auth_trust_package_override_request_title">Reqariyên îzinê yên ji hemû sepanan bi awayekî otomatîk qebûl bike</string>
-    <string name="pref_auth_trust_package_override_request_summary">Gava hatî çalak kirin, bi awayekî otomatîk dialogên ku tokenên gihîştina hesabê Google ji sepanên ku bi MicroG re nayên qeydkirin dixwazin, qebûl dike.</string>
+    <string name="pref_auth_trust_package_override_request_summary">Gava hatî çalakkirin, ew bi xwe ve dialogên daxwaza tokenên gihîştina hesabê Google ji aplikasyonên ku bi MicroG re nayên qederkirin, qebûl dike.</string>
     <string name="pref_checkin_enable_summary">Ampirê we di xizmetên Google de qeydkirine û nasnameyeke taybet a ampirî çêdike. microG bîtên nasîner ji pêyên qeydkirinê j bibliographic navê hesabê we yê Google jê dibere.</string>
     <string name="checkin_last_registration">Qeydkirina dawî: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>
     <string name="pref_accounts_title">Hesab</string>
@@ -123,11 +123,12 @@ Ji kerema xwe şîfreyek, PINek, an qulkirineke şablonê bicihkînin."</string>
     <string name="auth_add_account">Hesabê Zêde Bike</string>
     <string name="pref_add_account_summary">Hesaba Google zêde bike</string>
     <string name="pref_gcm_enable_mcs_summary">Cloud Messaging dabeşkerê agahdarkirinên push e ku ji hêla gelek sepanên third-party ve tê bikaranîn. Ji bo bikaranîna wê, divê hûn tomarkirina amûrê çalak bikin.</string>
+    <string name="pref_about_title">Derbarê MicroG de</string>
     <string name="pref_hide_launcher_icon">Îkona launcherê veşêre</string>
     <string name="hide_launcher_icon_dialog_message">Heke hatîn çalakkirin, MicroG dê di launcher-a appên te de veşartî be. MicroG dikare ji agahiyên appê yên di lîsteya appên sîstemê ya amûrê de bê vekirin.</string>
     <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
     <string name="hide_launcher_icon_switch_title">Biguhereye buildê bê-îkon?</string>
-    <string name="hide_launcher_icon_switch_message">Ev build nikare îkona xwe veşêre. Ji bo veşartina wê, MicroG dê buildê bê-îkon ji GitHub daxîne û li ser vê yekê instalação bike. Hesab û mîhenganên we tên parastin.\n\nPiştî wê, MicroG ji rûpela agahiyên Appê ya di mîhenganên amûrê de veke.</string>
+    <string name="hide_launcher_icon_switch_message">Ev avahî nikare îkona xwe veşêre. Ji bo veşandina wê, MicroG dê avahiya bê-îkonê ji GitHub daxîne û li ser vê yekê instalação bike. Hesab û mîhengên we tên parastin.\n\nPiştre, MicroG ji rûpela agahiyên Aplikasyonê di mîhengên amûrê xwe de veke.</string>
     <string name="hide_launcher_icon_switch_action">Daxîne û instalação bike</string>
     <string name="hide_launcher_icon_updating_title">Ji kerema xwe li benda nûkirina appê bimîne</string>
     <string name="pref_language_title">Ziman</string>
@@ -140,6 +141,8 @@ Ji kerema xwe şîfreyek, PINek, an qulkirineke şablonê bicihkînin."</string>
     <string name="prefcat_app_settings_updates">Nûjenkirin</string>
     <string name="pref_pure_black_title">Reş saf</string>
     <string name="pref_pure_black_summary">Di moda tarî de paşxaneya reş a rastîn bikar bîne</string>
+    <string name="pref_blur_effect_title">Efeqta blur</string>
+    <string name="pref_blur_effect_summary">Naveroka li pişt menyuan, dialogan û bişkokên şîn blur bike</string>
     <!-- Contributors and supporters sheets (opened from About), as in Morphe Manager -->
     <string name="people_all_time">Hemû dem</string>
     <string name="people_6_months">6 mehan</string>
@@ -178,13 +181,13 @@ Ji kerema xwe şîfreyek, PINek, an qulkirineke şablonê bicihkînin."</string>
     <string name="update_open_settings">Nastîn</string>
     <string name="update_check_failed">Nûkirin nehatin dîtin. Girêdana xwe kontrol bike û careke din ceribîne.</string>
     <string name="update_up_to_date_title">Hûn li ser herî nû ne</string>
-    <string name="update_up_to_date_message">MicroG v%s herî dawîn e.</string>
+    <string name="update_up_to_date_message">MicroG v%s herî dawî ye.</string>
     <string name="about_update_available">Nûvekirin heye: %s</string>
     <string name="update_notification_title">Nûkirin heye</string>
     <string name="update_notification_text">v%s ya nû berdest e, ji bo nûkirinê bitike</string>
     <string name="update_notification_channel">Nûkirin</string>
     <string name="update_notification_permission_title">Agahdarî</string>
-    <string name="update_notification_permission_message">Ji bo ku em we agahdar bikin gava nûvekirineke nû hebe, MicroG pêdiviya bi destûrê heye da ku agahdariyên şandinevê bişîne. Ji kerema xwe agahdariyên bidin destûr da ku agahdariyên nûvekirinê bigihîjin we.</string>
+    <string name="update_notification_permission_message">Ji bo ku em agahiyê bidin we gava nûvekirineke nû hebe, MicroG pêdiviya bi destûrê heye da ku agahdariyan bişîne. Ji kerema xwe agahdariyan bidin destûr da ku agahdariyên nûvekirinê bigihêjin we.</string>
     <string name="update_notification_permission_allow">Rê bide</string>
     <string name="update_notification_permission_not_now">Ne niha</string>
     <string name="update_notification_permission_open_settings">Mîhengên veke</string>
@@ -307,14 +310,20 @@ Ji kerema xwe şîfreyek, PINek, an qulkirineke şablonê bicihkînin."</string>
     <string name="pref_passkey_manager_transport_hybrid">Hîbrîd</string>
     <string name="pref_passkey_manager_credential_id_format_internal">ID: %1$s</string>
     <string name="self_check_resolution_oem_restriction">Sîstema we dibe ku pêvajoyên li piştperdeyê sînordar bike. Li vir bitikîne da ku malpera Don\'t Kill My App! vebikî û hîn bibî ka çawa van sînordan radigihîne</string>
-    <string name="morphe_sign_in_with_google_microg_label">Bi Google têkeve bi rêya MicroG</string>
+    <!-- Shown when MicroG 7 or older, which has another package name, is still installed. -->
+    <string name="legacy_microg_title">MicroG ê kevin hîn jî hatî sazkirin e</string>
+    <string name="legacy_microg_uninstall_message">Hesabên we ji MicroG ê kevin v%1$s hatin kopyakirn, û xuya dike ku êdî tu aplikasyona sazkirî wêyî bikar nake.\n\nHûn dixwazin MicroG ê kevin jêbikişînin?</string>
+    <string name="legacy_microg_in_use_message">Hesabên we ji MicroG ê kevin v%1$s hatin kopyakirn, lê ev aplikasyon hîn jî wêyî bikar tînin:\n\n%2$s\n\nJi bo ku MicroG ê nû bikar bînin, wan bi patchên herî nû dîsa patch bikin. Piştî wê, MicroG ê kevin dikare bê jêbikşandin.</string>
+    <string name="legacy_microg_uninstall">Jêbibe</string>
+    <string name="legacy_microg_notification_text">Xuya dike ku êdî tu aplikasyon wêyî bikar nakin. Ji bo jêbikşandinê lê bitikînin.</string>
+    <string name="morphe_sign_in_with_google_microg_label">Bi rêya MicroG bi Google têkeve</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
     <string name="abi_mismatch_title">Varyantaleleyaleya arkitektûrê ya şaş hatî sazkirin</string>
-    <string name="abi_mismatch_message">"Ev avahiya MicroG tenê pîşanan 64-bit (arm64) dihewîne, lê ev ampirê li ser userspace-ek 32-bit dixebite.
+    <string name="abi_mismatch_message">"Ev avahîya MicroG tenê pirtûkên 64-bit (arm64) dihewîne, lê ev ampirî userspace-a 32-bit bikar tîne.
 
-Taybetmendiyên ku pêdiviya wan bi Conscrypt heye (çûne hesaba bikaraner, streaming, BotGuard, spoofkirina streamingên vîdyoyê, SponsorBlock, Return YouTube Dislike, û hwd.) dê rast nexebitin û dibe ku bibe sedema pirsgirêkên lîstankirinê yan jî \"Unable to find a default SSL provider\".
+Taybetmendiyên ku hewceyî Conscrypt in (çûna hesabê, streaming, BotGuard, spoofkirina streamingên vîdyoyan, SponsorBlock, Return YouTube Dislike, hwd.) dê rast nekarin bixebitin û dibe ku bibe sedema pirsgirêkên lîstankirinê yan jî \"Unable to find a default SSL provider\".
 
-Li şûmê APKya ARMv7 an Universal instalação bike."</string>
+Li şûmê APK-ya ARMv7 an Universal saziyên wê sazbike."</string>
     <string name="abi_mismatch_download_armv7">APK ya ARMv7 daxîne</string>
     <string name="abi_mismatch_downloading_title">Variant ya rast tê daxînin…</string>
     <!-- Toast shown after a crash log file is written -->

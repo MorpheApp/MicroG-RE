@@ -141,7 +141,7 @@ Registraciju svojeg uređaja na Googleu možete onemogućiti nakon što je posta
     <string name="pref_auth_allow_find_devices_title">Dopusti odgovor Pronađi moj uređaj od Googlea</string>
     <string name="pref_auth_allow_find_devices_summary">Kada je omogućeno, uređaj može odgovoriti na obavijesti usluge Pronađi moj uređaj od Googlea (potreban je Cloud Messaging).</string>
     <string name="pref_auth_trust_package_override_request_title">Automatski odobri zahtjeve za autorizaciju iz svih aplikacija</string>
-    <string name="pref_auth_trust_package_override_request_summary">Kada je omogućeno, automatski prihvaća dijaloge koji traže pristupne žetone Google računa od aplikacija koje nisu registrirane u MicroG.</string>
+    <string name="pref_auth_trust_package_override_request_summary">Kada je omogućeno, automatski prihvaća dijaloge koji traže pristupne tokene Google računa od aplikacija koje nisu registrirane u MicroG.</string>
     <string name="pref_checkin_enable_summary">Registrira vaš uređaj na Google usluge i stvara jedinstveni identifikator uređaja. microG uklanja identifikacijske dijelove osim imena vašeg Google računa iz podataka o registraciji.</string>
     <string name="pref_device_registration_android_id">Android ID</string>
     <string name="checkin_not_registered">Nije registriran</string>
@@ -186,7 +186,7 @@ Registraciju svojeg uređaja na Googleu možete onemogućiti nakon što je posta
     <string name="hide_launcher_icon_dialog_message">Ako je omogućeno, MicroG će biti skriven u pokretaču aplikacija. MicroG se može otvoriti iz informacija o aplikaciji koje se nalaze na popisu sistemskih aplikacija vašeg uređaja.</string>
     <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
     <string name="hide_launcher_icon_switch_title">Prebaciti na verziju bez ikone?</string>
-    <string name="hide_launcher_icon_switch_message">Ova verzija ne može sakriti svoju ikonu. Kako bi je sakrila, MicroG će preuzeti verziju bez ikone s GitHub-a i instalirati je preko ove. Vaši računi i postavke će biti sačuvani.\n\nNakon toga, otvorite MicroG s njegove stranice s informacijama o aplikaciji u postavkama uređaja.</string>
+    <string name="hide_launcher_icon_switch_message">Ova verzija ne može sakriti svoju ikonu. Kako bi je sakrila, MicroG će preuzeti verziju bez ikone s GitHub-a i instalirati je preko ove. Vaši računi i postavke bit će zadržani.\n\nNakon toga, otvorite MicroG putem stranice Informacije o aplikaciji u postavkama uređaja.</string>
     <string name="hide_launcher_icon_switch_action">Preuzmi i instaliraj</string>
     <string name="hide_launcher_icon_updating_title">Pričekajte dok se aplikacija ažurira</string>
     <string name="pref_language_title">Jezik</string>
@@ -200,6 +200,8 @@ Registraciju svojeg uređaja na Googleu možete onemogućiti nakon što je posta
     <string name="prefcat_app_settings_updates">Ažuriranja</string>
     <string name="pref_pure_black_title">Čisto crna</string>
     <string name="pref_pure_black_summary">Koristi prave crne pozadine u tamnom načinu rada</string>
+    <string name="pref_blur_effect_title">Efekt zamućenja</string>
+    <string name="pref_blur_effect_summary">Zamućite sadržaj iza izbornika, dijaloga i plutajućih gumba</string>
     <!-- Contributors and supporters sheets (opened from About), as in Morphe Manager -->
     <string name="people_all_time">Sve vrijeme</string>
     <string name="people_6_months">6 mjeseci</string>
@@ -244,7 +246,7 @@ Registraciju svojeg uređaja na Googleu možete onemogućiti nakon što je posta
     <string name="update_notification_text">Nova verzija v%s je dostupna, dodirnite za ažuriranje</string>
     <string name="update_notification_channel">Ažuriranja</string>
     <string name="update_notification_permission_title">Obavijesti</string>
-    <string name="update_notification_permission_message">Kako bismo vas obavijestili kada je dostupno novo ažuriranje, MicroG treba dopuštenje za slanje obavijesti. Molimo dopustite obavijesti kako bi vas obavijesti o ažuriranju mogle dosegnuti.</string>
+    <string name="update_notification_permission_message">Kako bismo vas obavijestili kada je dostupno novo ažuriranje, MicroG-u je potrebna dopusnica za slanje obavijesti. Dopustite obavijesti kako bi vas obavijesti o ažuriranjima mogle dosegnuti.</string>
     <string name="update_notification_permission_allow">Dopusti</string>
     <string name="update_notification_permission_not_now">Ne sada</string>
     <string name="update_notification_permission_open_settings">Otvori postavke</string>
@@ -514,16 +516,22 @@ Neke se aplikacije možda neće moći ponovno registrirati nakon ove radnje. Mo�
     <string name="self_check_name_oem_restriction">Ograničenja pozadinskih procesa</string>
     <string name="self_check_resolution_oem_restriction">Vaš sustav može ograničiti pozadinske procese. Dodirnite ovdje da biste otvorili stranicu Don\'t Kill My App! i saznali kako onemogućiti ta ograničenja.
 </string>
-    <string name="morphe_sign_in_with_google_microg_label">Prijava s Googleom putem MicroG</string>
+    <!-- Shown when MicroG 7 or older, which has another package name, is still installed. -->
+    <string name="legacy_microg_title">Stari MicroG je još uvijek instaliran</string>
+    <string name="legacy_microg_uninstall_message">Vaši su računi kopirani iz starog MicroG-a v%1$s i čini se da ga nijedna instalirana aplikacija više ne koristi.\n\nŽelite li deinstalirati stari MicroG?</string>
+    <string name="legacy_microg_in_use_message">Vaši su računi kopirani iz starog MicroG-a v%1$s, ali ove aplikacije ga još uvijek koriste:\n\n%2$s\n\nPonovno ih zakrpajte najnovijim zakrpama kako biste koristili novi MicroG. Tada se stari MicroG može deinstalirati.</string>
+    <string name="legacy_microg_uninstall">Deinstaliraj</string>
+    <string name="legacy_microg_notification_text">Čini se da ga nijedna aplikacija više ne koristi. Dodirnite za deinstalaciju.</string>
+    <string name="morphe_sign_in_with_google_microg_label">Prijava putem Googlea preko MicroG</string>
     <string name="self_check_patched_app_installed">Pokrenuto s %1$s</string>
     <string name="self_check_action_download_morphe">Preuzmite Morphe</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
     <string name="abi_mismatch_title">Instalirana je pogrešna inačica arhitekture</string>
     <string name="abi_mismatch_message">"Ova MicroG izgradnja sadrži samo 64-bitne (arm64) knjižnice, ali ovaj uređaj pokreće 32-bitni korisnički prostor.
 
-Značajke kojima je potreban Conscrypt (prijava na račun, streaming, BotGuard, spoof video streamova, SponsorBlock, Return YouTube Dislike itd.) neće raditi ispravno i mogu uzrokovati probleme s reprodukcijom ili \"Unable to find a default SSL provider\".
+Značajke kojima je potreban Conscrypt (prijava na račun, streaming, BotGuard, spoof video streamova, SponsorBlock, Return YouTube Dislike itd.) neće raditi ispravno i mogu uzrokovati probleme s reprodukcijom ili pogrešku \"Unable to find a default SSL provider\".
 
-Umjesto toga, instalirajte ARMv7 ili Universal APK."</string>
+Umjesto toga instalirajte ARMv7 ili Universal APK."</string>
     <string name="abi_mismatch_download_armv7">Preuzmi ARMv7 APK</string>
     <string name="abi_mismatch_downloading_title">Preuzimanje ispravne varijante…</string>
     <!-- Toast shown after a crash log file is written -->

@@ -141,7 +141,7 @@ Google-ის მოწყობილობის რეგისტრაც�
     <string name="pref_auth_allow_find_devices_title">Google-ის მოწყობილობის ამ選びთის პასუხის გაცემის დაშვება</string>
     <string name="pref_auth_allow_find_devices_summary">გააქტიურების შემთხვევაში, მოწყობილობას შეუძლია უპასუხოს Google-ის „მოიძიე ჩემი მოწყობილება“ შეტყობინებებს (საჭიროა Cloud Messaging).</string>
     <string name="pref_auth_trust_package_override_request_title">ავტორიზაციის მოთხოვნების ავტომატური დადასტურება ყველა აპლიკაციიდან</string>
-    <string name="pref_auth_trust_package_override_request_summary">ჩართვის შემთხვევაში, სისტემა ავტომატურად დაადასტურებს Google-ის ანგარიშის წვდომის ტოკენების მოთხოვნის დიალოგებს იმ აპლიკაციებისთვის, რომლებიც არ არიან რეგისტრირებულნი MicroG-ში.</string>
+    <string name="pref_auth_trust_package_override_request_summary">გადართვრის შემთხვევაში, იგი ავტომატურად დაადასტურებს დიალოგებს, რომლებიც Google-ის ანგარიშის წვდომის ტოკენებს სთხოვენ იმ აპლიკაციებს, რომლებიც არ არიან რეგისტრირებული MicroG-ში.</string>
     <string name="pref_checkin_enable_summary">არეგისტრირებს თქვენს მოწყობილობას Google-ის სერვისებში და ქმნის მოწყობილობის უნიკალურ იდენტიფიკატორს. microG რეგისტრაციის მონაცემებიდან აშორებს საიდენტიფიკაციო ბიტებს, გარდა თქვენი Google-ის ანგარიშის სახელისა.</string>
     <string name="pref_device_registration_android_id">Android ID</string>
     <string name="checkin_not_registered">არ არის რეგისტრირებული</string>
@@ -181,12 +181,12 @@ Google-ის მოწყობილობის რეგისტრაც�
     <string name="pref_gcm_enable_mcs_summary">Cloud Messaging არის push შეტყობინებების პროვაიდერი, რომელსაც მრავალი მესამე მხარის აპლიკაცია იყენებს. მის გამოსაყენებლად თქვენ უნდა ჩართოთ მოწყობილობის რეგისტრაცია.</string>
     <string name="pref_gcm_confirm_new_apps_title">ახალი აპლიკაციების დადასტურება</string>
     <string name="pref_gcm_confirm_new_apps_summary">მოგიკითხოთ ახალი აპლიკაციის რეგისტრაციამდე push შეტყობინებების მისაღებად</string>
-    <string name="pref_about_title">MicroG-ს შესახებ</string>
+    <string name="pref_about_title">MicroG-ის შესახებ</string>
     <string name="pref_hide_launcher_icon">ხატულის დამალვა ლაუნჩერში</string>
     <string name="hide_launcher_icon_dialog_message">აქტიურების შემთხვევაში, MicroG დამალული იქნება თქვენს აპლიკაციების გამშვებში. MicroG-ის გახსნა შესაძლებელია მოწყობილობის სისტემური აპლიკაციების სიიდან, აპლიკაციის ინფორმაციის განყოფილებიდან.</string>
     <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
     <string name="hide_launcher_icon_switch_title">გადირთვათ ვერსიაზე, რომელსაც არ აქვს ხატულა?</string>
-    <string name="hide_launcher_icon_switch_message">ამ ვერსიას არ შეუძლია ხატულის დამალვა. მის დასამალად, MicroG ჩამოტვირთავს ვერსიას GitHub-იდან, რომელსაც არ აქვს ხატულა და დააინსტალირებს მას ამ ვერსიის ნაცვლად. თქვენი ანგარიშები და პარამეტრები შენარჩუნდება.\n\nამის შემდეგ, გახსენით MicroG თქვენი მოწყობილობის პარამეტრებიდან, აპლიკაციის ინფორმაციის გვერდიდან.</string>
+    <string name="hide_launcher_icon_switch_message">ამ ვერსიას არ შეუძლია საკუთარი ხატულის დამალვა. მის დასამალად MicroG ჩამოტვირთავს ხატულების გარეშე ვერსიას GitHub-იდან და დააინსტალირებს მას ამის ნაცვლად. თქვენი ანგარიშები და პარამეტრები შენარჩუნდება.\n\nამის შემდეგ გახსენით MicroG მოწყობილობის პარამეტრებში, აპლიკაციის ინფორმაციის გვერდიდან.</string>
     <string name="hide_launcher_icon_switch_action">ჩამოტვირთვა და ინსტალაცია</string>
     <string name="hide_launcher_icon_updating_title">გთხოვთ, დაელოდოთ აპლიკაციის განახლებას</string>
     <string name="pref_language_title">ენა</string>
@@ -200,6 +200,8 @@ Google-ის მოწყობილობის რეგისტრაც�
     <string name="prefcat_app_settings_updates">განახლებები</string>
     <string name="pref_pure_black_title">სუფთა შავი</string>
     <string name="pref_pure_black_summary">იყენებს სრულად შავ ფონებს მუქ რეჟიმში</string>
+    <string name="pref_blur_effect_title">გაბუნტვის ეფექტი</string>
+    <string name="pref_blur_effect_summary">გაბუნტეთ შიგთავსი მენიუების, დიალოგებისა და მოტივირებული ღილაკების უკან</string>
     <!-- Contributors and supporters sheets (opened from About), as in Morphe Manager -->
     <string name="people_all_time">მთელი პერიოდი</string>
     <string name="people_6_months">6 თვე</string>
@@ -244,7 +246,7 @@ Google-ის მოწყობილობის რეგისტრაც�
     <string name="update_notification_text">ხელმისაწვდომია ახალი v%s, განახლებისთვის დააჭირეთ</string>
     <string name="update_notification_channel">განახლებები</string>
     <string name="update_notification_permission_title">შეტყობინებები</string>
-    <string name="update_notification_permission_message">იმისათვის, რომ გაგატყობინოთ ახალი განახლების შესახებ, MicroG-ს სჭირდება შეტყობინებების გაგზავნილის ნებართვა. გთხოვთ, დართოთ შეტყობინებების ნებართვა, რათა განახლების შესახებ შეტყობინებები თქვენამდე მოვიდეს.</string>
+    <string name="update_notification_permission_message">იმისათვის, რომ გაგაგებინოთ, როდესაც ახალი განახლება ხელმისაწვდომი იქნება, MicroG-ს სჭირდება შეტყობინებების გაგზავნის ნებართვა. გთხოვთ, დართოთ შეტყობინებების უფლება, რათა განახლების შესახებ შეტყობინებები თქვენამდე მოვიდეს.</string>
     <string name="update_notification_permission_allow">დართავა</string>
     <string name="update_notification_permission_not_now">არა ახლა</string>
     <string name="update_notification_permission_open_settings">პარამეტრების გახსნა</string>
@@ -516,14 +518,20 @@ Google-ის მოწყობილობის რეგისტრაც�
     <string name="self_check_resolution_notifications">დააჭირეთ აქ შეტყობინებების პარამეტრების გასახსნელად. შეტყობინებები გამოიყენება GcmService-ის ფონურ რეჟიმში მუშაობისთვის, როდესაც ჩართულია ელემენტის ოპტიმიზაცია ან სხვა პირობების დროს</string>
     <string name="self_check_name_oem_restriction">ფონური პროცესების შეზღუდვები</string>
     <string name="self_check_resolution_oem_restriction">თქვენმა სისტემამ შესაძლოა შეზღუდოს ფონური პროცესები. დააჭირეთ აქ, რათა გახსნათ საიტი Don\'t Kill My App! და გაიგოთ, როგორ გათიშოთ ეს შეზღუდვები</string>
-    <string name="morphe_sign_in_with_google_microg_label">შესვლა Google-ით MicroG-ს მეშვეობით</string>
+    <!-- Shown when MicroG 7 or older, which has another package name, is still installed. -->
+    <string name="legacy_microg_title">MicroG-ის ძველი ვერსია კვლავ დაინსტალირებულია</string>
+    <string name="legacy_microg_uninstall_message">თქვენი ანგარიშები კოპირებული იყო MicroG-ის ძველი ვერსიიდან v%1$s და ჩანს, რომ აღარცერთი დაინსტალირებული აპლიკაცია არ იყენებს მას.\n\nგსურთ ძველი MicroG-ის წაშლა?</string>
+    <string name="legacy_microg_in_use_message">თქვენი ანგარიშები კოპირებული იყო MicroG-ის ძველი ვერსიიდან v%1$s, თუმცა ამ აპლიკაციები კვლავ იყენებენ მას:\n\n%2$s\n\nგადააინსტალირეთ ისინი უახლესი პატჩებით, რათა გამოიყენოთ ახალი MicroG. ამის შემდეგ შესაძლებელი იქნება ძველი MicroG-ის წაშლა.</string>
+    <string name="legacy_microg_uninstall">წაშლა</string>
+    <string name="legacy_microg_notification_text">ჩანს, რომ აღარცერთი აპლიკაცია არ იყენებს მას. წასაშლელად დააჭირეთ.</string>
+    <string name="morphe_sign_in_with_google_microg_label">შესვლა Google-ში MicroG-ის მეშვეობით</string>
     <string name="self_check_patched_app_installed">მუშაობს %1$s-ით</string>
     <string name="self_check_action_download_morphe">ჩამოტვირთეთ Morphe</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
     <string name="abi_mismatch_title">დაინსტალირებულია არქიტექტურის არასწორი ვარიანტი</string>
-    <string name="abi_mismatch_message">"MicroG-ს ეს ვერსია მხოლოდ 64-ბიტიან (arm64) ბიბლიოთეკებს შეიცავს, მაგრამ ეს მოწყობილობა მუშაობს 32-ბიტიან მომხმარებელ სივრცეში.
+    <string name="abi_mismatch_message">"MicroG-ის ეს ვერსია მხოლოდ 64-ბიტიან (arm64) ბიბლიოთეკებს შეიცავს, მაგრამ ეს მოწყობილობა მუშაობს 32-ბიტიან მომხმარებლის სივრცეში.
 
-ფუნქციები, რომლებიც საჭიროებენ Conscrypt-ს (ანგარიშზე შესვლა, სტრიმინგი, BotGuard, ვიდეო ნაკადების იმიტაცია, SponsorBlock, Return YouTube Dislike და ა.შ.) გამართულად არ იმუშავებს და შესაძლოა გამოიწვიოს დაკვადების პრობლემები ან შეცდომა \"Unable to find a default SSL provider\".
+ფუნქციები, რომლებიც საჭიროებენ Conscrypt-ს (ანგარიშში შესვლა, სტრიმინგი, BotGuard, ვიდეო ნაკადების იმიტაცია, SponsorBlock, Return YouTube Dislike და ა.შ.), გამართულად არ იმუშავებს და შესაძლოა გამოიწვიოს დაკვადების პრობლემები ან შეტყობინება \"Unable to find a default SSL provider\".
 
 ამის ნაცვლად დააინსტალირეთ ARMv7 ან Universal APK."</string>
     <string name="abi_mismatch_download_armv7">ARMv7 APK-ის ჩამოტვირთვა</string>

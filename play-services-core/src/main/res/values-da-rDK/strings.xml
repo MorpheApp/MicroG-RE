@@ -141,7 +141,7 @@ Indstil venligst en adgangskode, pinkode eller mønsterlås."</string>
     <string name="pref_auth_allow_find_devices_title">Modtag push-beskeder</string>
     <string name="pref_auth_allow_find_devices_summary">Når det er aktiveret, kan enheden svare på Google Find min enhed-notifikationer (Cloud Messaging er påkrævet).</string>
     <string name="pref_auth_trust_package_override_request_title">Giv automatisk tilladelse til autorisationsanmodninger fra alle apps</string>
-    <string name="pref_auth_trust_package_override_request_summary">Når dette er aktiveret, accepteres dialogbokse, der anmoder om Google-kontoadgangstokens fra apps, der ikke er registreret hos MicroG, automatisk.</string>
+    <string name="pref_auth_trust_package_override_request_summary">Når denne funktion er aktiveret, accepteres dialogbokse, der anmoder om adgangstokens til Google-kontoen fra apps, der ikke er registreret hos MicroG, automatisk.</string>
     <string name="pref_checkin_enable_summary">Registrerer din enhed til Google-tjenester og opretter et unikt enheds-id. microG fjerner identificerende dele udover dit Google-konto-navn fra registreringsdata.</string>
     <string name="pref_device_registration_android_id">Android ID</string>
     <string name="checkin_not_registered">Ikke registreret</string>
@@ -186,7 +186,7 @@ Indstil venligst en adgangskode, pinkode eller mønsterlås."</string>
     <string name="hide_launcher_icon_dialog_message">Hvis det er aktiveret, skjules MicroG i din app-launcher. MicroG kan åbnes fra app-oplysningerne i din enheds systemliste over apps.</string>
     <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
     <string name="hide_launcher_icon_switch_title">Skift til build uden ikon?</string>
-    <string name="hide_launcher_icon_switch_message">Dette build kan ikke skjule sit ikon. For at skjule det vil MicroG downloade buildet uden ikon fra GitHub og installere det over dette. Dine konti og indstillinger bevares.\n\nÅbn derefter MicroG fra siden med app-info i enhedens indstillinger.</string>
+    <string name="hide_launcher_icon_switch_message">Denne build kan ikke skjule sit ikon. For at skjule det, vil MicroG downloade buildet uden ikon fra GitHub og installere det ovenpå dette. Dine konti og indstillinger bevares.\n\nÅbn derefter MicroG fra siden med app-info i din enhedsindstillinger.</string>
     <string name="hide_launcher_icon_switch_action">Download og installer</string>
     <string name="hide_launcher_icon_updating_title">Vent venligst, mens appen opdateres</string>
     <string name="pref_language_title">Sprog</string>
@@ -200,6 +200,8 @@ Indstil venligst en adgangskode, pinkode eller mønsterlås."</string>
     <string name="prefcat_app_settings_updates">Opdateringer</string>
     <string name="pref_pure_black_title">Ægte sort</string>
     <string name="pref_pure_black_summary">Bruger ægte sorte baggrunde i mørk tilstand</string>
+    <string name="pref_blur_effect_title">Sløringseffekt</string>
+    <string name="pref_blur_effect_summary">Slør indholdet bag menuer, dialogbokse og flydende knapper</string>
     <!-- Contributors and supporters sheets (opened from About), as in Morphe Manager -->
     <string name="people_all_time">Altid</string>
     <string name="people_6_months">6 måneder</string>
@@ -244,7 +246,7 @@ Indstil venligst en adgangskode, pinkode eller mønsterlås."</string>
     <string name="update_notification_text">Ny v%s er tilgængelig. Tryk for at opdatere</string>
     <string name="update_notification_channel">Opdateringer</string>
     <string name="update_notification_permission_title">Notifikationer</string>
-    <string name="update_notification_permission_message">For at give dig besked, når en ny opdatering er tilgængelig, skal MicroG have tilladelse til at sende meddelelser. Tillad venligst meddelelser, så opdateringsadvarsler kan nå dig.</string>
+    <string name="update_notification_permission_message">For at give dig besked, når en ny opdatering er tilgængelig, skal MicroG have tilladelse til at sende meddelelser. Tillad venligst meddelelser, så opdateringsvarsler kan nå frem til dig.</string>
     <string name="update_notification_permission_allow">Tillad</string>
     <string name="update_notification_permission_not_now">Ikke nu</string>
     <string name="update_notification_permission_open_settings">Åbn indstillinger</string>
@@ -512,16 +514,22 @@ Nogle apps kan måske ikke registreres igen efter denne handling. Du skal måske
     <string name="self_check_resolution_notifications">Tryk her for at åbne notifikationsindstillinger. Notifikationer bruges til at holde GcmService kørende i baggrunden, når batterioptimering er aktiveret eller under andre betingelser</string>
     <string name="self_check_name_oem_restriction">Baggrundsprocesrestriktioner</string>
     <string name="self_check_resolution_oem_restriction">Dit system kan begrænse baggrundsprocesser. Tryk her for at åbne Don\'t Kill My App!-webstedet og få at vide, hvordan du deaktiverer disse begrænsninger</string>
+    <!-- Shown when MicroG 7 or older, which has another package name, is still installed. -->
+    <string name="legacy_microg_title">Gammel MicroG er stadig installeret</string>
+    <string name="legacy_microg_uninstall_message">Dine konti blev kopieret fra den gamle MicroG v%1$s, og ingen installeret app ser ud til at bruge den længere.\n\nVil du afinstallere den gamle MicroG?</string>
+    <string name="legacy_microg_in_use_message">Dine konti blev kopieret fra den gamle MicroG v%1$s, men disse apps bruger den stadig:\n\n%2$s\n\nPatch dem igen med de nyeste patches for at bruge den nye MicroG. Derefter kan den gamle MicroG afinstalleres.</string>
+    <string name="legacy_microg_uninstall">Afinstaller</string>
+    <string name="legacy_microg_notification_text">Ingen app ser ud til at bruge den længere. Tryk for at afinstallere den.</string>
     <string name="morphe_sign_in_with_google_microg_label">Log ind med Google via MicroG</string>
     <string name="self_check_patched_app_installed">Kører med %1$s</string>
     <string name="self_check_action_download_morphe">Hent Morphe</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
     <string name="abi_mismatch_title">Forkert arkitekturvariant installeret</string>
-    <string name="abi_mismatch_message">"Dette MicroG-build indeholder kun 64-bit (arm64) biblioteker, men denne enhed kører et 32-bit userspace.
+    <string name="abi_mismatch_message">"Denne MicroG-build indeholder kun 64-bit (arm64) biblioteker, men denne enhed kører et 32-bit userspace.
 
-Funktioner, der kræver Conscrypt (kontologindring, streaming, BotGuard, spoof af videostreams, SponsorBlock, Return YouTube Dislike osv.), vil ikke fungere korrekt og kan forårsage afspilningsproblemer eller \"Kunne ikke finde en standard SSL-udbyder\".
+Funktioner, der kræver Conscrypt (kontologindgang, streaming, BotGuard, spoofing af videostreams, SponsorBlock, Return YouTube Dislike osv.), vil ikke fungere korrekt og kan forårsage afspilningsproblemer eller \"Kunne ikke finde en standard SSL-udbyder\".
 
-Installer i stedet ARMv7 eller Universal APK."</string>
+Installer i stedet ARMv7- eller Universal-APK'en."</string>
     <string name="abi_mismatch_download_armv7">Download ARMv7 APK</string>
     <string name="abi_mismatch_downloading_title">Downloader den korrekte variant…</string>
     <!-- Toast shown after a crash log file is written -->

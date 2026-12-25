@@ -136,7 +136,7 @@ Sila tetapkan kata laluan, PIN, atau kunci corak skrin."</string>
     <string name="pref_auth_allow_find_devices_title">Benarkan tindak balas kepada Google Device Finder</string>
     <string name="pref_auth_allow_find_devices_summary">Apabila diaktifkan, peranti boleh bertindak balas kepada pemberitahuan Find My Device daripada Google (Cloud Messaging diperlukan).</string>
     <string name="pref_auth_trust_package_override_request_title">Berikan permintaan kebenaran secara automatik daripada semua aplikasi</string>
-    <string name="pref_auth_trust_package_override_request_summary">Apabila didayakan, ia secara automatik menerima dialog yang meminta token akses akaun Google daripada aplikasi yang tidak didaftarkan dengan MicroG.</string>
+    <string name="pref_auth_trust_package_override_request_summary">Apabila didayakan, ia akan menerima dialog yang meminta token akses akaun Google secara automatik daripada aplikasi yang tidak didaftarkan dengan MicroG.</string>
     <string name="pref_checkin_enable_summary">Mendaftarkan peranti anda ke perkhidmatan Google dan mencipta pengenal pasti peranti yang unik. microG membuang bit pengecam selain daripada nama akaun Google anda daripada data pendaftaran.</string>
     <string name="checkin_last_registration">Pendaftaran terakhir: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>
     <string name="pref_accounts_title">Akaun</string>
@@ -157,11 +157,12 @@ Sila tetapkan kata laluan, PIN, atau kunci corak skrin."</string>
     <string name="auth_add_account">Tambah Akaun</string>
     <string name="pref_add_account_summary">Tambah akaun Google</string>
     <string name="pref_gcm_enable_mcs_summary">Cloud Messaging ialah penyedia pemberitahuan tolak yang digunakan oleh banyak aplikasi pihak ketiga. Untuk menggunakannya, anda mesti mengaktifkan pendaftaran peranti.</string>
+    <string name="pref_about_title">Mengenai MicroG</string>
     <string name="pref_hide_launcher_icon">Sembunyikan ikon dalam pelancar</string>
     <string name="hide_launcher_icon_dialog_message">Jika didayakan, MicroG akan disembunyikan dalam pelancar aplikasi anda. MicroG boleh dibuka daripada maklumat aplikasi yang terdapat dalam senarai aplikasi sistem peranti anda.</string>
     <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
     <string name="hide_launcher_icon_switch_title">Tukar ke binaan tanpa ikon?</string>
-    <string name="hide_launcher_icon_switch_message">Binaan ini tidak boleh menyembunyikan ikonnya. Untuk menyembunyikannya, MicroG akan memuat turun binaan tanpa ikon daripada GitHub dan memasangnya menggantikan binaan ini. Akaun dan tetapan anda akan dikekalkan.\n\nSelepas itu, buka MicroG daripada halaman info Apl dalam tetapan peranti anda.</string>
+    <string name="hide_launcher_icon_switch_message">Binaan ini tidak dapat menyembunyikan ikonnya. Untuk menyembunyikannya, MicroG akan memuat turun binaan tanpa ikon daripada GitHub dan memasangnya di atas binaan ini. Akaun dan tetapan anda akan dikekalkan.\n\nSelepas itu, buka MicroG daripada halaman Info Aplikasi dalam tetapan peranti anda.</string>
     <string name="hide_launcher_icon_switch_action">Muat turun dan pasang</string>
     <string name="hide_launcher_icon_updating_title">Sila tunggu sementara aplikasi dikemas kini</string>
     <string name="pref_language_title">Bahasa</string>
@@ -174,6 +175,8 @@ Sila tetapkan kata laluan, PIN, atau kunci corak skrin."</string>
     <string name="prefcat_app_settings_updates">Kemas kini</string>
     <string name="pref_pure_black_title">Hitam pekat</string>
     <string name="pref_pure_black_summary">Menggunakan latar belakang hitam sebenar dalam mod gelap</string>
+    <string name="pref_blur_effect_title">Kesan kabur</string>
+    <string name="pref_blur_effect_summary">Kaburkan kandungan di sebalik menu, dialog dan butang terapung</string>
     <!-- Contributors and supporters sheets (opened from About), as in Morphe Manager -->
     <string name="people_all_time">Sepanjang masa</string>
     <string name="people_6_months">6 bulan</string>
@@ -445,12 +448,18 @@ Sila tetapkan kata laluan, PIN, atau kunci corak skrin."</string>
     <string name="pref_passkey_manager_transport_hybrid">Hibrid</string>
     <string name="pref_passkey_manager_credential_id_format_internal">ID: %1$s</string>
     <string name="self_check_resolution_oem_restriction">Sistem anda mungkin menyekat proses latar belakang. Ketik di sini untuk membuka laman web Don\'t Kill My App! dan pelajari cara untuk menyahaktifkan sekatan ini</string>
+    <!-- Shown when MicroG 7 or older, which has another package name, is still installed. -->
+    <string name="legacy_microg_title">MicroG lama masih dipasang</string>
+    <string name="legacy_microg_uninstall_message">Akaun anda telah disalin daripada MicroG lama v%1$s, dan tiada apl yang dipasang kelihatan menggunakannya lagi.\n\nAdakah anda ingin menyahpasang MicroG lama?</string>
+    <string name="legacy_microg_in_use_message">Akaun anda telah disalin daripada MicroG lama v%1$s, tetapi apl ini masih menggunakannya:\n\n%2$s\n\nTampalkan semula apl tersebut dengan tampalan terkini untuk menggunakan MicroG baharu. Kemudian MicroG lama boleh dinyahpasang.</string>
+    <string name="legacy_microg_uninstall">Nyahpasang</string>
+    <string name="legacy_microg_notification_text">Tiada apl yang kelihatan menggunakannya lagi. Ketik untuk menyahpasangnya.</string>
     <string name="morphe_sign_in_with_google_microg_label">Log masuk dengan Google melalui MicroG</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
     <string name="abi_mismatch_title">Varian seni bina yang salah dipasang</string>
-    <string name="abi_mismatch_message">"Binaan MicroG ini hanya mengandungi pustaka 64-bit (arm64), tetapi peranti ini menjalankan ruang pengguna 32-bit.
+    <string name="abi_mismatch_message">"Binaan MicroG ini hanya mengandungi pustaka 64-bit (arm64), tetapi peranti ini menjalankan userspace 32-bit.
 
-Ciri-ciri yang memerlukan Conscrypt (log masuk akaun, penstriman, BotGuard, spoof penstriman video, SponsorBlock, Return YouTube Dislike, dll.) tidak akan berfungsi dengan betul dan boleh menyebabkan masalah main balik atau \"Unable to find a default SSL provider\".
+Ciri-ciri yang memerlukan Conscrypt (log masuk akaun, penstriman, BotGuard, Spoof strim video, SponsorBlock, Return YouTube Dislike, dll.) tidak akan berfungsi dengan betul dan boleh menyebabkan isu main balik atau \"Unable to find a default SSL provider\".
 
 Pasang APK ARMv7 atau Universal sebagai ganti."</string>
     <string name="abi_mismatch_download_armv7">Muat turun APK ARMv7</string>

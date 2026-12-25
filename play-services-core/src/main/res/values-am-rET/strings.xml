@@ -141,7 +141,7 @@
     <string name="pref_auth_allow_find_devices_title">ለጉግል መሳሪያ ማሚያ ምላሽ መስጠትን ይፍቀዱ</string>
     <string name="pref_auth_allow_find_devices_summary">ሲበራ፣ መሳሪያው ከጉግል Find My Device ማሳወቂያዎች ላይ ምላሽ መስጠት ይችላል (Cloud Messaging ያስፈልጋል)።</string>
     <string name="pref_auth_trust_package_override_request_title">ከሁሉም መተግበሪያዎች የሚመጡ የፈቃድ ጥያቄዎችን በራስ-ሰር ይፍቀዱ</string>
-    <string name="pref_auth_trust_package_override_request_summary">ሲበራ፣ በ MicroG ያልተመዘገቡ መተግበሪያዎች የጉግል አካውንት የ erişት ቶከኖችን የሚጠይቁ የውይይት ሳጥኖችን በራስ-ሰር ይቀበላል።</string>
+    <string name="pref_auth_trust_package_override_request_summary">ሲበራ፣ በ MicroG ያልተመዘገቡ አፕሊኬሽኖች የGoogle አካውንት access tokens እንዲያገኙ የሚጠይቁ የውይይት ሳጥኖችን በራሱ ይቀበላል።</string>
     <string name="pref_checkin_enable_summary">መሳሪያዎን ለጉግል አገልግሎቶች ይመዘግባል እና ልዩ የመሳሪያ መለያ ይፈጥራል። microG ከጉግል አካውንት ስምዎ ውጭ ያሉ መለያ बिटዎችን ከምዝገባ መረጃው ውስጥ ያስወግዳል።</string>
     <string name="pref_device_registration_android_id">የአንድሮይድ መታወቂያ</string>
     <string name="checkin_not_registered">አልተመዘገበም</string>
@@ -185,7 +185,9 @@
     <string name="hide_launcher_icon_dialog_message">ካበሩት MicroG በመተግበሪያ ማስጀመሪያው ውስጥ አይታይም። MicroGን በየመሣሪያዎ ሲስተም መተግበሪያ ዝርዝር ውስጥ በሚገኘው የመተግበሪያ መረጃ ውስጥ መክፈት ይችላሉ።</string>
     <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
     <string name="hide_launcher_icon_switch_title">ወደ ምልክት-የሌለው ስሪት ይቀይሩ?</string>
-    <string name="hide_launcher_icon_switch_message">ይህ ስሪት ምልክቱን መደበቅ አይችልም። ለመደበቅ፣ MicroG ምልክት-የሌለውን ስሪት ከGitHub ያወርደውና በዚህኛው ላይ ይጭነዋል። አካውንቶችዎ እና ቅንብሮችዎ ተጠብቀው ይቆያሉ።\n\nከዚያ በኋላ፣ በስልኩ ቅንብሮች ውስጥ ካለው የአፕሊኬሽን መረጃ ገጽ MicroG-ን ይክፈቱ።</string>
+    <string name="hide_launcher_icon_switch_message">ይህ ስሪት ምልክቱን መደበቅ አይችልም። ለመደበቅ፣ MicroG ምልክት የሌለውን ስሪት ከGitHub ያወርዳል እና በዚህ ስሪት ላይ ይጫነዋል። አካውንቶችዎ እና ቅንብሮችዎ ይቀመጣሉ።
+
+ከዚያ በኋላ፣ በስልኩ ቅንብሮች ውስጥ ካለው የApp info ገጽ MicroGን ይክፈቱ።</string>
     <string name="hide_launcher_icon_switch_action">አውርደው ይጫኑ</string>
     <string name="hide_launcher_icon_updating_title">መተግበሪያው እስኪሻሻል እባክዎ ይጠብቁ</string>
     <string name="pref_language_title">ቋንቋ</string>
@@ -199,6 +201,8 @@
     <string name="prefcat_app_settings_updates">ዝመናዎች</string>
     <string name="pref_pure_black_title">ንጹህ ጥቁር</string>
     <string name="pref_pure_black_summary">በጨለማ ሁነታ ውስጥ እውነተኛ ጥቁር ዳራዎችን ይጠቀማል</string>
+    <string name="pref_blur_effect_title">የመደብዘዝ ውጤት</string>
+    <string name="pref_blur_effect_summary">ከሜኑዎች፣ የውይይት ሳጥኖች እና ተንሳፋፊ ቁልፎች በስተጀርባ ያለውን ይዘት ያደብዝዝ</string>
     <!-- Contributors and supporters sheets (opened from About), as in Morphe Manager -->
     <string name="people_all_time">ሁልጊዜ</string>
     <string name="people_6_months">6 ወራት</string>
@@ -243,7 +247,7 @@
     <string name="update_notification_text">አዲስ v%s tersedia ነው፤ ለማዘመን ይጫኑ</string>
     <string name="update_notification_channel">ማሻሻያዎች</string>
     <string name="update_notification_permission_title">ማሳወቂያዎች</string>
-    <string name="update_notification_permission_message">አዲስ ማዘመኛ ሲኖር እንዲያሳውቅዎት፣ MicroG ማሳወቂያዎችን ለመላክ ፈቃድ ያስፈልገዋል። የማዘመኛ ማስጠንቀቂያዎች እንዲደርሱዎት እባክዎ ማሳወቂያዎችን ይፍቀዱ።</string>
+    <string name="update_notification_permission_message">አዲስ ማሻሻያ በሚኖርበት ጊዜ እንዲያሳውቅዎ፣ MicroG ማሳወቂያዎችን ለመላክ ፈቃድ ያስፈልገዋል። የማሻሻያ ማስጠንቀቂያዎች እንዲደርሱዎት እባክዎ ማሳወቂያዎችን ይፍቀዱ።</string>
     <string name="update_notification_permission_allow">ፍቀድ</string>
     <string name="update_notification_permission_not_now">አሁን አይደለም</string>
     <string name="update_notification_permission_open_settings">ቅንብሮችን ክፈት</string>
@@ -511,14 +515,20 @@
     <string name="self_check_resolution_notifications">የማሳወቂያ ቅንብሮችን ለመክፈት እዚህ ይንኩ። የባትሪ ማመቻቻ በሚበራበት ጊዜ ወይም በሌሎች ሁኔታዎች GcmService በጀርባ እንዲሰራ ለማድረግ ማሳወቂያዎች ያገለግላሉ</string>
     <string name="self_check_name_oem_restriction">የጀርባ ሂደት ገደቦች</string>
     <string name="self_check_resolution_oem_restriction">የስርዓትዎ አቀማመጥ የጀርባ ሂደቶችን ሊገድብ ይችላል። እነዚህን ገደቦች እንዴት ማጥፋት እንደሚችሉ ለማወቅ Don\'t Kill My App! ሳይትን ለመክፈት እዚህ ይንኩ</string>
-    <string name="morphe_sign_in_with_google_microg_label">በ MicroG አማካኝነት በ Google ይግቡ</string>
+    <!-- Shown when MicroG 7 or older, which has another package name, is still installed. -->
+    <string name="legacy_microg_title">የድሮው MicroG አሁንም ተጭኗል</string>
+    <string name="legacy_microg_uninstall_message">የእርስዎ አካውንቶች ከድሮው MicroG v%1$s ተገልብጠዋል፣ እና ምንም የተጫነ መተግበሪያ አሁን እየተጠቀመበት ያለ አይመስልም።\n\nየድሮውን MicroG ማጥፋት ይፈልጋሉ?</string>
+    <string name="legacy_microg_in_use_message">የእርስዎ አካውንቶች ከድሮው MicroG v%1$s ተገልብጠዋል፣ ነገር ግን እነዚህ መተግበሪያዎች አሁንም እየተጠቀሙበት ነው:\n\n%2$s\n\nአዲሱን MicroG ለመጠቀም በቅርብ ጊዜ ማሻሻያዎች እንደገና ያሻሽሏቸው። ከዚያ የድሮው MicroG ሊጠፋ ይችላል።</string>
+    <string name="legacy_microg_uninstall">አራግፍ</string>
+    <string name="legacy_microg_notification_text">ምንም መተግበሪያ አሁን እየተጠቀመበት ያለ አይመስልም። ለማጥፋት ይጫኑ።</string>
+    <string name="morphe_sign_in_with_google_microg_label">በMicroG በኩል በGoogle ይግቡ</string>
     <string name="self_check_patched_app_installed">በ%1$s እየሰራ ነው</string>
     <string name="self_check_action_download_morphe">Morpheን ያውርዱ</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
     <string name="abi_mismatch_title">የተሳሳተ የአርክቴክቸር ዓይነት ተጭኗል</string>
-    <string name="abi_mismatch_message">"ይህ MicroG ግንባታ የ 64-ቢት (arm64) ቤተ-መጻሕፍትን ብቻ ነው የያዘው፣ ነገር ግን ይህ መሳሪያ 32-ቢት userspace ነው የሚጠቀመው።
+    <string name="abi_mismatch_message">"ይህ MicroG ግንባታ 64-bit (arm64) ቤተ-መጻሕፍትን ብቻ ይዟል፣ ነገር ግን ይህ መሣሪያ 32-bit userspace ላይ እየሠራ ነው።
 
-Conscrypt የሚያስፈልጋቸው ባህሪያት (የመለያ መግቢያ፣ ስትሪሚንግ፣ BotGuard፣ የቪዲዮ ስትሪሞችን spoof ማድረግ፣ SponsorBlock፣ Return YouTube Dislike፣ ወዘተ) በትክክል አይሰሩም እንዲሁም የplayback ችግሮችን ወይም \"Unable to find a default SSL provider\" የሚል ስህተትን ሊያስከትሉ ይችላሉ።
+Conscrypt የሚፈልጉ ባህሪያት (የመለያ መግቢያ፣ ስትሪሚንግ፣ BotGuard፣ የቪዲዮ ስትሪሞችን ማስመሰል፣ SponsorBlock፣ Return YouTube Dislike እና ሌሎች) በትክክል አይሰሩም እንዲሁም የplayback ችግሮችን ወይም \"Unable to find a default SSL provider\" የሚል ስህተት ሊያመጡ ይችላሉ።
 
 በምትኩ ARMv7 ወይም Universal APK ይጫኑ።"</string>
     <string name="abi_mismatch_download_armv7">የARMv7 APK ያውርዱ</string>

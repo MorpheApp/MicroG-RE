@@ -141,7 +141,7 @@ Hesabın qurulması tamamlandıqdan sonra Google cihaz qeydiyyatını qapada bil
     <string name="pref_auth_allow_find_devices_title">Google Cihaz Axtarışına cavab verməyə icazə ver</string>
     <string name="pref_auth_allow_find_devices_summary">Aktiv edildikdə, cihaz Google-dan gələn Cihazımı Axtar bildirişlərinə cavab verə bilər (Bulud Mesajlaşması tələb olunur).</string>
     <string name="pref_auth_trust_package_override_request_title">Bütün tətbiqlərdən gələn avtorizasiya sorğularını avtomatik təsdiqlə</string>
-    <string name="pref_auth_trust_package_override_request_summary">Aktiv edildikdə, MicroG-də qeydiyyatdan keçməmiş tətbiqlərin Google hesabı giriş tokenləri üçün göndərdiyi dialoq pəncərələrini avtomatik qəbul edir.</string>
+    <string name="pref_auth_trust_package_override_request_summary">Aktiv edildikdə, MicroG-də qeydiyyatdan keçməmiş tətbiqlərin Google hesabının giriş tokenlərini tələb edən dialoq pəncərələrini avtomatik qəbul edir.</string>
     <string name="pref_checkin_enable_summary">Cihazınızı Google xidmətlərinə qeyd edir və unikal cihaz kimliyi yaradır. microG qeydiyyat məlumatlarından, Google hesabınızın adından başqa bitləri müəyyən edənləri silir.</string>
     <string name="pref_device_registration_android_id">Android ID</string>
     <string name="checkin_not_registered">Qeydə alınmayıb</string>
@@ -181,7 +181,7 @@ Hesabın qurulması tamamlandıqdan sonra Google cihaz qeydiyyatını qapada bil
     <string name="pref_gcm_enable_mcs_summary">Bulud Mesajlaşması çoxlu üçüncü tərəf tətbiqləri tərəfindən istifadə olunan təkan bildirişi təminatçısıdır. İstifadə etmək üçün cihaz qeydiyyatını aktiv etməlisiniz.</string>
     <string name="pref_gcm_confirm_new_apps_title">Yeni tətbiqləri təsdiqlə</string>
     <string name="pref_gcm_confirm_new_apps_summary">Təkan bildirişləri almaq üçün yeni tətbiqi qeydə almazdan əvvəl soruş</string>
-    <string name="pref_about_title">MicroG Haqqında</string>
+    <string name="pref_about_title">MicroG haqqında</string>
     <string name="pref_hide_launcher_icon">Başlanğıcda simvolu gizlət</string>
     <string name="hide_launcher_icon_dialog_message">Aktiv edildikdə, MicroG tətbiq menyunuzda gizlədiləcək. MicroG cihaz sisteminizin tətbiq siyahısındakı tətbiq məlumatlarından açıla bilər.</string>
     <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
@@ -200,6 +200,8 @@ Hesabın qurulması tamamlandıqdan sonra Google cihaz qeydiyyatını qapada bil
     <string name="prefcat_app_settings_updates">Yenilənmələr</string>
     <string name="pref_pure_black_title">Təmiz qara</string>
     <string name="pref_pure_black_summary">Qaranlıq rejimdə xalis qara fonlar istifadə edir</string>
+    <string name="pref_blur_effect_title">Bulanıqlaşdırma effekti</string>
+    <string name="pref_blur_effect_summary">Menyuların, dialoqların və üzən düymələrin arxasındakı məzmunu bulanıqlaşdırın</string>
     <!-- Contributors and supporters sheets (opened from About), as in Morphe Manager -->
     <string name="people_all_time">Bütün vaxt</string>
     <string name="people_6_months">6 ay</string>
@@ -510,6 +512,12 @@ Bəzi tətbiqlər bu proses sonrası təkrar qeydə alınmaya bilər. Tətbiqlə
     <string name="self_check_resolution_notifications">Bildiriş tənzimləmələrini açmaq üçün bura toxun. Bildirişlər, batareya optimallaşması işləkdirsə yaxud digər şərtlər altında GcmService-in fonda işləməsini saxlamaq üçün istifadə olunur.</string>
     <string name="self_check_name_oem_restriction">Fon prosesi məhdudiyyətləri</string>
     <string name="self_check_resolution_oem_restriction">Sisteminiz fon proseslərini məhdudlaşdıra bilər. \"Tətbiqimi Öldürməyin!\" saytını açmaq və bu məhdudiyyətləri necə bağlayacağınızı öyrənmək üçün bura toxunun</string>
+    <!-- Shown when MicroG 7 or older, which has another package name, is still installed. -->
+    <string name="legacy_microg_title">Köhnə MicroG hələ də quraşdırılıb</string>
+    <string name="legacy_microg_uninstall_message">Hesablarınız köhnə MicroG v%1$s versiyasından kopyalandı və görünən odur ki, heç bir quraşdırılmış proqram artıq ondan istifadə etmir.\n\nKöhnə MicroG-ni silmək istəyirsiniz?</string>
+    <string name="legacy_microg_in_use_message">Hesablarınız köhnə MicroG v%1$s versiyasından kopyalandı, lakin bu proqramlar hələ də ondan istifadə edir:\n\n%2$s\n\nYeni MicroG-dən istifadə etmək üçün onları ən son yamalarla yenidən yamalayın. Daha sonra köhnə MicroG silinə bilər.</string>
+    <string name="legacy_microg_uninstall">Sil</string>
+    <string name="legacy_microg_notification_text">Görünən odur ki, heç bir proqram artıq ondan istifadə etmir. Silmək üçün toxunun.</string>
     <string name="morphe_sign_in_with_google_microg_label">MicroG vasitəsilə Google ilə daxil olun</string>
     <string name="self_check_patched_app_installed">%1$s ilə işləyir</string>
     <string name="self_check_action_download_morphe">Morphe-ni Yüklə</string>
@@ -517,9 +525,9 @@ Bəzi tətbiqlər bu proses sonrası təkrar qeydə alınmaya bilər. Tətbiqlə
     <string name="abi_mismatch_title">Səhv quruluş variantı quraşdırılıb</string>
     <string name="abi_mismatch_message">"Bu MicroG quruluşu yalnız 64-bit (arm64) kitabxanalarını ehtiva edir, lakin bu cihaz 32-bit istifadəçi mühitində işləyir.
 
-​Conscrypt tələb edən xüsusiyyətlər (hesaba giriş, yayımlama, BotGuard, Video yayımlarını saxtalaşdır, SponsorBlock, Return YouTube Dislike və s.) düzgün işləməyəcək və oynatma problemlərinə və ya \"Standart SSL provayderi tapılmadı\" xətasına səbəb ola bilər.
+Conscrypt tələb edən xüsusiyyətlər (hesaba giriş, yayımlama, BotGuard, video axınlarının saxtalaşdırılması, SponsorBlock, Return YouTube Dislike və s.) düzgün işləməyəcək və oynatma problemlərinə və ya \"Unable to find a default SSL provider\" xətasına səbəb ola bilər.
 
-​Əvəzində ARMv7 və ya Universal APK quraşdırın."</string>
+Əvəzində ARMv7 və ya Universal APK quraşdırın."</string>
     <string name="abi_mismatch_download_armv7">ARMv7 APK-nı Yüklə</string>
     <string name="abi_mismatch_downloading_title">Düzgün variant yüklənilir...</string>
     <!-- Toast shown after a crash log file is written -->

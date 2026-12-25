@@ -102,7 +102,7 @@
     <string name="pref_auth_allow_find_devices_title">Google Device Finder-ға жауап беруге рұқсат беру</string>
     <string name="pref_auth_allow_find_devices_summary">Қосылған кезде, құрылғы Google-дың «Құрылғымды тап» хабарламаларына жауап бере алады (Cloud Messaging талап етіледі).</string>
     <string name="pref_auth_trust_package_override_request_title">Барлық қолданбалардан авторизациялау сұраныстарын автоматты түрде беру</string>
-    <string name="pref_auth_trust_package_override_request_summary">Қосылған кезде, ол MicroG-де тіркелмеген қолданбалардан Google аккаунтының қолжетімділік токендерін сұрайтын диалогтарды автоматты түрде қабылдайды.</string>
+    <string name="pref_auth_trust_package_override_request_summary">Қосылған кезде, MicroG-де тіркелмеген қолданбалардан Google аккаунтының қолжетімділік токендерін сұрайтын диалогтарды автоматты түрде қабылдайды.</string>
     <string name="pref_checkin_enable_summary">Құрылғыңызды Google сервистеріне тіркейді және бірегей құрылғы идентификаторын жасайды. microG тіркеу деректерінен Google аккаунтыңыздың атауынан басқа сәйкестендіру биттерін алып тастайды.</string>
     <string name="checkin_last_registration">Соңғы тіркеу: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>
     <string name="pref_accounts_title">Есептер</string>
@@ -122,11 +122,12 @@
     <string name="auth_add_account">Аккаунт қосу</string>
     <string name="pref_add_account_summary">Google аккаунтын қосу</string>
     <string name="pref_gcm_enable_mcs_summary">Cloud Messaging — көптеген үшінші тарап қолданбалары қолданатын push-хабарламалар провайдері. Оны пайдалану үшін құрылғы тіркеуін қосуыңыз керек.</string>
+    <string name="pref_about_title">MicroG туралы</string>
     <string name="pref_hide_launcher_icon">Белгішені іске қосушыдан жасыру</string>
     <string name="hide_launcher_icon_dialog_message">Егер қосулы болса, MicroG қолданбалар іске қосушысында жасырылады. MicroG-ді құрылғының жүйелік қолданбалар тізіміндегі қолданба туралы ақпарат бөлімінен ашуға болады.</string>
     <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
     <string name="hide_launcher_icon_switch_title">Белгішесіз нұсқаға ауысу керек пе?</string>
-    <string name="hide_launcher_icon_switch_message">Бұл нұсқа белгішесін жасыра алмайды. Оны жасыру үшін MicroG GitHub-тан белгішесіз нұсқаны жүктеп, осы нұсқаның үстіне орнатады. Аккаунттарыңыз бен параметрлеріңіз сақталады.\n\nКейінірек MicroG қолданбасын құрылғы параметрлеріндегі «Қолданба туралы ақпарат» бетінен ашыңыз.</string>
+    <string name="hide_launcher_icon_switch_message">Бұл нұсқа белгішесін жасыра алмайды. Жасыру үшін MicroG GitHub-тан белгішесіз нұсқаны жүктеп алып, осы нұсқаның үстіне орнатады. Аккаунттарыңыз бен параметрлеріңіз сақталады.\n\nКейінірек MicroG-ді құрылғы параметрлеріндегі «Қолданба туралы ақпарат» бетінен ашыңыз.</string>
     <string name="hide_launcher_icon_switch_action">Жүктеу және орнату</string>
     <string name="hide_launcher_icon_updating_title">Қолданба жаңартылғанша күтіңіз</string>
     <string name="pref_language_title">Тіл</string>
@@ -139,6 +140,8 @@
     <string name="prefcat_app_settings_updates">Жаңартулар</string>
     <string name="pref_pure_black_title">Таза қара</string>
     <string name="pref_pure_black_summary">Қараңғы режимде нағыз қара фондарды қолданады</string>
+    <string name="pref_blur_effect_title">Бұлдырату эффектісі</string>
+    <string name="pref_blur_effect_summary">Мәзірлердің, диалогтардың және қалқымалы батырмалардың артындағы мазмұнды бұлдырату</string>
     <!-- Contributors and supporters sheets (opened from About), as in Morphe Manager -->
     <string name="people_all_time">Барлық уақыт</string>
     <string name="people_6_months">6 ай</string>
@@ -183,7 +186,7 @@
     <string name="update_notification_text">Жаңа v%s нұсқасы қолжетімді, жаңарту үшін басыңыз</string>
     <string name="update_notification_channel">Жаңартулар</string>
     <string name="update_notification_permission_title">Хабарландырулар</string>
-    <string name="update_notification_permission_message">Жаңа жаңарту қолжетімді болғанда сізге хабарлау үшін MicroG-ге хабарламалар жіберу рұқсаты қажет. Жаңарту туралы ескертулерді алу үшін хабарламаларға рұқсат беріңіз.</string>
+    <string name="update_notification_permission_message">Жаңа жаңарту қолжетімді болғанда сізге хабарлау үшін MicroG-ге хабарламалар жіберуге рұқсат қажет. Жаңарту туралы ескертулерді алу үшін хабарламаларға рұқсат етіңіз.</string>
     <string name="update_notification_permission_allow">Рұқсат беру</string>
     <string name="update_notification_permission_not_now">Қазір емес</string>
     <string name="update_notification_permission_open_settings">Баптауларды ашу</string>
@@ -365,12 +368,18 @@
     <string name="pref_passkey_manager_transport_hybrid">Гибридті</string>
     <string name="pref_passkey_manager_credential_id_format_internal">ID: %1$s</string>
     <string name="self_check_resolution_oem_restriction">Жүйеңіз фондық процестерді шектеуі мүмкін. Осы шектеулерді қалай өшіруді білу үшін осы жерді басып, Don\'t Kill My App! сайтына өтіңіз</string>
+    <!-- Shown when MicroG 7 or older, which has another package name, is still installed. -->
+    <string name="legacy_microg_title">Ескі MicroG әлі де орнатылған</string>
+    <string name="legacy_microg_uninstall_message">Сіздің аккаунттарыңыз ескі MicroG v%1$s нұсқасынан көшірілді және оны қолданатын орнатылған қолданбалар жоқ сияқты.\n\nЕскі MicroG-ні жойғыңыз келе ме?</string>
+    <string name="legacy_microg_in_use_message">Сіздің аккаунттарыңыз ескі MicroG v%1$s нұсқасынан көшірілді, бірақ бұл қолданбалар әлі де оны қолданады:\n\n%2$s\n\nЖаңа MicroG-ні қолдану үшін оларды соңғы патчтермен қайта патчтеңіз. Содан кейін ескі MicroG-ні жоюға болады.</string>
+    <string name="legacy_microg_uninstall">Жою</string>
+    <string name="legacy_microg_notification_text">Оны ешқандай қолданба қолданбайтын сияқты. Жою үшін түктіңіз.</string>
     <string name="morphe_sign_in_with_google_microg_label">MicroG арқылы Google-мен кіру</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
     <string name="abi_mismatch_title">Қате архитектура нұсқасы орнатылған</string>
-    <string name="abi_mismatch_message">"Бұл MicroG нұсқасында тек 64-биттік (arm64) кітапханалар бар, бірақ бұл құрылғыда 32-биттік пайдаланушы кеңістігі жұмыс істеп тұр.
+    <string name="abi_mismatch_message">"Бұл MicroG нұсқасы тек 64-биттік (arm64) кітапханаларды қамтиды, бірақ бұл құрылғыда 32-биттік пайдаланушы кеңістігі жұмыс істеп тұр.
 
-Conscrypt қажет болатын функциялар (аккаунтқа кіру, стриминг, BotGuard, бейне ағындарын spoof жасау, SponsorBlock, Return YouTube Dislike және т.б.) дұрыс жұмыс істемейді және ойнату мәселелеріне немесе \"Unable to find a default SSL provider\" қатесіне әкелуі мүмкін.
+Conscrypt қажетті функциялар (аккаунтқа кіру, стриминг, BotGuard, бейне ағындарын жалғандау, SponsorBlock, Return YouTube Dislike және т.б.) дұрыс жұмыс істемейді және ойнату мәселелеріне немесе \"Әдепкі SSL провайдерін табу мүмкін емес\" қатесіне әкелуі мүмкін.
 
 Оның орнына ARMv7 немесе Universal APK орнатыңыз."</string>
     <string name="abi_mismatch_download_armv7">ARMv7 APK жүктеу</string>

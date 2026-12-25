@@ -141,7 +141,7 @@ Lütfen bir parola, PIN veya desen ekran kilidi ayarlayın."</string>
     <string name="pref_auth_allow_find_devices_title">Google Cihaz Bulucu\'ya yanıt vermeye izin ver</string>
     <string name="pref_auth_allow_find_devices_summary">Etkinleştirildiğinde, cihaz Google\'dan Cihazımı Bul bildirimlerine yanıt verebilir (Bulut Mesajlaşma gereklidir).</string>
     <string name="pref_auth_trust_package_override_request_title">Tüm uygulamalardan gelen yetkilendirme isteklerini otomatik olarak onayla</string>
-    <string name="pref_auth_trust_package_override_request_summary">Etkinleştirildiğinde, MicroG\'ye kayıtlı olmayan uygulamalardan gelen Google hesabı erişim belirteci isteklerini içeren iletişim kutularını otomatik olarak kabul eder.</string>
+    <string name="pref_auth_trust_package_override_request_summary">Etkinleştirildiğinde, MicroG\'ye kayıtlı olmayan uygulamalardan gelen Google hesap erişim belirteci talebi iletişim kutularını otomatik olarak kabul eder.</string>
     <string name="pref_checkin_enable_summary">Cihazınızı Google hizmetlerine kaydeder ve benzersiz bir cihaz tanımlayıcısı oluşturur. microG, kayıt verilerinden Google hesap adınız dışındaki tanımlayıcı bilgileri kaldırır.</string>
     <string name="pref_device_registration_android_id">Android ID</string>
     <string name="checkin_not_registered">Kayıtlı değil</string>
@@ -200,6 +200,8 @@ Lütfen bir parola, PIN veya desen ekran kilidi ayarlayın."</string>
     <string name="prefcat_app_settings_updates">Güncellemeler</string>
     <string name="pref_pure_black_title">Saf siyah</string>
     <string name="pref_pure_black_summary">Karanlık modda gerçek siyah arka planlar kullanır</string>
+    <string name="pref_blur_effect_title">Bulanıklık efekti</string>
+    <string name="pref_blur_effect_summary">Menülerin, iletişim kutularının ve yüzen düğmelerin arkasındaki içeriği bulanıklaştır</string>
     <!-- Contributors and supporters sheets (opened from About), as in Morphe Manager -->
     <string name="people_all_time">Tüm zamanlar</string>
     <string name="people_6_months">6 ay</string>
@@ -244,7 +246,7 @@ Lütfen bir parola, PIN veya desen ekran kilidi ayarlayın."</string>
     <string name="update_notification_text">Yeni v%s sürümü mevcut, güncellemek için dokunun</string>
     <string name="update_notification_channel">Güncellemeler</string>
     <string name="update_notification_permission_title">Bildirimler</string>
-    <string name="update_notification_permission_message">Yeni bir güncelleme mevcut olduğunda size haber verebilmesi için MicroG\'nin bildirim gönderme iznine ihtiyacı vardır. Güncelleme uyarılarının size ulaşabilmesi için lütfen bildirimlere izin verin.</string>
+    <string name="update_notification_permission_message">Yeni bir güncelleme mevcut olduğunda size bildirmek için MicroG\'nin bildirim gönderme iznine ihtiyacı var. Güncelleme uyarılarının size ulaşabilmesi için lütfen bildirimlere izin verin.</string>
     <string name="update_notification_permission_allow">İzin ver</string>
     <string name="update_notification_permission_not_now">Şimdi değil</string>
     <string name="update_notification_permission_open_settings">Ayarları açın</string>
@@ -510,12 +512,18 @@ Bazı uygulamalar bu işlemden sonra tekrar kayıt olamayabilir. Bu uygulamalar�
     <string name="self_check_resolution_notifications">Bildirim ayarlarını açmak için buraya dokunun. Bildirimler, pil optimizasyonu etkinleştirildiğinde veya diğer koşullar altında GcmService\'in arka planda çalışmaya devam etmesini sağlamak için kullanılır</string>
     <string name="self_check_name_oem_restriction">Arka plan işlem kısıtlamaları</string>
     <string name="self_check_resolution_oem_restriction">Sisteminiz arka plan işlemlerini kısıtlayabilir. Bu kısıtlamaları nasıl devre dışı bırakacağınızı öğrenmek için buraya dokunun ve Don\'t Kill My App! sitesini açın</string>
-    <string name="morphe_sign_in_with_google_microg_label">MicroG üzerinden Google ile oturum açın</string>
+    <!-- Shown when MicroG 7 or older, which has another package name, is still installed. -->
+    <string name="legacy_microg_title">Eski MicroG hala yüklü</string>
+    <string name="legacy_microg_uninstall_message">Hesaplarınız eski MicroG v%1$s sürümünden kopyalandı ve artık yüklü hiçbir uygulama onu kullanıyor görünmüyor.\n\nEski MicroG\'yi kaldırmak ister misiniz?</string>
+    <string name="legacy_microg_in_use_message">Hesaplarınız eski MicroG v%1$s sürümünden kopyalandı, ancak bu uygulamalar hala onu kullanıyor:\n\n%2$s\n\nYeni MicroG\'yi kullanmak için bunları en yeni yamalarla tekrar yamalayın. Ardından eski MicroG kaldırılabilir.</string>
+    <string name="legacy_microg_uninstall">Kaldır</string>
+    <string name="legacy_microg_notification_text">Artık hiçbir uygulama onu kullanıyor görünmüyor. Kaldırmak için dokunun.</string>
+    <string name="morphe_sign_in_with_google_microg_label">MicroG üzerinden Google ile giriş yap</string>
     <string name="self_check_patched_app_installed">%1$s ile çalışıyor</string>
     <string name="self_check_action_download_morphe">Morphe\'yi indirin</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
     <string name="abi_mismatch_title">Yanlış mimari varyantı yüklendi</string>
-    <string name="abi_mismatch_message">"Bu MicroG sürümü yalnızca 64-bit (arm64) kütüphaneler içeriyor, ancak bu cihaz 32-bit bir kullanıcı alanı çalıştırıyor.
+    <string name="abi_mismatch_message">"Bu MicroG sürümü yalnızca 64-bit (arm64) kütüphaneler içeriyor ancak bu cihaz 32-bit bir kullanıcı alanı çalıştırıyor.
 
 Conscrypt gerektiren özellikler (hesap girişi, akış, BotGuard, Sahte video akışları, SponsorBlock, Return YouTube Dislike vb.) düzgün çalışmayacaktır ve oynatma sorunlarına veya \"Varsayılan bir SSL sağlayıcısı bulunamadı\" hatasına neden olabilir.
 

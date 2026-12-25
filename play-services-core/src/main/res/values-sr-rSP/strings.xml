@@ -141,7 +141,7 @@ Vaši podaci neće biti izgubljeni"</string>
     <string name="pref_auth_allow_find_devices_title">Дозволи одговоре на Google проналазач уређаја</string>
     <string name="pref_auth_allow_find_devices_summary">Када је омогућено, уређај може одговорити на обавештења „Пронађи мој уређај“ од Google-а (потребан је Cloud Messaging).</string>
     <string name="pref_auth_trust_package_override_request_title">Аутоматски одобри заhteве за authorizesaciju из свих апликација</string>
-    <string name="pref_auth_trust_package_override_request_summary">Када је омогућено, аутоматски прихвата дијалоге који захтевају токене приступа Google налогу из апликација које нису регистроване у MicroG.</string>
+    <string name="pref_auth_trust_package_override_request_summary">Када је омогућено, аутоматски прихвата дијалоге који захтевају Google токене приступа за налоге од апликација које нису регистроване у MicroG.</string>
     <string name="pref_checkin_enable_summary">Када је омогућено, све апликације на овом уређају моћи ће да виде имејл адресу ваших Google налога без претходне ауторизације.</string>
     <string name="pref_device_registration_android_id">Android ID</string>
     <string name="checkin_not_registered">Не регистровано</string>
@@ -181,12 +181,12 @@ Vaši podaci neće biti izgubljeni"</string>
     <string name="pref_gcm_enable_mcs_summary">Cloud Messaging је провајдер пусх обавештења који користе многе апликације трећих страна. Да бисте га користили, морате омогућити регистрацију уређаја.</string>
     <string name="pref_gcm_confirm_new_apps_title">Потврдити нове апети</string>
     <string name="pref_gcm_confirm_new_apps_summary">Питајте пре прихватања новег апета за примање порука</string>
-    <string name="pref_about_title">О микроG RE</string>
+    <string name="pref_about_title">О MicroG-у</string>
     <string name="pref_hide_launcher_icon">Сакриј икону у покретачу</string>
     <string name="hide_launcher_icon_dialog_message">Ako omogućite, MicroG će biti skriven u vašem pokretaču aplikacija. MicroG se može otvoriti iz informacija o aplikaciji u sistemskoj listi aplikacija vašeg uređaja.</string>
     <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
     <string name="hide_launcher_icon_switch_title">Пребацити на верзију без иконице?</string>
-    <string name="hide_launcher_icon_switch_message">Ова верзија не може да сакрије своју иконицу. Да би је сакрила, MicroG ће преузети верзију без иконице са GitHub-а и инсталирати је преко ове. Ваши налози и подешавања ће бити задржани.\n\nНакон тога, отворите MicroG са странице Инфо о апликацији у подешавањима вашег уређаја.</string>
+    <string name="hide_launcher_icon_switch_message">Ова верзија не може да сакрије своју иконицу. Да би је сакрила, MicroG ће преуззети верзију без иконице са GitHub-а и инсталирати је преко ове. Ваши налози и подешавања ће бити задржани.\n\nНакон тога, отворите MicroG преко странице са информацијама о апликацији у подешавањима вашег уређаја.</string>
     <string name="hide_launcher_icon_switch_action">Преузми и инсталирај</string>
     <string name="hide_launcher_icon_updating_title">Sačekajte dok se aplikacija ažurira</string>
     <string name="pref_language_title">Језик</string>
@@ -200,6 +200,8 @@ Vaši podaci neće biti izgubljeni"</string>
     <string name="prefcat_app_settings_updates">Ажурирања</string>
     <string name="pref_pure_black_title">Чисто црна</string>
     <string name="pref_pure_black_summary">Користи истински црне позадине у тамном режиму</string>
+    <string name="pref_blur_effect_title">Ефекат замућивања</string>
+    <string name="pref_blur_effect_summary">Замути садржај иза менија, дијалога и плутајућих дугмади</string>
     <!-- Contributors and supporters sheets (opened from About), as in Morphe Manager -->
     <string name="people_all_time">Све време</string>
     <string name="people_6_months">6 месеци</string>
@@ -244,7 +246,7 @@ Vaši podaci neće biti izgubljeni"</string>
     <string name="update_notification_text">Nova verzija v%s je dostupna, dodirnite za ažuriranje</string>
     <string name="update_notification_channel">Ažuriranja</string>
     <string name="update_notification_permission_title">Обавештења</string>
-    <string name="update_notification_permission_message">Да бисмо вас обавестили када буде доступно ново ажурирање, MicroG-у је потребна дозвола за слање обавештења. Молимо вас да дозволите обавештења како би вам стигла обавештења о ажурирањима.</string>
+    <string name="update_notification_permission_message">Да бисмо вас обавестили када буде доступно ново ажурирање, MicroG-у је потребна дозвола за слање обавештења. Молимо вас да дозволите обавештења како би вас обавештења о ажурирању могли стићи.</string>
     <string name="update_notification_permission_allow">Дозволите</string>
     <string name="update_notification_permission_not_now">Не сада</string>
     <string name="update_notification_permission_open_settings">Отворите подешавања</string>
@@ -512,16 +514,22 @@ Vaši podaci neće biti izgubljeni"</string>
     <string name="self_check_resolution_notifications">Тукујте овде да отворите подешавања за поруке. Поруке се користе да би се GcmService одржао у фону када је оптимизација батерије укључена или под другим условима</string>
     <string name="self_check_name_oem_restriction">Систем имитира потписе</string>
     <string name="self_check_resolution_oem_restriction">Закључани екран</string>
+    <!-- Shown when MicroG 7 or older, which has another package name, is still installed. -->
+    <string name="legacy_microg_title">Стари MicroG је и даље инсталиран</string>
+    <string name="legacy_microg_uninstall_message">Ваши налози су копирани из старог MicroG-а v%1$s, и чини се да га ниједна инсталирана апликација више не користи.\n\nДа ли желите да деинсталирате стари MicroG?</string>
+    <string name="legacy_microg_in_use_message">Ваши налози су копирани из старог MicroG-а v%1$s, али ове апликације га и даље користе:\n\n%2$s\n\nПоново их патчирујте најновијим патчевима да бисте користили нови MicroG. Тада се стари MicroG може деинсталирати.</string>
+    <string name="legacy_microg_uninstall">Деинсталирај</string>
+    <string name="legacy_microg_notification_text">Чини се да га ниједна апликација више не користи. Запните да га деинсталирате.</string>
     <string name="morphe_sign_in_with_google_microg_label">Пријавите се са Google-ом преко MicroG</string>
     <string name="self_check_patched_app_installed">Ради са %1$s</string>
     <string name="self_check_action_download_morphe">Преузимање Morphe</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
     <string name="abi_mismatch_title">Инсталирана је погрешна варијанта архитектуре</string>
-    <string name="abi_mismatch_message">"Ова MicroG верзија садржи само 64-битни (arm64) библиотеке, али овај уређај користи 32-битни кориснички простор.
+    <string name="abi_mismatch_message">"Ова MicroG верзија садржи само 64-битне (arm64) библиотеке, али овај уређај користи 32-битни userspace.
 
-Функције којима је потребан Conscrypt (пријављивање на налог, стриминг, BotGuard, лажирање видео стримова, SponsorBlock, Return YouTube Dislike итд.) неће радити правилно и могу изазвати проблеме са репродукцијом или грешку \"Unable to find a default SSL provider\".
+Функције којима је потребан Conscrypt (пријављивање на налог, стримовање, BotGuard, имитација видео стримова, SponsorBlock, Return YouTube Dislike, итд.) неће радити исправно и могу изазвати проблеме при репродукцији или поруку \"Unable to find a default SSL provider\".
 
-Уместо тога инсталирајте ARMv7 или Универзални APK."</string>
+Уместо тога инсталирајте ARMv7 или Universal APK."</string>
     <string name="abi_mismatch_download_armv7">Преузмите ARMv7 APK</string>
     <string name="abi_mismatch_downloading_title">Преузимање исправне варијанте…</string>
     <!-- Toast shown after a crash log file is written -->

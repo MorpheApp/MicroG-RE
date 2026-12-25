@@ -143,7 +143,7 @@
     <string name="pref_auth_allow_find_devices_title">Разрешаване на отговор на Google Find My Device</string>
     <string name="pref_auth_allow_find_devices_summary">Когато е включено, устройството може да отговаря на известията Find My Device от Google (Изисква Cloud Messaging).</string>
     <string name="pref_auth_trust_package_override_request_title">Автоматично разрешаване на заявките за оторизация от всички приложения</string>
-    <string name="pref_auth_trust_package_override_request_summary">Когато е активирано, автоматично приема диалозите, които изискват токени за достъп до Google खाते от приложения, които не са регистрирани в MicroG.</string>
+    <string name="pref_auth_trust_package_override_request_summary">Когато е активирано, автоматично приема диалозите за достъп до токени на Google акаунт от приложения, които не са регистрирани в MicroG.</string>
     <string name="pref_checkin_enable_summary">Регистрираอุปไทย на устройството за Google услуги и создава уникален идентификатор. microG извлича идентифициращищ данни, цв различни и от имена на вашия Google акаунт, от регистрационните данни.</string>
     <string name="pref_device_registration_android_id">Android ID</string>
     <string name="checkin_not_registered">Не зареєстровано</string>
@@ -188,7 +188,7 @@
     <string name="hide_launcher_icon_dialog_message">Ако е активирано, MicroG ще бъде скрит в менюто с приложения. MicroG може да се отвори от информацията за приложението, която се намира в списъка със системни приложения на устройството.</string>
     <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
     <string name="hide_launcher_icon_switch_title">Превключване към версия без икона?</string>
-    <string name="hide_launcher_icon_switch_message">Тази версия не може да скрие иконата си. За да я скриете, MicroG ще изтегли версията без икона от GitHub и ще я инсталира върху настоящата. Вашите акаунти и настройки ще бъдат запазени.\n\nСлед това отворете MicroG от страницата с информация за приложението в настройките на вашето устройство.</string>
+    <string name="hide_launcher_icon_switch_message">Тази версия не може да скрие иконата си. За да я скриете, MicroG ще изтегли версия без икона от GitHub и ще я инсталира върху настоящата. Вашите акаунти и настройки ще бъдат запазени.\n\nСлед това отворете MicroG от страницата с информация за приложението в настройките на вашето устройство.</string>
     <string name="hide_launcher_icon_switch_action">Изтегляне и инсталиране</string>
     <string name="hide_launcher_icon_updating_title">Моля, изчакайте, докато приложението бъде актуализирано</string>
     <string name="pref_language_title">Език</string>
@@ -202,6 +202,8 @@
     <string name="prefcat_app_settings_updates">Актуализации</string>
     <string name="pref_pure_black_title">Натурално черно</string>
     <string name="pref_pure_black_summary">Използва истински черни фонове в тъмен режим</string>
+    <string name="pref_blur_effect_title">Ефект на размиване</string>
+    <string name="pref_blur_effect_summary">Размиване на съдържанието зад менютата, диалозите и плаващите бутони</string>
     <!-- Contributors and supporters sheets (opened from About), as in Morphe Manager -->
     <string name="people_all_time">За всички времена</string>
     <string name="people_6_months">6 месеца</string>
@@ -246,7 +248,7 @@
     <string name="update_notification_text">Налична е нова v%s. Докоснете, за да актуализирате</string>
     <string name="update_notification_channel">Актуализации</string>
     <string name="update_notification_permission_title">Известия</string>
-    <string name="update_notification_permission_message">За да ви уведомим, когато е налична нова актуализация, MicroG се нуждае от разрешение за изпращане на известия. Моля, разрешете известията, за да можете да получавате известия за актуализации.</string>
+    <string name="update_notification_permission_message">За да ви уведомим, когато е налична нова актуализация, MicroG се нуждае от разрешение за изпращане на известия. Моля, разрешете известията, за да получавате предупреждения за актуализации.</string>
     <string name="update_notification_permission_allow">Разреши</string>
     <string name="update_notification_permission_not_now">Не сега</string>
     <string name="update_notification_permission_open_settings">Отвори настройките</string>
@@ -514,14 +516,20 @@
     <string name="self_check_resolution_notifications">Натисніть тут, щоб відкрити налаштування повідомлень. Повідомлення використовуються для підтримки GcmService у фоновому режимі, коли активовано оптимізація батареї або в інших умовах</string>
     <string name="self_check_name_oem_restriction">Обмеження фонових процесів</string>
     <string name="self_check_resolution_oem_restriction">Вашата система може да ограничава фоновите процеси. Докоснете тук, за да отворите сайта Don\'t Kill My App! и научете как да деактивирате тези ограничения</string>
-    <string name="morphe_sign_in_with_google_microg_label">Вход с Google чрез MicroG</string>
+    <!-- Shown when MicroG 7 or older, which has another package name, is still installed. -->
+    <string name="legacy_microg_title">Старият MicroG все още е инсталиран</string>
+    <string name="legacy_microg_uninstall_message">Вашите акаунти бяха копирани от стария MicroG v%1$s и изглежда, че нито едно инсталирано приложение вече не го използва.\n\nИскате ли да деинсталирате стария MicroG?</string>
+    <string name="legacy_microg_in_use_message">Вашите акаунти бяха копирани от стария MicroG v%1$s, но тези приложения все още го използват:\n\n%2$s\n\nПатчнете ги отново с най-новите пачове, за да използвате новия MicroG. След това старият MicroG може да бъде деинсталиран.</string>
+    <string name="legacy_microg_uninstall">Деинсталиране</string>
+    <string name="legacy_microg_notification_text">Изглежда, че вече няма приложение, което го използва. Докоснете, за да го деинсталирате.</string>
+    <string name="morphe_sign_in_with_google_microg_label">Влезте с Google чрез MicroG</string>
     <string name="self_check_patched_app_installed">Работи с %1$s</string>
     <string name="self_check_action_download_morphe">Завантажити Morphe</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
     <string name="abi_mismatch_title">Инсталиран е грешен вариант на архитектурата</string>
-    <string name="abi_mismatch_message">"Тази MicroG версия съдържа само 64-битови (arm64) библиотеки, но това устройство използва 32-битово потребителско пространство.
+    <string name="abi_mismatch_message">"Тази версия на MicroG съдържа само 64-битови (arm64) библиотеки, но това устройство използва 32-битово потребителско пространство.
 
-Функциите, които изискват Conscrypt (вход в акаунт, стрийминг, BotGuard, spoof на видео стриймове, SponsorBlock, Return YouTube Dislike и др.), няма да работят правилно и могат да причинят проблеми при възпроизвеждането или съобщението \"Unable to find a default SSL provider\".
+Функциите, които изискват Conscrypt (вход в акаунт, стрийминг, BotGuard, подмяна на видео стриймове, SponsorBlock, Return YouTube Dislike и др.), няма да работят правилно и могат да причинят проблеми при възпроизвеждането или съобщение \"Unable to find a default SSL provider\".
 
 Инсталирайте вместо това ARMv7 или Universal APK."</string>
     <string name="abi_mismatch_download_armv7">Изтегли ARMv7 APK</string>

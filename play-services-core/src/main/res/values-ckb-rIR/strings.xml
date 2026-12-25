@@ -141,7 +141,7 @@
     <string name="pref_auth_allow_find_devices_title">ڕێگەبدان بە وەڵامدانەوەی Google Device Finder</string>
     <string name="pref_auth_allow_find_devices_summary">کاتێک چالاک دەکرێت، ئامێرەکە دەتوانێت وەڵامی ئاگادارکەرەوەکانی Find My Device لە گووگڵ بداتەوە (Cloud Messaging پێویستە).</string>
     <string name="pref_auth_trust_package_override_request_title">بە شێوەیەکی ئۆتۆماتیکی ڕێگە بدە بە داواکارییەکانی ڕێپێدان لە هەموو ئەپڵیکەیشنەکانەوە</string>
-    <string name="pref_auth_trust_package_override_request_summary">کاتێک چالاک دەبێت، بە شێوەیەکی ئۆتۆماتیکی ئەو دیالۆگانە قبوڵ دەکات کە داوای تۆکنی دەستگەیشتن بە هەژماری گوگڵ دەکەن لەو ئەپڵیکەیشنانەی کە لە MicroG تۆمار نەکراون.</string>
+    <string name="pref_auth_trust_package_override_request_summary">کاتێک چالاک دەکرێت، بە شێوەیەکی ئۆتۆماتیکی ئەو دیالۆگانە قبوڵ دەکات کە داوای تۆکنی دەسترسی هەژماری گوگڵ دەکەن لەو ئەپڵیکەیشنانەی کە لە MicroG تۆمار نەکراون.</string>
     <string name="pref_checkin_enable_summary">ئامێرەکەت لە خزمەتگوزارییەکانی گووگڵ تۆمار دەکات و ناسێنەرێکی ناوازەی ئامێرەکە دروست دەکات.  microG بیتەکانی ناسینەوەی جگە لە ناوی هەژماری گووگڵەکەت لە داتاکانی تۆمارکردنەوە دەسڕێتەوە.</string>
     <string name="pref_device_registration_android_id">ناسنامەی ئەندرۆید</string>
     <string name="checkin_not_registered">تۆمارنەکراوە</string>
@@ -185,7 +185,7 @@
     <string name="hide_launcher_icon_dialog_message">ئەگەر چالاک بکرێت، MicroG لە لیستەی ئەپەکانیتدا ون دەبێت. دەتوانیت MicroG لە زانیارییەکانی ئەپ لە لیستی ئەپەکانی سیستەمی ئامێرەکەتدا بکەیتەوە.</string>
     <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
     <string name="hide_launcher_icon_switch_title">گۆڕان بۆ وەشان بێ ئایکۆن؟</string>
-    <string name="hide_launcher_icon_switch_message">ئەم وەشانە ناتوانێت ئایکۆنەکەی بشارێتەوە. بۆ شاردنەوەی، MicroG وەشانە بێ ئایکۆنەکە لە GitHub دابەزێنێت و لەسەر ئەم وەشانە دایناخات. هەژمار و ڕێکخستنەکانت دەمێننەوە.\n\nدواتر، MicroG لە لاپەڕەی زانیاریی ئەپەکە لە ڕێکخستنەکانی ئامێرەکەتدا بکەرەوە.</string>
+    <string name="hide_launcher_icon_switch_message">ئەم وەشانە ناتوانێت ئایکۆنەکەی بشارێتەوە. بۆ شاردنەوەی، MicroG وەشانێکی بێ ئایکۆن لە GitHub دابەزێنێت و لەسەر ئەم وەشانە دایناخات. هەژمار و ڕێکخستنەکانت دەمێننەوە.\n\nپاشان، MicroG لە لاپەڕەی زانیاریی ئەپ لە ڕێکخستنەکانی ئامێرەکەدا بکەرەوە.</string>
     <string name="hide_launcher_icon_switch_action">دابەزاندن و دامەزراندن</string>
     <string name="hide_launcher_icon_updating_title">تکایە چاوەڕوان بە تا ئەپەکە نوێ دەکریتەوە</string>
     <string name="pref_language_title">زمان</string>
@@ -199,6 +199,8 @@
     <string name="prefcat_app_settings_updates">نوێکردنەوەکان</string>
     <string name="pref_pure_black_title">ڕەشی بێگەرد</string>
     <string name="pref_pure_black_summary">پاشخانی ڕەشی ڕاستەقینە لە شێوازی تاریکدا بەکاربێنێت</string>
+    <string name="pref_blur_effect_title">کاریگەری لێڵبوون</string>
+    <string name="pref_blur_effect_summary">لێڵکردنی ناوەڕۆکی پشت مینیوکان، دیالۆگکان و دوگمە گ up-floating-ەکان</string>
     <!-- Contributors and supporters sheets (opened from About), as in Morphe Manager -->
     <string name="people_all_time">هەموو کاتەکان</string>
     <string name="people_6_months">٦ مانگ</string>
@@ -243,7 +245,7 @@
     <string name="update_notification_text">وەشانی نوێ v%s بەردەستە، کلیک بکە بۆ نوێکردنەوە</string>
     <string name="update_notification_channel">نوێکردنەوەکان</string>
     <string name="update_notification_permission_title">ڕاگەیاندنەکان</string>
-    <string name="update_notification_permission_message">بۆ ئەوەی ئاگادارت کنیم کەی نوێکردنەوەی نوێ بەردەست دەبێت، MicroG پێویستی بە مۆڵەتە بۆ ناردنی ئاگادارکردنەوەکان. تکایە ڕێگە بە ئاگادارکردنەوەکان بدە تاوەکو ئاگادارییەکانی نوێکردنەوە بگەن پێت.</string>
+    <string name="update_notification_permission_message">بۆ ئەوەی ئاگادارت بکەینەوە کاتێک نوێکارییەکی نوێ بەردەست دەبێت، MicroG پێویستی بە مۆڵەتە بۆ ناردنی ئاگادارکردنەوەکان. تکایە ڕێگە بە ئاگادارکردنەوەکان بدە تاوەکو ئاگادارییەکانی نوێکاری بگات پێت.</string>
     <string name="update_notification_permission_allow">ڕێگەپێدان</string>
     <string name="update_notification_permission_not_now">ئێستا نا</string>
     <string name="update_notification_permission_open_settings">کردنەوەی ڕێکخستنەکان</string>
@@ -511,16 +513,22 @@
     <string name="self_check_resolution_notifications">بۆ کردنەوەی ڕێکخستنەکانی ئاگادارکردنەوە لێرە پەنجە بنێ.  ئاگادارکردنەوەکان بەکاردەهێنرێن بۆ ئەوەی GcmService لە پاشبنەمادا کاربکات کاتێک باشکردنی پاتری چالاک کراوە یان لە ژێر بارودۆخی تردا</string>
     <string name="self_check_name_oem_restriction">سنووردارکردنی پرۆسەی پاشخان</string>
     <string name="self_check_resolution_oem_restriction">لەوانەیە سیستەمەکەت پرۆسەکانی پاشخان سنووردار بکات. لێرە پەنجە بنێ بۆ کردنەوەی Don’t Kill My App! سایتەکە و فێربە چۆن ئەم سنووردارکردنانە لەکاربخەیت</string>
-    <string name="morphe_sign_in_with_google_microg_label">چوونەژوورەوە بە گووگڵ لە ڕێگەی MicroG</string>
+    <!-- Shown when MicroG 7 or older, which has another package name, is still installed. -->
+    <string name="legacy_microg_title">وەرژانی کۆنی MicroG هێشتا دامەزراندراوە</string>
+    <string name="legacy_microg_uninstall_message">ئەکاونتەکانت لە وەرژانی کۆنی MicroG v%1$s کۆپی کراوە، و وا دیارە هیچ ئەپڵیکەیشنێکی دامەزراندراو چیتر بەکارهێنەر نییە.\n\nئایا دەتەوێت MicroG کۆنەکە بسڕیتەوە؟</string>
+    <string name="legacy_microg_in_use_message">ئەکاونتەکانت لە وەرژانی کۆنی MicroG v%1$s کۆپی کراوە، بەڵام ئەم ئەپڵیکەیشنانە هێشتا بەکاری دەهێنن:\n\n%2$s\n\nدوبارە پاتچیان بکەرەوە بە نوێترین پاتچەکان بۆ ئەوەی MicroG نوێ بەکاربهێنیت. دواتر دەتوانیت MicroG کۆنەکە بسڕیتەوە.</string>
+    <string name="legacy_microg_uninstall">سڕینەوە</string>
+    <string name="legacy_microg_notification_text">وا دیارە هیچ ئەپێک ئیتر بەکاری ناهێنێت. بۆ سڕینەوە کلیکی لێ بکە.</string>
+    <string name="morphe_sign_in_with_google_microg_label">چوونەژوورەوە بە Google لە ڕێگەی MicroG</string>
     <string name="self_check_patched_app_installed">جێبەجێ بە %1$s</string>
     <string name="self_check_action_download_morphe">دابەزاندنی Morphe</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
     <string name="abi_mismatch_title">جۆری تەلارسازییەکی هەڵ دامەزراوە</string>
-    <string name="abi_mismatch_message">"ئەم buildی MicroG تەنها کتێبخانەکانی 64-bit (arm64) لەخۆ دەگرێت، بەڵام ئەم ئامێرە userspaceی 32-bit بەکاردەهێنێت.
+    <string name="abi_mismatch_message">"ئەم وەشانەی MicroG تەنها کتێبخانەکانی 64-bit (arm64)ی تێدایە، بەڵام ئەم ئامێرە بەکارهێنەرێکی 32-bit بەکاردەهێنێت.
 
-ئەو تایبەتمەندیانەی کە پێویستیان بە Conscrypt هەیە (چوونە ناو هەژمار، ستریمینگ، BotGuard، spoofکردنی ستریمەکانی ڤیدیۆ، SponsorBlock، Return YouTube Dislike و هتد) بە شێوەیەکی دروست کار ناکەن و دەبێتە هۆی کێشە لە کاتی لێدانی ڤیدیۆ یان دەرکەوتنی \"Unable to find a default SSL provider\".
+ئەو تایبەتمەندیانەی کە پێویستیان بە Conscrypt هەیە (وەک چوونەژوورەوەی هەژمار، ستریمینگ، BotGuard، ساختەکردنی ستریمەکانی ڤیدیۆ، SponsorBlock، Return YouTube Dislike و هتد) بە دروستی کار ناکەن و دەبێتە هۆی کێشە لە کاتی لایڤکردن یان پەیامی \"Unable to find a default SSL provider\".
 
-لە جیاتی ئەمە APKی ARMv7 یان Universal دابەزێنە."</string>
+لە جیاتی ئەمە، ARMv7 یان Universal APK دابەزێنە."</string>
     <string name="abi_mismatch_download_armv7">دابەزاندنی ARMv7 APK</string>
     <string name="abi_mismatch_downloading_title">دابەزاندنی وەشانە گونجاوەکە…</string>
     <!-- Toast shown after a crash log file is written -->

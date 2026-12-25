@@ -141,7 +141,7 @@ Stel asseblief 'n wagkord, PIN of patroonslot op."</string>
     <string name="pref_auth_allow_find_devices_title">Laat om te antwoord aan Google Device Finder toe</string>
     <string name="pref_auth_allow_find_devices_summary">Wanneer geaktiveer, kan die toestel reagens op Google se Find My Device-kennisgewings (Cloud Messaging nodge is).</string>
     <string name="pref_auth_trust_package_override_request_title">Gee outomaties magtigingversoeke van alle toepassings toe</string>
-    <string name="pref_auth_trust_package_override_request_summary">Wanneer dit geaktiveer is, aanvaar dit outomaties dialoë wat Google-rekening toegangstokens van toepassings versoek wat nie by MicroG geregistreer is nie.</string>
+    <string name="pref_auth_trust_package_override_request_summary">Wanneer geaktiveer, aanvaar dit outomaties dialoë wat Google-rekening toegangstokens versoek van toepassings wat nie by MicroG geregistreer is nie.</string>
     <string name="pref_checkin_enable_summary">Registreer jou toestel by Google-dienste een skep \'n unieke toestel-identif. microG verwyder \'identifier bits\' wat nie jouGoogle-rekening naam bevat nie, wat regist van data.</string>
     <string name="pref_device_registration_android_id">Android ID</string>
     <string name="checkin_not_registered">Nie geregistreer nie</string>
@@ -186,7 +186,7 @@ Stel asseblief 'n wagkord, PIN of patroonslot op."</string>
     <string name="hide_launcher_icon_dialog_message">Indien geaktiveer, sal MicroG in jou toepassingslaaier versteek word. MicroG kan geopen word vanaf die toep-inligting in jou toestel se stelseltoep-lys.</string>
     <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
     <string name="hide_launcher_icon_switch_title">Skakel oor na die bou sonder-ikoon?</string>
-    <string name="hide_launcher_icon_switch_message">Hierdie bou kan nie sy ikoon wegsteek nie. Om dit weg te steek, sal MicroG die bou sonder-ikoon vanaf GitHub aflaai en dit oor hierdie een installeer. Jou rekenings en instellings word behou.\n\nMaak daarna MicroG oop vanaf sy Toepassing-info-blad in jou toestelinstellings.</string>
+    <string name="hide_launcher_icon_switch_message">Hierdie bou kan nie sy ikoon wegsteek nie. Om dit weg te steek, sal MicroG die geen-ikoon-bou vanaf GitHub aflaai en dit bo-oor hierdie een installeer. Jou rekenings en instellings word behou.\n\nMaak daarna MicroG oop vanaf sy Toepassing-inligting-bladsy in jou toestelinstellings.</string>
     <string name="hide_launcher_icon_switch_action">Laai af en installeer</string>
     <string name="hide_launcher_icon_updating_title">Wag asseblief terwyl die toep opgedateer word.</string>
     <string name="pref_language_title">Taal</string>
@@ -200,6 +200,8 @@ Stel asseblief 'n wagkord, PIN of patroonslot op."</string>
     <string name="prefcat_app_settings_updates">Opdaterings</string>
     <string name="pref_pure_black_title">Suiwer swart</string>
     <string name="pref_pure_black_summary">Gebruik egte swart agtergronde in donker modus</string>
+    <string name="pref_blur_effect_title">Vervaag-effek</string>
+    <string name="pref_blur_effect_summary">Vervaag die inhoud agter spyskaarte, dialoë en drywende knoppies</string>
     <!-- Contributors and supporters sheets (opened from About), as in Morphe Manager -->
     <string name="people_all_time">Alle tyd</string>
     <string name="people_6_months">6 maande</string>
@@ -515,14 +517,20 @@ Sommige programme kan nie na hierdie aksie weer registreer nie. Jy moet moontlik
     <string name="self_check_resolution_notifications">Tik hier om instellings vir kennisgewings te open. Kennisgewings word gebruik om GcmService in die agtergrond te hou wanneer batteryoptimalisering geaktiveer is of onder ander toestande</string>
     <string name="self_check_name_oem_restriction">Beperkings op agtergrondproses</string>
     <string name="self_check_resolution_oem_restriction">ID: %1$s</string>
+    <!-- Shown when MicroG 7 or older, which has another package name, is still installed. -->
+    <string name="legacy_microg_title">Ou MicroG is steeds geïnstalleer</string>
+    <string name="legacy_microg_uninstall_message">Jou rekeninge is gekopieer vanaf die ou MicroG v%1$s, en geen geïnstalleerde toepassing lyk asof dit dit meer gebruik nie.\n\nWil jy die ou MicroG deïnstalleer?</string>
+    <string name="legacy_microg_in_use_message">Jou rekeninge is gekopieer vanaf die ou MicroG v%1$s, maar hierdie toepassings gebruik dit steeds:\n\n%2$s\n\nPatch hulle weer met die nieuwste patches om die nuwe MicroG te gebruik. Dan kan die ou MicroG gedeïnstalleer word.</string>
+    <string name="legacy_microg_uninstall">Deïnstalleer</string>
+    <string name="legacy_microg_notification_text">Geen toepassing blyk dit meer te gebruik nie. Tik om dit te ontinstalleer.</string>
     <string name="morphe_sign_in_with_google_microg_label">Teken in met Google via MicroG</string>
     <string name="self_check_patched_app_installed">Loop met %1$s</string>
     <string name="self_check_action_download_morphe">Laai Morphe af</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
     <string name="abi_mismatch_title">Verkeerde argitektuurvariant geïnstalleer</string>
-    <string name="abi_mismatch_message">"Hierdie MicroG-bou bevat slegs 64-bis (arm64) biblioteke, maar hierdie toestel hardloop 'n 32-bis gebruikersruimte.
+    <string name="abi_mismatch_message">"Hierdie MicroG-bou bevat slegs 64-bis (arm64)-biblioteke, maar hierdie toestel hardloop 'n 32-bis gebruikersruimte.
 
-Kenmerke wat Conscrypt benodig (rekeningintekening, streaming, BotGuard, spoof video-strome, SponsorBlock, Return YouTube Dislike, ens.) sal nie korrek werk nie en kan terugspeelprobleme of \"Unable to find a default SSL provider\" veroorsaak.
+Kenmerke wat Conscrypt benodig (rekening-intekening, streaming, BotGuard, vervals videostrome, SponsorBlock, Return YouTube Dislike, ens.) sal nie behoorlik werk nie en kan terugspeelprobleme of \"Unable to find a default SSL provider\" veroorsaak.
 
 Installeer eerder die ARMv7- of Universele APK."</string>
     <string name="abi_mismatch_download_armv7">Laai ARMv7 APK af</string>
