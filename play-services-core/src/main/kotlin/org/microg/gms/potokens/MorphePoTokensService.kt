@@ -41,12 +41,21 @@ import org.microg.gms.utils.singleInstanceOf
 private val FEATURES = arrayOf(Feature("PO_TOKENS", 1))
 
 /**
- * Only apps with this package name prefix can use these services.
+ * Only apps with this package name prefix, or with one of [ORIGINAL_PACKAGE_NAMES], can use these services.
  * The "Clone app" patch adds it to the package name of every YouTube and YouTube Music clone.
  */
 private const val MORPHE_PACKAGE_NAME_PREFIX = "app.morphe."
 
+/** The "Clone app" patch can also keep the original package name of these apps. */
+private val ORIGINAL_PACKAGE_NAMES = setOf(
+    "com.google.android.youtube",
+    "com.google.android.apps.youtube.music"
+)
+
 private const val API_STATEMENT_KEY = "app.morphe.microg.api.statement"
+
+private fun isAllowedPackageName(packageName: String) =
+    packageName.startsWith(MORPHE_PACKAGE_NAME_PREFIX) || packageName in ORIGINAL_PACKAGE_NAMES
 
 /** Makes the token of an identifier. */
 private typealias TokenSource = suspend (ByteArray) -> ByteArray
@@ -88,7 +97,7 @@ abstract class MorphePoTokensService : BaseService(TAG, GmsService.PO_TOKENS) {
 
     override fun handleServiceRequest(callback: IGmsCallbacks, request: GetServiceRequest, service: GmsService) {
         val callingPackage = PackageUtils.getAndCheckCallingPackageWithoutSpoofing(this, null)
-        if (callingPackage?.startsWith(MORPHE_PACKAGE_NAME_PREFIX) != true) {
+        if (callingPackage == null || !isAllowedPackageName(callingPackage)) {
             Log.w(TAG, "Not a Morphe app: $callingPackage")
             callback.onPostInitComplete(ConnectionResult.API_DISABLED, null, null)
             return
