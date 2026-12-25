@@ -67,6 +67,7 @@ import org.microg.gms.maps.mapbox.utils.MultiArchLoader
 import org.microg.gms.maps.mapbox.utils.toGms
 import org.microg.gms.maps.mapbox.utils.toMapbox
 import java.util.concurrent.atomic.AtomicBoolean
+import kotlin.math.roundToInt
 
 private fun <T : Any> LongSparseArray<T>.values() = (0 until size()).mapNotNull { valueAt(it) }
 
@@ -590,8 +591,12 @@ class GoogleMapImpl(context: Context, var options: GoogleMapOptions) : AbstractG
     override fun setPadding(left: Int, top: Int, right: Int, bottom: Int) = afterInitialize { map ->
         Log.d(TAG, "setPadding: $left $top $right $bottom")
         val padding = map.cameraPosition.padding
-        if (padding == null || padding[0] != left.toDouble() || padding[1] != top.toDouble() || padding[2] != right.toDouble() || padding[3] != bottom.toDouble()) {
-            // Don't send camera update if we already got these paddings
+        // MapLibre's pixel ratio conversion can leave fractional rounding errors.
+        // Reapplying the same padding resets an in-progress pan.
+        if (padding == null ||
+            padding[0].roundToInt() != left || padding[1].roundToInt() != top ||
+            padding[2].roundToInt() != right || padding[3].roundToInt() != bottom
+        ) {
             CameraUpdateFactory.paddingTo(left.toDouble(), top.toDouble(), right.toDouble(), bottom.toDouble())
                 .let { map.moveCamera(it) }
         }
