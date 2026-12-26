@@ -20,10 +20,9 @@ import static org.microg.tools.selfcheck.SelfCheckGroup.Result.Positive;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 
 public class InstalledPatcherChecks implements SelfCheckGroup {
-
-    private static final String MORPHE_PACKAGE_SUBSTRING = ".morphe.android";
 
     @Override
     public String getGroupName(Context context) {
@@ -34,6 +33,7 @@ public class InstalledPatcherChecks implements SelfCheckGroup {
     public void doChecks(Context context, ResultCollector collector) {
         PackageManager pm = context.getPackageManager();
         List<PackageInfo> installedPackages = pm.getInstalledPackages(0);
+        Set<String> morpheClients = MorpheClients.find(context, installedPackages);
 
         List<ChipInfo> morpheChips = new ArrayList<>();
         List<ChipInfo> alternativeChips = new ArrayList<>();
@@ -42,9 +42,9 @@ public class InstalledPatcherChecks implements SelfCheckGroup {
 
         for (PackageInfo pkg : installedPackages) {
             String pkgName = pkg.packageName;
-            Integer resId = AppPatcherDetector.INSTANCE.getUsingPackageName(pkgName);
+            boolean isMorphe = morpheClients.contains(pkgName);
 
-            if (resId != null && pkg.applicationInfo != null) {
+            if (pkg.applicationInfo != null && (isMorphe || AppPatcherDetector.INSTANCE.getUsingPackageName(pkgName) != null)) {
                 String label = pkg.applicationInfo.loadLabel(pm).toString();
                 Drawable icon = pkg.applicationInfo.loadIcon(pm);
                 View.OnClickListener openAppListener = v -> {
@@ -54,7 +54,7 @@ public class InstalledPatcherChecks implements SelfCheckGroup {
 
                 ChipInfo chip = new ChipInfo(label, icon, openAppListener);
 
-                if (pkgName.contains(MORPHE_PACKAGE_SUBSTRING)) {
+                if (isMorphe) {
                     if (!morpheNames.contains(label)) {
                         morpheChips.add(chip);
                         morpheNames.add(label);

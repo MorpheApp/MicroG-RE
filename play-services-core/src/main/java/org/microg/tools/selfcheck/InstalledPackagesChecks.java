@@ -49,7 +49,7 @@ public class InstalledPackagesChecks implements SelfCheckGroup {
         addPackageInstalledAndSignedResult(context, collector, context.getString(R.string.self_check_pkg_vending), Constants.VENDING_PACKAGE_NAME, Constants.GMS_PACKAGE_SIGNATURE_SHA1);
         addPackageInstalledResult(context, collector, context.getString(R.string.self_check_pkg_gsf), Constants.GSF_PACKAGE_NAME);
         // Re-signed Google app forks (Morphe MicroG parity)
-        checkInstalledPackage(context, collector, context.getString(R.string.about_morphe), ".morphe.android");
+        checkMorpheInstalled(context, collector);
         // Other patchers are informational only: whether apps for them are installed or not
         // must not affect the self-check result, which is driven by the Morphe patcher.
         checkInstalledPackageInfo(context, collector, context.getString(R.string.revanced), ".revanced.android");
@@ -58,8 +58,10 @@ public class InstalledPackagesChecks implements SelfCheckGroup {
         checkInstalledPackageInfo(context, collector, context.getString(R.string.vanced), ".vanced.android");
     }
 
-    private void checkInstalledPackage(Context context, ResultCollector collector, String nicePackageName, String packageNameSubstring) {
-        boolean packageExists = isPackageInstalled(context, packageNameSubstring);
+    private void checkMorpheInstalled(Context context, ResultCollector collector) {
+        String nicePackageName = context.getString(R.string.about_morphe);
+        List<PackageInfo> packages = context.getPackageManager().getInstalledPackages(0);
+        boolean packageExists = !MorpheClients.find(context, packages).isEmpty();
         collector.addResult(context.getString(R.string.self_check_patched_app_installed, nicePackageName),
                 packageExists ? Positive : Negative,
                 context.getString(R.string.self_check_resolution_patched_app_installed, nicePackageName));
