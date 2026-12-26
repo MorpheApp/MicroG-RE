@@ -60,6 +60,10 @@ internal object PhenotypeListeners {
                 }
             }
             // RE changes start
+            // MIUI's BroadcastQueueInjector force-stops MicroG RE when it detects bursts of
+            // phenotype update broadcasts targeted at official GMS packages (com.google.*).
+            // Skip those targets; direct flag listeners are still notified above.
+            if (application.startsWith("com.google.")) continue
             try {
                 val intent = updateIntent(context, application)
                 for (pkg in packages) {
