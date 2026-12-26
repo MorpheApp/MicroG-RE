@@ -61,7 +61,7 @@
         <activity
             android:theme="@style/Theme.Translucent"
             android:name=".ui.hybrid.HybridAuthenticateActivity"
-            android:enabled="true"
+            android:enabled="false"
             android:exported="true"
             android:process=":ui"
             android:excludeFromRecents="true"
