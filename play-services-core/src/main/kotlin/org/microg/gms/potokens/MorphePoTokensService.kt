@@ -41,7 +41,8 @@ import org.microg.gms.utils.singleInstanceOf
 private val FEATURES = arrayOf(Feature("PO_TOKENS", 1))
 
 /**
- * Only apps with this package name prefix, or with one of [ORIGINAL_PACKAGE_NAMES], can use these services.
+ * Only apps with this package name prefix, or with one of [ORIGINAL_PACKAGE_NAMES] or [ROM_PACKAGE_NAMES],
+ * can use these services.
  * The "Clone app" patch adds it to the package name of every YouTube and YouTube Music clone.
  */
 private const val MORPHE_PACKAGE_NAME_PREFIX = "app.morphe."
@@ -52,10 +53,66 @@ private val ORIGINAL_PACKAGE_NAMES = setOf(
     "com.google.android.apps.youtube.music"
 )
 
+/**
+ * Some ROMs only turn on features for the package names of certain apps, so the "Clone app" patch can also use these.
+ * Must be the same as the list of the "MicroG support" patch.
+ */
+private val ROM_PACKAGE_NAMES = setOf(
+    "app.podcast.cosmos",
+    "bubei.tingshu",
+    "cmccwm.mobilemusic",
+    "cn.kuwo.player",
+    "cn.missevan",
+    "cn.wenyu.bodian",
+    "com.amazon.avod.thirdpartyclient",
+    "com.android.bbkmusic",
+    "com.apple.android.music",
+    "com.audio.tingting",
+    "com.baidu.netdisk",
+    "com.crunchyroll.crunchyroid",
+    "com.dragon.read",
+    "com.google.android.apps.youtube.kids",
+    "com.google.android.videos",
+    "com.hiby.music",
+    "com.hulu.plus",
+    "com.imdb.mobile",
+    "com.kmxs.reader",
+    "com.kugou.android",
+    "com.kugou.android.elder",
+    "com.kugou.android.lite",
+    "com.kugou.viper",
+    "com.luna.music",
+    "com.mxtech.videoplayer.ad",
+    "com.mxtech.videoplayer.pro",
+    "com.netease.cloudmusic",
+    "com.netflix.mediaclient",
+    "com.salt.music",
+    "com.shinyv.cnr",
+    "com.shuqi.controller",
+    "com.spotify.music",
+    "com.tencent.blackkey",
+    "com.tencent.qqmusic",
+    "com.tencent.qqmusiclite",
+    "com.tencent.qqmusicpad",
+    "com.ting.mp3.android",
+    "com.vimeo.android.videoapp",
+    "com.ximalaya.ting.android",
+    "com.ximalaya.ting.lite",
+    "com.xs.fm",
+    "com.xs.fm.lite",
+    "com.yibasan.lizhifm",
+    "com.zhiliaoapp.musically",
+    "fm.qingting.qtradio",
+    "org.videolan.vlc",
+    "tv.twitch.android.app"
+)
+
 private const val API_STATEMENT_KEY = "app.morphe.microg.api.statement"
 
 private fun isAllowedPackageName(packageName: String) =
-    packageName.startsWith(MORPHE_PACKAGE_NAME_PREFIX) || packageName in ORIGINAL_PACKAGE_NAMES
+    packageName.startsWith(MORPHE_PACKAGE_NAME_PREFIX)
+            || packageName in ORIGINAL_PACKAGE_NAMES
+            || packageName in ROM_PACKAGE_NAMES
 
 /** Makes the token of an identifier. */
 private typealias TokenSource = suspend (ByteArray) -> ByteArray
