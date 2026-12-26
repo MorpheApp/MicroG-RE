@@ -60,16 +60,20 @@ internal object PhenotypeListeners {
                 }
             }
             // RE changes start
-            try {
-                val intent = updateIntent(context, application)
-                for (pkg in packages) {
-                    context.sendBroadcast(
-                        Intent(intent)
-                            .putExtra("com.google.android.gms.phenotype.PACKAGE_NAME", pkg)
-                    )
+            // MIUI's BroadcastQueueInjector force-stops MicroG RE when it sees bursts of
+            // phenotype.UPDATE broadcasts sent to official com.google.* packages.
+            if (!application.startsWith("com.google.")) {
+                try {
+                    val intent = updateIntent(context, application)
+                    for (pkg in packages) {
+                        context.sendBroadcast(
+                            Intent(intent)
+                                .putExtra("com.google.android.gms.phenotype.PACKAGE_NAME", pkg)
+                        )
+                    }
+                } catch (e: Exception) {
+                    Log.w(PHENOTYPE_LOG_TAG, "Failed to send Phenotype update broadcast to $application", e)
                 }
-            } catch (e: Exception) {
-                Log.w(PHENOTYPE_LOG_TAG, "Failed to send Phenotype update broadcast to $application", e)
             }
             // RE changes end
         }
