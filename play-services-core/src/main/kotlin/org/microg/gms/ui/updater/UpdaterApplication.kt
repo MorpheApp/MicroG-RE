@@ -18,7 +18,9 @@
 package org.microg.gms.ui.updater
 
 import android.app.Application
+import android.content.ComponentName
 import android.content.Context
+import android.content.pm.PackageManager
 import android.os.Build
 import com.google.android.material.color.DynamicColors
 import org.microg.gms.common.PackageUtils
@@ -51,6 +53,17 @@ class UpdaterApplication : Application() {
         // works if the user never opens MicroG.
         if (PackageUtils.isMainProcess(this)) {
             LegacyMicroG.migrateAccounts(this, MAX_WAIT_FOR_ACCOUNTS_AT_START_MILLISECONDS)
+        }
+        // Enable the FIDO passkey QR activity only when stock Google Play services is not
+        // installed, so MicroG RE does not compete with it for FIDO: links (issue #422).
+        try {
+            base.packageManager.getPackageInfo("com.google.android.gms", 0)
+        } catch (e: PackageManager.NameNotFoundException) {
+            base.packageManager.setComponentEnabledSetting(
+                ComponentName(base.packageName, ".ui.hybrid.HybridAuthenticateActivity"),
+                PackageManager.COMPONENT_ENABLED_STATE_ENABLED,
+                PackageManager.DONT_KILL_APP
+            )
         }
     }
 
