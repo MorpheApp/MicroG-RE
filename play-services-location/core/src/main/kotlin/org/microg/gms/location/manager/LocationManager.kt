@@ -86,7 +86,11 @@ class LocationManager(private val context: Context, override val lifecycle: Life
             // No last location available at requested granularity due to lack of permission
             null
         } else {
-            ensurePermissions()
+            // RE changes start
+            // Do not wait for the user. Clients can block their main thread until this returns, and
+            // Android may not show the permission request at all if this app is in the background.
+            lifecycleScope.launchWhenStarted { ensurePermissions() }
+            // RE changes end
             val preLocation = lastLocationCapsule.getLocation(effectiveGranularity, request.maxUpdateAgeMillis)
             val processedLocation = postProcessor.process(preLocation, effectiveGranularity, clientIdentity.isGoogle(context))
             if (!context.noteAppOpForEffectiveGranularity(clientIdentity, effectiveGranularity)) {

@@ -53,6 +53,64 @@ Package name and SHA-256 fingerprint of the signing certificate, for example for
 
 If you'd like to help translate MicroG, please use the [Morphe translation page](https://morphe.software/translate).
 
+## For patch developers
+
+Patches of any developer can use Morphe MicroG.
+Since version 8.0 the package name is `app.morphe.android.gms`. Version 7 and older used `app.revanced.android.gms`,
+so apps patched for those versions must be patched again with patches that support 8.0.
+
+### Names
+
+Replace the `com.google` prefix with `app.morphe` in the names the app uses to reach Google Play Services:
+
+| What | Name in Morphe MicroG |
+| --- | --- |
+| Package | `app.morphe.android.gms` |
+| Account type | `app.morphe` |
+| Service actions | `app.morphe.android.gms.*` |
+| Push actions | `app.morphe.android.c2dm.intent.*`, `app.morphe.iid.TOKEN_REQUEST` |
+| Permissions | `app.morphe.android.c2dm.permission.*`, `app.morphe.android.providers.gsf.permission.READ_GSERVICES` and others |
+| Content providers | `app.morphe.android.gsf.gservices`, `app.morphe.android.gms.phenotype`, `app.morphe.settings` and others |
+
+The [manifest](play-services-core/src/main/AndroidManifest.xml) has the full list, where `${basePackageName}` is `app.morphe`.
+Only replace names that are declared there with that prefix.
+
+Names are also used in code, not only in the manifest of the app. An account type that is still `app.revanced` finds no accounts.
+
+### App manifest
+
+Make MicroG visible to the app, which Android 11 and later require:
+
+```xml
+<queries>
+    <package android:name="app.morphe.android.gms" />
+</queries>
+```
+
+If the app has another package name or signature than the original, declare the original ones inside `<application>`:
+
+```xml
+<meta-data
+    android:name="app.morphe.android.gms.SPOOFED_PACKAGE_NAME"
+    android:value="com.google.android.example" />
+<meta-data
+    android:name="app.morphe.android.gms.SPOOFED_PACKAGE_SIGNATURE"
+    android:value="0123456789abcdef0123456789abcdef01234567" />
+```
+
+The signature is the SHA-1 of the original signing certificate, in lowercase hex without separators.
+
+Do not leave `app.revanced.android.*` permissions in the manifest. MicroG can take them as a sign that the app still needs the old version.
+
+### Push notifications
+
+A push token only works with the MicroG installation that issued it, but Firebase keeps using a cached token for up to 7 days
+or until the app version changes. If MicroG is replaced in the meantime, the app gets no notifications.
+MicroG cannot fix this, because only the app can request another token.
+
+To handle it in a patch, make the cached token expire when `firstInstallTime` of the MicroG package changes.
+[This change](https://github.com/MorpheApp/morphe-patches/pull/7036) in Morphe Patches is an example.
+
 ## Native binaries
 
 The `libpot.so` files in this project are Copyright 2026 Morphe, All rights reserved.
