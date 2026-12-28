@@ -510,6 +510,19 @@
             </intent-filter>
         </service>
 
+        <!-- // RE changes start -->
+        <service
+            android:name="org.microg.gms.mdisync.MdiSyncService"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.google.android.gms.mdisync.service.START" />
+                <action android:name="${basePackageName}.android.gms.mdisync.service.START" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </service>
+        <!-- // RE changes end -->
+
         <service
             android:name="org.microg.gms.people.ContactSyncService"
             android:exported="false">
