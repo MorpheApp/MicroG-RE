@@ -4,7 +4,7 @@
  * https://gitlab.e.foundation/e/os/GmsCore/-/commit/1ef309b660ed6dfd880864236207518f672c4af4
  *
  * Modified and refactored by Morphe on September 1st 2026.
- * https://github.com/MorpheApp/MicroG-RE
+ * https://github.com/MorpheApp/morphe-microg
  */
 
 /*

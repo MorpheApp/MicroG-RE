@@ -41,7 +41,7 @@ public class ForegroundServiceOemUtils {
     }
 
     public static Intent getBatteryOptimizationIntent(Context context) {
-        // Temporary fix issues: https://github.com/MorpheApp/MicroG-RE/issues/112
+        // Temporary fix issues: https://github.com/MorpheApp/morphe-microg/issues/112
         if (isXiaomi()) {
             return new Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS);
         } else {
