@@ -24,6 +24,7 @@ import static android.os.Build.VERSION.SDK_INT;
 public class ForegroundServiceContext extends ContextWrapper {
     private static final String TAG = "ForegroundService";
     public static final String EXTRA_FOREGROUND = "foreground";
+    public static final String NOTIFICATION_CHANNEL_ID = "foreground-service";
 
     public ForegroundServiceContext(Context base) {
         super(base);
@@ -94,13 +95,26 @@ public class ForegroundServiceContext extends ContextWrapper {
     }
 
     @RequiresApi(26)
-    private static Notification buildForegroundNotification(Context context, String serviceName) {
-        // Notification channel (high importance, mirrors Morphe MicroG)
+    public static NotificationChannel ensureNotificationChannel(Context context) {
         String channelName = context.getString(R.string.foreground_service_notification_title);
-        NotificationChannel channel = new NotificationChannel("foreground-service", channelName, NotificationManager.IMPORTANCE_HIGH);
+        NotificationChannel channel = new NotificationChannel(NOTIFICATION_CHANNEL_ID, channelName, NotificationManager.IMPORTANCE_LOW);
         channel.setLockscreenVisibility(Notification.VISIBILITY_SECRET);
         channel.setShowBadge(false);
         context.getSystemService(NotificationManager.class).createNotificationChannel(channel);
+        return channel;
+    }
+
+    @RequiresApi(26)
+    public static Intent getNotificationChannelIntent(Context context) {
+        ensureNotificationChannel(context);
+        return new Intent(Settings.ACTION_CHANNEL_NOTIFICATION_SETTINGS)
+                .putExtra(Settings.EXTRA_APP_PACKAGE, context.getPackageName())
+                .putExtra(Settings.EXTRA_CHANNEL_ID, NOTIFICATION_CHANNEL_ID);
+    }
+
+    @RequiresApi(26)
+    private static Notification buildForegroundNotification(Context context, String serviceName) {
+        NotificationChannel channel = ensureNotificationChannel(context);
 
         // Title and text
         String appTitle = context.getApplicationInfo().loadLabel(context.getPackageManager()).toString();
@@ -115,9 +129,7 @@ public class ForegroundServiceContext extends ContextWrapper {
         );
 
         // Open notification settings in foreground service category
-        Intent notificationCategoryIntent = new Intent(Settings.ACTION_CHANNEL_NOTIFICATION_SETTINGS)
-                .putExtra(Settings.EXTRA_APP_PACKAGE, context.getPackageName())
-                .putExtra(Settings.EXTRA_CHANNEL_ID, "foreground-service");
+        Intent notificationCategoryIntent = getNotificationChannelIntent(context);
         PendingIntent notificationCategoryPendingIntent = PendingIntent.getActivity(
                 context, 1, notificationCategoryIntent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE
         );
@@ -151,7 +163,7 @@ public class ForegroundServiceContext extends ContextWrapper {
                 .setContentTitle(notifyTitle)
                 .setContentText(firstLine)
                 .setStyle(new Notification.BigTextStyle().bigText(firstLine + "\n" + secondLine))
-                .setPriority(Notification.PRIORITY_HIGH)
+                .setPriority(Notification.PRIORITY_LOW)
                 .setShowWhen(false)
                 .setContentIntent(mainSettingsPendingIntent)
                 .addAction(batteryAction)
