@@ -10,6 +10,10 @@ package org.microg.gms.mdisync.proto;
 option java_package = "org.microg.gms.mdisync.proto";
 option java_multiple_files = true;
 
+message MdiSyncProfileInfo {
+  optional MdiSyncProfileResponse profile = 1;
+}
+
 message MdiSyncProfileResponse {
   repeated MdiSyncProfileEntry entries = 1;
 }

@@ -39,10 +39,12 @@ import org.microg.gms.mdisync.proto.MdiSyncPersonMetadata
 import org.microg.gms.mdisync.proto.MdiSyncPersonName
 import org.microg.gms.mdisync.proto.MdiSyncPersonPhoto
 import org.microg.gms.mdisync.proto.MdiSyncProfileEntry
+import org.microg.gms.mdisync.proto.MdiSyncProfileInfo
 import org.microg.gms.mdisync.proto.MdiSyncProfileResponse
 import org.microg.gms.people.OwnerProfileHelper
 import org.microg.gms.people.OwnerProfileSnapshot
 import org.microg.gms.utils.warnOnTransactionIssues
+import java.io.File
 
 private const val TAG = "MdiSyncService"
 
@@ -69,7 +71,7 @@ class MdiSyncService : BaseService(TAG, GmsService.MDI_SYNC) {
         }
         val account = request.account
         Log.d(TAG, "handleServiceRequest: caller=$callingPackage, account=${account?.name}")
-        val binder = MdiSyncServiceImpl(this, account, lifecycle).asBinder()
+        val binder = MdiSyncServiceImpl(this, callingPackage, account, lifecycle).asBinder()
         callback.onPostInitCompleteWithConnectionInfo(
             CommonStatusCodes.SUCCESS,
             binder,
@@ -80,6 +82,7 @@ class MdiSyncService : BaseService(TAG, GmsService.MDI_SYNC) {
 
 internal class MdiSyncServiceImpl(
     private val context: Context,
+    private val callingPackage: String?,
     private val requestedAccount: Account?,
     override val lifecycle: Lifecycle
 ) : IMdiSyncService.Stub(), LifecycleOwner {
@@ -109,7 +112,9 @@ internal class MdiSyncServiceImpl(
                 }
                 val gaiaId = snapshot.gaiaId
                     ?: AccountManager.get(context).getUserData(account, "GoogleUserId")?.takeIf { it.isNotEmpty() }
-                val bytes = buildProfileResponseBytes(snapshot, gaiaId)
+                val response = buildProfileResponse(snapshot, gaiaId)
+                val bytes = response.encode()
+                writeProfileInfoToMobStore(account, response)
                 Log.d(TAG, "sync: delivering ${bytes.size} bytes for ${account.name} (avatar=${snapshot.avatarUrl != null})")
                 callbacks.complete(Status.SUCCESS, SyncResult(bytes))
             } catch (e: Exception) {
@@ -134,7 +139,7 @@ internal class MdiSyncServiceImpl(
         return accounts.firstOrNull { it.name.equals(target.name, ignoreCase = true) }
     }
 
-    private fun buildProfileResponseBytes(snapshot: OwnerProfileSnapshot, gaiaId: String?): ByteArray {
+    private fun buildProfileResponse(snapshot: OwnerProfileSnapshot, gaiaId: String?): MdiSyncProfileResponse {
         val meta = MdiSyncFieldMetadata(primary = true)
 
         val names = snapshot.displayName?.let { displayName ->
@@ -167,7 +172,26 @@ internal class MdiSyncServiceImpl(
 
         return MdiSyncProfileResponse(
             entries = listOf(MdiSyncProfileEntry(person = person))
-        ).encode()
+        )
+    }
+
+    private fun writeProfileInfoToMobStore(account: Account, response: MdiSyncProfileResponse) {
+        val pkg = callingPackage ?: return
+        runCatching {
+            val target = File(
+                context.filesDir,
+                "mobstore/$pkg/managed/mdisync/${account.type}:${account.name}/profilesync/public/profile_info.pb"
+            )
+            target.parentFile?.mkdirs()
+            val temp = File(target.parentFile, "${target.name}.tmp")
+            temp.writeBytes(MdiSyncProfileInfo(profile = response).encode())
+            if (!temp.renameTo(target)) {
+                target.writeBytes(temp.readBytes())
+                temp.delete()
+            }
+        }.onFailure {
+            Log.w(TAG, "Failed writing MobStore profile_info.pb for ${account.name}", it)
+        }
     }
 
     override fun onTransact(code: Int, data: Parcel, reply: Parcel?, flags: Int): Boolean =
