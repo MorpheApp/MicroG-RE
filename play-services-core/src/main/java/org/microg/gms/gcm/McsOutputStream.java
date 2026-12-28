@@ -26,6 +26,9 @@ import java.io.Closeable;
 import java.io.IOException;
 import java.io.OutputStream;
 
+// RE changes start
+import static org.microg.gms.gcm.McsConstants.MCS_LOGIN_REQUEST_TAG;
+// RE changes end
 import static org.microg.gms.gcm.McsConstants.MCS_VERSION_CODE;
 import static org.microg.gms.gcm.McsConstants.MSG_OUTPUT;
 import static org.microg.gms.gcm.McsConstants.MSG_OUTPUT_DONE;
@@ -74,7 +77,10 @@ public class McsOutputStream extends Thread implements Handler.Callback, Closeab
         switch (msg.what) {
             case MSG_OUTPUT:
                 try {
-                    Log.d(TAG, "Outgoing message: " + msg.obj);
+                    // RE changes start
+                    // LoginRequest contains the device security token (auth_token)
+                    Log.d(TAG, "Outgoing message: " + (msg.arg1 == MCS_LOGIN_REQUEST_TAG ? "LoginRequest (redacted)" : msg.obj));
+                    // RE changes end
                     writeInternal((Message) msg.obj, msg.arg1);
                     mainHandler.dispatchMessage(mainHandler.obtainMessage(MSG_OUTPUT_DONE, msg.arg1, msg.arg2, msg.obj));
                 } catch (IOException e) {
