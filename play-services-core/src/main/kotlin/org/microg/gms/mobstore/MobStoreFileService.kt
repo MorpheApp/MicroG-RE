@@ -8,6 +8,7 @@ package org.microg.gms.mobstore
 import android.net.Uri
 import android.os.Parcel
 import android.os.ParcelFileDescriptor
+import android.os.RemoteException
 import android.util.Log
 import com.google.android.gms.common.Feature
 import com.google.android.gms.common.api.CommonStatusCodes
@@ -15,18 +16,24 @@ import com.google.android.gms.common.api.Status
 import com.google.android.gms.common.internal.ConnectionInfo
 import com.google.android.gms.common.internal.GetServiceRequest
 import com.google.android.gms.common.internal.IGmsCallbacks
+import com.google.android.gms.mobstore.DeleteFileRequest
+import com.google.android.gms.mobstore.IMobStoreFileCallbacks
+import com.google.android.gms.mobstore.IMobStoreFileService
+import com.google.android.gms.mobstore.OpenFileDescriptorRequest
 import com.google.android.gms.mobstore.OpenFileDescriptorResponse
-import com.google.android.gms.mobstore.internal.IMobStoreFileCallbacks
-import com.google.android.gms.mobstore.internal.IMobStoreFileService
+import com.google.android.gms.mobstore.RenameRequest
 import org.microg.gms.BaseService
+import org.microg.gms.common.Constants
 import org.microg.gms.common.GmsService
 import org.microg.gms.common.PackageUtils
 import org.microg.gms.utils.warnOnTransactionIssues
 import java.io.File
-import java.io.FileNotFoundException
 import java.io.IOException
 
 private const val TAG = "MobStoreFileService"
+
+/** Clients turn this status code into a FileNotFoundException. */
+private const val STATUS_FILE_NOT_FOUND = 33500
 
 private val MOBSTORE_FEATURES = arrayOf(
     Feature("mdd_download_right_now", 1L),
@@ -53,101 +60,114 @@ class MobStoreFileService : BaseService(TAG, GmsService.MOBSTORE_FILE) {
     }
 }
 
+/**
+ * Every calling package gets its own directory below [rootDir], so apps can not reach the files of each other.
+ */
 private class MobStoreFileServiceImpl(
     private val rootDir: File,
     private val callingPackage: String
 ) : IMobStoreFileService.Stub() {
 
-    private fun invalidArgStatus(message: String): Status =
-        Status(CommonStatusCodes.DEVELOPER_ERROR, message)
-
-    override fun openFileDescriptor(callbacks: IMobStoreFileCallbacks?, uri: Uri?, mode: Int) {
+    override fun openFileDescriptor(callbacks: IMobStoreFileCallbacks?, request: OpenFileDescriptorRequest?) {
         if (callbacks == null) return
-        val target = resolveTarget(uri)
-        if (target == null) {
-            Log.w(TAG, "openFileDescriptor: invalid uri=$uri for $callingPackage")
-            runCatching { callbacks.onFileDescriptorOpened(invalidArgStatus("Invalid MobStore URI"), null) }
-            return
+        var opened: ParcelFileDescriptor? = null
+        val status = runOperation("openFileDescriptor", request) {
+            opened = open(resolve(request?.uri), request?.mode)
+        }
+        // Sending duplicates the descriptor, so the copy owned by this process must be closed afterwards.
+        opened.use { descriptor ->
+            respond { callbacks.onFileDescriptorOpened(status, descriptor?.let { OpenFileDescriptorResponse(it) }) }
+        }
+    }
+
+    override fun deleteFile(callbacks: IMobStoreFileCallbacks?, request: DeleteFileRequest?) {
+        if (callbacks == null) return
+        val status = runOperation("deleteFile", request) {
+            val target = resolve(request?.uri)
+            if (!target.exists()) throw NoSuchFileException(target)
+            require(!target.isDirectory) { "Uri is not a file: ${request?.uri}" }
+            if (!target.delete()) throw IOException("Unable to delete $target")
+        }
+        respond { callbacks.onDeleted(status) }
+    }
+
+    override fun rename(callbacks: IMobStoreFileCallbacks?, request: RenameRequest?) {
+        if (callbacks == null) return
+        val status = runOperation("rename", request) {
+            val from = resolve(request?.from)
+            val to = resolve(request?.to)
+            if (!from.exists()) throw NoSuchFileException(from)
+            createParentDirectory(to)
+            // Atomically replaces an existing target, which is left untouched if the rename fails.
+            if (!from.renameTo(to)) throw IOException("Unable to rename $from to $to")
+        }
+        respond { callbacks.onRenamed(status) }
+    }
+
+    private fun open(target: File, mode: Int?): ParcelFileDescriptor = when (mode) {
+        OpenFileDescriptorRequest.MODE_READ -> {
+            if (!target.exists()) throw NoSuchFileException(target)
+            ParcelFileDescriptor.open(target, ParcelFileDescriptor.MODE_READ_ONLY)
         }
 
+        OpenFileDescriptorRequest.MODE_WRITE -> {
+            createParentDirectory(target)
+            // Writing replaces the previous content.
+            ParcelFileDescriptor.open(
+                target,
+                ParcelFileDescriptor.MODE_WRITE_ONLY or ParcelFileDescriptor.MODE_CREATE or ParcelFileDescriptor.MODE_TRUNCATE
+            )
+        }
+
+        else -> throw IllegalArgumentException("Open mode not supported: $mode")
+    }
+
+    private fun createParentDirectory(target: File) {
+        val parent = target.parentFile ?: return
+        if (!parent.mkdirs() && !parent.isDirectory) throw IOException("Unable to create directory $parent")
+    }
+
+    /**
+     * Maps a MobStore uri (android://package/location/module/account/path) to a file of the calling package.
+     */
+    private fun resolve(uri: Uri?): File {
+        require(uri != null && uri.scheme == "android") { "Expected an android uri: $uri" }
+        // Patched apps use the renamed package. Files of other packages are not served by this service.
+        require(uri.authority == Constants.GMS_PACKAGE_NAME || uri.authority == Constants.GOOGLE_GMS_PACKAGE_NAME) {
+            "Unexpected uri package: $uri"
+        }
+        val segments = uri.pathSegments
+        // Segments are already decoded here, so an encoded separator shows up as a slash.
+        require(segments.isNotEmpty() && segments.none { it == "." || it == ".." || '/' in it }) { "Invalid uri path: $uri" }
+        val callerRoot = File(rootDir, callingPackage).canonicalFile
+        val target = segments.fold(callerRoot) { parent, segment -> File(parent, segment) }.canonicalFile
+        require(target.path.startsWith(callerRoot.path + File.separator)) { "Invalid uri path: $uri" }
+        return target
+    }
+
+    private inline fun runOperation(name: String, request: Any?, operation: () -> Unit): Status = try {
+        operation()
+        Log.d(TAG, "$name: $request for $callingPackage")
+        Status.SUCCESS
+    } catch (e: NoSuchFileException) {
+        // Clients open files to check whether they exist, so this is expected.
+        Log.d(TAG, "$name: file not found, $request for $callingPackage")
+        Status(STATUS_FILE_NOT_FOUND, "File not found: $request")
+    } catch (e: IllegalArgumentException) {
+        Log.w(TAG, "$name: rejected $request for $callingPackage", e)
+        Status(CommonStatusCodes.DEVELOPER_ERROR, e.message)
+    } catch (e: IOException) {
+        Log.w(TAG, "$name failed: $request for $callingPackage", e)
+        Status.INTERNAL_ERROR
+    }
+
+    private inline fun respond(callback: () -> Unit) {
         try {
-            val isWrite = mode != 0
-            val pfdMode = if (isWrite) {
-                target.parentFile?.mkdirs()
-                ParcelFileDescriptor.MODE_CREATE or ParcelFileDescriptor.MODE_READ_WRITE
-            } else {
-                if (!target.exists()) {
-                    Log.d(TAG, "openFileDescriptor(READ): missing $uri for $callingPackage")
-                    callbacks.onFileDescriptorOpened(Status(33500, "File not found"), null)
-                    return
-                }
-                ParcelFileDescriptor.MODE_READ_ONLY
-            }
-
-            val pfd = ParcelFileDescriptor.open(target, pfdMode)
-            Log.d(TAG, "openFileDescriptor(${if (isWrite) "WRITE" else "READ"}): $uri -> ${target.name} for $callingPackage")
-            callbacks.onFileDescriptorOpened(Status.SUCCESS, OpenFileDescriptorResponse(pfd))
-        } catch (e: FileNotFoundException) {
-            Log.d(TAG, "openFileDescriptor: not found $uri for $callingPackage")
-            runCatching { callbacks.onFileDescriptorOpened(Status(33500, e.message ?: "File not found"), null) }
-        } catch (e: IOException) {
-            Log.w(TAG, "openFileDescriptor failed for $uri ($callingPackage)", e)
-            runCatching { callbacks.onFileDescriptorOpened(Status.INTERNAL_ERROR, null) }
+            callback()
+        } catch (e: RemoteException) {
+            Log.w(TAG, "Unable to send result to $callingPackage", e)
         }
     }
-
-    override fun deleteFile(callbacks: IMobStoreFileCallbacks?, uri: Uri?) {
-        if (callbacks == null) return
-        val target = resolveTarget(uri)
-        if (target == null) {
-            runCatching { callbacks.onDeleted(invalidArgStatus("Invalid MobStore URI")) }
-            return
-        }
-        val deleted = !target.exists() || target.delete()
-        Log.d(TAG, "deleteFile: $uri deleted=$deleted for $callingPackage")
-        runCatching {
-            callbacks.onDeleted(if (deleted) Status.SUCCESS else Status.INTERNAL_ERROR)
-        }
-    }
-
-    override fun rename(callbacks: IMobStoreFileCallbacks?, fromUri: Uri?, toUri: Uri?) {
-        if (callbacks == null) return
-        val from = resolveTarget(fromUri)
-        val to = resolveTarget(toUri)
-        if (from == null || to == null) {
-            runCatching { callbacks.onRenamed(invalidArgStatus("Invalid MobStore URI")) }
-            return
-        }
-        if (!from.exists()) {
-            runCatching { callbacks.onRenamed(Status(33500, "Source file not found")) }
-            return
-        }
-        to.parentFile?.mkdirs()
-        if (to.exists()) to.delete()
-        val ok = from.renameTo(to)
-        Log.d(TAG, "rename: $fromUri -> $toUri ok=$ok for $callingPackage")
-        runCatching {
-            callbacks.onRenamed(if (ok) Status.SUCCESS else Status.INTERNAL_ERROR)
-        }
-    }
-
-    private fun resolveTarget(uri: Uri?): File? {
-        if (uri == null || uri.scheme != "android") return null
-        val segments = uri.pathSegments ?: return null
-        if (segments.isEmpty()) return null
-        val callerRoot = File(rootDir, sanitizeSegment(callingPackage)).canonicalFile
-        var current = callerRoot
-        for (segment in segments) {
-            if (segment.isEmpty() || segment == "." || segment == "..") return null
-            current = File(current, sanitizeSegment(segment))
-        }
-        val canonical = current.canonicalFile
-        if (!canonical.path.startsWith(callerRoot.path + File.separator)) return null
-        return canonical
-    }
-
-    private fun sanitizeSegment(segment: String): String =
-        segment.replace('/', '_').replace('\\', '_').replace('\u0000', '_')
 
     override fun onTransact(code: Int, data: Parcel, reply: Parcel?, flags: Int): Boolean =
         warnOnTransactionIssues(code, reply, flags, TAG) { super.onTransact(code, data, reply, flags) }

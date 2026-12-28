@@ -1,4 +1,4 @@
-package com.google.android.gms.mobstore.internal;
+package com.google.android.gms.mobstore;
 
 import com.google.android.gms.common.api.Status;
 import com.google.android.gms.mobstore.OpenFileDescriptorResponse;
