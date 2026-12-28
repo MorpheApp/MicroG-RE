@@ -404,16 +404,17 @@ public class AuthManager {
             request.app(Constants.GOOGLE_GMS_PACKAGE_NAME, Constants.GMS_PACKAGE_SIGNATURE_SHA1);
         }
         AuthResponse response;
+        boolean supervised = false;
         try {
             response = request.getResponse();
         } catch (NotOkayException e) {
             if (ignoreStoredPermission || !canUseToken()) throw e;
-            FamilyLink.requestConfirmation(context, getAccount(), request, e);
-            throw e;
+            response = FamilyLink.retry(context, getAccount(), request, e);
+            supervised = true;
         }
         if (!canUseToken()) {
             response.auth = null;
-        } else {
+        } else if (!supervised) {
             storeResponse(response);
         }
         return response;

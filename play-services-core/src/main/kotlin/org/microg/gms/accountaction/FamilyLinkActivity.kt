@@ -30,6 +30,7 @@ import org.microg.gms.common.Constants
 import org.microg.gms.common.NotOkayException
 import org.microg.gms.people.PeopleManager
 import org.microg.gms.ui.buildAlertDialog
+import java.io.IOException
 import java.util.concurrent.TimeUnit
 
 private const val GOOGLE_ACCOUNT_TYPE = "com.google"
@@ -152,6 +153,10 @@ internal object FamilyLink {
     }
 
     @JvmStatic
+    fun isConfirmed(context: Context, account: Account): Boolean =
+        AccountManager.get(context).getUserData(account, KEY_FAMILY_LINK) == CONFIRMED && isSupervised(context, account) == true
+
+    @JvmStatic
     fun supports(account: Account, request: AuthRequest): Boolean =
         SDK_INT >= 28 && account.type == AuthConstants.DEFAULT_ACCOUNT_TYPE && request.isSupported()
 
@@ -177,18 +182,26 @@ internal object FamilyLink {
     private fun String.field(key: String) = lineSequence().singleOrNull { it.startsWith("$key=") }?.substringAfter('=')
 
     @JvmStatic
-    fun requestConfirmation(context: Context, account: Account, request: AuthRequest, error: NotOkayException) {
-        val message = error.message ?: return
+    @Throws(IOException::class)
+    fun retry(context: Context, account: Account, request: AuthRequest, error: NotOkayException): AuthResponse {
+        val message = error.message ?: throw error
         if (!supports(account, request) || message.field("Error") != MANAGEMENT_REQUIRED ||
-            message.field("ErrorCode") != SUPERVISION || !hasFamilyLink(context)) return
+            message.field("ErrorCode") != SUPERVISION || !hasFamilyLink(context)) throw error
 
         val manager = AccountManager.get(context)
         val state = manager.getUserData(account, KEY_FAMILY_LINK)
-        if (state == PENDING) return
+        if (state == PENDING) throw error
         // A temporary lookup failure should not erase the user's confirmation.
-        if (state != CONFIRMED || !(isSupervised(context, account) ?: return)) {
+        if (state != CONFIRMED || !(isSupervised(context, account) ?: throw error)) {
             manager.setUserData(account, KEY_FAMILY_LINK, PENDING)
             context.sendAccountActionNotification(account, FamilyLinkActivity.createIntent(context, account))
+            throw error
         }
+
+        // Play services owns the supervised registration. microG's separate check-in is not enrolled.
+        request.androidIdHex = null
+        val response = request.response
+        if (!isConfirmed(context, account)) throw error
+        return response
     }
 }
