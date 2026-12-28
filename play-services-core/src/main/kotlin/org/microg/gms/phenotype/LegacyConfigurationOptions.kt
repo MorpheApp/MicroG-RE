@@ -181,6 +181,9 @@ internal object LegacyConfigurationOptions {
     }
 
     fun apply(packageName: String, configurations: Configurations): Configurations {
+        // RE changes start
+        if (configurations.field5) return configurations
+        // RE changes end
         val legacyNames = namesByPackage[packageName] ?: return configurations
         val values = configurations.field4.orEmpty().toMutableList()
         val index = values.indexOfFirst { it.id == 0 }

@@ -217,27 +217,27 @@ message SyncInfo {
     optional int64 timestamp = 12;
 }
 
+// RE changes start
 message PhenotypeDeviceConfig {
-    optional int64 sdkVersion = 1;
-    optional int32 buildType = 3;
-    optional string manufacturer = 4;
-    optional string model = 5;
-    optional string product = 6;
-    optional string brand = 7;
-    optional string device = 8;
-    optional string hardware = 9;
-    optional string board = 10;
-    optional string radio = 11;
-    optional string bootloader = 12;
-    optional string fingerprint = 13;
-    optional string buildId = 14;
-    optional string buildDisplay = 15;
-    optional string sdkVersionStr = 16;
-    optional string abiList = 17;
+    optional int64 androidId = 1;
+    optional int32 sdkVersion = 3;
+    optional string model = 4;
+    optional string product = 5;
+    optional string buildId = 6;
+    optional string applicationBuild = 7;
+    optional string hardware = 8;
+    optional string device = 9;
+    optional string localeLanguage = 11;
+    optional string localeCountry = 12;
+    optional string manufacturer = 13;
+    optional string brand = 14;
+    optional string board = 15;
+    optional string radio = 16;
+    optional string fingerprint = 17;
     optional int32 gmsVersionCode = 19;
-    optional bool playEnabled = 20;
-    optional int32 densityDpi = 23;
+    optional string buildType = 26;
 }
+// RE changes end
 
 message PackageRequest {
     optional PackageVersion version = 1;
