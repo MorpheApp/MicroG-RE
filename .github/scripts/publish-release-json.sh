@@ -14,7 +14,7 @@ shift 2
 # must not be offered MicroG 8.0 or later: it has a different package name, so it cannot update them.
 RELEASE_JSON="microg-release.json"
 BRANCH="${GITHUB_REF_NAME:-$(git rev-parse --abbrev-ref HEAD)}"
-REPOSITORY="${GITHUB_REPOSITORY:-MorpheApp/MicroG-RE}"
+REPOSITORY="${GITHUB_REPOSITORY:-MorpheApp/morphe-microg}"
 DOWNLOAD_BASE="https://github.com/${REPOSITORY}/releases/download/${VERSION}"
 
 ASSETS="[]"

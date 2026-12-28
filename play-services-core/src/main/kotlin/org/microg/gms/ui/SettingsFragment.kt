@@ -247,7 +247,7 @@ class SettingsFragment : ResourceSettingsFragment() {
         const val PREF_PRIVACY = "pref_privacy"
         const val PREF_IGNORE_BATTERY_OPTIMIZATION = "pref_ignore_battery_optimization"
 
-        private const val PREF_GITHUB_URL = "https://github.com/MorpheApp/MicroG-RE"
+        private const val PREF_GITHUB_URL = "https://github.com/MorpheApp/morphe-microg"
     }
 
     init {

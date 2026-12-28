@@ -123,7 +123,7 @@ object PeopleSheet {
     /** A project credited by a link to the people who wrote it, going by its initial. */
     private class Project(val name: String, val organization: String, val url: String)
 
-    private val currentProject = Project("Morphe MicroG", "MorpheApp", "https://github.com/MorpheApp/MicroG-RE/graphs/contributors")
+    private val currentProject = Project("Morphe MicroG", "MorpheApp", "https://github.com/MorpheApp/morphe-microg/graphs/contributors")
     private val priorProjects = listOf(
         Project("microG", "microg", "https://github.com/microg/GmsCore/graphs/contributors"),
         Project("ReVanced", "ReVanced", "https://github.com/ReVanced/GmsCore/graphs/contributors"),

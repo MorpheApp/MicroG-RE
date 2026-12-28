@@ -87,7 +87,7 @@ object AppUpdater {
      * pre-releases on dev. A raw file is used instead of the GitHub API, which has a low rate
      * limit for requests without a login.
      */
-    private const val RELEASE_JSON_URL = "https://raw.githubusercontent.com/MorpheApp/MicroG-RE/%s/microg-release.json"
+    private const val RELEASE_JSON_URL = "https://raw.githubusercontent.com/MorpheApp/morphe-microg/%s/microg-release.json"
     private const val STABLE_BRANCH = "main"
     private const val PRERELEASE_BRANCH = "dev"
 
@@ -1175,7 +1175,7 @@ object AppUpdater {
             noiconVariant -> "-noicon"
             else -> ""
         }
-        return "https://github.com/MorpheApp/MicroG-RE/releases/download/$version/microg-$version$variant.apk"
+        return "https://github.com/MorpheApp/morphe-microg/releases/download/$version/microg-$version$variant.apk"
     }
 
     /**
