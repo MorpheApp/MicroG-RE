@@ -1,37 +1,37 @@
 {
-  "created_at": "2026-12-28T12:04:42",
-  "description": "## What's Changed\n* fix(gcm): Keep McsService in foreground on Xiaomi devices by @anuraggr in https://github.com/MorpheApp/morphe-microg/pull/500\n\n\n**Full Changelog**: https://github.com/MorpheApp/morphe-microg/compare/8.0.1...8.0.2-dev.1\n",
-  "download_url": "https://github.com/MorpheApp/morphe-microg/releases/download/8.0.2-dev.1/microg-8.0.2-dev.1.apk",
-  "version": "8.0.2-dev.1",
+  "created_at": "2026-12-28T17:44:43",
+  "description": "## What's Changed\n* fix(phenotype): Align PhenotypeDeviceConfig proto tags and delta check by @Akash-Sriram in https://github.com/MorpheApp/morphe-microg/pull/492\n\n\n**Full Changelog**: https://github.com/MorpheApp/morphe-microg/compare/8.0.2-dev.1...8.0.2-dev.2\n",
+  "download_url": "https://github.com/MorpheApp/morphe-microg/releases/download/8.0.2-dev.2/microg-8.0.2-dev.2.apk",
+  "version": "8.0.2-dev.2",
   "assets": [
     {
-      "name": "microg-8.0.2-dev.1-icon-arm64-v8a.apk",
-      "download_url": "https://github.com/MorpheApp/morphe-microg/releases/download/8.0.2-dev.1/microg-8.0.2-dev.1-icon-arm64-v8a.apk",
+      "name": "microg-8.0.2-dev.2-icon-arm64-v8a.apk",
+      "download_url": "https://github.com/MorpheApp/morphe-microg/releases/download/8.0.2-dev.2/microg-8.0.2-dev.2-icon-arm64-v8a.apk",
       "size": 47362801
     },
     {
-      "name": "microg-8.0.2-dev.1-icon-armeabi-v7a.apk",
-      "download_url": "https://github.com/MorpheApp/morphe-microg/releases/download/8.0.2-dev.1/microg-8.0.2-dev.1-icon-armeabi-v7a.apk",
+      "name": "microg-8.0.2-dev.2-icon-armeabi-v7a.apk",
+      "download_url": "https://github.com/MorpheApp/morphe-microg/releases/download/8.0.2-dev.2/microg-8.0.2-dev.2-icon-armeabi-v7a.apk",
       "size": 45130497
     },
     {
-      "name": "microg-8.0.2-dev.1-noicon-arm64-v8a.apk",
-      "download_url": "https://github.com/MorpheApp/morphe-microg/releases/download/8.0.2-dev.1/microg-8.0.2-dev.1-noicon-arm64-v8a.apk",
+      "name": "microg-8.0.2-dev.2-noicon-arm64-v8a.apk",
+      "download_url": "https://github.com/MorpheApp/morphe-microg/releases/download/8.0.2-dev.2/microg-8.0.2-dev.2-noicon-arm64-v8a.apk",
       "size": 47362801
     },
     {
-      "name": "microg-8.0.2-dev.1-noicon-armeabi-v7a.apk",
-      "download_url": "https://github.com/MorpheApp/morphe-microg/releases/download/8.0.2-dev.1/microg-8.0.2-dev.1-noicon-armeabi-v7a.apk",
+      "name": "microg-8.0.2-dev.2-noicon-armeabi-v7a.apk",
+      "download_url": "https://github.com/MorpheApp/morphe-microg/releases/download/8.0.2-dev.2/microg-8.0.2-dev.2-noicon-armeabi-v7a.apk",
       "size": 45130497
     },
     {
-      "name": "microg-8.0.2-dev.1-noicon.apk",
-      "download_url": "https://github.com/MorpheApp/morphe-microg/releases/download/8.0.2-dev.1/microg-8.0.2-dev.1-noicon.apk",
+      "name": "microg-8.0.2-dev.2-noicon.apk",
+      "download_url": "https://github.com/MorpheApp/morphe-microg/releases/download/8.0.2-dev.2/microg-8.0.2-dev.2-noicon.apk",
       "size": 117885485
     },
     {
-      "name": "microg-8.0.2-dev.1.apk",
-      "download_url": "https://github.com/MorpheApp/morphe-microg/releases/download/8.0.2-dev.1/microg-8.0.2-dev.1.apk",
+      "name": "microg-8.0.2-dev.2.apk",
+      "download_url": "https://github.com/MorpheApp/morphe-microg/releases/download/8.0.2-dev.2/microg-8.0.2-dev.2.apk",
       "size": 117885485
     }
   ]
