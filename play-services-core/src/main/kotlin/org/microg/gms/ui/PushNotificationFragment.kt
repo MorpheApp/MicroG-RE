@@ -6,12 +6,16 @@
 package org.microg.gms.ui
 
 import android.annotation.SuppressLint
+import android.content.ActivityNotFoundException
 import android.content.Context
+import android.content.Intent
 import android.content.pm.ApplicationInfo
+import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.text.format.DateUtils
+import android.util.Log
 import android.view.Menu
 import android.view.MenuInflater
 import android.view.MenuItem
@@ -30,8 +34,12 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.microg.gms.checkin.CheckinPreferences
+import org.microg.gms.common.ForegroundServiceContext
+import org.microg.gms.common.ForegroundServiceOemUtils
 import org.microg.gms.gcm.GcmDatabase
 import org.microg.gms.gcm.GcmPrefs
+import org.microg.gms.gcm.McsConstants
+import org.microg.gms.gcm.TriggerReceiver
 import org.microg.gms.gcm.getGcmServiceInfo
 
 class PushNotificationFragment : PreferenceFragmentCompat() {
@@ -44,6 +52,7 @@ class PushNotificationFragment : PreferenceFragmentCompat() {
     private lateinit var database: GcmDatabase
     private val handler = Handler(Looper.getMainLooper())
     private var shownPushApps: Pair<List<String>, Boolean>? = null
+    private var reconnectChecked = false
     private val updateRunnable = Runnable { updateStatus() }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -70,6 +79,7 @@ class PushNotificationFragment : PreferenceFragmentCompat() {
             isChecked = enabled
         }
         findPreference<Preference>("prefcat_push_status")?.isVisible = enabled
+        updateBackgroundNotificationPreference()
         // The apps as well. Loaded once the page was drawn, they replaced "None" while the list
         // played the change, sliding everything below them up and back down.
         pushApps = findPreference("prefcat_push_apps")!!
@@ -97,6 +107,16 @@ class PushNotificationFragment : PreferenceFragmentCompat() {
             pushStatusCategory.isVisible = newStatus
             true
         }
+        findPreference<Preference>(PREF_BACKGROUND_NOTIFICATION)?.setOnPreferenceClickListener {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                try {
+                    startActivity(ForegroundServiceContext.getNotificationChannelIntent(requireContext()))
+                } catch (e: ActivityNotFoundException) {
+                    Log.w(TAG, "Failed to open foreground notification channel settings", e)
+                }
+            }
+            true
+        }
     }
 
     override fun onResume() {
@@ -105,8 +125,19 @@ class PushNotificationFragment : PreferenceFragmentCompat() {
         switchBarPreference.isEnabled = CheckinPreferences.isEnabled(requireContext())
         switchBarPreference.isChecked = GcmPrefs.get(requireContext()).isEnabled
 
+        reconnectChecked = false
+        updateBackgroundNotificationPreference()
         updateStatus()
         updateContent()
+    }
+
+    private fun updateBackgroundNotificationPreference() {
+        val ctx = context ?: return
+        val show = Build.VERSION.SDK_INT >= Build.VERSION_CODES.O &&
+                (ForegroundServiceOemUtils.isXiaomi() || !ForegroundServiceContext.isIgnoringBatteryOptimizations(ctx))
+        findPreference<Preference>(PREF_BACKGROUND_NOTIFICATION)?.isVisible = show
+        findPreference<Preference>("pref_push_status")?.layoutResource =
+            if (show) R.layout.preference_material_top else R.layout.preference_material_single
     }
 
     override fun onPause() {
@@ -120,6 +151,12 @@ class PushNotificationFragment : PreferenceFragmentCompat() {
         val appContext = requireContext().applicationContext
         lifecycleScope.launch {
             val statusInfo = getGcmServiceInfo(appContext)
+            if (!reconnectChecked) {
+                reconnectChecked = true
+                if (statusInfo.configuration.enabled && !statusInfo.connected) {
+                    appContext.sendBroadcast(Intent(McsConstants.ACTION_RECONNECT, null, appContext, TriggerReceiver::class.java))
+                }
+            }
             switchBarPreference.isChecked = statusInfo.configuration.enabled
             pushStatusCategory.isVisible = statusInfo.configuration.enabled
             pushStatus.summary = if (statusInfo.connected) {
@@ -220,6 +257,8 @@ class PushNotificationFragment : PreferenceFragmentCompat() {
     }
 
     companion object {
+        private const val TAG = "PushNotificationFrag"
+        private const val PREF_BACKGROUND_NOTIFICATION = "pref_push_background_notification"
         private const val UPDATE_INTERVAL = 1000L
     }
 }

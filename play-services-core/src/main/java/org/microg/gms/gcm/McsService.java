@@ -51,6 +51,7 @@ import org.microg.gms.checkin.LastCheckinInfo;
 import org.microg.gms.common.Constants;
 import org.microg.gms.common.ForegroundServiceContext;
 import org.microg.gms.common.ForegroundServiceInfo;
+import org.microg.gms.common.ForegroundServiceOemUtils;
 import org.microg.gms.common.PackageUtils;
 import org.microg.gms.gcm.mcs.AppData;
 import org.microg.gms.gcm.mcs.Close;
@@ -117,6 +118,9 @@ public class McsService extends Service implements Handler.Callback {
     private static long startTimestamp = 0;
     public static String activeNetworkPref = null;
     private boolean wasTornDown = false;
+    // RE changes start
+    private boolean isForeground = false;
+    // RE changes end
     private AtomicInteger nextMessageId = new AtomicInteger(0x1000000);
 
     private static Socket sslSocket;
@@ -338,7 +342,20 @@ public class McsService extends Service implements Handler.Callback {
 
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
-        ForegroundServiceContext.completeForegroundService(this, intent, TAG);
+        // RE changes start: Always keep McsService in foreground on Xiaomi, even if the app is excluded from
+        // battery optimizations. The heartbeat alarm starts the service without EXTRA_FOREGROUND.
+        if (SDK_INT >= 26) {
+            boolean explicitForeground = intent != null
+                    && intent.getBooleanExtra(ForegroundServiceContext.EXTRA_FOREGROUND, false);
+            if (explicitForeground || (!isForeground
+                    && ForegroundServiceOemUtils.isXiaomi()
+                    && GcmPrefs.get(this).isEnabled())) {
+                if (ForegroundServiceContext.startForeground(this, TAG)) {
+                    isForeground = true;
+                }
+            }
+        }
+        // RE changes end
         synchronized (McsService.class) {
             if (rootHandler != null) {
                 if (intent == null) return START_REDELIVER_INTENT;

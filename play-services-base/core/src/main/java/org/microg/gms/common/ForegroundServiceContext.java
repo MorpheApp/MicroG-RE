@@ -24,6 +24,7 @@ import static android.os.Build.VERSION.SDK_INT;
 public class ForegroundServiceContext extends ContextWrapper {
     private static final String TAG = "ForegroundService";
     public static final String EXTRA_FOREGROUND = "foreground";
+    public static final String NOTIFICATION_CHANNEL_ID = "foreground-service";
 
     public ForegroundServiceContext(Context base) {
         super(base);
@@ -31,7 +32,7 @@ public class ForegroundServiceContext extends ContextWrapper {
 
     @Override
     public ComponentName startService(Intent service) {
-        if (SDK_INT >= 26 && !isIgnoringBatteryOptimizations()) {
+        if (SDK_INT >= 26 && !isIgnoringBatteryOptimizations(this)) {
             Log.d(TAG, "Starting in foreground mode.");
             service.putExtra(EXTRA_FOREGROUND, true);
             return super.startForegroundService(service);
@@ -40,9 +41,9 @@ public class ForegroundServiceContext extends ContextWrapper {
     }
 
     @RequiresApi(23)
-    private boolean isIgnoringBatteryOptimizations() {
-        PowerManager powerManager = (PowerManager) getSystemService(POWER_SERVICE);
-        return powerManager.isIgnoringBatteryOptimizations(getPackageName());
+    public static boolean isIgnoringBatteryOptimizations(Context context) {
+        PowerManager powerManager = (PowerManager) context.getSystemService(POWER_SERVICE);
+        return powerManager.isIgnoringBatteryOptimizations(context.getPackageName());
     }
 
     private static String getServiceName(Service service) {
@@ -74,26 +75,46 @@ public class ForegroundServiceContext extends ContextWrapper {
 
     public static void completeForegroundService(Service service, Intent intent, String tag) {
         if (intent != null && intent.getBooleanExtra(EXTRA_FOREGROUND, false) && SDK_INT >= 26) {
-            String serviceName = getServiceName(service);
-            Log.d(tag, "Started " + serviceName + " in foreground mode.");
-            try {
-                Notification notification = buildForegroundNotification(service, serviceName);
-                service.startForeground(serviceName.hashCode(), notification);
-                Log.d(tag, "Notification: " + notification.toString());
-            } catch (Exception e) {
-                Log.w(tag, e);
-            }
+            startForeground(service, tag);
+        }
+    }
+
+    public static boolean startForeground(Service service, String tag) {
+        if (SDK_INT < 26) return false;
+        String serviceName = getServiceName(service);
+        Log.d(tag, "Started " + serviceName + " in foreground mode.");
+        try {
+            Notification notification = buildForegroundNotification(service, serviceName);
+            service.startForeground(serviceName.hashCode(), notification);
+            Log.d(tag, "Notification: " + notification.toString());
+            return true;
+        } catch (Exception e) {
+            Log.w(tag, e);
+            return false;
         }
     }
 
     @RequiresApi(26)
-    private static Notification buildForegroundNotification(Context context, String serviceName) {
-        // Notification channel (high importance, mirrors Morphe MicroG)
+    public static NotificationChannel ensureNotificationChannel(Context context) {
         String channelName = context.getString(R.string.foreground_service_notification_title);
-        NotificationChannel channel = new NotificationChannel("foreground-service", channelName, NotificationManager.IMPORTANCE_HIGH);
+        NotificationChannel channel = new NotificationChannel(NOTIFICATION_CHANNEL_ID, channelName, NotificationManager.IMPORTANCE_LOW);
         channel.setLockscreenVisibility(Notification.VISIBILITY_SECRET);
         channel.setShowBadge(false);
         context.getSystemService(NotificationManager.class).createNotificationChannel(channel);
+        return channel;
+    }
+
+    @RequiresApi(26)
+    public static Intent getNotificationChannelIntent(Context context) {
+        ensureNotificationChannel(context);
+        return new Intent(Settings.ACTION_CHANNEL_NOTIFICATION_SETTINGS)
+                .putExtra(Settings.EXTRA_APP_PACKAGE, context.getPackageName())
+                .putExtra(Settings.EXTRA_CHANNEL_ID, NOTIFICATION_CHANNEL_ID);
+    }
+
+    @RequiresApi(26)
+    private static Notification buildForegroundNotification(Context context, String serviceName) {
+        NotificationChannel channel = ensureNotificationChannel(context);
 
         // Title and text
         String appTitle = context.getApplicationInfo().loadLabel(context.getPackageManager()).toString();
@@ -108,9 +129,7 @@ public class ForegroundServiceContext extends ContextWrapper {
         );
 
         // Open notification settings in foreground service category
-        Intent notificationCategoryIntent = new Intent(Settings.ACTION_CHANNEL_NOTIFICATION_SETTINGS)
-                .putExtra(Settings.EXTRA_APP_PACKAGE, context.getPackageName())
-                .putExtra(Settings.EXTRA_CHANNEL_ID, "foreground-service");
+        Intent notificationCategoryIntent = getNotificationChannelIntent(context);
         PendingIntent notificationCategoryPendingIntent = PendingIntent.getActivity(
                 context, 1, notificationCategoryIntent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE
         );
@@ -136,20 +155,25 @@ public class ForegroundServiceContext extends ContextWrapper {
                 notificationCategoryPendingIntent
         ).build();
 
-        Log.d(TAG, notifyTitle + " // " + firstLine + " // " + secondLine);
+        // McsService stays in foreground on Xiaomi even when the app is excluded from battery
+        // optimizations, so do not say that this hides the notification.
+        String bigText = ForegroundServiceOemUtils.isXiaomi() ? firstLine : firstLine + "\n" + secondLine;
 
-        return new Notification.Builder(context, channel.getId())
+        Log.d(TAG, notifyTitle + " // " + bigText);
+
+        Notification.Builder builder = new Notification.Builder(context, channel.getId())
                 .setOngoing(true)
                 .setSmallIcon(R.drawable.ic_background_notify)
                 .setContentTitle(notifyTitle)
                 .setContentText(firstLine)
-                .setStyle(new Notification.BigTextStyle().bigText(firstLine + "\n" + secondLine))
-                .setPriority(Notification.PRIORITY_HIGH)
+                .setStyle(new Notification.BigTextStyle().bigText(bigText))
+                .setPriority(Notification.PRIORITY_LOW)
                 .setShowWhen(false)
-                .setContentIntent(mainSettingsPendingIntent)
-                .addAction(batteryAction)
-                .addAction(notificationAction)
-                .build();
+                .setContentIntent(mainSettingsPendingIntent);
+        if (!isIgnoringBatteryOptimizations(context)) {
+            builder.addAction(batteryAction);
+        }
+        return builder.addAction(notificationAction).build();
     }
 
 }

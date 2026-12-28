@@ -191,6 +191,9 @@
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+    <!-- // RE changes start -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_REMOTE_MESSAGING" />
+    <!-- // RE changes end -->
     <uses-permission
         android:name="android.permission.CHANGE_DEVICE_IDLE_TEMP_WHITELIST"
         tools:ignore="ProtectedPermissions" />
@@ -408,9 +411,12 @@
             </intent-filter>
         </receiver>
 
+        <!-- // RE changes start -->
         <service
             android:name="org.microg.gms.gcm.McsService"
+            android:foregroundServiceType="remoteMessaging"
             android:process=":persistent" />
+        <!-- // RE changes end -->
 
         <service
             android:name="org.microg.gms.gcm.GcmInGmsService"
