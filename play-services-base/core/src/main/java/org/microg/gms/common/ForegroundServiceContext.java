@@ -155,20 +155,25 @@ public class ForegroundServiceContext extends ContextWrapper {
                 notificationCategoryPendingIntent
         ).build();
 
-        Log.d(TAG, notifyTitle + " // " + firstLine + " // " + secondLine);
+        // McsService stays in foreground on Xiaomi even when the app is excluded from battery
+        // optimizations, so do not say that this hides the notification.
+        String bigText = ForegroundServiceOemUtils.isXiaomi() ? firstLine : firstLine + "\n" + secondLine;
 
-        return new Notification.Builder(context, channel.getId())
+        Log.d(TAG, notifyTitle + " // " + bigText);
+
+        Notification.Builder builder = new Notification.Builder(context, channel.getId())
                 .setOngoing(true)
                 .setSmallIcon(R.drawable.ic_background_notify)
                 .setContentTitle(notifyTitle)
                 .setContentText(firstLine)
-                .setStyle(new Notification.BigTextStyle().bigText(firstLine + "\n" + secondLine))
+                .setStyle(new Notification.BigTextStyle().bigText(bigText))
                 .setPriority(Notification.PRIORITY_LOW)
                 .setShowWhen(false)
-                .setContentIntent(mainSettingsPendingIntent)
-                .addAction(batteryAction)
-                .addAction(notificationAction)
-                .build();
+                .setContentIntent(mainSettingsPendingIntent);
+        if (!isIgnoringBatteryOptimizations(context)) {
+            builder.addAction(batteryAction);
+        }
+        return builder.addAction(notificationAction).build();
     }
 
 }

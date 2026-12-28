@@ -342,13 +342,13 @@ public class McsService extends Service implements Handler.Callback {
 
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
-        // RE changes start: Keep McsService in foreground on Xiaomi even when battery optimizations are disabled
+        // RE changes start: Always keep McsService in foreground on Xiaomi, even if the app is excluded from
+        // battery optimizations. The heartbeat alarm starts the service without EXTRA_FOREGROUND.
         if (SDK_INT >= 26) {
             boolean explicitForeground = intent != null
                     && intent.getBooleanExtra(ForegroundServiceContext.EXTRA_FOREGROUND, false);
             if (explicitForeground || (!isForeground
                     && ForegroundServiceOemUtils.isXiaomi()
-                    && ForegroundServiceContext.isIgnoringBatteryOptimizations(this)
                     && GcmPrefs.get(this).isEnabled())) {
                 if (ForegroundServiceContext.startForeground(this, TAG)) {
                     isForeground = true;
