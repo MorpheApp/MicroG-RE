@@ -1,0 +1,43 @@
+syntax = "proto2";
+
+package org.microg.gms.mdisync.proto;
+
+option java_package = "org.microg.gms.mdisync.proto";
+option java_multiple_files = true;
+
+message MdiSyncProfileResponse {
+  repeated MdiSyncProfileEntry entries = 1;
+}
+
+message MdiSyncProfileEntry {
+  optional MdiSyncMergedPerson person = 2;
+}
+
+message MdiSyncMergedPerson {
+  optional string personId = 1;
+  optional MdiSyncPersonMetadata metadata = 2;
+  repeated MdiSyncPersonName names = 3;
+  repeated MdiSyncPersonPhoto photos = 4;
+}
+
+message MdiSyncPersonMetadata {
+  optional string ownerId = 3;
+}
+
+message MdiSyncPersonName {
+  optional MdiSyncPhotoMetadata metadata = 1;
+  optional string displayName = 2;
+  optional string givenName = 5;
+  optional string familyName = 6;
+}
+
+message MdiSyncPersonPhoto {
+  optional MdiSyncPhotoMetadata metadata = 1;
+  optional string url = 2;
+  optional bool isDefault = 4;
+}
+
+message MdiSyncPhotoMetadata {
+  optional bool primary = 1;
+  optional bool verified = 4;
+}
