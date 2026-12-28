@@ -430,7 +430,7 @@ public class AuthManager {
             response.auth = null;
         } else if (!supervised) {
             storeResponse(response);
-        } else if (response.auth != null && response.expiry > 0) {
+        } else if (service.startsWith(AuthConstants.SCOPE_OAUTH2) && response.auth != null && response.expiry > 0) {
             // Keep these grants out of the ordinary cache, which does not check supervision.
             String key = buildFamilyLinkTokenKey();
             getAccountManager().setAuthToken(getAccount(), key, response.auth);

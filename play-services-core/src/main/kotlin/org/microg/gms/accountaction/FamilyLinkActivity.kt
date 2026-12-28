@@ -28,7 +28,6 @@ import org.microg.gms.auth.AuthRequest
 import org.microg.gms.auth.AuthResponse
 import org.microg.gms.common.Constants
 import org.microg.gms.common.NotOkayException
-import org.microg.gms.people.PeopleManager
 import org.microg.gms.ui.buildAlertDialog
 import java.io.IOException
 import java.util.concurrent.TimeUnit
@@ -41,8 +40,7 @@ private const val MANAGEMENT_REQUIRED = "ThirdPartyDeviceManagementRequired"
 private const val SUPERVISION = "SupervisionDM"
 private const val KEY_FAMILY_LINK = "familyLink"
 private const val PENDING = "pending"
-private const val CONFIRMED = "1"
-private const val YOUTUBE_SCOPE = "https://www.googleapis.com/auth/youtube"
+private const val CONFIRMED = "confirmed"
 
 class FamilyLinkActivity : AppCompatActivity() {
     private lateinit var account: Account
@@ -164,19 +162,9 @@ internal object FamilyLink {
         if (androidIdHex.isNullOrEmpty() || androidIdHex == "0" || delegationType != null || delegateeUserId != null) return false
         if (includeGrantedScopes != null || oauth2IncludeEmail != null || oauth2IncludeProfile != null ||
             tokenRequestOptions != null || itCaveatTypes != null || oauth2Prompt != null || !dynamicFields.isNullOrEmpty()) return false
-        return when (app) {
-            Constants.GOOGLE_GMS_PACKAGE_NAME -> service == PeopleManager.USERINFO_SCOPE
-            "com.google.android.youtube", "com.google.android.apps.youtube.music" -> {
-                if (!service.startsWith(AuthConstants.SCOPE_OAUTH2)) return false
-                val scopes = service.removePrefix(AuthConstants.SCOPE_OAUTH2).split(' ')
-                YOUTUBE_SCOPE in scopes && scopes.all {
-                    it == YOUTUBE_SCOPE || it == "$YOUTUBE_SCOPE.force-ssl" ||
-                            it == "https://www.googleapis.com/auth/accounts.reauth" ||
-                            it == "https://www.googleapis.com/auth/identity.lateimpersonation"
-                }
-            }
-            else -> false
-        }
+        if (app.isNullOrBlank() || service.isNullOrBlank()) return false
+        return (service.startsWith(AuthConstants.SCOPE_OAUTH2) || service.startsWith("weblogin:")) &&
+                service.substringAfter(':').isNotBlank()
     }
 
     private fun String.field(key: String) = lineSequence().singleOrNull { it.startsWith("$key=") }?.substringAfter('=')
