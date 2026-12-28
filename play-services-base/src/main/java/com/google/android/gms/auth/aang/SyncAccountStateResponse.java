@@ -8,6 +8,7 @@ package com.google.android.gms.auth.aang;
 import android.os.Parcel;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 
 import com.google.android.gms.common.internal.safeparcel.AbstractSafeParcelable;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelable;
@@ -23,12 +24,13 @@ public class SyncAccountStateResponse extends AbstractSafeParcelable {
     public final AccountData accountData;
 
     @Field(2)
+    @Nullable
     public final ProfileData profileData;
 
     @Constructor
     public SyncAccountStateResponse(
             @Param(1) AccountData accountData,
-            @Param(2) ProfileData profileData
+            @Param(2) @Nullable ProfileData profileData
     ) {
         this.accountData = accountData;
         this.profileData = profileData;

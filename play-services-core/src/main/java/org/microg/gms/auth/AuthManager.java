@@ -14,6 +14,7 @@ import android.net.Uri;
 import android.util.Log;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import com.google.android.gms.common.Scopes;
 import org.microg.gms.accountaction.ErrorResolverKt;
 import org.microg.gms.accountaction.Resolution;
@@ -134,14 +135,20 @@ public class AuthManager {
         if (value) {
             ensureAccountVisibility(getAccount(), packageName);
         }
+        // RE changes end
     }
 
-    private void ensureAccountVisibility(Account targetAccount, String targetPackage) {
-        if (SDK_INT < 26 || targetAccount == null || targetPackage == null) return;
+    // RE changes start
+    /**
+     * Make account persistently visible as we already granted access
+     */
+    private void ensureAccountVisibility(Account targetAccount, @Nullable String targetPackage) {
+        if (SDK_INT < 26 || targetPackage == null) return;
         try {
             context.getPackageManager().getApplicationInfo(targetPackage, 0);
-        } catch (PackageManager.NameNotFoundException ignored) {
-            // Spoofed/uninstalled package name cannot be passed to AccountManager.setAccountVisibility
+        } catch (PackageManager.NameNotFoundException e) {
+            // Expected for the alias of a patched app, visibility can only be set for installed packages
+            Log.d(TAG, "Not changing account visibility, package is not installed: " + targetPackage);
             return;
         }
         getAccountManager().setAccountVisibility(targetAccount, targetPackage, AccountManager.VISIBILITY_VISIBLE);

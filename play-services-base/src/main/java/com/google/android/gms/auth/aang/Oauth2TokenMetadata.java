@@ -8,6 +8,7 @@ package com.google.android.gms.auth.aang;
 import android.os.Parcel;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 
 import com.google.android.gms.common.internal.safeparcel.AbstractSafeParcelable;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelable;
@@ -22,6 +23,7 @@ import java.util.List;
 public class Oauth2TokenMetadata extends AbstractSafeParcelable {
 
     @Field(1)
+    @Nullable
     public final Long expirationTimeSecs;
 
     @Field(2)
@@ -29,7 +31,7 @@ public class Oauth2TokenMetadata extends AbstractSafeParcelable {
 
     @Constructor
     public Oauth2TokenMetadata(
-            @Param(1) Long expirationTimeSecs,
+            @Param(1) @Nullable Long expirationTimeSecs,
             @Param(2) List<String> grantedScopes
     ) {
         this.expirationTimeSecs = expirationTimeSecs;

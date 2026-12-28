@@ -9,6 +9,7 @@ import android.net.Network;
 import android.os.Parcel;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 
 import com.google.android.gms.common.internal.safeparcel.AbstractSafeParcelable;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelable;
@@ -29,33 +30,41 @@ public class GetTokenRequest extends AbstractSafeParcelable {
     public final String delegationType;
 
     @Field(3)
+    @Nullable
     public final List<String> oauth2Scopes;
 
     @Field(4)
+    @Nullable
     public final List<String> webLoginUrls;
 
     @Field(5)
+    @Nullable
     public final List<String> clientLoginScopes;
 
     @Field(6)
+    @Nullable
     public final List<String> oauth2TokenIdScopes;
 
     @Field(7)
+    @Nullable
     public final String delegateeUserId;
 
     @Field(8)
     public final int delegationTypeCode;
 
     @Field(9)
+    @Nullable
     public final String callingPackage;
 
     @Field(10)
     public final boolean handleNotification;
 
     @Field(11)
+    @Nullable
     public final byte[] appRestrictionInfo;
 
     @Field(12)
+    @Nullable
     public final Network network;
 
     @Field(13)
@@ -65,16 +74,16 @@ public class GetTokenRequest extends AbstractSafeParcelable {
     public GetTokenRequest(
             @Param(1) GoogleAccount account,
             @Param(2) String delegationType,
-            @Param(3) List<String> oauth2Scopes,
-            @Param(4) List<String> webLoginUrls,
-            @Param(5) List<String> clientLoginScopes,
-            @Param(6) List<String> oauth2TokenIdScopes,
-            @Param(7) String delegateeUserId,
+            @Param(3) @Nullable List<String> oauth2Scopes,
+            @Param(4) @Nullable List<String> webLoginUrls,
+            @Param(5) @Nullable List<String> clientLoginScopes,
+            @Param(6) @Nullable List<String> oauth2TokenIdScopes,
+            @Param(7) @Nullable String delegateeUserId,
             @Param(8) int delegationTypeCode,
-            @Param(9) String callingPackage,
+            @Param(9) @Nullable String callingPackage,
             @Param(10) boolean handleNotification,
-            @Param(11) byte[] appRestrictionInfo,
-            @Param(12) Network network,
+            @Param(11) @Nullable byte[] appRestrictionInfo,
+            @Param(12) @Nullable Network network,
             @Param(13) boolean useDefaultAccount
     ) {
         this.account = account;

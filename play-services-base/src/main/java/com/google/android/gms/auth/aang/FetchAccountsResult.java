@@ -8,6 +8,7 @@ package com.google.android.gms.auth.aang;
 import android.os.Parcel;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 
 import com.google.android.gms.common.internal.safeparcel.AbstractSafeParcelable;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelable;
@@ -25,12 +26,13 @@ public class FetchAccountsResult extends AbstractSafeParcelable {
     public final List<GoogleAccount> accounts;
 
     @Field(2)
+    @Nullable
     public final List<AccountWithData> accountsWithData;
 
     @Constructor
     public FetchAccountsResult(
             @Param(1) List<GoogleAccount> accounts,
-            @Param(2) List<AccountWithData> accountsWithData
+            @Param(2) @Nullable List<AccountWithData> accountsWithData
     ) {
         this.accounts = accounts;
         this.accountsWithData = accountsWithData;
