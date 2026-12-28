@@ -130,11 +130,23 @@ public class AuthManager {
 
     public void setPermitted(boolean value) {
         setUserData(buildPermKey(), value ? "1" : "0");
-        if (SDK_INT >= 26 && value && packageName != null) {
-            // Make account persistently visible as we already granted access
-            accountManager.setAccountVisibility(getAccount(), packageName, AccountManager.VISIBILITY_VISIBLE);
+        // RE changes start
+        if (value) {
+            ensureAccountVisibility(getAccount(), packageName);
         }
     }
+
+    private void ensureAccountVisibility(Account targetAccount, String targetPackage) {
+        if (SDK_INT < 26 || targetAccount == null || targetPackage == null) return;
+        try {
+            context.getPackageManager().getApplicationInfo(targetPackage, 0);
+        } catch (PackageManager.NameNotFoundException ignored) {
+            // Spoofed/uninstalled package name cannot be passed to AccountManager.setAccountVisibility
+            return;
+        }
+        getAccountManager().setAccountVisibility(targetAccount, targetPackage, AccountManager.VISIBILITY_VISIBLE);
+    }
+    // RE changes end
 
     public boolean isPermitted() {
         if (!service.startsWith("oauth")) {
@@ -228,10 +240,11 @@ public class AuthManager {
 
     public void setAuthToken(String service, String auth) {
         getAccountManager().setAuthToken(getAccount(), buildTokenKey(service), auth);
-        if (SDK_INT >= 26 && packageName != null && auth != null) {
-            // Make account persistently visible as we already granted access
-            accountManager.setAccountVisibility(getAccount(), packageName, AccountManager.VISIBILITY_VISIBLE);
+        // RE changes start
+        if (auth != null) {
+            ensureAccountVisibility(getAccount(), packageName);
         }
+        // RE changes end
     }
 
     public void invalidateAuthToken() {
