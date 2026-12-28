@@ -24,6 +24,7 @@ import java.io.File
 import java.security.SecureRandom
 import okio.ByteString
 import okio.ByteString.Companion.toByteString
+import org.microg.gms.common.PackageUtils
 
 // SQLiteOpenHelper is only AutoCloseable since API 29, so declare Closeable to make use {} safe.
 internal class PhenotypeDatabase(private val storageContext: Context) : SQLiteOpenHelper(
@@ -422,12 +423,17 @@ internal class PhenotypeDatabase(private val storageContext: Context) : SQLiteOp
             ).use { cursor ->
                 if (cursor.moveToFirst()) {
                     exists = true
-                    // RE changes start
-                    if (resolveTargetGooglePackage(cursor.getString(0)) != resolveTargetGooglePackage(androidPackageName)) {
-                    // RE changes end
-                        throw PhenotypeException(
-                            PhenotypeStatusCode.REGISTRATION_CONFLICT,
-                            "Configuration package is registered with a different Android package"
+                    if (cursor.getString(0) != androidPackageName) {
+                        if (!isSameApp(cursor.getString(0), androidPackageName)) {
+                            throw PhenotypeException(
+                                PhenotypeStatusCode.REGISTRATION_CONFLICT,
+                                "Configuration package is registered with a different Android package"
+                            )
+                        }
+                        // The original app or another clone registered it before. The last one that registers owns the row.
+                        db.update(
+                            TABLE_PACKAGES, ContentValues().apply { put(COL_ANDROID_PACKAGE_NAME, androidPackageName) },
+                            "$COL_PACKAGE_NAME = ?", arrayOf(packageName)
                         )
                     }
                     val oldClientDeclaration = if (cursor.isNull(8)) null else cursor.getBlob(8)
@@ -560,14 +566,16 @@ internal class PhenotypeDatabase(private val storageContext: Context) : SQLiteOp
         }
         val column = if (packageName != null) COL_PACKAGE_NAME else COL_ANDROID_PACKAGE_NAME
         val scope = if (packageName != null) SYNC_SCOPE_PACKAGE else SYNC_SCOPE_APPLICATION
-        val args = arrayOf(requireNotNull(packageName ?: androidPackageName))
+        val key = requireNotNull(packageName ?: androidPackageName)
+        val names = if (packageName != null) arrayOf(packageName) else registeredNamesOfApp(key)
+        val selection = "$column IN (${names.joinToString(",") { "?" }})"
         val db = readableDatabase
         db.beginTransaction()
         try {
             var hasUnsyncedPackage = false
             val packages = db.query(
-                TABLE_PACKAGES, arrayOf(COL_PACKAGE_NAME, COL_IS_SYNCED), "$column = ?",
-                args, null, null, COL_PACKAGE_NAME
+                TABLE_PACKAGES, arrayOf(COL_PACKAGE_NAME, COL_IS_SYNCED), selection,
+                names, null, null, COL_PACKAGE_NAME
             ).use { cursor ->
                 buildList {
                     while (cursor.moveToNext()) {
@@ -582,7 +590,7 @@ internal class PhenotypeDatabase(private val storageContext: Context) : SQLiteOp
             val repeated = db.query(
                 TABLE_LAST_SYNC_AFTER, arrayOf(COL_SERVING_VERSION),
                 "$COL_SCOPE = ? AND \"$COL_KEY\" = ? AND $COL_SERVING_VERSION = ?",
-                arrayOf(scope.toString(), args[0], servingVersion.toString()),
+                arrayOf(scope.toString(), key, servingVersion.toString()),
                 null, null, null
             ).use { it.moveToFirst() }
             if (repeated && !hasUnsyncedPackage) return emptyList()
@@ -593,10 +601,10 @@ internal class PhenotypeDatabase(private val storageContext: Context) : SQLiteOp
                     LEFT JOIN $TABLE_EXPERIMENT_TOKENS tokens
                         ON tokens.$COL_PACKAGE_NAME = packages.$COL_PACKAGE_NAME
                         AND tokens.$COL_IS_COMMITTED = 0
-                    WHERE packages.$column = ?
+                    WHERE packages.$selection
                         AND (tokens.$COL_PACKAGE_NAME IS NULL OR tokens.$COL_SERVING_VERSION < ?)
                 )
-            """.trimIndent(), arrayOf(args[0], servingVersion.toString())
+            """.trimIndent(), names + servingVersion.toString()
             ).use { cursor ->
                 cursor.moveToFirst() && cursor.getInt(0) != 0
             }
@@ -631,17 +639,50 @@ internal class PhenotypeDatabase(private val storageContext: Context) : SQLiteOp
             if (it.moveToFirst()) it.getLong(0) else 0L
         }
 
-    // RE changes start
-    fun getConfigPackageNamesByAndroidPackage(androidPackageName: String): List<String> {
-        val target = resolveTargetGooglePackage(androidPackageName)
+    /**
+     * Package name of the original Google app if [androidPackageName] is a clone of it.
+     * Needs the context, because only the manifest of a clone with a custom name tells which app it is.
+     */
+    fun originalPackageName(androidPackageName: String): String =
+        if (PackageUtils.KNOWN_GOOGLE_PACKAGES.containsKey(androidPackageName)) androidPackageName
+        else resolveTargetGooglePackage(androidPackageName, storageContext)
+
+    private fun isSameApp(first: String, second: String): Boolean =
+        first == second || originalPackageName(first) == originalPackageName(second)
+
+    /**
+     * The original app and its clones share their configuration rows, and each row has the name of the app that
+     * registered it. Returns all names that rows of this app are stored under.
+     */
+    private fun registeredNamesOfApp(androidPackageName: String): Array<String> {
+        val original = originalPackageName(androidPackageName)
+        return readableDatabase.query(
+            true, TABLE_PACKAGES, arrayOf(COL_ANDROID_PACKAGE_NAME), null, null, null, null, null, null
+        ).use { cursor ->
+            buildSet {
+                add(androidPackageName)
+                while (cursor.moveToNext()) cursor.getString(0).takeIf { originalPackageName(it) == original }?.let(::add)
+            }
+        }.toTypedArray()
+    }
+
+    private fun getConfigPackageNamesOfApp(androidPackageName: String): List<String> {
+        val names = registeredNamesOfApp(androidPackageName)
         return readableDatabase.query(
             TABLE_PACKAGES, arrayOf(COL_PACKAGE_NAME),
-            "$COL_ANDROID_PACKAGE_NAME IN (?, ?)", arrayOf(androidPackageName, target), null, null, COL_PACKAGE_NAME
+            "$COL_ANDROID_PACKAGE_NAME IN (${names.joinToString(",") { "?" }})", names, null, null, COL_PACKAGE_NAME
         ).use { cursor ->
             buildList { while (cursor.moveToNext()) add(cursor.getString(0)) }
         }
     }
-    // RE changes end
+
+    fun getConfigPackageNamesByAndroidPackage(androidPackageName: String): List<String> =
+        readableDatabase.query(
+            TABLE_PACKAGES, arrayOf(COL_PACKAGE_NAME),
+            "$COL_ANDROID_PACKAGE_NAME = ?", arrayOf(androidPackageName), null, null, COL_PACKAGE_NAME
+        ).use { cursor ->
+            buildList { while (cursor.moveToNext()) add(cursor.getString(0)) }
+        }
 
     fun getResourceConfigPackageNamesByAndroidPackage(androidPackageName: String): List<String> =
         readableDatabase.query(
@@ -668,9 +709,9 @@ internal class PhenotypeDatabase(private val storageContext: Context) : SQLiteOp
         if (packageName.isEmpty() || packageName == "all" || caller == "com.google.android.apps.mobileutilities") return packageName
         // RE changes start
         val namespace = packageName.substringBefore('#')
-        val targetCaller = resolveTargetGooglePackage(caller)
+        val targetCaller by lazy { originalPackageName(caller) }
         if ('#' in packageName) {
-            val owner = resolveTargetGooglePackage(packageName.substringAfter('#', targetCaller))
+            val owner = resolveTargetGooglePackage(packageName.substringAfter('#'))
             return "$namespace#$owner"
         }
         val metadata = configurationMetadata(namespace) ?: return resolveTargetGooglePackage(namespace)
@@ -696,11 +737,10 @@ internal class PhenotypeDatabase(private val storageContext: Context) : SQLiteOp
         db.beginTransaction()
         try {
             val values = db.query(
-                TABLE_PACKAGES, arrayOf(COL_PARAMS, COL_DYNAMIC_PARAMS),
-                "$COL_PACKAGE_NAME = ? AND $COL_ANDROID_PACKAGE_NAME = ?",
-                arrayOf(packageName, androidPackageName), null, null, null
+                TABLE_PACKAGES, arrayOf(COL_PARAMS, COL_DYNAMIC_PARAMS, COL_ANDROID_PACKAGE_NAME),
+                "$COL_PACKAGE_NAME = ?", arrayOf(packageName), null, null, null
             ).use { cursor ->
-                if (!cursor.moveToFirst()) return -1
+                if (!cursor.moveToFirst() || !isSameApp(cursor.getString(2), androidPackageName)) return -1
                 val params = if (cursor.isNull(0)) null else cursor.getBlob(0)
                 val current = if (cursor.isNull(1)) null else cursor.getBlob(1)
                 val desired = if (params.contentEquals(properties)) null else properties
@@ -721,11 +761,10 @@ internal class PhenotypeDatabase(private val storageContext: Context) : SQLiteOp
         db.beginTransaction()
         try {
             db.query(
-                TABLE_PACKAGES, arrayOf(COL_RUNTIME_PROPERTIES),
-                "$COL_PACKAGE_NAME = ? AND $COL_ANDROID_PACKAGE_NAME = ?",
-                arrayOf(packageName, androidPackageName), null, null, null
+                TABLE_PACKAGES, arrayOf(COL_RUNTIME_PROPERTIES, COL_ANDROID_PACKAGE_NAME),
+                "$COL_PACKAGE_NAME = ?", arrayOf(packageName), null, null, null
             ).use { cursor ->
-                if (!cursor.moveToFirst()) return -1
+                if (!cursor.moveToFirst() || !isSameApp(cursor.getString(1), androidPackageName)) return -1
                 val current = if (cursor.isNull(0)) null else cursor.getBlob(0)
                 if (current.contentEquals(properties)) return 0
             }
@@ -811,6 +850,8 @@ internal class PhenotypeDatabase(private val storageContext: Context) : SQLiteOp
             val registrations = mutableMapOf<String, RequestRegistration>()
             val partitionTags = mutableMapOf<ConfigurationKey, MutableList<PartitionTag>>()
             val tokensTags = mutableMapOf<ConfigurationKey, ByteString>()
+            // Many rows belong to the same app, and resolving its name can take a call to the package manager.
+            val originalNames = mutableMapOf<String, String>()
             for (batch in names.chunked(SYNC_QUERY_BATCH_SIZE)) {
                 val placeholders = batch.joinToString(",") { "?" }
                 db.query(
@@ -832,7 +873,7 @@ internal class PhenotypeDatabase(private val storageContext: Context) : SQLiteOp
                                 packageName = name, version = row.getLong(1),
                                 baselineCl = row.getLong(5),
                                 // RE changes start
-                                androidPackageName = resolveTargetGooglePackage(row.getString(2))
+                                androidPackageName = originalNames.getOrPut(row.getString(2)) { originalPackageName(row.getString(2)) }
                                 // RE changes end
                             ),
                             if (runtime != null) params else dynamic ?: params, heterodyne, runtime
@@ -1028,9 +1069,9 @@ internal class PhenotypeDatabase(private val storageContext: Context) : SQLiteOp
     }
 
     fun getPendingUpdatePackages(androidPackageName: String? = null): Set<String> {
-        val applicationFilter = if (androidPackageName == null) "" else
-            "AND packages.$COL_ANDROID_PACKAGE_NAME = ?"
-        val args = androidPackageName?.let { arrayOf(it) }
+        val args = androidPackageName?.let(::registeredNamesOfApp)
+        val applicationFilter = if (args == null) "" else
+            "AND packages.$COL_ANDROID_PACKAGE_NAME IN (${args.joinToString(",") { "?" }})"
         return readableDatabase.rawQuery(
             """
             SELECT DISTINCT packages.$COL_PACKAGE_NAME
@@ -1125,7 +1166,7 @@ internal class PhenotypeDatabase(private val storageContext: Context) : SQLiteOp
             try {
                 val owner = androidPackageName ?: getAndroidPackageName(packageName)
                 var deleted = deletePackageRows(db, packageName)
-                if (owner != null && getConfigPackageNamesByAndroidPackage(owner).isEmpty()) {
+                if (owner != null && getConfigPackageNamesOfApp(owner).isEmpty()) {
                     sharedStorage = getStorageInfo(owner)
                     deleted += db.delete(TABLE_STORAGE_INFOS, "$COL_ANDROID_PACKAGE_NAME = ?", arrayOf(owner))
                 }
@@ -1388,14 +1429,18 @@ internal class PhenotypeDatabase(private val storageContext: Context) : SQLiteOp
                 deviceScope -> db.query(TABLE_PACKAGES, arrayOf(COL_PACKAGE_NAME), null, null, null, null, COL_PACKAGE_NAME)
                     .use { cursor -> buildList { while (cursor.moveToNext()) add(cursor.getString(0)) } }
 
-                appScope -> getConfigPackageNamesByAndroidPackage(packageName?.substring(4) ?: caller)
+                appScope -> getConfigPackageNamesOfApp(packageName?.substring(4) ?: caller)
                 packageName != null -> listOf(resolvePackageName(packageName, caller))
-                else -> db.rawQuery(
-                    """SELECT DISTINCT p.packageName FROM Packages p
-                    JOIN LogSources l ON p.packageName = l.packageName
-                    WHERE l.logSourceName = ? AND p.androidPackageName = ? ORDER BY p.packageName""",
-                    arrayOf(logSourceName, caller)
-                ).use { cursor -> buildList { while (cursor.moveToNext()) add(cursor.getString(0)) } }
+                else -> {
+                    val callerNames = registeredNamesOfApp(caller)
+                    db.rawQuery(
+                        """SELECT DISTINCT p.packageName FROM Packages p
+                        JOIN LogSources l ON p.packageName = l.packageName
+                        WHERE l.logSourceName = ? AND p.androidPackageName IN (${callerNames.joinToString(",") { "?" }})
+                        ORDER BY p.packageName""",
+                        arrayOf(logSourceName, *callerNames)
+                    ).use { cursor -> buildList { while (cursor.moveToNext()) add(cursor.getString(0)) } }
+                }
             }
             val hasOverrides = db.query(
                 TABLE_FLAG_OVERRIDES, arrayOf(COL_PACKAGE_NAME), "$COL_COMMITTED = 1",
@@ -2324,7 +2369,7 @@ internal class PhenotypeDatabase(private val storageContext: Context) : SQLiteOp
             db.endTransaction()
         }
         if (created) {
-            publishSharedConfigurationsForKnownUsers(context, getConfigPackageNamesByAndroidPackage(androidPackageName))
+            publishSharedConfigurationsForKnownUsers(context, getConfigPackageNamesOfApp(androidPackageName))
         }
         return result
     }
@@ -2346,7 +2391,6 @@ internal class PhenotypeDatabase(private val storageContext: Context) : SQLiteOp
         val published = mutableListOf<File>()
         var failureCount = 0
         var firstFailure: Exception? = null
-        // RE changes start
         for ((packageName, user) in requested) {
             val targets = storageInfos[packageName] ?: continue
             for ((storageOwner, storageInfo) in targets) {
@@ -2359,7 +2403,6 @@ internal class PhenotypeDatabase(private val storageContext: Context) : SQLiteOp
                 }
             }
         }
-        // RE changes end
         if (failureCount > 0) {
             throw IllegalStateException("Failed to publish $failureCount shared configuration(s)", firstFailure)
         }
@@ -2387,7 +2430,6 @@ internal class PhenotypeDatabase(private val storageContext: Context) : SQLiteOp
         )
     }
 
-    // RE changes start
     fun republishSharedConfigurations(context: Context) {
         val packageNames = sharedStorageInfos().keys.toList()
         publishSharedConfigurationsForKnownUsers(context, packageNames)
@@ -2438,7 +2480,8 @@ internal class PhenotypeDatabase(private val storageContext: Context) : SQLiteOp
             FlagsContentCodec.fromLegacyFlags(flags)
         )
         val written = PhenotypeSharedStorage.write(targetContext, secret, packageName, user, payload)
-        if ('#' in packageName) {
+        // Configuration packages use the name of the original app, but a clone asks for its own name.
+        if ('#' in packageName && packageName.substringAfter('#') == originalPackageName(storageOwner)) {
             val prefix = packageName.substringBefore('#')
             for (owner in listOfNotNull(storageOwner, actualAndroidPackage).distinct()) {
                 val alias = "$prefix#$owner"
@@ -2450,6 +2493,9 @@ internal class PhenotypeDatabase(private val storageContext: Context) : SQLiteOp
         return written
     }
 
+    /**
+     * Storage of each app that can read a configuration package, with the name of that app.
+     */
     private fun sharedStorageInfos(): Map<String, List<Pair<String, StorageInfo>>> {
         val byTarget = mutableMapOf<String, MutableList<Pair<String, StorageInfo>>>()
         readableDatabase.query(
@@ -2459,10 +2505,11 @@ internal class PhenotypeDatabase(private val storageContext: Context) : SQLiteOp
             while (cursor.moveToNext()) {
                 val owner = cursor.getString(0)
                 val info = StorageInfo(cursor.getBlob(1), cursor.getBlob(2))
-                byTarget.getOrPut(resolveTargetGooglePackage(owner)) { mutableListOf() }.add(owner to info)
+                byTarget.getOrPut(originalPackageName(owner)) { mutableListOf() }.add(owner to info)
             }
         }
         if (byTarget.isEmpty()) return emptyMap()
+        val originalNames = mutableMapOf<String, String>()
         return readableDatabase.query(
             TABLE_PACKAGES, arrayOf(COL_PACKAGE_NAME, COL_ANDROID_PACKAGE_NAME),
             null, null, null, null, null
@@ -2470,13 +2517,12 @@ internal class PhenotypeDatabase(private val storageContext: Context) : SQLiteOp
             buildMap {
                 while (cursor.moveToNext()) {
                     val packageName = cursor.getString(0)
-                    val target = resolveTargetGooglePackage(cursor.getString(1))
+                    val target = originalNames.getOrPut(cursor.getString(1)) { originalPackageName(cursor.getString(1)) }
                     byTarget[target]?.let { put(packageName, it) }
                 }
             }
         }
     }
-    // RE changes end
 
     private fun getStorageInfo(androidPackageName: String): StorageInfo? =
         readableDatabase.query(

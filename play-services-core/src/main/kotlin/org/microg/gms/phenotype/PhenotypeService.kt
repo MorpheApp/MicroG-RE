@@ -29,26 +29,26 @@ import com.google.android.gms.phenotype.internal.IPhenotypeCallbacks
 import com.google.android.gms.phenotype.internal.IPhenotypeService
 import org.microg.gms.BaseService
 import org.microg.gms.common.GmsService
+import org.microg.gms.common.PackageSpoofUtils
 import org.microg.gms.common.PackageUtils
 import org.microg.gms.utils.warnOnTransactionIssues
 
 class PhenotypeService : BaseService(PHENOTYPE_LOG_TAG, GmsService.PHENOTYPE) {
     override fun handleServiceRequest(callback: IGmsCallbacks, request: GetServiceRequest?, service: GmsService?) {
-        val packageName = PackageUtils.getAndCheckCallingPackage(this, request?.packageName)
-        // RE changes start
         val realPackageName = PackageUtils.getAndCheckCallingPackageWithoutSpoofing(this, request?.packageName)
+        val packageName = PackageSpoofUtils.spoofPackageName(packageManager, realPackageName)
         val connectionInfo = ConnectionInfo().apply { features = PHENOTYPE_FEATURES }
+        Log.d(PHENOTYPE_LOG_TAG, "handleServiceRequest: packageName=$packageName, realPackageName=$realPackageName, callingUid=${Binder.getCallingUid()}")
         callback.onPostInitCompleteWithConnectionInfo(0, PhenotypeServiceImpl(this, packageName, realPackageName, lifecycle).asBinder(), connectionInfo)
-        // RE changes end
     }
 }
 
 internal class PhenotypeServiceImpl(
     private val context: Context,
+    // Name of the original Google app if the caller is a clone of it.
     private val callingPackage: String?,
-    // RE changes start
+    // Name under which the caller is installed. Registrations use it to find the resources of the caller.
     private val realCallingPackage: String?,
-    // RE changes end
     override val lifecycle: Lifecycle
 ) : IPhenotypeService.Stub(), LifecycleOwner {
 
@@ -78,7 +78,7 @@ internal class PhenotypeServiceImpl(
         val parameters = params?.clone()
         runStatusOperation(callbacks::onRegistered) {
             context.registerPhenotypeConfiguration(
-                callingPackage, packageName, version, sources, parameters, false, null
+                realCallingPackage, packageName, version, sources, parameters, false, null
             )
         }
     }
@@ -110,7 +110,7 @@ internal class PhenotypeServiceImpl(
         val parameters = params?.clone()
         runStatusOperation(callbacks::onWeakRegistered) {
             context.registerPhenotypeConfiguration(
-                callingPackage, packageName, version, sources, parameters, true, ids
+                realCallingPackage, packageName, version, sources, parameters, true, ids
             )
         }
     }
@@ -119,7 +119,7 @@ internal class PhenotypeServiceImpl(
         assertNamespaceAccess(packageName)
         runStatusOperation(callbacks::onUnregistered) {
             if (packageName == null) throw PhenotypeException(PhenotypeStatusCode.INVALID_ARGUMENT, "No package name")
-            check(database.unregisterPackage(resolvePackageName(packageName, callingPackage.orEmpty()), callingPackage)) {
+            check(database.unregisterPackage(resolvePackageName(packageName, callingPackage.orEmpty()), realCallingPackage)) {
                 "Unregistration failed"
             }
             Status.SUCCESS
@@ -289,7 +289,7 @@ internal class PhenotypeServiceImpl(
         val parameters = params?.clone()
         runOperation(callbacks::onConfiguration) {
             val account = context.validatePhenotypeUser(user)
-            val registration = clientRegistration(packageName.orEmpty(), version, callingPackage.orEmpty(), sources, parameters)
+            val registration = clientRegistration(packageName.orEmpty(), version, realCallingPackage.orEmpty(), sources, parameters)
             val resolved = resolvePackageName(packageName.orEmpty(), callingPackage.orEmpty())
             context.registerPhenotypeSync(database, registration, account, resolved, baseSnapshotToken)
         }
@@ -467,10 +467,7 @@ internal class PhenotypeServiceImpl(
 
     override fun getStorageInfo(callbacks: IGetStorageInfoCallbacks?) {
         runOperation({ status, payload -> callbacks?.onStorageInfo(status, payload ?: byteArrayOf()) }) {
-            // RE changes start
-            val targetPackage = realCallingPackage ?: callingPackage
-            context.getPhenotypeStorageInfo(database, targetPackage)
-            // RE changes end
+            context.getPhenotypeStorageInfo(database, realCallingPackage)
         }
     }
 
