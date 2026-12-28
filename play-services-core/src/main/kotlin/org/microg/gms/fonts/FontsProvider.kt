@@ -196,7 +196,12 @@ class FontsProvider : ContentProvider() {
             return nearest
         }
 
-        // The directory does not list every family and weight (Google Sans is missing), but CSS2 only knows exact styles
+        // The directory does not list every family and weight (Google Sans is missing), but CSS2 only knows exact styles.
+        // For weight=400 on families absent from directory.xml (e.g. Google Sans), prefer the variable font so
+        // Typeface.create(tf, BOLD) / FontWeight.Bold can interpolate the wght axis instead of staying 400.
+        if (nearest == null && query.weight == 400 && query.width == 100f) {
+            resolveVariableFont(query)?.let { return it }
+        }
         val axes = if (query.width == 100f) ":ital,wght@${query.italic},${query.weight}"
             else ":ital,wdth,wght@${query.italic},${query.width},${query.weight}"
         resolveViaCss2(query, axes)?.let { return it }
@@ -207,7 +212,8 @@ class FontsProvider : ContentProvider() {
     private fun resolveVariableFont(query: FontQuery): FontEntry? {
         val url = fetchVariableFontUrl(query) ?: return null
         // The default instance of a variable font is not always weight 400
-        val entry = FontEntry(query.family, query.weight, query.width, query.italic, "'wght' ${query.weight}", url)
+        val variation = if (query.weight != 400) "'wght' ${query.weight}" else null
+        val entry = FontEntry(query.family, query.weight, query.width, query.italic, variation, url)
         resolvedEntries[query] = entry
         return entry
     }
