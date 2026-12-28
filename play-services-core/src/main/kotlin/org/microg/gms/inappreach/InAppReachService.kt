@@ -11,6 +11,7 @@ import android.content.Context
 import android.os.Binder
 import android.os.IBinder
 import android.os.Parcel
+import android.os.RemoteException
 import android.util.Log
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleOwner
@@ -33,10 +34,13 @@ import org.microg.gms.auth.AuthConstants
 import org.microg.gms.auth.AuthManager
 import org.microg.gms.common.Constants
 import org.microg.gms.common.GmsService
+import org.microg.gms.common.GooglePackagePermission
 import org.microg.gms.common.PackageUtils
 import org.microg.gms.people.DatabaseHelper
 import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream
+import java.io.IOException
+import java.net.HttpURLConnection.HTTP_UNAUTHORIZED
 import java.nio.ByteBuffer
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.TimeUnit
@@ -48,6 +52,8 @@ private const val LISTENER_DESCRIPTOR = "com.google.android.gms.inappreach.inter
 private const val GRPC_ENDPOINT =
     "https://ogads-pa.googleapis.com/google.internal.onegoogle.asyncdata.v1.AsyncDataService/GetNativeMobileData"
 private const val OAUTH_SCOPE = "oauth2:https://www.googleapis.com/auth/onegoogle.api"
+private const val GRPC_STATUS_OK = "0"
+private const val GRPC_STATUS_UNAUTHENTICATED = "16"
 
 private val INAPP_REACH_FEATURES = arrayOf(
     Feature("account_health_alerts", 1L),
@@ -61,8 +67,11 @@ private val INAPP_REACH_FEATURES = arrayOf(
 class InAppReachService : BaseService(TAG, GmsService.INAPP_REACH) {
     override fun handleServiceRequest(callback: IGmsCallbacks, request: GetServiceRequest, service: GmsService) {
         val callingPackage = PackageUtils.getAndCheckCallingPackage(this, request.packageName)
+            ?: throw IllegalArgumentException("Missing package name")
+        // This service hands out account data that is fetched with the credentials of Play services
+        PackageUtils.assertGooglePackagePermission(this, GooglePackagePermission.OWNER)
         Log.d(TAG, "handleServiceRequest: caller=$callingPackage")
-        val binder = InAppReachServiceImpl(this, lifecycle)
+        val binder = InAppReachServiceImpl(this, lifecycle, Binder.getCallingUid())
         callback.onPostInitCompleteWithConnectionInfo(
             CommonStatusCodes.SUCCESS,
             binder,
@@ -71,22 +80,31 @@ class InAppReachService : BaseService(TAG, GmsService.INAPP_REACH) {
     }
 }
 
+private class DataListener(
+    val binder: IBinder,
+    private val onDied: (DataListener) -> Unit
+) : IBinder.DeathRecipient {
+    override fun binderDied() = onDied(this)
+}
+
+private class CallerData {
+    val listenersV1 = ConcurrentHashMap<String, DataListener>()
+    val listenersV2 = ConcurrentHashMap<String, DataListener>()
+    val accountResponsesV1 = ConcurrentHashMap<String, ByteArray>()
+    val accountResponsesV2 = ConcurrentHashMap<String, ByteArray>()
+}
+
 internal class InAppReachServiceImpl(
     private val context: Context,
-    override val lifecycle: Lifecycle
+    override val lifecycle: Lifecycle,
+    callingUid: Int
 ) : Binder(), LifecycleOwner {
 
     companion object {
-        private val listenersV1 = ConcurrentHashMap<String, IBinder>()
-        private val listenersV2 = ConcurrentHashMap<String, IBinder>()
-        private val accountResponsesV1 = ConcurrentHashMap<String, ByteArray>()
-        private val accountResponsesV2 = ConcurrentHashMap<String, ByteArray>()
-
-        private fun listenerMap(isV2: Boolean): ConcurrentHashMap<String, IBinder> =
-            if (isV2) listenersV2 else listenersV1
-
-        private fun responseMap(isV2: Boolean): ConcurrentHashMap<String, ByteArray> =
-            if (isV2) accountResponsesV2 else accountResponsesV1
+        // Clients unbind between calls and expect their listener to stay registered, so this has to
+        // outlive the service. It is kept per calling app, because the listener keys and the requests
+        // are chosen by the client.
+        private val callerDataByUid = ConcurrentHashMap<Int, CallerData>()
 
         private val httpClient: OkHttpClient by lazy {
             OkHttpClient.Builder()
@@ -95,6 +113,14 @@ internal class InAppReachServiceImpl(
                 .build()
         }
     }
+
+    private val callerData = callerDataByUid.getOrPut(callingUid) { CallerData() }
+
+    private fun listenerMap(isV2: Boolean): ConcurrentHashMap<String, DataListener> =
+        if (isV2) callerData.listenersV2 else callerData.listenersV1
+
+    private fun responseMap(isV2: Boolean): ConcurrentHashMap<String, ByteArray> =
+        if (isV2) callerData.accountResponsesV2 else callerData.accountResponsesV1
 
     override fun onTransact(code: Int, data: Parcel, reply: Parcel?, flags: Int): Boolean {
         if (code == INTERFACE_TRANSACTION) {
@@ -133,7 +159,7 @@ internal class InAppReachServiceImpl(
         if (hasBytes) data.createByteArray()
         if (hasBinder) data.readStrongBinder()
         reply?.writeNoException()
-        runCatching { callback?.onResult(Status.SUCCESS) }
+        notifyStatus(callback, Status.SUCCESS)
         return true
     }
 
@@ -146,17 +172,22 @@ internal class InAppReachServiceImpl(
 
         if (listener != null && listenerKey.isNotEmpty()) {
             val map = listenerMap(isV2)
-            map[listenerKey] = listener
-            runCatching {
-                listener.linkToDeath({ map.remove(listenerKey, listener) }, 0)
+            val dataListener = DataListener(listener) { map.remove(listenerKey, it) }
+            try {
+                listener.linkToDeath(dataListener, 0)
+            } catch (e: RemoteException) {
+                Log.w(TAG, "InAppReach listener is already gone (v2=$isV2, key=$listenerKey)", e)
+                return true
             }
+            map.put(listenerKey, dataListener)?.let { it.binder.unlinkToDeath(it, 0) }
             val responses = responseMap(isV2)
+            dropRemovedAccounts(responses)
             if (responses.isNotEmpty()) {
                 deliverToListener(listener, encodeAccountDataResponseStore(responses))
             }
             Log.d(TAG, "Registered InAppReach listener (v2=$isV2, key=$listenerKey, cached=${responses.size})")
         }
-        runCatching { callback?.onResult(Status.SUCCESS) }
+        notifyStatus(callback, Status.SUCCESS)
         return true
     }
 
@@ -166,9 +197,9 @@ internal class InAppReachServiceImpl(
         val listenerKey = data.readString().orEmpty()
         reply?.writeNoException()
         if (listenerKey.isNotEmpty()) {
-            listenerMap(isV2).remove(listenerKey)
+            listenerMap(isV2).remove(listenerKey)?.let { it.binder.unlinkToDeath(it, 0) }
         }
-        runCatching { callback?.onResult(Status.SUCCESS) }
+        notifyStatus(callback, Status.SUCCESS)
         return true
     }
 
@@ -177,11 +208,11 @@ internal class InAppReachServiceImpl(
         val callback = IStatusCallback.Stub.asInterface(data.readStrongBinder())
         val accountKey = data.readString().orEmpty()
         val requestBytes = data.createByteArray()
-        if (isV2) data.readString()
+        val languageTag = if (isV2) data.readString() else null
         reply?.writeNoException()
 
         if (accountKey.isEmpty() || requestBytes == null) {
-            runCatching { callback?.onResult(Status(CommonStatusCodes.DEVELOPER_ERROR, "Invalid request")) }
+            notifyStatus(callback, Status(CommonStatusCodes.DEVELOPER_ERROR, "Invalid request"))
             return true
         }
 
@@ -189,31 +220,44 @@ internal class InAppReachServiceImpl(
             val account = resolveAccount(accountKey)
             if (account == null) {
                 Log.w(TAG, "Account not found for key=$accountKey (v2=$isV2)")
-                runCatching { callback?.onResult(Status(CommonStatusCodes.SIGN_IN_REQUIRED, "Account not found")) }
+                notifyStatus(callback, Status(CommonStatusCodes.SIGN_IN_REQUIRED, "Account not found"))
                 return@launch
             }
             try {
-                val responseBytes = fetchNativeMobileData(account, requestBytes)
+                val responseBytes = fetchNativeMobileData(account, requestBytes, languageTag)
                 if (responseBytes != null) {
                     val responses = responseMap(isV2)
                     responses[accountKey] = responseBytes
+                    dropRemovedAccounts(responses)
                     val storeBytes = encodeAccountDataResponseStore(responses)
                     val activeListeners = listenerMap(isV2).values.toList()
                     activeListeners.forEach { listener ->
-                        deliverToListener(listener, storeBytes)
+                        deliverToListener(listener.binder, storeBytes)
                     }
                     Log.d(
                         TAG,
                         "Fetched InAppReach data for ${account.name} (v2=$isV2, raw=${responseBytes.size}B, store=${storeBytes.size}B, listeners=${activeListeners.size})"
                     )
                 }
-                runCatching { callback?.onResult(Status.SUCCESS) }
+                notifyStatus(callback, Status.SUCCESS)
             } catch (e: Exception) {
                 Log.w(TAG, "Failed fetching InAppReach data for ${account.name}", e)
-                runCatching { callback?.onResult(Status.INTERNAL_ERROR) }
+                notifyStatus(callback, Status.INTERNAL_ERROR)
             }
         }
         return true
+    }
+
+    private fun notifyStatus(callback: IStatusCallback?, status: Status) {
+        try {
+            callback?.onResult(status)
+        } catch (e: Exception) {
+            Log.w(TAG, "InAppReach status callback is unavailable", e)
+        }
+    }
+
+    private fun dropRemovedAccounts(responses: MutableMap<String, ByteArray>) {
+        responses.keys.removeAll { resolveAccount(it) == null }
     }
 
     private fun encodeAccountDataResponseStore(entries: Map<String, ByteArray>): ByteArray {
@@ -264,7 +308,8 @@ internal class InAppReachServiceImpl(
     private fun resolveAccount(accountOrGaia: String): Account? {
         val accounts = try {
             AccountManager.get(context).getAccountsByType(AuthConstants.DEFAULT_ACCOUNT_TYPE)
-        } catch (_: SecurityException) {
+        } catch (e: SecurityException) {
+            Log.w(TAG, "Not allowed to list accounts", e)
             emptyArray()
         }
         if ('@' in accountOrGaia) {
@@ -293,7 +338,7 @@ internal class InAppReachServiceImpl(
         }
     }
 
-    private fun fetchNativeMobileData(account: Account, requestBytes: ByteArray): ByteArray? {
+    private fun fetchNativeMobileData(account: Account, requestBytes: ByteArray, languageTag: String?): ByteArray? {
         val authManager = AuthManager(context, account.name, Constants.GMS_PACKAGE_NAME, OAUTH_SCOPE)
         authManager.packageSignature = Constants.GMS_PACKAGE_SIGNATURE_SHA1
         val token = authManager.requestAuth(false).auth
@@ -310,26 +355,27 @@ internal class InAppReachServiceImpl(
             .header("Content-Type", "application/grpc")
             .header("TE", "trailers")
             .header("Authorization", "Bearer $token")
+            .apply { if (!languageTag.isNullOrEmpty()) header("Accept-Language", languageTag) }
             .post(frame.toRequestBody("application/grpc".toMediaType()))
             .build()
 
         httpClient.newCall(httpRequest).execute().use { response ->
-            if (!response.isSuccessful) {
-                throw IllegalStateException("gRPC HTTP ${response.code}")
+            val body = response.body?.bytes() ?: ByteArray(0)
+            // gRPC reports errors as HTTP 200. The status is in the trailers, or in the headers if
+            // there is no message.
+            val grpcStatus = response.trailers()["grpc-status"] ?: response.header("grpc-status")
+            if (response.code == HTTP_UNAUTHORIZED || grpcStatus == GRPC_STATUS_UNAUTHENTICATED) {
+                authManager.invalidateAuthToken(token)
             }
-            val body = response.body?.bytes() ?: return null
-            if (body.size < 5) {
-                val grpcStatus = response.header("grpc-status")
-                val grpcMsg = response.header("grpc-message")
-                Log.w(TAG, "Empty gRPC body: grpc-status=$grpcStatus msg=$grpcMsg")
-                return null
+            if (!response.isSuccessful || grpcStatus != GRPC_STATUS_OK) {
+                val grpcMessage = response.trailers()["grpc-message"] ?: response.header("grpc-message")
+                throw IOException("gRPC HTTP ${response.code}, grpc-status=$grpcStatus, grpc-message=$grpcMessage")
             }
+            if (body.size < 5) throw IOException("gRPC response has no message")
             val compressed = body[0].toInt() and 0xFF
-            val len = ((body[1].toInt() and 0xFF) shl 24) or
-                ((body[2].toInt() and 0xFF) shl 16) or
-                ((body[3].toInt() and 0xFF) shl 8) or
-                (body[4].toInt() and 0xFF)
-            if (len <= 0 || 5 + len > body.size) return null
+            val len = ByteBuffer.wrap(body, 1, 4).int
+            if (len < 0 || len > body.size - 5) throw IOException("gRPC message is truncated")
+            if (len == 0) return null
             val raw = body.copyOfRange(5, 5 + len)
             return if (compressed == 1) {
                 GZIPInputStream(ByteArrayInputStream(raw)).use { it.readBytes() }
