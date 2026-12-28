@@ -1485,6 +1485,18 @@
             </intent-filter>
         </service>
 
+        <!-- // RE changes start -->
+        <service
+            android:name="org.microg.gms.mobstore.MobStoreFileService"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="${basePackageName}.android.mobstore.service.START" />
+                <action android:name="com.google.android.mobstore.service.START" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </service>
+        <!-- // RE changes end -->
+
         <service android:name=".semanticlocation.SemanticLocationService" android:exported="true">
             <intent-filter>
                 <action android:name="${basePackageName}.android.gms.semanticlocation.service.START_ODLH" />
@@ -1787,7 +1799,9 @@
                 <action android:name="${basePackageName}.android.mdd.service.START" />
                 <action android:name="${basePackageName}.android.mdh.service.START" />
                 <action android:name="${basePackageName}.android.mdh.service.listener.START" />
-                <action android:name="${basePackageName}.android.mobstore.service.START" />
+                <!-- // RE changes start -->
+                <!-- <action android:name="${basePackageName}.android.mobstore.service.START" /> -->
+                <!-- // RE changes end -->
 
                 <action
                     android:name="${basePackageName}.android.gms.wearable.BIND_LISTENER"
