@@ -132,11 +132,29 @@ public class AuthManager {
 
     public void setPermitted(boolean value) {
         setUserData(buildPermKey(), value ? "1" : "0");
-        if (SDK_INT >= 26 && value && packageName != null) {
-            // Make account persistently visible as we already granted access
-            accountManager.setAccountVisibility(getAccount(), packageName, AccountManager.VISIBILITY_VISIBLE);
+        // RE changes start
+        if (value) {
+            ensureAccountVisibility(getAccount(), packageName);
         }
+        // RE changes end
     }
+
+    // RE changes start
+    /**
+     * Make account persistently visible as we already granted access
+     */
+    private void ensureAccountVisibility(Account targetAccount, @Nullable String targetPackage) {
+        if (SDK_INT < 26 || targetPackage == null) return;
+        try {
+            context.getPackageManager().getApplicationInfo(targetPackage, 0);
+        } catch (PackageManager.NameNotFoundException e) {
+            // Expected for the alias of a patched app, visibility can only be set for installed packages
+            Log.d(TAG, "Not changing account visibility, package is not installed: " + targetPackage);
+            return;
+        }
+        getAccountManager().setAccountVisibility(targetAccount, targetPackage, AccountManager.VISIBILITY_VISIBLE);
+    }
+    // RE changes end
 
     public boolean isPermitted() {
         if (!service.startsWith("oauth")) {
@@ -232,10 +250,11 @@ public class AuthManager {
 
     public void setAuthToken(String service, String auth) {
         getAccountManager().setAuthToken(getAccount(), buildTokenKey(service), auth);
-        if (SDK_INT >= 26 && packageName != null && auth != null) {
-            // Make account persistently visible as we already granted access
-            accountManager.setAccountVisibility(getAccount(), packageName, AccountManager.VISIBILITY_VISIBLE);
+        // RE changes start
+        if (auth != null) {
+            ensureAccountVisibility(getAccount(), packageName);
         }
+        // RE changes end
     }
 
     public void invalidateAuthToken() {

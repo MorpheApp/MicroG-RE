@@ -8,6 +8,9 @@ package org.microg.gms.phenotype
 // RE changes start
 import android.accounts.AccountManager
 import android.content.Context
+import android.content.pm.ApplicationInfo
+import android.content.pm.PackageInfo
+import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Binder
 import android.os.Parcel
@@ -29,6 +32,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
+import org.microg.gms.common.Constants
 import org.microg.gms.common.GooglePackagePermission
 import org.microg.gms.common.PackageSpoofUtils
 import org.microg.gms.common.PackageUtils
@@ -165,6 +169,20 @@ internal fun resolveTargetGooglePackage(packageName: String, context: Context? =
     }
     return packageName
 }
+
+/**
+ * Installed clones of Google apps, by the package name of the original app.
+ */
+internal fun Context.installedGoogleClones(
+    packages: Collection<PackageInfo> = packageManager.getInstalledPackages(PackageManager.GET_META_DATA)
+): Map<String, List<String>> = packages.mapNotNull { info ->
+    // Resolving with a context loads the package again, so only do that for packages which spoof their name.
+    val spoofed = info.applicationInfo?.metaData?.keySet().orEmpty().any { it.endsWith(".SPOOFED_PACKAGE_NAME") }
+    val original = resolveTargetGooglePackage(info.packageName, if (spoofed) this else null)
+    // MicroG itself resolves to the Google services, but is not a clone of them.
+    if (original == info.packageName || original == Constants.GOOGLE_GMS_PACKAGE_NAME) null
+    else original to info.packageName
+}.groupBy({ it.first }, { it.second })
 // RE changes end
 
 internal fun Context.assertPhenotypeNamespaceAccess(
@@ -322,10 +340,17 @@ internal fun Context.getPhenotypeStorageInfo(
     if (callingPackage.isNullOrEmpty()) {
         throw PhenotypeException(PhenotypeStatusCode.INVALID_ARGUMENT, "No calling package")
     }
-    if (callingPackage == "com.android.vending") {
+    if (resolveTargetGooglePackage(callingPackage, this) == "com.android.vending") {
         throw PhenotypeException(
             PhenotypeStatusCode.STORAGE_INFO_UNSUPPORTED,
             "Storage info not created for Play Store."
+        )
+    }
+    // SELinux keeps other apps from reading the files of a regular app, so clients have to use the service instead.
+    if ((applicationInfo.flags and ApplicationInfo.FLAG_SYSTEM) == 0) {
+        throw PhenotypeException(
+            PhenotypeStatusCode.STORAGE_INFO_UNSUPPORTED,
+            "Shared storage requires system app privileges."
         )
     }
     try {

@@ -44,10 +44,20 @@ internal object PhenotypeListeners {
     fun notifyChanges(context: Context, configPackages: Set<String>) {
         val database = PhenotypeDatabase.getInstance(context)
         val androidPackages = database.getAndroidPackageNames(configPackages)
-        val byApplication = configPackages.mapNotNull { name -> androidPackages[name]?.let { it to name } }
-            .groupBy({ it.first }, { it.second })
+        if (androidPackages.isEmpty()) return
+        // Clones share the configuration of the original app, so a change concerns all of them.
+        val byApplication = configPackages.mapNotNull { name ->
+            androidPackages[name]?.let { database.originalPackageName(it) to name }
+        }.groupBy({ it.first }, { it.second })
+        val clones = try {
+            context.installedGoogleClones()
+        } catch (e: RuntimeException) {
+            Log.w(PHENOTYPE_LOG_TAG, "Failed to look up installed clones", e)
+            emptyMap()
+        }
         for ((application, packages) in byApplication) {
-            val recipients = synchronized(entries) { entries.filterKeys { it.first == application }.toList() }
+            val targetApps = setOf(application) + clones[application].orEmpty()
+            val recipients = synchronized(entries) { entries.filterKeys { it.first in targetApps }.toList() }
             if (recipients.isNotEmpty()) {
                 val payload = FlagUpdate(packages.sorted()).encode()
                 for ((key, entry) in recipients) {
@@ -59,19 +69,19 @@ internal object PhenotypeListeners {
                     }
                 }
             }
-            // RE changes start
-            try {
-                val intent = updateIntent(context, application)
-                for (pkg in packages) {
-                    context.sendBroadcast(
-                        Intent(intent)
-                            .putExtra("com.google.android.gms.phenotype.PACKAGE_NAME", pkg)
-                    )
+            for (targetApp in targetApps) {
+                try {
+                    val intent = updateIntent(context, targetApp)
+                    for (pkg in packages) {
+                        context.sendBroadcast(
+                            Intent(intent)
+                                .putExtra("com.google.android.gms.phenotype.PACKAGE_NAME", pkg)
+                        )
+                    }
+                } catch (e: Exception) {
+                    Log.w(PHENOTYPE_LOG_TAG, "Failed to send Phenotype update broadcast to $targetApp", e)
                 }
-            } catch (e: Exception) {
-                Log.w(PHENOTYPE_LOG_TAG, "Failed to send Phenotype update broadcast to $application", e)
             }
-            // RE changes end
         }
     }
 
