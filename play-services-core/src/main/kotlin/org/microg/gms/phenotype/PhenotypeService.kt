@@ -35,15 +35,20 @@ import org.microg.gms.utils.warnOnTransactionIssues
 class PhenotypeService : BaseService(PHENOTYPE_LOG_TAG, GmsService.PHENOTYPE) {
     override fun handleServiceRequest(callback: IGmsCallbacks, request: GetServiceRequest?, service: GmsService?) {
         val packageName = PackageUtils.getAndCheckCallingPackage(this, request?.packageName)
+        // RE changes start
+        val realPackageName = PackageUtils.getAndCheckCallingPackageWithoutSpoofing(this, request?.packageName)
         val connectionInfo = ConnectionInfo().apply { features = PHENOTYPE_FEATURES }
-        Log.d(PHENOTYPE_LOG_TAG, "handleServiceRequest: packageName=$packageName, requestPkg=${request?.packageName}, callingUid=${Binder.getCallingUid()}")
-        callback.onPostInitCompleteWithConnectionInfo(0, PhenotypeServiceImpl(this, packageName, lifecycle).asBinder(), connectionInfo)
+        callback.onPostInitCompleteWithConnectionInfo(0, PhenotypeServiceImpl(this, packageName, realPackageName, lifecycle).asBinder(), connectionInfo)
+        // RE changes end
     }
 }
 
 internal class PhenotypeServiceImpl(
     private val context: Context,
     private val callingPackage: String?,
+    // RE changes start
+    private val realCallingPackage: String?,
+    // RE changes end
     override val lifecycle: Lifecycle
 ) : IPhenotypeService.Stub(), LifecycleOwner {
 
@@ -462,7 +467,10 @@ internal class PhenotypeServiceImpl(
 
     override fun getStorageInfo(callbacks: IGetStorageInfoCallbacks?) {
         runOperation({ status, payload -> callbacks?.onStorageInfo(status, payload ?: byteArrayOf()) }) {
-            context.getPhenotypeStorageInfo(database, callingPackage)
+            // RE changes start
+            val targetPackage = realCallingPackage ?: callingPackage
+            context.getPhenotypeStorageInfo(database, targetPackage)
+            // RE changes end
         }
     }
 

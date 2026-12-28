@@ -47,7 +47,10 @@ internal object PhenotypeListeners {
         val byApplication = configPackages.mapNotNull { name -> androidPackages[name]?.let { it to name } }
             .groupBy({ it.first }, { it.second })
         for ((application, packages) in byApplication) {
-            val recipients = synchronized(entries) { entries.filterKeys { it.first == application }.toList() }
+            // RE changes start
+            val targetApps = resolveTargetApplications(context, application)
+            val recipients = synchronized(entries) { entries.filterKeys { it.first in targetApps }.toList() }
+            // RE changes end
             if (recipients.isNotEmpty()) {
                 val payload = FlagUpdate(packages.sorted()).encode()
                 for ((key, entry) in recipients) {
@@ -60,20 +63,40 @@ internal object PhenotypeListeners {
                 }
             }
             // RE changes start
-            try {
-                val intent = updateIntent(context, application)
-                for (pkg in packages) {
-                    context.sendBroadcast(
-                        Intent(intent)
-                            .putExtra("com.google.android.gms.phenotype.PACKAGE_NAME", pkg)
-                    )
+            for (targetApp in targetApps) {
+                try {
+                    val intent = updateIntent(context, targetApp)
+                    for (pkg in packages) {
+                        context.sendBroadcast(
+                            Intent(intent)
+                                .putExtra("com.google.android.gms.phenotype.PACKAGE_NAME", pkg)
+                        )
+                    }
+                } catch (e: Exception) {
+                    Log.w(PHENOTYPE_LOG_TAG, "Failed to send Phenotype update broadcast to $targetApp", e)
                 }
-            } catch (e: Exception) {
-                Log.w(PHENOTYPE_LOG_TAG, "Failed to send Phenotype update broadcast to $application", e)
             }
             // RE changes end
         }
     }
+
+    // RE changes start
+    private fun resolveTargetApplications(context: Context, application: String): Set<String> {
+        val result = linkedSetOf(application)
+        try {
+            @Suppress("DEPRECATION")
+            for (pkgInfo in context.packageManager.getInstalledPackages(0)) {
+                val pkg = pkgInfo.packageName
+                if (pkg != application && resolveTargetGooglePackage(pkg, context) == application) {
+                    result.add(pkg)
+                }
+            }
+        } catch (e: Exception) {
+            Log.w(PHENOTYPE_LOG_TAG, "Failed to resolve installed packages for $application", e)
+        }
+        return result
+    }
+    // RE changes end
 
     private fun updateIntent(context: Context, application: String): Intent {
         val intent = Intent("com.google.android.gms.phenotype.UPDATE").setPackage(application)

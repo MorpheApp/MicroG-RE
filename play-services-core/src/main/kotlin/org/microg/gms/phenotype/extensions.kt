@@ -8,6 +8,9 @@ package org.microg.gms.phenotype
 // RE changes start
 import android.accounts.AccountManager
 import android.content.Context
+// RE changes start
+import android.content.pm.ApplicationInfo
+// RE changes end
 import android.net.Uri
 import android.os.Binder
 import android.os.Parcel
@@ -328,6 +331,14 @@ internal fun Context.getPhenotypeStorageInfo(
             "Storage info not created for Play Store."
         )
     }
+    // RE changes start
+    if ((applicationInfo.flags and ApplicationInfo.FLAG_SYSTEM) == 0) {
+        throw PhenotypeException(
+            PhenotypeStatusCode.STORAGE_INFO_UNSUPPORTED,
+            "Shared storage requires system app privileges."
+        )
+    }
+    // RE changes end
     try {
         val storageInfo = database.getOrCreateStorageInfo(this, callingPackage)
         return storageInfo.toByteArray(this, PhenotypeResourceReader(this).computeBaselineCl(callingPackage))
