@@ -121,8 +121,10 @@ public class LoginActivity extends AssistantActivity {
     private static final String ACTION_UPDATE_ACCOUNT = BuildConfig.BASE_PACKAGE_NAME + ".android.gms.auth.GOOGLE_ACCOUNT_CHANGE";
     private static final String PERMISSION_UPDATE_ACCOUNT = BuildConfig.BASE_PACKAGE_NAME + ".android.gms.auth.permission.GOOGLE_ACCOUNT_CHANGE";
     private static final int REQUEST_CODE_SIGNUP = 1001;
+    // RE changes start
     private static final int REQUEST_CODE_FAMILY_LINK = 1002;
     private static final String STATE_FAMILY_LINK_ACCOUNT = "familyLinkAccount";
+    // RE changes end
 
     private final FidoHandler fidoHandler = new FidoHandler(this);
     private final DroidGuardHandler dgHandler = new DroidGuardHandler(this);
@@ -136,7 +138,9 @@ public class LoginActivity extends AssistantActivity {
     private int state = 0;
     private boolean isReAuth = false;
     private Account reAuthAccount;
-    private Account familyLinkAccount;
+    // RE changes start
+    private Account pendingFamilyLinkAccount;
+    // RE changes end
 
     @SuppressLint("AddJavascriptInterface")
     @Override
@@ -200,14 +204,16 @@ public class LoginActivity extends AssistantActivity {
             reAuthAccount = getIntent().getParcelableExtra(EXTRA_RE_AUTH_ACCOUNT);
             isReAuth = reAuthAccount != null;
         }
+        // RE changes start
         if (savedInstanceState != null) {
-            familyLinkAccount = savedInstanceState.getParcelable(STATE_FAMILY_LINK_ACCOUNT);
-            if (familyLinkAccount != null) {
-                setMessage(R.string.auth_finalize);
-                setResult(RESULT_OK);
-                return;
-            }
+            pendingFamilyLinkAccount = savedInstanceState.getParcelable(STATE_FAMILY_LINK_ACCOUNT);
         }
+        if (pendingFamilyLinkAccount != null) {
+            setMessage(R.string.auth_finalize);
+            setResult(RESULT_OK);
+            return;
+        }
+        // RE changes end
         if (getIntent().hasExtra(EXTRA_TOKEN)) {
             if (getIntent().hasExtra(EXTRA_EMAIL)) {
                 AccountManager accountManager = AccountManager.get(this);
@@ -229,11 +235,13 @@ public class LoginActivity extends AssistantActivity {
         }
     }
 
+    // RE changes start
     @Override
     protected void onSaveInstanceState(@NonNull Bundle outState) {
         super.onSaveInstanceState(outState);
-        outState.putParcelable(STATE_FAMILY_LINK_ACCOUNT, familyLinkAccount);
+        outState.putParcelable(STATE_FAMILY_LINK_ACCOUNT, pendingFamilyLinkAccount);
     }
+    // RE changes end
 
     @Override
     public void onConfigurationChanged(@NonNull Configuration newConfig) {
@@ -248,10 +256,13 @@ public class LoginActivity extends AssistantActivity {
         super.onActivityResult(requestCode, resultCode, data);
         if (requestCode == REQUEST_CODE_SIGNUP) {
             webView.reload();
-        } else if (requestCode == REQUEST_CODE_FAMILY_LINK && familyLinkAccount != null) {
-            retrieveGmsToken(familyLinkAccount);
-            familyLinkAccount = null;
         }
+        // RE changes start
+        if (requestCode == REQUEST_CODE_FAMILY_LINK && pendingFamilyLinkAccount != null) {
+            retrieveGmsToken(pendingFamilyLinkAccount);
+            pendingFamilyLinkAccount = null;
+        }
+        // RE changes end
     }
 
     @Override
@@ -548,14 +559,16 @@ public class LoginActivity extends AssistantActivity {
             if (!TextUtils.isEmpty(response.accountId))
                 accountManager.setUserData(account, "GoogleUserId", response.accountId);
 
-            if (FamilyLink.shouldConfirm(this, response)) {
+            // RE changes start
+            if (FamilyLink.shouldConfirmAtLogin(this, response)) {
                 runOnUiThread(() -> {
-                    familyLinkAccount = account;
+                    pendingFamilyLinkAccount = account;
                     startActivityForResult(FamilyLinkActivity.createIntent(this, account), REQUEST_CODE_FAMILY_LINK);
                 });
             } else {
                 retrieveGmsToken(account);
             }
+            // RE changes end
             setResult(RESULT_OK);
         } else {
             Log.w(TAG, "Account NOT created!");

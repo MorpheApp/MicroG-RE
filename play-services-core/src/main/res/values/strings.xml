@@ -52,9 +52,6 @@ This can take a couple of minutes."</string>
     <string name="auth_action_notification_title">Account action required</string>
     <string name="auth_action_notification_content">Your Google account needs additional setup.</string>
 
-    <string name="auth_family_link_title">Confirm Family Link supervision</string>
-    <string name="auth_family_link_message">Choose %1$s to confirm that Family Link supervises this account on Android. If Google requires supervision, MicroG can retry sign-in requests for allowed apps without sending its own device ID. Family Link stays on.</string>
-    <string name="auth_family_link_mismatch">Could not confirm Family Link supervision for %1$s on this device.</string>
     <string name="auth_action_reauth_notification_title">Account action required</string>
     <string name="auth_action_activity_header">Finish setting up your Google account</string>
     <string name="auth_action_activity_explanation">Complete the following steps to be able to use your Google account %s on this device.</string>
@@ -73,6 +70,10 @@ Please set up a password, PIN, or pattern lock screen."</string>
     <string name="auth_action_step_perform_content_description">Click to perform step</string>
     <string name="auth_action_step_completed_content_description">Step completed</string>
     <string name="auth_action_activity_finish">Finish</string>
+
+    <string name="auth_family_link_title">Confirm Family Link supervision</string>
+    <string name="auth_family_link_message">Choose %1$s to confirm that Family Link supervises this account on Android. If Google requires supervision, MicroG can retry sign-in requests for allowed apps without sending its own device ID. Family Link stays on.</string>
+    <string name="auth_family_link_mismatch">Could not confirm Family Link supervision for %1$s on this device.</string>
 
     <string name="signin_picker_title">Choose an account</string>
     <string name="signin_picker_subtitle">to continue to <xliff:g example="F-Droid">%1$s</xliff:g></string>

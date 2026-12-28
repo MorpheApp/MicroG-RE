@@ -65,8 +65,10 @@ class AccountsFragment : PreferenceFragmentCompat() {
     private lateinit var fab: ExtendedFloatingActionButton
     private lateinit var exportAccountsLauncher: ActivityResultLauncher<String>
     private lateinit var importAccountsLauncher: ActivityResultLauncher<Array<String>>
-    private var shownAccounts: List<Account>? = null
-    private var pendingConfirmations: List<Account> = emptyList()
+    private var shownAccounts: List<String>? = null
+    // RE changes start
+    private var shownPendingAccounts: List<Account> = emptyList()
+    // RE changes end
 
     private fun getDisplayName(account: Account): String? =
         PeopleManager.getDisplayName(requireContext(), account.name)?.takeIf { it.isNotBlank() }
@@ -202,10 +204,13 @@ class AccountsFragment : PreferenceFragmentCompat() {
 
         val category = findPreference<PreferenceCategory>(KEY_CURRENT_ACCOUNTS) ?: return
         // Rebuilt only when they changed: rebuilt the same, the list still faded the rows out and in
-        val pending = accounts.filter { FamilyLink.needsConfirmation(context, it) }
-        if (accounts == shownAccounts && pending == pendingConfirmations) return
-        shownAccounts = accounts
-        pendingConfirmations = pending
+        val names = accounts.map { it.name }
+        // RE changes start
+        val pendingAccounts = accounts.filter { FamilyLink.isConfirmationPending(context, it) }
+        if (names == shownAccounts && pendingAccounts == shownPendingAccounts) return
+        shownPendingAccounts = pendingAccounts
+        // RE changes end
+        shownAccounts = names
         category.removeAll()
         // Without accounts, the settings head the page: right under the title, as the accounts
         // would be, without the space that sets a section apart from the one above. Set before
@@ -251,17 +256,20 @@ class AccountsFragment : PreferenceFragmentCompat() {
             }
         }
 
-        // Existing accounts also need a way to finish setup when notifications are disabled.
-        pending.forEachIndexed { index, account ->
-            category.addPreference(Preference(context).apply {
+        // RE changes start
+        // Users who turned off notifications can still confirm Family Link supervision here.
+        pendingAccounts.forEachIndexed { index, account ->
+            val preference = Preference(context).apply {
                 order = accounts.size + index
                 layoutResource = R.layout.preference_material_single
                 setIcon(R.drawable.ic_manage_accounts)
                 setTitle(R.string.auth_family_link_title)
                 summary = account.name
                 intent = FamilyLinkActivity.createIntent(context, account)
-            })
+            }
+            category.addPreference(preference)
         }
+        // RE changes end
     }
 
     private fun showRemovalDialog(account: Account) {
