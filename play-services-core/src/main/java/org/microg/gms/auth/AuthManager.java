@@ -125,6 +125,10 @@ public class AuthManager {
         return buildTokenKey(service);
     }
 
+    private String buildFamilyLinkTokenKey() {
+        return "familyLink:" + buildTokenKey();
+    }
+
     public String buildPermKey() {
         return "perm." + buildTokenKey();
     }
@@ -209,12 +213,16 @@ public class AuthManager {
     }
 
     public String getAuthToken() {
+        return getAuthToken(buildTokenKey(), getExpiry());
+    }
+
+    private String getAuthToken(String key, long expiry) {
         if (service.startsWith("weblogin:")) return null;
-        if (System.currentTimeMillis() / 1000L >= getExpiry() - 300L) {
+        if (System.currentTimeMillis() / 1000L >= expiry - 300L) {
             Log.d(TAG, "token present, but expired");
             return null;
         }
-        return peekAuthToken();
+        return getAccountManager().peekAuthToken(getAccount(), key);
     }
 
     public String buildExpireKey() {
@@ -222,7 +230,11 @@ public class AuthManager {
     }
 
     public long getExpiry() {
-        String exp = getUserData(buildExpireKey());
+        return getExpiry(buildTokenKey());
+    }
+
+    private long getExpiry(String key) {
+        String exp = getUserData("EXP." + key);
         if (exp == null) return -1;
         return Long.parseLong(exp);
     }
@@ -241,7 +253,9 @@ public class AuthManager {
 
     public void invalidateAuthToken() {
         String authToken = peekAuthToken();
-        invalidateAuthToken(authToken);
+        if (authToken != null) invalidateAuthToken(authToken);
+        String supervised = getAccountManager().peekAuthToken(getAccount(), buildFamilyLinkTokenKey());
+        if (supervised != null) invalidateAuthToken(supervised);
     }
 
     @SuppressLint("MissingPermission")
@@ -355,18 +369,10 @@ public class AuthManager {
             response.accountId = response.auth = getAccountManager().getUserData(getAccount(), "GoogleUserId");
             return response;
         }
-        if (canUseToken()) {
-            String token = getAuthToken();
-            if (token != null && !forceRefreshToken) {
-                AuthResponse response = new AuthResponse();
-                response.issueAdvice = "stored";
-                response.auth = token;
-                if (service.startsWith("oauth2:")) {
-                    response.grantedScopes = service.substring(7);
-                }
-                response.expiry = getExpiry();
-                return response;
-            }
+        boolean useCache = !forceRefreshToken && canUseToken();
+        if (useCache) {
+            AuthResponse stored = getStoredResponse(buildTokenKey());
+            if (stored != null) return stored;
         }
         AuthRequest request = new AuthRequest().fromContext(context)
                 .source("android")
@@ -403,6 +409,14 @@ public class AuthManager {
         if (Constants.GMS_PACKAGE_NAME.equals(packageName) && (GMS_NOTS_OAUTH_SERVICE.equals(service) || CRYPTAUTH_OAUTH_SERVICE.equals(service))) {
             request.app(Constants.GOOGLE_GMS_PACKAGE_NAME, Constants.GMS_PACKAGE_SIGNATURE_SHA1);
         }
+        if (useCache && !ignoreStoredPermission && FamilyLink.supports(getAccount(), request)) {
+            String key = buildFamilyLinkTokenKey();
+            AuthResponse stored = getStoredResponse(key);
+            if (stored != null) {
+                if (FamilyLink.isConfirmed(context, getAccount()) && canUseToken()) return stored;
+                getAccountManager().setAuthToken(getAccount(), key, null);
+            }
+        }
         AuthResponse response;
         boolean supervised = false;
         try {
@@ -416,7 +430,26 @@ public class AuthManager {
             response.auth = null;
         } else if (!supervised) {
             storeResponse(response);
+        } else if (response.auth != null && response.expiry > 0) {
+            // Keep these grants out of the ordinary cache, which does not check supervision.
+            String key = buildFamilyLinkTokenKey();
+            getAccountManager().setAuthToken(getAccount(), key, response.auth);
+            setUserData("EXP." + key, Long.toString(response.expiry));
         }
+        return response;
+    }
+
+    private AuthResponse getStoredResponse(String key) {
+        long expiry = getExpiry(key);
+        String token = getAuthToken(key, expiry);
+        if (token == null) return null;
+        AuthResponse response = new AuthResponse();
+        response.issueAdvice = "stored";
+        response.auth = token;
+        if (service.startsWith(AuthConstants.SCOPE_OAUTH2)) {
+            response.grantedScopes = service.substring(AuthConstants.SCOPE_OAUTH2.length());
+        }
+        response.expiry = expiry;
         return response;
     }
 
