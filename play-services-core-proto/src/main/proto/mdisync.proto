@@ -1,3 +1,8 @@
+/*
+ * SPDX-FileCopyrightText: 2026 microG Project Team
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 syntax = "proto2";
 
 package org.microg.gms.mdisync.proto;
@@ -10,7 +15,7 @@ message MdiSyncProfileResponse {
 }
 
 message MdiSyncProfileEntry {
-  optional MdiSyncMergedPerson person = 2;
+  optional MdiSyncMergedPerson person = 3;
 }
 
 message MdiSyncMergedPerson {
@@ -21,23 +26,22 @@ message MdiSyncMergedPerson {
 }
 
 message MdiSyncPersonMetadata {
-  optional string ownerId = 3;
+  optional string ownerId = 4;
 }
 
 message MdiSyncPersonName {
-  optional MdiSyncPhotoMetadata metadata = 1;
+  optional MdiSyncFieldMetadata metadata = 1;
   optional string displayName = 2;
-  optional string givenName = 5;
-  optional string familyName = 6;
+  optional string givenName = 4;
+  optional string familyName = 5;
 }
 
 message MdiSyncPersonPhoto {
-  optional MdiSyncPhotoMetadata metadata = 1;
+  optional MdiSyncFieldMetadata metadata = 1;
   optional string url = 2;
-  optional bool isDefault = 4;
+  optional bool isDefault = 3;
 }
 
-message MdiSyncPhotoMetadata {
-  optional bool primary = 1;
-  optional bool verified = 4;
+message MdiSyncFieldMetadata {
+  optional bool primary = 3;
 }

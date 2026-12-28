@@ -8,6 +8,7 @@ package com.google.android.gms.mdisync;
 import android.os.Parcel;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 
 import com.google.android.gms.common.internal.safeparcel.AbstractSafeParcelable;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelable;
@@ -20,10 +21,11 @@ import org.microg.gms.common.Hide;
 public class SyncResult extends AbstractSafeParcelable {
 
     @Field(1)
+    @Nullable
     public final byte[] data;
 
     @Constructor
-    public SyncResult(@Param(1) byte[] data) {
+    public SyncResult(@Param(1) @Nullable byte[] data) {
         this.data = data;
     }
 

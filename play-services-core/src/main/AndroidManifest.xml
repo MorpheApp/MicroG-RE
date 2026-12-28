@@ -504,7 +504,7 @@
             </intent-filter>
         </service>
 
-        <!-- RE changes start -->
+        <!-- // RE changes start -->
         <service
             android:name="org.microg.gms.mdisync.MdiSyncService"
             android:exported="true">
@@ -515,7 +515,7 @@
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </service>
-        <!-- RE changes end -->
+        <!-- // RE changes end -->
 
         <service
             android:name="org.microg.gms.people.ContactSyncService"

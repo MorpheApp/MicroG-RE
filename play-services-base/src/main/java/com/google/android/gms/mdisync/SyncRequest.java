@@ -8,6 +8,7 @@ package com.google.android.gms.mdisync;
 import android.os.Parcel;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 
 import com.google.android.gms.common.internal.safeparcel.AbstractSafeParcelable;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelable;
@@ -23,9 +24,11 @@ public class SyncRequest extends AbstractSafeParcelable {
     public final int operationType;
 
     @Field(2)
+    @Nullable
     public final byte[] payload;
 
     @Field(3)
+    @Nullable
     public final SyncOptions options;
 
     @Field(4)
@@ -34,8 +37,8 @@ public class SyncRequest extends AbstractSafeParcelable {
     @Constructor
     public SyncRequest(
             @Param(1) int operationType,
-            @Param(2) byte[] payload,
-            @Param(3) SyncOptions options,
+            @Param(2) @Nullable byte[] payload,
+            @Param(3) @Nullable SyncOptions options,
             @Param(4) long requestTimestamp
     ) {
         this.operationType = operationType;
