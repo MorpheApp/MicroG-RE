@@ -29,6 +29,7 @@ import okhttp3.RequestBody.Companion.toRequestBody
 import org.microg.gms.checkin.LastCheckinInfo
 // RE changes end
 import org.microg.gms.profile.Build
+import org.microg.gms.profile.ProfileManager
 import androidx.core.content.edit
 import com.google.android.gms.BuildConfig
 
@@ -187,6 +188,7 @@ internal class PhenotypeSyncClient(private val context: Context) {
         users: List<String>
     ): PhenotypeDatabase.SyncRequestSnapshot {
         // RE changes start
+        ProfileManager.ensureInitialized(context)
         val androidId = LastCheckinInfo.read(context).androidId
         val locale = Locale.getDefault()
         val deviceConfig = PhenotypeDeviceConfig.Builder().apply {
@@ -195,7 +197,7 @@ internal class PhenotypeSyncClient(private val context: Context) {
             model(Build.MODEL)
             product(Build.PRODUCT)
             buildId(Build.ID)
-            applicationBuild("0")
+            applicationBuild("0") // Play Services sends 0 here, its version is in gmsVersionCode
             hardware(Build.HARDWARE)
             device(Build.DEVICE)
             localeLanguage(locale.language)
@@ -206,7 +208,7 @@ internal class PhenotypeSyncClient(private val context: Context) {
             radio(Build.RADIO)
             fingerprint(Build.FINGERPRINT)
             gmsVersionCode(getGmsVersionCode())
-            buildType(android.os.Build.TYPE)
+            buildType(Build.TYPE)
         }.build()
         // RE changes end
 
