@@ -16,6 +16,7 @@ import android.util.Log;
 import androidx.annotation.NonNull;
 import com.google.android.gms.common.Scopes;
 import org.microg.gms.accountaction.ErrorResolverKt;
+import org.microg.gms.accountaction.FamilyLink;
 import org.microg.gms.accountaction.Resolution;
 import org.microg.gms.common.Constants;
 import org.microg.gms.common.NotOkayException;
@@ -147,6 +148,10 @@ public class AuthManager {
             return false;
         }
         return true;
+    }
+
+    private boolean canUseToken() {
+        return isPermitted() || isTrustGooglePermitted(context);
     }
 
     public void setExpiry(long expiry) {
@@ -350,7 +355,7 @@ public class AuthManager {
             response.accountId = response.auth = getAccountManager().getUserData(getAccount(), "GoogleUserId");
             return response;
         }
-        if (isPermitted() || isTrustGooglePermitted(context)) {
+        if (canUseToken()) {
             String token = getAuthToken();
             if (token != null && !forceRefreshToken) {
                 AuthResponse response = new AuthResponse();
@@ -398,8 +403,15 @@ public class AuthManager {
         if (Constants.GMS_PACKAGE_NAME.equals(packageName) && (GMS_NOTS_OAUTH_SERVICE.equals(service) || CRYPTAUTH_OAUTH_SERVICE.equals(service))) {
             request.app(Constants.GOOGLE_GMS_PACKAGE_NAME, Constants.GMS_PACKAGE_SIGNATURE_SHA1);
         }
-        AuthResponse response = request.getResponse();
-        if (!isPermitted() && !isTrustGooglePermitted(context)) {
+        AuthResponse response;
+        try {
+            response = request.getResponse();
+        } catch (NotOkayException e) {
+            if (ignoreStoredPermission || !canUseToken()) throw e;
+            FamilyLink.requestConfirmation(context, getAccount(), request, e);
+            throw e;
+        }
+        if (!canUseToken()) {
             response.auth = null;
         } else {
             storeResponse(response);

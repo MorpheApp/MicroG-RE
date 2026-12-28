@@ -54,19 +54,15 @@ fun Context.sendAccountReAuthNotification(account: Account) {
 }
 
 @RequiresApi(21)
-fun Context.sendAccountActionNotification(account: Account, action: UserSatisfyRequirements) {
+fun Context.sendAccountActionNotification(account: Account, action: UserSatisfyRequirements) =
+    sendAccountActionNotification(account, AccountActionActivity.createIntent(this, account, action))
 
+internal fun Context.sendAccountActionNotification(account: Account, activity: Intent) {
     registerAccountNotificationChannel()
 
-    val intent: PendingIntent? = AccountActionActivity.createIntent(this, account, action).let {
-        PendingIntentCompat.getActivity(
-            this,
-            account.hashCode(),
-            it,
-            PendingIntent.FLAG_CANCEL_CURRENT,
-            false
-        )
-    }
+    val intent = PendingIntentCompat.getActivity(
+        this, account.hashCode(), activity, PendingIntent.FLAG_CANCEL_CURRENT, false
+    )
 
     val notification: Notification =
         NotificationCompat.Builder(this, CHANNEL_ID)

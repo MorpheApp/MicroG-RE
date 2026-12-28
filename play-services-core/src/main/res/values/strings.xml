@@ -52,6 +52,9 @@ This can take a couple of minutes."</string>
     <string name="auth_action_notification_title">Account action required</string>
     <string name="auth_action_notification_content">Your Google account needs additional setup.</string>
 
+    <string name="auth_family_link_title">Confirm Family Link supervision</string>
+    <string name="auth_family_link_message">Choose %1$s to confirm that Family Link supervises this account on Android. MicroG can then request access to your profile, YouTube and YouTube Music without sending its own device ID. Family Link stays on.</string>
+    <string name="auth_family_link_mismatch">Could not confirm Family Link supervision for %1$s on this device.</string>
     <string name="auth_action_reauth_notification_title">Account action required</string>
     <string name="auth_action_activity_header">Finish setting up your Google account</string>
     <string name="auth_action_activity_explanation">Complete the following steps to be able to use your Google account %s on this device.</string>

@@ -44,6 +44,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.microg.gms.account.AccountPreference
+import org.microg.gms.accountaction.FamilyLink
+import org.microg.gms.accountaction.FamilyLinkActivity
 import org.microg.gms.auth.AuthConstants
 import org.microg.gms.auth.login.LoginActivity
 import org.microg.gms.backup.AccountBackup
@@ -63,7 +65,8 @@ class AccountsFragment : PreferenceFragmentCompat() {
     private lateinit var fab: ExtendedFloatingActionButton
     private lateinit var exportAccountsLauncher: ActivityResultLauncher<String>
     private lateinit var importAccountsLauncher: ActivityResultLauncher<Array<String>>
-    private var shownAccounts: List<String>? = null
+    private var shownAccounts: List<Account>? = null
+    private var pendingConfirmations: List<Account> = emptyList()
 
     private fun getDisplayName(account: Account): String? =
         PeopleManager.getDisplayName(requireContext(), account.name)?.takeIf { it.isNotBlank() }
@@ -199,9 +202,10 @@ class AccountsFragment : PreferenceFragmentCompat() {
 
         val category = findPreference<PreferenceCategory>(KEY_CURRENT_ACCOUNTS) ?: return
         // Rebuilt only when they changed: rebuilt the same, the list still faded the rows out and in
-        val names = accounts.map { it.name }
-        if (names == shownAccounts) return
-        shownAccounts = names
+        val pending = accounts.filter { FamilyLink.needsConfirmation(context, it) }
+        if (accounts == shownAccounts && pending == pendingConfirmations) return
+        shownAccounts = accounts
+        pendingConfirmations = pending
         category.removeAll()
         // Without accounts, the settings head the page: right under the title, as the accounts
         // would be, without the space that sets a section apart from the one above. Set before
@@ -245,6 +249,18 @@ class AccountsFragment : PreferenceFragmentCompat() {
                     }
                 }
             }
+        }
+
+        // Existing accounts also need a way to finish setup when notifications are disabled.
+        pending.forEachIndexed { index, account ->
+            category.addPreference(Preference(context).apply {
+                order = accounts.size + index
+                layoutResource = R.layout.preference_material_single
+                setIcon(R.drawable.ic_manage_accounts)
+                setTitle(R.string.auth_family_link_title)
+                summary = account.name
+                intent = FamilyLinkActivity.createIntent(context, account)
+            })
         }
     }
 

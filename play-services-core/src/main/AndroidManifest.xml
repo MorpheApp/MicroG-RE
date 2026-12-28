@@ -801,6 +801,12 @@
             android:theme="@style/Theme.App.Dialog"/>
 
         <activity
+            android:name="org.microg.gms.accountaction.FamilyLinkActivity"
+            android:exported="false"
+            android:process=":ui"
+            android:theme="@style/Theme.App.Dialog" />
+
+        <activity
             android:name="org.microg.gms.accountaction.AccountActionActivity"
             android:exported="true"
             android:theme="@style/Theme.App"
