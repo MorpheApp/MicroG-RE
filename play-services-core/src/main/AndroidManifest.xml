@@ -675,6 +675,18 @@
             </intent-filter>
         </service>
 
+        <!-- // RE changes start -->
+        <service
+            android:name="org.microg.gms.auth.aang.GoogleAuthAangService"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.google.android.gms.auth.aang.events.services.START" />
+                <action android:name="${basePackageName}.android.gms.auth.aang.events.services.START" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </service>
+        <!-- // RE changes end -->
+
         <service
             android:name="org.microg.gms.auth.appcert.AppCertService"
             android:exported="true">
