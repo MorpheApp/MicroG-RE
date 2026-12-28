@@ -10,7 +10,7 @@ body:
 
         Before creating a new bug report, please keep the following in mind:
 
-        - **Do not submit a duplicate bug report**: Search for existing bug reports [here](https://github.com/MorpheApp/MicroG-RE/issues?q=is%3Aissue).
+        - **Do not submit a duplicate bug report**: Search for existing bug reports [here](https://github.com/MorpheApp/morphe-microg/issues?q=is%3Aissue).
   - type: textarea
     attributes:
       label: Bug description

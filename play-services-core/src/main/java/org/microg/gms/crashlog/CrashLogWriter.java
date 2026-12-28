@@ -1,6 +1,6 @@
 /*
  * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/MicroG-RE
+ * https://github.com/MorpheApp/morphe-microg
  */
 
 package org.microg.gms.crashlog;

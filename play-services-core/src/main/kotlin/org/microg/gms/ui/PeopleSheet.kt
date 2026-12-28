@@ -1,7 +1,7 @@
 /*
  * Copyright (C) 2026 Morphe.
- * https://github.com/MorpheApp/MicroG-RE/pull/373
- * https://github.com/MorpheApp/MicroG-RE/pull/412
+ * https://github.com/MorpheApp/morphe-microg/pull/373
+ * https://github.com/MorpheApp/morphe-microg/pull/412
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -123,7 +123,7 @@ object PeopleSheet {
     /** A project credited by a link to the people who wrote it, going by its initial. */
     private class Project(val name: String, val organization: String, val url: String)
 
-    private val currentProject = Project("Morphe MicroG", "MorpheApp", "https://github.com/MorpheApp/MicroG-RE/graphs/contributors")
+    private val currentProject = Project("Morphe MicroG", "MorpheApp", "https://github.com/MorpheApp/morphe-microg/graphs/contributors")
     private val priorProjects = listOf(
         Project("microG", "microg", "https://github.com/microg/GmsCore/graphs/contributors"),
         Project("ReVanced", "ReVanced", "https://github.com/ReVanced/GmsCore/graphs/contributors"),

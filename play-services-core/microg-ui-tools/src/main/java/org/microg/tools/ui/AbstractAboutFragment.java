@@ -249,7 +249,7 @@ public abstract class AbstractAboutFragment extends Fragment {
 
     /** Shows who contributed. The app module lists them in the app; by default, the web page. */
     protected void openContributors() {
-        openUrl("https://github.com/MorpheApp/MicroG-RE/graphs/contributors");
+        openUrl("https://github.com/MorpheApp/morphe-microg/graphs/contributors");
     }
 
     /** Shows who supports Morphe. The app module lists them in the app; by default, the web page. */
