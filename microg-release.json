@@ -1,38 +1,38 @@
 {
-  "created_at": "2026-12-28T20:00:59",
-  "description": "## What's Changed\n* feat(mdisync): Implement MdiSyncService and owner profile sync by @Akash-Sriram in https://github.com/MorpheApp/morphe-microg/pull/499\n\n\n**Full Changelog**: https://github.com/MorpheApp/morphe-microg/compare/8.0.2-dev.8...8.0.2-dev.9\n",
-  "download_url": "https://github.com/MorpheApp/morphe-microg/releases/download/8.0.2-dev.9/microg-8.0.2-dev.9.apk",
-  "version": "8.0.2-dev.9",
+  "created_at": "2026-12-29T14:28:47",
+  "description": "## What's Changed\n* fix(fido): Prevent crash when opening a passkey QR code by @zappybiby in https://github.com/MorpheApp/morphe-microg/pull/509\n\n\n**Full Changelog**: https://github.com/MorpheApp/morphe-microg/compare/8.0.2-dev.9...8.0.2-dev.10\n",
+  "download_url": "https://github.com/MorpheApp/morphe-microg/releases/download/8.0.2-dev.10/microg-8.0.2-dev.10.apk",
+  "version": "8.0.2-dev.10",
   "assets": [
     {
-      "name": "microg-8.0.2-dev.9-icon-arm64-v8a.apk",
-      "download_url": "https://github.com/MorpheApp/morphe-microg/releases/download/8.0.2-dev.9/microg-8.0.2-dev.9-icon-arm64-v8a.apk",
-      "size": 47428337
+      "name": "microg-8.0.2-dev.10-icon-arm64-v8a.apk",
+      "download_url": "https://github.com/MorpheApp/morphe-microg/releases/download/8.0.2-dev.10/microg-8.0.2-dev.10-icon-arm64-v8a.apk",
+      "size": 47477489
     },
     {
-      "name": "microg-8.0.2-dev.9-icon-armeabi-v7a.apk",
-      "download_url": "https://github.com/MorpheApp/morphe-microg/releases/download/8.0.2-dev.9/microg-8.0.2-dev.9-icon-armeabi-v7a.apk",
-      "size": 45196033
+      "name": "microg-8.0.2-dev.10-icon-armeabi-v7a.apk",
+      "download_url": "https://github.com/MorpheApp/morphe-microg/releases/download/8.0.2-dev.10/microg-8.0.2-dev.10-icon-armeabi-v7a.apk",
+      "size": 45249281
     },
     {
-      "name": "microg-8.0.2-dev.9-noicon-arm64-v8a.apk",
-      "download_url": "https://github.com/MorpheApp/morphe-microg/releases/download/8.0.2-dev.9/microg-8.0.2-dev.9-noicon-arm64-v8a.apk",
-      "size": 47428337
+      "name": "microg-8.0.2-dev.10-noicon-arm64-v8a.apk",
+      "download_url": "https://github.com/MorpheApp/morphe-microg/releases/download/8.0.2-dev.10/microg-8.0.2-dev.10-noicon-arm64-v8a.apk",
+      "size": 47477489
     },
     {
-      "name": "microg-8.0.2-dev.9-noicon-armeabi-v7a.apk",
-      "download_url": "https://github.com/MorpheApp/morphe-microg/releases/download/8.0.2-dev.9/microg-8.0.2-dev.9-noicon-armeabi-v7a.apk",
-      "size": 45196033
+      "name": "microg-8.0.2-dev.10-noicon-armeabi-v7a.apk",
+      "download_url": "https://github.com/MorpheApp/morphe-microg/releases/download/8.0.2-dev.10/microg-8.0.2-dev.10-noicon-armeabi-v7a.apk",
+      "size": 45249281
     },
     {
-      "name": "microg-8.0.2-dev.9-noicon.apk",
-      "download_url": "https://github.com/MorpheApp/morphe-microg/releases/download/8.0.2-dev.9/microg-8.0.2-dev.9-noicon.apk",
-      "size": 117951021
+      "name": "microg-8.0.2-dev.10-noicon.apk",
+      "download_url": "https://github.com/MorpheApp/morphe-microg/releases/download/8.0.2-dev.10/microg-8.0.2-dev.10-noicon.apk",
+      "size": 118004269
     },
     {
-      "name": "microg-8.0.2-dev.9.apk",
-      "download_url": "https://github.com/MorpheApp/morphe-microg/releases/download/8.0.2-dev.9/microg-8.0.2-dev.9.apk",
-      "size": 117951021
+      "name": "microg-8.0.2-dev.10.apk",
+      "download_url": "https://github.com/MorpheApp/morphe-microg/releases/download/8.0.2-dev.10/microg-8.0.2-dev.10.apk",
+      "size": 118004269
     }
   ]
 }
