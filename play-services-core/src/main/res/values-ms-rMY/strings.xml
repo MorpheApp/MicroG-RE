@@ -157,6 +157,8 @@ Sila tetapkan kata laluan, PIN, atau kunci corak skrin."</string>
     <string name="auth_add_account">Tambah Akaun</string>
     <string name="pref_add_account_summary">Tambah akaun Google</string>
     <string name="pref_gcm_enable_mcs_summary">Cloud Messaging ialah penyedia pemberitahuan tolak yang digunakan oleh banyak aplikasi pihak ketiga. Untuk menggunakannya, anda mesti mengaktifkan pendaftaran peranti.</string>
+    <string name="pref_gcm_background_notification_title">Notifikasi latar belakang</string>
+    <string name="pref_gcm_background_notification_summary">Sembunyikan notifikasi tetap tanpa mematikan notifikasi kemas kini</string>
     <string name="pref_about_title">Mengenai MicroG</string>
     <string name="pref_hide_launcher_icon">Sembunyikan ikon dalam pelancar</string>
     <string name="hide_launcher_icon_dialog_message">Jika didayakan, MicroG akan disembunyikan dalam pelancar aplikasi anda. MicroG boleh dibuka daripada maklumat aplikasi yang terdapat dalam senarai aplikasi sistem peranti anda.</string>

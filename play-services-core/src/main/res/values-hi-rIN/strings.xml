@@ -64,6 +64,9 @@
     <string name="auth_action_step_perform_content_description">यह स्टेप पूरा करने के लिए क्लिक करें</string>
     <string name="auth_action_step_completed_content_description">स्टेप पूरा हुआ</string>
     <string name="auth_action_activity_finish">पूरा करें</string>
+    <string name="auth_family_link_title">Family Link की निगरानी की पुष्टि करें</string>
+    <string name="auth_family_link_message">Android पर इस खाते की Family Link द्वारा निगरानी की पुष्टि करने के लिए %1$s चुनें। अगर Google को निगरानी की आवश्यकता हो, तो MicroG अपना डिवाइस ID भेजे बिना, अनुमति प्राप्त ऐप्स के लिए साइन-इन अनुरोधों को फिर से आज़माने का प्रयास कर सकता है। Family Link चालू रहता है।</string>
+    <string name="auth_family_link_mismatch">इस डिवाइस पर %1$s के लिए Family Link की निगरानी की पुष्टि नहीं की जा सकी।</string>
     <string name="signin_picker_title">एक अकाउंट चुनें</string>
     <string name="signin_picker_subtitle"><xliff:g example="F-Droid">%1$s</xliff:g> पर आगे बढ़ने के लिए</string>
     <string name="signin_picker_add_account_label">एक और अकाउंट जोड़ें</string>
@@ -181,6 +184,8 @@
     <string name="pref_gcm_enable_mcs_summary">क्लाउड मैसेजिंग एक पुश सूचना प्रदाता है जिसका उपयोग कई तृतीय-पक्ष एप्लिकेशन करते हैं। इसका उपयोग करने के लिए आपको डिवाइस पंजीकरण सक्षम करना होगा।</string>
     <string name="pref_gcm_confirm_new_apps_title">नए ऐप के लिए सत्यापन मांगें</string>
     <string name="pref_gcm_confirm_new_apps_summary">एक नए ऐप को पुश नोटिफिकेशन के लिए रजिस्टर करने की अनुमति मांगें</string>
+    <string name="pref_gcm_background_notification_title">बैकग्राउंड नोटिफिकेशन</string>
+    <string name="pref_gcm_background_notification_summary">अपडेट नोटिफिकेशन बंद किए बिना स्थायी नोटिफिकेशन को छिपाएं</string>
     <string name="pref_about_title">MicroG के बारे में</string>
     <string name="pref_hide_launcher_icon">लॉन्चर में आइकन छुपाएं</string>
     <string name="hide_launcher_icon_dialog_message">यद सकषम किया जाता है, तो MicroG आपके ऐप लॉन्चर में छिपा दिया जाएगा। MicroG को आपके डिवाइस सिस्टम ऐप सूची में मौजूद ऐप जानकारी से खोला जा सकता है।</string>

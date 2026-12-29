@@ -149,6 +149,8 @@
     <string name="prefcat_authentication">प्रमाणीकरण</string>
     <string name="pref_add_account_summary">Google खाते जोडा</string>
     <string name="pref_gcm_enable_mcs_summary">Cloud Messaging हा एक पुश नोटिफिकेशन प्रोव्हायडर आहे जो अनेक थर्ड-पार्टी ॲप्लिकेशन्सद्वारे वापरला जातो. याचा वापर करण्यासाठी तुम्ही डिव्हाइस नोंदणी सक्षम करणे आवश्यक आहे.</string>
+    <string name="pref_gcm_background_notification_title">पार्श्वभूमी सूचना</string>
+    <string name="pref_gcm_background_notification_summary">अपडेट सूचना बंद न करता कायमस्वरूपी सूचना लपवा</string>
     <string name="pref_about_title">MicroG बद्दल</string>
     <string name="pref_hide_launcher_icon">लाँचरमध्ये आयकॉन लपवा</string>
     <string name="hide_launcher_icon_dialog_message">सक्षम केल्यास, MicroG तुमच्या ॲप लॉन्चरमध्ये लपवले जाईल. तुमच्या डिव्हाइसच्या सिस्टम ॲप सूचीमधील ॲप माहितीमधून MicroG उघडता येईल.</string>

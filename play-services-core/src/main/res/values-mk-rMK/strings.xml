@@ -64,6 +64,9 @@
     <string name="auth_action_step_perform_content_description">Кликнете за да го извршите чекорот</string>
     <string name="auth_action_step_completed_content_description">Чекорот е завршен</string>
     <string name="auth_action_activity_finish">Заврши</string>
+    <string name="auth_family_link_title">Потврдете го надзорот на Family Link</string>
+    <string name="auth_family_link_message">Изберете %1$s за да потврдите дека Family Link го надгледува оваа сметка на Android. Ако Google бара надзор, MicroG може повторно да ги обиде барањата за најава за дозволените апликации без да го испрати својот сопствен ID на уредот. Family Link останува вклучен.</string>
+    <string name="auth_family_link_mismatch">Не можеше да се потврди надзорот на Family Link за %1$s на овој уред.</string>
     <string name="signin_picker_title">Изберете сметка</string>
     <string name="signin_picker_subtitle">за да продолжите кон <xliff:g example="F-Droid">%1$s</xliff:g></string>
     <string name="signin_picker_add_account_label">Додај друга сметка</string>
@@ -165,6 +168,7 @@
     <string name="pref_accounts_backup_warning_message">Ова ги запишува вашите сметки и токени за најава (SID/LSID) во датотека. Секој што ќе ја добие оваа датотека може да пристапи до вашите сметки, па затоа чувајте ја безбедно и никогаш не споделувајте ја.</string>
     <string name="button_backup_accounts">Резервирај</string>
     <string name="snackbar_accounts_backed_up">Сметките се резервирани</string>
+    <string name="snackbar_accounts_restored">Вратени се %1$d сметка(и)</string>
     <string name="snackbar_accounts_export_failed">Резервирањето не успеа</string>
     <string name="snackbar_accounts_import_failed">Враќањето не успеа</string>
     <string name="prefcat_youtube_activity">YouTube Активност</string>
@@ -180,6 +184,8 @@
     <string name="pref_gcm_enable_mcs_summary">Cloud Messaging е давател на push известувања што се користи од многу апликации од трети страни. За да го користите, мора да овозможите регистрација на уредот.</string>
     <string name="pref_gcm_confirm_new_apps_title">Потврди ги новите апликации</string>
     <string name="pref_gcm_confirm_new_apps_summary">Прашајте пред да регистрирате нова апликација за да примате push известувања</string>
+    <string name="pref_gcm_background_notification_title">Нотификација во позадина</string>
+    <string name="pref_gcm_background_notification_summary">Скриј ја постојаната нотификација без да ги исклучиш нотификациите за ажурирање</string>
     <string name="pref_about_title">За MicroG</string>
     <string name="pref_hide_launcher_icon">Сокриј ја иконата во launcher-от</string>
     <string name="hide_launcher_icon_dialog_message">Ако е овозможено, MicroG ќе биде skjалан во вашиот ланчер за апликации. MicroG може да се отвори од информациите за апликацијата што се наоѓаат во листата на системски апликации на вашиот уред.</string>
@@ -451,6 +457,7 @@
     <string name="family_management_delete_family_password_title">Потврдете ја лозинката за да избришете семејна група</string>
     <string name="family_management_remove_member_password_title">Потврдете ја лозинката за да го отстраните \"%s\"</string>
     <string name="family_management_invite_family_member">Поканете членови на семејството</string>
+    <string name="family_management_invite_slots_left">Остануваат %1$d покани</string>
     <string name="family_management_cancel_invite">Откажете ја поканата</string>
     <string name="family_management_cancel_invite_success">Поканата е успешно откажана</string>
     <string name="family_management_cancel_invite_error">Проблем при откажувањето на поканата. Обидете се повторно.</string>

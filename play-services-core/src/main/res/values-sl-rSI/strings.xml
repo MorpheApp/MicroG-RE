@@ -64,6 +64,9 @@ Nastavite geslo, PIN ali vzorec za zaklepanje zaslona."</string>
     <string name="auth_action_step_perform_content_description">Kliknite za izvedbo koraka</string>
     <string name="auth_action_step_completed_content_description">Korak zaključen</string>
     <string name="auth_action_activity_finish">Končaj</string>
+    <string name="auth_family_link_title">Potrdite nadzor Family Link</string>
+    <string name="auth_family_link_message">Izberite %1$s, da potrdite, da Family Link nadzoruje ta račun v Androidu. Če Google zahteva nadzor, lahko MicroG ponovno poskusi prijavne zahteve za dovoljene aplikacije, ne da bi pošiljal svoj ID naprave. Family Link ostane vklopljen.</string>
+    <string name="auth_family_link_mismatch">Nadzora Family Link za %1$s na tej napravi ni bilo mogoče potrditi.</string>
     <string name="signin_picker_title">Izberite račun</string>
     <string name="signin_picker_subtitle">za nadaljevanje pri <xliff:g example="F-Droid">%1$s</xliff:g></string>
     <string name="signin_picker_add_account_label">Dodaj še en račun</string>
@@ -181,6 +184,8 @@ Nastavite geslo, PIN ali vzorec za zaklepanje zaslona."</string>
     <string name="pref_gcm_enable_mcs_summary">Cloud Messaging je ponudnik potisnih obvestil, ki ga uporabljajo številne tretje aplikacije. Za njegovo uporabo morate omogočiti registracijo naprave.</string>
     <string name="pref_gcm_confirm_new_apps_title">Potrdite nove aplikacije</string>
     <string name="pref_gcm_confirm_new_apps_summary">Vprašaj pred registracijo nove aplikacije za prejem potisnih obvestil</string>
+    <string name="pref_gcm_background_notification_title">Ozadnje obvestilo</string>
+    <string name="pref_gcm_background_notification_summary">Skrij trajno obvestilo, ne da bi izklopili obvestila o posodobitvah</string>
     <string name="pref_about_title">O MicroG</string>
     <string name="pref_hide_launcher_icon">Skrij ikono v lanserju</string>
     <string name="hide_launcher_icon_dialog_message">Če je omogočeno, bo MicroG skrit v zaganjalniku aplikacij. MicroG lahko odprete iz podatkov o aplikaciji, ki jih najdete na seznamu sistemskih aplikacij v vaši napravi.</string>

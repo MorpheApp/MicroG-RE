@@ -64,6 +64,9 @@ Sicela usethele ipasiwedi, i-PIN, noma ukuvalwa kwesikrini kwephethamu."</string
     <string name="auth_action_step_perform_content_description">Chofoza ukuze wenze isinyathelo</string>
     <string name="auth_action_step_completed_content_description">Isinyathelo siphelile</string>
     <string name="auth_action_activity_finish">Qeda</string>
+    <string name="auth_family_link_title">Qinisekisa ukuqapha kwe-Family Link</string>
+    <string name="auth_family_link_message">Khetha %1$s ukuze uqinisekise ukuthi i-Family Link iqapha le akhawunti ku-Android. Uma i-Google idinga ukuqapha, i-MicroG ingazama futhi izicelo zokungena ngemvume zezinhlelo zokusebenza ezivunyelwe ngaphandle kokuthumela i-ID yayo yedivayisi. I-Family Link ihlala ivuliwe.</string>
+    <string name="auth_family_link_mismatch">Akukwazanga ukuqinisekisa ukuqapha kwe-Family Link ku-%1$s kule divayisi.</string>
     <string name="signin_picker_title">Khetha i-akhawunti</string>
     <string name="signin_picker_subtitle">ukuze uqhubekele ku <xliff:g example="F-Droid">%1$s</xliff:g></string>
     <string name="signin_picker_add_account_label">Yengeza enye i-akhawunti</string>
@@ -182,6 +185,8 @@ other:Buyiselwe ama-akhawunti %1$d</string>
     <string name="pref_gcm_enable_mcs_summary">I-Cloud Messaging ngumhlinzeki wezaziso zokuphusha osetshenziswa izinhlelo eziningi zangaphandle. Ukuze ukusebenzise, kumele uvule ukubhalisa kwedivayisi.</string>
     <string name="pref_gcm_confirm_new_apps_title">Qinisekisa izinhlelo ezintsha</string>
     <string name="pref_gcm_confirm_new_apps_summary">Buza ngaphambi kokubhalisa uhlelo olusha ukuze luthole izaziso ze-push</string>
+    <string name="pref_gcm_background_notification_title">Isaziso sengemuva</string>
+    <string name="pref_gcm_background_notification_summary">Fihla isaziso esihlala khona ngaphandle kokucisha izaziso zokuvuselelwa</string>
     <string name="pref_about_title">Mayelana ne-MicroG</string>
     <string name="pref_hide_launcher_icon">Fihla i-icon ku-launcher</string>
     <string name="hide_launcher_icon_dialog_message">Uma ikhishwe, i-MicroG izofihla ku-app launcher yakho. I-MicroG ingavulwa ku-app info etholakala ohlwini lwe-system app lwedivayisi yakho.</string>

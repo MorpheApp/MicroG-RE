@@ -64,6 +64,9 @@ Configure uma senha, PIN ou padrão de bloqueio de tela."</string>
     <string name="auth_action_step_perform_content_description">Clique para executar a etapa</string>
     <string name="auth_action_step_completed_content_description">Etapa concluída</string>
     <string name="auth_action_activity_finish">Concluir</string>
+    <string name="auth_family_link_title">Confirmar supervisão do Family Link</string>
+    <string name="auth_family_link_message">Escolha %1$s para confirmar que o Family Link supervisiona esta conta no Android. Se o Google exigir supervisão, o MicroG pode tentar novamente as solicitações de login para os apps permitidos sem enviar o próprio ID do dispositivo. O Family Link continua ativado.</string>
+    <string name="auth_family_link_mismatch">Não foi possível confirmar a supervisão do Family Link para %1$s neste dispositivo.</string>
     <string name="signin_picker_title">Escolha uma conta</string>
     <string name="signin_picker_subtitle">para continuar para <xliff:g example="F-Droid">%1$s</xliff:g></string>
     <string name="signin_picker_add_account_label">Adicionar outra conta</string>
@@ -181,6 +184,8 @@ Configure uma senha, PIN ou padrão de bloqueio de tela."</string>
     <string name="pref_gcm_enable_mcs_summary">O Cloud Messaging é um provedor de notificações push usado por muitos aplicativos de terceiros. Para usá-lo, você deve ativar o registro do dispositivo.</string>
     <string name="pref_gcm_confirm_new_apps_title">Confirmar novos aplicativos</string>
     <string name="pref_gcm_confirm_new_apps_summary">Perguntar antes de registrar um novo aplicativo para receber notificações push</string>
+    <string name="pref_gcm_background_notification_title">Notificação em segundo plano</string>
+    <string name="pref_gcm_background_notification_summary">Ocultar a notificação persistente sem desativar as notificações de atualização</string>
     <string name="pref_about_title">Sobre o MicroG</string>
     <string name="pref_hide_launcher_icon">Ocultar ícone do launcher</string>
     <string name="hide_launcher_icon_dialog_message">Se ativado, MicroG será ocultado no seu launcher de aplicativos. MicroG pode ser aberto a partir das informações do aplicativo encontradas na lista de aplicativos do sistema do seu dispositivo.</string>
@@ -527,7 +532,7 @@ As pessoas com quem você compartilha continuarão vendo sua última localizaç�
     <!-- Shown when MicroG 7 or older, which has another package name, is still installed. -->
     <string name="legacy_microg_title">O MicroG antigo ainda está instalado</string>
     <string name="legacy_microg_uninstall_message">Suas contas foram copiadas do MicroG antigo v%1$s, e nenhum aplicativo instalado parece mais utilizá-lo.\n\nVocê deseja desinstalar o MicroG antigo?</string>
-    <string name="legacy_microg_in_use_message">Suas contas foram copiadas do MicroG antigo v%1$s, mas estes aplicativos ainda o utilizam:\n\n%2$s\n\nAplique os patches neles novamente com os patches mais recentes para usar o novo MicroG. Então o MicroG antigo poderá ser desinstalado.</string>
+    <string name="legacy_microg_in_use_message">Suas contas foram copiadas do MicroG antigo v%1$s, mas estes aplicativos ainda o utilizam:\n\n%2$s\n\nModifique-os novamente com as modificações mais recentes para usar o novo MicroG. Depois, o MicroG antigo poderá ser desinstalado.</string>
     <string name="legacy_microg_uninstall">Desinstalar</string>
     <string name="legacy_microg_notification_text">Nenhum aplicativo parece mais utilizá-lo. Toque para desinstalá-lo.</string>
     <string name="morphe_sign_in_with_google_microg_label">Fazer login com o Google via MicroG</string>

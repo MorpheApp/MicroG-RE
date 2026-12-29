@@ -64,6 +64,9 @@ Imposta una password, un PIN o un blocco schermo con schema."</string>
     <string name="auth_action_step_perform_content_description">Clicca per eseguire il passaggio</string>
     <string name="auth_action_step_completed_content_description">Passaggio completato</string>
     <string name="auth_action_activity_finish">Fine</string>
+    <string name="auth_family_link_title">Conferma la supervisione di Family Link</string>
+    <string name="auth_family_link_message">Scegli %1$s per confermare che Family Link supervisiona questo account su Android. Se Google richiede la supervisione, MicroG può riprovare le richieste di accesso per le app consentite senza inviare il proprio ID dispositivo. Family Link rimane attivo.</string>
+    <string name="auth_family_link_mismatch">Impossibile confermare la supervisione di Family Link per %1$s su questo dispositivo.</string>
     <string name="signin_picker_title">Scegli un account</string>
     <string name="signin_picker_subtitle">per continuare su <xliff:g example="F-Droid">%1$s</xliff:g></string>
     <string name="signin_picker_add_account_label">Aggiungi un altro account</string>
@@ -181,6 +184,8 @@ Imposta una password, un PIN o un blocco schermo con schema."</string>
     <string name="pref_gcm_enable_mcs_summary">Cloud Messaging è un fornitore di notifiche push utilizzato da molte applicazioni di terze parti. Per utilizzarlo, devi abilitare la registrazione del dispositivo.</string>
     <string name="pref_gcm_confirm_new_apps_title">Conferma le nuove app</string>
     <string name="pref_gcm_confirm_new_apps_summary">Chiedi prima di registrare una nuova app per ricevere le notifiche push</string>
+    <string name="pref_gcm_background_notification_title">Notifica in background</string>
+    <string name="pref_gcm_background_notification_summary">Nascondi la notifica persistente senza disattivare le notifiche di aggiornamento</string>
     <string name="pref_about_title">Informazioni su MicroG</string>
     <string name="pref_hide_launcher_icon">Nascondi icona nel launcher</string>
     <string name="hide_launcher_icon_dialog_message">Se abilitato, MicroG sarà nascosto nel launcher delle app. MicroG può essere aperto dalle informazioni dell\'app presenti nell\'elenco delle app di sistema del dispositivo.</string>

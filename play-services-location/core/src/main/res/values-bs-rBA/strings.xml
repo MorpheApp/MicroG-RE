@@ -48,6 +48,7 @@
     <string name="location_data_export_wifi_title">Izvezi lokalnu bazu podataka o Wi-Fi lokaciji</string>
     <string name="location_data_export_cell_title">Izvezi lokalnu bazu podataka o lokaciji baznih stanica</string>
     <string name="location_data_import_title">Uvezi podatke o lokaciji iz datoteke</string>
+    <string name="location_data_import_result_toast">Uvezeno %1$d zapisa.</string>
     <string name="prefcat_location_timeline_title">Google Maps Timeline</string>
     <string name="pref_location_timeline_title">Omogući historiju lokacije</string>
     <string name="pref_location_timeline_summary">"Periodično zapisujte svoje informacije o lokaciji i učinite ih dostupnim za Google Maps Timeline."</string>

@@ -64,6 +64,9 @@ Silakan atur kata sandi, PIN, atau pola kunci layar."</string>
     <string name="auth_action_step_perform_content_description">Klik untuk menyiapkan</string>
     <string name="auth_action_step_completed_content_description">Penyiapan selesai</string>
     <string name="auth_action_activity_finish">Selesai</string>
+    <string name="auth_family_link_title">Konfirmasi pengawasan Family Link</string>
+    <string name="auth_family_link_message">Pilih %1$s untuk mengonfirmasi bahwa Family Link mengawasi akun ini di Android. Jika Google memerlukan pengawasan, MicroG dapat mencoba ulang permintaan masuk untuk aplikasi yang diizinkan tanpa mengirimkan ID perangkatnya sendiri. Family Link tetap aktif.</string>
+    <string name="auth_family_link_mismatch">Tidak dapat mengonfirmasi pengawasan Family Link untuk %1$s di perangkat ini.</string>
     <string name="signin_picker_title">Pilih akun</string>
     <string name="signin_picker_subtitle">untuk melanjutkan ke <xliff:g example="F-Droid">%1$s</xliff:g></string>
     <string name="signin_picker_add_account_label">Tambahkan akun lain</string>
@@ -181,6 +184,8 @@ Silakan atur kata sandi, PIN, atau pola kunci layar."</string>
     <string name="pref_gcm_enable_mcs_summary">Cloud Messaging adalah penyedia notifikasi push yang digunakan oleh banyak aplikasi pihak ketiga. Untuk menggunakannya, Anda harus mengaktifkan pendaftaran perangkat.</string>
     <string name="pref_gcm_confirm_new_apps_title">Konfirmasi aplikasi baru</string>
     <string name="pref_gcm_confirm_new_apps_summary">Tanya sebelum mendaftarkan aplikasi baru untuk menerima notifikasi dorong</string>
+    <string name="pref_gcm_background_notification_title">Notifikasi latar belakang</string>
+    <string name="pref_gcm_background_notification_summary">Sembunyikan notifikasi persisten tanpa menonaktifkan notifikasi pembaruan</string>
     <string name="pref_about_title">Tentang MicroG</string>
     <string name="pref_hide_launcher_icon">Sembunyikan ikon di peluncur</string>
     <string name="hide_launcher_icon_dialog_message">Jika diaktifkan, MicroG akan disembunyikan di peluncur aplikasi Anda. MicroG dapat dibuka dari info aplikasi yang ada di daftar aplikasi sistem perangkat Anda.</string>

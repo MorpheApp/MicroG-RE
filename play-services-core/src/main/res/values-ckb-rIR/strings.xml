@@ -64,6 +64,9 @@
     <string name="auth_action_step_perform_content_description">کلیک بکە بۆ جێبەجێکردنی هەنگاوەکە</string>
     <string name="auth_action_step_completed_content_description">هەنگاوەکە تەواو بوو</string>
     <string name="auth_action_activity_finish">کۆتایی</string>
+    <string name="auth_family_link_title">پشتڕاستکردنەوەی چاودێری Family Link</string>
+    <string name="auth_family_link_message">بۆ پشتڕاستکردنەوەی ئەوەی Family Link لەسەر ئەندرۆید ئەم هەژمارە چاودێری دەکات، %1$s هەڵبژێرە. ئەگەر Google پێویستی بە چاودێری بوو، MicroG دەتوانێت داواکارییەکانی چوونەژوورەوە بۆ ئەپە ڕێپێدراوەکان دووبارە هەوڵبدات بەبێ ناردنی ناسنامەی ئامێری خۆی. Family Link هەر چالاک دەمێنێتەوە.</string>
+    <string name="auth_family_link_mismatch">نەتوانرا چاودێری Family Link بۆ %1$s لەسەر ئەم ئامێرە پشتڕاست بکرێتەوە.</string>
     <string name="signin_picker_title">هەژمار هەڵبژێرە</string>
     <string name="signin_picker_subtitle">بۆ بەردەوام بوون بۆ <xliff:g example="F-Droid">%1$s</xliff:g></string>
     <string name="signin_picker_add_account_label">هەژمارێکی تر زیاد بکە</string>
@@ -165,6 +168,7 @@
     <string name="pref_accounts_backup_warning_message">ئەمە هەژمارەکانی تۆ و تۆکنی چوونەژوورەوە (SID/LSID) دەنووسێت بۆ فایلێک. هەر کەسێک ئەم فایلەی دەست بکەوێت دەتوانێت دەستی بە هەژمارەکانت بگات، بۆیە بیپارێزە و هەرگیز بە شێوەیەک بڵاوی مەکە.</string>
     <string name="button_backup_accounts">باک ئەپ</string>
     <string name="snackbar_accounts_backed_up">هەژمارەکان باک ئەپ کران</string>
+    <string name="snackbar_accounts_restored">%1$d هەژمار گەڕێندرایەوە</string>
     <string name="snackbar_accounts_export_failed">باک ئەپەکە سەرکەوتوو نەبوو</string>
     <string name="snackbar_accounts_import_failed">گەڕانەوە سەرکەوتوو نەبوو</string>
     <string name="prefcat_youtube_activity">چالاکی YouTube</string>
@@ -180,6 +184,8 @@
     <string name="pref_gcm_enable_mcs_summary">نامە ناردنی هەور دابینکەرێکی ئاگادارکردنەوەی پاڵنەرە کە لەلایەن زۆرێک لە ئەپەکانی لایەنی سێیەمەوە بەکاردێت. بۆ بەکارهێنانی دەبێت تۆمارکردنی ئامێرەکان چالاک بکەیت.</string>
     <string name="pref_gcm_confirm_new_apps_title">ئەپی نوێ پشتڕاست بکەرەوە</string>
     <string name="pref_gcm_confirm_new_apps_summary">پێش تۆمارکردنی ئەپێکی نوێ پرسیار بکە بۆ وەرگرتنی ئاگادارییەکانی پاڵنەر</string>
+    <string name="pref_gcm_background_notification_title">ئاگانامەی پاشخان</string>
+    <string name="pref_gcm_background_notification_summary">ئاگانامەی بەردەوام بشارەوە بەبێ ئەوەی ئاگانامەکانی نوێکردنەوە ببڕیت</string>
     <string name="pref_about_title">دەربارەی MicroG</string>
     <string name="pref_hide_launcher_icon">شاردنەوەی ئایکۆن لە ڕووکار</string>
     <string name="hide_launcher_icon_dialog_message">ئەگەر چالاک بکرێت، MicroG لە لیستەی ئەپەکانیتدا ون دەبێت. دەتوانیت MicroG لە زانیارییەکانی ئەپ لە لیستی ئەپەکانی سیستەمی ئامێرەکەتدا بکەیتەوە.</string>

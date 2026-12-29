@@ -123,6 +123,8 @@ Tafadhali sanidi nywila, PIN, au kufunga skrini kwa mchoro."</string>
     <string name="auth_add_account">Ongeza Akaunti</string>
     <string name="pref_add_account_summary">Ongeza akaunti ya Google</string>
     <string name="pref_gcm_enable_mcs_summary">Cloud Messaging ni mtoa huduma wa arifa za push anayetumiwa na programu nyingi za upande wa tatu. Ili kuitumia lazima uwezeshe usajili wa kifaa.</string>
+    <string name="pref_gcm_background_notification_title">Arifa ya mandhari</string>
+    <string name="pref_gcm_background_notification_summary">Ficha arifa ya kudumu bila kuzima arifa za sasisho</string>
     <string name="pref_about_title">Kuhusu MicroG</string>
     <string name="pref_hide_launcher_icon">Ficha aikoni kwenye kidownloza</string>
     <string name="hide_launcher_icon_dialog_message">Ikiwashwa, MicroG itafichwa kwenye kianzisha programu chako. MicroG inaweza kufunguliwa kutoka kwenye habari za programu zinazopatikana kwenye orodha ya programu za mfumo wa kifaa chako.</string>

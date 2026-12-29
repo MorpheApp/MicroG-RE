@@ -64,6 +64,9 @@
     <string name="auth_action_step_perform_content_description">انقر لتنفيذ الخطوة</string>
     <string name="auth_action_step_completed_content_description">اكتملت الخطوة</string>
     <string name="auth_action_activity_finish">إنهاء</string>
+    <string name="auth_family_link_title">تأكيد إشراف Family Link</string>
+    <string name="auth_family_link_message">اختر %1$s لتأكيد أن Family Link يشرف على هذا الحساب على Android. إذا طلبت Google الإشراف، يمكن لـ MicroG إعادة محاولة طلبات تسجيل الدخول للتطبيقات المسموح بها دون إرسال معرّف الجهاز الخاص به. يبقى Family Link مفعلًا.</string>
+    <string name="auth_family_link_mismatch">تعذر تأكيد إشراف Family Link على %1$s في هذا الجهاز.</string>
     <string name="signin_picker_title">اختر حسابًا</string>
     <string name="signin_picker_subtitle">للمتابعة إلى <xliff:g example="F-Droid">%1$s</xliff:g></string>
     <string name="signin_picker_add_account_label">أضف حسابًا آخر</string>
@@ -181,6 +184,8 @@
     <string name="pref_gcm_enable_mcs_summary">Cloud Messaging هو مزود إشعارات فورية تستخدمه العديد من تطبيقات الطرف الثالث. لاستخدامه، يجب عليك تفعيل تسجيل الجهاز.</string>
     <string name="pref_gcm_confirm_new_apps_title">تأكيد التطبيقات الجديدة</string>
     <string name="pref_gcm_confirm_new_apps_summary">اسأل قبل تسجيل تطبيق جديد لتلقي الإشعارات الفورية</string>
+    <string name="pref_gcm_background_notification_title">إشعار الخلفية</string>
+    <string name="pref_gcm_background_notification_summary">إخفاء الإشعار المستمر دون إيقاف إشعارات التحديث</string>
     <string name="pref_about_title">حول MicroG</string>
     <string name="pref_hide_launcher_icon">إخفاء الأيقونة من الشاشة الرئيسية</string>
     <string name="hide_launcher_icon_dialog_message">عند التفعيل، سيتم إخفاء MicroG من مشغل التطبيقات. يمكنك فتح MicroG من صفحة معلومات التطبيق الموجودة في قائمة تطبيقات النظام بجهازك.</string>

@@ -64,6 +64,9 @@ Nustatykite ekrano užraktą naudodami slaptažodį, PIN kodą arba šabloną."<
     <string name="auth_action_step_perform_content_description">Bakstelėkite, kad atliktumėte veiksmą</string>
     <string name="auth_action_step_completed_content_description">Veiksmas atliktas</string>
     <string name="auth_action_activity_finish">Baigti</string>
+    <string name="auth_family_link_title">Patvirtinti Family Link priežiūrą</string>
+    <string name="auth_family_link_message">Pasirinkite %1$s, kad patvirtintumėte, jog Family Link prižiūri šią paskyrą Android įrenginyje. Jei Google reikalauja priežiūros, MicroG gali pakartotinai bandyti prisijungimo užklausas leistinoms programoms neiškeldamas savo įrenginio ID. Family Link lieka įjungtas.</string>
+    <string name="auth_family_link_mismatch">Šiame įrenginyje nepavyko patvirtinti Family Link priežiūros %1$s.</string>
     <string name="signin_picker_title">Pasirinkite paskyrą</string>
     <string name="signin_picker_subtitle">kad galėtumėte toliau naudoti <xliff:g example="F-Droid">%1$s</xliff:g></string>
     <string name="signin_picker_add_account_label">Pridėti papildomą paskyrą</string>
@@ -181,6 +184,8 @@ Nustatykite ekrano užraktą naudodami slaptažodį, PIN kodą arba šabloną."<
     <string name="pref_gcm_enable_mcs_summary">Cloud Messaging yra stumiamųjų pranešimų teikėjas, kurį naudoja daug trečiųjų šalių programų. Norėdami naudotis šia paslauga, turite įjungti įrenginio registraciją.</string>
     <string name="pref_gcm_confirm_new_apps_title">Patvirtinti naujas programėles</string>
     <string name="pref_gcm_confirm_new_apps_summary">Klausti prieš registruojant naują programėlę stumimo pranešimų gavimui</string>
+    <string name="pref_gcm_background_notification_title">Foninis pranešimas</string>
+    <string name="pref_gcm_background_notification_summary">Paslėpti nuolatinį pranešimą neišjungiant atnaujinimo pranešimų</string>
     <string name="pref_about_title">Apie „MicroG“</string>
     <string name="pref_hide_launcher_icon">Slėpti piktogramą programų sąraše</string>
     <string name="hide_launcher_icon_dialog_message">Jei įjungta, MicroG bus paslėptas programų sąraše. MicroG galima atidaryti iš programos informacijos, esančios įrenginio sistemos programų sąraše.</string>

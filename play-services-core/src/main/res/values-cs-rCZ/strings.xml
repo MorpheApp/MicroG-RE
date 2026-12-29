@@ -64,6 +64,9 @@ Nastavte prosím heslo, PIN nebo obrazce na zámku."</string>
     <string name="auth_action_step_perform_content_description">Klepnutím provedete krok</string>
     <string name="auth_action_step_completed_content_description">Krok byl dokončen</string>
     <string name="auth_action_activity_finish">Dokončit</string>
+    <string name="auth_family_link_title">Potvrdit dohled služby Family Link</string>
+    <string name="auth_family_link_message">Vyberte %1$s a potvrďte, že Family Link dohlíží na tento účet v Androidu. Pokud Google vyžaduje dohled, MicroG může opakovat žádosti o přihlášení pro povolené aplikace bez odeslání vlastního ID zařízení. Family Link zůstane zapnutý.</string>
+    <string name="auth_family_link_mismatch">Na tomto zařízení se nepodařilo potvrdit dohled služby Family Link pro %1$s.</string>
     <string name="signin_picker_title">Vyberte účet</string>
     <string name="signin_picker_subtitle">pro pokračování do aplikace <xliff:g example="F-Droid">%1$s</xliff:g></string>
     <string name="signin_picker_add_account_label">Přidat další účet</string>
@@ -181,6 +184,8 @@ Nastavte prosím heslo, PIN nebo obrazce na zámku."</string>
     <string name="pref_gcm_enable_mcs_summary">Cloud Messaging poskytuje push od notifikace, particularly používané múltiple aplikacemi. K použíe toho by povolit registraci zařízenia.</string>
     <string name="pref_gcm_confirm_new_apps_title">Potvrdit nové aplikace</string>
     <string name="pref_gcm_confirm_new_apps_summary">Zeptejte před registrací nové aplikace pro přijímání oznámení</string>
+    <string name="pref_gcm_background_notification_title">Upozornění na pozadí</string>
+    <string name="pref_gcm_background_notification_summary">Skrýt trvalé oznámení, aniž by se vypnula oznámení o aktualizacích</string>
     <string name="pref_about_title">O MicroG</string>
     <string name="pref_hide_launcher_icon">Skrýt ikonu ve spouštěči</string>
     <string name="hide_launcher_icon_dialog_message">Pokud povolíte, MicroG bude skryt v seznamu aplikací. MicroG lze otevřít z informací o aplikaci, které naleznete v seznamu systémových aplikací v zařízení.</string>

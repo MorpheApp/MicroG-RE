@@ -123,6 +123,8 @@ Ji kerema xwe şîfreyek, PINek, an qulkirineke şablonê bicihkînin."</string>
     <string name="auth_add_account">Hesabê Zêde Bike</string>
     <string name="pref_add_account_summary">Hesaba Google zêde bike</string>
     <string name="pref_gcm_enable_mcs_summary">Cloud Messaging dabeşkerê agahdarkirinên push e ku ji hêla gelek sepanên third-party ve tê bikaranîn. Ji bo bikaranîna wê, divê hûn tomarkirina amûrê çalak bikin.</string>
+    <string name="pref_gcm_background_notification_title">Agahdariya paşperdê</string>
+    <string name="pref_gcm_background_notification_summary">Agahdariya mayî veşêre bêyî ku agahdariyên nûvekirinê bigire</string>
     <string name="pref_about_title">Derbarê MicroG de</string>
     <string name="pref_hide_launcher_icon">Îkona launcherê veşêre</string>
     <string name="hide_launcher_icon_dialog_message">Heke hatîn çalakkirin, MicroG dê di launcher-a appên te de veşartî be. MicroG dikare ji agahiyên appê yên di lîsteya appên sîstemê ya amûrê de bê vekirin.</string>

@@ -64,6 +64,9 @@ Mangyaring mag-set up ng password, PIN, o pattern lock screen."</string>
     <string name="auth_action_step_perform_content_description">I-click upang isagawa ang hakbang</string>
     <string name="auth_action_step_completed_content_description">Nakumpleto ang hakbang</string>
     <string name="auth_action_activity_finish">Tapos</string>
+    <string name="auth_family_link_title">Kumpirmahin ang pangangasiwa ng Family Link</string>
+    <string name="auth_family_link_message">Piliin ang %1$s upang kumpirmahin na pinangangasiwaan ng Family Link ang account na ito sa Android. Kung nangangailangan ng pangangasiwa ang Google, maaaring subukang muli ng MicroG ang mga kahilingan sa pag-sign in para sa mga pinapayagang app nang hindi ipinapadala ang sarili nitong device ID. Mananatiling naka-on ang Family Link.</string>
+    <string name="auth_family_link_mismatch">Hindi makumpirma ang pangangasiwa ng Family Link para sa %1$s sa device na ito.</string>
     <string name="signin_picker_title">Pumili ng account</string>
     <string name="signin_picker_subtitle">upang magpatuloy sa <xliff:g example="F-Droid">%1$s</xliff:g></string>
     <string name="signin_picker_add_account_label">Magdagdag ng ibang account</string>
@@ -181,6 +184,8 @@ Mangyaring mag-set up ng password, PIN, o pattern lock screen."</string>
     <string name="pref_gcm_enable_mcs_summary">Ang Cloud Messaging ay isang provider ng push notification na ginagamit ng maraming third-party na application. Upang magamit ito, dapat mong paganahin ang pagrerehistro ng device.</string>
     <string name="pref_gcm_confirm_new_apps_title">Kumpirmahin ang mga bagong aplikasyon</string>
     <string name="pref_gcm_confirm_new_apps_summary">Tanungin bago magrehistro ng bagong aplikasyon upang makatanggap ng mga abiso</string>
+    <string name="pref_gcm_background_notification_title">Notipikasyon sa background</string>
+    <string name="pref_gcm_background_notification_summary">Itago ang persistent na notipikasyon nang hindi pinapatay ang mga notipikasyon sa pag-update</string>
     <string name="pref_about_title">Tungkol sa MicroG</string>
     <string name="pref_hide_launcher_icon">Itago ang icon sa launcher</string>
     <string name="hide_launcher_icon_dialog_message">Kung pinagana, itatago ang MicroG sa iyong app launcher. Maaaring buksan ang MicroG mula sa app info na matatagpuan sa listahan ng system app ng iyong device.</string>

@@ -64,6 +64,9 @@
     <string name="auth_action_step_perform_content_description">點擊以執行步驟</string>
     <string name="auth_action_step_completed_content_description">步驟已完成</string>
     <string name="auth_action_activity_finish">完成</string>
+    <string name="auth_family_link_title">確認 Family Link 監護</string>
+    <string name="auth_family_link_message">選擇 %1$s 以確認此帳戶在 Android 上由 Family Link 監護。如果 Google 要求監護，MicroG 可以在不傳送其自身裝置 ID 的情況下，為允許的應用程式重試登入請求。Family Link 將保持開啟。</string>
+    <string name="auth_family_link_mismatch">無法在此裝置上確認 %1$s 的 Family Link 監護。</string>
     <string name="signin_picker_title">選擇帳戶</string>
     <string name="signin_picker_subtitle">繼續前往 <xliff:g example="F-Droid">%1$s</xliff:g></string>
     <string name="signin_picker_add_account_label">新增其他帳戶</string>
@@ -181,6 +184,8 @@
     <string name="pref_gcm_enable_mcs_summary">雲端訊息是許多第三方應用程式使用的推播通知供應商。要使用它，您必須啟用裝置註冊。</string>
     <string name="pref_gcm_confirm_new_apps_title">確認新的應用程式</string>
     <string name="pref_gcm_confirm_new_apps_summary">在重新註冊應用程式以接收推播通知前詢問。</string>
+    <string name="pref_gcm_background_notification_title">背景通知</string>
+    <string name="pref_gcm_background_notification_summary">在不關閉更新通知的情況下，隱藏常駐通知</string>
     <string name="pref_about_title">關於 MicroG</string>
     <string name="pref_hide_launcher_icon">隱藏啟動器圖示</string>
     <string name="hide_launcher_icon_dialog_message">若啟用，MicroG 將在應用程式啟動器中隱藏。可從裝置系統應用程式清單中的應用程式資訊開啟 MicroG。</string>

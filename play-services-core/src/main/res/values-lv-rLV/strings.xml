@@ -134,6 +134,8 @@ Lūdzu, iestatiet paroles, PIN koda vai raksta bloķēšanu ekrānam."</string>
     <string name="prefcat_applications">Lietotnes</string>
     <string name="pref_add_account_summary">Pievienot Google kontu</string>
     <string name="pref_gcm_enable_mcs_summary">Cloud Messaging ir push paziņojumu pakalpojums, ko izmanto daudzas trešo pušu lietotnes. Lai to izmantotu, jums ir jāaktivizē ierīces reģistrācija.</string>
+    <string name="pref_gcm_background_notification_title">Fona paziņojums</string>
+    <string name="pref_gcm_background_notification_summary">Slēpt pastāvīgo paziņojumu, neizslēdzot atjauninājumu paziņojumus</string>
     <string name="pref_about_title">Par MicroG</string>
     <string name="pref_hide_launcher_icon">Slēpt ikonu palavā</string>
     <string name="hide_launcher_icon_dialog_message">Ja šī opcija ir iespējota, MicroG tiks slēpts jūsu lietotņu sarakstā. MicroG var atvērt no lietotnes informācijas, kas atrodas jūsu ierīces sistēmas lietotņu sarakstā.</string>

@@ -183,6 +183,8 @@
     <string name="pref_gcm_enable_mcs_summary">Cloud Messaging হৈছে এটা পুছ নোটিফিকেচন প্ৰদানকাৰী যিটো বহুতো তৃতীয় পক্ষৰ এপ্লিকেচনৰ দ্বাৰা ব্যৱহাৰ কৰা হয়। ইয়াক ব্যৱহাৰ কৰিবলৈ আপুনি ডিভাইচ ৰেজিষ্ট্ৰেচন সক্ৰিয় কৰিব লাগিব।</string>
     <string name="pref_gcm_confirm_new_apps_title">নতুন এপসমূহ নিশ্চিত কৰক</string>
     <string name="pref_gcm_confirm_new_apps_summary">পুছ নোটিফিকেচন লাভ কৰিবলৈ নতুন এপ ৰিজীষ্ট্ৰ কৰাৰ আগতে সুধক</string>
+    <string name="pref_gcm_background_notification_title">বেকগ্ৰাউণ্ড নটিফিকেচন</string>
+    <string name="pref_gcm_background_notification_summary">আপডেট নটিফিকেচনসমূহ বন্ধ নকৰাকৈ স্থায়ী নটিফিকেচনটো লুকুৱাই ৰাখক</string>
     <string name="pref_about_title">MicroGৰ বিষয়ে</string>
     <string name="pref_hide_launcher_icon">লনচৰত আইকনটো লুকুৱাই ৰাখক</string>
     <string name="hide_launcher_icon_dialog_message">সক্ৰিয় কৰিলে, আপোনাৰ এপ লঞ্চাৰত MicroG লুকাই থাকিব। আপোনাৰ ডিভাইচৰ চিষ্টেম এপ তালিকাৰ এপ ইনফোৰ পৰা MicroG খোলাৰ পৰিবৰ্তে।</string>

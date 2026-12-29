@@ -64,6 +64,9 @@ Google-ის მოწყობილობის რეგისტრაც�
     <string name="auth_action_step_perform_content_description">დააჭირეთ ნაბიჯის შესასრულებლად</string>
     <string name="auth_action_step_completed_content_description">ნაბიჯი დასრულებულია</string>
     <string name="auth_action_activity_finish">დასრულება</string>
+    <string name="auth_family_link_title">დაადასტურეთ Family Link-ის ზედამხედველობა</string>
+    <string name="auth_family_link_message">აირჩიეთ %1$s, რათა დაადასტუროთ, რომ Family Link ამ ანგარიშს Android-ზე ზედამხედველობს. თუ Google მოითხოვს ზედამხედველობას, MicroG შეუძლია ხელახლა სცადოს სისტემაში შესვლის მოთხოვნები დაშვებული აპებისთვის თავისი მოწყობილობის ID-ის გაგზავნის გარეშე. Family Link ჩართული რჩება.</string>
+    <string name="auth_family_link_mismatch">ამ მოწყობილობაზე %1$s-ისთვის Family Link-ის ზედამხედველობის დადასტურება ვერ მოხერხდა.</string>
     <string name="signin_picker_title">აირჩიეთ ანგარიში</string>
     <string name="signin_picker_subtitle"><xliff:g example="F-Droid">%1$s</xliff:g>-ზე გასაგრძელებლად</string>
     <string name="signin_picker_add_account_label">სხვა ანგარიშის დამატება</string>
@@ -181,6 +184,8 @@ Google-ის მოწყობილობის რეგისტრაც�
     <string name="pref_gcm_enable_mcs_summary">Cloud Messaging არის push შეტყობინებების პროვაიდერი, რომელსაც მრავალი მესამე მხარის აპლიკაცია იყენებს. მის გამოსაყენებლად თქვენ უნდა ჩართოთ მოწყობილობის რეგისტრაცია.</string>
     <string name="pref_gcm_confirm_new_apps_title">ახალი აპლიკაციების დადასტურება</string>
     <string name="pref_gcm_confirm_new_apps_summary">მოგიკითხოთ ახალი აპლიკაციის რეგისტრაციამდე push შეტყობინებების მისაღებად</string>
+    <string name="pref_gcm_background_notification_title">ფონური შეტყობინება</string>
+    <string name="pref_gcm_background_notification_summary">მუდმივი შეტყობინების დამალვა განახლების შეტყობინებების გამორთვის გარეშე</string>
     <string name="pref_about_title">MicroG-ის შესახებ</string>
     <string name="pref_hide_launcher_icon">ხატულის დამალვა ლაუნჩერში</string>
     <string name="hide_launcher_icon_dialog_message">აქტიურების შემთხვევაში, MicroG დამალული იქნება თქვენს აპლიკაციების გამშვებში. MicroG-ის გახსნა შესაძლებელია მოწყობილობის სისტემური აპლიკაციების სიიდან, აპლიკაციის ინფორმაციის განყოფილებიდან.</string>

@@ -64,6 +64,9 @@
     <string name="auth_action_step_perform_content_description">برای انجام مرحله کلیک کنید</string>
     <string name="auth_action_step_completed_content_description">مرحله کامل شد</string>
     <string name="auth_action_activity_finish">پایان</string>
+    <string name="auth_family_link_title">تأیید نظارت Family Link</string>
+    <string name="auth_family_link_message">برای تأیید نظارت Family Link بر این حساب در Android، %1$s را انتخاب کنید. اگر Google به نظارت نیاز داشته باشد، MicroG می‌تواند درخواست‌های ورود به حساب را برای برنامه‌های مجاز دوباره امتحان کند، بدون اینکه شناسه دستگاه خود را ارسال کند. Family Link فعال می‌ماند.</string>
+    <string name="auth_family_link_mismatch">تأیید نظارت Family Link برای %1$s در این دستگاه انجام نشد.</string>
     <string name="signin_picker_title">یک حساب انتخاب کنید</string>
     <string name="signin_picker_subtitle">برای ادامه به <xliff:g example="F-Droid">%1$s</xliff:g></string>
     <string name="signin_picker_add_account_label">افزودن حساب دیگر</string>
@@ -181,6 +184,8 @@
     <string name="pref_gcm_enable_mcs_summary">پیام‌رسانی ابری یک ارائه‌دهندهٔ اعلان فشاری است که بسیاری از برنامه‌های شخص ثالث از آن استفاده می‌کنند. برای استفاده از آن باید ثبت دستگاه را فعال کنید.</string>
     <string name="pref_gcm_confirm_new_apps_title">تأیید برنامه‌های جدید</string>
     <string name="pref_gcm_confirm_new_apps_summary">پیش از ثبت برنامهٔ جدید برای دریافت اعلان‌های فشاری سؤال شود</string>
+    <string name="pref_gcm_background_notification_title">اعلان پس‌زمینه</string>
+    <string name="pref_gcm_background_notification_summary">پنهان کردن اعلان دائمی بدون خاموش کردن اعلان‌های به‌روزرسانی</string>
     <string name="pref_about_title">دربارهٔ MicroG</string>
     <string name="pref_hide_launcher_icon">پنهان‌کردن آیکون در لانچر</string>
     <string name="hide_launcher_icon_dialog_message">اگر فعال باشد، MicroG در لانچر برنامه‌های شما پنهان می‌شود. می‌توانید MicroG را از اطلاعات برنامه در فهرست برنامه‌های سیستمی دستگاه باز کنید.</string>

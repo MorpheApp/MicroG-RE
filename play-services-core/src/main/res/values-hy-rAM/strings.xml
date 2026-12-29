@@ -66,6 +66,9 @@
     <string name="auth_action_step_perform_content_description">Սեղմեք քայլը կատարելու համար</string>
     <string name="auth_action_step_completed_content_description">Քայլն ավարտված է</string>
     <string name="auth_action_activity_finish">Ավարտել</string>
+    <string name="auth_family_link_title">Հաստատեք Family Link-ի հսկողությունը</string>
+    <string name="auth_family_link_message">Ընտրեք %1$s՝ հաստատելու համար, որ Family Link-ը վերահսկում է այս հաշիվը Android-ում։ Եթե Google-ը պահանջում է վերահսկողություն, MicroG-ն կարող է կրկին փորձել մուտքի հարցումները թույլատրված հավելվածների համար՝ առանց սեփական սարքի ID-ն ուղարկելու։ Family Link-ը մնում է միացված։</string>
+    <string name="auth_family_link_mismatch">Այս սարքում չհաջողվեց հաստատել Family Link-ի հսկողությունը %1$s-ի համար։</string>
     <string name="signin_picker_title">Ընտրեք հաշիվ</string>
     <string name="signin_picker_subtitle">շարունակել <xliff:g example="F-Droid">%1$s</xliff:g> կայքում</string>
     <string name="signin_picker_add_account_label">Ավելացնել մեկ այլ հաշիվ</string>
@@ -167,6 +170,7 @@
     <string name="pref_accounts_backup_warning_message">Սա ձեր հաշիվները և մուտքի տոկենները (SID/LSID) գրում է ֆայլի մեջ: Ցանկացած ոք, ով կտիրապետի այս ֆայլին, կարող է մուտք գործել ձեր հաշիվներ, ուստի պահեք այն ապահով և երբեք մի՛ կիսվեք դրանով:</string>
     <string name="button_backup_accounts">Պահպանել պատճենը</string>
     <string name="snackbar_accounts_backed_up">Հաշիվների պատճենը պահպանված է</string>
+    <string name="snackbar_accounts_restored">Վերականգնվել է %1$d հաշիվ(ներ)</string>
     <string name="snackbar_accounts_export_failed">Պահպանումը ձախողվեց</string>
     <string name="snackbar_accounts_import_failed">Վերականգնումը ձախողվեց</string>
     <string name="prefcat_youtube_activity">YouTube-ի ակտիվությունը</string>
@@ -182,6 +186,8 @@
     <string name="pref_gcm_enable_mcs_summary">Cloud Messaging-ը push ծանուցումների մատակարար է, որն օգտագործվում է բազմ sayıda երրորդ կողմի հավելվածների կողմից: Այն օգտագործելու համար դուք պետք է միացնեք սարքի գրանցումը:</string>
     <string name="pref_gcm_confirm_new_apps_title">Հաստատել նոր հավելվածները</string>
     <string name="pref_gcm_confirm_new_apps_summary">Հարցնել նախքան push ծանուցումներ ստանալու համար նոր հավելված գրանցելը</string>
+    <string name="pref_gcm_background_notification_title">Ֆոնային ծանուցում</string>
+    <string name="pref_gcm_background_notification_summary">Թաքցնել մշտական ծանուցումը՝ առանց թարմացումների ծանուցումներն անջատելու</string>
     <string name="pref_about_title">MicroG-ի մասին</string>
     <string name="pref_hide_launcher_icon">Թաքցնել սիկոնը գործարկիչում</string>
     <string name="hide_launcher_icon_dialog_message">Եթե ակտիվացվի, MicroG-ն կթաքցվի ձեր հավելվածների ցանկում: MicroG-ն կարելի է բացել սարքի համակարգային հավելվածների ցանկում գտնվող հավելվածի տեղեկությունների բաժնից:</string>

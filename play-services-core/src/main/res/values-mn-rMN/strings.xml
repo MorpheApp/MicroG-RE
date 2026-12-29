@@ -122,6 +122,8 @@
     <string name="auth_add_account">Бүртгэл нэмэх</string>
     <string name="pref_add_account_summary">Google бүртгэл нэмэх</string>
     <string name="pref_gcm_enable_mcs_summary">Cloud Messaging нь олон гуравдагч талын программуудад ашиглагддаг push мэдэгдлийн үйлчилгээ юм. Үүнийг ашиглахын тулд төхөөрөмжийн бүртгэлийг идэвхжүүлэх ёстой.</string>
+    <string name="pref_gcm_background_notification_title">Арын дэвсгэрийн мэдэгдэл</string>
+    <string name="pref_gcm_background_notification_summary">Шинэчлэлтийн мэдэгдлийг унтраалахгүйгээр байнгын мэдэгдлийг нуух</string>
     <string name="pref_about_title">MicroG-ийн тухай</string>
     <string name="pref_hide_launcher_icon">Launcher-т дүрсээ нуух</string>
     <string name="hide_launcher_icon_dialog_message">Идэвхжүүлсэн тохиолдолд MicroG нь апп-ын цэснээс нуугдах болно. MicroG-г төхөөрөмжийн системийн апп-ын жагсаалт дахь апп-ын мэдээллээс нээх боломжтой.</string>

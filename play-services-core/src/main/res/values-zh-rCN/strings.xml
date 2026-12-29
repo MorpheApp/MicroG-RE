@@ -64,6 +64,9 @@
     <string name="auth_action_step_perform_content_description">点击执行步骤</string>
     <string name="auth_action_step_completed_content_description">步骤已完成</string>
     <string name="auth_action_activity_finish">完成</string>
+    <string name="auth_family_link_title">确认 Family Link 监管</string>
+    <string name="auth_family_link_message">选择 %1$s 以确认 Family Link 正在监管此 Android 账号。如果 Google 要求监管，MicroG 可以在不发送其自身设备 ID 的情况下，为允许的应用重试登录请求。Family Link 保持开启。</string>
+    <string name="auth_family_link_mismatch">无法在此设备上确认 %1$s 的 Family Link 监管。</string>
     <string name="signin_picker_title">选择账户</string>
     <string name="signin_picker_subtitle">继续到 <xliff:g example="F-Droid">%1$s</xliff:g></string>
     <string name="signin_picker_add_account_label">添加另一个账户</string>
@@ -181,6 +184,8 @@
     <string name="pref_gcm_enable_mcs_summary">云消息传递是许多第三方应用使用的推送通知提供商。要使用它，您必须启用设备注册。</string>
     <string name="pref_gcm_confirm_new_apps_title">确认新应用</string>
     <string name="pref_gcm_confirm_new_apps_summary">在注册新应用以接收推送通知之前，请求确认</string>
+    <string name="pref_gcm_background_notification_title">后台通知</string>
+    <string name="pref_gcm_background_notification_summary">在不关闭更新通知的情况下隐藏常驻通知</string>
     <string name="pref_about_title">关于 MicroG</string>
     <string name="pref_hide_launcher_icon">隐藏在启动器中的图标</string>
     <string name="hide_launcher_icon_dialog_message">如果启用，MicroG 将从您的应用程序启动器中隐藏。您可以在设备系统应用列表中的应用信息中找到并打开 MicroG。</string>

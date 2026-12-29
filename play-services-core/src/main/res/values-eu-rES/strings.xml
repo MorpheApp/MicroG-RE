@@ -64,6 +64,9 @@ Kontuaren konfigurazioa amaitu ondoren, Google-en gailu-erregistroa desaktibaezu
     <string name="auth_action_step_perform_content_description">Klik egin urratsa burutzeko</string>
     <string name="auth_action_step_completed_content_description">Urratsa osatuta</string>
     <string name="auth_action_activity_finish">Amaitu</string>
+    <string name="auth_family_link_title">Berretsi Family Link gainbegiratzea</string>
+    <string name="auth_family_link_message">Aukeratu %1$s Family Link-ek kontu hau Android-en gainbegiratzen duela berresteko. Google-k gainbegiratzea eskatzen badu, MicroG-k baimendutako aplikazioentzako saio-hasierako eskaerak berriro saia ditzake, bere gailu ID-a bidali gabe. Family Link aktibo mantentzen da.</string>
+    <string name="auth_family_link_mismatch">Ezin izan da Family Link gainbegiratzea berretsi %1$s gailu honetan.</string>
     <string name="signin_picker_title">Aukeratu kontu bat</string>
     <string name="signin_picker_subtitle"><xliff:g example="F-Droid">%1$s</xliff:g>-ra jarraitzeko</string>
     <string name="signin_picker_add_account_label">Gehitu kontu beste bat</string>
@@ -165,6 +168,7 @@ Kontuaren konfigurazioa amaitu ondoren, Google-en gailu-erregistroa desaktibaezu
     <string name="pref_accounts_backup_warning_message">Honek zure kontuak eta saio-hasi tokenak (SID/LSID) fitxera batean idazten ditu. Fitxarekin lortu duen edozein norbitelak zure kontuetara sartu ahal izan dezake, beraz, gordetu seguru eta inoiz ez partekatu.</string>
     <string name="button_backup_accounts">Kopia segurua egin</string>
     <string name="snackbar_accounts_backed_up">Kontuak kopiatuta</string>
+    <string name="snackbar_accounts_restored">%1$d kontu berreskuratu dira</string>
     <string name="snackbar_accounts_export_failed">Backup egitea huts egin du</string>
     <string name="snackbar_accounts_import_failed">Berreskuratzea huts egin du</string>
     <string name="prefcat_youtube_activity">YouTube Aktibitatea</string>
@@ -180,6 +184,8 @@ Kontuaren konfigurazioa amaitu ondoren, Google-en gailu-erregistroa desaktibaezu
     <string name="pref_gcm_enable_mcs_summary">Cloud Messaging aplikazio hirugarren parteko askok erabiltzen duten push jakinarazpen proveedor bat da. Hura erabiltzeko, gailu erregistroa aktibatu behar duzu.</string>
     <string name="pref_gcm_confirm_new_apps_title">Berrestatu aplikazio berriak</string>
     <string name="pref_gcm_confirm_new_apps_summary">Galdetu push jakinarazpenak jasotzeko aplikazio berri bat erregistratu aurretik</string>
+    <string name="pref_gcm_background_notification_title">Atzeko planoko jakinarazpena</string>
+    <string name="pref_gcm_background_notification_summary">Ezagutapen-jakinarazpenak ezabatu gabe, ezagutapen iraunkorrak ezkututu</string>
     <string name="pref_about_title">MicroG לגazkoa</string>
     <string name="pref_hide_launcher_icon">Ezkutatu ikona abiarazlean</string>
     <string name="hide_launcher_icon_dialog_message">Aktibatuta badago, MicroG ezkutuko da zure aplikazioen abiatzailean. MicroG zure gailuko sistema-aplikazioen zerrendan dagoen aplikazio-informazioatik ireki daiteke.</string>
@@ -334,6 +340,7 @@ Batzuetan, ekintza honen ondoren aplikazio batzuk ezin dute berriro izen kaydedu
     <string name="push_notifications_summary_automatic">ON / Automatikoa: %s</string>
     <string name="push_notifications_summary_manual">ON / Eskualda: %s</string>
     <string name="push_notifications_summary_values_seconds">%s segundotik</string>
+    <string name="push_notifications_summary_values_minutes">%s minutu</string>
     <string name="pref_vending_licensing_category">Google Play-en Lizentzia</string>
     <string name="pref_vending_licensing_enable_switch">Lizentzia egizteko eskaerei erantzun</string>
     <string name="pref_vending_license_enable_summary">App batzuek Google Play-en erosi dituzun egiztea eskatzen dute. Aplikazio batek eskatu zuenean, microG-k erospen frogak deskargatu ditzake Google-tik. Desaktibatuta badago, edo Google konturik gehituta ez bada, lizentzia egizteko eskaerak ez dira kontuan hartzen.</string>
@@ -450,6 +457,7 @@ Batzuetan, ekintza honen ondoren aplikazio batzuk ezin dute berriro izen kaydedu
     <string name="family_management_delete_family_password_title">Berrestu pasahitza familia talde bat ezabatzeko</string>
     <string name="family_management_remove_member_password_title">Berrestu pasahitza \"%s\" kendzeko</string>
     <string name="family_management_invite_family_member">Familiako kideak gonbidatu</string>
+    <string name="family_management_invite_slots_left">%1$d gonbidapen geratzen dira</string>
     <string name="family_management_cancel_invite">Gonbidapena bertatu</string>
     <string name="family_management_cancel_invite_success">Gonbidapena arrakastaz bertatu da</string>
     <string name="family_management_cancel_invite_error">Arazoak gonbidapena bertatzean. Saiatu berriro.</string>

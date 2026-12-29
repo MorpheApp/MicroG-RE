@@ -64,6 +64,9 @@
     <string name="auth_action_step_perform_content_description">ধাপটি সম্পাদন করতে ক্লিক করুন</string>
     <string name="auth_action_step_completed_content_description">ধাপটি সম্পন্ন হয়েছে</string>
     <string name="auth_action_activity_finish">সমাপ্ত</string>
+    <string name="auth_family_link_title">Family Link তত্ত্বাবধান নিশ্চিত করুন</string>
+    <string name="auth_family_link_message">Android-এ এই অ্যাকাউন্টটি Family Link দ্বারা তত্ত্বাবধান করা হচ্ছে তা নিশ্চিত করতে %1$s বেছে নিন। Google তত্ত্বাবধান দাবি করলে, MicroG নিজের ডিভাইস ID না পাঠিয়ে অনুমোদিত অ্যাপের সাইন-ইন অনুরোধ আবার চেষ্টা করতে পারে। Family Link চালু থাকবে।</string>
+    <string name="auth_family_link_mismatch">এই ডিভাইসে %1$s-এর জন্য Family Link তত্ত্বাবধান নিশ্চিত করা যায়নি।</string>
     <string name="signin_picker_title">এক অ্যাকাউন্ট নির্বাচন করুন</string>
     <string name="signin_picker_subtitle">চালিয়ে যেতে <xliff:g example="F-Droid">%1$s</xliff:g></string>
     <string name="signin_picker_add_account_label">অন্য এক অ্যাকাউন্ট যোগ করুন</string>
@@ -181,6 +184,8 @@
     <string name="pref_gcm_enable_mcs_summary">ক্লাউড মেসেজিং একটি পুশ বিজ্ঞপ্তি প্রদানকারী যা অনেক তৃতীয়-পক্ষ অ্যাপ্লিকেশন ব্যবহার করে। এটি ব্যবহার করতে আপনাকে ডিভাইস নিবন্ধন সক্রিয় করতে হবে।</string>
     <string name="pref_gcm_confirm_new_apps_title">নতুন অ্যাপগুলির জন্য অনুমতি চান</string>
     <string name="pref_gcm_confirm_new_apps_summary">এক নতুন অ্যাপকে পুষ নোটিফিকেশনগুলির জন্য রেজিস্ট্রেশন করার জন্য অনুমতি চান, অনুমতি দেওয়া হবে না</string>
+    <string name="pref_gcm_background_notification_title">ব্যাকগ্রাউন্ড নোটিফিকেশন</string>
+    <string name="pref_gcm_background_notification_summary">আপডেট নোটিফিকেশন বন্ধ না করেই পারসিস্টেন্ট নোটিফিকেশনটি হাইড করুন</string>
     <string name="pref_about_title">MicroG সম্পর্কে</string>
     <string name="pref_hide_launcher_icon">লঞ্চারে আইকন লুকান</string>
     <string name="hide_launcher_icon_dialog_message">সক্ষম করা থাকলে, MicroG আপনার অ্যাপ লঞ্চারে লুকানো থাকবে। MicroG আপনার ডিভাইসের সিস্টেম অ্যাপ তালিকায় থাকা অ্যাপ তথ্য থেকে খোলা যাবে।</string>

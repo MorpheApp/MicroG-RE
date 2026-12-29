@@ -122,6 +122,8 @@
     <string name="auth_add_account">Аккаунт қосу</string>
     <string name="pref_add_account_summary">Google аккаунтын қосу</string>
     <string name="pref_gcm_enable_mcs_summary">Cloud Messaging — көптеген үшінші тарап қолданбалары қолданатын push-хабарламалар провайдері. Оны пайдалану үшін құрылғы тіркеуін қосуыңыз керек.</string>
+    <string name="pref_gcm_background_notification_title">Фондық хабарлама</string>
+    <string name="pref_gcm_background_notification_summary">Жаңарту хабарламаларын өшірмей, тұрақты хабарламаны жасыру</string>
     <string name="pref_about_title">MicroG туралы</string>
     <string name="pref_hide_launcher_icon">Белгішені іске қосушыдан жасыру</string>
     <string name="hide_launcher_icon_dialog_message">Егер қосулы болса, MicroG қолданбалар іске қосушысында жасырылады. MicroG-ді құрылғының жүйелік қолданбалар тізіміндегі қолданба туралы ақпарат бөлімінен ашуға болады.</string>

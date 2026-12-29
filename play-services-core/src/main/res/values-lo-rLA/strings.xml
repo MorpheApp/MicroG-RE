@@ -123,6 +123,8 @@
     <string name="auth_add_account">ເພີ່ມບັນຊີ</string>
     <string name="pref_add_account_summary">ເພີ່ມບັນຊີ Google</string>
     <string name="pref_gcm_enable_mcs_summary">Cloud Messaging ແມ່ນຜູ້ໃຫ້ບໍລິການການແຈ້ງເຕືອນແບບ push ທີ່ຖືກນຳໃຊ້ໂດຍແອັບພລິເຄຊັນພາຍນອກຫຼາຍຢ່າງ. ເພື່ອໃຊ້ງານມັນ ທ່ານຕ້ອງເປີດໃຊ້ການລົງທະບຽນອຸປະກອນ.</string>
+    <string name="pref_gcm_background_notification_title">ການແຈ້ງເຕືອນພື້ນຫຼັງ</string>
+    <string name="pref_gcm_background_notification_summary">ເຊື່ອງການແຈ້ງເຕືອນທີ່ຄົງຢູ່ໂດຍບໍ່ປິດການແຈ້ງເຕືອນການອັບເດດ</string>
     <string name="pref_about_title">ກ່ຽວກັບ MicroG</string>
     <string name="pref_hide_launcher_icon">ເຊື່ອງໄອຄອນໃນ launcher</string>
     <string name="hide_launcher_icon_dialog_message">ຖ້າເປີດໃຊ້ງານ, MicroG ຈະຖືກເຊື່ອງໄວ້ໃນຕົວເລືອກແອັບ. MicroG ສາມາດເປີດໄດ້ຈາກຂໍ້ມູນແອັບທີ່ຢູ່ໃນລາຍການແອັບລະບົບຂອງອຸປະກອນຂອງທ່ານ.</string>

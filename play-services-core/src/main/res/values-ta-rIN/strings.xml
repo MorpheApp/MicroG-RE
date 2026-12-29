@@ -95,6 +95,8 @@
     <string name="auth_add_account">கணக்கைச் சேர்</string>
     <string name="pref_add_account_summary">Google கணக்கைச் சேர்</string>
     <string name="pref_gcm_enable_mcs_summary">Cloud Messaging என்பது பல மூன்றாம் தரப்பு பயன்பாடுகளால் பயன்படுத்தப்படும் ஒரு புஷ் அறிவிப்பு வழங்குநராகும். அதைப் பயன்படுத்த நீங்கள் சாதனப் பதிவைச் செயல்படுத்த வேண்டும்.</string>
+    <string name="pref_gcm_background_notification_title">பின்னணி அறிவிப்பு</string>
+    <string name="pref_gcm_background_notification_summary">புதுப்பிப்பு அறிவிப்புகளை அணைக்காமல் நிலையான அறிவிப்பை மறைக்கவும்</string>
     <string name="pref_about_title">MicroG பற்றி</string>
     <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
     <string name="hide_launcher_icon_switch_title">ஐகான் இல்லாத பதிப்பிற்கு மாற வேண்டுமா?</string>

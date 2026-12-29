@@ -64,6 +64,9 @@ Indstil venligst en adgangskode, pinkode eller mønsterlås."</string>
     <string name="auth_action_step_perform_content_description">Klik for at udføre trin</string>
     <string name="auth_action_step_completed_content_description">Trin fuldført</string>
     <string name="auth_action_activity_finish">Afslut</string>
+    <string name="auth_family_link_title">Bekræft Family Link-tilsyn</string>
+    <string name="auth_family_link_message">Vælg %1$s for at bekræfte, at Family Link fører tilsyn med denne konto på Android. Hvis Google kræver tilsyn, kan MicroG forsøge loginanmodninger igen for tilladte apps uden at sende sit eget enheds-ID. Family Link forbliver aktiveret.</string>
+    <string name="auth_family_link_mismatch">Kunne ikke bekræfte Family Link-tilsyn for %1$s på denne enhed.</string>
     <string name="signin_picker_title">Vælg en konto</string>
     <string name="signin_picker_subtitle">for at fortsætte til <xliff:g example="F-Droid">%1$s</xliff:g></string>
     <string name="signin_picker_add_account_label">Tilføj en anden konto</string>
@@ -181,6 +184,8 @@ Indstil venligst en adgangskode, pinkode eller mønsterlås."</string>
     <string name="pref_gcm_enable_mcs_summary">Cloud Messaging er en udbyder af push-beskeder, der bruges af mange tredjepartsapplikationer. For at bruge det skal du aktivere enhedsregistrering.</string>
     <string name="pref_gcm_confirm_new_apps_title">Bekræft nye apps</string>
     <string name="pref_gcm_confirm_new_apps_summary">Spørg før registrering af en ny app til at modtage push-notifikationer</string>
+    <string name="pref_gcm_background_notification_title">Baggrundsmeddelelse</string>
+    <string name="pref_gcm_background_notification_summary">Skjul den vedvarende meddelelse uden at slå opdateringsmeddelelser fra</string>
     <string name="pref_about_title">Om MicroG</string>
     <string name="pref_hide_launcher_icon">Skjul ikon i launcher</string>
     <string name="hide_launcher_icon_dialog_message">Hvis det er aktiveret, skjules MicroG i din app-launcher. MicroG kan åbnes fra app-oplysningerne i din enheds systemliste over apps.</string>

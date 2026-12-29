@@ -123,6 +123,8 @@
     <string name="auth_add_account">Аккаунтту кошуу</string>
     <string name="pref_add_account_summary">Google аккаунтун кошуу</string>
     <string name="pref_gcm_enable_mcs_summary">Cloud Messaging — бул көптөгөн үчүнчү тараптын тиркемелери тарабынан колдонулган push-билдирүүлөрдүн sağlayичиси. Аны колдонуу үчүн түзүлүштү каттоону күйгүзүшүңүз керек.</string>
+    <string name="pref_gcm_background_notification_title">Фондук билдирүү</string>
+    <string name="pref_gcm_background_notification_summary">Жаңыртуу билдирүүлөрүн өчүрбөстөн, туруктуу билдирүүнү жашыруу</string>
     <string name="pref_about_title">MicroG жөнүндө</string>
     <string name="pref_hide_launcher_icon">Иштетүүчүдөн иконканы жашыруу</string>
     <string name="hide_launcher_icon_dialog_message">Эгер бул функция күйгүзүлсө, MicroG колдонмолордун тизмесинде жашырылат. MicroG-ни түзмөгүңүздүн системалык тизмесиндеги колдонмонун маалыматынан ачсаңыз болот.</string>

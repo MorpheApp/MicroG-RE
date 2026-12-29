@@ -64,6 +64,9 @@
     <string name="auth_action_step_perform_content_description">ደረጃውን ለመፈጸም ይጫኑ</string>
     <string name="auth_action_step_completed_content_description">ደረጃው ተጠናቋል</string>
     <string name="auth_action_activity_finish">አጠናቅቅ</string>
+    <string name="auth_family_link_title">የFamily Link ቁጥጥርን አረጋግጥ</string>
+    <string name="auth_family_link_message">ይህ መለያ በAndroid ላይ በFamily Link እንደሚቆጣጠር ለማረጋገጥ %1$s ይምረጡ። ጎግል ቁጥጥር የሚጠይቅ ከሆነ MicroG የራሱን የመሣሪያ መለያ ሳይልክ ለተፈቀዱ መተግበሪያዎች የመግቢያ ጥያቄዎችን እንደገና ሊሞክር ይችላል። Family Link ነቅቶ ይቆያል።</string>
+    <string name="auth_family_link_mismatch">በዚህ መሣሪያ ላይ ለ%1$s የFamily Link ቁጥጥርን ማረጋገጥ አልተቻለም።</string>
     <string name="signin_picker_title">መለያ ይምረጡ</string>
     <string name="signin_picker_subtitle">ወደ <xliff:g example="F-Droid">%1$s</xliff:g> ለመቀጠል</string>
     <string name="signin_picker_add_account_label">ሌላ መለያ አክል</string>
@@ -165,6 +168,7 @@
     <string name="pref_accounts_backup_warning_message">ይህ የእርስዎን አካውንቶች እና የሎግኢን ቶከኖች (SID/LSID) ወደ ፋይል ይጽፋል። ይህን ፋይል የሚያገኝ ማንኛውም ሰው ወደ አካውንቶችዎ መግባት ይችላል፣ ስለዚህ በደህንነት ይጠብቁት እና በፍጹም ለሌላ ሰው አያጋሩት።</string>
     <string name="button_backup_accounts">ባክ አፕ ያድርጉ</string>
     <string name="snackbar_accounts_backed_up">አካውንቶች ባክ አፕ ተደርገዋል</string>
+    <string name="snackbar_accounts_restored">%1$d መለያ(ዎች) ተመልሷል</string>
     <string name="snackbar_accounts_export_failed">ባክ አፕ አልተሳካም</string>
     <string name="snackbar_accounts_import_failed">መልሶ ማስገባት አልተሳካም</string>
     <string name="prefcat_youtube_activity">የYouTube እንቅስቃሴ</string>
@@ -180,6 +184,8 @@
     <string name="pref_gcm_enable_mcs_summary">Cloud Messaging በብዙ የሶስተኛ ወገን አፕሊኬሽኖች ጥቅም ላይ የሚውል የpush notification አቅራቢ ነው። እሱን ለመጠቀም የመሣሪያ ምዝገባን ማብራት አለብዎት።</string>
     <string name="pref_gcm_confirm_new_apps_title">አዳዲስ መተግበሪያዎችን ያረጋግጡ</string>
     <string name="pref_gcm_confirm_new_apps_summary">ፑሽ ማሳወቂያዎችን ለመቀበል አዲስ መተግበሪያ ከመመዝገቡ በፊት ይጠይቁ</string>
+    <string name="pref_gcm_background_notification_title">የጀርባ ማሳወቂያ</string>
+    <string name="pref_gcm_background_notification_summary">የዘመና ማሳወቂያዎችን ሳያጠፉ ቋሚውን ማሳወቂያ ይደብቁ</string>
     <string name="pref_about_title">ስለ MicroG</string>
     <string name="pref_hide_launcher_icon">አዶውን በላውንቸር ውስጥ ደብቅ</string>
     <string name="hide_launcher_icon_dialog_message">ካበሩት MicroG በመተግበሪያ ማስጀመሪያው ውስጥ አይታይም። MicroGን በየመሣሪያዎ ሲስተም መተግበሪያ ዝርዝር ውስጥ በሚገኘው የመተግበሪያ መረጃ ውስጥ መክፈት ይችላሉ።</string>
@@ -454,6 +460,7 @@
     <string name="family_management_delete_family_password_title">የቤተሰብ ቡድኑን ለመሰረዝ የይለፍ ቃልዎን ያረጋግጡ</string>
     <string name="family_management_remove_member_password_title">\"%s\"ን ለማስወገድ የይለፍ ቃልዎን ያረጋግጡ</string>
     <string name="family_management_invite_family_member">የቤተሰብ አባላትን ይጋብዙ</string>
+    <string name="family_management_invite_slots_left">%1$d ግብዣዎች ይቀራሉ</string>
     <string name="family_management_cancel_invite">ግብዣውን ይሰርዙ</string>
     <string name="family_management_cancel_invite_success">ግብዣው በተሳካ ሁኔታ ተሰርዟል</string>
     <string name="family_management_cancel_invite_error">ግብዣውን በመሰረዝ ላይ ችግር አጋጥሟል። እባክዎን እንደገና ይሞክሩ።</string>

@@ -64,6 +64,9 @@ Vă rugăm să configurați o parolă, un PIN sau un model de blocare."</string>
     <string name="auth_action_step_perform_content_description">Faceți clic pentru a efectua pasul</string>
     <string name="auth_action_step_completed_content_description">Pas completat</string>
     <string name="auth_action_activity_finish">Finalizare</string>
+    <string name="auth_family_link_title">Confirmă supravegherea Family Link</string>
+    <string name="auth_family_link_message">Alege %1$s pentru a confirma că Family Link supraveghează acest cont pe Android. Dacă Google solicită supravegherea, MicroG poate reîncerca cererile de autentificare pentru aplicațiile permise fără a trimite propriul ID al dispozitivului. Family Link rămâne activat.</string>
+    <string name="auth_family_link_mismatch">Nu s-a putut confirma supravegherea Family Link pentru %1$s pe acest dispozitiv.</string>
     <string name="signin_picker_title">Alege un cont</string>
     <string name="signin_picker_subtitle">pentru a continua la <xliff:g example="F-Droid">%1$s</xliff:g></string>
     <string name="signin_picker_add_account_label">Adaugă alt cont</string>
@@ -181,6 +184,8 @@ Vă rugăm să configurați o parolă, un PIN sau un model de blocare."</string>
     <string name="pref_gcm_enable_mcs_summary">Cloud Messaging este un furnizor de notificări push utilizat de multe aplicații terțe. Pentru a-l utiliza, trebuie să activați înregistrarea dispozitivului.</string>
     <string name="pref_gcm_confirm_new_apps_title">Confirmă aplicații noi</string>
     <string name="pref_gcm_confirm_new_apps_summary">Pergăteți înainte de a înregistra o aplicație nouă pentru a primi notificări push</string>
+    <string name="pref_gcm_background_notification_title">Notificare în fundal</string>
+    <string name="pref_gcm_background_notification_summary">Ascunde notificarea persistentă fără a dezactiva notificările de actualizare</string>
     <string name="pref_about_title">Despre MicroG</string>
     <string name="pref_hide_launcher_icon">Ascunde pictograma din lansator</string>
     <string name="hide_launcher_icon_dialog_message">Dacă este activată, MicroG va fi ascuns din lansatorul de aplicații. MicroG poate fi deschis din informațiile aplicației găsite în lista de aplicații de sistem a dispozitivului.</string>

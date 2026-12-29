@@ -64,6 +64,9 @@ Registraciju svojeg uređaja na Googleu možete onemogućiti nakon što je posta
     <string name="auth_action_step_perform_content_description">Kliknite za izvođenje koraka</string>
     <string name="auth_action_step_completed_content_description">Korak dovršen</string>
     <string name="auth_action_activity_finish">Gotovo</string>
+    <string name="auth_family_link_title">Potvrdite nadzor Family Link</string>
+    <string name="auth_family_link_message">Odaberite %1$s da potvrdite da Family Link nadzire ovaj račun na Androidu. Ako Google zahtijeva nadzor, MicroG može ponovno pokušati zahtjeve za prijavu za dopuštene aplikacije bez slanja vlastitog ID-a uređaja. Family Link ostaje uključen.</string>
+    <string name="auth_family_link_mismatch">Nije moguće potvrditi nadzor Family Link za %1$s na ovom uređaju.</string>
     <string name="signin_picker_title">Odaberite račun</string>
     <string name="signin_picker_subtitle">da bi nastavili na<xliff:g example="F-Droid">%1$s</xliff:g></string>
     <string name="signin_picker_add_account_label">Dodaj drugi račun</string>
@@ -181,6 +184,8 @@ Registraciju svojeg uređaja na Googleu možete onemogućiti nakon što je posta
     <string name="pref_gcm_enable_mcs_summary">Cloud Messaging je pružatelj push obavijesti koji koriste mnoge aplikacije trećih strana. Da biste ga koristili, morate omogućiti registraciju uređaja.</string>
     <string name="pref_gcm_confirm_new_apps_title">Potvrdi nove aplikacije</string>
     <string name="pref_gcm_confirm_new_apps_summary">Prije registracije nove aplikacije pitaj za primanje push obavijesti</string>
+    <string name="pref_gcm_background_notification_title">Obavijest u pozadini</string>
+    <string name="pref_gcm_background_notification_summary">Sakrij trajnu obavijest bez isključivanja obavijesti o ažuriranjima</string>
     <string name="pref_about_title">O MicroG</string>
     <string name="pref_hide_launcher_icon">Sakrij ikonu u pokretaču</string>
     <string name="hide_launcher_icon_dialog_message">Ako je omogućeno, MicroG će biti skriven u pokretaču aplikacija. MicroG se može otvoriti iz informacija o aplikaciji koje se nalaze na popisu sistemskih aplikacija vašeg uređaja.</string>
