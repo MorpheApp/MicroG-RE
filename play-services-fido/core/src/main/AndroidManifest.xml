@@ -59,7 +59,7 @@
             </intent-filter>
         </activity>
         <activity
-            android:theme="@style/Theme.Translucent"
+            android:theme="@style/Theme.App.FidoHybrid"
             android:name=".ui.hybrid.HybridAuthenticateActivity"
             android:enabled="true"
             android:exported="true"
