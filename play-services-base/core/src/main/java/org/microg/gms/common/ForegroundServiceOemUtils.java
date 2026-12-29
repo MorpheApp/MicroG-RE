@@ -8,6 +8,8 @@ import android.provider.Settings;
 import android.util.Log;
 import android.widget.Toast;
 
+import androidx.annotation.Nullable;
+
 import java.util.Locale;
 
 public class ForegroundServiceOemUtils {
@@ -36,6 +38,7 @@ public class ForegroundServiceOemUtils {
         return new Intent(Intent.ACTION_VIEW, Uri.parse(url));
     }
 
+    @Nullable
     private static volatile Boolean cachedIsXiaomi;
 
     public static boolean isXiaomi() {
@@ -54,6 +57,7 @@ public class ForegroundServiceOemUtils {
         return result;
     }
 
+    @Nullable
     private static String getSystemProperty(String key) {
         try {
             Class<?> systemProperties = Class.forName("android.os.SystemProperties");
