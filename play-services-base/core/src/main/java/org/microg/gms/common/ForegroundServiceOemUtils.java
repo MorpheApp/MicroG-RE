@@ -8,6 +8,8 @@ import android.provider.Settings;
 import android.util.Log;
 import android.widget.Toast;
 
+import androidx.annotation.Nullable;
+
 import java.util.Locale;
 
 public class ForegroundServiceOemUtils {
@@ -36,8 +38,34 @@ public class ForegroundServiceOemUtils {
         return new Intent(Intent.ACTION_VIEW, Uri.parse(url));
     }
 
+    @Nullable
+    private static volatile Boolean cachedIsXiaomi;
+
     public static boolean isXiaomi() {
-        return Build.MANUFACTURER.toLowerCase(Locale.ROOT).contains("xiaomi");
+        Boolean cached = cachedIsXiaomi;
+        if (cached != null) {
+            return cached;
+        }
+        boolean result = false;
+        if (Build.MANUFACTURER.toLowerCase(Locale.ROOT).contains("xiaomi")) {
+            // Check for MIUI/HyperOS so AOSP custom ROMs (e.g. LineageOS) on Xiaomi hardware aren't treated as stock.
+            String hyperOs = getSystemProperty("ro.mi.os.version.name");
+            String miui = getSystemProperty("ro.miui.ui.version.name");
+            result = hyperOs == null || miui == null || !hyperOs.isEmpty() || !miui.isEmpty();
+        }
+        cachedIsXiaomi = result;
+        return result;
+    }
+
+    @Nullable
+    private static String getSystemProperty(String key) {
+        try {
+            Class<?> systemProperties = Class.forName("android.os.SystemProperties");
+            return (String) systemProperties.getMethod("get", String.class).invoke(null, key);
+        } catch (Exception e) {
+            Log.w(TAG, "Failed to read system property: " + key, e);
+            return null;
+        }
     }
 
     public static Intent getBatteryOptimizationIntent(Context context) {
