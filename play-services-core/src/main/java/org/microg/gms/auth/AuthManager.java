@@ -17,6 +17,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import com.google.android.gms.common.Scopes;
 import org.microg.gms.accountaction.ErrorResolverKt;
+import org.microg.gms.accountaction.FamilyLink;
 import org.microg.gms.accountaction.Resolution;
 import org.microg.gms.common.Constants;
 import org.microg.gms.common.NotOkayException;
@@ -224,7 +225,9 @@ public class AuthManager {
 
     public String getAuthToken() {
         if (service.startsWith("weblogin:")) return null;
-        if (System.currentTimeMillis() / 1000L >= getExpiry() - 300L) {
+        // RE changes start
+        if (isTokenExpired(getExpiry())) {
+            // RE changes end
             Log.d(TAG, "token present, but expired");
             return null;
         }
@@ -256,7 +259,11 @@ public class AuthManager {
 
     public void invalidateAuthToken() {
         String authToken = peekAuthToken();
-        invalidateAuthToken(authToken);
+        // RE changes start
+        if (authToken != null) invalidateAuthToken(authToken);
+        String familyLinkToken = getAccountManager().peekAuthToken(getAccount(), buildFamilyLinkTokenKey());
+        if (familyLinkToken != null) invalidateAuthToken(familyLinkToken);
+        // RE changes end
     }
 
     @SuppressLint("MissingPermission")
@@ -418,7 +425,19 @@ public class AuthManager {
         if (Constants.GMS_PACKAGE_NAME.equals(packageName) && (GMS_NOTS_OAUTH_SERVICE.equals(service) || CRYPTAUTH_OAUTH_SERVICE.equals(service))) {
             request.app(Constants.GOOGLE_GMS_PACKAGE_NAME, Constants.GMS_PACKAGE_SIGNATURE_SHA1);
         }
-        AuthResponse response = request.getResponse();
+        // RE changes start
+        if (!forceRefreshToken && !ignoreStoredPermission && FamilyLink.supports(getAccount(), request)) {
+            AuthResponse stored = getStoredFamilyLinkResponse();
+            if (stored != null) return stored;
+        }
+
+        AuthResponse response;
+        try {
+            response = request.getResponse();
+        } catch (NotOkayException e) {
+            return retryWithFamilyLink(request, e);
+        }
+        // RE changes end
         if (!isPermitted() && !isTrustGooglePermitted(context)) {
             response.auth = null;
         } else {
@@ -426,6 +445,60 @@ public class AuthManager {
         }
         return response;
     }
+
+    // RE changes start
+    private static boolean isTokenExpired(long expiry) {
+        return System.currentTimeMillis() / 1000L >= expiry - 300L;
+    }
+
+    private boolean canUseToken() {
+        return isPermitted() || isTrustGooglePermitted(context);
+    }
+
+    private String buildFamilyLinkTokenKey() {
+        return "familyLink:" + buildTokenKey();
+    }
+
+    @Nullable
+    private AuthResponse getStoredFamilyLinkResponse() {
+        if (!service.startsWith(AuthConstants.SCOPE_OAUTH2) || !canUseToken()) return null;
+        String key = buildFamilyLinkTokenKey();
+        String token = getAccountManager().peekAuthToken(getAccount(), key);
+        if (token == null) return null;
+        String exp = getUserData("EXP." + key);
+        if (exp == null) return null;
+        long expiry = Long.parseLong(exp);
+        if (isTokenExpired(expiry)) return null;
+
+        if (!FamilyLink.isConfirmed(context, getAccount()) || !canUseToken()) {
+            getAccountManager().setAuthToken(getAccount(), key, null);
+            return null;
+        }
+
+        AuthResponse response = new AuthResponse();
+        response.issueAdvice = "stored";
+        response.auth = token;
+        response.grantedScopes = service.substring(AuthConstants.SCOPE_OAUTH2.length());
+        response.expiry = expiry;
+        return response;
+    }
+
+    @NonNull
+    private AuthResponse retryWithFamilyLink(AuthRequest request, NotOkayException error) throws IOException {
+        if (ignoreStoredPermission) throw error;
+        AuthResponse response = FamilyLink.retry(context, getAccount(), request, error);
+        if (!canUseToken()) {
+            // Without a token, the caller asks the user for permission.
+            response.auth = null;
+        } else if (service.startsWith(AuthConstants.SCOPE_OAUTH2) && response.auth != null && response.expiry > 0) {
+            String key = buildFamilyLinkTokenKey();
+            getAccountManager().setAuthToken(getAccount(), key, response.auth);
+            setUserData("EXP." + key, Long.toString(response.expiry));
+            ensureAccountVisibility(getAccount(), packageName);
+        }
+        return response;
+    }
+    // RE changes end
 
     public String getService() {
         return service;

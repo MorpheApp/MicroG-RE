@@ -825,6 +825,14 @@
             android:configChanges="keyboardHidden|keyboard|orientation|screenSize"
             android:theme="@style/Theme.App.Dialog"/>
 
+        <!-- // RE changes start -->
+        <activity
+            android:name="org.microg.gms.accountaction.FamilyLinkActivity"
+            android:exported="false"
+            android:process=":ui"
+            android:theme="@style/Theme.App.Dialog"/>
+        <!-- // RE changes end -->
+
         <activity
             android:name="org.microg.gms.accountaction.AccountActionActivity"
             android:exported="true"
