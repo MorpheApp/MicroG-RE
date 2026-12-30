@@ -50,6 +50,9 @@
     <string name="auth_action_step_perform_content_description">Кадамды аткаруу үчүн басыңыз</string>
     <string name="auth_action_step_completed_content_description">Кадам аяктады</string>
     <string name="auth_action_activity_finish">Аяктоо</string>
+    <string name="auth_family_link_title">Family Link көзөмөлдөөсүн ырастаңыз</string>
+    <string name="auth_family_link_message">Android\'де Family Link бул аккаунтту көзөмөлдөөрүн ырастоо үчүн %1$s тандаңыз. Эгер Google көзөмөлдөөнү талап кылса, MicroG өзүнүн түзүлүш IDсин жөнөтпөй, уруксат берилген тиркемелер үчүн кирүү суроо-талаптарын кайра аткара алат. Family Link күчүндө калат.</string>
+    <string name="auth_family_link_mismatch">Бул түзүлүштө %1$s үчүн Family Link көзөмөлдөөсүн ырастоо мүмкүн болгон жок.</string>
     <string name="signin_picker_subtitle"><xliff:g example="F-Droid">%1$s</xliff:g> кызматына өтүү үчүн</string>
     <string name="signin_confirm_title"><xliff:g example="F-Droid">%1$s</xliff:g> кызматына кирүүгө уруксат бериңиз</string>
     <string name="signin_subtext_sharing">Улантуу үчүн, microG сиздин Google аккаунтуңуздун атын, электрондук почта дарегин жана профиль сүрөтүн <xliff:g example="F-Droid">%1$s</xliff:g> менен бөлүшөт.</string>

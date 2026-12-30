@@ -50,6 +50,9 @@
     <string name="auth_action_step_perform_content_description">ຄລິກເພື່ອດຳເນີນຂັ້ນຕອນ</string>
     <string name="auth_action_step_completed_content_description">ສຳເລັດຂັ້ນຕອນແລ້ວ</string>
     <string name="auth_action_activity_finish">ສຳເລັດ</string>
+    <string name="auth_family_link_title">ຢືນຢັນການກຳກັບດູແລຂອງ Family Link</string>
+    <string name="auth_family_link_message">ເລືອກ %1$s ເພື່ອຢືນຢັນວ່າ Family Link ກຳກັບດູແລບັນຊີນີ້ໃນ Android. ຖ້າ Google ຮຽກຮ້ອງການກຳກັບດູແລ, MicroG ສາມາດລອງສົ່ງຄຳຂໍເຂົ້າສູ່ລະບົບຄືນໃໝ່ສຳລັບແອັບທີ່ໄດ້ຮັບອະນຸຍາດ ໂດຍບໍ່ຕ້ອງສົ່ງ ID ຂອງອຸປະກອນຂອງມັນເອງ. Family Link ຈະຍັງຄົງເປີດໄວ້.</string>
+    <string name="auth_family_link_mismatch">ບໍ່ສາມາດຢືນຢັນການກຳກັບດູແລຂອງ Family Link ສຳລັບ %1$s ໃນອຸປະກອນນີ້ໄດ້.</string>
     <string name="signin_picker_subtitle">ເພື່ອດຳເນີນການຕໍ່ໄປທີ່ <xliff:g example="F-Droid">%1$s</xliff:g></string>
     <string name="signin_confirm_title">ອະນຸຍາດໃຫ້ລົງຊື່ເຂົ້າໃຊ້ໃນ <xliff:g example="F-Droid">%1$s</xliff:g></string>
     <string name="signin_subtext_sharing">ເພື່ອດຳເນີນການຕໍ່, microG ຈະແບ່ງປັນຊື່, ທີ່ຢູ່ອີເມລ ແລະ ຮູບໂປຣໄຟລ໌ຂອງບັນຊີ Google ຂອງທ່ານໃຫ້ກັບ <xliff:g example="F-Droid">%1$s</xliff:g>.</string>

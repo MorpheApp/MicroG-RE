@@ -50,6 +50,9 @@ Tafadhali sanidi nywila, PIN, au kufunga skrini kwa mchoro."</string>
     <string name="auth_action_step_perform_content_description">Bofya ili kutekeleza hatua</string>
     <string name="auth_action_step_completed_content_description">Hatua imekamilika</string>
     <string name="auth_action_activity_finish">Maliza</string>
+    <string name="auth_family_link_title">Thibitisha usimamizi wa Family Link</string>
+    <string name="auth_family_link_message">Chagua %1$s ili kuthibitisha kuwa Family Link inasimamia akaunti hii kwenye Android. Ikiwa Google inahitaji usimamizi, MicroG inaweza kujaribu tena maombi ya kuingia kwa programu zinazoruhusiwa bila kutuma ID yake ya kifaa. Family Link inaendelea kuwa wazi.</string>
+    <string name="auth_family_link_mismatch">Hakuweza kuthibitisha usimamizi wa Family Link kwa %1$s kwenye kifaa hiki.</string>
     <string name="signin_picker_subtitle">ili kuendelea kwenda <xliff:g example="F-Droid">%1$s</xliff:g></string>
     <string name="signin_confirm_title">Ruhusu kukuingiza kwenye <xliff:g example="F-Droid">%1$s</xliff:g></string>
     <string name="signin_subtext_sharing">Ili kuendelea, microG itashiriki jina, anwani ya barua pepe na picha ya wasifu ya Akaunti yako ya Google na <xliff:g example="F-Droid">%1$s</xliff:g>.</string>

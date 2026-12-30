@@ -50,6 +50,9 @@ Ji kerema xwe şîfreyek, PINek, an qulkirineke şablonê bicihkînin."</string>
     <string name="auth_action_step_perform_content_description">Ji bo encamdana gava biçîke</string>
     <string name="auth_action_step_completed_content_description">Gav hat temamkirin</string>
     <string name="auth_action_activity_finish">Bitevî</string>
+    <string name="auth_family_link_title">Supervizyona Family Link pişkirîne</string>
+    <string name="auth_family_link_message">%1$s hilbijêre da ku pişkirîne ku Family Link li ser Android vê hesabê supervize dike. Ger Google supervizyonê bixwaze, MicroG dikare daxwazên têketina appên rêyî bide dîsa bêyî ku ID-ya amûrê ya xwe bişîne. Family Link vemaye.</string>
+    <string name="auth_family_link_mismatch">Supervizyona Family Link ji bo %1$s li ser vê amûrê nehat pişkirîn.</string>
     <string name="signin_picker_subtitle">ji bo berdewamkirinê ber bi <xliff:g example="F-Droid">%1$s</xliff:g></string>
     <string name="signin_confirm_title">Rê bide ku tu di <xliff:g example="F-Droid">%1$s</xliff:g> de têkevî</string>
     <string name="signin_subtext_sharing">Ji bo berdewamkirinê, microG dê nav, navnîşana e-mailê û wêneyê profîlê Hesaba Google a we bi <xliff:g example="F-Droid">%1$s</xliff:g> parve bike.</string>

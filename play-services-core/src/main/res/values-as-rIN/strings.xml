@@ -66,6 +66,9 @@
     <string name="auth_action_step_perform_content_description">পদটো সম্পূৰ্ণ কৰিবলৈ ক্লিক কৰক</string>
     <string name="auth_action_step_completed_content_description">পদটো সম্পূৰ্ণ হৈছে</string>
     <string name="auth_action_activity_finish">শেষ কৰক</string>
+    <string name="auth_family_link_title">Family Link তদাৰীয়া নিশ্চিত কৰক</string>
+    <string name="auth_family_link_message">Android-ত Family Link-এ এই একাউণ্টটো তদাৰীয়া কৰে বুলি নিশ্চিত কৰিবলৈ %1$s বাছনি কৰক। যদি Google-এ তদাৰীয়াৰ প্ৰয়োজন লিখে, তেন্তে MicroG-এ নিজৰ ডিভাইচ ID প্ৰেৰণ নকৰাকৈ অনুমোদিত এপবোৰৰ বাবে ছাইন-ইন অনুৰোধ পুনৰ চেষ্টা কৰিব পাৰে। Family Link সক্ৰিয় হৈ থাকিব।</string>
+    <string name="auth_family_link_mismatch">এই ডিভাইচত %1$s-ৰ বাবে Family Link তদাৰীয়া নিশ্চিত কৰিব পৰা নগ\'ল।</string>
     <string name="signin_picker_title">এটা একাউণ্ট বাছ কৰক</string>
     <string name="signin_picker_subtitle"><xliff:g example="F-Droid">%1$s</xliff:g>লৈ আগবাঢ়িবলৈ</string>
     <string name="signin_picker_add_account_label">আন এটা একাউণ্ট যোগ কৰক</string>

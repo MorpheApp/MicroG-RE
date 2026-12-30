@@ -50,6 +50,9 @@
     <string name="auth_action_step_perform_content_description">Алхмыг гүйцэтгэхийн тулд дарна уу</string>
     <string name="auth_action_step_completed_content_description">Алхам дууслаа</string>
     <string name="auth_action_activity_finish">Дуусгах</string>
+    <string name="auth_family_link_title">Family Link-ийн хяналтыг баталгаажуулах</string>
+    <string name="auth_family_link_message">Android дээрх энэхүү бүртгэлийг Family Link хянаж байгааг баталгаажуулахын тулд %1$s-ийг сонгоно уу. Хэрэв Google хяналт шаардвал, MicroG нь өөрийн төхөөрөмжийн ID-г илгээхгүйгээр зөвшөөрөгдсөн апп-уудын нэвтрэх хүсэлтийг дахин илгээж болно. Family Link идэвхтэй хэвээр үлдэх болно.</string>
+    <string name="auth_family_link_mismatch">Энэхүү төхөөрөмж дээр %1$s-ийн Family Link хяналтыг баталгаажуулж чадсангүй.</string>
     <string name="signin_picker_subtitle"><xliff:g example="F-Droid">%1$s</xliff:g> рүү үргэлжлүүлэх</string>
     <string name="signin_confirm_title"><xliff:g example="F-Droid">%1$s</xliff:g> дээр нэвтрэх зөвшөөрөл</string>
     <string name="signin_subtext_sharing">Үргэлжлүүлэхийн тулд microG таны Google хаягийн нэр, имэйл хаяг болон профайл зургийг <xliff:g example="F-Droid">%1$s</xliff:g>-тэй хуваалцах болно.</string>

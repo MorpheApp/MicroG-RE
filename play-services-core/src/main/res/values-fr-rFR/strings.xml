@@ -66,7 +66,7 @@ Veuillez configurer un écran de verrouillage avec un mot de passe, un code PIN 
     <string name="auth_action_step_completed_content_description">Étape terminée</string>
     <string name="auth_action_activity_finish">Terminer</string>
     <string name="auth_family_link_title">Confirmer la supervision Family Link</string>
-    <string name="auth_family_link_message">Choisissez %1$s pour confirmer que Family Link supervise ce compte sur Android. Si Google exige une supervision, MicroG peut relancer les requêtes de connexion pour les applications autorisées sans envoyer son propre identifiant d\'appareil. Family Link reste activé.</string>
+    <string name="auth_family_link_message">Choisissez %1$s pour confirmer que Family Link supervise ce compte sur Android. Si Google exige une supervision, MicroG peut réessayer les demandes de connexion pour les applications autorisées sans envoyer son propre identifiant d\'appareil. La supervision Family Link reste activée.</string>
     <string name="auth_family_link_mismatch">Impossible de confirmer la supervision Family Link pour %1$s sur cet appareil.</string>
     <string name="signin_picker_title">Choisissez un compte</string>
     <string name="signin_picker_subtitle">pour continuer vers <xliff:g example="F-Droid">%1$s</xliff:g></string>
