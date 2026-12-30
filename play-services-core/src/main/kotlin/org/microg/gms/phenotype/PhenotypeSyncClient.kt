@@ -15,6 +15,9 @@ import android.content.Context
 import android.util.Log
 import java.io.ByteArrayOutputStream
 import java.io.IOException
+// RE changes start
+import java.util.Locale
+// RE changes end
 import java.util.concurrent.TimeUnit
 import java.util.zip.GZIPOutputStream
 import okhttp3.Dns
@@ -22,7 +25,11 @@ import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import okhttp3.RequestBody.Companion.toRequestBody
+// RE changes start
+import org.microg.gms.checkin.LastCheckinInfo
+// RE changes end
 import org.microg.gms.profile.Build
+import org.microg.gms.profile.ProfileManager
 import androidx.core.content.edit
 import com.google.android.gms.BuildConfig
 
@@ -180,33 +187,30 @@ internal class PhenotypeSyncClient(private val context: Context) {
         packages: List<PackageInfo>, fetchReason: FetchReason,
         users: List<String>
     ): PhenotypeDatabase.SyncRequestSnapshot {
-        val abiList = if (android.os.Build.VERSION.SDK_INT >= 21) {
-            android.os.Build.SUPPORTED_ABIS.joinToString(",")
-        } else {
-            listOfNotNull(android.os.Build.CPU_ABI, android.os.Build.CPU_ABI2)
-                .filter { it.isNotEmpty() }
-                .joinToString(",")
-        }
-        val deviceConfig = PhenotypeDeviceConfig.Builder()
-            .sdkVersion(android.os.Build.VERSION.SDK_INT.toLong())
-            .buildType(getBuildType())
-            .manufacturer(Build.MANUFACTURER)
-            .model(Build.MODEL)
-            .product(Build.PRODUCT)
-            .brand(Build.BRAND)
-            .device(Build.DEVICE)
-            .hardware(Build.HARDWARE)
-            .board(Build.BOARD)
-            .radio(Build.RADIO)
-            .bootloader(Build.BOOTLOADER)
-            .fingerprint(Build.FINGERPRINT)
-            .buildId(Build.ID)
-            .buildDisplay(Build.DISPLAY)
-            .sdkVersionStr(android.os.Build.VERSION.SDK_INT.toString())
-            .abiList(abiList)
-            .gmsVersionCode(getGmsVersionCode())
-            .playEnabled(true)
-            .build()
+        // RE changes start
+        ProfileManager.ensureInitialized(context)
+        val androidId = LastCheckinInfo.read(context).androidId
+        val locale = Locale.getDefault()
+        val deviceConfig = PhenotypeDeviceConfig.Builder().apply {
+            if (androidId != 0L) androidId(androidId)
+            sdkVersion(android.os.Build.VERSION.SDK_INT)
+            model(Build.MODEL)
+            product(Build.PRODUCT)
+            buildId(Build.ID)
+            applicationBuild("0") // Play Services sends 0 here, its version is in gmsVersionCode
+            hardware(Build.HARDWARE)
+            device(Build.DEVICE)
+            localeLanguage(locale.language)
+            localeCountry(locale.country)
+            manufacturer(Build.MANUFACTURER)
+            brand(Build.BRAND)
+            board(Build.BOARD)
+            radio(Build.RADIO)
+            fingerprint(Build.FINGERPRINT)
+            gmsVersionCode(getGmsVersionCode())
+            buildType(Build.TYPE)
+        }.build()
+        // RE changes end
 
         val syncInfo = SyncInfo.Builder()
             .syncType(4)
@@ -253,13 +257,6 @@ internal class PhenotypeSyncClient(private val context: Context) {
         val configPackageName: String,
         val version: Long
     )
-
-    private fun getBuildType(): Int = when (android.os.Build.TYPE) {
-        "user" -> 1
-        "userdebug" -> 2
-        "eng" -> 3
-        else -> 1
-    }
 
     private fun getGmsVersionCode(): Int {
         return try {

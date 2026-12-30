@@ -64,6 +64,9 @@
     <string name="auth_action_step_perform_content_description">手順を実行するにはタップ</string>
     <string name="auth_action_step_completed_content_description">手順が完了しました</string>
     <string name="auth_action_activity_finish">完了</string>
+    <string name="auth_family_link_title">Family Link の監視を確認</string>
+    <string name="auth_family_link_message">Android でこのアカウントを Family Link が監視していることを確認するには %1$s を選択してください。Google が監視を要求する場合、MicroG は独自のデバイス ID を送信せずに、許可されたアプリのサインインリクエストを再試行できます。Family Link は有効のままです。</string>
+    <string name="auth_family_link_mismatch">このデバイスでは %1$s の Family Link の監視を確認できませんでした。</string>
     <string name="signin_picker_title">アカウントを選択</string>
     <string name="signin_picker_subtitle"><xliff:g example="F-Droid">%1$s</xliff:g> を続けるには</string>
     <string name="signin_picker_add_account_label">別のアカウントを追加</string>
@@ -181,6 +184,8 @@
     <string name="pref_gcm_enable_mcs_summary">クラウド メッセージングは​​、多くのサードパーティ製アプリで使用されているプッシュ通知プロバイダーです。利用するには、デバイス登録を有効にする必要があります。</string>
     <string name="pref_gcm_confirm_new_apps_title">新しいアプリの確認</string>
     <string name="pref_gcm_confirm_new_apps_summary">新しいアプリをプッシュ通知登録する前に確認します</string>
+    <string name="pref_gcm_background_notification_title">バックグラウンド通知</string>
+    <string name="pref_gcm_background_notification_summary">更新通知をオフにすることなく、常駐通知を非表示にします</string>
     <string name="pref_about_title">MicroG について</string>
     <string name="pref_hide_launcher_icon">ランチャーにアイコンを表示しない</string>
     <string name="hide_launcher_icon_dialog_message">この機能を有効にすると、MicroG はアプリ ランチャーから非表示になります。MicroG は、デバイスのシステムアプリ一覧にあるアプリ情報から開くことができます。</string>

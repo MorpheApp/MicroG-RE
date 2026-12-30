@@ -48,6 +48,7 @@
     <string name="location_data_export_wifi_title">ლოკალური Wi-Fi ლოკაციის მონაცემთა ბაზის ექსპორტი</string>
     <string name="location_data_export_cell_title">ლოკალური მობილური კოშკების ლოკაციის მონაცემთა ბაზის ექსპორტი</string>
     <string name="location_data_import_title">ლოკაციის მონაცემების იმპორტი ფაილიდან</string>
+    <string name="location_data_import_result_toast">%1$d ჩანაწერი იქნა იმპორტირებული.</string>
     <string name="prefcat_location_timeline_title">Google Maps-ის Timeline</string>
     <string name="pref_location_timeline_title">ლოკაციის ისტორიის ჩართვა</string>
     <string name="pref_location_timeline_summary">"პერიოდულად ჩაწერეთ თქვენი ლოკაციის ინფორმაცია და გახადეთ იგი ხელმისაწვდომი Google Maps-ის Timeline-ისთვის."</string>

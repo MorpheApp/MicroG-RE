@@ -37,12 +37,12 @@
     <string name="location_settings_dialog_btn_sure">ОК</string>
     <string name="pref_location_custom_url_summary">Это позволяет задать собственный URL сервиса. Недопустимые значения могут привести к тому, что сервисы местоположения будут не отвечать или станут полностью недоступными.</string>
     <string name="pref_location_custom_url_details">Путь /v1/geolocate добавляется автоматически. Если поставщику местоположения требуется ключ, его можно добавить в качестве параметра запроса к корневому URL.</string>
-    <string name="pref_location_custom_url_input_hint">Пользовательский URL сервиса</string>
+    <string name="pref_location_custom_url_input_hint">URL своего сервиса</string>
     <string name="pref_location_custom_source_title">Свой</string>
-    <string name="pref_location_source_title">Выберите онлайн-сервис местоположения</string>
-    <string name="pref_location_source_terms">Условия / Конфиденциальность</string>
+    <string name="pref_location_source_title">Выбрать сервис геолокации</string>
+    <string name="pref_location_source_terms">Условия / Приватность</string>
     <string name="pref_location_source_suggested">Рекомендуемый</string>
-    <string name="pref_location_import_export_title">Импорт или экспорт данных о местоположении</string>
+    <string name="pref_location_import_export_title">Импорт/экспорт геоданных</string>
     <string name="notification_config_required_title">Требуется конфигурация</string>
     <string name="notification_config_required_text_online_sources">Чтобы продолжить использование онлайн-сервисов местоположения, вам необходимо выбрать службу данных о местоположении.</string>
     <string name="location_data_export_wifi_title">Экспорт локальной базы местоположений Wi-Fi</string>

@@ -64,6 +64,9 @@ Bitte richten Sie eine Bildschirmsperre mit Passwort, PIN oder Muster ein."</str
     <string name="auth_action_step_perform_content_description">Zum Ausführen klicken</string>
     <string name="auth_action_step_completed_content_description">Schritt abgeschlossen</string>
     <string name="auth_action_activity_finish">Fertig</string>
+    <string name="auth_family_link_title">Familienlink-Aufsicht bestätigen</string>
+    <string name="auth_family_link_message">Wählen Sie %1$s, um zu bestätigen, dass Familienlink dieses Konto unter Android beaufsichtigt. Wenn Google eine Aufsicht verlangt, kann MicroG Anmeldeanfragen für erlaubte Apps erneut senden, ohne die eigene Geräte-ID zu übermitteln. Familienlink bleibt aktiviert.</string>
+    <string name="auth_family_link_mismatch">Die Familienlink-Aufsicht für %1$s konnte auf diesem Gerät nicht bestätigt werden.</string>
     <string name="signin_picker_title">Ein Konto auswählen</string>
     <string name="signin_picker_subtitle">um mit <xliff:g example="F-Droid">%1$s</xliff:g> fortzufahren</string>
     <string name="signin_picker_add_account_label">Ein weiteres Konto hinzufügen</string>
@@ -182,6 +185,8 @@ Bitte richten Sie eine Bildschirmsperre mit Passwort, PIN oder Muster ein."</str
 </string>
     <string name="pref_gcm_confirm_new_apps_title">Bestätige neue Apps</string>
     <string name="pref_gcm_confirm_new_apps_summary">Neue Apps müssen vor der Registrierung für Push-Benachrichtigungen bestätigt werden</string>
+    <string name="pref_gcm_background_notification_title">Hintergrundbenachrichtigung</string>
+    <string name="pref_gcm_background_notification_summary">Die permanente Benachrichtigung ausblenden, ohne die Update-Benachrichtigungen zu deaktivieren</string>
     <string name="pref_about_title">Über MicroG</string>
     <string name="pref_hide_launcher_icon">Icon im Launcher ausblenden</string>
     <string name="hide_launcher_icon_dialog_message">Wenn aktiviert, wird MicroG in deinem App-Launcher ausgeblendet. MicroG kann über die App-Info geöffnet werden, die du in der System-App-Liste deines Geräts findest.</string>

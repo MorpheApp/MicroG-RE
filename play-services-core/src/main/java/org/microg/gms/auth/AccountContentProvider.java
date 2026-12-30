@@ -59,7 +59,9 @@ public class AccountContentProvider extends ContentProvider {
         if (SDK_INT > 19) {
             suggestedPackageName = getCallingPackage();
         }
-        String packageName = PackageUtils.getAndCheckCallingPackage(getContext(), suggestedPackageName);
+        // RE changes start
+        String packageName = PackageUtils.getAndCheckCallingPackageWithoutSpoofing(getContext(), suggestedPackageName);
+        // RE changes end
         if (!PackageUtils.callerHasExtendedAccess(getContext())) {
             String[] packagesForUid = getContext().getPackageManager().getPackagesForUid(Binder.getCallingUid());
             if (packagesForUid != null && packagesForUid.length != 0)

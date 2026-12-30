@@ -50,6 +50,9 @@
     <string name="auth_action_step_perform_content_description">Қадамды орындау үшін басыңыз</string>
     <string name="auth_action_step_completed_content_description">Қадам аяқталды</string>
     <string name="auth_action_activity_finish">Аяқтау</string>
+    <string name="auth_family_link_title">Family Link қадағалауын растаңыз</string>
+    <string name="auth_family_link_message">Android жүйесінде бұл аккаунтты Family Link қадағалайтынын растау үшін %1$s нұсқасын таңдаңыз. Егер Google қадағалауды талап етсе, MicroG рұқсат етілген қолданбалар үшін өз құрылғы ID-сін жібермей-ақ кіру сұраныстарын қайта жасай алады. Family Link қосылып қалады.</string>
+    <string name="auth_family_link_mismatch">Бұл құрылғыда %1$s үшін Family Link қадағалауын растау мүмкін болмады.</string>
     <string name="signin_picker_subtitle"><xliff:g example="F-Droid">%1$s</xliff:g> қызметіне өту үшін</string>
     <string name="signin_confirm_title"><xliff:g example="F-Droid">%1$s</xliff:g> қызметіне кіруге рұқсат беру</string>
     <string name="signin_subtext_sharing">Жалғастыру үшін microG сіздің Google аккаунтыңыздың атын, электронды пошта адресін және профиль суретін <xliff:g example="F-Droid">%1$s</xliff:g> қызметімен бөліседі.</string>
@@ -122,6 +125,8 @@
     <string name="auth_add_account">Аккаунт қосу</string>
     <string name="pref_add_account_summary">Google аккаунтын қосу</string>
     <string name="pref_gcm_enable_mcs_summary">Cloud Messaging — көптеген үшінші тарап қолданбалары қолданатын push-хабарламалар провайдері. Оны пайдалану үшін құрылғы тіркеуін қосуыңыз керек.</string>
+    <string name="pref_gcm_background_notification_title">Фондық хабарлама</string>
+    <string name="pref_gcm_background_notification_summary">Жаңарту хабарламаларын өшірмей, тұрақты хабарламаны жасыру</string>
     <string name="pref_about_title">MicroG туралы</string>
     <string name="pref_hide_launcher_icon">Белгішені іске қосушыдан жасыру</string>
     <string name="hide_launcher_icon_dialog_message">Егер қосулы болса, MicroG қолданбалар іске қосушысында жасырылады. MicroG-ді құрылғының жүйелік қолданбалар тізіміндегі қолданба туралы ақпарат бөлімінен ашуға болады.</string>

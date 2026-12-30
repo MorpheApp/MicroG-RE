@@ -64,6 +64,9 @@ Seadista parooliga, PIN-koodiga või mustriga ekraanilukk."</string>
     <string name="auth_action_step_perform_content_description">Klõpsa sammu tegemiseks</string>
     <string name="auth_action_step_completed_content_description">Samm tehtud</string>
     <string name="auth_action_activity_finish">Lõpeta</string>
+    <string name="auth_family_link_title">Kinnita Family Linki järelevalve</string>
+    <string name="auth_family_link_message">Kinnitamiseks, et Family Link jälgib seda kontot Androidis, vali %1$s. Kui Google nõuab järelevalvet, saab MicroG lubatud rakenduste sisselogimispäringud uuesti proovida ilma oma seadme ID-d saatmata. Family Link jääb sisselülitatuks.</string>
+    <string name="auth_family_link_mismatch">Selles seadmes ei õnnestunud kinnitada Family Linki järelevalvet kontole %1$s.</string>
     <string name="signin_picker_title">Vali konto</string>
     <string name="signin_picker_subtitle">rakendusse <xliff:g example="F-Droid">%1$s</xliff:g> jätkamiseks</string>
     <string name="signin_picker_add_account_label">Lisa teine konto</string>
@@ -181,6 +184,8 @@ Seadista parooliga, PIN-koodiga või mustriga ekraanilukk."</string>
     <string name="pref_gcm_enable_mcs_summary">Pilvsõnumside on tõukemärguannete teenusepakkuja, mida kasutavad paljud kolmandate osapoolte rakendused. Selle kasutamiseks pead lubama seadme registreerimise.</string>
     <string name="pref_gcm_confirm_new_apps_title">Kinnita uued rakendused</string>
     <string name="pref_gcm_confirm_new_apps_summary">Küsi enne uue rakenduse registreerimist tõukemärguannete vastuvõtmiseks</string>
+    <string name="pref_gcm_background_notification_title">Taustamärguanne</string>
+    <string name="pref_gcm_background_notification_summary">Peida püsiv märguanne ilma uuenduste märguannete väljalülitamisel</string>
     <string name="pref_about_title">MicroG-st</string>
     <string name="pref_hide_launcher_icon">Peida ikoon käivitajast</string>
     <string name="hide_launcher_icon_dialog_message">Kui see on lubatud, peidetakse microG sinu rakenduste käivitajas. microG-d saab avada sinu seadme süsteemirakenduste loendis olevast rakenduse teabest.</string>

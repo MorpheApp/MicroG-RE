@@ -65,6 +65,9 @@ Configura un contrasinal, un PIN ou un patrón de bloqueo de pantalla."</string>
     <string name="auth_action_step_perform_content_description">Preme para realizar o paso</string>
     <string name="auth_action_step_completed_content_description">Paso completado</string>
     <string name="auth_action_activity_finish">Rematar</string>
+    <string name="auth_family_link_title">Confirma a supervisión de Family Link</string>
+    <string name="auth_family_link_message">Escolle %1$s para confirmar que Family Link supervisa esta conta en Android. Se Google require supervisión, MicroG pode repetir as solicitudes de inicio de sesión das aplicacións permitidas sen enviar o seu propio ID de dispositivo. Family Link permanece activado.</string>
+    <string name="auth_family_link_mismatch">Non foi posible confirmar a supervisión de Family Link para %1$s neste dispositivo.</string>
     <string name="signin_picker_title">Escolla unha conta</string>
     <string name="signin_picker_subtitle">para continuar a <xliff:g example="F-Droid">%1$s</xliff:g></string>
     <string name="signin_picker_add_account_label">Engadir outra conta</string>
@@ -166,6 +169,7 @@ Configura un contrasinal, un PIN ou un patrón de bloqueo de pantalla."</string>
     <string name="pref_accounts_backup_warning_message">Isto escribe as túas contas e tokens de inicio de sesión (SID/LSID) nun ficheiro. Calquera que obteña este ficheiro poderá acceder ás túas contas, así que gardao nun lugar seguro e nunca o compartas.</string>
     <string name="button_backup_accounts">Copia de seguridade</string>
     <string name="snackbar_accounts_backed_up">Copia de seguridade das contas realizada</string>
+    <string name="snackbar_accounts_restored">Restauráronse %1$d conta(s)</string>
     <string name="snackbar_accounts_export_failed">A copia de seguridade falhou</string>
     <string name="snackbar_accounts_import_failed">A restauración falhou</string>
     <string name="prefcat_youtube_activity">Actividade de YouTube</string>
@@ -181,6 +185,8 @@ Configura un contrasinal, un PIN ou un patrón de bloqueo de pantalla."</string>
     <string name="pref_gcm_enable_mcs_summary">A mensaxería na nube é un provedor de notificacións push empregado por moitas aplicacións de terceiros. Para usalo debe activar o rexistro do dispositivo.</string>
     <string name="pref_gcm_confirm_new_apps_title">Confirmar novas aplicacións</string>
     <string name="pref_gcm_confirm_new_apps_summary">Preguntar antes de rexistrar unha nova aplicación para recibir notificacións push</string>
+    <string name="pref_gcm_background_notification_title">Notificación de fondo</string>
+    <string name="pref_gcm_background_notification_summary">Ocultar a notificación persistente sen desactivar as notificacións de actualización</string>
     <string name="pref_about_title">Acerca de MicroG</string>
     <string name="pref_hide_launcher_icon">Ocultar icona no lanzador</string>
     <string name="hide_launcher_icon_dialog_message">Se está activado, MicroG estará oculto no lanzador de aplicacións. MicroG pode abrirse desde a información da aplicación que se atopa na lista de aplicacións do sistema do dispositivo.</string>

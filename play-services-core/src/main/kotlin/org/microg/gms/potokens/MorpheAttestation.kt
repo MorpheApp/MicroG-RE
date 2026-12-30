@@ -37,6 +37,7 @@ import java.security.KeyPairGenerator
 import java.security.KeyStore
 import java.security.PrivateKey
 import java.security.Signature
+import java.security.cert.X509Certificate
 import java.security.spec.ECGenParameterSpec
 import java.util.concurrent.TimeUnit
 
@@ -48,8 +49,16 @@ private const val SIGNED_TEXT_PREFIX = "Morphe MicroG API"
 
 private val KEY_LIFETIME_MILLISECONDS = TimeUnit.DAYS.toMillis(7)
 
-// How often to check if the key is still new enough.
-private val CHECK_MILLISECONDS = TimeUnit.HOURS.toMillis(1)
+// Certificates from the provisioning service of Android have this extension. Only these can be replaced.
+// The others are from the factory, and stay the same for each new key.
+private const val PROVISIONING_INFO_OID = "1.3.6.1.4.1.11129.2.1.30"
+
+// Replace the key if a certificate expires sooner than this. Android uses the same certificates for a new key
+// until they expire in less than 1 hour, so this must be shorter.
+private val CERTIFICATE_REFRESH_MILLISECONDS = TimeUnit.MINUTES.toMillis(30)
+
+// How often to check if the key has to be replaced. Must be shorter than the time above.
+private val CHECK_MILLISECONDS = TimeUnit.MINUTES.toMillis(15)
 
 // Creating a key can fail for a short time.
 private val RETRY_MILLISECONDS = TimeUnit.MINUTES.toMillis(1)
@@ -127,7 +136,7 @@ class MorpheAttestation {
     private fun loadOrCreateKey(): AttestedKey {
         val keyStore = KeyStore.getInstance(KEY_STORE).apply { load(null) }
         val age = keyStore.getCreationDate(KEY_ALIAS)?.let { System.currentTimeMillis() - it.time }
-        if (age == null || age !in 0..KEY_LIFETIME_MILLISECONDS) {
+        if (age == null || age !in 0..KEY_LIFETIME_MILLISECONDS || hasExpiringCertificate(keyStore, age)) {
             val startTime = SystemClock.elapsedRealtime()
             createKey()
             Log.d(TAG, "Created an attested key in ${SystemClock.elapsedRealtime() - startTime} ms")
@@ -137,6 +146,18 @@ class MorpheAttestation {
             keyStore.getKey(KEY_ALIAS, null) as PrivateKey,
             keyStore.getCertificateChain(KEY_ALIAS).map { it.encoded.toBase64() }
         )
+    }
+
+    /** If the certificates of the key expire soon, and a new key can have newer ones. */
+    private fun hasExpiringCertificate(keyStore: KeyStore, age: Long): Boolean {
+        // A new key does not always have newer certificates, so do not try it each time.
+        if (age < CERTIFICATE_REFRESH_MILLISECONDS) return false
+
+        val certificates = keyStore.getCertificateChain(KEY_ALIAS).orEmpty().filterIsInstance<X509Certificate>()
+        if (certificates.none { it.getExtensionValue(PROVISIONING_INFO_OID) != null }) return false
+
+        val refreshTime = System.currentTimeMillis() + CERTIFICATE_REFRESH_MILLISECONDS
+        return certificates.any { it.notAfter.time < refreshTime }
     }
 
     /** Replaces the key if there is one already. */

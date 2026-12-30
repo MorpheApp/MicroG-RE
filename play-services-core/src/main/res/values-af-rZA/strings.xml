@@ -64,6 +64,9 @@ Stel asseblief 'n wagkord, PIN of patroonslot op."</string>
     <string name="auth_action_step_perform_content_description">Klik om die stap uit te voer</string>
     <string name="auth_action_step_completed_content_description">Stap voltooi</string>
     <string name="auth_action_activity_finish">Klaar</string>
+    <string name="auth_family_link_title">Bevestig Family Link-toesig</string>
+    <string name="auth_family_link_message">Kies %1$s om te bevestig dat Family Link hierdie rekening op Android hou. As Google toesig vereis, kan MicroG aanmeldversoeke vir toegelate apps weer probeer sonder om sy eie toestel-ID te stuur. Family Link bly aan.</string>
+    <string name="auth_family_link_mismatch">Kon nie Family Link-toesig vir %1$s op hierdie toestel bevestig nie.</string>
     <string name="signin_picker_title">Kies \'n rekening</string>
     <string name="signin_picker_subtitle">om na <xliff:g example="F-Droid">%1$s</xliff:g> te gaan</string>
     <string name="signin_picker_add_account_label">Voeg nog \'n rekening by</string>
@@ -181,6 +184,8 @@ Stel asseblief 'n wagkord, PIN of patroonslot op."</string>
     <string name="pref_gcm_enable_mcs_summary">Cloud Messaging is a push-literaar per by deur totale dees party toepassings. Om dit te gebruik, moet jy toestetime. aktif</string>
     <string name="pref_gcm_confirm_new_apps_title">Bevestig nuwe toepassings</string>
     <string name="pref_gcm_confirm_new_apps_summary">Vra voor die registrasie van \'n nuwe app om stootkennisgewings te ontvang</string>
+    <string name="pref_gcm_background_notification_title">Agtergrondkennisgewing</string>
+    <string name="pref_gcm_background_notification_summary">Steek die permanente kennisgewing weg sonder om opdateringkennisgewings af te skakel</string>
     <string name="pref_about_title">Oor MicroG</string>
     <string name="pref_hide_launcher_icon">Verberg ikoon in launcher</string>
     <string name="hide_launcher_icon_dialog_message">Indien geaktiveer, sal MicroG in jou toepassingslaaier versteek word. MicroG kan geopen word vanaf die toep-inligting in jou toestel se stelseltoep-lys.</string>

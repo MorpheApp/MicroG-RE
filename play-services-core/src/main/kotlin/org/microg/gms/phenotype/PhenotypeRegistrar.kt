@@ -71,11 +71,11 @@ internal object PhenotypeRegistrar {
         } catch (_: PackageManager.NameNotFoundException) {
             return
         }
-        val reason = registerForPackage(context, info)
+        val reason = registerForPackage(context, info, context.installedGoogleClones())
         if (triggerSync && reason != FetchReason.UNSPECIFIED) PhenotypeSyncDebouncer.trigger(context, reason)
     }
 
-    private fun registerForPackage(context: Context, info: PackageInfo): FetchReason {
+    private fun registerForPackage(context: Context, info: PackageInfo, clones: Map<String, List<String>>): FetchReason {
         val packageName = info.packageName
         // RE changes start
         val targetPackage = resolveTargetGooglePackage(packageName, context)
@@ -87,6 +87,10 @@ internal object PhenotypeRegistrar {
         if (!isGoogle && !isModded) {
             return FetchReason.UNSPECIFIED
         }
+        // The original app and its clones share their configuration rows. If several of them are installed, use the
+        // resources of a single clone. Otherwise they replace each other's rows and start a sync every time.
+        val resourceOwner = clones[targetPackage]?.min()
+        if (resourceOwner != null && resourceOwner != packageName) return FetchReason.UNSPECIFIED
         // RE changes end
         val reader = PhenotypeResourceReader(context)
         val registrations = reader.readRegistrations(info)
@@ -123,10 +127,11 @@ internal object PhenotypeRegistrar {
             } catch (_: PackageManager.NameNotFoundException) {
             }
         }
+        val clones = context.installedGoogleClones(packages.values)
         var reason = FetchReason.UNSPECIFIED
         for (info in packages.values) {
             try {
-                val entryReason = registerForPackage(context, info)
+                val entryReason = registerForPackage(context, info, clones)
                 if (entryReason.value > reason.value) reason = entryReason
             } catch (e: Exception) {
                 Log.w(PHENOTYPE_LOG_TAG, "Failed to read registration resources for ${info.packageName} (${e.javaClass.simpleName})")

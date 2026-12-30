@@ -71,6 +71,10 @@ Please set up a password, PIN, or pattern lock screen."</string>
     <string name="auth_action_step_completed_content_description">Step completed</string>
     <string name="auth_action_activity_finish">Finish</string>
 
+    <string name="auth_family_link_title">Confirm Family Link supervision</string>
+    <string name="auth_family_link_message">Choose %1$s to confirm that Family Link supervises this account on Android. If Google requires supervision, MicroG can retry sign-in requests for allowed apps without sending its own device ID. Family Link stays on.</string>
+    <string name="auth_family_link_mismatch">Could not confirm Family Link supervision for %1$s on this device.</string>
+
     <string name="signin_picker_title">Choose an account</string>
     <string name="signin_picker_subtitle">to continue to <xliff:g example="F-Droid">%1$s</xliff:g></string>
     <string name="signin_picker_add_account_label">Add another account</string>
@@ -235,6 +239,8 @@ Please set up a password, PIN, or pattern lock screen."</string>
     <string name="pref_gcm_apps_summary" translatable="false">List of apps currently registered for Cloud Messaging.</string>
     <string name="pref_gcm_confirm_new_apps_title">Confirm new apps</string>
     <string name="pref_gcm_confirm_new_apps_summary">Ask before registering a new app to receive push notifications</string>
+    <string name="pref_gcm_background_notification_title">Background notification</string>
+    <string name="pref_gcm_background_notification_summary">Hide the persistent notification without turning off update notifications</string>
     <string name="pref_gcm_ping_interval" translatable="false">Ping interval: <xliff:g example="10 minutes">%1$s</xliff:g></string>
 
     <string name="pref_about_title">About MicroG</string>

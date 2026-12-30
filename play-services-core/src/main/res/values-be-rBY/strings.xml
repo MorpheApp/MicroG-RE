@@ -64,6 +64,9 @@
     <string name="auth_action_step_perform_content_description">Націсніце, каб выканаць крок</string>
     <string name="auth_action_step_completed_content_description">Крок выкананы</string>
     <string name="auth_action_activity_finish">Завершыць</string>
+    <string name="auth_family_link_title">Пацвердзіце кантроль праз Family Link</string>
+    <string name="auth_family_link_message">Выберыце %1$s, каб пацвердзіць, што Family Link кантралюе гэты ўліковы запіс на Android. Калі Google патрабуе кантролю, MicroG можа паўтарыць запыты на ўваход для дазволеных праграм, не адпраўляючы ўласны ідэнтыфікатар прылады. Family Link застаецца ўключаным.</string>
+    <string name="auth_family_link_mismatch">Не ўдалося пацвердзіць кантроль Family Link для %1$s на гэтай прыладзе.</string>
     <string name="signin_picker_title">Выберыце ўліковы запіс</string>
     <string name="signin_picker_subtitle">каб працягнуць у <xliff:g example="F-Droid">%1$s</xliff:g></string>
     <string name="signin_picker_add_account_label">Дадаць іншы ўліковы запіс</string>
@@ -181,6 +184,8 @@
     <string name="pref_gcm_enable_mcs_summary">Cloud Messaging — гэта пастаўшчык push-апавешчанняў, які выкарыстоўваецца многімі староннімі праграмамі. Каб карыстацца ім, вы павінны ўключаць рэгістрацыю прылады.</string>
     <string name="pref_gcm_confirm_new_apps_title">Падтверджаць новыя прыкладанні</string>
     <string name="pref_gcm_confirm_new_apps_summary">Запытваць паданне перад рэгістрацыяй новага прыкладання для атрымання push-апавешчэнняў</string>
+    <string name="pref_gcm_background_notification_title">Фонавае паведамленне</string>
+    <string name="pref_gcm_background_notification_summary">Схаваць пастаяннае паведамленне, не адключаючы паведамленні аб абнаўленні</string>
     <string name="pref_about_title">Пра MicroG</string>
     <string name="pref_hide_launcher_icon">Схаваць значок у ланчары</string>
     <string name="hide_launcher_icon_dialog_message">Калі гэтую функцыю ўключаць, MicroG будзе схаваны ў запусціль праграм. MicroG можна адкрыць праз інфармацыю пра праграму ў спісе сістэмных праграм вашай прылады.</string>

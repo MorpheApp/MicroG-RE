@@ -66,6 +66,9 @@
     <string name="auth_action_step_perform_content_description">Докоснете, за да изпълните стъпка</string>
     <string name="auth_action_step_completed_content_description">Стъпката е завurl</string>
     <string name="auth_action_activity_finish">Готово</string>
+    <string name="auth_family_link_title">Потвърдете надзора от Family Link</string>
+    <string name="auth_family_link_message">Изберете %1$s, за да потвърдите, че Family Link контролира този акаунт на Android. Ако Google изисква надзор, MicroG може да опита отново заявките за вход за разрешените приложения, без да изпраща собствения си идентификатор на устройството. Family Link остава включен.</string>
+    <string name="auth_family_link_mismatch">Не можа да се потвърди надзорът от Family Link за %1$s на това устройство.</string>
     <string name="signin_picker_title">Виберіть аккаунт</string>
     <string name="signin_picker_subtitle">за да продължите към <xliff:g example="F-Droid">%1$s</xliff:g></string>
     <string name="signin_picker_add_account_label">Додати інший аккаунт</string>
@@ -183,6 +186,8 @@
     <string name="pref_gcm_enable_mcs_summary">Cloud Messaging е доставчик на push неюз, использования от много приложение. За да го използвате, трябва да активирате регистрацията на устройството.</string>
     <string name="pref_gcm_confirm_new_apps_title">Підтвердити нові програми</string>
     <string name="pref_gcm_confirm_new_apps_summary">Спросити перед реєстрацією нової програми для отримання push-повідомлень</string>
+    <string name="pref_gcm_background_notification_title">Фоново известие</string>
+    <string name="pref_gcm_background_notification_summary">Скрийте постоянното известие, без да изключвате известията за актуализации</string>
     <string name="pref_about_title">Относно MicroG</string>
     <string name="pref_hide_launcher_icon">Скриване на иконата в стартера</string>
     <string name="hide_launcher_icon_dialog_message">Ако е активирано, MicroG ще бъде скрит в менюто с приложения. MicroG може да се отвори от информацията за приложението, която се намира в списъка със системни приложения на устройството.</string>

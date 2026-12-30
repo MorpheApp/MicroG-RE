@@ -52,6 +52,9 @@ Vui lòng thiết lập mật khẩu, mã PIN hoặc khóa màn hình bằng m�
     <string name="auth_action_step_perform_content_description">Nhấn để thực hiện bước</string>
     <string name="auth_action_step_completed_content_description">Bước đã hoàn thành</string>
     <string name="auth_action_activity_finish">Hoàn tất</string>
+    <string name="auth_family_link_title">Xác nhận giám sát Family Link</string>
+    <string name="auth_family_link_message">Chọn %1$s để xác nhận Family Link đang giám sát tài khoản này trên Android. Nếu Google yêu cầu giám sát, MicroG có thể thử lại các yêu cầu đăng nhập cho các ứng dụng được phép mà không gửi ID thiết bị của riêng mình. Family Link vẫn được bật.</string>
+    <string name="auth_family_link_mismatch">Không thể xác nhận giám sát Family Link cho %1$s trên thiết bị này.</string>
     <string name="signin_picker_title">Chọn tài khoản</string>
     <string name="signin_picker_subtitle">để tiếp tục đến <xliff:g example="F-Droid">%1$s</xliff:g></string>
     <string name="signin_picker_add_account_label">Thêm tài khoản khác</string>
@@ -169,6 +172,8 @@ Vui lòng thiết lập mật khẩu, mã PIN hoặc khóa màn hình bằng m�
     <string name="pref_gcm_enable_mcs_summary">Cloud Messaging là nhà cung cấp thông báo đẩy được sử dụng bởi nhiều ứng dụng bên thứ ba. Để sử dụng, bạn phải bật đăng ký thiết bị.</string>
     <string name="pref_gcm_confirm_new_apps_title">Xác nhận ứng dụng mới</string>
     <string name="pref_gcm_confirm_new_apps_summary">Hỏi trước khi cho phép ứng dụng nhận thông báo đẩy</string>
+    <string name="pref_gcm_background_notification_title">Thông báo nền</string>
+    <string name="pref_gcm_background_notification_summary">Ẩn thông báo cố định mà không tắt thông báo cập nhật</string>
     <string name="pref_about_title">Giới thiệu về MicroG</string>
     <string name="pref_hide_launcher_icon">Ẩn ứng dụng</string>
     <string name="hide_launcher_icon_dialog_message">Nếu bật, MicroG sẽ bị ẩn trong trình khởi chạy ứng dụng của bạn. MicroG có thể được mở từ thông tin ứng dụng trong danh sách ứng dụng hệ thống trên thiết bị của bạn.</string>

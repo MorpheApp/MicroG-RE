@@ -64,6 +64,9 @@
     <string name="auth_action_step_perform_content_description">Натисніть, щоб виконати крок</string>
     <string name="auth_action_step_completed_content_description">Крок виконано</string>
     <string name="auth_action_activity_finish">Завершити</string>
+    <string name="auth_family_link_title">Підтвердіть нагляд Family Link</string>
+    <string name="auth_family_link_message">Виберіть %1$s, щоб підтвердити, що Family Link здійснює нагляд за цим обліковим записом на Android. Якщо Google вимагає нагляду, MicroG може повторно надсилати запити на вхід для дозволених застосунків без надсилання власного ідентифікатора пристрою. Family Link залишиться увімкненим.</string>
+    <string name="auth_family_link_mismatch">Не вдалося підтвердити нагляд Family Link для %1$s на цьому пристрої.</string>
     <string name="signin_picker_title">Виберіть обліковий запис</string>
     <string name="signin_picker_subtitle">щоб продовжити в <xliff:g example="F-Droid">%1$s</xliff:g></string>
     <string name="signin_picker_add_account_label">Додати інший обліковий запис</string>
@@ -181,6 +184,8 @@
     <string name="pref_gcm_enable_mcs_summary">Cloud Messaging - це постачальник push-сповіщень, який використовують багато сторонніх застосунків. Щоб його використовувати, потрібно ввімкнути реєстрацію пристрою.</string>
     <string name="pref_gcm_confirm_new_apps_title">Підтвердити нові застосунки</string>
     <string name="pref_gcm_confirm_new_apps_summary">Запитувати перед реєстрацією нового застосунку для отримання push-сповіщень</string>
+    <string name="pref_gcm_background_notification_title">Фонове сповіщення</string>
+    <string name="pref_gcm_background_notification_summary">Приховати постійне сповіщення, не вимикаючи сповіщення про оновлення</string>
     <string name="pref_about_title">Про MicroG</string>
     <string name="pref_hide_launcher_icon">Приховати значок у лаунчері</string>
     <string name="hide_launcher_icon_dialog_message">Якщо увімкнено, MicroG буде приховано в лаунчері. MicroG можна відкрити через інформацію про застосунок у системному списку застосунків пристрою.</string>

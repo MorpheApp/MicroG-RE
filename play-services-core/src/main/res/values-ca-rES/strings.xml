@@ -64,6 +64,9 @@ Si us plau, configureu una contrasenya, un PIN o un patró de bloqueig de pantal
     <string name="auth_action_step_perform_content_description">Feu clic per realitzar el pas</string>
     <string name="auth_action_step_completed_content_description">Pas completat</string>
     <string name="auth_action_activity_finish">Finalitzar</string>
+    <string name="auth_family_link_title">Confirma la supervisió de Family Link</string>
+    <string name="auth_family_link_message">Tria %1$s per confirmar que Family Link supervisa aquest compte a Android. Si Google requereix supervisió, MicroG pot tornar a provar les sol·licituds d\'inici de sessió per a les aplicacions permeses sense enviar el seu propi ID de dispositiu. Family Link es manté activat.</string>
+    <string name="auth_family_link_mismatch">No s\'ha pogut confirmar la supervisió de Family Link per a %1$s en aquest dispositiu.</string>
     <string name="signin_picker_title">Trieu un compte</string>
     <string name="signin_picker_subtitle">per continuar a <xliff:g example="F-Droid">%1$s</xliff:g></string>
     <string name="signin_picker_add_account_label">Afegeix un altre compte</string>
@@ -165,6 +168,7 @@ Si us plau, configureu una contrasenya, un PIN o un patró de bloqueig de pantal
     <string name="pref_accounts_backup_warning_message">Això escriu els teus comptes i els tokens d\'inici de sessió (SID/LSID) en un arxiu. Qualsevol que obtingui aquest arxiu pot accedir als teus comptes, així que guarda\'l en un lloc segur i no el comparteixis mai.</string>
     <string name="button_backup_accounts">Còpia de seguretat</string>
     <string name="snackbar_accounts_backed_up">Comptes amb còpia de seguretat feta</string>
+    <string name="snackbar_accounts_restored">S\'han restaurat %1$d compte(s)</string>
     <string name="snackbar_accounts_export_failed">La còpia de seguretat ha fallat</string>
     <string name="snackbar_accounts_import_failed">La restauració ha fallat</string>
     <string name="prefcat_youtube_activity">Activitat de YouTube</string>
@@ -180,6 +184,8 @@ Si us plau, configureu una contrasenya, un PIN o un patró de bloqueig de pantal
     <string name="pref_gcm_enable_mcs_summary">Cloud Messaging és un proveïdor de notificacions push utilitzat per moltes aplicacions de tercers. Per utilitzar-lo, heu d\'activar el registre del dispositiu.</string>
     <string name="pref_gcm_confirm_new_apps_title">Confirma les noves apps</string>
     <string name="pref_gcm_confirm_new_apps_summary">Pregunta abans de registrar una nova app per rebre notificacions push</string>
+    <string name="pref_gcm_background_notification_title">Notificació de fons</string>
+    <string name="pref_gcm_background_notification_summary">Oculta la notificació persistent sense desactivar les notificacions d\'actualització</string>
     <string name="pref_about_title">Sobre MicroG</string>
     <string name="pref_hide_launcher_icon">Ocultar la icona al llançador</string>
     <string name="hide_launcher_icon_dialog_message">Si s\'activa, MicroG estarà ocult al llançador d\'aplicacions. MicroG es pot obrir des de la informació de l\'aplicació que es troba a la llista d\'aplicacions del sistema del dispositiu.</string>
@@ -333,6 +339,8 @@ Potser algunes aplicacions no puguin tornar a registrar-se després d'aquesta ac
     <string name="push_notifications_summary_off">DES</string>
     <string name="push_notifications_summary_automatic">ENC / Automàtic: %s</string>
     <string name="push_notifications_summary_manual">ENC / Manual: %s</string>
+    <string name="push_notifications_summary_values_seconds">%s segons</string>
+    <string name="push_notifications_summary_values_minutes">%s minuts</string>
     <string name="pref_vending_licensing_category">Llicències de Google Play</string>
     <string name="pref_vending_licensing_enable_switch">Respondre a les sol·licituds de verificació de llicència</string>
     <string name="pref_vending_license_enable_summary">Algunes aplicacions requereixen la verificació que les heu comprat a Google Play. Quan una aplicació ho sol·licita, microG pot descarregar un comprovant de compra de Google. Si està desactivat, o si no s\'ha afegit cap compte de Google, les sol·licituds de verificació de llicència s\'ignoren.</string>
@@ -449,6 +457,7 @@ Potser algunes aplicacions no puguin tornar a registrar-se després d'aquesta ac
     <string name="family_management_delete_family_password_title">Confirmeu la contrasenya per eliminar un grup familiar</string>
     <string name="family_management_remove_member_password_title">Confirma la contrasenya per eliminar \"%s\"</string>
     <string name="family_management_invite_family_member">Convida membres de la família</string>
+    <string name="family_management_invite_slots_left">%1$d invitacions restants</string>
     <string name="family_management_cancel_invite">Cancel·la la invitació</string>
     <string name="family_management_cancel_invite_success">S\'ha cancel·lat la invitació correctament</string>
     <string name="family_management_cancel_invite_error">Problemes per cancel·lar la invitació. Torna-ho a intentar.</string>

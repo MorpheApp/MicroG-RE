@@ -181,6 +181,8 @@ internal object LegacyConfigurationOptions {
     }
 
     fun apply(packageName: String, configurations: Configurations): Configurations {
+        // Also needed for a delta (field5). It is computed from the server flags without the presets, so it
+        // can carry the server value of a preset or remove it, and the client would then lose the preset.
         val legacyNames = namesByPackage[packageName] ?: return configurations
         val values = configurations.field4.orEmpty().toMutableList()
         val index = values.indexOfFirst { it.id == 0 }

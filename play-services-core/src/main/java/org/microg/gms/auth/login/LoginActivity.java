@@ -63,6 +63,8 @@ import com.google.android.gms.R;
 
 import org.json.JSONArray;
 import org.microg.gms.accountaction.AccountNotificationKt;
+import org.microg.gms.accountaction.FamilyLink;
+import org.microg.gms.accountaction.FamilyLinkActivity;
 import org.microg.gms.accountsettings.ui.MainActivity;
 import org.microg.gms.auth.AuthConstants;
 import org.microg.gms.auth.AuthManager;
@@ -119,6 +121,10 @@ public class LoginActivity extends AssistantActivity {
     private static final String ACTION_UPDATE_ACCOUNT = BuildConfig.BASE_PACKAGE_NAME + ".android.gms.auth.GOOGLE_ACCOUNT_CHANGE";
     private static final String PERMISSION_UPDATE_ACCOUNT = BuildConfig.BASE_PACKAGE_NAME + ".android.gms.auth.permission.GOOGLE_ACCOUNT_CHANGE";
     private static final int REQUEST_CODE_SIGNUP = 1001;
+    // RE changes start
+    private static final int REQUEST_CODE_FAMILY_LINK = 1002;
+    private static final String STATE_FAMILY_LINK_ACCOUNT = "familyLinkAccount";
+    // RE changes end
 
     private final FidoHandler fidoHandler = new FidoHandler(this);
     private final DroidGuardHandler dgHandler = new DroidGuardHandler(this);
@@ -132,6 +138,9 @@ public class LoginActivity extends AssistantActivity {
     private int state = 0;
     private boolean isReAuth = false;
     private Account reAuthAccount;
+    // RE changes start
+    private Account pendingFamilyLinkAccount;
+    // RE changes end
 
     @SuppressLint("AddJavascriptInterface")
     @Override
@@ -195,6 +204,22 @@ public class LoginActivity extends AssistantActivity {
             reAuthAccount = getIntent().getParcelableExtra(EXTRA_RE_AUTH_ACCOUNT);
             isReAuth = reAuthAccount != null;
         }
+        // RE changes start
+        if (savedInstanceState != null) {
+            pendingFamilyLinkAccount = savedInstanceState.getParcelable(STATE_FAMILY_LINK_ACCOUNT);
+        }
+        if (pendingFamilyLinkAccount != null) {
+            // Same views as after init(), showError() needs the progress bar.
+            setTitle(R.string.just_a_sec);
+            setSpoofButtonText(null);
+            setNextButtonText(null);
+            authContent.removeAllViews();
+            getLayoutInflater().inflate(R.layout.login_assistant_loading, authContent);
+            setMessage(R.string.auth_finalize);
+            setResult(RESULT_OK);
+            return;
+        }
+        // RE changes end
         if (getIntent().hasExtra(EXTRA_TOKEN)) {
             if (getIntent().hasExtra(EXTRA_EMAIL)) {
                 AccountManager accountManager = AccountManager.get(this);
@@ -216,6 +241,14 @@ public class LoginActivity extends AssistantActivity {
         }
     }
 
+    // RE changes start
+    @Override
+    protected void onSaveInstanceState(@NonNull Bundle outState) {
+        super.onSaveInstanceState(outState);
+        outState.putParcelable(STATE_FAMILY_LINK_ACCOUNT, pendingFamilyLinkAccount);
+    }
+    // RE changes end
+
     @Override
     public void onConfigurationChanged(@NonNull Configuration newConfig) {
         super.onConfigurationChanged(newConfig);
@@ -230,6 +263,12 @@ public class LoginActivity extends AssistantActivity {
         if (requestCode == REQUEST_CODE_SIGNUP) {
             webView.reload();
         }
+        // RE changes start
+        if (requestCode == REQUEST_CODE_FAMILY_LINK && pendingFamilyLinkAccount != null) {
+            retrieveGmsToken(pendingFamilyLinkAccount);
+            pendingFamilyLinkAccount = null;
+        }
+        // RE changes end
     }
 
     @Override
@@ -526,7 +565,16 @@ public class LoginActivity extends AssistantActivity {
             if (!TextUtils.isEmpty(response.accountId))
                 accountManager.setUserData(account, "GoogleUserId", response.accountId);
 
-            retrieveGmsToken(account);
+            // RE changes start
+            if (FamilyLink.shouldConfirmAtLogin(this, response)) {
+                runOnUiThread(() -> {
+                    pendingFamilyLinkAccount = account;
+                    startActivityForResult(FamilyLinkActivity.createIntent(this, account), REQUEST_CODE_FAMILY_LINK);
+                });
+            } else {
+                retrieveGmsToken(account);
+            }
+            // RE changes end
             setResult(RESULT_OK);
         } else {
             Log.w(TAG, "Account NOT created!");
@@ -539,7 +587,10 @@ public class LoginActivity extends AssistantActivity {
     }
 
     private void returnSuccessResponse(Account account){
-        if (isReAuth && reAuthAccount != null) {
+        // RE changes start
+        // The Family Link notification has the same ID and must stay until the user confirmed.
+        if (isReAuth && reAuthAccount != null && !FamilyLink.isConfirmationPending(this, reAuthAccount)) {
+            // RE changes end
             AccountNotificationKt.cancelAccountNotificationChannel(this, reAuthAccount);
         }
         if(response != null){

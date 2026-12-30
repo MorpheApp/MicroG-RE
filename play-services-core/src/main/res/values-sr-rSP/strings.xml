@@ -64,6 +64,9 @@ Vaši podaci neće biti izgubljeni"</string>
     <string name="auth_action_step_perform_content_description">Кликните да извршите корак</string>
     <string name="auth_action_step_completed_content_description">Корак завршен</string>
     <string name="auth_action_activity_finish">Заврши</string>
+    <string name="auth_family_link_title">Потврдите надзор помоћу Family Link-а</string>
+    <string name="auth_family_link_message">Изаберите %1$s да бисте потврдили да Family Link надзире овај налог на Android-у. Ако Google захтева надзор, MicroG може поново покушати захтеве за пријаву за дозвољене апликације без слања сопственог ID-ја уређаја. Family Link остаје укључен.</string>
+    <string name="auth_family_link_mismatch">Није могуће потврдити Family Link надзор за %1$s на овом уређају.</string>
     <string name="signin_picker_title">Изаберите налог</string>
     <string name="signin_picker_subtitle">да бисте наставили на <xliff:g example="F-Droid">%1$s</xliff:g></string>
     <string name="signin_picker_add_account_label">Додајте још један налог</string>
@@ -181,6 +184,8 @@ Vaši podaci neće biti izgubljeni"</string>
     <string name="pref_gcm_enable_mcs_summary">Cloud Messaging је провајдер пусх обавештења који користе многе апликације трећих страна. Да бисте га користили, морате омогућити регистрацију уређаја.</string>
     <string name="pref_gcm_confirm_new_apps_title">Потврдити нове апети</string>
     <string name="pref_gcm_confirm_new_apps_summary">Питајте пре прихватања новег апета за примање порука</string>
+    <string name="pref_gcm_background_notification_title">Позадинско обавештење</string>
+    <string name="pref_gcm_background_notification_summary">Сакриј трајно обавештење без искључивања обавештења о ажурирању</string>
     <string name="pref_about_title">О MicroG-у</string>
     <string name="pref_hide_launcher_icon">Сакриј икону у покретачу</string>
     <string name="hide_launcher_icon_dialog_message">Ako omogućite, MicroG će biti skriven u vašem pokretaču aplikacija. MicroG se može otvoriti iz informacija o aplikaciji u sistemskoj listi aplikacija vašeg uređaja.</string>

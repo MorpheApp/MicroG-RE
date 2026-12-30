@@ -44,6 +44,14 @@
             app:iconSpaceReserved="false"
             app:selectable="false"
             tools:summary="Connected since 15 minutes ago" />
+
+        <Preference
+            android:key="pref_push_background_notification"
+            android:layout="@layout/preference_material_bottom"
+            android:summary="@string/pref_gcm_background_notification_summary"
+            android:title="@string/pref_gcm_background_notification_title"
+            app:iconSpaceReserved="false"
+            app:isPreferenceVisible="false" />
     </PreferenceCategory>
 
     <!-- The explanation stays visible when Cloud Messaging is off, so the page is never empty. -->

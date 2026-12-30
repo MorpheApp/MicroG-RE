@@ -50,6 +50,9 @@ Ji kerema xwe şîfreyek, PINek, an qulkirineke şablonê bicihkînin."</string>
     <string name="auth_action_step_perform_content_description">Ji bo encamdana gava biçîke</string>
     <string name="auth_action_step_completed_content_description">Gav hat temamkirin</string>
     <string name="auth_action_activity_finish">Bitevî</string>
+    <string name="auth_family_link_title">Supervizyona Family Link pişkirîne</string>
+    <string name="auth_family_link_message">%1$s hilbijêre da ku pişkirîne ku Family Link li ser Android vê hesabê supervize dike. Ger Google supervizyonê bixwaze, MicroG dikare daxwazên têketina appên rêyî bide dîsa bêyî ku ID-ya amûrê ya xwe bişîne. Family Link vemaye.</string>
+    <string name="auth_family_link_mismatch">Supervizyona Family Link ji bo %1$s li ser vê amûrê nehat pişkirîn.</string>
     <string name="signin_picker_subtitle">ji bo berdewamkirinê ber bi <xliff:g example="F-Droid">%1$s</xliff:g></string>
     <string name="signin_confirm_title">Rê bide ku tu di <xliff:g example="F-Droid">%1$s</xliff:g> de têkevî</string>
     <string name="signin_subtext_sharing">Ji bo berdewamkirinê, microG dê nav, navnîşana e-mailê û wêneyê profîlê Hesaba Google a we bi <xliff:g example="F-Droid">%1$s</xliff:g> parve bike.</string>
@@ -123,6 +126,8 @@ Ji kerema xwe şîfreyek, PINek, an qulkirineke şablonê bicihkînin."</string>
     <string name="auth_add_account">Hesabê Zêde Bike</string>
     <string name="pref_add_account_summary">Hesaba Google zêde bike</string>
     <string name="pref_gcm_enable_mcs_summary">Cloud Messaging dabeşkerê agahdarkirinên push e ku ji hêla gelek sepanên third-party ve tê bikaranîn. Ji bo bikaranîna wê, divê hûn tomarkirina amûrê çalak bikin.</string>
+    <string name="pref_gcm_background_notification_title">Agahdariya paşperdê</string>
+    <string name="pref_gcm_background_notification_summary">Agahdariya mayî veşêre bêyî ku agahdariyên nûvekirinê bigire</string>
     <string name="pref_about_title">Derbarê MicroG de</string>
     <string name="pref_hide_launcher_icon">Îkona launcherê veşêre</string>
     <string name="hide_launcher_icon_dialog_message">Heke hatîn çalakkirin, MicroG dê di launcher-a appên te de veşartî be. MicroG dikare ji agahiyên appê yên di lîsteya appên sîstemê ya amûrê de bê vekirin.</string>

@@ -64,6 +64,9 @@ Postavite lozinku, PIN ili obrazac za zaključavanje ekrana."</string>
     <string name="auth_action_step_perform_content_description">Kliknite da izvršite korak</string>
     <string name="auth_action_step_completed_content_description">Korak završen</string>
     <string name="auth_action_activity_finish">Završi</string>
+    <string name="auth_family_link_title">Potvrdite nadzor putem Family Link-a</string>
+    <string name="auth_family_link_message">Odaberite %1$s da potvrdite da Family Link nadgleda ovaj račun na Androidu. Ako Google zahtijeva nadzor, MicroG može ponovo pokušati zahtjeve za prijavu za dozvoljene aplikacije bez slanja vlastitog ID-a uređaja. Family Link ostaje uključen.</string>
+    <string name="auth_family_link_mismatch">Nije moguće potvrditi nadzor putem Family Link-a za %1$s na ovom uređaju.</string>
     <string name="signin_picker_title">Izaberite račun</string>
     <string name="signin_picker_subtitle">da nastavite na <xliff:g example="F-Droid">%1$s</xliff:g></string>
     <string name="signin_picker_add_account_label">Dodaj još jedan račun</string>
@@ -165,6 +168,7 @@ Postavite lozinku, PIN ili obrazac za zaključavanje ekrana."</string>
     <string name="pref_accounts_backup_warning_message">Ovo zapisuje vaše račune i tokene za prijavu (SID/LSID) u datoteku. Svako ko dođe do ove datoteke može pristupiti vašim računima, stoga je čuvajte na sigurnom i nikada je ne dijelite.</string>
     <string name="button_backup_accounts">Rezerviraj</string>
     <string name="snackbar_accounts_backed_up">Računi su rezervirani</string>
+    <string name="snackbar_accounts_restored">Vraćeno računa: %1$d</string>
     <string name="snackbar_accounts_export_failed">Rezervna kopija nije uspjela</string>
     <string name="snackbar_accounts_import_failed">Vraćanje nije uspjelo</string>
     <string name="prefcat_youtube_activity">YouTube aktivnost</string>
@@ -180,6 +184,8 @@ Postavite lozinku, PIN ili obrazac za zaključavanje ekrana."</string>
     <string name="pref_gcm_enable_mcs_summary">Cloud Messaging je pružalac push obavještenja koji koriste mnoge aplikacije trećih strana. Da biste ga koristili, morate omogućiti registraciju uređaja.</string>
     <string name="pref_gcm_confirm_new_apps_title">Potvrdi nove aplikacije</string>
     <string name="pref_gcm_confirm_new_apps_summary">Pitaj prije registracije nove aplikacije za primanje push obavještenja</string>
+    <string name="pref_gcm_background_notification_title">Pozadinsko obavještenje</string>
+    <string name="pref_gcm_background_notification_summary">Sakrij trajnu obavijest bez isključivanja obavještenja o ažuriranju</string>
     <string name="pref_about_title">O MicroG-u</string>
     <string name="pref_hide_launcher_icon">Sakrij ikonu u pokretaču</string>
     <string name="hide_launcher_icon_dialog_message">Ako je omogućeno, MicroG će biti sakriven u pokretaču aplikacija. MicroG se može otvoriti iz informacija o aplikaciji koje se nalaze u sistemskom popisu aplikacija vašeg uređaja.</string>
@@ -334,6 +340,7 @@ Neke aplikacije možda neće moći ponovo biti registrovane nakon ove radnje. Mo
     <string name="push_notifications_summary_automatic">UKLJUČENO / Automatski: %s</string>
     <string name="push_notifications_summary_manual">UKLJUČENO / Ručno: %s</string>
     <string name="push_notifications_summary_values_seconds">%s sekundi</string>
+    <string name="push_notifications_summary_values_minutes">%s minuta</string>
     <string name="pref_vending_licensing_category">Google Play licenciranje</string>
     <string name="pref_vending_licensing_enable_switch">Odgovori na zahtjeve za verifikaciju licence</string>
     <string name="pref_vending_license_enable_summary">Nekim aplikacijama je potrebna potvrda da su kupljene putem Google Play-a. Kada aplikacija to zatraži, microG može preuzeti dokaz o kupovini s Google-a. Ako je ova opcija onemogućena, ili ako nije dodan Google račun, zahtjevi za verifikaciju licence će biti ignorisani.</string>
@@ -450,6 +457,7 @@ Neke aplikacije možda neće moći ponovo biti registrovane nakon ove radnje. Mo
     <string name="family_management_delete_family_password_title">Potvrdite lozinku da izbrišete porodičnu grupu</string>
     <string name="family_management_remove_member_password_title">Potvrdite lozinku da uklonite \"%s\"</string>
     <string name="family_management_invite_family_member">Pozovite članove porodice</string>
+    <string name="family_management_invite_slots_left">Preostalo pozivnica: %1$d</string>
     <string name="family_management_cancel_invite">Otkaži poziv</string>
     <string name="family_management_cancel_invite_success">Poziv je uspješno otkazan</string>
     <string name="family_management_cancel_invite_error">Problem pri otkazivanju poziva. Pokušajte ponovo.</string>
