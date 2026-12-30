@@ -1,38 +1,38 @@
 {
-  "created_at": "2026-12-29T16:55:28",
-  "description": "## What's Changed\n* fix(gcm): Check for MIUI/HyperOS in ForegroundServiceOemUtils.isXiaomi() by @anuraggr in https://github.com/MorpheApp/morphe-microg/pull/511\n\n\n**Full Changelog**: https://github.com/MorpheApp/morphe-microg/compare/8.0.2-dev.10...8.0.2-dev.11\n",
-  "download_url": "https://github.com/MorpheApp/morphe-microg/releases/download/8.0.2-dev.11/microg-8.0.2-dev.11.apk",
-  "version": "8.0.2-dev.11",
+  "created_at": "2026-12-30T08:25:23",
+  "description": "## What's Changed\n* fix(gcm): Keep McsService in foreground on Xiaomi devices by @anuraggr in https://github.com/MorpheApp/morphe-microg/pull/500\n* fix(phenotype): Align PhenotypeDeviceConfig proto tags and delta check by @Akash-Sriram in https://github.com/MorpheApp/morphe-microg/pull/492\n* fix(phenotype): Support cloned Morphe packages and non-system shared storage by @Akash-Sriram in https://github.com/MorpheApp/morphe-microg/pull/493\n* fix(gcm): Stop logging LoginRequest tokens in McsOutputStream by @anuraggr in https://github.com/MorpheApp/morphe-microg/pull/504\n* fix(moduleinstall): Read ApiFeatureRequest.features and map vision.ica by @Akash-Sriram in https://github.com/MorpheApp/morphe-microg/pull/494\n* feat(fonts): Support variable font resolution via Google Fonts API by @Akash-Sriram in https://github.com/MorpheApp/morphe-microg/pull/495\n* feat(inappreach): Implement InAppReachService via AsyncDataService gRPC by @Akash-Sriram in https://github.com/MorpheApp/morphe-microg/pull/496\n* feat(mobstore): Implement MobStoreFileService by @Akash-Sriram in https://github.com/MorpheApp/morphe-microg/pull/497\n* feat(auth): Implement GoogleAuthAangService and safe AccountManager visibility by @Akash-Sriram in https://github.com/MorpheApp/morphe-microg/pull/498\n* feat(mdisync): Implement MdiSyncService and owner profile sync by @Akash-Sriram in https://github.com/MorpheApp/morphe-microg/pull/499\n* fix(fido): Prevent crash when opening a passkey QR code by @zappybiby in https://github.com/MorpheApp/morphe-microg/pull/509\n* fix(gcm): Check for MIUI/HyperOS in ForegroundServiceOemUtils.isXiaomi() by @anuraggr in https://github.com/MorpheApp/morphe-microg/pull/511\n\n\n**Full Changelog**: https://github.com/MorpheApp/morphe-microg/compare/8.0.1...8.0.2\n",
+  "download_url": "https://github.com/MorpheApp/morphe-microg/releases/download/8.0.2/microg-8.0.2.apk",
+  "version": "8.0.2",
   "assets": [
     {
-      "name": "microg-8.0.2-dev.11-icon-arm64-v8a.apk",
-      "download_url": "https://github.com/MorpheApp/morphe-microg/releases/download/8.0.2-dev.11/microg-8.0.2-dev.11-icon-arm64-v8a.apk",
-      "size": 47477489
+      "name": "microg-8.0.2-icon-arm64-v8a.apk",
+      "download_url": "https://github.com/MorpheApp/morphe-microg/releases/download/8.0.2/microg-8.0.2-icon-arm64-v8a.apk",
+      "size": 47485681
     },
     {
-      "name": "microg-8.0.2-dev.11-icon-armeabi-v7a.apk",
-      "download_url": "https://github.com/MorpheApp/morphe-microg/releases/download/8.0.2-dev.11/microg-8.0.2-dev.11-icon-armeabi-v7a.apk",
-      "size": 45245185
+      "name": "microg-8.0.2-icon-armeabi-v7a.apk",
+      "download_url": "https://github.com/MorpheApp/morphe-microg/releases/download/8.0.2/microg-8.0.2-icon-armeabi-v7a.apk",
+      "size": 45253377
     },
     {
-      "name": "microg-8.0.2-dev.11-noicon-arm64-v8a.apk",
-      "download_url": "https://github.com/MorpheApp/morphe-microg/releases/download/8.0.2-dev.11/microg-8.0.2-dev.11-noicon-arm64-v8a.apk",
-      "size": 47477489
+      "name": "microg-8.0.2-noicon-arm64-v8a.apk",
+      "download_url": "https://github.com/MorpheApp/morphe-microg/releases/download/8.0.2/microg-8.0.2-noicon-arm64-v8a.apk",
+      "size": 47485681
     },
     {
-      "name": "microg-8.0.2-dev.11-noicon-armeabi-v7a.apk",
-      "download_url": "https://github.com/MorpheApp/morphe-microg/releases/download/8.0.2-dev.11/microg-8.0.2-dev.11-noicon-armeabi-v7a.apk",
-      "size": 45245185
+      "name": "microg-8.0.2-noicon-armeabi-v7a.apk",
+      "download_url": "https://github.com/MorpheApp/morphe-microg/releases/download/8.0.2/microg-8.0.2-noicon-armeabi-v7a.apk",
+      "size": 45253377
     },
     {
-      "name": "microg-8.0.2-dev.11-noicon.apk",
-      "download_url": "https://github.com/MorpheApp/morphe-microg/releases/download/8.0.2-dev.11/microg-8.0.2-dev.11-noicon.apk",
-      "size": 118000173
+      "name": "microg-8.0.2-noicon.apk",
+      "download_url": "https://github.com/MorpheApp/morphe-microg/releases/download/8.0.2/microg-8.0.2-noicon.apk",
+      "size": 118008365
     },
     {
-      "name": "microg-8.0.2-dev.11.apk",
-      "download_url": "https://github.com/MorpheApp/morphe-microg/releases/download/8.0.2-dev.11/microg-8.0.2-dev.11.apk",
-      "size": 118000173
+      "name": "microg-8.0.2.apk",
+      "download_url": "https://github.com/MorpheApp/morphe-microg/releases/download/8.0.2/microg-8.0.2.apk",
+      "size": 118008365
     }
   ]
 }
