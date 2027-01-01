@@ -1,4 +1,8 @@
 /*
+ * This file has been heavily modified by Morphe.
+ */
+
+/*
  * Copyright (C) 2013-2017 microG Project Team
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -63,6 +67,7 @@ import org.microg.gms.gcm.mcs.IqStanza;
 import org.microg.gms.gcm.mcs.LoginRequest;
 import org.microg.gms.gcm.mcs.LoginResponse;
 import org.microg.gms.gcm.mcs.Setting;
+import org.microg.gms.settings.SettingsUnavailableException;
 
 import java.io.Closeable;
 import java.lang.reflect.Field;
@@ -277,9 +282,22 @@ public class McsService extends Service implements Handler.Callback {
     }
 
     public static void scheduleReconnect(Context context) {
-        AlarmManager alarmManager = (AlarmManager) context.getSystemService(ALARM_SERVICE);
         long delay = getCurrentDelay();
         logd(context, "Scheduling reconnect in " + delay / 1000 + " seconds...");
+        setReconnectAlarm(context, delay);
+    }
+
+    /**
+     * Same as {@link #scheduleReconnect(Context)}, but does not read any setting.
+     */
+    static void scheduleReconnectWithoutSettings(Context context) {
+        long delay = getCurrentDelay();
+        Log.d(TAG, "Settings are not available, trying again in " + delay / 1000 + " seconds...");
+        setReconnectAlarm(context, delay);
+    }
+
+    private static void setReconnectAlarm(Context context, long delay) {
+        AlarmManager alarmManager = (AlarmManager) context.getSystemService(ALARM_SERVICE);
         PendingIntent pi = PendingIntentCompat.getBroadcast(context, 1, new Intent(ACTION_RECONNECT, null, context, TriggerReceiver.class), 0, false);
         if (SDK_INT >= 23) {
             // RE changes start
@@ -349,7 +367,7 @@ public class McsService extends Service implements Handler.Callback {
                     && intent.getBooleanExtra(ForegroundServiceContext.EXTRA_FOREGROUND, false);
             if (explicitForeground || (!isForeground
                     && ForegroundServiceOemUtils.isXiaomi()
-                    && GcmPrefs.get(this).isEnabled())) {
+                    && isGcmEnabled())) {
                 if (ForegroundServiceContext.startForeground(this, TAG)) {
                     isForeground = true;
                 }
@@ -378,6 +396,19 @@ public class McsService extends Service implements Handler.Callback {
             }
         }
         return START_REDELIVER_INTENT;
+    }
+
+    /**
+     * @return If GCM is enabled, or false if the settings are not available. The next start of the
+     * service checks again.
+     */
+    private boolean isGcmEnabled() {
+        try {
+            return GcmPrefs.get(this).isEnabled();
+        } catch (SettingsUnavailableException e) {
+            Log.w(TAG, "Could not read if GCM is enabled", e);
+            return false;
+        }
     }
 
     private void handleSendMessage(Intent intent) {
@@ -779,6 +810,21 @@ public class McsService extends Service implements Handler.Callback {
 
     @Override
     public boolean handleMessage(android.os.Message msg) {
+        try {
+            return handleMessageInternal(msg);
+        } catch (SettingsUnavailableException e) {
+            // The settings are in the main process, which the system can kill or refuse to start
+            // while this process keeps running. Connect again later instead of crashing.
+            Log.w(TAG, "Settings are not available while handling message " + msg.what, e);
+            wasTornDown = true;
+            closeAll();
+            scheduleReconnectWithoutSettings(this);
+            cancelHeartbeatAndReleaseWakeLock();
+            return true;
+        }
+    }
+
+    private boolean handleMessageInternal(android.os.Message msg) {
         switch (msg.what) {
             case MSG_INPUT:
                 handleInput(msg.arg1, (Message) msg.obj);
@@ -922,6 +968,10 @@ public class McsService extends Service implements Handler.Callback {
 
         scheduleReconnect(this);
 
+        cancelHeartbeatAndReleaseWakeLock();
+    }
+
+    private void cancelHeartbeatAndReleaseWakeLock() {
         alarmManager.cancel(heartbeatIntent);
         if (wakeLock != null) {
             try {
