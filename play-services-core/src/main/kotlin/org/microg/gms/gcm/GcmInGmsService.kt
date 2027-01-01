@@ -33,6 +33,7 @@ import org.microg.gms.common.Constants
 import org.microg.gms.common.ForegroundServiceContext
 import org.microg.gms.gcm.registeration.ChimeGmsRegistrationHelper
 import org.microg.gms.profile.ProfileManager
+import org.microg.gms.settings.SettingsUnavailableException
 
 private const val TAG = "GcmInGmsService"
 
@@ -79,10 +80,16 @@ class GcmInGmsService : LifecycleService() {
     }
 
     private fun checkGcmStatus(): Boolean {
-        if (McsService.isConnected(this)) {
-            Log.d(TAG, "checkGcmStatus: gcm isConnected")
-            return true
+        // Morphe start
+        try {
+            if (McsService.isConnected(this)) {
+                Log.d(TAG, "checkGcmStatus: gcm isConnected")
+                return true
+            }
+        } catch (e: SettingsUnavailableException) {
+            Log.w(TAG, "checkGcmStatus: settings are not available", e)
         }
+        // Morphe end
         Log.d(TAG, "checkGcmStatus: gcm need reconnect")
         return false
     }
