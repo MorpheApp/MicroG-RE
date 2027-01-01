@@ -27,6 +27,8 @@ import android.content.pm.PackageManager;
 import android.content.pm.PermissionInfo;
 import android.content.pm.ResolveInfo;
 import android.net.ConnectivityManager;
+import android.net.Network;
+import android.net.NetworkCapabilities;
 import android.net.NetworkInfo;
 import android.os.Bundle;
 import android.os.Handler;
@@ -494,13 +496,95 @@ public class McsService extends Service implements Handler.Callback {
         }
     }
 
+    @Nullable
+    private Network getBypassNetwork() {
+        if (SDK_INT < 29) return null;
+
+        ConnectivityManager cm = (ConnectivityManager) getSystemService(Context.CONNECTIVITY_SERVICE);
+        Network[] networks = cm.getAllNetworks();
+        if (networks == null) return null;
+
+        for (Network vpnNetwork : networks) {
+            NetworkCapabilities capabilities = cm.getNetworkCapabilities(vpnNetwork);
+            if (capabilities == null || !capabilities.hasTransport(NetworkCapabilities.TRANSPORT_VPN)) {
+                continue;
+            }
+
+            try {
+                Method getTransportInfo = NetworkCapabilities.class.getMethod("getTransportInfo");
+                Method getUnderlyingNetworks = NetworkCapabilities.class.getMethod("getUnderlyingNetworks");
+                Object transportInfo = getTransportInfo.invoke(capabilities);
+                if (transportInfo == null
+                        || !"android.net.VpnTransportInfo".equals(transportInfo.getClass().getName())) {
+                    continue;
+                }
+
+                Method isBypassable = transportInfo.getClass().getMethod("isBypassable");
+                if (!Boolean.TRUE.equals(isBypassable.invoke(transportInfo))) continue;
+
+                Object underlyingNetworks = getUnderlyingNetworks.invoke(capabilities);
+                if (underlyingNetworks instanceof List) {
+                    for (Object item : (List<?>) underlyingNetworks) {
+                        if (!(item instanceof Network)) continue;
+                        Network network = (Network) item;
+                        if (isUsableUnderlyingNetwork(cm, network)) {
+                            return network;
+                        }
+                    }
+                }
+
+                // Apps can receive a bypassable VPN without its underlying networks.
+                // In that case, choose a validated non-VPN network instead, preferring Wi-Fi.
+                Network fallbackNetwork = null;
+                for (Network network : networks) {
+                    if (network.equals(vpnNetwork) || !isUsableUnderlyingNetwork(cm, network)) continue;
+                    if (fallbackNetwork == null) fallbackNetwork = network;
+                    NetworkCapabilities networkCapabilities = cm.getNetworkCapabilities(network);
+                    if (networkCapabilities.hasTransport(NetworkCapabilities.TRANSPORT_WIFI)) {
+                        fallbackNetwork = network;
+                        break;
+                    }
+                }
+                if (fallbackNetwork != null) {
+                    return fallbackNetwork;
+                }
+            } catch (Exception e) {
+                Log.w(TAG, "Unable to determine the bypassable VPN network", e);
+            }
+        }
+        return null;
+    }
+
+    private boolean isUsableUnderlyingNetwork(ConnectivityManager cm, Network network) {
+        NetworkCapabilities capabilities = cm.getNetworkCapabilities(network);
+        return capabilities != null
+                && capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
+                && capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)
+                && !capabilities.hasTransport(NetworkCapabilities.TRANSPORT_VPN);
+    }
+
     private void connect(int port) throws Exception {
         this.wasTornDown = false;
 
         logd(this, "Starting MCS connection to port " + port + "...");
         // RE changes start
         Socket socket = new Socket();
-        socket.connect(new InetSocketAddress(SERVICE_HOST, port), CONNECT_TIMEOUT_MS);
+        Network bypassNetwork = getBypassNetwork();
+        if (bypassNetwork != null) {
+            logd(this, "MCS will bypass VPN using " + bypassNetwork);
+            try {
+                bypassNetwork.bindSocket(socket);
+                socket.connect(new InetSocketAddress(bypassNetwork.getByName(SERVICE_HOST), port),
+                        CONNECT_TIMEOUT_MS);
+            } catch (Exception e) {
+                Log.w(TAG, "Failed to connect MCS over the bypass network; using the active network", e);
+                socket.close();
+                socket = new Socket();
+                socket.connect(new InetSocketAddress(SERVICE_HOST, port), CONNECT_TIMEOUT_MS);
+            }
+        } else {
+            socket.connect(new InetSocketAddress(SERVICE_HOST, port), CONNECT_TIMEOUT_MS);
+        }
         logd(this, "Connected to " + SERVICE_HOST + ":" + port);
         sslSocket = SSLContext.getDefault().getSocketFactory().createSocket(socket, SERVICE_HOST, port, true);
         // Bound the TLS handshake, then restore blocking reads (liveness is tracked by heartbeats)
