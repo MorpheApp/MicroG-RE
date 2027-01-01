@@ -105,8 +105,8 @@ if (!ignoreGit) {
 }
 
 // Morphe MicroG specific version name and code
-def ourGmsVersionCode = 255070366
-def ourGmsVersionName = "8.0.2"
+def ourGmsVersionCode = 255070367
+def ourGmsVersionName = "8.1.0-dev.1"
 def ourVendingVersionCode = ourGmsVersionCode
 def ourVendingVersionName = ourGmsVersionName
 
