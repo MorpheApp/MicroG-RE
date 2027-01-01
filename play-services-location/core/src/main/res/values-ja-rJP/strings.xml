@@ -54,7 +54,7 @@
     <string name="pref_location_timeline_summary">"定期的に位置情報を記録し、Google マップのタイムラインで利用できるようにします。"</string>
     <string name="pref_location_timeline_upload_title">Google アカウントに同期</string>
     <string name="pref_location_timeline_upload_summary">"位置情報の履歴を Google サーバーに同期して、他のデバイスで表示できるようにします。"</string>
-    <!-- RE strings -->
+    <!-- Morphe MicroG strings -->
     <string name="prefcat_location_maps_title">Google マップ</string>
     <string name="pref_map_engine_title">マップレンダラー</string>
     <!-- "Mapbox (MapLibre)" must be left untranslated .-->

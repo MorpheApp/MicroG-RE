@@ -54,7 +54,7 @@
     <string name="pref_location_timeline_summary">"Grabatu aldian-aldian zure kokapen informazioa eta jarri 그것 Google Maps Timeline-en eskuragarri."</string>
     <string name="pref_location_timeline_upload_title">Sinkronizatu Google kontuarekin</string>
     <string name="pref_location_timeline_upload_summary">"Sinkronizatu kokapen historikoa Google zerbitzuekin, beste gailuetan ere ikus daitezen."</string>
-    <!-- RE strings -->
+    <!-- Morphe MicroG strings -->
     <string name="prefcat_location_maps_title">Google Maps</string>
     <string name="pref_map_engine_title">Mapa-errendatzailea</string>
     <!-- "Mapbox (MapLibre)" must be left untranslated .-->

@@ -31,17 +31,17 @@ class PoTokensService : BaseService(TAG, GmsService.PO_TOKENS) {
 
     override fun handleServiceRequest(callback: IGmsCallbacks, request: GetServiceRequest, service: GmsService) {
         Log.d(TAG, "PoTokensApiService handleServiceRequest")
-        // Morphe start
+        // Morphe MicroG changes start
         // The token is made for the installed package and its certificate, so the name must not be spoofed
         val callerPackageName = PackageUtils.getAndCheckCallingPackageWithoutSpoofing(this, request.packageName)
             ?: throw IllegalArgumentException("Missing package name")
-        // Morphe end
+        // Morphe MicroG changes end
         ProfileManager.ensureInitialized(this)
         callback.onPostInitCompleteWithConnectionInfo(
             CommonStatusCodes.SUCCESS,
-            // RE changes start
+            // Morphe MicroG changes start
             PoTokensServiceImpl(callerPackageName, singleInstanceOf { PoTokenHelper(applicationContext) }, lifecycle),
-            // RE changes end
+            // Morphe MicroG changes end
             ConnectionInfo().apply { features = FEATURES }
         )
     }
@@ -67,13 +67,13 @@ class PoTokensServiceImpl(
                 val bytes = helper.callPoToken(packageName, bArr)
                 Log.d(TAG, "responseStatusToken result: ${bytes.size}")
                 call.responseToken(Status.SUCCESS, PoToken(bytes))
-            // RE changes start
+            // Morphe MicroG changes start
             }.onFailure { e ->
                 // Always answer, so the caller never waits forever for a token
                 Log.w(TAG, "responseStatusToken failed", e)
                 runCatching { call.responseToken(Status(CommonStatusCodes.INTERNAL_ERROR), null) }
             }
-            // RE changes end
+            // Morphe MicroG changes end
             Log.d(TAG, "responseStatusToken end")
         }
     }

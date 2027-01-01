@@ -36,11 +36,11 @@ object SettingsContract {
     const val CROSS_PROFILE_SHARED_PREFERENCES_NAME = "crossProfile"
     const val CROSS_PROFILE_PERMISSION = "uri"
 
-    // Morphe start
+    // Morphe MicroG changes start
     private const val PROVIDER_ATTEMPTS = 3
     private const val PROVIDER_RETRY_DELAY_MILLISECONDS = 200L
     private const val PROVIDER_SLOW_MILLISECONDS = 3_000L
-    // Morphe end
+    // Morphe MicroG changes end
 
     fun getAuthority(context: Context): String {
         val metaData = runCatching { context.packageManager.getApplicationInfo(context.packageName, PackageManager.GET_META_DATA).metaData }.getOrNull() ?: Bundle.EMPTY
@@ -173,9 +173,9 @@ object SettingsContract {
         const val STRIP_DEVICE_NAME = "auth_strip_device_name"
         const val TWO_STEP_VERIFICATION = "auth_two_step_verification"
         const val FIND_DEVICES = "auth_allow_find_devices"
-        // RE changes start
+        // Morphe MicroG changes start
         const val TRUST_PACKAGE_OVERRIDE_REQUEST = "auth_trust_package_override_request"
-        // RE changes end
+        // Morphe MicroG changes end
 
         val PROJECTION = arrayOf(
             TRUST_GOOGLE,
@@ -184,9 +184,9 @@ object SettingsContract {
             STRIP_DEVICE_NAME,
             TWO_STEP_VERIFICATION,
             FIND_DEVICES,
-            // RE changes start
+            // Morphe MicroG changes start
             TRUST_PACKAGE_OVERRIDE_REQUEST
-            // RE changes end
+            // Morphe MicroG changes end
         )
     }
 
@@ -264,12 +264,12 @@ object SettingsContract {
         const val MAPS_TIMELINE = "location_timeline"
         const val MAPS_TIMELINE_UPLOAD = "location_timeline_upload"
 
-        // RE changes start
+        // Morphe MicroG changes start
         // Map renderer, under the keys the settings screen used to save them with
         const val MAP_ENGINE = "pref_map_engine"
         const val STADIA_API_KEY = "pref_stadia_api_key"
         const val HMS_API_KEY = "pref_hms_api_key"
-        // RE changes end
+        // Morphe MicroG changes end
 
         val PROJECTION = arrayOf(
             WIFI_ICHNAEA,
@@ -285,11 +285,11 @@ object SettingsContract {
             ICHNAEA_CONTRIBUTE,
             MAPS_TIMELINE,
             MAPS_TIMELINE_UPLOAD,
-            // RE changes start
+            // Morphe MicroG changes start
             MAP_ENGINE,
             STADIA_API_KEY,
             HMS_API_KEY,
-            // RE changes end
+            // Morphe MicroG changes end
         )
     }
 
@@ -344,7 +344,7 @@ object SettingsContract {
         )
     }
 
-    // RE changes start
+    // Morphe MicroG changes start
     /**
      * Options about the app itself. They live in the default preferences file, which only the
      * main process may write: a direct write from another process saves that process's stale
@@ -396,7 +396,7 @@ object SettingsContract {
             LATEST_SEEN_PRERELEASE
         )
     }
-    // RE changes end
+    // Morphe MicroG changes end
 
     private fun <T> withoutCallingIdentity(f: () -> T): T {
         val identity = Binder.clearCallingIdentity()
@@ -407,7 +407,7 @@ object SettingsContract {
         }
     }
 
-    // Morphe start
+    // Morphe MicroG changes start
     /**
      * Calls [attempt] with the settings provider until it returns from the calling function.
      *
@@ -469,14 +469,14 @@ object SettingsContract {
             return@withoutCallingIdentity
         }
     }
-    // Morphe end
+    // Morphe MicroG changes end
 
 }
 
-// Morphe start
+// Morphe MicroG changes start
 /**
  * The settings provider could not be reached. This is usually temporary, so code that runs in the
  * background should try again later instead of crashing.
  */
 class SettingsUnavailableException(message: String, cause: Throwable?) : IllegalStateException(message, cause)
-// Morphe end
+// Morphe MicroG changes end

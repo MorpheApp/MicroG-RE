@@ -55,7 +55,7 @@ fun Context.sendAccountReAuthNotification(account: Account) {
 
 @RequiresApi(21)
 fun Context.sendAccountActionNotification(account: Account, action: UserSatisfyRequirements) {
-    // RE changes start
+    // Morphe MicroG changes start
     sendAccountActionNotification(account, AccountActionActivity.createIntent(this, account, action))
 }
 
@@ -64,7 +64,7 @@ internal fun Context.sendAccountActionNotification(account: Account, actionInten
     registerAccountNotificationChannel()
 
     val intent: PendingIntent? = actionIntent.let {
-        // RE changes end
+        // Morphe MicroG changes end
         PendingIntentCompat.getActivity(
             this,
             account.hashCode(),

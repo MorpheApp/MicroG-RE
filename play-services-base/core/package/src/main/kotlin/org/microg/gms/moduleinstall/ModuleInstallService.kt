@@ -15,14 +15,14 @@ import com.google.android.gms.common.internal.GetServiceRequest
 import com.google.android.gms.common.internal.IGmsCallbacks
 import com.google.android.gms.common.moduleinstall.ModuleAvailabilityResponse
 import com.google.android.gms.common.moduleinstall.ModuleAvailabilityResponse.AvailabilityStatus.STATUS_ALREADY_AVAILABLE
-// RE changes start
+// Morphe MicroG changes start
 import com.google.android.gms.common.moduleinstall.ModuleAvailabilityResponse.AvailabilityStatus.STATUS_UNKNOWN_MODULE
-// RE changes end
+// Morphe MicroG changes end
 import com.google.android.gms.common.moduleinstall.ModuleInstallIntentResponse
 import com.google.android.gms.common.moduleinstall.ModuleInstallResponse
-// RE changes start
+// Morphe MicroG changes start
 import com.google.android.gms.common.moduleinstall.ModuleInstallStatusCodes
-// RE changes end
+// Morphe MicroG changes end
 import com.google.android.gms.common.moduleinstall.internal.ApiFeatureRequest
 import com.google.android.gms.common.moduleinstall.internal.IModuleInstallCallbacks
 import com.google.android.gms.common.moduleinstall.internal.IModuleInstallService
@@ -41,7 +41,7 @@ class ModuleInstallService : BaseService(TAG, GmsService.MODULE_INSTALL) {
     }
 }
 
-// RE changes start
+// Morphe MicroG changes start
 class ModuleInstallServiceImpl : IModuleInstallService.Stub() {
     override fun areModulesAvailable(callbacks: IModuleInstallCallbacks?, request: ApiFeatureRequest?) {
         val allAvailable = areFeaturesLocallyAvailable(request)
@@ -114,4 +114,4 @@ class ModuleInstallServiceImpl : IModuleInstallService.Stub() {
         )
     }
 }
-// RE changes end
+// Morphe MicroG changes end

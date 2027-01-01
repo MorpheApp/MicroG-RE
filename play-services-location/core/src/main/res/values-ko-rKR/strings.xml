@@ -54,7 +54,7 @@
     <string name="pref_location_timeline_summary">"주기적으로 위치 정보를 기록하고 Google 지도 타임라인에서 사용할 수 있도록 합니다."</string>
     <string name="pref_location_timeline_upload_title">Google 계정과 동기화</string>
     <string name="pref_location_timeline_upload_summary">"위치 기록을 Google 서버와 동기화하여 다른 기기에서 표시할 수 있습니다."</string>
-    <!-- RE strings -->
+    <!-- Morphe MicroG strings -->
     <string name="prefcat_location_maps_title">Google 지도</string>
     <string name="pref_map_engine_title">지도 렌더러</string>
     <!-- "Mapbox (MapLibre)" must be left untranslated .-->

@@ -54,7 +54,7 @@
     <string name="pref_location_timeline_summary">"የቦታ መረጃዎን በየጊዜው ይመዝግቡ እና ለጉግል ካርታ የጊዜ መስመር እንዲያገለግል ያድርጉ።"</string>
     <string name="pref_location_timeline_upload_title">ከጉግል አካውንት ጋር አቀናጅ</string>
     <string name="pref_location_timeline_upload_summary">"የቦታ ታሪኩን በሌሎች መሳሪያዎች ላይ እንዲታይ በጉግል ሰርቨሮች ላይ አቀናጅ።"</string>
-    <!-- RE strings -->
+    <!-- Morphe MicroG strings -->
     <string name="prefcat_location_maps_title">Google Maps</string>
     <string name="pref_map_engine_title">የካርታ ረндеረር</string>
     <!-- "Mapbox (MapLibre)" must be left untranslated .-->

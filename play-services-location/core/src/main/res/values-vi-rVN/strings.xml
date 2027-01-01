@@ -54,7 +54,7 @@
     <string name="pref_location_timeline_summary">"Định kỳ ghi lại thông tin vị trí của bạn và cung cấp cho Dòng thời gian Google Maps."</string>
     <string name="pref_location_timeline_upload_title">Đồng bộ với tài khoản Google</string>
     <string name="pref_location_timeline_upload_summary">"Đồng bộ lịch sử vị trí với máy chủ Google để có thể hiển thị trên các thiết bị khác."</string>
-    <!-- RE strings -->
+    <!-- Morphe MicroG strings -->
     <string name="prefcat_location_maps_title">Google Maps</string>
     <string name="pref_map_engine_title">Trình kết xuất bản đồ</string>
     <!-- "Mapbox (MapLibre)" must be left untranslated .-->

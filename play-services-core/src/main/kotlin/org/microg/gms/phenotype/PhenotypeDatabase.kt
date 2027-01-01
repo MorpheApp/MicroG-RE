@@ -1,4 +1,4 @@
-// RE specific changes
+// Morphe MicroG specific changes
 /*
  * SPDX-FileCopyrightText: 2026 microG Project Team
  * SPDX-License-Identifier: Apache-2.0
@@ -707,7 +707,7 @@ internal class PhenotypeDatabase(private val storageContext: Context) : SQLiteOp
 
     fun resolvePackageName(packageName: String, caller: String): String {
         if (packageName.isEmpty() || packageName == "all" || caller == "com.google.android.apps.mobileutilities") return packageName
-        // RE changes start
+        // Morphe MicroG changes start
         val namespace = packageName.substringBefore('#')
         val targetCaller by lazy { originalPackageName(caller) }
         if ('#' in packageName) {
@@ -718,7 +718,7 @@ internal class PhenotypeDatabase(private val storageContext: Context) : SQLiteOp
         val subpackage = metadata.subpackage ?: return resolveTargetGooglePackage(namespace)
         val owner = if (subpackage.forceCaller == true) targetCaller else targetCaller
         return "$namespace#$owner"
-        // RE changes end
+        // Morphe MicroG changes end
     }
 
     fun allowsThirdPartyNamespace(namespace: String): Boolean {
@@ -872,9 +872,9 @@ internal class PhenotypeDatabase(private val storageContext: Context) : SQLiteOp
                             PackageVersion(
                                 packageName = name, version = row.getLong(1),
                                 baselineCl = row.getLong(5),
-                                // RE changes start
+                                // Morphe MicroG changes start
                                 androidPackageName = originalNames.getOrPut(row.getString(2)) { originalPackageName(row.getString(2)) }
-                                // RE changes end
+                                // Morphe MicroG changes end
                             ),
                             if (runtime != null) params else dynamic ?: params, heterodyne, runtime
                         )
@@ -2292,9 +2292,9 @@ internal class PhenotypeDatabase(private val storageContext: Context) : SQLiteOp
 
     fun publishCommittedConfiguration(context: Context, packageName: String) {
         copyCommittedPackageToDeviceStorage(context, packageName)
-        // RE changes start
+        // Morphe MicroG changes start
         context.notifyPhenotypeChange(packageName)
-        // RE changes end
+        // Morphe MicroG changes end
         for (target in listOf("com.google.android.apps.internal.mobdog", "com.google.android.apps.mobileutilities")) {
             try {
                 context.packageManager.getApplicationInfo(target, 0)

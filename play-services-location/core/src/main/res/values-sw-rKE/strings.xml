@@ -54,7 +54,7 @@
     <string name="pref_location_timeline_summary">"Rekodi taarifa zako za mahali mara kwa mara na uzifanye zipatikane kwenye Google Maps Timeline."</string>
     <string name="pref_location_timeline_upload_title">Sawazisha na akaunti ya Google</string>
     <string name="pref_location_timeline_upload_summary">"Sawazisha historia ya mahali na seva za Google, ili iweze kuonyeshwa kwenye vifaa vingine."</string>
-    <!-- RE strings -->
+    <!-- Morphe MicroG strings -->
     <string name="prefcat_location_maps_title">Google Maps</string>
     <string name="pref_map_engine_title">Kichakata ramani</string>
     <!-- "Mapbox (MapLibre)" must be left untranslated .-->

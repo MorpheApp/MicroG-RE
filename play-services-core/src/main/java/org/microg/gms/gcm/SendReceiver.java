@@ -30,9 +30,9 @@ public class SendReceiver extends WakefulBroadcastReceiver {
     public void onReceive(Context context, Intent intent) {
         if (intent.getExtras() == null) return;
         Bundle extras = intent.getExtras();
-        // RE changes start
+        // Morphe MicroG changes start
         Log.d("GmsMcsSendRcvr", "original extras: " + extras.keySet());
-        // RE changes end
+        // Morphe MicroG changes end
         for (String key : extras.keySet()) {
             if (key.startsWith("GOOG.") || key.startsWith("GOOGLE.")) {
                 extras.remove(key);

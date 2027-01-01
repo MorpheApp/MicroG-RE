@@ -54,7 +54,7 @@
     <string name="pref_location_timeline_summary">"Bi periyodîk agahdariya cihê xwe tomar bike û wê ji Google Maps Timeline re peyda bike."</string>
     <string name="pref_location_timeline_upload_title">Bi hesabê Google re hevdem bike</string>
     <string name="pref_location_timeline_upload_summary">"Dîroka cih bi serverên Google re hevdem bike, da ku li ser cîhazên din were xuyandin."</string>
-    <!-- RE strings -->
+    <!-- Morphe MicroG strings -->
     <string name="prefcat_location_maps_title">Google Maps</string>
     <string name="pref_map_engine_title">Rêzkera nexşeyê</string>
     <!-- "Mapbox (MapLibre)" must be left untranslated .-->

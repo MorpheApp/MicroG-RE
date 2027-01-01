@@ -55,16 +55,16 @@ class AskPackageOverrideActivity : AppCompatActivity(), OnCancelListener, OnClic
         response =
             intent.extras?.let { BundleCompat.getParcelable(it, AccountManager.KEY_ACCOUNT_AUTHENTICATOR_RESPONSE, AccountAuthenticatorResponse::class.java) }
 
-        // RE changes start
+        // Morphe MicroG changes start
         if (AuthPrefs.isTrustPackageOverrideRequestPermitted(this)) {
             grantRequest()
         } else {
             showDialog()
         }
-        // RE changes end
+        // Morphe MicroG changes end
     }
 
-    // RE changes start
+    // Morphe MicroG changes start
     private fun grantRequest() {
         val requestingDigestString = requestingPackageCertificate.digest("SHA-256").toHexString("")
         val overrideCertificateDigestString = overrideCertificate.digest("SHA-256").toHexString("")
@@ -72,7 +72,7 @@ class AskPackageOverrideActivity : AppCompatActivity(), OnCancelListener, OnClic
         AccountManager.get(this).setUserData(Account(accountName, accountType), overrideUserDataKey, "1")
         finishResult(RESULT_OK, Intent().apply { putExtra("retry", true) })
     }
-    // RE changes end
+    // Morphe MicroG changes end
 
     private fun finishResult(resultCode: Int, resultData: Intent? = null) {
         setResult(resultCode, resultData)
@@ -122,9 +122,9 @@ class AskPackageOverrideActivity : AppCompatActivity(), OnCancelListener, OnClic
 
     override fun onClick(dialog: DialogInterface?, which: Int) {
         if (which == DialogInterface.BUTTON_POSITIVE) {
-            // RE changes start
+            // Morphe MicroG changes start
             grantRequest()
-            // RE changes end
+            // Morphe MicroG changes end
         } else {
             finishResult(RESULT_CANCELED)
         }

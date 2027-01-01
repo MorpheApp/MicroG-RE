@@ -54,7 +54,7 @@
     <string name="pref_location_timeline_summary">"ບັນທຶກຂໍ້ມູນຕຳແໜ່ງຂອງທ່ານເປັນໄລຍະ ແລະ ເຮັດໃຫ້ມັນສາມາດນຳໃຊ້ໄດ້ໃນ Timeline ຂອງ Google Maps."</string>
     <string name="pref_location_timeline_upload_title">ຊິງໂຄຣນຳບັນຊີ Google</string>
     <string name="pref_location_timeline_upload_summary">"ຊິງໂຄຣນ໌ປະຫວັດຕຳແໜ່ງໄປຍັງເຊີບເວີຂອງ Google, ເພື່ອໃຫ້ມັນສາມາດສະແດງຜົນໃນອຸປະກອນອື່ນໆໄດ້."</string>
-    <!-- RE strings -->
+    <!-- Morphe MicroG strings -->
     <string name="prefcat_location_maps_title">Google Maps</string>
     <string name="pref_map_engine_title">ຕົວແທນການສະແດງຜົນແຜນທີ່</string>
     <!-- "Mapbox (MapLibre)" must be left untranslated .-->

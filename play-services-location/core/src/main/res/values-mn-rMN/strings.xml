@@ -53,7 +53,7 @@
     <string name="pref_location_timeline_summary">"Байршлын мэдээллээ тогтмол бүртгэж, Google Maps-ийн Цаг хугацааны шугаманд боломжтой болгох."</string>
     <string name="pref_location_timeline_upload_title">Google хаягтай синхрончлох</string>
     <string name="pref_location_timeline_upload_summary">"Байршлын түүхийг Google-ийн серверт синхрончилж, бусад төхөөрөмж дээр харуулах боломжтой болгох."</string>
-    <!-- RE strings -->
+    <!-- Morphe MicroG strings -->
     <string name="prefcat_location_maps_title">Google Maps</string>
     <string name="pref_map_engine_title">Газрын зураг дүрслэгч</string>
     <!-- "Mapbox (MapLibre)" must be left untranslated .-->

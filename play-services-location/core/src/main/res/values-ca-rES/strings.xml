@@ -54,7 +54,7 @@
     <string name="pref_location_timeline_summary">"Enregistra periòdicament la vostra informació d'ubicació i la posa a disposició de la Línia de temps de Google Maps."</string>
     <string name="pref_location_timeline_upload_title">Sincronitzar amb el compte de Google</string>
     <string name="pref_location_timeline_upload_summary">"Sincronitza l'historial d'ubicació amb els servidors de Google perquè es pugui mostrar en altres dispositius."</string>
-    <!-- RE strings -->
+    <!-- Morphe MicroG strings -->
     <string name="prefcat_location_maps_title">Google Maps</string>
     <string name="pref_map_engine_title">Renderitzador de mapes</string>
     <!-- "Mapbox (MapLibre)" must be left untranslated .-->

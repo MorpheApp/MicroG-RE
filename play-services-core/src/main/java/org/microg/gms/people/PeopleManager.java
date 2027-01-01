@@ -78,7 +78,7 @@ public class PeopleManager {
         return displayName;
     }
 
-    // RE changes start
+    // Morphe MicroG changes start
     private static String getOwnerAvatarUrl(Context context, String accountName) {
         DatabaseHelper databaseHelper = new DatabaseHelper(context);
         Cursor cursor = databaseHelper.getOwner(accountName);
@@ -91,10 +91,10 @@ public class PeopleManager {
         databaseHelper.close();
         return url;
     }
-    // RE changes end
+    // Morphe MicroG changes end
 
     public static File getOwnerAvatarFile(Context context, String accountName, boolean network) {
-        // RE changes start
+        // Morphe MicroG changes start
         String url = getOwnerAvatarUrl(context, accountName);
         if (url == null && network) {
             // Only signing in and the check-in load the name and the avatar. An account that was copied from
@@ -102,7 +102,7 @@ public class PeopleManager {
             loadUserInfo(context, new Account(accountName, AuthConstants.DEFAULT_ACCOUNT_TYPE));
             url = getOwnerAvatarUrl(context, accountName);
         }
-        // RE changes end
+        // Morphe MicroG changes end
         if (url == null) return null;
         String urlLastPart = url.replaceFirst(REGEX_SEARCH_USER_PHOTO, "");
         File file = new File(context.getCacheDir(), urlLastPart);
@@ -112,10 +112,10 @@ public class PeopleManager {
         if (!network) return null;
         try {
             URLConnection conn = new URL(url).openConnection();
-            // RE changes start
+            // Morphe MicroG changes start
             conn.setConnectTimeout(15000);
             conn.setReadTimeout(30000);
-            // RE changes end
+            // Morphe MicroG changes end
             conn.setDoInput(true);
             byte[] bytes = Utils.readStreamToEnd(conn.getInputStream());
             FileOutputStream outputStream = new FileOutputStream(file);
@@ -149,10 +149,10 @@ public class PeopleManager {
     public static String loadUserInfo(Context context, Account account) {
         try {
             URLConnection conn = new URL(USERINFO_URL).openConnection();
-            // RE changes start
+            // Morphe MicroG changes start
             conn.setConnectTimeout(15000);
             conn.setReadTimeout(30000);
-            // RE changes end
+            // Morphe MicroG changes end
             conn.addRequestProperty("Authorization", "Bearer " + getUserInfoAuthKey(context, account));
             conn.setDoInput(true);
             byte[] bytes = Utils.readStreamToEnd(conn.getInputStream());

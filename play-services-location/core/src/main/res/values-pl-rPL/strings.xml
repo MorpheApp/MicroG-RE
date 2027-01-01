@@ -54,7 +54,7 @@
     <string name="pref_location_timeline_summary">"Okresowo zapisuj informacje o swojej lokalizacji i udostępniaj je Osi czasu Map Google."</string>
     <string name="pref_location_timeline_upload_title">Synchronizuj z kontem Google</string>
     <string name="pref_location_timeline_upload_summary">"Synchronizuj historię lokalizacji z serwerami Google, aby mogła być wyświetlana na innych urządzeniach."</string>
-    <!-- RE strings -->
+    <!-- Morphe MicroG strings -->
     <string name="prefcat_location_maps_title">Mapy Google</string>
     <string name="pref_map_engine_title">Silnik renderujący mapy</string>
     <!-- "Mapbox (MapLibre)" must be left untranslated .-->

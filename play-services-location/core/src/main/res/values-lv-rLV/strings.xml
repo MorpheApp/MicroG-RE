@@ -53,7 +53,7 @@
     <string name="pref_location_timeline_summary">"Periodiski ierakstīt jūsu atrašanās vietas informāciju un padarīt to pieejamu Google Maps hronoloģijai."</string>
     <string name="pref_location_timeline_upload_title">Sinhronizēt ar Google kontu</string>
     <string name="pref_location_timeline_upload_summary">"Sinhronizēt atrašanās vietas vēsturi ar Google serveriem, lai to varētu izrādīt citās ierīcēs."</string>
-    <!-- RE strings -->
+    <!-- Morphe MicroG strings -->
     <string name="prefcat_location_maps_title">Google Maps</string>
     <string name="pref_map_engine_title">Kartes renderētājs</string>
     <!-- "Mapbox (MapLibre)" must be left untranslated .-->

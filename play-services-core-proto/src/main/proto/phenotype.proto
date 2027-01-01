@@ -1,4 +1,4 @@
-// RE specific changes
+// Morphe MicroG specific changes
 /*
  * SPDX-FileCopyrightText: 2026 microG Project Team
  * SPDX-License-Identifier: Apache-2.0
@@ -217,7 +217,7 @@ message SyncInfo {
     optional int64 timestamp = 12;
 }
 
-// RE changes start
+// Morphe MicroG changes start
 message PhenotypeDeviceConfig {
     optional int64 androidId = 1;
     optional int32 sdkVersion = 3;
@@ -237,7 +237,7 @@ message PhenotypeDeviceConfig {
     optional int32 gmsVersionCode = 19;
     optional string buildType = 26;
 }
-// RE changes end
+// Morphe MicroG changes end
 
 message PackageRequest {
     optional PackageVersion version = 1;

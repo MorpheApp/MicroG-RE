@@ -109,12 +109,12 @@ public class TriggerReceiver extends WakefulBroadcastReceiver {
                             .putExtra(EXTRA_REASON, intent));
                 }
             }
-        // Morphe start
+        // Morphe MicroG changes start
         } catch (SettingsUnavailableException e) {
             // Without another attempt, push would stay disconnected until the network changes.
             Log.w(TAG, "Settings are not available for " + intent, e);
             McsService.scheduleReconnectWithoutSettings(context);
-        // Morphe end
+        // Morphe MicroG changes end
         } catch (Exception e) {
             Log.w(TAG, e);
         }

@@ -54,7 +54,7 @@
     <string name="pref_location_timeline_summary">"პერიოდულად ჩაწერეთ თქვენი ლოკაციის ინფორმაცია და გახადეთ იგი ხელმისაწვდომი Google Maps-ის Timeline-ისთვის."</string>
     <string name="pref_location_timeline_upload_title">სინქრონიზაცია Google-ის ანგარიშთან</string>
     <string name="pref_location_timeline_upload_summary">"ლოკაციის ისტორიის სინქრონიზაცია Google-ის სერვერებზე, რათა იგი სხვა მოწყობილებებზეც გამოჩნდეს."</string>
-    <!-- RE strings -->
+    <!-- Morphe MicroG strings -->
     <string name="prefcat_location_maps_title">Google Maps</string>
     <string name="pref_map_engine_title">რუკის რენდერერი</string>
     <!-- "Mapbox (MapLibre)" must be left untranslated .-->

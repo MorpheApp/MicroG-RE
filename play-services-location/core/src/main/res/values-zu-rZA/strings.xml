@@ -54,7 +54,7 @@
     <string name="pref_location_timeline_summary">"Qopha imininingwane yakho yendawo ngezikhathi ezithile futhi uyenze itholakale ku-Google Maps Timeline."</string>
     <string name="pref_location_timeline_upload_title">Lungisa na-akhawunti ye-Google</string>
     <string name="pref_location_timeline_upload_summary">"Lungisa umlando wendawo kuma-server e-Google, ukuze ukwazi ukubonakala kwamanye amadivayisi."</string>
-    <!-- RE strings -->
+    <!-- Morphe MicroG strings -->
     <string name="prefcat_location_maps_title">Google Maps</string>
     <string name="pref_map_engine_title">Umdwebo wemephu</string>
     <!-- "Mapbox (MapLibre)" must be left untranslated .-->

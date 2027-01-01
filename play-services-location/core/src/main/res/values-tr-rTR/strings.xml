@@ -54,7 +54,7 @@
     <string name="pref_location_timeline_summary">"Konum bilgilerini düzenli aralıklarla kaydet ve Google Haritalar Zaman Çizelgesi’nde paylaş."</string>
     <string name="pref_location_timeline_upload_title">Google hesabıyla senkronize et</string>
     <string name="pref_location_timeline_upload_summary">"Konum geçmişinizi Google sunucularıyla senkronize edin; böylece diğer cihazlarda görüntülenebilir."</string>
-    <!-- RE strings -->
+    <!-- Morphe MicroG strings -->
     <string name="prefcat_location_maps_title">Google Haritalar</string>
     <string name="pref_map_engine_title">Harita oluşturucu</string>
     <!-- "Mapbox (MapLibre)" must be left untranslated .-->

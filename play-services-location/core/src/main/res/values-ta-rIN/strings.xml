@@ -52,7 +52,7 @@
     <string name="pref_location_timeline_summary">"உங்கள் இருப்பிடத் தகவலை அவ்வப்போது பதிவு செய்து, அதை Google Maps காலவரிசையில் கிடைக்கச் செய்யுங்கள்."</string>
     <string name="pref_location_timeline_upload_title">Google கணக்குடன் ஒத்திசைக்கவும்</string>
     <string name="pref_location_timeline_upload_summary">"இருப்பிட வரலாற்றை Google சேவையகங்களுடன் ஒத்திசைக்கவும், இதன் மூலம் அதை மற்ற சாதனங்களில் காண்பிக்க முடியும்."</string>
-    <!-- RE strings -->
+    <!-- Morphe MicroG strings -->
     <string name="prefcat_location_maps_title">கூகுள் மேப்ஸ்</string>
     <string name="pref_map_engine_title">வரைபட ரெண்டரர்</string>
     <!-- "Mapbox (MapLibre)" must be left untranslated .-->

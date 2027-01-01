@@ -54,7 +54,7 @@
     <string name="pref_location_timeline_summary">"Periodiškai įrašyti jūsų vietos informaciją ir padaryti ją prieinamą Google Maps laiko juostai."</string>
     <string name="pref_location_timeline_upload_title">Sinchronizuoti su Google paskyra</string>
     <string name="pref_location_timeline_upload_summary">"Sinchronizuoti vietos istoriją į Google serverius, kad ji būtų rodoma kituose įrenginiuose."</string>
-    <!-- RE strings -->
+    <!-- Morphe MicroG strings -->
     <string name="prefcat_location_maps_title">Google Maps</string>
     <string name="pref_map_engine_title">Žemėlapio atvaizdavimo variklis</string>
     <!-- "Mapbox (MapLibre)" must be left untranslated .-->

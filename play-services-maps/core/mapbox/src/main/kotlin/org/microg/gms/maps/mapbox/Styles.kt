@@ -15,9 +15,9 @@ import com.google.gson.annotations.SerializedName
 import com.mapbox.mapboxsdk.maps.Style
 import org.json.JSONArray
 import org.json.JSONObject
-// RE changes start
+// Morphe MicroG changes start
 import org.microg.gms.maps.MapRendererSettings
-// RE changes end
+// Morphe MicroG changes end
 import org.microg.gms.maps.mapbox.utils.MapContext
 import java.io.File
 import java.io.IOException
@@ -50,11 +50,11 @@ fun runtimeStadiaKey(): String {
     return try {
         val app = Class.forName("android.app.ActivityThread")
             .getMethod("currentApplication").invoke(null) as? Context ?: return ""
-        // RE changes start
+        // Morphe MicroG changes start
         // Asked from MicroG: this runs in the app showing the map (see MapRendererSettings).
         val settings = MapRendererSettings.get(app)
         if (settings.engine == MapRendererSettings.ENGINE_STADIA) settings.apiKey.orEmpty().trim() else ""
-        // RE changes end
+        // Morphe MicroG changes end
     } catch (t: Throwable) {
         ""
     }
@@ -69,16 +69,16 @@ fun effectiveStadiaKey(): String {
 fun getStyle(
     context: MapContext, mapType: Int, styleOptions: MapStyleOptions?, styleFromFileWorkaround: Boolean = false
 ): Style.Builder {
-    // RE changes start
+    // Morphe MicroG changes start
     // Once per style: it is asked from MicroG, across processes
     val stadiaKey = effectiveStadiaKey()
-    // RE changes end
+    // Morphe MicroG changes end
 
     val styleJson = JSONObject(
         context.assets.open(
-            // RE changes start
+            // Morphe MicroG changes start
             if (stadiaKey.isNotEmpty()) when (mapType) {
-            // RE changes end
+            // Morphe MicroG changes end
                 GoogleMap.MAP_TYPE_SATELLITE, GoogleMap.MAP_TYPE_HYBRID -> "style-microg-satellite-stadia.json"
                 GoogleMap.MAP_TYPE_TERRAIN -> "style-stadia-outdoors.json"
                 //MAP_TYPE_NONE, MAP_TYPE_NORMAL,
@@ -132,9 +132,9 @@ fun getStyle(
             Style.Builder().fromUri("file:/${temporaryFile.absolutePath}")
         } catch (e: IOException) {
             e.printStackTrace()
-            // RE changes start
+            // Morphe MicroG changes start
             Style.Builder().fromUri(getFallbackStyleOnlineUri(mapType, stadiaKey))
-            // RE changes end
+            // Morphe MicroG changes end
         }
     } else {
         Style.Builder().fromJson(styleJson.toString())
@@ -142,7 +142,7 @@ fun getStyle(
 }
 
 
-// RE changes start
+// Morphe MicroG changes start
 fun getFallbackStyleOnlineUri(mapType: Int, stadiaKey: String = effectiveStadiaKey()) = when (mapType) {
     GoogleMap.MAP_TYPE_SATELLITE, GoogleMap.MAP_TYPE_HYBRID ->
         if (stadiaKey.isEmpty() && BuildConfig.MAPBOX_KEY.isEmpty())
@@ -164,7 +164,7 @@ fun getFallbackStyleOnlineUri(mapType: Int, stadiaKey: String = effectiveStadiaK
             "https://tiles.stadiamaps.com/styles/alidade_smooth.json"
         else "mapbox://styles/microg/cjui4020201oo1fmca7yuwbor"
 }
-// RE changes end
+// Morphe MicroG changes end
 
 fun MapStyleOptions.apply(style: JSONObject) {
     try {

@@ -199,7 +199,7 @@ class AdvertiserService : LifecycleService() {
     private fun scheduleRestartAdvertising(nextSend: Long) {
         val intent = Intent(this, AdvertiserService::class.java).apply { action = ACTION_RESTART_ADVERTISING }
         val pendingIntent = PendingIntentCompat.getService(this, ACTION_RESTART_ADVERTISING.hashCode(), intent, FLAG_ONE_SHOT or FLAG_UPDATE_CURRENT, false)!!
-        // RE changes start
+        // Morphe MicroG changes start
         if (SDK_INT >= 23) {
             try {
                 if (SDK_INT < 31 || alarmManager.canScheduleExactAlarms()) {
@@ -213,7 +213,7 @@ class AdvertiserService : LifecycleService() {
         } else {
             alarmManager.setExact(AlarmManager.ELAPSED_REALTIME_WAKEUP, SystemClock.elapsedRealtime() + nextSend, pendingIntent)
         }
-        // RE changes end
+        // Morphe MicroG changes end
     }
 
     @Synchronized

@@ -158,9 +158,9 @@ class WorkAccountServiceImpl(val context: Context) : IWorkAccountService.Stub() 
         callback: IWorkAccountCallback?,
         token: String
     ) {
-        // RE changes start
+        // Morphe MicroG changes start
         Log.d(TAG, "addWorkAccount")
-        // RE changes end
+        // Morphe MicroG changes end
         Thread {
             addAccountInternal(token)?.let {
                 callback?.onAccountAdded(it)

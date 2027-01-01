@@ -54,7 +54,7 @@
     <string name="pref_location_timeline_summary">"زانیارییەکانی شوێنت بە شێوەیەکی خولی تۆمار بکە و بۆ هێڵکاتی نەخشەی گووگڵ بەردەست بکە."</string>
     <string name="pref_location_timeline_upload_title">هەمگاتکردن لەگەڵ هەژماری گوگڵ</string>
     <string name="pref_location_timeline_upload_summary">"مێژووی شوێنەکە هەمگات بکە لەگەڵ سێرڤەرەکانی گوگڵ، بۆ ئەوەی بتوانرێت لەسەر ئامێرەکانی تریش پیشان بدرێت."</string>
-    <!-- RE strings -->
+    <!-- Morphe MicroG strings -->
     <string name="prefcat_location_maps_title">گووگڵ مپس</string>
     <string name="pref_map_engine_title">ڕێگەی نیشاندانی نەخشە</string>
     <!-- "Mapbox (MapLibre)" must be left untranslated .-->

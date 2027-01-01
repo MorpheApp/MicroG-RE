@@ -54,7 +54,7 @@
     <string name="pref_location_timeline_summary">"Rekod maklumat lokasi anda secara berkala dan jadikannya tersedia untuk Garis Masa Google Maps."</string>
     <string name="pref_location_timeline_upload_title">Sinkronkan ke akaun Google</string>
     <string name="pref_location_timeline_upload_summary">"Sinkronkan sejarah lokasi ke pelayan Google, supaya ia boleh dipaparkan pada peranti lain."</string>
-    <!-- RE strings -->
+    <!-- Morphe MicroG strings -->
     <string name="prefcat_location_maps_title">Google Maps</string>
     <string name="pref_map_engine_title">Pemproses peta</string>
     <!-- "Mapbox (MapLibre)" must be left untranslated .-->

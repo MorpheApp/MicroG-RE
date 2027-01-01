@@ -54,7 +54,7 @@
     <string name="pref_location_timeline_summary">"Периодично записвайте информацията за вашето местоположение и я предоставяйте на Google Maps Timeline."</string>
     <string name="pref_location_timeline_upload_title">Синхронизиране с Google акаунт</string>
     <string name="pref_location_timeline_upload_summary">"Синхронизирайте историята на местоположенията с Google сървъри, за да може да се показва на други устройства."</string>
-    <!-- RE strings -->
+    <!-- Morphe MicroG strings -->
     <string name="prefcat_location_maps_title">Google Карти</string>
     <string name="pref_map_engine_title">Рендерер на картите</string>
     <!-- "Mapbox (MapLibre)" must be left untranslated .-->

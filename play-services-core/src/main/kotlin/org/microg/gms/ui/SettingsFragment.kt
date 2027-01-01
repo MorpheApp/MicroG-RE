@@ -97,7 +97,7 @@ class SettingsFragment : ResourceSettingsFragment() {
             summary = getString(org.microg.tools.ui.R.string.about_version_str, AboutFragment.getSelfVersion(context))
         }
 
-        // RE changes start
+        // Morphe MicroG changes start
         for (provider in getAllSettingsProviders(requireContext())) {
             // The settings come from a content provider in the main process. If that process
             // is not available (for example while it restarts) the query fails, which must not
@@ -110,7 +110,7 @@ class SettingsFragment : ResourceSettingsFragment() {
             }
             for (entry in entries) entry.createPreference()
         }
-        // RE changes end
+        // Morphe MicroG changes end
     }
 
     private fun SettingsProvider.Companion.Entry.createPreference(): Preference? {
@@ -156,7 +156,7 @@ class SettingsFragment : ResourceSettingsFragment() {
                 AppUpdater.maybeWarnWrongAbiVariant(requireActivity())
             }
         }
-        // RE changes start
+        // Morphe MicroG changes start
         try {
             val context = requireContext()
             if (GcmPrefs.get(requireContext()).isEnabled) {
@@ -199,7 +199,7 @@ class SettingsFragment : ResourceSettingsFragment() {
                 else entry.createPreference()
             }
         }
-        // RE changes end
+        // Morphe MicroG changes end
     }
 
     private val Context.isIgnoringBatteryOptimizations: Boolean

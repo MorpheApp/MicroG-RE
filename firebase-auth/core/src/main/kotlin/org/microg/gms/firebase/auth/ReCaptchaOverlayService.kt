@@ -1,4 +1,4 @@
-// RE changes start
+// Morphe MicroG changes start
 
 ///*
 // * SPDX-FileCopyrightText: 2020, microG Project Team
@@ -174,4 +174,4 @@
 //    }
 //}
 
-// RE changes end
+// Morphe MicroG changes end

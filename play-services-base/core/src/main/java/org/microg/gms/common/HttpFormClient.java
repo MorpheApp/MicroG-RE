@@ -37,7 +37,7 @@ import java.util.Set;
 public class HttpFormClient {
     private static final String TAG = "GmsHttpFormClient";
 
-    // RE changes start
+    // Morphe MicroG changes start
     private static final String REDACTED = "<redacted>";
 
     /**
@@ -79,15 +79,15 @@ public class HttpFormClient {
         }
         return redacted.toString();
     }
-    // RE changes end
+    // Morphe MicroG changes end
 
     public static <T> T request(String url, Request request, Class<T> tClass) throws IOException {
         HttpURLConnection connection = (HttpURLConnection) new URL(url).openConnection();
-        // RE changes start
+        // Morphe MicroG changes start
         connection.setConnectTimeout(15000);
         connection.setReadTimeout(30000);
         try {
-        // RE changes end
+        // Morphe MicroG changes end
             connection.setRequestMethod("POST");
             connection.setDoInput(true);
             connection.setDoOutput(true);
@@ -132,9 +132,9 @@ public class HttpFormClient {
                 }
             }
 
-            // RE changes start
+            // Morphe MicroG changes start
             Log.d(TAG, "-- Request --\n" + redactForLog(content.toString(), "&"));
-            // RE changes end
+            // Morphe MicroG changes end
             String replace = content.toString().trim().replace("\n", "");
             OutputStream os = connection.getOutputStream();
             os.write(replace.trim().getBytes());
@@ -151,16 +151,16 @@ public class HttpFormClient {
             }
 
             String result = new String(Utils.readStreamToEnd(connection.getInputStream()));
-            // RE changes start
+            // Morphe MicroG changes start
             Log.d(TAG, "-- Response --\n" + redactForLog(result, "\n"));
-            // RE changes end
+            // Morphe MicroG changes end
             return parseResponse(tClass, connection, result);
-        // RE changes start
+        // Morphe MicroG changes start
         } finally {
             // Release the socket even when the request fails midway
             connection.disconnect();
         }
-        // RE changes end
+        // Morphe MicroG changes end
     }
 
     private static String valueFromBoolVal(String value, Boolean boolVal, boolean truePresent, boolean falsePresent) {
@@ -222,9 +222,9 @@ public class HttpFormClient {
                 Log.w(TAG, e);
             }
             if (!matched) {
-                // RE changes start
+                // Morphe MicroG changes start
                 Log.w(TAG, "Response line '" + redactForLog(s, "\n") + "' not processed");
-                // RE changes end
+                // Morphe MicroG changes end
             }
         }
         for (Field field : tClass.getDeclaredFields()) {

@@ -54,7 +54,7 @@
     <string name="pref_location_timeline_summary">"Povremeno bilježite podatke o svojoj lokaciji i učinite ih dostupnima vremenskoj traci Google karata."</string>
     <string name="pref_location_timeline_upload_title">Sinkroniziraj s Google računom</string>
     <string name="pref_location_timeline_upload_summary">"Sinkronizirajte povijest lokacije s Googleovim poslužiteljima kako bi se mogla prikazivati ​​na drugim uređajima."</string>
-    <!-- RE strings -->
+    <!-- Morphe MicroG strings -->
     <string name="prefcat_location_maps_title">Google karte</string>
     <string name="pref_map_engine_title">Renderer karte</string>
     <!-- "Mapbox (MapLibre)" must be left untranslated .-->

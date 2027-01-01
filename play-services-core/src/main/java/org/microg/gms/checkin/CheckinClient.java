@@ -51,10 +51,10 @@ public class CheckinClient {
 
     public static CheckinResponse request(CheckinRequest request) throws IOException {
         HttpURLConnection connection = (HttpURLConnection) new URL(SERVICE_URL).openConnection();
-        // RE changes start
+        // Morphe MicroG changes start
         connection.setConnectTimeout(15000);
         connection.setReadTimeout(30000);
-        // RE changes end
+        // Morphe MicroG changes end
         connection.setRequestMethod("POST");
         connection.setDoInput(true);
         connection.setDoOutput(true);
@@ -63,10 +63,10 @@ public class CheckinClient {
         connection.setRequestProperty("Accept-Encoding", "gzip");
         connection.setRequestProperty("User-Agent", "Android-Checkin/2.0 (vbox86p JLS36G); gzip");
 
-        // RE changes start
+        // Morphe MicroG changes start
         // The request holds the security token of the device and a token of every account
         Log.d(TAG, "-- Request sent --");
-        // RE changes end
+        // Morphe MicroG changes end
         OutputStream os = new GZIPOutputStream(connection.getOutputStream());
         os.write(request.encode());
         os.close();

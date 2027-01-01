@@ -54,7 +54,7 @@
     <string name="pref_location_timeline_summary">"Орналасқан жер туралы ақпаратты мерзімді түрде жазып, оны Google Maps Хронологиясы үшін қолжетімді етіңіз."</string>
     <string name="pref_location_timeline_upload_title">Google аккаунтымен синхрондау</string>
     <string name="pref_location_timeline_upload_summary">"Орналасқан жер тарихын Google серверлерімен синхрондаңыз, сонда ол басқа құрылғыларда көрсетіледі."</string>
-    <!-- RE strings -->
+    <!-- Morphe MicroG strings -->
     <string name="prefcat_location_maps_title">Google Maps</string>
     <string name="pref_map_engine_title">Карта рендерері</string>
     <!-- "Mapbox (MapLibre)" must be left untranslated .-->

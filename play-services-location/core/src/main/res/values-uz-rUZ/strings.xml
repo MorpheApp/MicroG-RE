@@ -54,7 +54,7 @@
     <string name="pref_location_timeline_summary">"Joylashuv ma'lumotlaringizni vaqti-vaqti bilan yozib boring va ularni Google Maps Timeline uchun ochiq qiling."</string>
     <string name="pref_location_timeline_upload_title">Google hisobiga sinxronizatsiya qilish</string>
     <string name="pref_location_timeline_upload_summary">"Joylashuv tarixini Google serverlariga sinxronizatsiya qiling, shunda uni boshqa qurilmalarda ko'rish mumkin bo'ladi."</string>
-    <!-- RE strings -->
+    <!-- Morphe MicroG strings -->
     <string name="prefcat_location_maps_title">Google Maps</string>
     <string name="pref_map_engine_title">Xarita rendereri</string>
     <!-- "Mapbox (MapLibre)" must be left untranslated .-->

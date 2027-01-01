@@ -54,7 +54,7 @@
     <string name="pref_location_timeline_summary">"পর্যায়ক্রমে আপনার অবস্থানের তথ্য রেকর্ড করুন এবং এটি গুগল ম্যাপস টাইমলাইনের জন্য উপলব্ধ করুন।"</string>
     <string name="pref_location_timeline_upload_title">গুগল অ্যাকাউন্টে সিঙ্ক্রোনাইজ করুন</string>
     <string name="pref_location_timeline_upload_summary">"অবস্থান ইতিহাস গুগল সার্ভারে সিঙ্ক্রোনাইজ করুন, যাতে এটি অন্যান্য ডিভাইসে প্রদর্শিত হতে পারে।"</string>
-    <!-- RE strings -->
+    <!-- Morphe MicroG strings -->
     <string name="prefcat_location_maps_title">গুগল ম্যাপস</string>
     <string name="pref_map_engine_title">মানচিত্র রেন্ডারার</string>
     <!-- "Mapbox (MapLibre)" must be left untranslated .-->

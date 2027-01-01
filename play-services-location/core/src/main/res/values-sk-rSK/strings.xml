@@ -54,7 +54,7 @@
     <string name="pref_location_timeline_summary">"Pravidelne zaznamenávajte informácie o svojej polohe a sprístupnite ich službe Google Maps Timeline."</string>
     <string name="pref_location_timeline_upload_title">Synchronizovať s účtom Google</string>
     <string name="pref_location_timeline_upload_summary">"Synchronizujte históriu polohy so servermi Google, aby sa mohla zobrazovať na iných zariadeniach."</string>
-    <!-- RE strings -->
+    <!-- Morphe MicroG strings -->
     <string name="prefcat_location_maps_title">Google Mapy</string>
     <string name="pref_map_engine_title">Vykresľovač máp</string>
     <!-- "Mapbox (MapLibre)" must be left untranslated .-->

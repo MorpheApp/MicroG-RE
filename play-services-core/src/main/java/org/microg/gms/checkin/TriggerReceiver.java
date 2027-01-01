@@ -20,15 +20,15 @@ import android.app.PendingIntent;
 import android.content.Context;
 import android.content.Intent;
 import android.net.ConnectivityManager;
-// RE changes start
+// Morphe MicroG changes start
 import android.net.Network;
 import android.net.NetworkCapabilities;
-// RE changes end
+// Morphe MicroG changes end
 import android.net.NetworkInfo;
 import android.net.NetworkRequest;
-// RE changes start
+// Morphe MicroG changes start
 import android.os.SystemClock;
-// RE changes end
+// Morphe MicroG changes end
 import android.util.Log;
 
 import androidx.core.app.PendingIntentCompat;
@@ -44,7 +44,7 @@ import static org.microg.gms.checkin.CheckinService.REGULAR_CHECKIN_INTERVAL;
 
 public class TriggerReceiver extends WakefulBroadcastReceiver {
     private static final String TAG = "GmsCheckinTrigger";
-    // RE changes start
+    // Morphe MicroG changes start
     private static final long MIN_RETRY_INTERVAL_MS = 60_000L;
     private static volatile boolean registered = false;
     private static volatile long lastRetryMs = 0L;
@@ -63,14 +63,14 @@ public class TriggerReceiver extends WakefulBroadcastReceiver {
         NetworkInfo info = cm.getActiveNetworkInfo();
         return info != null && info.isConnected();
     }
-    // RE changes end
+    // Morphe MicroG changes end
 
     @Override
     public void onReceive(Context context, Intent intent) {
         try {
             boolean force = "android.provider.Telephony.SECRET_CODE".equals(intent.getAction());
 
-            // RE changes start
+            // Morphe MicroG changes start
             if (!CheckinPreferences.isEnabled(context) && !force) {
                 Log.d(TAG, "Ignoring " + intent + ": checkin is disabled");
                 return;
@@ -112,7 +112,7 @@ public class TriggerReceiver extends WakefulBroadcastReceiver {
                     registered = true;
                 }
             }
-            // RE changes end
+            // Morphe MicroG changes end
         } catch (Exception e) {
             Log.w(TAG, e);
         }

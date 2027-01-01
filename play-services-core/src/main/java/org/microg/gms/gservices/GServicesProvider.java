@@ -73,14 +73,14 @@ public class GServicesProvider extends ContentProvider {
             String packageName = getCallingPackage();
             if (packageName == null) return false;
             PackageManager packageManager = getContext().getPackageManager();
-            // RE changes start
+            // Morphe MicroG changes start
             if (new ExtendedPackageInfo(packageManager, packageName).isGooglePackage()) return true;
             if (PackageUtils.isGooglePackage(getContext(), packageName)) return true;
             if (packageName.startsWith("app.morphe.") || packageName.startsWith("app.revanced.") || packageName.startsWith("app.rvx.")) {
                 return true;
             }
             return false;
-            // RE changes end
+            // Morphe MicroG changes end
         } catch (Exception e) {
             return false;
         }

@@ -58,7 +58,7 @@
     <string name="pref_location_timeline_summary">"Enregistrer périodiquement vos informations de localisation et les rendre disponibles dans Google Maps Timeline."</string>
     <string name="pref_location_timeline_upload_title">Synchroniser avec le compte Google</string>
     <string name="pref_location_timeline_upload_summary">"Synchroniser l'historique des localisations avec les serveurs Google afin qu'il puisse être affiché sur d'autres appareils."</string>
-    <!-- RE strings -->
+    <!-- Morphe MicroG strings -->
     <string name="prefcat_location_maps_title">Google Maps</string>
     <string name="pref_map_engine_title">Moteur de rendu de carte</string>
     <!-- "Mapbox (MapLibre)" must be left untranslated .-->

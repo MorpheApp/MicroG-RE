@@ -1,4 +1,4 @@
-// RE specific changes
+// Morphe MicroG specific changes
 /*
  * SPDX-FileCopyrightText: 2026 microG Project Team
  * SPDX-License-Identifier: Apache-2.0
@@ -77,12 +77,12 @@ internal object PhenotypeRegistrar {
 
     private fun registerForPackage(context: Context, info: PackageInfo, clones: Map<String, List<String>>): FetchReason {
         val packageName = info.packageName
-        // RE changes start
+        // Morphe MicroG changes start
         val targetPackage = resolveTargetGooglePackage(packageName, context)
-        // RE changes end
+        // Morphe MicroG changes end
         @Suppress("DEPRECATION")
         val isGoogle = info.signatures.orEmpty().any { isGooglePackage(targetPackage, CertData(it.toByteArray())) }
-        // RE changes start
+        // Morphe MicroG changes start
         val isModded = isModdedGooglePackage(packageName, context)
         if (!isGoogle && !isModded) {
             return FetchReason.UNSPECIFIED
@@ -91,7 +91,7 @@ internal object PhenotypeRegistrar {
         // resources of a single clone. Otherwise they replace each other's rows and start a sync every time.
         val resourceOwner = clones[targetPackage]?.min()
         if (resourceOwner != null && resourceOwner != packageName) return FetchReason.UNSPECIFIED
-        // RE changes end
+        // Morphe MicroG changes end
         val reader = PhenotypeResourceReader(context)
         val registrations = reader.readRegistrations(info)
         val database = PhenotypeDatabase.getInstance(context)

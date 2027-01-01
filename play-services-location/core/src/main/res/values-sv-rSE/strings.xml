@@ -54,7 +54,7 @@
     <string name="pref_location_timeline_summary">"Registrera din platsinformation regelbundet och gör den tillgänglig för Google Maps Tidslinje."</string>
     <string name="pref_location_timeline_upload_title">Synkronisera med Google-konto</string>
     <string name="pref_location_timeline_upload_summary">"Synkronisera platshistorik till Googles servrar, så att den kan visas på andra enheter."</string>
-    <!-- RE strings -->
+    <!-- Morphe MicroG strings -->
     <string name="prefcat_location_maps_title">Google Maps</string>
     <string name="pref_map_engine_title">Kartmotor</string>
     <!-- "Mapbox (MapLibre)" must be left untranslated .-->

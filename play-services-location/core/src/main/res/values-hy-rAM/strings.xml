@@ -54,7 +54,7 @@
     <string name="pref_location_timeline_summary">"Պարբերաբար գրանցեք ձեր տեղադրության տեղեկությունները և դարձրեք դրանք հասանելի Google Maps-ի ժամանակագրության համար:"</string>
     <string name="pref_location_timeline_upload_title">Սինխրոնացնել Google հաշվի հետ</string>
     <string name="pref_location_timeline_upload_summary">"Սինխրոնացնել տեղադրության պատմությունը Google-ի սերվերների հետ, որպեսզի այն հնարավոր լինի տեսնել այլ սարքերի վրա:"</string>
-    <!-- RE strings -->
+    <!-- Morphe MicroG strings -->
     <string name="prefcat_location_maps_title">Google Maps</string>
     <string name="pref_map_engine_title">Քարտեզի ռենդերեր</string>
     <!-- "Mapbox (MapLibre)" must be left untranslated .-->

@@ -203,7 +203,7 @@ public class AuthRequest extends HttpFormClient.Request {
     }
 
     public AuthRequest app(String app, String appSignature) {
-        // RE changes start
+        // Morphe MicroG changes start
         // fix: API calls for refreshing phenotypes (experimental flags) always fail
         // this.app = app;
         // this.appSignature = appSignature;
@@ -216,7 +216,7 @@ public class AuthRequest extends HttpFormClient.Request {
             this.app = app;
             this.appSignature = appSignature;
 		}
-        // RE changes end
+        // Morphe MicroG changes end
         return this;
     }
 
