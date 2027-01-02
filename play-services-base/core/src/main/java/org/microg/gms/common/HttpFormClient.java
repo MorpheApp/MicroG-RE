@@ -51,10 +51,7 @@ public class HttpFormClient {
             "_opt_is_called_from_account_manager", "system_partition", "get_accountid", "has_permission",
             "add_account", "delegation_type", "oauth2_foreground", "oauth2_prompt", "oauth2_include_profile",
             "oauth2_include_email", "include_granted_scopes", "it_caveat_types", "check_email",
-            "cert", "app_ver", "sender", "delete", "target_ver",
-            // Responses
-            "issueAdvice", "Expiry", "ExpiresInDurationSec", "storeConsentRemotely", "grantedScopes",
-            "services", "GooglePlusUpgrade", "RopRevision", "Permission", "capabilities", "Error", "deleted"
+            "cert", "app_ver", "sender", "delete", "target_ver"
     ));
 
     /**
@@ -152,7 +149,7 @@ public class HttpFormClient {
 
             String result = new String(Utils.readStreamToEnd(connection.getInputStream()));
             // Morphe MicroG changes start
-            Log.d(TAG, "-- Response --\n" + redactForLog(result, "\n"));
+            Log.d(TAG, "Received HTTP response");
             // Morphe MicroG changes end
             return parseResponse(tClass, connection, result);
         // Morphe MicroG changes start
@@ -219,11 +216,11 @@ public class HttpFormClient {
                     }
                 }
             } catch (Exception e) {
-                Log.w(TAG, e);
+                Log.w(TAG, "Could not parse response field");
             }
             if (!matched) {
                 // Morphe MicroG changes start
-                Log.w(TAG, "Response line '" + redactForLog(s, "\n") + "' not processed");
+                Log.w(TAG, "Unrecognized response field");
                 // Morphe MicroG changes end
             }
         }
@@ -244,7 +241,7 @@ public class HttpFormClient {
                         field.setInt(response, Integer.parseInt(value));
                     }
                 } catch (Exception e) {
-                    Log.w(TAG, e);
+                    Log.w(TAG, "Could not parse response field");
                 }
             }
             if (field.isAnnotationPresent(ResponseStatusCode.class) && field.getType() == int.class) {
@@ -252,7 +249,7 @@ public class HttpFormClient {
                     field.setAccessible(true);
                     field.setInt(response, connection.getResponseCode());
                 } catch (IllegalAccessException e) {
-                    Log.w(TAG, e);
+                    Log.w(TAG, "Could not parse response field");
                 }
             }
             if (field.isAnnotationPresent(ResponseStatusText.class) && field.getType() == String.class) {
@@ -260,7 +257,7 @@ public class HttpFormClient {
                     field.setAccessible(true);
                     field.set(response, connection.getResponseMessage());
                 } catch (IllegalAccessException e) {
-                    Log.w(TAG, e);
+                    Log.w(TAG, "Could not parse response field");
                 }
             }
         }
