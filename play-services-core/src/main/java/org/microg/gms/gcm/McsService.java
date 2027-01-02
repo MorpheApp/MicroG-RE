@@ -27,7 +27,10 @@ import android.content.pm.PackageManager;
 import android.content.pm.PermissionInfo;
 import android.content.pm.ResolveInfo;
 import android.net.ConnectivityManager;
+import android.net.Network;
+import android.net.NetworkCapabilities;
 import android.net.NetworkInfo;
+import android.net.TransportInfo;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.IBinder;
@@ -65,6 +68,7 @@ import org.microg.gms.gcm.mcs.LoginResponse;
 import org.microg.gms.gcm.mcs.Setting;
 
 import java.io.Closeable;
+import java.io.IOException;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.net.InetSocketAddress;
@@ -494,13 +498,76 @@ public class McsService extends Service implements Handler.Callback {
         }
     }
 
-    private void connect(int port) throws Exception {
-        this.wasTornDown = false;
+    // Morphe MicroG changes start: Connect outside of a VPN if the VPN allows it
+    /**
+     * @return The network to use instead of the VPN, or null if no VPN applies to this app,
+     * the VPN does not allow to bypass it, or there is no other usable network.
+     */
+    @Nullable
+    static Network getBypassNetwork(ConnectivityManager cm, GcmPrefs prefs) {
+        // Before Android 14 apps cannot find out if a VPN is bypassable.
+        if (SDK_INT < 34) return null;
 
+        // Check only the active network. The list of all networks also has VPNs that do not apply
+        // to this app, such as the VPN of a work profile.
+        NetworkCapabilities activeCapabilities = cm.getNetworkCapabilities(cm.getActiveNetwork());
+        if (activeCapabilities == null
+                || !activeCapabilities.hasTransport(NetworkCapabilities.TRANSPORT_VPN)
+                || !isBypassableVpn(activeCapabilities.getTransportInfo())) {
+            return null;
+        }
+
+        Network bypassNetwork = null;
+        for (Network network : cm.getAllNetworks()) {
+            NetworkCapabilities capabilities = cm.getNetworkCapabilities(network);
+            if (capabilities == null || !isUsableBypassNetwork(capabilities)
+                    || !prefs.isEnabledFor(cm.getNetworkInfo(network))) {
+                continue;
+            }
+            if (capabilities.hasTransport(NetworkCapabilities.TRANSPORT_WIFI)) return network;
+            if (bypassNetwork == null) bypassNetwork = network;
+        }
+        return bypassNetwork;
+    }
+
+    @RequiresApi(34)
+    private static boolean isBypassableVpn(@Nullable TransportInfo transportInfo) {
+        if (transportInfo == null) return false;
+        try {
+            // VpnTransportInfo is a system API. It is not in the SDK, but apps can access it.
+            return (boolean) transportInfo.getClass().getMethod("isBypassable").invoke(transportInfo);
+        } catch (Exception e) {
+            Log.w(TAG, "Could not check if the VPN is bypassable", e);
+            return false;
+        }
+    }
+
+    @RequiresApi(28)
+    private static boolean isUsableBypassNetwork(NetworkCapabilities capabilities) {
+        return capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
+                && capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)
+                // Apps without additional permissions cannot use restricted or background networks.
+                && capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_NOT_RESTRICTED)
+                && capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_FOREGROUND)
+                && !capabilities.hasTransport(NetworkCapabilities.TRANSPORT_VPN);
+    }
+    // Morphe MicroG changes end
+
+    /**
+     * @param network Network to connect with, or null to use the active network.
+     */
+    private void openSocket(@Nullable Network network, int port) throws Exception {
         logd(this, "Starting MCS connection to port " + port + "...");
         // RE changes start
         Socket socket = new Socket();
-        socket.connect(new InetSocketAddress(SERVICE_HOST, port), CONNECT_TIMEOUT_MS);
+        // Set the field already here, so closeAll() closes the socket if anything below fails.
+        sslSocket = socket;
+        if (network != null) {
+            network.bindSocket(socket);
+            socket.connect(new InetSocketAddress(network.getByName(SERVICE_HOST), port), CONNECT_TIMEOUT_MS);
+        } else {
+            socket.connect(new InetSocketAddress(SERVICE_HOST, port), CONNECT_TIMEOUT_MS);
+        }
         logd(this, "Connected to " + SERVICE_HOST + ":" + port);
         sslSocket = SSLContext.getDefault().getSocketFactory().createSocket(socket, SERVICE_HOST, port, true);
         // Bound the TLS handshake, then restore blocking reads (liveness is tracked by heartbeats)
@@ -509,6 +576,31 @@ public class McsService extends Service implements Handler.Callback {
         sslSocket.setSoTimeout(0);
         // RE changes end
         logd(this, "Activated SSL with " + SERVICE_HOST + ":" + port);
+    }
+
+    private void connect(int port) throws Exception {
+        this.wasTornDown = false;
+
+        // Morphe MicroG changes start: Connect outside of a VPN if the VPN allows it
+        ConnectivityManager cm = (ConnectivityManager) getSystemService(Context.CONNECTIVITY_SERVICE);
+        GcmPrefs prefs = GcmPrefs.get(this);
+        Network bypassNetwork = getBypassNetwork(cm, prefs);
+        if (bypassNetwork != null) {
+            logd(this, "MCS will bypass VPN using " + bypassNetwork);
+            try {
+                openSocket(bypassNetwork, port);
+                // Use the heartbeat settings of the network that is really used
+                activeNetworkPref = prefs.getNetworkPrefForInfo(cm.getNetworkInfo(bypassNetwork));
+            } catch (IOException e) {
+                Log.w(TAG, "Failed to connect MCS over the bypass network; using the active network", e);
+                closeAll();
+                openSocket(null, port);
+            }
+        } else {
+            openSocket(null, port);
+        }
+        // Morphe MicroG changes end
+
         inputStream = new McsInputStream(sslSocket.getInputStream(), rootHandler);
         outputStream = new McsOutputStream(sslSocket.getOutputStream(), rootHandler);
         inputStream.start();

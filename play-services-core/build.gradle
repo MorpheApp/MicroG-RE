@@ -115,6 +115,9 @@ dependencies {
 
     // Proper GitHub-flavored markdown rendering for update release notes.
     implementation "com.atlassian.commonmark:commonmark:0.12.1"
+
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.robolectric:robolectric:4.14.1'
 }
 
 android {
