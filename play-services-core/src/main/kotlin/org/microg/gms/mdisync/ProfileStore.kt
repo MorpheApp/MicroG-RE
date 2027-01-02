@@ -19,7 +19,9 @@ package org.microg.gms.mdisync
 
 import android.accounts.Account
 import android.accounts.AccountManager
+import android.content.ContentValues
 import android.content.Context
+import android.net.Uri
 import android.os.ParcelFileDescriptor
 import android.util.LruCache
 import kotlinx.coroutines.currentCoroutineContext
@@ -41,6 +43,7 @@ import java.util.concurrent.TimeUnit
 internal const val PROFILE_FILE = "profile_info.pb"
 private const val PHOTO_PREFIX = "avatar-"
 private val PHOTO_TTL = TimeUnit.HOURS.toMillis(6)
+private val PHOTO_GRACE = TimeUnit.MINUTES.toMillis(2)
 private val RETRY_DELAY = TimeUnit.MINUTES.toMillis(1)
 
 /** Both services run in the default process. Serialize snapshot, fetch and commit across Binder
@@ -48,7 +51,8 @@ private val RETRY_DELAY = TimeUnit.MINUTES.toMillis(1)
  */
 internal class ProfileStore(
     private val download: suspend (String) -> ByteArray? = { ProfilePhoto.download(it) },
-    private val now: () -> Long = System::currentTimeMillis
+    private val now: () -> Long = System::currentTimeMillis,
+    private val refreshOwner: (Context, Account) -> ContentValues? = OwnerProfileHelper::fetchOwner
 ) {
     companion object {
         val shared = ProfileStore()
@@ -98,11 +102,24 @@ internal class ProfileStore(
             if (parts.last() == PROFILE_FILE) {
                 publish(context, pkg, key, profile, snapshot)
             } else {
-                val url = snapshot.avatarUrl ?: throw NoSuchFileException(path.file)
-                val source = source(snapshot, url)
+                val source = snapshot.avatarUrl?.let { source(snapshot, it) }
+                val current = source?.let { publishedPhoto(profile.file, it) }
+                val previous = previousPhoto(profile.file, current)
+                if (source == null || current == null || path.file != current && path.file != previous) {
+                    if (current != null || source == null) prune(profile.file, current, previous)
+                    throw NoSuchFileException(path.file)
+                }
                 if (readPhoto(path.file, source, photos.get(key)) == null) throw NoSuchFileException(path.file)
             }
-            ParcelFileDescriptor.open(path.file, ParcelFileDescriptor.MODE_READ_ONLY)
+            val descriptor = ParcelFileDescriptor.open(path.file, ParcelFileDescriptor.MODE_READ_ONLY)
+            try {
+                currentCoroutineContext().ensureActive()
+                if (snapshot(context, account, refresh = false) != snapshot) throw NoSuchFileException(path.file)
+                descriptor
+            } catch (e: Exception) {
+                descriptor.close()
+                throw e
+            }
         }
     }
 
@@ -110,12 +127,15 @@ internal class ProfileStore(
         account.type == AuthConstants.DEFAULT_ACCOUNT_TYPE &&
                 account in AccountManager.get(context).getAccountsByType(account.type)
 
-    private fun snapshot(context: Context, account: Account, refresh: Boolean): OwnerProfileSnapshot? {
+    private suspend fun snapshot(context: Context, account: Account, refresh: Boolean): OwnerProfileSnapshot? {
         if (!active(context, account)) return null
-        val owner = if (refresh) OwnerProfileHelper.getOrRefreshSnapshot(context, account)
-            else OwnerProfileHelper.readSnapshot(context, account.name)
+        val owner = if (refresh) {
+            OwnerProfileHelper.getOrRefreshSnapshot(context, account, refreshOwner)
+        } else {
+            OwnerProfileHelper.readSnapshot(context, account.name)
+        }
         if (owner == null || owner.accountName != account.name) return null
-        val id = AccountManager.get(context).getUserData(account, "GoogleUserId")?.takeIf { it.isNotBlank() }
+        val id = OwnerProfileHelper.currentId(context, account)
         // A newly added account can have the same name as a retained People row. Do not
         // expose that row before the authenticator has established the current identity.
         return owner.takeIf { id != null && it.gaiaId == id }
@@ -125,7 +145,9 @@ internal class ProfileStore(
         context: Context, pkg: String, key: Key, profile: MobStorePath, owner: OwnerProfileSnapshot
     ): MdiSyncProfileInfo {
         val target = profile.file
-        val photo = owner.avatarUrl?.let { loadPhoto(key, target, source(owner, it), it) }
+        val source = owner.avatarUrl?.let { source(owner, it) }
+        val old = source?.let { publishedPhoto(target, it) }
+        val photo = source?.let { loadPhoto(key, old, it, checkNotNull(owner.avatarUrl)) }
         val image = photo?.bytes?.let { bytes ->
             val name = PHOTO_PREFIX + photo.source + "-" + digest(bytes)
             MobStorePath(key.root, pkg, profile.segments.dropLast(1) + name)
@@ -154,7 +176,17 @@ internal class ProfileStore(
             if (created) image?.file?.delete()
             throw e
         }
-        prune(target, image?.file)
+        val current = image?.file
+        if (current != old && current != null && old != null && old.isFile) {
+            // A reader may still hold the preceding protobuf. Only keep its image when
+            // both generations have the same verified owner and source URL.
+            try {
+                replace(File(target.parentFile, ".previous"), "${current.name}\n${old.name}\n${now()}".toByteArray())
+            } catch (_: IOException) {
+                // The new pair has committed. An optional grace period must not undo it.
+            }
+        }
+        prune(target, current, previousPhoto(target, current))
         return info
     }
 
@@ -172,12 +204,44 @@ internal class ProfileStore(
         return bytes.takeIf { cached?.bytes?.contentEquals(it) == true || ProfilePhoto.valid(it) }
     }
 
-    private suspend fun loadPhoto(key: Key, target: File, source: String, url: String): Photo {
+    // Neither the protobuf nor the private grace marker is trusted as a filesystem path.
+    private fun publishedPhoto(profile: File, source: String): File? {
+        if (!profile.isFile || profile.length() !in 1..65536L) return null
+        val uri = try {
+            MdiSyncProfileInfo.ADAPTER.decode(profile.readBytes()).photoUris?.uri1
+        } catch (_: IOException) {
+            null
+        } catch (_: RuntimeException) {
+            null
+        } ?: return null
+        val name = Uri.parse(uri).lastPathSegment ?: return null
+        if (!name.matches(Regex("avatar-$source-[0-9a-f]{64}"))) return null
+        return File(profile.parentFile, name)
+    }
+
+    private fun previousPhoto(profile: File, current: File?): File? {
+        val marker = File(profile.parentFile, ".previous")
+        if (current == null || marker.canonicalFile != marker || !marker.isFile || marker.length() !in 1..512L) return null
+        val fields = try {
+            marker.readLines()
+        } catch (_: IOException) {
+            return null
+        }
+        if (fields.size != 3 || fields[0] != current.name) return null
+        val prefix = current.name.substringBeforeLast('-')
+        if (!fields[1].matches(Regex("$prefix-[0-9a-f]{64}"))) return null
+        val rotated = fields[2].toLongOrNull() ?: return null
+        if (now() - rotated !in 0 until PHOTO_GRACE) return null
+        return File(profile.parentFile, fields[1])
+    }
+
+    private suspend fun loadPhoto(key: Key, published: File?, source: String, url: String): Photo {
         val cached = photos.get(key)?.takeIf { it.source == source }
         if (cached?.bytes != null && cached.usable(now())) return cached
         // A new process may have a good file even when another caller already hit an outage.
-        val disk = if (cached?.bytes == null) target.parentFile?.listFiles()?.firstNotNullOfOrNull { file ->
-            readPhoto(file, source, null)?.let { Photo(source, it, file.lastModified(), fresh = file.lastModified() > 0) }
+        val disk = if (cached?.bytes == null && published != null) {
+            val stamp = published.lastModified()
+            readPhoto(published, source, null)?.let { Photo(source, it, stamp, fresh = stamp > 0) }
         } else null
         if (disk != null && disk.fresh && disk.usable(now())) return disk.also { photos.put(key, it) }
         if (cached != null && cached.usable(now())) {
@@ -194,6 +258,7 @@ internal class ProfileStore(
     }
 
     private fun replace(target: File, bytes: ByteArray) {
+        if (target.canonicalFile != target) throw IOException("Unexpected profile path")
         if (target.isFile && target.length() == bytes.size.toLong() && target.readBytes().contentEquals(bytes)) return
         val dir = checkNotNull(target.parentFile)
         if (!dir.mkdirs() && !dir.isDirectory) throw IOException("Cannot create profile directory")
@@ -206,9 +271,11 @@ internal class ProfileStore(
         }
     }
 
-    private fun prune(profile: File, keep: File?) {
+    private fun prune(profile: File, keep: File?, previous: File? = null) {
         profile.parentFile?.listFiles()?.forEach {
-            if (it != keep && (it.name.startsWith(PHOTO_PREFIX) || it.name.startsWith(".profile-"))) it.delete()
+            if (it == keep || it == previous) return@forEach
+            if (it.name.startsWith(PHOTO_PREFIX) || it.name.startsWith(".profile-") ||
+                it.name == ".previous" && previous == null) it.delete()
         }
     }
 }

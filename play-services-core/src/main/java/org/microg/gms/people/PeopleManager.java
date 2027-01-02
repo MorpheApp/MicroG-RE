@@ -37,6 +37,8 @@ import org.microg.gms.common.Utils;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.InputStream;
+import java.net.HttpURLConnection;
 import java.net.URL;
 import java.net.URLConnection;
 
@@ -148,33 +150,48 @@ public class PeopleManager {
 
     public static String loadUserInfo(Context context, Account account) {
         try {
-            URLConnection conn = new URL(USERINFO_URL).openConnection();
-            // Morphe MicroG changes start
+            ContentValues values = fetchUserInfo(context, account);
+            if (values == null) return null;
+            try (DatabaseHelper db = new DatabaseHelper(context)) {
+                db.putOwner(values);
+            }
+            return values.getAsString("gaia_id");
+        } catch (Exception e) {
+            Log.w(TAG, "Could not load owner information");
+            return null;
+        }
+    }
+
+    // Fetch separately so MDI can verify the account again before updating the People row.
+    static ContentValues fetchUserInfo(Context context, Account account) throws Exception {
+        String auth = getUserInfoAuthKey(context, account);
+        if (auth == null || auth.isEmpty()) return null;
+        HttpURLConnection conn = (HttpURLConnection) new URL(USERINFO_URL).openConnection();
+        try {
             conn.setConnectTimeout(15000);
             conn.setReadTimeout(30000);
-            // Morphe MicroG changes end
-            conn.addRequestProperty("Authorization", "Bearer " + getUserInfoAuthKey(context, account));
-            conn.setDoInput(true);
-            byte[] bytes = Utils.readStreamToEnd(conn.getInputStream());
-            JSONObject info = new JSONObject(new String(bytes));
+            conn.setInstanceFollowRedirects(false);
+            conn.addRequestProperty("Authorization", "Bearer " + auth);
+            if (conn.getResponseCode() != HttpURLConnection.HTTP_OK) return null;
+            JSONObject info;
+            try (InputStream input = conn.getInputStream()) {
+                info = new JSONObject(new String(Utils.readStreamToEnd(input)));
+            }
             ContentValues contentValues = new ContentValues();
             contentValues.put("account_name", account.name);
-            if (info.has("id")) contentValues.put("gaia_id", info.getString("id"));
-            if (info.has("picture")) contentValues.put("avatar", info.getString("picture"));
-            if (info.has("name")) contentValues.put("display_name", info.getString("name"));
-            if (info.has("given_name")) contentValues.put("given_name", info.getString("given_name"));
-            if (info.has("family_name")) contentValues.put("family_name", info.getString("family_name"));
-            contentValues.put("last_sync_start_time", System.currentTimeMillis());
-            contentValues.put("last_sync_finish_time", System.currentTimeMillis());
-            contentValues.put("last_successful_sync_time", System.currentTimeMillis());
-            contentValues.put("last_full_people_sync_time", System.currentTimeMillis());
-            DatabaseHelper databaseHelper = new DatabaseHelper(context);
-            databaseHelper.putOwner(contentValues);
-            databaseHelper.close();
-            return contentValues.getAsString("gaia_id");
-        } catch (Exception e) {
-            Log.w(TAG, e);
-            return null;
+            if (!info.isNull("id")) contentValues.put("gaia_id", info.getString("id"));
+            if (!info.isNull("picture")) contentValues.put("avatar", info.getString("picture"));
+            if (!info.isNull("name")) contentValues.put("display_name", info.getString("name"));
+            if (!info.isNull("given_name")) contentValues.put("given_name", info.getString("given_name"));
+            if (!info.isNull("family_name")) contentValues.put("family_name", info.getString("family_name"));
+            long now = System.currentTimeMillis();
+            contentValues.put("last_sync_start_time", now);
+            contentValues.put("last_sync_finish_time", now);
+            contentValues.put("last_successful_sync_time", now);
+            contentValues.put("last_full_people_sync_time", now);
+            return contentValues;
+        } finally {
+            conn.disconnect();
         }
     }
 
@@ -187,7 +204,7 @@ public class PeopleManager {
                 AuthResponse response = authManager.requestAuthWithBackgroundResolution(false);
                 result = response.auth;
             } catch (IOException e) {
-                Log.w(TAG, e);
+                Log.w(TAG, "Owner authorization failed");
                 return null;
             }
         }

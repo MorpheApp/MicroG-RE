@@ -28,7 +28,13 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
+import java.io.IOException
 import java.net.InetAddress
+import java.net.InetSocketAddress
+import java.net.Proxy
+import java.net.ProxySelector
+import java.net.SocketAddress
+import java.net.URI
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34], manifest = Config.NONE)
@@ -48,6 +54,21 @@ class ProfilePhotoTest {
         }
         assertTrue(ProfilePhoto.isPublic(InetAddress.getByName("8.8.8.8")))
         assertTrue(ProfilePhoto.isPublic(InetAddress.getByName("2001:4860:4860::8888")))
+    }
+
+    @Test
+    fun neverFallBackToDirectWhenProxySelected() {
+        val uri = URI(url)
+        val proxy = Proxy(Proxy.Type.HTTP, InetSocketAddress.createUnresolved("proxy.invalid", 8888))
+        var routes = listOf(Proxy.NO_PROXY)
+        val selector = object : ProxySelector() {
+            override fun select(uri: URI) = routes
+            override fun connectFailed(uri: URI, sa: SocketAddress, ioe: IOException) = Unit
+        }
+        assertEquals(routes, ProfilePhoto.directRoutes(uri, selector))
+        routes = listOf(proxy, Proxy.NO_PROXY)
+        assertThrows(IOException::class.java) { ProfilePhoto.directRoutes(uri, selector) }
+        assertThrows(IOException::class.java) { ProfilePhoto.directRoutes(uri, null) }
     }
 
     @Test

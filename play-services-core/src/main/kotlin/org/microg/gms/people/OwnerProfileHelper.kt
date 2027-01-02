@@ -6,8 +6,14 @@
 package org.microg.gms.people
 
 import android.accounts.Account
+import android.accounts.AccountManager
+import android.content.ContentValues
 import android.content.Context
+import android.database.sqlite.SQLiteDatabase
 import android.util.Log
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 
 internal data class OwnerProfileSnapshot(
     val accountName: String,
@@ -21,44 +27,80 @@ internal data class OwnerProfileSnapshot(
 internal object OwnerProfileHelper {
     private const val TAG = "OwnerProfileHelper"
 
-    fun readSnapshot(context: Context, accountName: String): OwnerProfileSnapshot? {
-        val db = DatabaseHelper(context)
-        return try {
-            db.getOwner(accountName).use { cursor ->
-                if (!cursor.moveToFirst()) return null
-                fun colString(name: String): String? {
-                    val idx = cursor.getColumnIndex(name)
-                    if (idx < 0 || cursor.isNull(idx)) return null
-                    return cursor.getString(idx)?.takeIf { it.isNotEmpty() }
-                }
-                OwnerProfileSnapshot(
-                    accountName = accountName,
-                    gaiaId = colString("gaia_id"),
-                    displayName = colString("display_name"),
-                    givenName = colString("given_name"),
-                    familyName = colString("family_name"),
-                    avatarUrl = colString("avatar")
-                )
-            }
-        } catch (e: Exception) {
-            Log.w(TAG, "readSnapshot failed")
-            null
-        } finally {
-            db.close()
-        }
+    fun readSnapshot(context: Context, accountName: String): OwnerProfileSnapshot? = try {
+        DatabaseHelper(context).use { readSnapshot(it, accountName) }
+    } catch (_: Exception) {
+        Log.w(TAG, "readSnapshot failed")
+        null
     }
 
-    fun getOrRefreshSnapshot(context: Context, account: Account): OwnerProfileSnapshot? {
+    private fun readSnapshot(db: DatabaseHelper, accountName: String): OwnerProfileSnapshot? =
+        db.getOwner(accountName).use { cursor ->
+            if (!cursor.moveToFirst()) return@use null
+            fun colString(name: String): String? {
+                val idx = cursor.getColumnIndex(name)
+                if (idx < 0 || cursor.isNull(idx)) return null
+                return cursor.getString(idx)?.takeIf { it.isNotEmpty() }
+            }
+            OwnerProfileSnapshot(
+                accountName = accountName,
+                gaiaId = colString("gaia_id"),
+                displayName = colString("display_name"),
+                givenName = colString("given_name"),
+                familyName = colString("family_name"),
+                avatarUrl = colString("avatar")
+            )
+        }
+
+    fun fetchOwner(context: Context, account: Account): ContentValues? =
+        PeopleManager.fetchUserInfo(context, account)
+
+    fun currentId(context: Context, account: Account): String? {
+        val am = AccountManager.get(context)
+        if (account !in am.getAccountsByType(account.type)) return null
+        return am.getUserData(account, "GoogleUserId")?.takeIf { it.isNotBlank() }
+    }
+
+    suspend fun getOrRefreshSnapshot(
+        context: Context, account: Account, fetch: (Context, Account) -> ContentValues?
+    ): OwnerProfileSnapshot? {
+        val id = currentId(context, account)
         val existing = readSnapshot(context, account.name)
-        // An owner without a photo is valid. Do not fetch account metadata on every sync.
-        if (existing != null && !existing.gaiaId.isNullOrEmpty() && !existing.displayName.isNullOrEmpty()) {
-            return existing
+        val verified = existing?.takeIf { id != null && it.gaiaId == id }
+        if (verified != null && !verified.displayName.isNullOrEmpty() && !verified.avatarUrl.isNullOrEmpty()) {
+            return verified
         }
-        runCatching {
-            PeopleManager.loadUserInfo(context, account)
-        }.onFailure {
-            Log.w(TAG, "loadUserInfo failed")
+        // An explicit sync can recover stale rows and accounts which have since added a photo.
+        // A missing authenticator ID can only be established by auth itself, never by the cache.
+        val values = try {
+            fetch(context, account)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (_: Exception) {
+            Log.w(TAG, "Owner metadata refresh failed")
+            null
         }
-        return readSnapshot(context, account.name) ?: existing
+        currentCoroutineContext().ensureActive()
+        val current = currentId(context, account) ?: return null
+        if (id != null && id != current) return null
+        if (values == null) return verified
+        if (values.getAsString("account_name") != account.name || values.getAsString("gaia_id") != current) return null
+
+        // Do not overwrite a newer login or check-in that completed during the request.
+        DatabaseHelper(context).use { helper ->
+            val db = helper.writableDatabase
+            db.beginTransaction()
+            try {
+                if (readSnapshot(helper, account.name) != existing) return null
+                val row = db.insertWithOnConflict(DatabaseHelper.OWNERS_TABLE, null, values, SQLiteDatabase.CONFLICT_REPLACE)
+                if (row == -1L) return null
+                currentCoroutineContext().ensureActive()
+                if (currentId(context, account) != current) return null
+                db.setTransactionSuccessful()
+            } finally {
+                db.endTransaction()
+            }
+        }
+        return readSnapshot(context, account.name)?.takeIf { it.gaiaId == current }
     }
 }

@@ -98,7 +98,12 @@ class ProfileStoreTest : LifecycleOwner {
     private var result: ByteArray? = image
     private val calls = AtomicInteger()
     private var time = 0L
-    private val store = ProfileStore({ calls.incrementAndGet(); result }, { time })
+    private val metadataCalls = AtomicInteger()
+    private var metadata: () -> ContentValues? = { null }
+    private val store = ProfileStore({ calls.incrementAndGet(); result }, { time }) { _, _ ->
+        metadataCalls.incrementAndGet()
+        metadata()
+    }
 
     @Before
     fun setup() {
@@ -127,9 +132,11 @@ class ProfileStoreTest : LifecycleOwner {
         })
     }
 
-    private fun sync(operation: Int = 1, uid: Int = Binder.getCallingUid()): Pair<Int, ByteArray?> {
+    private fun sync(
+        operation: Int = 1, uid: Int = Binder.getCallingUid(), requested: Account = account
+    ): Pair<Int, ByteArray?> {
         val done = CompletableDeferred<Pair<Int, ByteArray?>>()
-        MdiSyncServiceImpl(context, pkg, account, lifecycle, store, uid).sync(object : IMdiSyncCallbacks.Stub() {
+        MdiSyncServiceImpl(context, pkg, requested, lifecycle, store, uid).sync(object : IMdiSyncCallbacks.Stub() {
             override fun onSyncComplete(status: Status, result: SyncResult?) {
                 done.complete(status.statusCode to result?.data)
             }
@@ -286,6 +293,177 @@ class ProfileStoreTest : LifecycleOwner {
         assertEquals(CommonStatusCodes.SIGN_IN_REQUIRED, sync().first)
     }
 
+    private fun refreshed(id: String, photo: String? = url) = ContentValues().apply {
+        put("account_name", account.name)
+        put("gaia_id", id)
+        put("display_name", "New Owner")
+        put("avatar", photo)
+    }
+
+    @Test
+    fun explicitSyncRefreshesMismatchedOwnerOnce() {
+        assertEquals(0, sync().first)
+        val old = info().photoUris!!.uri1!!
+        accounts.setUserData(account, "GoogleUserId", "456")
+        assertEquals(33500, open(old).first)
+        metadata = { refreshed("456") }
+        assertEquals(0, sync().first)
+        val person = info().profile!!.entries.single().person!!
+        assertEquals("456", person.personId)
+        assertEquals("New Owner", person.names.single().displayName)
+        assertEquals(33500, open(old).first)
+        assertEquals(0, sync().first)
+        assertEquals(1, metadataCalls.get())
+    }
+
+    @Test
+    fun canonicalAccountNameAndType() {
+        assertEquals(0, sync(requested = Account(account.name.uppercase(), account.type)).first)
+        assertTrue(path.file.isFile)
+        val unrelated = Account(account.name, "other.type")
+        accounts.addAccountExplicitly(unrelated, null, null)
+        assertEquals(CommonStatusCodes.SIGN_IN_REQUIRED, sync(requested = unrelated).first)
+        assertEquals(1, calls.get())
+    }
+
+    @Test
+    fun unavailableMetadataCannotAuthorizeStaleRows() {
+        accounts.setUserData(account, "GoogleUserId", "456")
+        metadata = { throw IOException() }
+        assertEquals(CommonStatusCodes.NETWORK_ERROR, sync().first)
+        metadata = { refreshed("123") }
+        assertEquals(CommonStatusCodes.NETWORK_ERROR, sync().first)
+        assertFalse(path.file.exists())
+        assertEquals(0, calls.get())
+        assertEquals("Test Owner", OwnerProfileHelper.readSnapshot(context, account.name)?.displayName)
+    }
+
+    @Test
+    fun missingIdNeedsIndependentAuthenticatorBinding() {
+        accounts.setUserData(account, "GoogleUserId", null)
+        metadata = { refreshed("456") }
+        assertEquals(CommonStatusCodes.NETWORK_ERROR, sync().first)
+        assertNull(accounts.getUserData(account, "GoogleUserId"))
+        assertFalse(path.file.exists())
+        assertEquals("123", OwnerProfileHelper.readSnapshot(context, account.name)?.gaiaId)
+        // The authenticator, not the cached row, establishes the ID during token refresh.
+        metadata = {
+            accounts.setUserData(account, "GoogleUserId", "456")
+            refreshed("456")
+        }
+        assertEquals(0, sync().first)
+        assertEquals("456", info().profile!!.entries.single().person!!.personId)
+    }
+
+    @Test
+    fun replacementDuringMetadataRequestDoesNotWrite() {
+        accounts.setUserData(account, "GoogleUserId", "456")
+        metadata = {
+            accounts.removeAccountExplicitly(account)
+            accounts.addAccountExplicitly(account, null, null)
+            accounts.setUserData(account, "GoogleUserId", "789")
+            refreshed("456")
+        }
+        assertEquals(CommonStatusCodes.NETWORK_ERROR, sync().first)
+        assertEquals("123", OwnerProfileHelper.readSnapshot(context, account.name)?.gaiaId)
+        metadata = {
+            accounts.removeAccountExplicitly(account)
+            refreshed("789")
+        }
+        assertEquals(CommonStatusCodes.NETWORK_ERROR, sync().first)
+        assertEquals("123", OwnerProfileHelper.readSnapshot(context, account.name)?.gaiaId)
+        assertFalse(path.file.exists())
+    }
+
+    @Test
+    fun noPhotoRechecksOnSyncAndPreservesVerifiedNameOffline() {
+        owner(photo = null)
+        metadata = { throw IOException() }
+        assertEquals(0, sync().first)
+        val offline = info()
+        assertNull(offline.photoUris)
+        assertEquals("Test Owner", offline.profile!!.entries.single().person!!.names.single().displayName)
+        assertEquals(1, metadataCalls.get())
+        assertEquals(0, calls.get())
+        metadata = { refreshed("123") }
+        assertEquals(0, sync().first)
+        val uri = info().photoUris!!.uri1!!
+        assertArrayEquals(image, open(uri).second)
+        assertEquals(2, metadataCalls.get())
+        owner(photo = null)
+        assertEquals(33500, open(uri).first)
+        metadata = { refreshed("123", null) }
+        assertEquals(0, sync().first)
+        assertNull(info().photoUris)
+        assertEquals(listOf(PROFILE_FILE), path.file.parentFile!!.list()!!.toList())
+    }
+
+    @Test
+    fun identityChangeWhileFetchingImageDoesNotCommit() = runBlocking {
+        val changed = ProfileStore({
+            accounts.setUserData(account, "GoogleUserId", "456")
+            image
+        })
+        assertThrows(IOException::class.java) { runBlocking { changed.sync(context, pkg, account) } }
+        assertFalse(path.file.exists())
+        assertTrue(path.file.parentFile!!.list()!!.isEmpty())
+    }
+
+    @Test
+    fun rotationRetainsOnlyOnePreviousImageAndRevokesOnChange() {
+        assertEquals(0, sync().first)
+        val first = info().photoUris!!.uri1!!
+        fun rotate(color: Int): String {
+            time += TimeUnit.HOURS.toMillis(7)
+            result = bitmap(color)
+            assertEquals(0, sync().first)
+            return info().photoUris!!.uri1!!
+        }
+        val second = rotate(Color.BLUE)
+        val third = rotate(Color.RED)
+        assertEquals(33500, open(first).first)
+        assertArrayEquals(bitmap(Color.BLUE), open(second).second)
+        assertArrayEquals(bitmap(Color.RED), open(third).second)
+        val dir = path.file.parentFile!!
+        assertEquals(2, dir.list()!!.count { it.startsWith("avatar-") })
+        owner(photo = "$url-other")
+        assertEquals(33500, open(second).first)
+        assertEquals(33500, open(third).first)
+        assertEquals(0, sync().first)
+        assertEquals(1, dir.list()!!.count { it.startsWith("avatar-") })
+        assertFalse(File(dir, ".previous").exists())
+    }
+
+    @Test
+    fun corruptedResponseAndRestartDoNotPromotePreviousImage() = runBlocking {
+        store.sync(context, pkg, account)
+        val first = info().photoUris!!.uri1!!
+        time += TimeUnit.HOURS.toMillis(7)
+        result = bitmap(Color.BLUE)
+        val current = info().photoUris!!.uri1!!
+        assertNotEquals(first, current)
+        val restarted = ProfileStore({ image.copyOf(20) }, { time })
+        time += TimeUnit.HOURS.toMillis(7)
+        restarted.sync(context, pkg, account)
+        val persisted = MdiSyncProfileInfo.ADAPTER.decode(path.file.readBytes())
+        assertEquals(current, persisted.photoUris!!.uri1)
+        assertArrayEquals(result, open(current).second)
+        assertEquals(33500, open(first).first)
+    }
+
+    @Test
+    fun previousUriSurvivesSameSourceRotation() {
+        assertEquals(0, sync().first)
+        val old = info().photoUris!!.uri1!!
+        time += TimeUnit.HOURS.toMillis(7)
+        result = bitmap(Color.BLUE)
+        assertEquals(0, sync().first)
+        val current = info().photoUris!!.uri1!!
+        assertNotEquals(old, current)
+        assertArrayEquals(result, open(current).second)
+        assertArrayEquals(image, open(old).second)
+    }
+
     @Test
     fun refreshOutageAndRecovery() = runBlocking {
         store.sync(context, pkg, account)
@@ -302,6 +480,8 @@ class ProfileStoreTest : LifecycleOwner {
         val new = info().photoUris!!.uri1!!
         assertNotEquals(old, new)
         assertArrayEquals(result, open(new).second)
+        assertArrayEquals(image, open(old).second)
+        time += TimeUnit.MINUTES.toMillis(2)
         assertEquals(33500, open(old).first)
         assertEquals(2, path.file.parentFile!!.list()!!.size)
     }

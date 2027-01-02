@@ -133,9 +133,11 @@ internal class MdiSyncServiceImpl(
     private fun resolveAccount(): Account? {
         val target = requestedAccount ?: return null
         val am = AccountManager.get(context)
-        if (target.type != AuthConstants.DEFAULT_ACCOUNT_TYPE) return null
-        val accounts = am.getAccountsByType(target.type)
-        return accounts.firstOrNull { it.name.equals(target.name, ignoreCase = true) }
+        val type = target.type.ifEmpty { AuthConstants.DEFAULT_ACCOUNT_TYPE }
+        if (type != AuthConstants.DEFAULT_ACCOUNT_TYPE) return null
+        val accounts = am.getAccountsByType(type)
+        return accounts.firstOrNull { it.name == target.name }
+            ?: accounts.singleOrNull { it.name.equals(target.name, ignoreCase = true) }
     }
 
     override fun onTransact(code: Int, data: Parcel, reply: Parcel?, flags: Int): Boolean =

@@ -33,6 +33,9 @@ import okhttp3.Response
 import java.io.IOException
 import java.net.InetAddress
 import java.net.Proxy
+import java.net.ProxySelector
+import java.net.SocketAddress
+import java.net.URI
 import java.net.UnknownHostException
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
@@ -44,11 +47,30 @@ internal object ProfilePhoto {
     private const val MAX_SIDE = 1536
     private val hosts = Regex("lh[1-6]\\.googleusercontent\\.com")
 
-    // Use the filtered addresses for the actual connection. Never pass an account credential,
-    // a cookie jar, an unchecked redirect or the system proxy to the photo request.
+    // Proxy-side DNS cannot enforce the public-address filter. Decline those requests
+    // instead of bypassing a configured proxy, including on redirects and pooled connections.
+    internal fun directRoutes(uri: URI, selector: ProxySelector? = ProxySelector.getDefault()): List<Proxy> {
+        val routes = try {
+            selector?.select(uri)
+        } catch (_: RuntimeException) {
+            null
+        }
+        if (routes.isNullOrEmpty() || routes.any { it.type() != Proxy.Type.DIRECT }) throw IOException("No direct route")
+        return routes
+    }
+
+    private val directOnly = object : ProxySelector() {
+        override fun select(uri: URI) = directRoutes(uri)
+        override fun connectFailed(uri: URI, sa: SocketAddress, ioe: IOException) = Unit
+    }
+
     private val client by lazy {
         OkHttpClient.Builder()
-            .proxy(Proxy.NO_PROXY)
+            .proxySelector(directOnly)
+            .addInterceptor {
+                directRoutes(it.request().url.toUri())
+                it.proceed(it.request())
+            }
             .dns(object : Dns {
                 override fun lookup(hostname: String): List<InetAddress> =
                     Dns.SYSTEM.lookup(hostname).filter(::isPublic).ifEmpty { throw UnknownHostException() }
@@ -114,7 +136,16 @@ internal object ProfilePhoto {
         })
     }
 
-    fun valid(bytes: ByteArray): Boolean {
+    fun valid(bytes: ByteArray): Boolean = try {
+        decode(bytes)
+    } catch (_: IOException) {
+        false
+    } catch (_: RuntimeException) {
+        // Platform codecs may throw on malformed input even during the bounds pass.
+        false
+    }
+
+    private fun decode(bytes: ByteArray): Boolean {
         if (bytes.size !in 12..MAX_BYTES) return false
         val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
         BitmapFactory.decodeByteArray(bytes, 0, bytes.size, bounds)
@@ -128,21 +159,15 @@ internal object ProfilePhoto {
             else -> false
         }
         if (!complete) return false
-        return try {
-            val bitmap = if (Build.VERSION.SDK_INT >= 28) {
-                ImageDecoder.decodeBitmap(ImageDecoder.createSource(ByteBuffer.wrap(bytes))) { decoder, info, _ ->
-                    require(info.size.width in 1..MAX_SIDE && info.size.height in 1..MAX_SIDE && !info.isAnimated)
-                    decoder.allocator = ImageDecoder.ALLOCATOR_SOFTWARE
-                }
-            } else {
-                BitmapFactory.decodeByteArray(bytes, 0, bytes.size) ?: return false
+        val bitmap = if (Build.VERSION.SDK_INT >= 28) {
+            ImageDecoder.decodeBitmap(ImageDecoder.createSource(ByteBuffer.wrap(bytes))) { decoder, info, _ ->
+                require(info.size.width in 1..MAX_SIDE && info.size.height in 1..MAX_SIDE && !info.isAnimated)
+                decoder.allocator = ImageDecoder.ALLOCATOR_SOFTWARE
             }
-            bitmap.recycle()
-            true
-        } catch (_: IOException) {
-            false
-        } catch (_: IllegalArgumentException) {
-            false
+        } else {
+            BitmapFactory.decodeByteArray(bytes, 0, bytes.size) ?: return false
         }
+        bitmap.recycle()
+        return true
     }
 }
