@@ -33,10 +33,9 @@ Pode tratarse dun problema temporal ou é posible que o teu dispositivo Android 
     <string name="auth_general_error_desc">"Houbo un problema ao comunicarse cos servidores de Google.
 
 Tente de novo máis tarde."</string>
-    <string name="auth_finalize">"O seu dispositivo está contactando con Google para gardar información da súa conta.
+    <string name="auth_finalize">"O seu dispositivo está a contactar con Google para gardar información da súa conta.
 
-Isto pode tardar uns segundos.
-"</string>
+Isto pode tardar uns minutos."</string>
     <string name="allow">Permitir</string>
     <string name="deny">Denegar</string>
     <string name="auth_notification_title">Autenticación necesaria</string>
@@ -192,7 +191,7 @@ Configura un contrasinal, un PIN ou un patrón de bloqueo de pantalla."</string>
     <string name="hide_launcher_icon_dialog_message">Se está activado, MicroG estará oculto no lanzador de aplicacións. MicroG pode abrirse desde a información da aplicación que se atopa na lista de aplicacións do sistema do dispositivo.</string>
     <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
     <string name="hide_launcher_icon_switch_title">Cambiar á versión sen icona?</string>
-    <string name="hide_launcher_icon_switch_message">Esta versión non pode ocultar o seu icona. Para ocultalo, MicroG descargar a versión sen icona desde GitHub e instalala sobre esta. As súas contas e axustes mantéñense.\n\nDespois, abra MicroG desde a súa páxina de Información da aplicación nos axustes do seu dispositivo.</string>
+    <string name="hide_launcher_icon_switch_message">Esta versión non pode ocultar a súa icona. Para ocultalo, MicroG descargará a versión sen icona desde GitHub e instalala sobre esta. As súas contas e axustes mantéñense.\n\nDespois, abra MicroG desde a súa páxina de Información da aplicación nos axustes do seu dispositivo.</string>
     <string name="hide_launcher_icon_switch_action">Descargar e instalar</string>
     <string name="hide_launcher_icon_updating_title">Agarda mentres se actualiza a aplicación</string>
     <string name="pref_language_title">Idioma</string>
@@ -356,17 +355,17 @@ Algunhas aplicacións poderán non ser capaces de rexistrarse de novo tras esta 
     <string name="pref_vending_billing_enable_switch">Xestión de solicitudes de facturación</string>
     <string name="pref_vending_billing_enable_summary">Unha vez activado, algunhas aplicacións poden completar compras ou iniciar subscricións a través do servizo de Facturación de Play de Google.</string>
     <string name="pref_vending_billing_note_experimental">Esta función é experimental e pode provocar a perda de diñeiro. Fostes advertidos.</string>
-    <string name="pref_vending_billing_note_licensing">Algunhas aplicacións podenRequire que activemos tamén a verificación de licenzas para verificar as súas compras.</string>
+    <string name="pref_vending_billing_note_licensing">Algunhas aplicacións poden requirir que active tamén a verificación de licenzas para verificar as súas compras.</string>
     <string name="pref_vending_asset_delivery_category">Google Play Asset Delivery</string>
     <string name="pref_vending_asset_delivery_switch">Activar a entrega de activos baixo demanda</string>
     <string name="pref_vending_asset_delivery_summary">Descargar activos adicionais cando as aplicacións que usan Play Asset Delivery o soliciten</string>
-    <string name="pref_vending_asset_device_sync_summary">As aplicacións que usan Play Asset Delivery descargarán activos adicionais com base na información do dispositivo que se use no momento.</string>
+    <string name="pref_vending_asset_device_sync_summary">As aplicacións que usan Play Asset Delivery descargarán activos adicionais con base na información do dispositivo que se use no momento.</string>
     <string name="pref_vending_asset_device_sync_switch">Activar a sincronización da información do dispositivo</string>
     <string name="pref_workprofile_create_account">Permitir a configuración da conta de traballo</string>
     <string name="pref_workprofile_intro">Ao configurar un perfil de traballo para o seu centro de traballo ou institución educativa,
 a configuración pode intentar conectarse a Google para permitir a descarga de aplicacións nese perfil.</string>
     <string name="pref_workprofile_disclaimer">É responsabilidade súa asegurarse de que o seu uso de microG estea en concordancia coas políticas corporativas.
-        microG ofrécese segundo a mellor effort posible e non pode garantir que se comporte exactamente como se espera.</string>
+        microG ofrécese na medida do posible e non pode garantir que se comporte exactamente como se espera.</string>
     <string name="pref_auto_create_player">Permitir o rexistro de contas de Play Games</string>
     <string name="pref_auto_create_player_intro">Ao xogar a xogos, necesita usar unha conta de Play Games para iniciar sesión e rexistrar funcións relacionadas co xogo, como logros, tábolas de clasificación, arquivos, etc. Despois de desactivalo, as contas de Google que non estean vinculadas a unha conta de Play Games non se rexistrarán automaticamente, e o xogo non poderá iniciar sesión nin xogarse.</string>
     <string name="pref_allow_upload_game_played">Permitir a carga do xogo xogado</string>
@@ -379,7 +378,7 @@ a configuración pode intentar conectarse a Google para permitir a descarga de a
     <string name="credentials_assisted_continue">Continuar</string>
     <string name="credentials_assisted_confirmation_header">Iniciando sesión</string>
     <string name="credentials_assisted_continue_as_user_button_label">Continuar como %1$s</string>
-    <string name="credentials_assisted_sign_back_title">Vuelve a iniciar sesión en %1$s con Google</string>
+    <string name="credentials_assisted_sign_back_title">Volve a iniciar sesión en %1$s con Google</string>
     <string name="credentials_assisted_signin_consent_header">Iniciando sesión como %1$s</string>
     <string name="credentials_assisted_signin_consent">Ao continuar, Google compartirá o seu nome, enderezo de correo electrónico e foto de perfil con %1$s. Consulte a Política de privacidade e os Termos de servizo de %1$s.</string>
     <string name="credentials_assisted_signin_description">Pode xestionar o Acceso con Google nas súas Contas de Google.</string>
@@ -408,7 +407,7 @@ a configuración pode intentar conectarse a Google para permitir a descarga de a
     <string name="games_delete_snapshot_dialog_message">Está seguro de querer eliminar esta partida gardada?</string>
     <string name="games_delete_snapshot_dialog_cancel">Cancelar</string>
     <string name="games_delete_snapshot_dialog_ok">OK</string>
-    <string name="games_delete_snapshot_error">Falhou a eliminación, tente novamente máis tarde</string>
+    <string name="games_delete_snapshot_error">Fallou a eliminación, tente de novo máis tarde</string>
     <string name="games_state_description_signed_out">Sesión cerrada</string>
     <string name="games_state_description_delete">Eliminar</string>
     <string name="games_change_button_text">Cambiar</string>
@@ -493,7 +492,7 @@ a configuración pode intentar conectarse a Google para permitir a descarga de a
     <string name="location_sharing_disabled">Non hai comparticións de localización activas para esta conta</string>
     <string name="location_sharing_turn_on_hint">Unha vez que comece a compartir a súa localización dende unha aplicación ou servizo de Google, poderá xestir a Compartición de localización dende aquí.\n\nPara comezar a compartir a súa localización, vaia a Google Maps ou a Family Link.</string>
     <string name="location_sharing_turn_off_title">Desactivar a Compartición de localización</string>
-    <string name="location_sharing_turn_off_hint">É posible que aínda estea compartindo a súa localización dende outros dispositivos sesión iniciada na mesma conta de Google ou dende aplicacións que non son de Google. Asegúrese de comprobar a configuración de compartición de localización en calquera lugar onde poida aplicar.\n\nAs persoas coas que comparte seguirá vendo a súa última localización compartida.</string>
+    <string name="location_sharing_turn_off_hint">É posible que aínda estea compartindo a súa localización dende outros dispositivos con sesión iniciada na mesma conta de Google ou dende aplicacións que non son de Google. Asegúrese de comprobar a configuración de compartición de localización en calquera lugar onde poida aplicar.\n\nAs persoas coas que comparte seguirán vendo a súa última localización compartida.</string>
     <string name="location_sharing_turn_off_cancel">Manter activado</string>
     <string name="location_sharing_turn_off_confirm">Desactivar</string>
     <string name="location_sharing_confirm_dialog_title">Activar a Compartición de localización</string>

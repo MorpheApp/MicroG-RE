@@ -15,6 +15,18 @@
   ~ limitations under the License.
   -->
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <plurals name="gcm_registered_apps_counter">
+        <item quantity="one"><xliff:g example="1">%1$d</xliff:g> பதிவு செய்யப்பட்ட செயலி</item>
+        <item quantity="other"><xliff:g example="123">%1$d</xliff:g> பதிவு செய்யப்பட்ட செயலிகள்</item>
+    </plurals>
+    <plurals name="cond_perm_summary">
+        <item quantity="one">microG Services சரியாக வேலை செய்யத் தேவையான ஒரு அனுமதி வழங்கப்படவில்லை.</item>
+        <item quantity="other">microG Services சரியாக வேலை செய்யத் தேவையான அனுமதிகள் வழங்கப்படவில்லை.</item>
+    </plurals>
+    <plurals name="cond_perm_action">
+        <item quantity="one">வழங்கப்படாத அனுமதியைக் கோரு</item>
+        <item quantity="other">வழங்கப்படாத அனுமதிகளைக் கோரு</item>
+    </plurals>
     <plurals name="update_download_seconds_left">
         <item quantity="one">%d வினாடி மீதமுள்ளது</item>
         <item quantity="other">%d வினாடிகள் மீதமுள்ளன</item>

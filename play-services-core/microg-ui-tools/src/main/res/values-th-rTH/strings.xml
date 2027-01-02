@@ -31,7 +31,7 @@
     <string name="about_root_version">เวอร์ชัน v0.1.0</string>
     <string name="about_root_libraries">ชุดคำสั่งที่รวมอยู่</string>
     <!--Settings About-->
-    <string name="about_morphe_description">Morphe เป็นโปรเจ็กต์โอเพนซอร์สที่ออกแบบมาเพื่อปรับเปลี่ยนแอปพลิเคชันแอนดรอยด์ผ่านการปรับปรุง</string>
+    <string name="about_morphe_description">Morphe เป็นโปรเจ็กต์โอเพนซอร์สที่ออกแบบมาเพื่อปรับเปลี่ยนแอปพลิเคชันแอนดรอยด์ผ่านแพตช์</string>
     <string name="about_morphe_links">ลิงก์อย่างเป็นทางการ</string>
     <string name="about_morphe_donate">บริจาค</string>
     <string name="about_morphe_website">เว็บไซต์</string>

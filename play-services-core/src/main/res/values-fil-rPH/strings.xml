@@ -44,7 +44,7 @@ Maaari itong magtagal ng ilang minuto."</string>
     <string name="auth_package_override_request_message"><b><xliff:g example="F-Droid">%1$s</xliff:g></b> ay gustong i-access ang iyong account na parang ito ay <b><xliff:g example="F-Droid">%2$s</xliff:g> ng <xliff:g example="F-Droid Inc.">%3$s</xliff:g></b>. Maaari nitong ipagkaloob dito ang pribilehiyong pag-access sa iyong account.</string>
     <string name="auth_action_notification_channel_name">Mga alerto sa Google account</string>
     <string name="auth_action_notification_channel_description">Pinapaalam kapag ang isa sa iyong mga Google account ay nangangailangan ng karagdagang pag-setup bago ito magamit o kapag ang isang account ay hindi tugma sa microG.</string>
-    <string name="auth_action_notification_title">Kailangan ng authentication</string>
+    <string name="auth_action_notification_title">Kinakailangan ang aksyon sa account</string>
     <string name="auth_action_notification_content">Kailangan ng karagdagang pag-setup ang iyong Google account.</string>
     <string name="auth_action_reauth_notification_title">Kinakailangan ang aksyon sa account</string>
     <string name="auth_action_activity_header">Tapusin ang pag-set up ng iyong Google account</string>
@@ -150,7 +150,7 @@ Mangyaring mag-set up ng password, PIN, o pattern lock screen."</string>
     <string name="checkin_not_registered">Hindi nakarehistro</string>
     <string name="checkin_last_registration">Huling pagrerehistro: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>
     <string name="checkin_enable_switch">Irehistro ang device</string>
-    <string name="pref_info_status">Kapalaran</string>
+    <string name="pref_info_status">Katayuan</string>
     <string name="pref_accounts_title">Mga Account</string>
     <string name="pref_game_accounts_title">Mga Google Game Account</string>
     <string name="pref_accounts_summary">Magdagdag at pamahalaan ang mga Google account</string>
@@ -256,7 +256,7 @@ Mangyaring mag-set up ng password, PIN, o pattern lock screen."</string>
     <string name="update_notification_permission_not_now">Hindi ngayon</string>
     <string name="update_notification_permission_open_settings">Buksan ang mga setting</string>
     <string name="update_notification_permission_dont_show_again">Huwag nang ipakita muli</string>
-    <string name="gcm_unregister_app">Hindi narehistro</string>
+    <string name="gcm_unregister_app">I-unregister</string>
     <string name="gcm_no_message_yet">Walang natanggap na mga mensahe sa ngayon</string>
     <string name="gcm_last_message_at">Huling mensahe: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>
     <string name="gcm_registered">Nakarehistro</string>
@@ -281,11 +281,11 @@ Mangyaring mag-set up ng password, PIN, o pattern lock screen."</string>
     <string name="pref_gcm_remove_registers">Alisin ang lahat ng mga nakarehistro na aplikasyon</string>
     <string name="pref_gcm_remove_registers_summary">Gamitin lamang ang opsyon na ito kung nagkakaroon ka ng problema sa pagpaparehistro ng aplikasyon o pagtatanggap ng mga abiso</string>
     <string name="gcm_remove_registers_dialog_title">Alisin ang lahat ng mga narehistro?</string>
-    <string name="gcm_remove_registers_dialog_message">"Aalisin nito ang lahat ng nakarehistrong aplikasyon mula sa pagtanggap ng mga abiso nang sabay-sabay 
+    <string name="gcm_remove_registers_dialog_message">"Aalisin nito ang lahat ng nakarehistrong app mula sa pagtanggap ng mga abiso nang sabay-sabay
 
-Kakailanganin mo ng bagong securityToken at AndroidID para magrehistro ng mga aplikasyon. Suriin ang kapalaran ng pagpaparehistro ng device 
+Kakailanganin mo ng bagong securityToken at AndroidID para magrehistro ng mga app. Suriin ang katayuan ng pagpaparehistro ng device
 
-Maaaring hindi na muling makapagrehistro ang ilang aplikasyon pagkatapos ng pagkilos na ito. Maaaring kailanganin mong i-clear ang data para sa mga aplikasyon na ito bago sila makahiling muli ng pagpaparehistro"</string>
+Maaaring hindi na muling makapagrehistro ang ilang app pagkatapos ng pagkilos na ito. Maaaring kailanganin mong i-clear ang data para sa mga app na ito bago sila makahiling muli ng pagpaparehistro"</string>
     <string name="gcm_remove_registers_toast_message">Inalis ang lahat ng mga aplikasyon sa abiso</string>
     <string name="prefcat_push_networks_title">Mga network na gagamitin para sa abiso</string>
     <string name="safetynet_intro">Ang Google SafetyNet ay isang sistema ng sertipikasyon ng device, na tinitiyak na ang device ay maayos na na-secure at katugma sa Android CTS. Ilang application ang gumagamit ng SafetyNet para sa mga kadahilanang pang-seguridad o bilang isang paunang kinakailangan para sa proteksyon ng pagbabago.\n\nAng microG GmsCore ay naglalaman ng libreng pagpapatupad ng SafetyNet, ngunit ang opisyal na server ay nangangailangan ng mga kahilingan sa SafetyNet na pirmahan gamit ang pagmamay-ari na DroidGuard system.</string>

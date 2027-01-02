@@ -24,8 +24,8 @@
         <item quantity="other">microG სერვისების გამართული მუშაობისთვის საჭირო უფლებები არ არის გაცემული.</item>
     </plurals>
     <plurals name="cond_perm_action">
-        <item quantity="one">მოითხოვეთ ખૂდების უფლება</item>
-        <item quantity="other">მოითხოვეთ ખૂდების უფლებები</item>
+        <item quantity="one">მოითხოვეთ დაკარგული უფლება</item>
+        <item quantity="other">მოითხოვეთ დაკარგული უფლებები</item>
     </plurals>
     <plurals name="update_download_seconds_left">
         <item quantity="one">დარჩენილია %d წამი</item>

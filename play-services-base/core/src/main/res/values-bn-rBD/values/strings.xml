@@ -5,8 +5,8 @@
   -->
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="foreground_service_notification_title">ব্যাকগ্রাউন্ডে সক্রিয়</string>
-    <string name="foreground_service_notification_text"><xliff:g example="Exposure Notification">%1$s</xliff:g> is running in background.</string>
-    <string name="foreground_service_notification_big_text">Exclude <xliff:g example="microG Services">%1$s</xliff:g> from battery optimizations or change notification settings to hide this notification.</string>
+    <string name="foreground_service_notification_text"><xliff:g example="Exposure Notification">%1$s</xliff:g> ব্যাকগ্রাউন্ডে চলছে।</string>
+    <string name="foreground_service_notification_big_text">ব্যাটারি অপ্টিমাইজেশন থেকে <xliff:g example="microG Services">%1$s</xliff:g> বাদ দিন অথবা এই বিজ্ঞপ্তি লুকাতে বিজ্ঞপ্তি সেটিংস পরিবর্তন করুন।</string>
     <string name="foreground_action_battery_optimization">ব্যাটারি অপ্টিমাইজেশন</string>
     <string name="foreground_action_notification_settings">সেটিংস</string>
     <string name="menu_advanced">উন্নত</string>
@@ -18,7 +18,7 @@
     <string name="service_status_disabled">নিষ্ক্রিয় হয়েছে</string>
     <string name="service_status_enabled">সক্রিয়</string>
     <string name="service_status_automatic">স্বয়ংক্রিয়</string>
-    <string name="service_status_manual">মানুষি</string>
+    <string name="service_status_manual">ম্যানুয়াল</string>
     <string name="service_status_enabled_short">চালু</string>
     <string name="service_status_disabled_short">বন্ধ</string>
 </resources>

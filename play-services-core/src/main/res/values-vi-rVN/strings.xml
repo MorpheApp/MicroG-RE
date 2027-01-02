@@ -5,7 +5,11 @@
   -->
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="dialog_title_remove_account">Xóa tài khoản</string>
-    <string name="dialog_message_remove_account">"Bạn có chắc chắn muốn xoá tài khoản này không?\n\nMột số dịch vụ và tính năng sẽ tạm không sử dụng được\n\nDữ liệu của bạn sẽ không bị ảnh hưởng"</string>
+    <string name="dialog_message_remove_account">"Bạn có chắc chắn muốn xoá tài khoản này không?
+
+Một số dịch vụ và tính năng sẽ tạm không sử dụng được
+
+Dữ liệu của bạn sẽ không bị mất"</string>
     <string name="dialog_confirm_button">Xóa</string>
     <string name="dialog_cancel_button">Thôi</string>
     <string name="snackbar_remove_account">Đã xóa tài khoản %s</string>
@@ -20,10 +24,18 @@
     <string name="sorry">Rất tiếc…</string>
     <string name="auth_before_connect">Kết nối tài khoản Google với microG.\n\nHãy kết nối với tài khoản Google, sử dụng nút <b>Đăng nhập</b> hoặc sử dụng nút <b>Huawei</b> nếu bạn có thiết bị thuộc nhà sản xuất này. Khi nhấn một trong các nút, bạn sẽ được chuyển hướng đến trang để đăng nhập vào tài khoản của mình.</string>
     <string name="auth_sign_in">Đăng Nhập</string>
-    <string name="auth_connecting">"Đang chuyển đến trang đăng nhập của Google.\n\nQuá trình này sẽ hoàn tất sau giây lát."</string>
-    <string name="no_network_error_desc">"Không có kết nối mạng.\n\nCó thể do mạng yếu hoặc sự cố tạm thời từ máy chủ, hãy kiểm tra kết nối mạng và thử lại."</string>
-    <string name="auth_general_error_desc">"Không thể kết nối với máy chủ Google.\n\nHãy thử lại sau."</string>
-    <string name="auth_finalize">"Đang lưu thông tin vào tài khoản Google.\n\nQuá trình này sẽ hoàn tất sau vài phút."</string>
+    <string name="auth_connecting">"Thiết bị của bạn đang thiết lập kết nối với máy chủ của Google để đăng nhập.
+
+Quá trình này có thể mất vài giây."</string>
+    <string name="no_network_error_desc">"Bạn không có kết nối mạng.
+
+Đây có thể là sự cố tạm thời, hoặc thiết bị Android của bạn chưa được cấp quyền sử dụng dịch vụ dữ liệu. Hãy thử lại khi kết nối với mạng di động hoặc kết nối Wi-Fi."</string>
+    <string name="auth_general_error_desc">"Không thể kết nối với máy chủ Google.
+
+Hãy thử lại sau."</string>
+    <string name="auth_finalize">"Đang lưu thông tin vào tài khoản Google.
+
+Quá trình này sẽ hoàn tất sau vài phút."</string>
     <string name="allow">Cho phép</string>
     <string name="deny">Từ chối</string>
     <string name="auth_notification_title">Yêu cầu xác thực</string>
@@ -250,7 +262,7 @@ Vui lòng thiết lập mật khẩu, mã PIN hoặc khóa màn hình bằng m�
     <string name="gcm_registered">Đã đăng ký</string>
     <string name="gcm_registered_since">Đã đăng ký từ: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>
     <string name="gcm_unregister_confirm_title">Hủy đăng ký <xliff:g example="F-Droid">%1$s</xliff:g>?</string>
-    <string name="gcm_unregister_confirm_message">Một số ứng dụng không tự động đăng ký lại và/hoặc không cung cấp tùy chọn để thực hiện thủ công. Các ứng dụng này có thể không hoạt động chính xác sau khi hủy đăng ký.\nTiếp tục?,”key”:”gcm_unregister_confirm_message”,”context”:”gcm_unregister_confirm_message”,”maxLength”:null,”terms”:[]} ,{</string>
+    <string name="gcm_unregister_confirm_message">Một số ứng dụng không tự động đăng ký lại và/hoặc không cung cấp tùy chọn để thực hiện thủ công. Các ứng dụng này có thể không hoạt động chính xác sau khi hủy đăng ký.\nTiếp tục?</string>
     <string name="gcm_unregister_after_deny_message">Bạn đã từ chối một ứng dụng đăng ký nhận thông báo đẩy nhưng ứng dụng đó đã được đăng ký.\nBạn có muốn hủy đăng ký ngay bây giờ để nó không nhận được thông báo đẩy trong tương lai không?</string>
     <string name="gcm_messages_counter">Tin nhắn: <xliff:g example="123">%1$d</xliff:g> (<xliff:g example="12345">%2$d</xliff:g> byte)</string>
     <string name="gcm_network_state_disconnected">Đã ngắt kết nối</string>

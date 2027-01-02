@@ -65,7 +65,7 @@ Nustatykite ekrano užraktą naudodami slaptažodį, PIN kodą arba šabloną."<
     <string name="auth_action_step_completed_content_description">Veiksmas atliktas</string>
     <string name="auth_action_activity_finish">Baigti</string>
     <string name="auth_family_link_title">Patvirtinti Family Link priežiūrą</string>
-    <string name="auth_family_link_message">Pasirinkite %1$s, kad patvirtintumėte, jog Family Link prižiūri šią paskyrą Android įrenginyje. Jei Google reikalauja priežiūros, MicroG gali pakartotinai bandyti prisijungimo užklausas leistinoms programoms neiškeldamas savo įrenginio ID. Family Link lieka įjungtas.</string>
+    <string name="auth_family_link_message">Pasirinkite %1$s, kad patvirtintumėte, jog Family Link prižiūri šią paskyrą Android įrenginyje. Jei Google reikalauja priežiūros, MicroG gali pakartotinai bandyti prisijungimo užklausas leistinoms programoms neišsiųsdamas savo įrenginio ID. Family Link lieka įjungtas.</string>
     <string name="auth_family_link_mismatch">Šiame įrenginyje nepavyko patvirtinti Family Link priežiūros %1$s.</string>
     <string name="signin_picker_title">Pasirinkite paskyrą</string>
     <string name="signin_picker_subtitle">kad galėtumėte toliau naudoti <xliff:g example="F-Droid">%1$s</xliff:g></string>
@@ -190,13 +190,13 @@ Nustatykite ekrano užraktą naudodami slaptažodį, PIN kodą arba šabloną."<
     <string name="pref_hide_launcher_icon">Slėpti piktogramą programų sąraše</string>
     <string name="hide_launcher_icon_dialog_message">Jei įjungta, MicroG bus paslėptas programų sąraše. MicroG galima atidaryti iš programos informacijos, esančios įrenginio sistemos programų sąraše.</string>
     <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
-    <string name="hide_launcher_icon_switch_title">Pereйти prie versijos be piktogramos?</string>
+    <string name="hide_launcher_icon_switch_title">Pereiti prie versijos be piktogramos?</string>
     <string name="hide_launcher_icon_switch_message">Ši versija negali paslėpti savo piktogramos. Norėdami ją paslėpti, „MicroG“ atsisiųs versiją be piktogramos iš „GitHub“ ir įdiegs ją vietoj šios. Jūsų paskyros ir nustatymai išliks.\n\nPo to atsidarykite „MicroG“ per programėlės informacijos puslapį įrenginio nustatymuose.</string>
     <string name="hide_launcher_icon_switch_action">Atsisiųsti ir įdiegti</string>
     <string name="hide_launcher_icon_updating_title">Palaukite, kol programa atnaujinama</string>
     <string name="pref_language_title">Kalba</string>
     <string name="pref_language_system_default">Sistemos numatytoji</string>
-    <string name="pref_github_summary">Ištekio kodo repozitorijus</string>
+    <string name="pref_github_summary">Šaltinio kodo repozitorija</string>
     <string name="pref_update_title">Patikrinti ar yra atnaujinimų</string>
     <string name="pref_update_summary">Naujesnės versijos ieškokite „GitHub“.</string>
     <string name="pref_app_settings_title">Programėlės nustatymai</string>
@@ -205,8 +205,8 @@ Nustatykite ekrano užraktą naudodami slaptažodį, PIN kodą arba šabloną."<
     <string name="prefcat_app_settings_updates">Atnaujinimai</string>
     <string name="pref_pure_black_title">Gili juoda</string>
     <string name="pref_pure_black_summary">Tamsiame režime naudoja grynus juodus fonus</string>
-    <string name="pref_blur_effect_title">Разblurred efektas</string>
-    <string name="pref_blur_effect_summary">Razbluruoti turinį už menu, dialogų ir plavinčių mygtukų</string>
+    <string name="pref_blur_effect_title">Neryškinimo efektas</string>
+    <string name="pref_blur_effect_summary">Neryškinti turinį už meniu, dialogų ir plaukiojančių mygtukų</string>
     <!-- Contributors and supporters sheets (opened from About), as in Morphe Manager -->
     <string name="people_all_time">Visą laiką</string>
     <string name="people_6_months">6 mėnesiai</string>
@@ -218,7 +218,7 @@ Nustatykite ekrano užraktą naudodami slaptažodį, PIN kodą arba šabloną."<
     <string name="people_unavailable">Nepavyko įkrauti sąrašo</string>
     <string name="people_prior_development">Anksčiau vykdytas vystymas</string>
     <string name="contributor_profile">GitHub profilis</string>
-    <string name="contributor_commits_search">Ieškoti jų išsiunidimų GitHub</string>
+    <string name="contributor_commits_search">Ieškoti jų įsipareigojimų GitHub</string>
     <string name="update_include_prerelease">Įtraukti kūrimo versijas</string>
     <string name="update_available_title">Galimas naujinimas</string>
     <string name="update_available_prerelease_title">Galimas naujinimas (išankstinė versija)</string>
@@ -255,7 +255,7 @@ Nustatykite ekrano užraktą naudodami slaptažodį, PIN kodą arba šabloną."<
     <string name="update_notification_permission_allow">Leisti</string>
     <string name="update_notification_permission_not_now">Ne dabar</string>
     <string name="update_notification_permission_open_settings">Atidaryti nustatymus</string>
-    <string name="update_notification_permission_dont_show_again">Rodyti daugiau nenumatyti</string>
+    <string name="update_notification_permission_dont_show_again">Neberodyti</string>
     <string name="gcm_unregister_app">Atregistruoti</string>
     <string name="gcm_no_message_yet">Nėra gautų pranešimų</string>
     <string name="gcm_last_message_at">Paskutinė žinutė: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>
@@ -383,7 +383,7 @@ Kai kurios programėlės po šio veiksmo gali nebegalėti registruotis. Prieš s
     <string name="credentials_assisted_signin_consent">Tęsdami sutinkate, kad „Google“ pasidalytų jūsų vardu, el. pašto adresu ir profilio nuotrauka su %1$s. Susipažinkite su %1$s privatumo politika ir paslaugų teikimo sąlygomis.</string>
     <string name="credentials_assisted_signin_description">Prisijungimo per „Google“ funkciją galite valdyti savo „Google“ paskyrose.</string>
     <string name="credentials_assisted_choose_account_label">Pasirinkti paskyrą</string>
-    <string name="credentials_assisted_choose_account_subtitle">kad tęsti į %1$s</string>
+    <string name="credentials_assisted_choose_account_subtitle">kad tęstumėte į %1$s</string>
     <string name="credentials_assisted_choose_account_error_tips">Paskyros problema</string>
     <string name="credentials_assisted_signin_button_text_long">Prisijungti naudojant „Google“</string>
     <string name="credentials_assisted_signin_add_account">Pridėti paskyrą</string>
@@ -514,15 +514,15 @@ Kai kurios programėlės po šio veiksmo gali nebegalėti registruotis. Prieš s
     <string name="self_check_cat_patched_apps">Pataisytos programėlės</string>
     <string name="self_check_source_morphe">Morphe modifikacijos</string>
     <string name="self_check_source_alternative">alternatyvios modifikacijos</string>
-    <string name="self_check_resolution_patched_app_installed">Programėlių, naudojančių %1$s, nerasta. Patikslinkite ir įdiegkite modifikuotą programėlę</string>
+    <string name="self_check_resolution_patched_app_installed">Programėlių, naudojančių %1$s, nerasta. Pataisykite ir įdiekite modifikuotą programėlę</string>
     <string name="self_check_name_notifications">Pranešimai leidžiami</string>
     <string name="self_check_resolution_notifications">Bakstelėkite čia, kad atidarytumėte pranešimų nustatymus. Pranešimai naudojami, kad „GcmService“ veiktų fonine režimu, kai įjungta baterijos optimizavimas arba kitomis sąlygomis</string>
     <string name="self_check_name_oem_restriction">Foninių procesų apribojimai</string>
     <string name="self_check_resolution_oem_restriction">Jūsų sistema gali apriboti foninius procesus. Bakstelėkite čia, kad atidarytumėte svetainę „Don\'t Kill My App!“ ir sužinotumėte, kaip išjungti šiuos apribojimus</string>
     <!-- Shown when MicroG 7 or older, which has another package name, is still installed. -->
-    <string name="legacy_microg_title">Senoji „MicroG“ versija vis dar įdengta</string>
-    <string name="legacy_microg_uninstall_message">Jūsų paskyros buvo nukopijuotos iš senos „MicroG“ v%1$s, ir panašu, kad nė viena įdengta programėlė jos nebenaudojo.\n\nAr norite pašalinti senąją „MicroG“?</string>
-    <string name="legacy_microg_in_use_message">Jūsų paskyros buvo nukopijuotos iš senos „MicroG“ v%1$s, tačiau šios programėlės vis dar ją naudoja:\n\n%2$s\n\nIš naujo jas Suremontuokite naujausiais pataisais, kad naudotumėte naująją „MicroG“. Tada senąją „MicroG“ galima bus pašalinti.</string>
+    <string name="legacy_microg_title">Senoji „MicroG“ versija vis dar įdiegta</string>
+    <string name="legacy_microg_uninstall_message">Jūsų paskyros buvo nukopijuotos iš senos „MicroG“ v%1$s, ir panašu, kad nė viena įdiegta programėlė jos nebenaudojo.\n\nAr norite pašalinti senąją „MicroG“?</string>
+    <string name="legacy_microg_in_use_message">Jūsų paskyros buvo nukopijuotos iš senos „MicroG“ v%1$s, tačiau šios programėlės vis dar ją naudoja:\n\n%2$s\n\nIš naujo jas pritaikykite naujausiomis pataisomis, kad naudotumėte naująją „MicroG“. Tada senąją „MicroG“ galima bus pašalinti.</string>
     <string name="legacy_microg_uninstall">Išdiegti</string>
     <string name="legacy_microg_notification_text">Panašu, kad nė viena programėlė jos nebenaudoja. Bakstelėkite, kad pašalintumėte.</string>
     <string name="morphe_sign_in_with_google_microg_label">Prisijungti prie „Google“ per „MicroG“</string>
@@ -534,7 +534,7 @@ Kai kurios programėlės po šio veiksmo gali nebegalėti registruotis. Prieš s
 
 Funkcijos, kurioms reikia „Conscrypt“ (prisijungimas prie paskyros, srautinio perdavimo, „BotGuard“, vaizdo srautų klastavimas, „SponsorBlock“, „Return YouTube Dislike“ ir kt.), neveiks tinkamai ir gali sukelti problemų atkuriant vaizdo įrašą arba parodyti klaidą „Unable to find a default SSL provider“.
 
-Užuot tuo, įsidinkite ARMv7 arba universalią APK."</string>
+Vietoj to įdiekite ARMv7 arba universalią APK."</string>
     <string name="abi_mismatch_download_armv7">Atsisiųsti ARMv7 APK</string>
     <string name="abi_mismatch_downloading_title">Atsisiunčiamas tinkamas variantas…</string>
     <!-- Toast shown after a crash log file is written -->

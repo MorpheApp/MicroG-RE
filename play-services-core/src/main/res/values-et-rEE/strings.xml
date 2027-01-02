@@ -75,7 +75,7 @@ Seadista parooliga, PIN-koodiga või mustriga ekraanilukk."</string>
     <string name="signin_subtext_sharing">Jätkamiseks jagab microG sinu Google\'i konto nime, e-posti aadressi ja profiilipildi rakendusega <xliff:g example="F-Droid">%1$s</xliff:g>.</string>
     <string name="perm_status_broadcast_label">kuulata sisemisi olekuteateid</string>
     <string name="perm_gsf_read_gservices_label">loe Google\'i teenuse konfiguratsiooni</string>
-    <string name="perm_c2dm_receive_label">kuula C2DM sõnumid</string>
+    <string name="perm_c2dm_receive_label">kuula C2DM sõnumeid</string>
     <string name="perm_c2dm_send_label">saada C2DM sõnumeid teistele rakendustele</string>
     <string name="perm_gtalk_svc_label">vahetada sõnumeid ja võtta vastu sünkroonimisteavitusi Google\'i serveritest</string>
     <string name="perm_extended_access_label">Laiendatud juurdepääs Google\'i teenustele</string>
@@ -148,7 +148,7 @@ Seadista parooliga, PIN-koodiga või mustriga ekraanilukk."</string>
     <string name="pref_checkin_enable_summary">Registreerib sinu seadme Google\'i teenustes ja loob unikaalse seadmetunnuse. microG eemaldab registreerimisandmetest muud tuvastavad tunnused peale sinu Google\'i konto nime.</string>
     <string name="pref_device_registration_android_id">Androidi ID</string>
     <string name="checkin_not_registered">Pole registreeritud</string>
-    <string name="checkin_last_registration">Viimane registreeringimine: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>
+    <string name="checkin_last_registration">Viimane registreerimine: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>
     <string name="checkin_enable_switch">Registreeri seade</string>
     <string name="pref_info_status">Olek</string>
     <string name="pref_accounts_title">Kontod</string>
@@ -285,10 +285,10 @@ Seadista parooliga, PIN-koodiga või mustriga ekraanilukk."</string>
 
 Rakenduste registreerimiseks vajate uut securityTokenit ja AndroidID-d. Kontrollige seadme registreerimise olekut
 
-Mõned rakendused ei saa pärast seda tegevust uuesti registreeruda. Enne uut registreerimis请求i võib olla vaja kustutada nende rakenduste andmed"</string>
+Mõned rakendused ei saa pärast seda tegevust uuesti registreeruda. Enne uut registreerimist võib olla vaja kustutada nende rakenduste andmed"</string>
     <string name="gcm_remove_registers_toast_message">Kõik rakendused eemaldatud tõuketeavitustelt</string>
     <string name="prefcat_push_networks_title">Push-teavituste jaoks kasutatavad võrgud</string>
-    <string name="safetynet_intro">Google SafetyNet on seadme sertifitseerimissüsteem, mis tagab, et seade on korralikult kaitstud ja yhteilv Androidi CTS-iga. Mõned rakendused kasutavad SafetyNeti turvalisuse tõstamiseks või kui eeltingimust manipuleerimiskaitseks.\n\nmicroG GmsCore sisaldab SafetyNeti tasuta implementatsiooni, kuid ametlik server nõuab, et SafetyNeti päringud oleks allkirjastatud proprietary DroidGuard süsteemiga.</string>
+    <string name="safetynet_intro">Google SafetyNet on seadme sertifitseerimissüsteem, mis tagab, et seade on korralikult kaitstud ja ühilduv Androidi CTS-iga. Mõned rakendused kasutavad SafetyNetit turvakaalutlustel või manipuleerimiskaitse eeltingimusena.\n\nmicroG GmsCore sisaldab SafetyNeti tasuta implementatsiooni, kuid ametlik server nõuab, et SafetyNeti päringud oleks allkirjastatud omandiõigusliku DroidGuard süsteemiga.</string>
     <string name="safetynet_enable_switch">Luba seadme attestatsioon</string>
     <string name="pref_safetynet_test_title">Testi SafetyNeti attestatsiooni</string>
     <string name="pref_recaptcha_test_title">Testi ReCAPTCHA-t</string>
@@ -297,12 +297,12 @@ Mõned rakendused ei saa pärast seda tegevust uuesti registreeruda. Enne uut re
     <string name="pref_test_summary_failed">Ebaõnnestunud: %s</string>
     <string name="pref_test_summary_warn">Hoiatus: %s</string>
     <string name="pref_test_summary_running">Käib…</string>
-    <string name="pref_droidguard_unsupported_summary">DroidGuardi käivitamine ei ole selles seadmes toetatud. SafetyNeti teenused võivad töötada ebakorrektse.</string>
+    <string name="pref_droidguard_unsupported_summary">DroidGuardi käivitamine ei ole selles seadmes toetatud. SafetyNeti teenused võivad töötada ebakorrektselt.</string>
     <string name="prefcat_safetynet_apps_title">Rakendused, mis kasutavad SafetyNeti</string>
     <string name="prefcat_device_attestation_apps_title">Rakendused, mis kasutavad seadme attesteerimist</string>
     <string name="pref_device_attestation_app_allow_requests_title">Luba päringud</string>
     <string name="pref_device_attestation_app_allow_requests_summary">Luba rakendusel päringut teha seadme attesteerimise kohta</string>
-    <string name="menu_clear_recent_requests">Tõrge viimased päringud</string>
+    <string name="menu_clear_recent_requests">Tühjenda viimased päringud</string>
     <string name="safetynet_last_run_at">Viimane kasutus: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>
     <string name="profile_name_native">Native</string>
     <string name="profile_name_real">Tegelik</string>
@@ -330,12 +330,12 @@ Mõned rakendused ei saa pärast seda tegevust uuesti registreeruda. Enne uut re
     <string name="pref_safetynet_recent_cat_basic">Põhianmed</string>
     <string name="pref_safetynet_recent_token">Token</string>
     <string name="pref_safetynet_recent_copied">Kopeeritud lõikelauale!</string>
-    <string name="pref_safetynet_test_integrity_cts_passed">Puhtus ja CTS läbitatud</string>
+    <string name="pref_safetynet_test_integrity_cts_passed">Terviklus ja CTS läbitud</string>
     <string name="pref_safetynet_test_cts_failed">CTS ebaõnnestus</string>
     <string name="pref_safetynet_test_integrity_failed">Puuduv terviklikkus</string>
     <string name="pref_safetynet_test_not_completed">Veel ei ole lõpetatud</string>
     <string name="pref_safetynet_test_no_result">Pole tulemusi</string>
-    <string name="pref_safetynet_test_invalid_json">Keelatud JSON</string>
+    <string name="pref_safetynet_test_invalid_json">Vigane JSON</string>
     <string name="push_notifications_summary_off">VÄLJA</string>
     <string name="push_notifications_summary_automatic">SISI / Automaatselt: %s</string>
     <string name="push_notifications_summary_manual">SISI / Manuaalselt: %s</string>
@@ -354,7 +354,7 @@ Mõned rakendused ei saa pärast seda tegevust uuesti registreeruda. Enne uut re
     <string name="pref_vending_billing_category">Google Play arvutamine</string>
     <string name="pref_vending_billing_enable_switch">Käsitle arvelduse päringuid</string>
     <string name="pref_vending_billing_enable_summary">Pärast aktiveerimist saavad mõned rakendused teostada ostusid või vormistada tellimusi Google\'i Play Billingi teenuse kaudu.</string>
-    <string name="pref_vending_billing_note_experimental">See funktsioon on eksperimentaalne ja võib привести rahalise kaotuse. Teid on hoiatatud.</string>
+    <string name="pref_vending_billing_note_experimental">See funktsioon on eksperimentaalne ja võib tuua rahalise kaotuse. Teid on hoiatatud.</string>
     <string name="pref_vending_billing_note_licensing">Mõned rakendused võivad nõuda ka litsentsiverifitseerimise aktiveerimist, et teie ostusid kinnitada.</string>
     <string name="pref_vending_asset_delivery_category">Google Play Asset Delivery</string>
     <string name="pref_vending_asset_delivery_switch">Aktiveeri ressurside nõudmisel tarnimine</string>
@@ -362,18 +362,18 @@ Mõned rakendused ei saa pärast seda tegevust uuesti registreeruda. Enne uut re
     <string name="pref_vending_asset_device_sync_summary">Rakendused, mis kasutavad Play Asset Delivery\'t, laadivad alla täiendavaid ressursse vastavalt praeguse seadme teatele.</string>
     <string name="pref_vending_asset_device_sync_switch">Aktiveeri seadmete teabe sünkroonimine</string>
     <string name="pref_workprofile_create_account">Luba töökonte konto loomine</string>
-    <string name="pref_workprofile_intro">Tööprofiili loomisel oma töökohale või õppeasutusele võib seadistamise käigus proovida ühendust loobida Google\'iga, et võimaldada rakenduste allalaadimist selle profiili jaoks.</string>
-    <string name="pref_workprofile_disclaimer">On teie kohustus tagada, et microG kasutamine on vastavus ettevõtte poliitikatega.
-        microG on saadud parimate võimaluste alusel ja ei saa garanteerida täpselt oodatavat käitumist.</string>
+    <string name="pref_workprofile_intro">Tööprofiili loomisel oma töökohale või õppeasutusele võib seadistamise käigus proovida ühendust luua Google\'iga, et võimaldada rakenduste allalaadimist selle profiili jaoks.</string>
+    <string name="pref_workprofile_disclaimer">On teie kohustus tagada, et microG kasutamine on vastavuses ettevõtte poliitikatega.
+        microG pakutakse parima pingutuse alusel ja ei saa garanteerida täpselt oodatavat käitumist.</string>
     <string name="pref_auto_create_player">Luba Play Gamesi konto registreerimine</string>
     <string name="pref_auto_create_player_intro">Mängimisel peate sisselogimiseks ja mänguga seotud funktsioonide, nagu saavutused, edetabelid, arhiivid jne, salvestamiseks kasutama Play Gamesi kontot. Pärast keelamist ei registreerita Google\'i kontod, mis ei ole seotud Play Gamesi kontoga, automaatselt ning mäng ei saa sisse logida ega mängida.</string>
     <string name="pref_allow_upload_game_played">Luba mängitud mängude üleslaadimine</string>
-    <string name="pref_allow_upload_game_played_summary">Kui see on keelatud, ei teata mäng sisselogimise järel teavet mängitud staatuse kohta ja ځige mängud ei saa ehk sisse logida.</string>
+    <string name="pref_allow_upload_game_played_summary">Kui see on keelatud, ei teata mäng sisselogimise järel teavet mängitud staatuse kohta ja mõned mängud ei saa ehk sisse logida.</string>
     <string name="pref_change_default_game_player">Muuda mängude kontot</string>
     <string name="pref_change_default_game_player_summary">Muuda mängude vaikikkontot &amp; muuda kontot vastavalt mängule.</string>
     <string name="pref_delete_game_account_data">Kustuta Play Games\'i andmed</string>
     <string name="pref_delete_game_account_data_summary">Kustuta Play Games\'i konto &amp; kõik andmed &amp; kustuta üksikute mängude andmed.</string>
-    <string name="credentials_assisted_cancel">Loppu</string>
+    <string name="credentials_assisted_cancel">Loobu</string>
     <string name="credentials_assisted_continue">Jätka</string>
     <string name="credentials_assisted_confirmation_header">Logitakse sisse</string>
     <string name="credentials_assisted_continue_as_user_button_label">Jätka kasutajana %1$s</string>
@@ -387,7 +387,7 @@ Mõned rakendused ei saa pärast seda tegevust uuesti registreeruda. Enne uut re
     <string name="credentials_assisted_signin_button_text_long">Logi sisse Google\'iga</string>
     <string name="credentials_assisted_signin_add_account">Lisa konto</string>
     <string name="credentials_service_sign_in_with_google_label">Logi sisse Google\'iga</string>
-    <string name="credentials_service_remote_custom_subtitle">Turvavõti, nutitelefon või tahvler</string>
+    <string name="credentials_service_remote_custom_subtitle">Turvavõti, nutitelefon või tahvelarvuti</string>
     <string name="limited_services_dialog_information">Kasutad microG piiratud teenuseid. Erinevalt tavalistest microG teenustest töötab see versioon ainult rakendustega, mis kasutavad microG raamatukke, mitte Google Playst saadud rakendustega. See tähendab, et enamik rakendusi ignoreerib neid teenuseid.</string>
     <string name="limited_services_dialog_information_ack">Saan aru</string>
     <string name="games_achievement_list_title">Saavutused</string>
@@ -404,7 +404,7 @@ Mõned rakendused ei saa pärast seda tegevust uuesti registreeruda. Enne uut re
     <string name="games_snapshot_delete_btn_text">kustuta</string>
     <string name="games_delete_snapshot_dialog_title">Kustuta salvestatud mäng</string>
     <string name="games_delete_snapshot_dialog_message">Kas olete kindel, et soovite selle salvestatud mängu kustutada?</string>
-    <string name="games_delete_snapshot_dialog_cancel">Loppu</string>
+    <string name="games_delete_snapshot_dialog_cancel">Loobu</string>
     <string name="games_delete_snapshot_dialog_ok">OK</string>
     <string name="games_delete_snapshot_error">Kustutamine ebaõnnestus, proovige palun hiljem uuesti</string>
     <string name="games_state_description_signed_out">Väljalogitud</string>
@@ -418,7 +418,7 @@ Mõned rakendused ei saa pärast seda tegevust uuesti registreeruda. Enne uut re
     <string name="games_change_default_account_for_all_games_dialog_title">Valige valik uue vaikekonto jaoks</string>
     <string name="games_change_default_account_for_all_games_dialog_description">Käesolev vaikekonto: %1$s</string>
     <string name="games_change_default_account_for_all_games_dialog_option_only_for_new_games_title">Muuda vaikimiskont ainult uute mängude puhul</string>
-    <string name="games_change_default_account_for_all_games_dialog_option_only_for_new_games_description">Sa ei kaota pääsu juba mängitud mängude edenemisele ja seadistustele. Kuid su edenemine jaotub konttede vahel.</string>
+    <string name="games_change_default_account_for_all_games_dialog_option_only_for_new_games_description">Sa ei kaota pääsu juba mängitud mängude edenemisele ja seadistustele. Kuid su edenemine jaotub kontode vahel.</string>
     <string name="games_change_default_account_for_all_games_dialog_option_for_all_games_title"> Muuda vaikimiskont kõigi mängude puhul </string>
     <string name="games_change_default_account_for_all_games_dialog_option_for_all_games_description">Võimalik, et kaotad pääsu juba mängitud mängude edenemisele ja seadistustele. Muudatuste rakendamiseks käivitame mängu uuesti.</string>
     <string name="games_change_default_account_for_all_games_dialog_option_sign_out_of_all_games_title"> Logi välja kõigist mängudest </string>
@@ -467,7 +467,7 @@ Mõned rakendused ei saa pärast seda tegevust uuesti registreeruda. Enne uut re
     <string name="family_management_exist_group_success">Olete lahkunud oma peregrupist…</string>
     <string name="family_management_delete_group_success">Peregrupp kustutati</string>
     <string name="family_management_delete_group_failure">Kodugrupi kustutamine ebaõnnestus</string>
-    <string name="family_management_delete_group_cancel">Loppu</string>
+    <string name="family_management_delete_group_cancel">Loobu</string>
     <string name="family_management_delete_group_confirm">OK</string>
     <string name="family_management_input_pwd">Palun sisestage oma parool</string>
     <string name="family_management_invite_sent_date_format">Kutse saadetud %s</string>
@@ -475,7 +475,7 @@ Mõned rakendused ei saa pärast seda tegevust uuesti registreeruda. Enne uut re
     <string name="family_management_pwd_error">Vale parool, palun sisestage uuesti</string>
     <string name="barcode_scanner_brand">Skaneeris microG %1$s nimel</string>
     <string name="camera_permission_dialog_button">OK</string>
-    <string name="camera_permission_dialog_message">microG teenustel on vaja juضاعu teie seadme kaameraga, et skaneerida koodi %1$s jaoks.\n\nLubamiseks andke seadete alt microG teenustele kaamera puudutusluba.</string>
+    <string name="camera_permission_dialog_message">microG teenustel on vaja juurdepääsu teie seadme kaamerale, et skaneerida koodi %1$s jaoks.\n\nLubamiseks andke seadete alt microG teenustele kaamera luba.</string>
     <string name="camera_permission_dialog_title">Vajalik kaamera puudutusluba</string>
     <string name="pref_app_install_settings_title">Rakenduse installimise seaded</string>
     <string name="pref_app_install_switch_title">Luba rakenduste installimine</string>
@@ -495,7 +495,7 @@ Mõned rakendused ei saa pärast seda tegevust uuesti registreeruda. Enne uut re
     <string name="location_sharing_turn_off_cancel">Jätka</string>
     <string name="location_sharing_turn_off_confirm">Lülita välja</string>
     <string name="location_sharing_confirm_dialog_title">Lülita asukoha jagamine sisse</string>
-    <string name="location_sharing_confirm_dialog_text">Inimesed, kellega jagate oma asukohta, näevad alati:\n·Teie nime ja fotot\n·Teie seadme viimast asukohta, isegi kui te ei kasuta Google\'i teenust\n·Teie seadme akulaadset ja seda, kas see laadib\n·Teie saabumis- ja lahkumisaega, kui nad lisavad asukoha jagamise teavituse</string>
+    <string name="location_sharing_confirm_dialog_text">Inimesed, kellega jagate oma asukohta, näevad alati:\n·Teie nime ja fotot\n·Teie seadme viimast asukohta, isegi kui te ei kasuta Google\'i teenust\n·Teie seadme aku laetuse taset ja seda, kas see laadib\n·Teie saabumis- ja lahkumisaega, kui nad lisavad asukoha jagamise teavituse</string>
     <!-- Passkey management -->
     <string name="pref_passkey_manager_title">Halli passvõtmeid</string>
     <string name="pref_passkey_manager_empty_title">Salvestatud passvõtmeid pole</string>
@@ -517,7 +517,7 @@ Mõned rakendused ei saa pärast seda tegevust uuesti registreeruda. Enne uut re
     <string name="self_check_name_notifications">Teavitused on lubatud</string>
     <string name="self_check_resolution_notifications">Puudutage siia, et avada teavituste seaded. Teavitusi kasutatakse GcmService\'i taustamil tööletamiseks, kui akkumahavõrdimine on aktiveeritud või muude tingimuste korral</string>
     <string name="self_check_name_oem_restriction">Taustaprotsesside piirangud</string>
-    <string name="self_check_resolution_oem_restriction">Teie süsteem võib piirata taustaprotsesse. Puudutage siid, et avada leht Don\'t Kill My App! ja saada teada, kuidas need piirangud keelata</string>
+    <string name="self_check_resolution_oem_restriction">Teie süsteem võib piirata taustaprotsesse. Puudutage siia, et avada leht Don\'t Kill My App! ja saada teada, kuidas need piirangud keelata</string>
     <!-- Shown when MicroG 7 or older, which has another package name, is still installed. -->
     <string name="legacy_microg_title">Vana MicroG on endiselt installitud</string>
     <string name="legacy_microg_uninstall_message">Teie kontod kopeeriti vanast MicroG versioonist v%1$s ja ükski installitud rakendus ei tundu seda enam kasutavat.\n\nKas soovite vana MicroG eemaldada?</string>
@@ -529,13 +529,13 @@ Mõned rakendused ei saa pärast seda tegevust uuesti registreeruda. Enne uut re
     <string name="self_check_action_download_morphe">Laadi alla Morphe</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
     <string name="abi_mismatch_title">Installitud on vale arhitektuuri variant</string>
-    <string name="abi_mismatch_message">"Selles MicroG RE versioonis on ainult 64-bitised (arm64) raamatukoonad, kuid see seade kasutab 32-bitist kasutajaruumi.
+    <string name="abi_mismatch_message">"Selles MicroG versioonis on ainult 64-bitised (arm64) raamatukoonad, kuid see seade kasutab 32-bitist kasutajaruumi.
 
 Funktsioonid, mis vajavad Conscrypti (konto sisselogimine, striiming, BotGuard, videovoogude imiteerimine, SponsorBlock, Return YouTube Dislike jne), ei tööta korralikult ja need võivad põhjustada taasestamise probleemid või vea \"Unable to find a default SSL provider\".
 
 Installige selle asemel ARMv7 või universaalne APK."</string>
     <string name="abi_mismatch_download_armv7">Laadi alla ARMv7 APK</string>
-    <string name="abi_mismatch_downloading_title">Laaditakse õiget variantt…</string>
+    <string name="abi_mismatch_downloading_title">Laaditakse õiget varianti…</string>
     <!-- Toast shown after a crash log file is written -->
     <string name="crash_log_saved_documents">MicroG crashi logi on salvestatud kasutaja dokumentidele: %s</string>
     <string name="crash_log_saved">MicroG crashi logi on salvestatud: %s</string>

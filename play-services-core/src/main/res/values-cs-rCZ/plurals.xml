@@ -48,14 +48,14 @@
     <!-- Under the title of the contributors sheet: how many are listed for the period picked. -->
     <plurals name="people_contributor_count">
         <item quantity="one">%s uživatel</item>
-        <item quantity="few">%s uživatelů</item>
+        <item quantity="few">%s uživatelé</item>
         <item quantity="many">%s uživatelů</item>
         <item quantity="other">%s uživatelů</item>
     </plurals>
     <!-- Beside the name on the card a tapped contributor opens, how many commits they made in the period picked. %s is the number. -->
     <plurals name="contributor_commits">
         <item quantity="one">+%s commit</item>
-        <item quantity="few">+%s commitů</item>
+        <item quantity="few">+%s commity</item>
         <item quantity="many">+%s commitů</item>
         <item quantity="other">+%s commitů</item>
     </plurals>

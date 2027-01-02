@@ -285,7 +285,7 @@ Si us plau, configureu una contrasenya, un PIN o un patró de bloqueig de pantal
 
 Necessitareu un nou securityToken i un AndroidID per registrar aplicacions. Comproveu l'estat del registre del dispositiu
 
-Potser algunes aplicacions no puguin tornar a registrar-se després d'aquesta acció. Potser hàureu de borrar les dades d'aquestes aplicacions abans que puguin sol·licitar el registreC novament"</string>
+Potser algunes aplicacions no puguin tornar a registrar-se després d'aquesta acció. Potser hàureu d'esborrar les dades d'aquestes aplicacions abans que puguin sol·licitar el registre novament"</string>
     <string name="gcm_remove_registers_toast_message">Totes les aplicacions han estat eliminades de les notificacions push</string>
     <string name="prefcat_push_networks_title">Xarxes a utilitzar per a les notificacions push</string>
     <string name="safetynet_intro">Google SafetyNet és un sistema de certificació de dispositius que garanteix que el dispositiu està correctament assegurat i és compatible amb Android CTS. Algunes aplicacions utilitzen SafetyNet per motius de seguretat o com a requisit previ per a la protecció contra manipulacions.\n\nmicroG GmsCore conté una implementació gratuïta de SafetyNet, però el servidor oficial requereix que les sol·licituds de SafetyNet estiguin signades mitjançant el sistema propietari DroidGuard.</string>
@@ -347,15 +347,15 @@ Potser algunes aplicacions no puguin tornar a registrar-se després d'aquesta ac
     <string name="pref_vending_licensing_purchase_free_apps_switch">Afegir automàticament les aplicacions gratuïtes a la biblioteca</string>
     <string name="pref_vending_licensing_purchase_free_apps_summary">Les aplicacions gratuïtes poden comprovar si s\'han descarregat de Google Play. Afegiu automàticament les aplicacions gratuïtes a la biblioteca del vostre compte per superar sempre la comprovació de totes les aplicacions gratuïtes actualment disponibles per a vosaltres.</string>
     <string name="pref_vending_feature_delivery">Google Play Feature Delivery</string>
-    <string name="pref_vending_split_install_switch">Instal·lació de components s\'està sol·licitant</string>
+    <string name="pref_vending_split_install_switch">Instal·lació de components a demanda</string>
     <string name="pref_vending_licensing_split_install_summary">Permetre que les aplicacions descarreguin i instal·lin components addicionals</string>
     <string name="feedback_disabled">Actualment no és possible enviar comentaris</string>
     <string name="backup_disabled">Actualment no és possible fer una còpia de seguretat</string>
     <string name="pref_vending_billing_category">Facturació de Google Play</string>
     <string name="pref_vending_billing_enable_switch">Gestionar les sol·licituds de facturació</string>
-    <string name="pref_vending_billing_enable_summary">Un cop activat,Algunes aplicacions poden completar compres o iniciar subscripcions a través del servei de facturació de Google Play.</string>
+    <string name="pref_vending_billing_enable_summary">Un cop activat, algunes aplicacions poden completar compres o iniciar subscripcions a través del servei de facturació de Google Play.</string>
     <string name="pref_vending_billing_note_experimental">Aquesta funció és experimental i pot provocar la pèrdua de diners. S\'ha avisat.</string>
-    <string name="pref_vending_billing_note_licensing">PotserAlgunes aplicacions requeriran que també activeu la verificació de llicències per verificar les vostres compres.</string>
+    <string name="pref_vending_billing_note_licensing">Algunes aplicacions requeriran que també activeu la verificació de llicències per verificar les vostres compres.</string>
     <string name="pref_vending_asset_delivery_category">Google Play Asset Delivery</string>
     <string name="pref_vending_asset_delivery_switch">Activar l\'entrega d\'actius per demanda</string>
     <string name="pref_vending_asset_delivery_summary">Descarregar actius addicionals quan ho sol·liciten les aplicacions que utilitzen Play Asset Delivery</string>
@@ -444,7 +444,7 @@ Potser algunes aplicacions no puguin tornar a registrar-se després d'aquesta ac
     <string name="games_delete_profile_dialog_message">Aquesta acció no es pot desfer.</string>
     <string name="games_delete_profile_fail">No s\'ha pogut eliminar el teu perfil. Torna-ho a intentar més tard.</string>
     <string name="games_delete_game_data_confirm_dialog_title">Elimina les dades de %1$s</string>
-    <string name="games_delete_game_data_confirm_dialog_message">Si elimines permanentment les teves dades de %1$s, es supprimiran les teves puntuacions, el progrés (partides guardades) i la configuració del joc a Google Play Games.</string>
+    <string name="games_delete_game_data_confirm_dialog_message">Si elimines permanentment les teves dades de %1$s, se suprimiran les teves puntuacions, el progrés (partides guardades) i la configuració del joc a Google Play Games.</string>
     <string name="games_popup_signin_welcome">Hola, %1$s</string>
     <string name="family_management_title">Família</string>
     <string name="family_management_retry">Reintentar</string>
@@ -495,7 +495,7 @@ Potser algunes aplicacions no puguin tornar a registrar-se després d'aquesta ac
     <string name="location_sharing_turn_off_hint">Potser encara comparteixes la teva ubicació des d\'altres dispositius connectats al mateix compte de Google o des d\'aplicacions que no siguin de Google. Assegura\'t de comprovar la configuració de compartició de ubicació on sigui aplicable.\n\nLes persones amb qui la comparteixes continuaran veient l\'última ubicació compartida.</string>
     <string name="location_sharing_turn_off_cancel">Mantenir activat</string>
     <string name="location_sharing_turn_off_confirm">Desactiva</string>
-    <string name="location_sharing_confirm_dialog_title">Habilita l\'inici de la ubicació</string>
+    <string name="location_sharing_confirm_dialog_title">Activa la compartició de la ubicació</string>
     <string name="location_sharing_confirm_dialog_text">Les persones amb qui comparteixes la ubicació sempre poden veure:\n·El teu nom i la teva foto\n·L\'ubicació recent del teu dispositiu, encara que no estiguis utilitzant un servei de Google\n·El nivell de bateria del teu dispositiu i si s\'està carregant\n·L\'hora d\'arribada i de sortida, si afegeixen una notificació d\'inici de la ubicació</string>
     <!-- Passkey management -->
     <string name="pref_passkey_manager_title">Gestiona les claus de pas</string>

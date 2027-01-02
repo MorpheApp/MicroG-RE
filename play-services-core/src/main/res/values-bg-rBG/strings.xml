@@ -7,9 +7,9 @@
     <string name="dialog_title_remove_account">Видалити аккаунт</string>
     <string name="dialog_message_remove_account">"Сигурни ли сте, че искате да изтриете този акаунт?
 
-Неки услуги и функции ще бъдат недостъпни
+Някои услуги и функции ще бъдат недостъпни
 
-Вашите данни не ще бъдат изгубени"</string>
+Вашите данни няма да бъдат изгубени"</string>
     <string name="dialog_confirm_button">Видалити</string>
     <string name="dialog_cancel_button">Скасувати</string>
     <string name="snackbar_remove_account">Аккаунт %s видалено</string>
@@ -22,25 +22,23 @@
     <string name="ask_service_permission_title"><xliff:g example="F-Droid">%1$s</xliff:g> иска да използва:</string>
     <string name="account_manager_title">Мениджър на Google акаунти</string>
     <string name="sorry">Съжаляваме…</string>
-    <string name="auth_before_connect">Свържете Google акаунт с microG.
-
-Нека се свържем с акаунт в Google, използвайте бутона <b>Вход</b> или бутона <b>Huawei</b>, ако имате устройство от този производител. При натискане на един от бутоните ще бъдете пренасочени към страницата за влизане в акаунта си.\"}</string>
+    <string name="auth_before_connect">Свържете Google акаунт с microG.\n\nНека се свържем с акаунт в Google, използвайте бутона <b>Вход</b> или бутона <b>Huawei</b>, ако имате устройство от този производител. При натискане на един от бутоните ще бъдете пренасочени към страницата за влизане в акаунта си.</string>
     <string name="auth_sign_in">Вход</string>
     <string name="auth_connecting">"Вашето устройство се свързва със сървърите на Google, за да ви впише.
 
 Това може да отнеме няколко секунда."</string>
     <string name="no_network_error_desc">"Нямате мрежова връзка.
 
-Това може да е временен проблем или вашето Android устройство може да не е настането за мрежови услуги. Опитайте отново, когато сте свързани с мобила мрежа, или се свържете с Wi-Fi мрежа."</string>
-    <string name="auth_general_error_desc">"Възникна проблем при комуникацията със сър Google.
+Това може да е временен проблем или вашето Android устройство може да не е настроено за мрежови услуги. Опитайте отново, когато сте свързани с мобилна мрежа, или се свържете с Wi-Fi мрежа."</string>
+    <string name="auth_general_error_desc">"Възникна проблем при комуникацията със сървърите на Google.
 
 Опитайте отново по-късно."</string>
-    <string name="auth_finalize">"Вашето устройство се свЪлв с Google, за да запази информация на вашия акаунт.
+    <string name="auth_finalize">"Вашето устройство се свързва с Google, за да запази информация на вашия акаунт.
 
-Това може да отнemе няколки минути."</string>
+Това може да отнеме няколки минути."</string>
     <string name="allow">Дозволити</string>
     <string name="deny">Заборонити</string>
-    <string name="auth_notification_title">Вимагається авторизація</string>
+    <string name="auth_notification_title">Изисква се удостоверяване</string>
     <string name="auth_notification_content"><xliff:g example="F-Droid">%1$s</xliff:g> изисква вашата авторизация за достъп до вашия Google акаунт.</string>
     <string name="auth_package_override_request_title">Да се разреши ли на <b><xliff:g example="F-Droid">%1$s</xliff:g></b> привилегирован достъп до <xliff:g example="account@example.com">%2$s</xliff:g>?</string>
     <string name="auth_package_override_request_message"><b><xliff:g example="F-Droid">%1$s</xliff:g></b> иска да получи достъп до акаунта ви, сякаш е <b><xliff:g example="F-Droid">%2$s</xliff:g> от <xliff:g example="F-Droid Inc.">%3$s</xliff:g></b>. Това може да му предостави привилегирован достъп до акаунта ви.</string>
@@ -51,29 +49,29 @@
     <string name="auth_action_reauth_notification_title">Изисква се действие с акаунта</string>
     <string name="auth_action_activity_header">Завършете настройката на своя Google акаунт</string>
     <string name="auth_action_activity_explanation">Извършете следните стъпки, за да можете да използвате вашия Google акаунт %s на това устройство.</string>
-    <string name="auth_action_step_enable_checkin">Активиране на регистрацията устройство</string>
+    <string name="auth_action_step_enable_checkin">Активиране на регистрацията на устройството</string>
     <string name="auth_action_step_enable_checkin_description">"Вашето устройство трябва да се регистрира в Google поне веднъж.
 
 Можете да деактивирате регистрацията на устройството в Google след завършване на настройката на акаунта."</string>
     <string name="auth_action_step_enable_gcm">Активиране на Cloud Messaging</string>
-    <string name="auth_action_step_enable_gcm_description">Можете да деактивирате Cloud Messaging след можното настройка на акаунта е завършена.</string>
+    <string name="auth_action_step_enable_gcm_description">Можете да деактивирате Cloud Messaging след като настройката на акаунта е завършена.</string>
     <string name="auth_action_step_allow_microg_gcm">Разрешаване на Cloud Messaging за microG</string>
     <string name="auth_action_step_allow_microg_gcm_description">Според вашите предпочитания, microG изисква разрешение от вас, преди да се регистрирате за Cloud Messaging.</string>
     <string name="auth_action_step_enable_lockscreen">Настройване на защитено заключване на екрана</string>
-    <string name="auth_action_step_enable_lockscreen_description">"Вашият Google акаунт се управлява от ваш работодател или учебна институция. Администраторът е решил, че устройствата трябва наличие на защитено заключване на екрана, преди да получат достъп до данни от акаунта.
+    <string name="auth_action_step_enable_lockscreen_description">"Вашият Google акаунт се управлява от вашия работодател или учебна институция. Администраторът е решил, че устройствата трябва да имат защитено заключване на екрана, преди да получат достъп до данни от акаунта.
 
-Моля, задайте парола, ПИН код или поттермен на заключване на екрана."</string>
+Моля, задайте парола, ПИН код или шаблон на заключване на екрана."</string>
     <string name="auth_action_step_perform_content_description">Докоснете, за да изпълните стъпка</string>
-    <string name="auth_action_step_completed_content_description">Стъпката е завurl</string>
+    <string name="auth_action_step_completed_content_description">Стъпката е завършена</string>
     <string name="auth_action_activity_finish">Готово</string>
     <string name="auth_family_link_title">Потвърдете надзора от Family Link</string>
     <string name="auth_family_link_message">Изберете %1$s, за да потвърдите, че Family Link контролира този акаунт на Android. Ако Google изисква надзор, MicroG може да опита отново заявките за вход за разрешените приложения, без да изпраща собствения си идентификатор на устройството. Family Link остава включен.</string>
     <string name="auth_family_link_mismatch">Не можа да се потвърди надзорът от Family Link за %1$s на това устройство.</string>
-    <string name="signin_picker_title">Виберіть аккаунт</string>
+    <string name="signin_picker_title">Изберете акаунт</string>
     <string name="signin_picker_subtitle">за да продължите към <xliff:g example="F-Droid">%1$s</xliff:g></string>
-    <string name="signin_picker_add_account_label">Додати інший аккаунт</string>
-    <string name="signin_confirm_title">Разрешаване за впис we в <xliff:g example="F-Droid">%1$s</xliff:g></string>
-    <string name="signin_confirm_button_text">Дозволити та поділитися</string>
+    <string name="signin_picker_add_account_label">Добавяне на друг акаунт</string>
+    <string name="signin_confirm_title">Разрешаване на вписване в <xliff:g example="F-Droid">%1$s</xliff:g></string>
+    <string name="signin_confirm_button_text">Разрешаване и споделяне</string>
     <string name="signin_subtext_sharing">За да продължите, microG ще сподели име, имейл адрес и профилна снимка на вашия Google акаунт с <xliff:g example="F-Droid">%1$s</xliff:g>.</string>
     <string name="perm_status_broadcast_label">Слухати внутрішні повідомлення про стан</string>
     <string name="perm_gsf_read_gservices_label">Читати налаштування Google сервісу</string>
@@ -82,9 +80,9 @@
     <string name="perm_gtalk_svc_label">Обмінюватись повідомленнями та отримувати повідомлення про синхронізацію з Google серверами</string>
     <string name="perm_extended_access_label">Розширений доступ до Google сервісів</string>
     <string name="perm_provision_label">Управление на услугите на microG</string>
-    <string name="perm_provision_description">Позволява на приложението да настро услугите на microG без намеса на потребителя.</string>
+    <string name="perm_provision_description">Позволява на приложението да настройва услугите на microG без намеса на потребителя.</string>
     <string name="perm_car_speed_label">Скорост на автомобила</string>
-    <string name="perm_car_speed_description">"Достъп до автентичното скорост на автомобила ви"</string>
+    <string name="perm_car_speed_description">"Достъп до скоростта на автомобила ви"</string>
     <string name="perm_car_info_label">Информация на автомобила</string>
     <string name="perm_car_info_description">"Достъп до информацията на вашия автомобил"</string>
     <string name="perm_car_fuel_label">Ниво на горивото</string>
@@ -92,7 +90,7 @@
     <string name="perm_car_mileage_label">Пробег на автомобила</string>
     <string name="perm_car_mileage_description">"Достъп до информацията за пробега на вашия автомобил"</string>
     <string name="perm_car_vendor_extension_label">Канал на производителя на автомобила</string>
-    <string name="perm_car_vendor_extension_description">"Достъп до канала на производителя на автомобил, за да обменя автомобил-специфauthentic информация"</string>
+    <string name="perm_car_vendor_extension_description">"Достъп до канала на производителя на автомобила, за да обменя информация, специфична за автомобила"</string>
     <string name="service_name_checkin">Регистрация на устройството</string>
     <string name="service_name_mcs">Cloud Messaging</string>
     <string name="service_name_device_attestation">Атестация на устройството</string>
@@ -100,62 +98,62 @@
     <string name="service_name_work_profile">Работен профил</string>
     <string name="games_title">Google Play Игри</string>
     <string name="games_info_title"><xliff:g example="F-Droid">%1$s</xliff:g> иска да използва Play Игри</string>
-    <string name="games_info_content">За да използвате Play Игри, е необходимо да инсталирате приложението Google Play Игри. Приложението може да продължи без Play Игри, но може втомат taсе үсastbe провинат.</string>
+    <string name="games_info_content">За да използвате Play Игри, е необходимо да инсталирате приложението Google Play Игри. Приложението може да продължи без Play Игри, но може да се държи неочаквано.</string>
     <string name="pick_place_title">Избери място</string>
     <string name="place_picker_select_title">Избери това местоположение</string>
-    <string name="place_picker_nearby_places">Близо места</string>
+    <string name="place_picker_nearby_places">Близки места</string>
     <string name="network_type_mobile">Мобільна мережа</string>
     <string name="network_type_wifi">Wi-Fi</string>
     <string name="network_type_roaming">Роумінг</string>
-    <string name="network_type_other">Інші мережі</string>
+    <string name="network_type_other">Други мрежи</string>
     <!-- Self check -->
-    <string name="self_check_cat_fake_sig">Підтримання підробок підробок</string>
-    <string name="self_check_cat_gms_packages">Встановлені пакети</string>
+    <string name="self_check_cat_fake_sig">Поддръжка на подмяна на подписи</string>
+    <string name="self_check_cat_gms_packages">Инсталирани пакети</string>
     <string name="self_check_cat_system">Система</string>
-    <string name="self_check_name_system_spoofs">Системата подмяна на подписа: </string>
-    <string name="self_check_resolution_system_spoofs">Моля, проверете документацията за необходимите стъп.</string>
+    <string name="self_check_name_system_spoofs">Системата подменя подписа: </string>
+    <string name="self_check_resolution_system_spoofs">Моля, проверете документацията за необходимите стъпки.</string>
     <string name="self_check_pkg_gms">Услуги на microG</string>
     <string name="self_check_pkg_vending">microG Companion / Play Store</string>
     <string name="self_check_pkg_gsf">Рамка на услугите на microG</string>
     <string name="self_check_name_app_installed"><xliff:g example="F-Droid">%1$s</xliff:g> инсталиран: </string>
-    <string name="self_check_resolution_app_installed">Инсталирате приложението <xliff:g example="F-Droid">%1$s</xliff:g> или съвмести . М, проверете документацията кои приложения са съвместими.</string>
+    <string name="self_check_resolution_app_installed">Инсталирайте приложението <xliff:g example="F-Droid">%1$s</xliff:g> или съвместимо. Моля, проверете документацията кои приложения са съвместими.</string>
     <string name="self_check_name_correct_sig"><xliff:g example="F-Droid">%1$s</xliff:g> има правилен подпис: </string>
-    <string name="self_check_resolution_correct_sig">Или инсталираното <xliff:g example="F-Droid">%1$s</xliff:g> не е съвместимо, или подмяната on подписа не е активна за него. М, проверете документацията кои приложения и ROM са съвместими.</string>
+    <string name="self_check_resolution_correct_sig">Или инсталираното <xliff:g example="F-Droid">%1$s</xliff:g> не е съвместимо, или подмяната на подписа не е активна за него. Моля, проверете документацията кои приложения и ROM са съвместими.</string>
     <string name="self_check_name_battery_optimizations">Игнорирани оптимизации на батерия</string>
-    <string name="self_check_resolution_battery_optimizations">Докоснете тук, запредактивирате оптимизациите на батерията. Не вс това при staying to d pr.</string>
+    <string name="self_check_resolution_battery_optimizations">Докоснете тук, за да деактивирате оптимизациите на батерията. Ако не направите това, може да се получат неправилно работещи приложения.</string>
     <!-- Settings strings -->
     <string name="prefcat_about">Относно</string>
     <string name="prefcat_details">Деталі</string>
     <string name="cond_gcm_bat_title">Оптимізація батареї активна</string>
-    <string name="cond_gcm_bat_summary">Включили сте Cloud Messaging, но има активни и оптимизации на батерията за услугите на microG. За да получава push уведем, трябва да игнорирате оптимизации на батерията.</string>
-    <string name="cond_gcm_bat_action">Ігнорувати оптимізацію</string>
+    <string name="cond_gcm_bat_summary">Включили сте Cloud Messaging, но за услугите на microG са активни оптимизации на батерията. За да пристигат push известията, трябва да игнорирате оптимизациите на батерията.</string>
+    <string name="cond_gcm_bat_action">Игнориране на оптимизациите</string>
     <string name="cond_perm_title">Недостатньо дозволу</string>
     <string name="prefs_account">Предпочитания на акаунта</string>
-    <string name="prefs_account_privacy">Лична информация &amp; повериделност</string>
+    <string name="prefs_account_privacy">Лична информация &amp; поверителност</string>
     <string name="prefs_account_security">Вписване &amp; сигурност</string>
     <string name="pref_auth_trust_google_title">Довірити Google щодо дозволу на програми</string>
-    <string name="pref_auth_trust_google_summary">Когато е изключено, потребителят се пита един преди иск за авторизация на приложението да се изпрати до Google. Някои приложения не възможно да използват Google акаунта, ако е изключено.</string>
-    <string name="pref_auth_visible_title">Дозволити програмам знаходити аккаунти</string>
-    <string name="pref_auth_visible_summary">Когато е включено, всички приложения на това устройство ж ще видят email адреса на вашия Google акаунт без авторизация.</string>
-    <string name="pref_auth_include_android_id_title">Авторизуватись з реєстрацією пристрою</string>
-    <string name="pref_auth_include_android_id_summary">Когато е изключено, автентикационните заявки няма да не връзват с регистрацията на устройството, което може да позволи на неоторизирани устройства давлизат, но може да има непредвидени последствия.</string>
-    <string name="pref_auth_strip_device_name_title">Знищити ім’я пристрою для авторизації</string>
-    <string name="pref_auth_strip_device_name_summary">Когато е включено, автентикационните заявки няма да включват името на устройството, което може да позволи на неоторизирани устройства давлят, но може да има странични ефектори.</string>
+    <string name="pref_auth_trust_google_summary">Когато е изключено, потребителят се пита, преди заявката за авторизация на приложение да бъде изпратена до Google. Някои приложения няма да могат да използват Google акаунта, ако е изключено.</string>
+    <string name="pref_auth_visible_title">Разрешаване на приложенията да намират акаунти</string>
+    <string name="pref_auth_visible_summary">Когато е включено, всички приложения на това устройство ще могат да виждат имейл адреса на вашия Google акаунт без предварителна авторизация.</string>
+    <string name="pref_auth_include_android_id_title">Удостоверяване с регистрация на устройството</string>
+    <string name="pref_auth_include_android_id_summary">Когато е изключено, удостоверителните заявки няма да се свързват с регистрацията на устройството, което може да позволи на неоторизирани устройства да влизат, но може да има непредвидени последствия.</string>
+    <string name="pref_auth_strip_device_name_title">Премахване на името на устройството при удостоверяване</string>
+    <string name="pref_auth_strip_device_name_summary">Когато е включено, удостоверителните заявки няма да включват името на устройството, което може да позволи на неоторизирани устройства да влизат, но може да има непредвидени последствия.</string>
     <string name="pref_auth_two_step_verification_title">Получаване на подканвания за двустъпно потвърждаване</string>
     <string name="pref_auth_two_step_verification_summary">Когато е включено, устройството може да получава подканвания за двустъпно потвърждаване от Google (Изисква Cloud Messaging).</string>
     <string name="pref_auth_allow_find_devices_title">Разрешаване на отговор на Google Find My Device</string>
     <string name="pref_auth_allow_find_devices_summary">Когато е включено, устройството може да отговаря на известията Find My Device от Google (Изисква Cloud Messaging).</string>
     <string name="pref_auth_trust_package_override_request_title">Автоматично разрешаване на заявките за оторизация от всички приложения</string>
     <string name="pref_auth_trust_package_override_request_summary">Когато е активирано, автоматично приема диалозите за достъп до токени на Google акаунт от приложения, които не са регистрирани в MicroG.</string>
-    <string name="pref_checkin_enable_summary">Регистрираอุปไทย на устройството за Google услуги и создава уникален идентификатор. microG извлича идентифициращищ данни, цв различни и от имена на вашия Google акаунт, от регистрационните данни.</string>
+    <string name="pref_checkin_enable_summary">Регистрира устройството в Google услугите и създава уникален идентификатор. microG премахва идентифициращите данни, различни от името на вашия Google акаунт, от данните за регистрация.</string>
     <string name="pref_device_registration_android_id">Android ID</string>
-    <string name="checkin_not_registered">Не зареєстровано</string>
+    <string name="checkin_not_registered">Не е регистрирано</string>
     <string name="checkin_last_registration">Последна регистрация: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>
-    <string name="checkin_enable_switch">Реєструвати пристрій</string>
+    <string name="checkin_enable_switch">Регистриране на устройство</string>
     <string name="pref_info_status">Статус</string>
     <string name="pref_accounts_title">Акаунти</string>
     <string name="pref_game_accounts_title">Акаунти за Google Игри</string>
-    <string name="pref_accounts_summary">Додати та керувати Google аккаунтами</string>
+    <string name="pref_accounts_summary">Добавяне и управление на Google акаунти</string>
     <string name="prefcat_accounts_settings_title">Настройки</string>
     <string name="prefcat_accounts_login_accounts_title">Вхід</string>
     <string name="prefcat_accounts_options_title">Опції</string>
@@ -166,26 +164,26 @@
     <string name="pref_accounts_backup_summary">Експортиране на Google акаунти във файл</string>
     <string name="pref_accounts_restore_title">Възстановяване на акаунти</string>
     <string name="pref_accounts_restore_summary">Импортиране на Google акаунти от файл</string>
-    <string name="pref_accounts_backup_warning_title">Да се архвират акаунтите?</string>
-    <string name="pref_accounts_backup_warning_message">Това записва вашите акаунти и входни токени (SID/LSID) във файл. Всеки, който получи този файл, може да получи достъп до акаунтите ви, затова го пазете на сигуно място и никога не го споделяйте.</string>
+    <string name="pref_accounts_backup_warning_title">Да се архивират акаунтите?</string>
+    <string name="pref_accounts_backup_warning_message">Това записва вашите акаунти и токени за вход (SID/LSID) във файл. Всеки, който получи този файл, може да получи достъп до акаунтите ви, затова го пазете на сигурно място и никога не го споделяйте.</string>
     <string name="button_backup_accounts">Архивирай</string>
-    <string name="snackbar_accounts_backed_up">Акаунтите са архвирани</string>
+    <string name="snackbar_accounts_backed_up">Акаунтите са архивирани</string>
     <string name="snackbar_accounts_restored">Възстановени %1$d акаунт(а)</string>
-    <string name="snackbar_accounts_export_failed">Неуспешно архвиране</string>
+    <string name="snackbar_accounts_export_failed">Неуспешно архивиране</string>
     <string name="snackbar_accounts_import_failed">Неуспешно възстановяване</string>
     <string name="prefcat_youtube_activity">Активність YouTube</string>
-    <string name="pref_manage_all_history">Керувати всім історіям</string>
+    <string name="pref_manage_all_history">Управление на цялата история</string>
     <string name="pref_data_in_youtube">Ваші дані в YouTube</string>
     <string name="pref_accounts_login_accounts_summary">Акаунти зберігаються та зберігаються лише на цьому пристрою. Натисніть на аккаунт, щоб постійно видалити його з цього пристрою</string>
-    <string name="pref_privacy_title">Конфіденційність</string>
-    <string name="pref_privacy_summary">Налаштування конфіденційності для авторизації та програм</string>
+    <string name="pref_privacy_title">Поверителност</string>
+    <string name="pref_privacy_summary">Настройки за поверителност за удостоверяване и приложения</string>
     <string name="auth_add_account">Добавяне на акаунт</string>
     <string name="prefcat_applications">Програми</string>
     <string name="prefcat_authentication">Авторизація</string>
-    <string name="pref_add_account_summary">Добавя на Google акаунт</string>
-    <string name="pref_gcm_enable_mcs_summary">Cloud Messaging е доставчик на push неюз, использования от много приложение. За да го използвате, трябва да активирате регистрацията на устройството.</string>
-    <string name="pref_gcm_confirm_new_apps_title">Підтвердити нові програми</string>
-    <string name="pref_gcm_confirm_new_apps_summary">Спросити перед реєстрацією нової програми для отримання push-повідомлень</string>
+    <string name="pref_add_account_summary">Добавяне на Google акаунт</string>
+    <string name="pref_gcm_enable_mcs_summary">Cloud Messaging е доставчик на push известия, използван от много приложения. За да го използвате, трябва да активирате регистрацията на устройството.</string>
+    <string name="pref_gcm_confirm_new_apps_title">Потвърждаване на новите приложения</string>
+    <string name="pref_gcm_confirm_new_apps_summary">Питане преди регистриране на ново приложение за получаване на push известия</string>
     <string name="pref_gcm_background_notification_title">Фоново известие</string>
     <string name="pref_gcm_background_notification_summary">Скрийте постоянното известие, без да изключвате известията за актуализации</string>
     <string name="pref_about_title">Относно MicroG</string>
@@ -205,7 +203,7 @@
     <string name="pref_app_settings_summary">Език, външен вид, икона на стартера и актуализации</string>
     <string name="prefcat_app_settings_general">Основни</string>
     <string name="prefcat_app_settings_updates">Актуализации</string>
-    <string name="pref_pure_black_title">Натурално черно</string>
+    <string name="pref_pure_black_title">Чисто черно</string>
     <string name="pref_pure_black_summary">Използва истински черни фонове в тъмен режим</string>
     <string name="pref_blur_effect_title">Ефект на размиване</string>
     <string name="pref_blur_effect_summary">Размиване на съдържанието зад менютата, диалозите и плаващите бутони</string>
@@ -248,7 +246,7 @@
     <string name="update_check_failed">Не можа да се провери за актуализации. Проверете връзката си и опитайте отново.</string>
     <string name="update_up_to_date_title">Всичко е актуално</string>
     <string name="update_up_to_date_message">MicroG v%s е последната версия.</string>
-    <string name="about_update_available">Достигна достъпно обновление: %s</string>
+    <string name="about_update_available">Налично е обновление: %s</string>
     <string name="update_notification_title">Налична е актуализация</string>
     <string name="update_notification_text">Налична е нова v%s. Докоснете, за да актуализирате</string>
     <string name="update_notification_channel">Актуализации</string>
@@ -258,39 +256,39 @@
     <string name="update_notification_permission_not_now">Не сега</string>
     <string name="update_notification_permission_open_settings">Отвори настройките</string>
     <string name="update_notification_permission_dont_show_again">Да не се показва отново</string>
-    <string name="gcm_unregister_app">Відключити</string>
-    <string name="gcm_no_message_yet">На даний момент немає отриманих повідомлень</string>
+    <string name="gcm_unregister_app">Дерегистриране</string>
+    <string name="gcm_no_message_yet">Все още няма получени съобщения</string>
     <string name="gcm_last_message_at">Последно съобщение: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>
-    <string name="gcm_registered">Зареєстровано</string>
-    <string name="gcm_registered_since">Регистриран от: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g>\"}</string>
+    <string name="gcm_registered">Регистрирано</string>
+    <string name="gcm_registered_since">Регистриран от: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>
     <string name="gcm_unregister_confirm_title">Да дерегистрам <xliff:g example="F-Droid">%1$s</xliff:g>?</string>
     <string name="gcm_unregister_confirm_message">Някои приложения не се регистрат автоматична независимо. и недобива вир. Те може да не работят правилно след дерегистрация.\nПродължение?</string>
-    <string name="gcm_unregister_after_deny_message">Отклонение заявла за push уведомления на приложение, което вече е регистрирано.\nИскате ли да го дерегистрате now, така че вече не да получава push съобщения.</string>
-    <string name="gcm_messages_counter">Съобщения: <xliff:g example="123">%1$d</xliff:g> (<xliff:g example="12345">%2$d</xliff:g> бати)</string>
-    <string name="gcm_network_state_disconnected">Відключено</string>
+    <string name="gcm_unregister_after_deny_message">Отклонение заявла за push уведомления на приложение, което вече е регистрирано.\nИскате ли да го дерегистрате сега, така че вече не да получава push съобщения.</string>
+    <string name="gcm_messages_counter">Съобщения: <xliff:g example="123">%1$d</xliff:g> (<xliff:g example="12345">%2$d</xliff:g> байта)</string>
+    <string name="gcm_network_state_disconnected">Няма връзка</string>
     <string name="gcm_network_state_connected">Свързани от <xliff:g example="2 hours ago">%1$s</xliff:g></string>
     <string name="gcm_enable_switch">Получаване на push уведомления</string>
-    <string name="gcm_allow_app_popup">Да допусти <xliff:g example="F-Droid">%1$s</xliff:g> да се регистрираz push уведомления?</string>
+    <string name="gcm_allow_app_popup">Да се разреши ли на <xliff:g example="F-Droid">%1$s</xliff:g> да се регистрира за push известия?</string>
     <string name="pref_push_app_allow_register_title">Дозволити реєстрацію</string>
     <string name="pref_push_app_allow_register_summary">Разрешете на приложението да се регистрира за push уведомления.</string>
     <string name="pref_push_app_wake_for_delivery_title">Запустити програму при push-повідомленні</string>
-    <string name="pref_push_app_wake_for_delivery_summary">Стартирайте приложението въх фона, за да получава входящите push съобщения.</string>
+    <string name="pref_push_app_wake_for_delivery_summary">Стартирайте приложението във фона, за да получава входящите push съобщения.</string>
     <string name="prefcat_push_apps_title">Програми, що використовують push-повідомлення</string>
     <string name="prefcat_push_apps_registered_title">Зареєстровані програми</string>
     <string name="prefcat_push_apps_unregistered_title">Незареєстровані програми</string>
     <string name="prefcat_gcm_registers">Реєстрації</string>
     <string name="prefcat_advanced">Разширени</string>
     <string name="pref_gcm_remove_registers">Видалити всі зареєстровані програми</string>
-    <string name="pref_gcm_remove_registers_summary">Використовуйте цей параметр лише тоді, коли у вас є проблеми з реєстрацією програми або отриманням повідомлень</string>
+    <string name="pref_gcm_remove_registers_summary">Използвайте тази опция само ако имате проблеми с регистрацията на приложение или получаването на известия</string>
     <string name="gcm_remove_registers_dialog_title">Видалити всі реєстрації?</string>
-    <string name="gcm_remove_registers_dialog_message">"Това ще изтрие всички регистрирани приложения, които получават уведомления от Push в едно действие
+    <string name="gcm_remove_registers_dialog_message">"Това ще изтрие всички регистрирани приложения, които получават push известия, в едно действие
 
 Вие ще имате нужда от нов securityToken и AndroidID за регистриране на приложения. Проверете статуса на регистрацията на устройството
 
-Некато приложения може да не могат да се регистрират отново след това действие. Можете да изчистите данните за тези приложения преди те да могат да поискат регистрация отново"</string>
+Някои приложения може да не могат да се регистрират отново след това действие. Можете да изчистите данните за тези приложения преди те да могат да поискат регистрация отново"</string>
     <string name="gcm_remove_registers_toast_message">Всички приложения са изтрити от Push уведомления</string>
     <string name="prefcat_push_networks_title">Мережі для використання push-повідомлень</string>
-    <string name="safetynet_intro">Google SafetyNet е системанастат на удостоверение на устройството, кое гарантира, че устроство е надлежно защитено и съвместимо с Android CTS. Някои прилагани използват SafetyNet за сигурно or as found ценен или като предуславов за защита от подправяне.\n\nmicroG GmsCore съдържа безопасности зату, но официальный сервер изиства SafetyNet заявките да бъдат подписани using proprietary DroidGuard система.</string>
+    <string name="safetynet_intro">Google SafetyNet е система за удостоверяване на устройството, която гарантира, че устройството е надлежно защитено и съвместимо с Android CTS. Някои приложения използват SafetyNet за сигурност или като предварително условие за защита от подправяне.\n\nmicroG GmsCore съдържа безплатна реализация, но официалният сървър изисква SafetyNet заявките да бъдат подписани с проприетарната система DroidGuard.</string>
     <string name="safetynet_enable_switch">Разрешаване на атестация на устройството</string>
     <string name="pref_safetynet_test_title">Тестване на SafetyNet атестация</string>
     <string name="pref_recaptcha_test_title">Тест ReCAPTCHA</string>
@@ -298,14 +296,14 @@
     <string name="pref_test_summary_passed">Премина всички тестове</string>
     <string name="pref_test_summary_failed">Неуспешно: %s</string>
     <string name="pref_test_summary_warn">Предупреждение: %s</string>
-    <string name="pref_test_summary_running">Изп едно…</string>
-    <string name="pref_droidguard_unsupported_summary">DroidGuard execution не се поддържа на това устройство. SafetyNet услугите могат да се дър relation неправилно.</string>
+    <string name="pref_test_summary_running">Изпълнява се…</string>
+    <string name="pref_droidguard_unsupported_summary">Изпълнението на DroidGuard не се поддържа на това устройство. SafetyNet услугите могат да се държат неправилно.</string>
     <string name="prefcat_safetynet_apps_title">Приложения използващи SafetyNet</string>
-    <string name="prefcat_device_attestation_apps_title">Приложения използващи атестация на уerrors</string>
-    <string name="pref_device_attestation_app_allow_requests_title">Разрешаване на валид</string>
+    <string name="prefcat_device_attestation_apps_title">Приложения, използващи атестация на устройството</string>
+    <string name="pref_device_attestation_app_allow_requests_title">Разрешаване на заявки</string>
     <string name="pref_device_attestation_app_allow_requests_summary">Разрешение на приложението да иска атестация на устройството</string>
     <string name="menu_clear_recent_requests">Изчистване на последните заявки</string>
-    <string name="safetynet_last_run_at">Последна употребо: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>
+    <string name="safetynet_last_run_at">Последна употреба: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>
     <string name="profile_name_native">Нативний</string>
     <string name="profile_name_real">Реальний</string>
     <string name="profile_name_user">Налаштований: %s</string>
@@ -316,7 +314,7 @@
     <string name="pref_device_registration_import_custom_profile_summary">Імпортувати профіль пристрою з файлу</string>
     <string name="pref_device_registration_select_profile_title">Виберіть профіль</string>
     <string name="pref_device_registration_device_profile_category">Профіль пристрою</string>
-    <string name="pref_safetynet_recent_uses">Последно използвания</string>
+    <string name="pref_safetynet_recent_uses">Последни използвания</string>
     <string name="pref_safetynet_recent_attestation_summary">Атестация: %s</string>
     <string name="pref_safetynet_recent_recaptcha_summary">ReCaptcha: %s</string>
     <string name="pref_safetynet_recent_recaptcha_enterprise_summary">ReCaptcha Enterprise: %s</string>
@@ -326,42 +324,42 @@
     <string name="pref_safetynet_recent_response_status">Състояние на отговор</string>
     <string name="pref_safetynet_recent_cat_response">Данни на отговор</string>
     <string name="pref_safetynet_recent_cat_request">Данни на заявка</string>
-    <string name="pref_safetynet_recent_nonce">Nonce (шест)</string>
-    <string name="pref_safetynet_recent_request_time">Вре на заявка</string>
+    <string name="pref_safetynet_recent_nonce">Nonce (шестнадесетичен)</string>
+    <string name="pref_safetynet_recent_request_time">Време на заявка</string>
     <string name="pref_safetynet_recent_request_type">Тип на заявка</string>
     <string name="pref_safetynet_recent_cat_basic">Основни данни</string>
-    <string name="pref_safetynet_recent_token">Ток token</string>
+    <string name="pref_safetynet_recent_token">Токен</string>
     <string name="pref_safetynet_recent_copied">Копирано в клипборда!</string>
-    <string name="pref_safetynet_test_integrity_cts_passed">Целоднство и CTS премина</string>
+    <string name="pref_safetynet_test_integrity_cts_passed">Целостност и CTS премина</string>
     <string name="pref_safetynet_test_cts_failed">CTS не премина</string>
     <string name="pref_safetynet_test_integrity_failed">Целостта не премина</string>
     <string name="pref_safetynet_test_not_completed">Все още не е завършено</string>
     <string name="pref_safetynet_test_no_result">Няма результат</string>
     <string name="pref_safetynet_test_invalid_json">Невалиден JSON</string>
-    <string name="push_notifications_summary_off">ВИКЛ</string>
+    <string name="push_notifications_summary_off">ИЗКЛ</string>
     <string name="push_notifications_summary_automatic">ВКЛ / Автоматичне: %s</string>
-    <string name="push_notifications_summary_manual">ВКЛ / Ручне: %s</string>
+    <string name="push_notifications_summary_manual">ВКЛ / Ръчно: %s</string>
     <string name="push_notifications_summary_values_seconds">%s секунд</string>
-    <string name="push_notifications_summary_values_minutes">%s хвилин</string>
+    <string name="push_notifications_summary_values_minutes">%s минути</string>
     <string name="pref_vending_licensing_category">Google Play Licensing</string>
     <string name="pref_vending_licensing_enable_switch">Отговори на заявки за проверка на лиценз</string>
-    <string name="pref_vending_license_enable_summary">Някои приложения изискват да потвърдите покупката на Google Play. При заявка от приложение, microG може да изтегли доказателство за закупуване от Google. Ако е изключено или ако не е добавен? Google един, искания за лицензи за проверка да се игнорират.</string>
-    <string name="pref_vending_licensing_purchase_free_apps_switch">Автоматично добавяне на безплани приложения к библиотеката</string>
-    <string name="pref_vending_licensing_purchase_free_apps_summary">Брезплатните приложения може да проверка дали са били свалени от Google Play. Автоматично добавяне на безплатни app в библиотеката на акаунта, за да винаги преминете за всички free apps, налични сега.</string>
+    <string name="pref_vending_license_enable_summary">Някои приложения изискват потвърждение, че сте ги закупили в Google Play. При заявка от приложение microG може да изтегли доказателство за покупка от Google. Ако е изключено или ако не е добавен Google акаунт, заявките за проверка на лиценз се игнорират.</string>
+    <string name="pref_vending_licensing_purchase_free_apps_switch">Автоматично добавяне на безплатни приложения към библиотеката</string>
+    <string name="pref_vending_licensing_purchase_free_apps_summary">Безплатните приложения може да проверяват дали са били изтеглени от Google Play. Автоматично добавяйте безплатните приложения в библиотеката на акаунта си, за да преминавате проверката за всички безплатни приложения, налични в момента.</string>
     <string name="pref_vending_feature_delivery">Доставка на функции Google Play</string>
     <string name="pref_vending_split_install_switch">Инсталиране на компоненти по заявка</string>
-    <string name="pref_vending_licensing_split_install_summary">Разрешаване на приложени да изтеглят и инсталират допълнителни компоненти</string>
+    <string name="pref_vending_licensing_split_install_summary">Разрешаване на приложения да изтеглят и инсталират допълнителни компоненти</string>
     <string name="feedback_disabled">Обратната връзка в момента не е възможна</string>
-    <string name="backup_disabled">Резервно в моментаи не е възможно</string>
+    <string name="backup_disabled">Резервното копиране в момента не е възможно</string>
     <string name="pref_vending_billing_category">Google Play Billing</string>
     <string name="pref_vending_billing_enable_switch">Обработване на плащителни заявки</string>
-    <string name="pref_vending_billing_enable_summary">След ги активирате, някои приложения могат да завърш purchases или стартират абонаменти чрез Google Play Billing.</string>
-    <string name="pref_vending_billing_note_experimental">Тази функция е експериментеле и може да доведе до загубата на пари. Бяхте предупреждени.</string>
-    <string name="pref_vending_billing_note_licensing">Някои приложения могат да изискват включвате на лицензиране за проверка purchase.</string>
+    <string name="pref_vending_billing_enable_summary">След като ги активирате, някои приложения могат да завършат покупки или стартират абонаменти чрез Google Play Billing.</string>
+    <string name="pref_vending_billing_note_experimental">Тази функция е експериментална и може да доведе до загубата на пари. Бяхте предупреждени.</string>
+    <string name="pref_vending_billing_note_licensing">Някои приложения може да изискват и проверка на лиценз, за да потвърдят покупките ви.</string>
     <string name="pref_vending_asset_delivery_category">Google Play Asset Delivery</string>
     <string name="pref_vending_asset_delivery_switch">Включване на доставка на ресурси по заявка</string>
-    <string name="pref_vending_asset_delivery_summary">Сравяне на допълнителни ресурси, когато са да изискани от app, using Play Asset Delivery</string>
-    <string name="pref_vending_asset_device_sync_summary">Приложения C Play Asset Delivery will download additional resources based on info for current device.</string>
+    <string name="pref_vending_asset_delivery_summary">Изтегляне на допълнителни ресурси, когато ги изискват приложения, които използват Play Asset Delivery</string>
+    <string name="pref_vending_asset_device_sync_summary">Приложенията, които използват Play Asset Delivery, ще изтеглят допълнителни ресурси въз основа на информацията за текущото устройство.</string>
     <string name="pref_vending_asset_device_sync_switch">Включване на синхронизация на информациите за устройството</string>
     <string name="pref_workprofile_create_account">Разрешаване на настройка на работен акаунт</string>
     <string name="pref_workprofile_intro">При настройване на работен профил за вашето работно място или образователна институция,
@@ -461,7 +459,7 @@
     <string name="family_management_invite_family_member">Поканете членове на семейството</string>
     <string name="family_management_invite_slots_left">Остават %1$d покани</string>
     <string name="family_management_cancel_invite">Отмяна на поканата</string>
-    <string name="family_management_cancel_invite_success">Успешно отмяна на поканата</string>
+    <string name="family_management_cancel_invite_success">Успешна отмяна на поканата</string>
     <string name="family_management_cancel_invite_error">Проблем при отмяната на поканата. Опитайте отново.</string>
     <string name="family_management_remove_member">Премахване на член</string>
     <string name="family_management_member_removed_success">%s беше премахнат(а) от семейната ви група</string>
@@ -514,11 +512,11 @@
     <string name="pref_passkey_manager_transport_hybrid">Хибрид</string>
     <string name="pref_passkey_manager_credential_id_format_internal">ID: %1$s</string>
     <string name="self_check_cat_patched_apps">Патчовані програми</string>
-    <string name="self_check_source_morphe">Патчі Morphe</string>
-    <string name="self_check_source_alternative">Альтернативні патчі</string>
+    <string name="self_check_source_morphe">Пачове Morphe</string>
+    <string name="self_check_source_alternative">Алтернативни пачове</string>
     <string name="self_check_resolution_patched_app_installed">Не са намерени приложения, използващи %1$s. Моля, патчирайте и инсталирайте промененото приложение</string>
-    <string name="self_check_name_notifications">Дозволено отримувати повідомлення</string>
-    <string name="self_check_resolution_notifications">Натисніть тут, щоб відкрити налаштування повідомлень. Повідомлення використовуються для підтримки GcmService у фоновому режимі, коли активовано оптимізація батареї або в інших умовах</string>
+    <string name="self_check_name_notifications">Разрешено получаване на известия</string>
+    <string name="self_check_resolution_notifications">Докоснете тук, за да отворите настройките за известия. Известията се използват, за да се поддържа GcmService във фонов режим, когато е включена оптимизацията на батерията или при други условия</string>
     <string name="self_check_name_oem_restriction">Обмеження фонових процесів</string>
     <string name="self_check_resolution_oem_restriction">Вашата система може да ограничава фоновите процеси. Докоснете тук, за да отворите сайта Don\'t Kill My App! и научете как да деактивирате тези ограничения</string>
     <!-- Shown when MicroG 7 or older, which has another package name, is still installed. -->
@@ -529,7 +527,7 @@
     <string name="legacy_microg_notification_text">Изглежда, че вече няма приложение, което го използва. Докоснете, за да го деинсталирате.</string>
     <string name="morphe_sign_in_with_google_microg_label">Влезте с Google чрез MicroG</string>
     <string name="self_check_patched_app_installed">Работи с %1$s</string>
-    <string name="self_check_action_download_morphe">Завантажити Morphe</string>
+    <string name="self_check_action_download_morphe">Изтеглете Morphe</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
     <string name="abi_mismatch_title">Инсталиран е грешен вариант на архитектурата</string>
     <string name="abi_mismatch_message">"Тази версия на MicroG съдържа само 64-битови (arm64) библиотеки, но това устройство използва 32-битово потребителско пространство.

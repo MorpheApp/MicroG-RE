@@ -17,8 +17,7 @@ Vaši podaci neće biti izgubljeni"</string>
     <string name="gms_settings_name">MikroG postavke</string>
     <string name="gms_settings_summary">Postavljanje microG usluga.</string>
     <string name="just_a_sec">Samo trenutak…</string>
-    <string name="ask_permission_tos">Nastavkom korištenja dopuštate ovoj aplikaciji i Googleu da koriste vaše podatke u skladu s njihovim uvjetima pružanja usluge i pravilima o privatnosti..
-</string>
+    <string name="ask_permission_tos">Nastavkom korištenja dopuštate ovoj aplikaciji i Googleu da koriste vaše podatke u skladu s njihovim uvjetima pružanja usluge i pravilima o privatnosti.</string>
     <string name="ask_scope_permission_title"><xliff:g example="F-Droid">%1$s</xliff:g> želi:</string>
     <string name="ask_service_permission_title"><xliff:g example="F-Droid">%1$s</xliff:g> želi koristiti:</string>
     <string name="account_manager_title">Upravitelj Google računa</string>
@@ -36,8 +35,7 @@ Ovo bi mogao biti privremeni problem ili vaš Android uređaj možda nije opreml
 Pokušajte ponovno kasnije."</string>
     <string name="auth_finalize">"Vaš uređaj kontaktira Google kako bi spremio podatke na vaš račun.
 
-To može potrajati nekoliko minuta..
-"</string>
+To može potrajati nekoliko minuta."</string>
     <string name="allow">Dopusti</string>
     <string name="deny">Odbij</string>
     <string name="auth_notification_title">Potrebna provjera autentičnosti</string>
@@ -60,7 +58,9 @@ Registraciju svojeg uređaja na Googleu možete onemogućiti nakon što je posta
     <string name="auth_action_step_allow_microg_gcm">Omogući Cloud Messaging za microG</string>
     <string name="auth_action_step_allow_microg_gcm_description">Prema vašim postavkama, microG treba vaše dopuštenje prije nego što se može registrirati za Cloud Messaging.</string>
     <string name="auth_action_step_enable_lockscreen">Konfiguriraj sigurno zaključavanje zaslona</string>
-    <string name="auth_action_step_enable_lockscreen_description">"Vašim Google računom upravlja vaše radno mjesto ili obrazovna ustanova. Vaš administrator je odlučio da uređajima treba sigurno zaključavanje zaslona prije nego što mogu pristupiti podacima računa."</string>
+    <string name="auth_action_step_enable_lockscreen_description">"Vašim Google računom upravlja vaše radno mjesto ili obrazovna ustanova. Vaš administrator je odlučio da uređajima treba sigurno zaključavanje zaslona prije nego što mogu pristupiti podacima računa.
+
+Postavite lozinku, PIN ili uzorak zaključavanja zaslona."</string>
     <string name="auth_action_step_perform_content_description">Kliknite za izvođenje koraka</string>
     <string name="auth_action_step_completed_content_description">Korak dovršen</string>
     <string name="auth_action_activity_finish">Gotovo</string>
@@ -93,7 +93,7 @@ Registraciju svojeg uređaja na Googleu možete onemogućiti nakon što je posta
     <string name="perm_car_vendor_extension_description">"Pristup kanalu dobavljača vašeg automobila kako biste razmijenili informacije specifične za automobil"</string>
     <string name="service_name_checkin">Registracija uređaja</string>
     <string name="service_name_mcs">Cloud Messaging</string>
-    <string name="service_name_device_attestation">Registracija uređaja</string>
+    <string name="service_name_device_attestation">Atestacija uređaja</string>
     <string name="service_name_vending">Usluge Trgovine Play</string>
     <string name="service_name_work_profile">Radni profil</string>
     <string name="games_title">Google Play igre</string>
@@ -165,7 +165,7 @@ Registraciju svojeg uređaja na Googleu možete onemogućiti nakon što je posta
     <string name="pref_accounts_restore_title">Vrati račune</string>
     <string name="pref_accounts_restore_summary">Uvezi Google račune iz datoteke</string>
     <string name="pref_accounts_backup_warning_title">Napraviti sigurnosnu kopiju računa?</string>
-    <string name="pref_accounts_backup_warning_message">Ovo zapisuje vaše račune i tokenе za prijavu (SID/LSID) u datoteku. Svatko tko dobije ovu datoteku može pristupiti vašim računima, stoga je čuvajte na sigurnom i nikada je ne dijelite.</string>
+    <string name="pref_accounts_backup_warning_message">Ovo zapisuje vaše račune i tokene za prijavu (SID/LSID) u datoteku. Svatko tko dobije ovu datoteku može pristupiti vašim računima, stoga je čuvajte na sigurnom i nikada je ne dijelite.</string>
     <string name="button_backup_accounts">Sigurnosna kopija</string>
     <string name="snackbar_accounts_backed_up">Računi su sigurnosno kopirani</string>
     <string name="snackbar_accounts_restored">Obnovljeno %1$d račun(a)</string>
@@ -256,12 +256,12 @@ Registraciju svojeg uređaja na Googleu možete onemogućiti nakon što je posta
     <string name="update_notification_permission_not_now">Ne sada</string>
     <string name="update_notification_permission_open_settings">Otvori postavke</string>
     <string name="update_notification_permission_dont_show_again">Ne prikazuj ponovno</string>
-    <string name="gcm_unregister_app">Neregistrirano</string>
+    <string name="gcm_unregister_app">Poništi registraciju</string>
     <string name="gcm_no_message_yet">Nema primljenih poruka do sada</string>
     <string name="gcm_last_message_at">Zadnja poruka: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>
     <string name="gcm_registered">Registrirano</string>
     <string name="gcm_registered_since">Registriran od: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>
-    <string name="gcm_unregister_confirm_title">Odjavaviti <xliff:g example="F-Droid">%1$s</xliff:g>?</string>
+    <string name="gcm_unregister_confirm_title">Poništiti registraciju <xliff:g example="F-Droid">%1$s</xliff:g>?</string>
     <string name="gcm_unregister_confirm_message">Neke se aplikacije neće automatski ponovno registrirati i/ili neće pružiti mogućnost za to ručno. Ove aplikacije možda neće ispravno raditi nakon odjave.\nDa li želite nastaviti?</string>
     <string name="gcm_unregister_after_deny_message">Odbili ste aplikaciju za registraciju push obavijesti koja je već registrirana.\n Želite li je sada odjaviti kako u budućnosti ne bi primala push poruke?</string>
     <string name="gcm_messages_counter">Poruke: <xliff:g example="123">%1$d</xliff:g> (<xliff:g example="12345">%2$d</xliff:g> bajtova)</string>
@@ -353,7 +353,7 @@ Neke se aplikacije možda neće moći ponovno registrirati nakon ove radnje. Mo�
     <string name="backup_disabled">Sigurnosna kopija trenutno nije moguća</string>
     <string name="pref_vending_billing_category">Naplata putem Google Playa</string>
     <string name="pref_vending_billing_enable_switch">Obrada zahtjeva za naplatu</string>
-    <string name="pref_vending_billing_enable_summary">Nakon što je omogućeno, neke aplikacije ne mogu dovršiti kupnje ili pokrenuti pretplate putem usluge Google Play Billing.</string>
+    <string name="pref_vending_billing_enable_summary">Nakon što je omogućeno, neke aplikacije mogu dovršiti kupnje ili pokrenuti pretplate putem usluge Google Play Billing.</string>
     <string name="pref_vending_billing_note_experimental">Ova je značajka eksperimentalna i može dovesti do gubitka novca. Upozoreni ste.</string>
     <string name="pref_vending_billing_note_licensing">Neke aplikacije mogu zahtijevati i omogućavanje provjere licence kako biste potvrdili svoje kupnje.</string>
     <string name="pref_vending_asset_delivery_category">Isporuka sadržaja na Google Playu</string>
@@ -401,10 +401,10 @@ Neke se aplikacije možda neće moći ponovno registrirati nakon ove radnje. Mo�
     <string name="games_leaderboard_list_title">Poredak</string>
     <string name="games_leaderboards_score_label">Rezultat: %1$s</string>
     <string name="games_snapshot_empty_text">Nema spremljenih igara</string>
-    <string name="games_snapshot_choose_btn_text">odabrano</string>
+    <string name="games_snapshot_choose_btn_text">Odaberi</string>
     <string name="games_snapshot_delete_btn_text">izbriši</string>
     <string name="games_delete_snapshot_dialog_title">Izbriši spremljenu igru</string>
-    <string name="games_delete_snapshot_dialog_message">Are you sure you want to delete this saved game?</string>
+    <string name="games_delete_snapshot_dialog_message">Jeste li sigurni da želite izbrisati ovu spremljenu igru?</string>
     <string name="games_delete_snapshot_dialog_cancel">Odustani</string>
     <string name="games_delete_snapshot_dialog_ok">U redu</string>
     <string name="games_delete_snapshot_error">Brisanje nije uspjelo, pokušajte ponovno kasnije.</string>

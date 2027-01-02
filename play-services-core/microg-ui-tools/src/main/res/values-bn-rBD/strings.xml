@@ -17,7 +17,7 @@
 <resources>
     <string name="lib_name">microG UI টুলস</string>
     <string name="lib_license">Apache License 2.0, microG টিম</string>
-    <string name="about_version_str">বেরশন %1$S</string>
+    <string name="about_version_str">সংস্করণ %1$s</string>
     <string name="about_default_license">সর্বস্বত্ব সংরক্ষিত.</string>
     <string name="prefcat_setup">সেটআপ</string>
     <string name="self_check_title">স্ব-চেক</string>
@@ -28,8 +28,8 @@
     <string name="self_check_resolution_permission">অনুমতি দিতে এখানে স্পর্শ করুন। অনুমতি না দিলে অ্যাপ্লিকেশনগুলি অস্বাভাবিক আচরণ করতে পারে.</string>
     <string name="about_root_title">microG ইউআই ডেমো</string>
     <string name="about_root_summary">সারাংশ</string>
-    <string name="about_root_version">বিকরণ v0.1.0</string>
-    <string name="about_root_libraries">সহ-লাইব্রেরি</string>
+    <string name="about_root_version">সংস্করণ v0.1.0</string>
+    <string name="about_root_libraries">অন্তর্ভুক্ত লাইব্রেরি</string>
     <!--Settings About-->
     <string name="about_morphe_description">Morphe একটি খোলা-উৎসাহী প্রকল্প, যা Android অ্যাপ্লিকেশনকে প্যাচের মাধ্যমে পরিবর্তন করে</string>
     <string name="about_morphe_links">অফিশ্যাল লিংকসমূহ</string>

@@ -24,8 +24,8 @@
         <item quantity="other">মাইক্রোজি সার্ভিসের সঠিক ফাংশনালিটি জন্য অনুমতিসমূহ দেওয়া হয়নি।</item>
     </plurals>
     <plurals name="cond_perm_action">
-        <item quantity="one">বাধ্যতামূলক অনুমতি চাই</item>
-        <item quantity="other">বাধ্যতামূলক অনুমতিসমূহ চাই</item>
+        <item quantity="one">অনুপস্থিত অনুমতি চাই</item>
+        <item quantity="other">অনুপস্থিত অনুমতিসমূহ চাই</item>
     </plurals>
     <plurals name="update_download_seconds_left">
         <item quantity="one">%d সেকেন্ড বাকি</item>

@@ -58,9 +58,9 @@ Registraci zařízení u Googlu můžete vypnout po dokončení nastavení účt
     <string name="auth_action_step_allow_microg_gcm">Povolit Cloud Messaging pro microG</string>
     <string name="auth_action_step_allow_microg_gcm_description">Podle vašich nastavení potřebuje microG od vás oprávnění, než se může zaregistrovat pro Cloud Messaging.</string>
     <string name="auth_action_step_enable_lockscreen">Nastavit bezpečný zámek obrazovky</string>
-    <string name="auth_action_step_enable_lockscreen_description">"Váš účet Google je spravován vaším pracovištěm nebo udělávací institucí. Váš správce rozhodl, že zařízení má mít nastavný bezpečný zámek obrazovky, aby mohlo získá přístup k datům účtu.
+    <string name="auth_action_step_enable_lockscreen_description">"Váš účet Google je spravován vaším pracovištěm nebo vzdělávací institucí. Váš správce rozhodl, že zařízení má mít nastavený bezpečný zámek obrazovky, aby mohlo získat přístup k datům účtu.
 
-Nastavte prosím heslo, PIN nebo obrazce na zámku."</string>
+Nastavte prosím heslo, PIN nebo gesto pro zámek."</string>
     <string name="auth_action_step_perform_content_description">Klepnutím provedete krok</string>
     <string name="auth_action_step_completed_content_description">Krok byl dokončen</string>
     <string name="auth_action_activity_finish">Dokončit</string>
@@ -72,35 +72,35 @@ Nastavte prosím heslo, PIN nebo obrazce na zámku."</string>
     <string name="signin_picker_add_account_label">Přidat další účet</string>
     <string name="signin_confirm_title">Povolit přihlášení do <xliff:g example="F-Droid">%1$s</xliff:g></string>
     <string name="signin_confirm_button_text">Povolit sdílet</string>
-    <string name="signin_subtext_sharing">Pro pokračování micro road sdílí jméno, e-mail a profilový obrázek svého účtu Google s <xliff:g example="F-Droid">%1$s</xliff:g>.</string>
-    <string name="perm_status_broadcast_label">poslouchat na vnitřní stavové vysílání</string>
-    <string name="perm_gsf_read_gservices_label">číst Google služby</string>
-    <string name="perm_c2dm_receive_label">poslouchat na zprávy C2DM</string>
+    <string name="signin_subtext_sharing">Pro pokračování microG sdílí jméno, e-mail a profilový obrázek svého účtu Google s <xliff:g example="F-Droid">%1$s</xliff:g>.</string>
+    <string name="perm_status_broadcast_label">poslouchat vnitřní stavové vysílání</string>
+    <string name="perm_gsf_read_gservices_label">číst konfiguraci služeb Google</string>
+    <string name="perm_c2dm_receive_label">poslouchat zprávy C2DM</string>
     <string name="perm_c2dm_send_label">odesílat zprávy C2DM na jiné aplikace</string>
     <string name="perm_gtalk_svc_label">vyměňovat zprávy a přijímat oznámení z Google serverů</string>
     <string name="perm_extended_access_label">Rozšířené přístupy k Google službám</string>
     <string name="perm_provision_label">Poskytovat služby microG</string>
-    <string name="perm_provision_description">Iuplikaci umožňuje konfigurovat služby microG bez zásahu uživatele</string>
+    <string name="perm_provision_description">Aplikaci umožňuje konfigurovat služby microG bez zásahu uživatele</string>
     <string name="perm_car_speed_label">Rychlost vozidla</string>
-    <string name="perm_car_speed_description">"Přístup k rychostavu vozidla"</string>
+    <string name="perm_car_speed_description">"Přístup k rychlosti vozidla"</string>
     <string name="perm_car_info_label">Informace o vozidle</string>
-    <string name="perm_car_info_description">"Přístup k informací o vašem vozidle"</string>
-    <string name="perm_car_fuel_label">Stav palhu vozidla</string>
+    <string name="perm_car_info_description">"Přístup k informacím o vašem vozidle"</string>
+    <string name="perm_car_fuel_label">Stav paliva vozidla</string>
     <string name="perm_car_fuel_description">"Přístup k informacím o stavu paliva vašeho vozidla"</string>
     <string name="perm_car_mileage_label">Najeté kilometry vozidla</string>
     <string name="perm_car_mileage_description">"Přístup k informacím o najetých kilometrech vašeho vozidla"</string>
     <string name="perm_car_vendor_extension_label">Kanál výrobce vozidla</string>
-    <string name="perm_car_vendor_extension_description">"Přístup ke kanálu výrobce vašeho vozidle pro výměně informac specifických pro vozidlo"</string>
+    <string name="perm_car_vendor_extension_description">"Přístup ke kanálu výrobce vašeho vozidla pro výměnu informací specifických pro vozidlo"</string>
     <string name="service_name_checkin">Registrace zařízení</string>
     <string name="service_name_mcs">Cloud Messaging</string>
     <string name="service_name_device_attestation">Ověřování zařízení</string>
     <string name="service_name_vending">Služby Play Store</string>
     <string name="service_name_work_profile">Pracovní profil</string>
     <string name="games_title">Google Play Games</string>
-    <string name="games_info_title"><xliff:g example="F-Droid">%1$s</xliff:g> chce pouze používat Play Games</string>
-    <string name="games_info_content">Pro používání Play Games je nutné nainstalovat aplikaci Google Play Games. Aplikace může pokračovat bez Play Games, ale může se awk neočekávaně.</string>
+    <string name="games_info_title"><xliff:g example="F-Droid">%1$s</xliff:g> chce používat Play Games</string>
+    <string name="games_info_content">Pro používání Play Games je nutné nainstalovat aplikaci Google Play Games. Aplikace může pokračovat bez Play Games, ale může se chovat neočekávaně.</string>
     <string name="pick_place_title">Vyberte místo</string>
-    <string name="place_picker_select_title">Vybrat tuto poloh</string>
+    <string name="place_picker_select_title">Vybrat tuto polohu</string>
     <string name="place_picker_nearby_places">Místa v okolí</string>
     <string name="network_type_mobile">Mobilní síť</string>
     <string name="network_type_wifi">Wi-Fi</string>
@@ -110,49 +110,49 @@ Nastavte prosím heslo, PIN nebo obrazce na zámku."</string>
     <string name="self_check_cat_fake_sig">Podpora podvržení podpisu</string>
     <string name="self_check_cat_gms_packages">Instalované balíky</string>
     <string name="self_check_cat_system">Systém</string>
-    <string name="self_check_name_system_spoofs">Systém podvrhuje poddsí: </string>
-    <string name="self_check_resolution_system_spoofs">Zkontrolujte dokumentaci, jaké kroki mohou být vyžadovany.</string>
+    <string name="self_check_name_system_spoofs">Systém podvrhuje podpis: </string>
+    <string name="self_check_resolution_system_spoofs">Zkontrolujte dokumentaci, jaké kroky mohou být vyžadovány.</string>
     <string name="self_check_pkg_gms">Služby microG</string>
     <string name="self_check_pkg_vending">microG Companion / Play Store</string>
     <string name="self_check_pkg_gsf">microG Framework služeb</string>
     <string name="self_check_name_app_installed"><xliff:g example="F-Droid">%1$s</xliff:g> nainstalováno: </string>
-    <string name="self_check_resolution_app_installed">Nainstalujte aplikaci <xliff:g example="F-Droid">%1$s</xliff:g> nebo kompatibilní. Podvoří se do dokumentace, které aplikcajscompatible.</string>
+    <string name="self_check_resolution_app_installed">Nainstalujte aplikaci <xliff:g example="F-Droid">%1$s</xliff:g> nebo kompatibilní. Podívejte se do dokumentace, které aplikace jsou kompatibilní.</string>
     <string name="self_check_name_correct_sig"><xliff:g example="F-Droid">%1$s</xliff:g> má správný podpis: </string>
-    <string name="self_check_resolution_correct_sig">Buď je nainstalovaná aplikace <xliff:g example="F-Droid">%1$s</xliff:g> nekompatibilní, nebo pro ni není aktivní podvržení podpisu. Podívejte se do dokumentace, jaké aplikace a ROMy jsou komentovatilní.</string>
+    <string name="self_check_resolution_correct_sig">Buď je nainstalovaná aplikace <xliff:g example="F-Droid">%1$s</xliff:g> nekompatibilní, nebo pro ni není aktivní podvržení podpisu. Podívejte se do dokumentace, jaké aplikace a ROMy jsou kompatibilní.</string>
     <string name="self_check_name_battery_optimizations">Optimalizace baterie jsou ignorovány:</string>
-    <string name="self_check_resolution_battery_optimizations">Klepněte zde pro vypnutí optimalizace baterie. Pokud to neuděláchte, may applications misbehave.</string>
+    <string name="self_check_resolution_battery_optimizations">Klepněte zde pro vypnutí optimalizace baterie. Pokud to neuděláte, mohou aplikace fungovat chybně.</string>
     <!-- Settings strings -->
     <string name="prefcat_about">O aplikaci</string>
     <string name="prefcat_details">Detaily</string>
     <string name="cond_gcm_bat_title">Optimalizace baterie zapnuto</string>
-    <string name="cond_gcm_bat_summary">Povolili jste Cloud Messaging, ale pro služby microG máte aktivní optimalizaci baterie. Aby push notifikace docházely, měli byste optimalizaci baterie pro microG ignogovat.</string>
+    <string name="cond_gcm_bat_summary">Povolili jste Cloud Messaging, ale pro služby microG máte aktivní optimalizaci baterie. Aby push notifikace docházely, měli byste optimalizaci baterie pro microG ignorovat.</string>
     <string name="cond_gcm_bat_action">Ignorovat optimalizace</string>
     <string name="cond_perm_title">Chybí povolení</string>
     <string name="prefs_account">Předvolby účtu</string>
     <string name="prefs_account_privacy">Osobní info &amp; soukromí</string>
     <string name="prefs_account_security">Přihlášení &amp; zabezpečení</string>
     <string name="pref_auth_trust_google_title">Důvěřit Google pro povolení aplikací</string>
-    <string name="pref_auth_trust_google_summary">Pokud je tato funkce vypnutá, je uživatel požádán před odesláním žádosti app o autorizaci do Goaglu.</string>
-    <string name="pref_auth_visible_title">Povolit aplikacím najít vaše emailovou adresu</string>
-    <string name="pref_auth_visible_summary">Pokud je tato funkce povolená, všechny aplikace v tomto zařížení uvidí e-mailové adresy všech vašich účtů Google bez dalšího oprávnění.</string>
+    <string name="pref_auth_trust_google_summary">Pokud je tato funkce vypnutá, je uživatel požádán před odesláním žádosti aplikace o autorizaci do Googlu. Některé aplikace nebudou moci účet Google použít, pokud je tato funkce vypnutá.</string>
+    <string name="pref_auth_visible_title">Povolit aplikacím najít účty</string>
+    <string name="pref_auth_visible_summary">Pokud je tato funkce povolená, všechny aplikace v tomto zařízení uvidí e-mailové adresy všech vašich účtů Google bez předchozího svolení.</string>
     <string name="pref_auth_include_android_id_title">Ověřovat se zařízením</string>
-    <string name="pref_auth_include_android_id_summary">Pokud je tato funkce vyputá, požadavky na ověřování nebudou propojeny s registrací zařízení, což může neoprávněným zařízením umožnit přihlast, ale může to mít nepředpokladatelné důsledky.</string>
-    <string name="pref_auth_strip_device_name_title">Vypnout jmé zařízení pro ověřování</string>
-    <string name="pref_auth_strip_device_name_summary">Pokud je tato funkce povolená, požadavky na ověřování nebudou obsahovat název zařízení, což může neautorizovaným zařízením umožnit přihlabení, ale může to nést nepředpotané důsledky.</string>
+    <string name="pref_auth_include_android_id_summary">Pokud je tato funkce vypnutá, požadavky na ověřování nebudou propojeny s registrací zařízení, což může neoprávněným zařízením umožnit přihlásit se, ale může to mít nepředvídatelné důsledky.</string>
+    <string name="pref_auth_strip_device_name_title">Odstranit název zařízení při ověřování</string>
+    <string name="pref_auth_strip_device_name_summary">Pokud je tato funkce povolená, požadavky na ověřování nebudou obsahovat název zařízení, což může neautorizovaným zařízením umožnit přihlášení, ale může to nést nepředvídané důsledky.</string>
     <string name="pref_auth_two_step_verification_title">Přijímat výzvy k dvoufázovému ověřování</string>
-    <string name="pref_auth_two_step_verification_summary">Pokud je tato funkce povolená, může zařízení přips být od službů Googlu vylepšené výzvy k dvoufázovému ověřování (vyžadováho Cloud Messaging).</string>
-    <string name="pref_auth_allow_find_devices_title">Povolit odpovídání na vyhledávání znaka od Google</string>
-    <string name="pref_auth_allow_find_devices_summary">Pokud je tato funkce povolená, může zařízení reagovat na oznatá a z vyhledávacího řady od Google (vyžadováno Cloud Messaging).</string>
+    <string name="pref_auth_two_step_verification_summary">Pokud je tato funkce povolená, může zařízení přijímat výzvy od služeb Googlu k dvoufázovému ověřování (vyžadováno Cloud Messaging).</string>
+    <string name="pref_auth_allow_find_devices_title">Povolit odpovídání na vyhledávání zařízení od Google</string>
+    <string name="pref_auth_allow_find_devices_summary">Pokud je tato funkce povolená, může zařízení reagovat na oznámení funkce Najít mé zařízení od Google (vyžadováno Cloud Messaging).</string>
     <string name="pref_auth_trust_package_override_request_title">Automaticky schvalovat žádosti o autorizaci ze všech aplikací</string>
     <string name="pref_auth_trust_package_override_request_summary">Pokud je tato funkce zapnuta, automaticky potvrzuje dialogy požadující přístupové tokeny k účtu Google od aplikací, které nejsou registrovany v MicroG.</string>
-    <string name="pref_checkin_enable_summary">Zaregistruje vaše zařízení do služeb Google a vytvoří jedovatný identifikátor zařízení.</string>
+    <string name="pref_checkin_enable_summary">Zaregistruje vaše zařízení do služeb Google a vytvoří jedinečný identifikátor zařízení. microG z údajů o registraci odstraňuje všechny identifikační údaje kromě jména vašeho účtu Google.</string>
     <string name="pref_device_registration_android_id">ID Androidu</string>
     <string name="checkin_not_registered">Není zaregistrováno</string>
     <string name="checkin_last_registration">Poslední registrace: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>
     <string name="checkin_enable_switch">Registrovat zařízení</string>
     <string name="pref_info_status">Stav</string>
     <string name="pref_accounts_title">Účty</string>
-    <string name="pref_game_accounts_title">Hern tie účty Google</string>
+    <string name="pref_game_accounts_title">Herní účty Google</string>
     <string name="pref_accounts_summary">Přidat a spravovat Google účty</string>
     <string name="prefcat_accounts_settings_title">Nastavení</string>
     <string name="prefcat_accounts_login_accounts_title">Přihlášen</string>
@@ -171,7 +171,7 @@ Nastavte prosím heslo, PIN nebo obrazce na zámku."</string>
     <string name="snackbar_accounts_restored">Obnoveno %1$d účtů</string>
     <string name="snackbar_accounts_export_failed">Zálohování selhalo</string>
     <string name="snackbar_accounts_import_failed">Obnovení selhalo</string>
-    <string name="prefcat_youtube_activity">Activity YouTube</string>
+    <string name="prefcat_youtube_activity">Aktivita YouTube</string>
     <string name="pref_manage_all_history">Spravovat všechny záznamy</string>
     <string name="pref_data_in_youtube">Vaše data v YouTube</string>
     <string name="pref_accounts_login_accounts_summary">Účty jsou uloženy a uloženy pouze na tomto zařízení. Klikněte na účet pro trvalé odstranění z tohoto zařízení</string>
@@ -181,7 +181,7 @@ Nastavte prosím heslo, PIN nebo obrazce na zámku."</string>
     <string name="prefcat_applications">Aplikace</string>
     <string name="prefcat_authentication">Ověřování</string>
     <string name="pref_add_account_summary">Přidat účet Google</string>
-    <string name="pref_gcm_enable_mcs_summary">Cloud Messaging poskytuje push od notifikace, particularly používané múltiple aplikacemi. K použíe toho by povolit registraci zařízenia.</string>
+    <string name="pref_gcm_enable_mcs_summary">Cloud Messaging je poskytovatel push notifikací používaný mnoha aplikacemi třetích stran. Chcete-li jej používat, musíte povolit registraci zařízení.</string>
     <string name="pref_gcm_confirm_new_apps_title">Potvrdit nové aplikace</string>
     <string name="pref_gcm_confirm_new_apps_summary">Zeptejte před registrací nové aplikace pro přijímání oznámení</string>
     <string name="pref_gcm_background_notification_title">Upozornění na pozadí</string>
@@ -251,7 +251,7 @@ Nastavte prosím heslo, PIN nebo obrazce na zámku."</string>
     <string name="update_notification_text">K dispozici je nová verze v%s, klepněte pro aktualizaci</string>
     <string name="update_notification_channel">Aktualizace</string>
     <string name="update_notification_permission_title">Oznámení</string>
-    <string name="update_notification_permission_message">Abychom vám mohli oznámit, když je k dispozici nová aktualizace, potřebuje MicroG oprávnění k odesílání oznámení. Povolte prosím oznámení, aby vám dopady na aktualizace mohly dorazit.</string>
+    <string name="update_notification_permission_message">Abychom vám mohli oznámit, když je k dispozici nová aktualizace, potřebuje MicroG oprávnění k odesílání oznámení. Povolte prosím oznámení, aby se k vám upozornění na aktualizace mohla dostat.</string>
     <string name="update_notification_permission_allow">Povolit</string>
     <string name="update_notification_permission_not_now">Teď ne</string>
     <string name="update_notification_permission_open_settings">Otevřít nastavení</string>
@@ -262,17 +262,17 @@ Nastavte prosím heslo, PIN nebo obrazce na zámku."</string>
     <string name="gcm_registered">Zaregistrováno</string>
     <string name="gcm_registered_since">Registrováno od: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>
     <string name="gcm_unregister_confirm_title">Odregistrovat <xliff:g example="F-Droid">%1$s</xliff:g>?</string>
-    <string name="gcm_unregister_confirm_message">Některé aplikace se automaticky znovu neregistrujú a/nebo nenabízí tu možnost takes to manuálně. Aplikace nnemusí po odregistrace fungovat.\nPokračovat?</string>
-    <string name="gcm_unregister_after_deny_message">Odmítli jste aplikaci registrovat, ale this crash was already registered.\nChcete ji nyní odregistrace, aby no in future receives pushnothing?</string>
+    <string name="gcm_unregister_confirm_message">Některé aplikace se automaticky znovu neregistrují a/nebo nenabízejí možnost to provést ručně. Aplikace po odregistraci nemusí správně fungovat.\nPokračovat?</string>
+    <string name="gcm_unregister_after_deny_message">Odmítli jste registraci aplikace, která je již zaregistrovaná.\nChcete ji nyní odregistrovat, aby v budoucnu nedostávala push zprávy?</string>
     <string name="gcm_messages_counter">Zprávy: <xliff:g example="123">%1$d</xliff:g> (<xliff:g example="12345">%2$d</xliff:g> bajtů)</string>
     <string name="gcm_network_state_disconnected">Odpojeno</string>
     <string name="gcm_network_state_connected">Připojeno od <xliff:g example="2 hours ago">%1$s</xliff:g></string>
     <string name="gcm_enable_switch">Přijímat push notifikace</string>
-    <string name="gcm_allow_app_popup">Dovolit aplikace <xliff:g example="F-Droid">%1$s</xliff:g> registrovýse pro push?</string>
+    <string name="gcm_allow_app_popup">Povolit aplikaci <xliff:g example="F-Droid">%1$s</xliff:g> zaregistrovat se k odběru oznámení push?</string>
     <string name="pref_push_app_allow_register_title">Povolit registraci</string>
-    <string name="pref_push_app_allow_register_summary">Povolit aplikaci registraci pro uživatelské not.</string>
+    <string name="pref_push_app_allow_register_summary">Povolit aplikaci registraci pro push notifikace.</string>
     <string name="pref_push_app_wake_for_delivery_title">Spustit aplikaci při příjmu oznámení</string>
-    <string name="pref_push_app_wake_for_delivery_summary">Spustit aplikaci na pozadí, aby mpohla dostávat coming push notifikace</string>
+    <string name="pref_push_app_wake_for_delivery_summary">Spustit aplikaci na pozadí, aby mohla dostávat příchozí push zprávy.</string>
     <string name="prefcat_push_apps_title">Aplikace používající oznámení</string>
     <string name="prefcat_push_apps_registered_title">Registrované aplikace</string>
     <string name="prefcat_push_apps_unregistered_title">Neregistrované aplikace</string>
@@ -288,20 +288,20 @@ Potřebujete nový securityToken a AndroidID pro registraci aplikací. Zkontrolu
 Některé aplikace nemohou být znovu registrované po této akci. Může být třeba vymazat data pro tyto aplikace před jejich novou registrací."</string>
     <string name="gcm_remove_registers_toast_message">Všechny aplikace odstraněny z notifikací</string>
     <string name="prefcat_push_networks_title">Sítě pro přijímání oznámení</string>
-    <string name="safetynet_intro">Google SafetyNet je certifikační system zařízení, ensure protection and protection with Android CTS. Some application. Use SafetyNet or преdтвест.\n\nmicroG GmsCore contains free SafetyNet implementation, but official server requires SafetyNet requests to sign using proprietary DroidGuard system.</string>
+    <string name="safetynet_intro">Google SafetyNet je systém certifikace zařízení, který zajišťuje, že je zařízení řádně zabezpečeno a kompatibilní s Android CTS. Některé aplikace používají SafetyNet z bezpečnostních důvodů nebo jako předpoklad ochrany proti manipulaci.\n\nmicroG GmsCore obsahuje volnou implementaci SafetyNet, ale oficiální server vyžaduje, aby byly požadavky SafetyNet podepsány pomocí proprietárního systému DroidGuard.</string>
     <string name="safetynet_enable_switch">Povolit ověřování zařízení</string>
     <string name="pref_safetynet_test_title">Testovat ověření SafetyNet</string>
     <string name="pref_recaptcha_test_title">Test CAPTCHA</string>
     <string name="pref_recaptcha_enterprise_test_title">Test CAPTCHA Enterprise</string>
-    <string name="pref_test_summary_passed">Všem test successfully</string>
+    <string name="pref_test_summary_passed">Všechny testy úspěšně prošly</string>
     <string name="pref_test_summary_failed">Selhání: %s</string>
     <string name="pref_test_summary_warn">Varování: %s</string>
     <string name="pref_test_summary_running">Probíhá…</string>
-    <string name="pref_droidguard_unsupported_summary">DrodGuard execution on this device is not supported. O safetyNet svice may work unexpectedly.</string>
+    <string name="pref_droidguard_unsupported_summary">Spouštění DroidGuard na tomto zařízení není podporováno. Služby SafetyNet mohou fungovat neočekávaně.</string>
     <string name="prefcat_safetynet_apps_title">Aplikace používající SafetyNet</string>
-    <string name="prefcat_device_attestation_apps_title">Aplikace používající ověření zařízen</string>
-    <string name="pref_device_attestation_app_allow_requests_title">Povolité žádosti</string>
-    <string name="pref_device_attestation_app_allow_requests_summary">Povoly aplikaci ask for device attestation</string>
+    <string name="prefcat_device_attestation_apps_title">Aplikace používající ověření zařízení</string>
+    <string name="pref_device_attestation_app_allow_requests_title">Povolit žádosti</string>
+    <string name="pref_device_attestation_app_allow_requests_summary">Povolit aplikaci žádat o ověření zařízení</string>
     <string name="menu_clear_recent_requests">Smazat poslední žadosti</string>
     <string name="safetynet_last_run_at">Poslední použití: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>
     <string name="profile_name_native">Nativní</string>
@@ -313,7 +313,7 @@ Některé aplikace nemohou být znovu registrované po této akci. Může být t
     <string name="pref_device_registration_serial_title">Sériové číslo</string>
     <string name="pref_device_registration_import_custom_profile_summary">Importovat profil zařízení z souboru</string>
     <string name="pref_device_registration_select_profile_title">Vyberte profil</string>
-    <string name="pref_device_registration_device_profile_category">Registrace zařízení</string>
+    <string name="pref_device_registration_device_profile_category">Profil zařízení</string>
     <string name="pref_safetynet_recent_uses">Nedávná použití</string>
     <string name="pref_safetynet_recent_attestation_summary">Ověření: %s</string>
     <string name="pref_safetynet_recent_recaptcha_summary">ReCAPTCHA: %s</string>
@@ -333,7 +333,7 @@ Některé aplikace nemohou být znovu registrované po této akci. Může být t
     <string name="pref_safetynet_test_integrity_cts_passed">Integrita a CTS prošly</string>
     <string name="pref_safetynet_test_cts_failed">CTS selhalo</string>
     <string name="pref_safetynet_test_integrity_failed">Integrita selhla</string>
-    <string name="pref_safetynet_test_not_completed">Ještě dokončeno</string>
+    <string name="pref_safetynet_test_not_completed">Zatím nedokončeno</string>
     <string name="pref_safetynet_test_no_result">Žádný výsledek</string>
     <string name="pref_safetynet_test_invalid_json">Neplatný JSON</string>
     <string name="push_notifications_summary_off">Vypnuto</string>
@@ -343,45 +343,45 @@ Některé aplikace nemohou být znovu registrované po této akci. Může být t
     <string name="push_notifications_summary_values_minutes">%s minut</string>
     <string name="pref_vending_licensing_category">Licencování Google Play</string>
     <string name="pref_vending_licensing_enable_switch">Odpovědět na žádosti o ověření licence</string>
-    <string name="pref_vending_license_enable_summary">Něteré aplikace vyžadují ověření, že jste je mohli v Google Play. Když o to aplikace požádá, microG can download proof of purchase from Google, if this function is off or no Google account added, using verification ignored.</string>
-    <string name="pref_vending_licensing_purchase_free_apps_switch">Automatically add free apps to library</string>
-    <string name="pref_vending_licensing_purchase_free_apps_summary">Automaticky pro dat své knihovny. Thus all free available free validate.</string>
+    <string name="pref_vending_license_enable_summary">Některé aplikace vyžadují ověření, že jste si je koupili v Google Play. Když o to aplikace požádá, microG může stáhnout doklad o koupi od Google. Pokud je tato funkce vypnutá nebo není přidán žádný účet Google, žádosti o ověření licence se ignorují.</string>
+    <string name="pref_vending_licensing_purchase_free_apps_switch">Automaticky přidávat bezplatné aplikace do knihovny</string>
+    <string name="pref_vending_licensing_purchase_free_apps_summary">Bezplatné aplikace mohou kontrolovat, zda byly staženy z Google Play. Automaticky přidávat bezplatné aplikace do knihovny vašeho účtu, aby vždy prošly kontrolou u všech bezplatných aplikací, které jsou vám dostupné.</string>
     <string name="pref_vending_feature_delivery">Doručování funkcí Google Play</string>
-    <string name="pref_vending_split_install_switch">Instalace komponents on demand</string>
-    <string name="pref_vending_licensing_split_install_summary">Povolit aplikace stáhnout and install additional components</string>
-    <string name="feedback_disabled">Zpětná vazba currently not possible</string>
-    <string name="backup_disabled">Zálohování aktuálně none</string>
+    <string name="pref_vending_split_install_switch">Instalace komponent na vyžádání</string>
+    <string name="pref_vending_licensing_split_install_summary">Povolit aplikacím stahovat a instalovat další komponenty</string>
+    <string name="feedback_disabled">Zpětná vazba momentálně není možná</string>
+    <string name="backup_disabled">Zálohování momentálně není možné</string>
     <string name="pref_vending_billing_category">Google Play Billing</string>
     <string name="pref_vending_billing_enable_switch">Zpracovat fakturační žádosti</string>
-    <string name="pref_vending_billing_enable_summary">Po zapn позволяет some apps provádět nákup or start subscribe through Google Play Billing.</string>
-    <string name="pref_vending_billing_note_experimental">Tato funkce je experimental a můžeš ke ztrátě money. Varováno jste vodor</string>
-    <string name="pref_vending_billing_note_licensing">Některé aplikace to may require licence verifier.</string>
-    <string name="pref_vending_asset_delivery_category">Doručování majetek Google Play</string>
-    <string name="pref_vending_asset_delivery_switch">Povolit on-demand asset delivery</string>
-    <string name="pref_vending_asset_delivery_summary">Stáhat enhanced, as requested by aplikace using Play Asset Delivery</string>
-    <string name="pref_vending_asset_device_sync_summary">Aplikace using Play Asset Delivery will download assets based on current device info.</string>
-    <string name="pref_vending_asset_device_sync_switch">Povolit syn dispositive information</string>
-    <string name="pref_workprofile_create_account">Povolit set work account</string>
-    <string name="pref_workprofile_intro">When creating a work profile for your job or school,
-        introduce you may attempt to Google to enable application downloads.</string>
-    <string name="pref_workprofile_disclaimer">It is your responsibility to ensure microG usage complies with corporate policy.
-        microG is provided on a good try basis cannot guarantee exact expected behavior.</string>
-    <string name="pref_auto_create_player">Povit registraci Play Games</string>
-    <string name="pref_auto_create_player_intro">Při hraní her musíte použít účet Play Games přihlášního and record game functions: úspěchy, žébříčky, archiv atd. After vypnutí are accounts not attached to Play Games not auto registro and hra no log.</string>
-    <string name="pref_allow_upload_game_played">Povit odesíl info obrazu hraní</string>
-    <string name="pref_allow_upload_game_played_summary">Když je vypnout, hra no longer report play status after logging. Some games not possible to log in.</string>
-    <string name="pref_change_default_game_player">Změnit účet pro hr수의</string>
-    <string name="pref_change_default_game_player_summary">Změnit výchozí účet pro hry &amp; Změnit o účet hry</string>
+    <string name="pref_vending_billing_enable_summary">Po zapnutí mohou některé aplikace provádět nákupy nebo spouštět předplatná prostřednictvím služby Google Play Billing.</string>
+    <string name="pref_vending_billing_note_experimental">Tato funkce je experimentální a může vést ke ztrátě peněz. Byli jste varováni.</string>
+    <string name="pref_vending_billing_note_licensing">Některé aplikace mohou vyžadovat také ověření licence pro ověření vašich nákupů.</string>
+    <string name="pref_vending_asset_delivery_category">Doručování assetů Google Play</string>
+    <string name="pref_vending_asset_delivery_switch">Povolit doručování assetů na vyžádání</string>
+    <string name="pref_vending_asset_delivery_summary">Stahovat dodatečné assety na vyžádání aplikacemi, které používají Play Asset Delivery</string>
+    <string name="pref_vending_asset_device_sync_summary">Aplikace používající Play Asset Delivery budou stahovat assety podle informací o aktuálně používaném zařízení.</string>
+    <string name="pref_vending_asset_device_sync_switch">Povolit synchronizaci informací o zařízení</string>
+    <string name="pref_workprofile_create_account">Povolit nastavení pracovního účtu</string>
+    <string name="pref_workprofile_intro">Při nastavování pracovního profilu pro vaše zaměstnání nebo školu,
+        nastavení se může pokusit připojit ke Googlu, aby bylo možné stahovat aplikace do tohoto profilu.</string>
+    <string name="pref_workprofile_disclaimer">Je vaší odpovědností zajistit, aby používání microG odpovídalo firemním zásadám.
+        microG je poskytován bez záruky a nelze zaručit, že se bude chovat přesně podle očekávání.</string>
+    <string name="pref_auto_create_player">Povolit registraci Play Games</string>
+    <string name="pref_auto_create_player_intro">Při hraní her je k přihlášení a zaznamenávání herních funkcí, jako jsou úspěchy, žebříčky, archivy atd., nutné použít účet Play Games. Po vypnutí se účty Google, které nejsou propojeny s účtem Play Games, nebudou automaticky registrovat a hra se nebude moci přihlásit a hrát.</string>
+    <string name="pref_allow_upload_game_played">Povolit odesílání informací o hraní her</string>
+    <string name="pref_allow_upload_game_played_summary">Pokud je vypnuto, hra po přihlášení nebude hlásit stav hraní a do některých her se nemusí podařit přihlásit.</string>
+    <string name="pref_change_default_game_player">Změnit účet pro hry</string>
+    <string name="pref_change_default_game_player_summary">Změnit výchozí účet pro hry &amp; Změnit účet podle hry</string>
     <string name="pref_delete_game_account_data">Smazat data aplikace Play Games</string>
     <string name="pref_delete_game_account_data_summary">Smazat účet Play Games &amp; všechna data &amp; smazat data jednotlivých her.</string>
     <string name="credentials_assisted_cancel">Zrušit</string>
     <string name="credentials_assisted_continue">Pokračovat</string>
     <string name="credentials_assisted_confirmation_header">Přihlašeme vás</string>
     <string name="credentials_assisted_continue_as_user_button_label">Pokračovat jako %1$s</string>
-    <string name="credentials_assisted_sign_back_title">Znovu se přihlaste p %1$s s Google</string>
+    <string name="credentials_assisted_sign_back_title">Znovu se přihlaste k %1$s s Google</string>
     <string name="credentials_assisted_signin_consent_header">Přihlášen jako %1$s</string>
-    <string name="credentials_assisted_signin_consent">Pokračováním Google sdílí vaše jméno, email a profilový obrázek with %1$s. Přečte si zásady ochrany a podmínky service %1$s.</string>
-    <string name="credentials_assisted_signin_description">Přihlášení pomocí Google for managing in your Google accounts.</string>
+    <string name="credentials_assisted_signin_consent">Pokračováním Google sdílí vaše jméno, e-mailovou adresu a profilový obrázek s %1$s. Přečtěte si zásady ochrany osobních údajů a podmínky služby %1$s.</string>
+    <string name="credentials_assisted_signin_description">Přihlášení pomocí Google můžete spravovat ve svých účtech Google.</string>
     <string name="credentials_assisted_choose_account_label">Vyberte účet</string>
     <string name="credentials_assisted_choose_account_subtitle">pro pokračování do %1$s</string>
     <string name="credentials_assisted_choose_account_error_tips">Problém s účtem</string>
@@ -389,124 +389,124 @@ Některé aplikace nemohou být znovu registrované po této akci. Může být t
     <string name="credentials_assisted_signin_add_account">Přidat účet</string>
     <string name="credentials_service_sign_in_with_google_label">Přihlásit se pomocí Google</string>
     <string name="credentials_service_remote_custom_subtitle">Bezpečnostní klíč, telefon nebo tablet</string>
-    <string name="limited_services_dialog_information">Používáte microG omezené služby. This version , unlike regular microG services, will only work with applications using microG libraries, not Google Play. This means most applications ignore these services.</string>
+    <string name="limited_services_dialog_information">Používáte omezené služby microG. Na rozdíl od běžných služeb microG tato verze funguje pouze s aplikacemi používajícími knihovny microG, nikoli s aplikacemi z Google Play. To znamená, že většina aplikací tyto služby ignoruje.</string>
     <string name="limited_services_dialog_information_ack">Rozumím</string>
-    <string name="games_achievement_list_title">Úrovepechy</string>
+    <string name="games_achievement_list_title">Úspěchy</string>
     <string name="games_achievements_empty_text">Žádné úspěchy pro tuto hru</string>
-    <string name="games_api_access_denied">Žádný účet on this device is access to game APIs</string>
+    <string name="games_api_access_denied">Žádný účet v tomto zařízení nemá přístup k herním API</string>
     <string name="games_achievement_locked_content_description">zamčeno</string>
     <string name="games_achievement_unlocked_content_description">odemčeno</string>
     <string name="games_achievement_extra_text">%1$s XP</string>
-    <string name="games_leaderboard_empty_text">Žadné z ládek pro tuto hru</string>
+    <string name="games_leaderboard_empty_text">Pro tuto hru nejsou žádné žebříčky</string>
     <string name="games_leaderboard_list_title">Pořadí</string>
     <string name="games_leaderboards_score_label">Skóre: %1$s</string>
     <string name="games_snapshot_empty_text">Žádné herní údaje zatím nejsou uloženy</string>
     <string name="games_snapshot_choose_btn_text">vybrat</string>
     <string name="games_snapshot_delete_btn_text">smazat</string>
-    <string name="games_delete_snapshot_dialog_title">Smazat uložženou hru</string>
-    <string name="games_delete_snapshot_dialog_message">Jsi sur you want delete this saved game?</string>
+    <string name="games_delete_snapshot_dialog_title">Smazat uloženou hru</string>
+    <string name="games_delete_snapshot_dialog_message">Opravdu chcete smazat tuto uloženou hru?</string>
     <string name="games_delete_snapshot_dialog_cancel">Zrušit</string>
     <string name="games_delete_snapshot_dialog_ok">OK</string>
-    <string name="games_delete_snapshot_error">Smazáníl se nepodařilo, zkuste to později</string>
+    <string name="games_delete_snapshot_error">Smazání se nepodařilo, zkuste to později</string>
     <string name="games_state_description_signed_out">Odhlášeno</string>
     <string name="games_state_description_delete">Smazat</string>
     <string name="games_change_button_text">Změnit</string>
     <string name="games_change_default_account_section_title">Změnit výchozí účet pro hry</string>
     <string name="games_change_default_account_description">Výchozí účet: %1$s</string>
-    <string name="games_change_default_account_explanation">Tento účet se používá logo-automaticky lautomatico to log you, saved your progress, saved preference. Změna or logout can reset progressen settings for previous.</string>
+    <string name="games_change_default_account_explanation">Tento účet se používá k automatickému přihlašování do her, ukládání vašeho postupu a nastavení. Změna výchozího účtu nebo odhlášení může resetovat postup a nastavení u her, které jste hráli.</string>
     <string name="games_change_per_game_title">Změnit účet podle hry</string>
-    <string name="games_change_per_game_description">Změny už vбиз ten game account may reset progress and settings for that game.</string>
-    <string name="games_change_default_account_for_all_games_dialog_title">Vyberte option for new defaultov</string>
+    <string name="games_change_per_game_description">Změna účtu pro vybranou hru nebo odhlášení z ní může resetovat postup a nastavení této hry.</string>
+    <string name="games_change_default_account_for_all_games_dialog_title">Vyberte možnost pro nový výchozí účet</string>
     <string name="games_change_default_account_for_all_games_dialog_description">Aktuální výchozí účet: %1$s</string>
-    <string name="games_change_default_account_for_all_games_dialog_option_only_for_new_games_title">Změnit výchozí účet the only pro selovho games</string>
-    <string name="games_change_default_account_for_all_games_dialog_option_only_for_new_games_description">Neztratíte access to progress in settings for games you played. But progress is split between accounts.</string>
-    <string name="games_change_default_account_for_all_games_dialog_option_for_all_games_title">Změnit výchozí účet pro all games</string>
-    <string name="games_change_default_account_for_all_games_dialog_option_for_all_games_description">Může lost access. For games you played there is summary. Restart game to apply changes.</string>
-    <string name="games_change_default_account_for_all_games_dialog_option_sign_out_of_all_games_title">Odhlásit from all games</string>
-    <string name="games_change_default_account_for_all_games_dialog_option_sign_out_of_all_games_description">Může lose access progress settings played. We restart game.</string>
-    <string name="games_change_per_game_dialog_title">Vyberte option for this game</string>
-    <string name="games_change_per_game_dialog_description">Změna účtu nebo Odhlášení can reset progress settings for game</string>
+    <string name="games_change_default_account_for_all_games_dialog_option_only_for_new_games_title">Změnit výchozí účet pouze pro nové hry</string>
+    <string name="games_change_default_account_for_all_games_dialog_option_only_for_new_games_description">Neztratíte přístup k postupu a nastavení her, které jste hráli. Váš postup se ale rozdělí mezi účty.</string>
+    <string name="games_change_default_account_for_all_games_dialog_option_for_all_games_title">Změnit výchozí účet pro všechny hry</string>
+    <string name="games_change_default_account_for_all_games_dialog_option_for_all_games_description">Můžete ztratit přístup k postupu a nastavení her, které jste hráli. Hra bude restartována, aby se změny použily.</string>
+    <string name="games_change_default_account_for_all_games_dialog_option_sign_out_of_all_games_title">Odhlásit ze všech her</string>
+    <string name="games_change_default_account_for_all_games_dialog_option_sign_out_of_all_games_description">Můžete ztratit přístup k postupu a nastavení her, které jste hráli. Hra bude restartována, aby se změny použily.</string>
+    <string name="games_change_per_game_dialog_title">Vyberte možnost pro tuto hru</string>
+    <string name="games_change_per_game_dialog_description">Změna účtu nebo odhlášení může resetovat postup a nastavení hry</string>
     <string name="games_change_per_game_dialog_option_use_player">Použít %1$s</string>
-    <string name="games_change_per_game_dialog_option_use_player_snackbar_success_message">Budete přihlá k tejto hra pomocí %1$s</string>
-    <string name="games_change_per_game_dialog_option_sign_out">Odhlásite se</string>
-    <string name="games_change_per_game_dialog_option_sign_out_snackbar_success_message">Nyní jsi odlásán z tohoto hry</string>
-    <string name="games_change_sign_out_of_all_games_snackbar_success_message">Nyní jsi odhlášano from all game</string>
-    <string name="games_change_default_account_for_all_games_snackbar_success_message">Budete přihláni to all games with %1$s</string>
-    <string name="games_change_default_account_for_new_games_snackbar_success_message">Budete přihláni for nov games with %1$s</string>
+    <string name="games_change_per_game_dialog_option_use_player_snackbar_success_message">V této hře budete přihlášeni pomocí %1$s</string>
+    <string name="games_change_per_game_dialog_option_sign_out">Odhlásit se</string>
+    <string name="games_change_per_game_dialog_option_sign_out_snackbar_success_message">Nyní jste z této hry odhlášeni</string>
+    <string name="games_change_sign_out_of_all_games_snackbar_success_message">Nyní jste odhlášeni ze všech her</string>
+    <string name="games_change_default_account_for_all_games_snackbar_success_message">Budete přihlášeni do všech her pomocí %1$s</string>
+    <string name="games_change_default_account_for_new_games_snackbar_success_message">Budete přihlášeni do nových her pomocí %1$s</string>
     <string name="games_account_display_content">Aktuální účet: %1$s</string>
     <string name="games_delete_profile_header">Smazat Play Games účet &amp; všechna data</string>
-    <string name="games_delete_profile_explanation">Trval smoke your Google Play Games account, XP, all profile data. This remove scores, progress (saved), settings.</string>
+    <string name="games_delete_profile_explanation">Trvale smažete svůj účet Google Play Games, XP a všechna data profilu. Tím se odstraní skóre, postup (uložené hry) a nastavení.</string>
     <string name="games_delete_profile_button">Trvale smazat</string>
-    <string name="games_delete_game_data_header">Smazatdata individual game data</string>
-    <string name="games_delete_game_data_explanation">Trval smazat individual data for games you used Play Games. This removes scores, progress (save) and settings for selected game.</string>
-    <string name="games_delete_profile_dialog_title">Jsi si s opravdu smazat tento účet?</string>
-    <string name="games_delete_profile_explanation_with_gamer_name">Trvalve mažete účet Hráč Games for <b>%1$s</b> (<b>%2$s</b>), XP, and all profile data, in add can erase your scores.</string>
-    <string name="games_delete_profile_dialog_message">Tuto Akt Knell not undone</string>
-    <string name="games_delete_profile_fail">Nepovedlo se profile smazat. Zkuste it later.</string>
+    <string name="games_delete_game_data_header">Smazat data jednotlivých her</string>
+    <string name="games_delete_game_data_explanation">Trvale smažete data jednotlivých her, které jste hráli pomocí Google Play Games. Tím se odstraní skóre, postup (uložené hry) a nastavení vybrané hry.</string>
+    <string name="games_delete_profile_dialog_title">Opravdu chcete smazat tento účet?</string>
+    <string name="games_delete_profile_explanation_with_gamer_name">Trvale smažete účet Google Play Games pro herní jméno &lt;b&gt;%1$s&lt;/b&gt; (&lt;b&gt;%2$s&lt;/b&gt;), XP a všechna data profilu. Mohou se také smazat vaše skóre, postup (uložené hry) a nastavení ve hrách, které jste hráli.</string>
+    <string name="games_delete_profile_dialog_message">Tuto akci nelze vrátit zpět.</string>
+    <string name="games_delete_profile_fail">Nepovedlo se smazat profil. Zkuste to později.</string>
     <string name="games_delete_game_data_confirm_dialog_title">Smazat data %1$s</string>
-    <string name="games_delete_game_data_confirm_dialog_message">Trval smazání server mimo scores, progress and settings for %1$s.</string>
+    <string name="games_delete_game_data_confirm_dialog_message">Trvalým smazáním dat pro %1$s odstraníte také skóre, postup (uložené hry) a herní nastavení v Google Play Games.</string>
     <string name="games_popup_signin_welcome">Ahoj, %1$s</string>
     <string name="family_management_title">Rodinná správa</string>
     <string name="family_management_retry">Zkusit znovu</string>
-    <string name="family_management_load_error">Selz načtení obsahu</string>
+    <string name="family_management_load_error">Nepodařilo se načíst obsah</string>
     <string name="family_management_toolbar_back">Zpět</string>
     <string name="family_management_toolbar_more">Více</string>
-    <string name="family_management_exit_family_group">Opustitrodinu</string>
-    <string name="family_management_delete_family_group">Smazat group group</string>
-    <string name="family_management_leave_family_password_title">Potvrďte heslo od group group</string>
-    <string name="family_management_delete_family_password_title">Potvrďte heslo for deleting family group</string>
+    <string name="family_management_exit_family_group">Opustit rodinnou skupinu</string>
+    <string name="family_management_delete_family_group">Smazat rodinnou skupinu</string>
+    <string name="family_management_leave_family_password_title">Potvrďte heslo pro opuštění rodinné skupiny</string>
+    <string name="family_management_delete_family_password_title">Potvrďte heslo pro smazání rodinné skupiny</string>
     <string name="family_management_remove_member_password_title">Potvrďte heslo pro odebrání \"%s\"</string>
     <string name="family_management_invite_family_member">Pozvat členy rodiny</string>
-    <string name="family_management_invite_slots_left">%1$d invitationsase might</string>
+    <string name="family_management_invite_slots_left">Zbývající pozvánky: %1$d</string>
     <string name="family_management_cancel_invite">Zrušit pozvánku</string>
     <string name="family_management_cancel_invite_success">Pozvánka úspěšně zrušena</string>
-    <string name="family_management_cancel_invite_error">Nepodařilo se zrušit. Zkuste znov.</string>
+    <string name="family_management_cancel_invite_error">Nepodařilo se zrušit pozvánku. Zkuste to znovu.</string>
     <string name="family_management_remove_member">Odebrat člena</string>
-    <string name="family_management_member_removed_success">%s byl odebrán from your family</string>
-    <string name="family_management_member_remove_failed">Problém s odebráním %s. Zkuste to znov.</string>
-    <string name="family_management_leave_family_error_message">Problém s opusím. Zkús znovu</string>
-    <string name="family_management_exist_group_success">Op usted family...</string>
+    <string name="family_management_member_removed_success">%s byl odebrán z vaší rodinné skupiny</string>
+    <string name="family_management_member_remove_failed">Nepodařilo se odebrat %s. Zkuste to znovu.</string>
+    <string name="family_management_leave_family_error_message">Nepodařilo se opustit rodinnou skupinu. Zkuste to znovu.</string>
+    <string name="family_management_exist_group_success">Opustili jste rodinnou skupinu…</string>
     <string name="family_management_delete_group_success">Skupina smazána</string>
-    <string name="family_management_delete_group_failure">Skupina social not delete</string>
+    <string name="family_management_delete_group_failure">Rodinnou skupinu se nepodařilo smazat</string>
     <string name="family_management_delete_group_cancel">Zrušit</string>
     <string name="family_management_delete_group_confirm">OK</string>
     <string name="family_management_input_pwd">Zadejte heslo</string>
     <string name="family_management_invite_sent_date_format">Pozvánka odeslána %s</string>
     <string name="family_management_invite_send">Pozvánka odeslána</string>
-    <string name="family_management_pwd_error">Nesprávné heslo, dabei znovu</string>
-    <string name="barcode_scanner_brand">Skkenováno microG jménem %1$s</string>
+    <string name="family_management_pwd_error">Nesprávné heslo, zadejte jej znovu</string>
+    <string name="barcode_scanner_brand">Naskenováno microG jménem %1$s</string>
     <string name="camera_permission_dialog_button">OK</string>
-    <string name="camera_permission_dialog_message">microG services potřebuje přístup kení fotoaparátu for of code for code %1$s.\n\nFor enable please give camera permission to microG services in Settings.</string>
+    <string name="camera_permission_dialog_message">Služby microG potřebují přístup k fotoaparátu zařízení ke skenování kódu pro %1$s.\n\nPro povolení udělte službám microG oprávnění k fotoaparátu v Nastavení.</string>
     <string name="camera_permission_dialog_title">Vyžadováno oprávnění k fotoaparátu</string>
     <string name="pref_app_install_settings_title">Nastavení instalátoru aplikace</string>
     <string name="pref_app_install_switch_title">Povolit instalaci aplikací</string>
     <string name="pref_app_install_other_apps_note">Autorizace umožňuje instalaci aplikací z jiných zdrojů.</string>
-    <string name="pref_app_install_permission_instruction">Aby vy hon installed apps work properly, please authorize microG Companion to install apps from other sources.</string>
+    <string name="pref_app_install_permission_instruction">Aby nainstalované aplikace fungovaly správně, povolte microG Companion instalovat aplikace z jiných zdrojů.</string>
     <string name="prefcat_app_install_list_title">Aplikace používající Instalátor aplikace</string>
     <string name="service_name_google_location_sharing">Sdílení polohy Google</string>
-    <string name="location_sharing_description">Správa real time sdílení cespolity from this device.</string>
-    <string name="location_sharing_learn_more">Learn more about &quot;Location Sharing&quot;</string>
-    <string name="location_sharing_switch_text">Pou wykorzystać</string>
-    <string name="location_sharing_turn_off_notify_hint">If you turn off Location Sharing for this device, people won\'t be informed.</string>
-    <string name="location_sharing_off_previous_hint">Until you re-enable, only your last shared location will be available.</string>
-    <string name="location_sharing_disabled">Žádná active pozice sharing for this account.</string>
-    <string name="location_sharing_turn_on_hint">Once you start sharing your location from Google, manage from here.\n\nTo start, go to Google Maps or Family Link.</string>
+    <string name="location_sharing_description">Spravujte sdílení polohy v reálném čase v aplikacích a službách Google z tohoto zařízení.</string>
+    <string name="location_sharing_learn_more">Další informace o &quot;Sdílení polohy&quot;</string>
+    <string name="location_sharing_switch_text">Použít sdílení polohy</string>
+    <string name="location_sharing_turn_off_notify_hint">Pokud vypnete sdílení polohy pro toto zařízení, lidé, se kterými sdílíte polohu, nebudou upozorněni.</string>
+    <string name="location_sharing_off_previous_hint">Dokud je znovu nezapnete, bude k dispozici pouze vaše poslední sdílená poloha.</string>
+    <string name="location_sharing_disabled">Pro tento účet nejsou žádná aktivní sdílení polohy.</string>
+    <string name="location_sharing_turn_on_hint">Jakmile začnete sdílet polohu z aplikace nebo služby Google, můžete ji zde spravovat.\n\nChcete-li začít, přejděte do Google Maps nebo Family Link.</string>
     <string name="location_sharing_turn_off_title">Vypnout sdílení polohy</string>
-    <string name="location_sharing_turn_off_hint">Last share may remain other devices/non-Google. Make sure all share.\n\nPeople you share with will continue to see visual last shared location.</string>
+    <string name="location_sharing_turn_off_hint">Svou polohu můžete stále sdílet z jiných zařízení přihlášených ke stejnému účtu Google nebo z aplikací mimo Google. Zkontrolujte nastavení sdílení polohy všude, kde může platit.\n\nLidé, se kterými sdílíte, budou nadále vidět vaši poslední sdílenou polohu.</string>
     <string name="location_sharing_turn_off_cancel">Ponechat zapnuto</string>
     <string name="location_sharing_turn_off_confirm">Vypnout</string>
-    <string name="location_sharing_confirm_dialog_title">Zapnute sdílení polohy</string>
-    <string name="location_sharing_confirm_dialog_text">Lidé, with sharing love your location always see:
-·Your name and photo
-·Recent device location
-·Battery and charing
-·Arrival/departure if notification</string>
+    <string name="location_sharing_confirm_dialog_title">Zapnout sdílení polohy</string>
+    <string name="location_sharing_confirm_dialog_text">Lidé, se kterými sdílíte polohu, vždy uvidí:
+·Vaše jméno a fotku
+·Nedávnou polohu zařízení, a to i když nepoužíváte službu Google
+·Stav baterie zařízení a zda se nabíjí
+·Čas příjezdu a odjezdu, pokud přidají oznámení o sdílení polohy</string>
     <!-- Passkey management -->
     <string name="pref_passkey_manager_title">Spravovat přístupové klíče</string>
     <string name="pref_passkey_manager_empty_title">Žádné uložené přístupové klíče.</string>
-    <string name="pref_passkey_manager_description">Když aplikace třetích stran registrují odemykací klí, microG ukládá lokální záznam. Pokud aplikace smaže klíč bez informování microG, záznam může «ząsta» osiřelý. Zde můžete odstranit takové zbytné záznamy.</string>
+    <string name="pref_passkey_manager_description">Když aplikace třetích stran registrují přístupové klíče, microG ukládá lokální záznam. Pokud aplikace smaže klíč bez informování microG, záznam může zůstat osiřelý. Zde můžete odstranit takové zbytkové záznamy.</string>
     <string name="pref_passkey_manager_delete_dialog_title">Smazat přístupový klíč</string>
-    <string name="pref_passkey_manager_delete_dialog_message">Smazat přístupový klíč pro \"%2$s\" na \"%1$s\". Tuto akci nelze vrátit; pro opětovné přihlашение budete muset zaregistrovat nov přístoupový klíč.</string>
+    <string name="pref_passkey_manager_delete_dialog_message">Smazat přístupový klíč pro \"%2$s\" na \"%1$s\". Tuto akci nelze vrátit; pro opětovné přihlášení budete muset zaregistrovat nový přístupový klíč.</string>
     <string name="pref_passkey_manager_delete_dialog_confirm">Smazat</string>
     <string name="pref_passkey_manager_unknown_user">Neznámý uživatel</string>
     <string name="pref_passkey_manager_transport_screen_lock">Zámek obrazovky</string>
@@ -515,14 +515,14 @@ Některé aplikace nemohou být znovu registrované po této akci. Může být t
     <string name="pref_passkey_manager_transport_bluetooth">Bluetooth</string>
     <string name="pref_passkey_manager_transport_hybrid">Hybrid</string>
     <string name="pref_passkey_manager_credential_id_format_internal">ID: %1$s</string>
-    <string name="self_check_cat_patched_apps">Patrné aplikace</string>
-    <string name="self_check_source_morphe">Pata Morphe</string>
-    <string name="self_check_source_alternative">Alternativní paty</string>
-    <string name="self_check_resolution_patched_app_installed">Aplikace používající %1$s nebyly nalezeny. Prosím, opatřte a nainstalujte modifikovanou aplikaci</string>
+    <string name="self_check_cat_patched_apps">Upravené aplikace</string>
+    <string name="self_check_source_morphe">Záplaty Morphe</string>
+    <string name="self_check_source_alternative">Alternativní záplaty</string>
+    <string name="self_check_resolution_patched_app_installed">Aplikace používající %1$s nebyly nalezeny. Záplatujte a nainstalujte upravenou aplikaci</string>
     <string name="self_check_name_notifications">Povolit oznámení</string>
-    <string name="self_check_resolution_notifications">Klikněte zde pro otevření nastavení oznámení. Oznámení jsou používána pro udržení GcmService v pozadí, když je aktivována optimalizace batérie nebo v jiných podmínkách</string>
-    <string name="self_check_name_oem_restriction">Omezdlované omezení procesů v pozadí</string>
-    <string name="self_check_resolution_oem_restriction">Váš systém může omezovat procesy na pozadí. Klepnutím zde otevřete web Don\'t Kill My App! a tozvíte, jak toto toto omezení zrušit.</string>
+    <string name="self_check_resolution_notifications">Klikněte zde pro otevření nastavení oznámení. Oznámení jsou používána pro udržení GcmService v pozadí, když je aktivována optimalizace baterie nebo v jiných podmínkách</string>
+    <string name="self_check_name_oem_restriction">Omezení procesů na pozadí</string>
+    <string name="self_check_resolution_oem_restriction">Váš systém může omezovat procesy na pozadí. Klepnutím zde otevřete web Don\'t Kill My App! a dozvíte se, jak toto omezení zrušit.</string>
     <!-- Shown when MicroG 7 or older, which has another package name, is still installed. -->
     <string name="legacy_microg_title">Staré MicroG je stále nainstalováno</string>
     <string name="legacy_microg_uninstall_message">Vaše účty byly zkopírovány ze starého MicroG v%1$s a zdá se, že jej již žádná nainstalovaná aplikace nepoužívá.\n\nChcete staré MicroG odinstalovat?</string>
@@ -538,7 +538,7 @@ Některé aplikace nemohou být znovu registrované po této akci. Může být t
 
 Funkce, které vyžadují Conscrypt (přihlášení k účtu, streamování, BotGuard, spoof videostreamů, SponsorBlock, Return YouTube Dislike atd.), nebudou fungovat správně a mohou způsobit problémy s přehráváním nebo chybu \"Unable to find a default SSL provider\".
 
-Namiast toho nainstalujte APK ARMv7 nebo Universal."</string>
+Místo toho nainstalujte APK ARMv7 nebo Universal."</string>
     <string name="abi_mismatch_download_armv7">Stáhnout ARMv7 APK</string>
     <string name="abi_mismatch_downloading_title">Stahuji správnou variantu…</string>
     <!-- Toast shown after a crash log file is written -->

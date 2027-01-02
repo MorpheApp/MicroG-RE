@@ -16,8 +16,8 @@
   -->
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <plurals name="gcm_registered_apps_counter">
-        <item quantity="one"><xliff:g example="1">%1$d</xliff:g> εγγεγραμμένη εφαρμγή</item>
-        <item quantity="other"><xliff:g example="123">%1$d</xliff:g> εγγεγραμμένες εφαρμγές</item>
+        <item quantity="one"><xliff:g example="1">%1$d</xliff:g> εγγεγραμμένη εφαρμογή</item>
+        <item quantity="other"><xliff:g example="123">%1$d</xliff:g> εγγεγραμμένες εφαρμογές</item>
     </plurals>
     <plurals name="cond_perm_summary">
         <item quantity="one">Δεν έχει παραχωρηθεί μια άδεια που απαιτείται για την σωστή λειτουργία των υπηρεσιών microG.</item>

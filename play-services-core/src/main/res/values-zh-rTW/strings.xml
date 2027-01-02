@@ -104,10 +104,10 @@
     <string name="place_picker_nearby_places">附近地點</string>
     <string name="network_type_mobile">行動網路</string>
     <string name="network_type_wifi">Wi-Fi</string>
-    <string name="network_type_roaming">行動網路</string>
+    <string name="network_type_roaming">漫遊</string>
     <string name="network_type_other">其他網路</string>
     <!-- Self check -->
-    <string name="self_check_cat_fake_sig">簽署支援</string>
+    <string name="self_check_cat_fake_sig">簽名偽裝支援</string>
     <string name="self_check_cat_gms_packages">已安裝的套件</string>
     <string name="self_check_cat_system">系統</string>
     <string name="self_check_name_system_spoofs">系統偽裝簽署: </string>
@@ -168,7 +168,7 @@
     <string name="pref_accounts_backup_warning_message">這會將您的帳戶和登入權杖 (SID/LSID) 寫入檔案。任何取得此檔案的人都能存取您的帳戶，請妥善保管並切勿分享。</string>
     <string name="button_backup_accounts">備份</string>
     <string name="snackbar_accounts_backed_up">帳戶已備份</string>
-    <string name="snackbar_accounts_restored">已還原 %1$d 個帳戶(s)（原為 account(s)）</string>
+    <string name="snackbar_accounts_restored">已還原 %1$d 個帳戶</string>
     <string name="snackbar_accounts_export_failed">備份失敗</string>
     <string name="snackbar_accounts_import_failed">還原失敗</string>
     <string name="prefcat_youtube_activity">YouTube 活動</string>

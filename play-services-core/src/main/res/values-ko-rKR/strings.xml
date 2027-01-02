@@ -13,7 +13,7 @@
     <string name="dialog_confirm_button">제거</string>
     <string name="dialog_cancel_button">취소</string>
     <string name="snackbar_remove_account">계정 \'%s\'을 제거하였습니다</string>
-    <string name="snackbar_undo_button">계정 삭제</string>
+    <string name="snackbar_undo_button">실행 취소</string>
     <string name="gms_settings_name">MicroG 설정</string>
     <string name="gms_settings_summary">MicroG 서비스를 설정하세요.</string>
     <string name="just_a_sec">잠시만 기다리세요…</string>
@@ -185,7 +185,7 @@
     <string name="pref_gcm_confirm_new_apps_title">새 앱 확인</string>
     <string name="pref_gcm_confirm_new_apps_summary">새 앱을 등록하기 전에 푸시 알림 수신 여부를 확인합니다</string>
     <string name="pref_gcm_background_notification_title">백그라운드 알림</string>
-    <string name="pref_gcm_background_notification_summary">업데이트 알림을 비활성화하지 않고, 지속적인 알림을 숨깁니다</string>
+    <string name="pref_gcm_background_notification_summary">업데이트 알림을 비활성화하지 않고, 지속적인 알림을 숨길 수 있습니다</string>
     <string name="pref_about_title">MicroG에 대한 정보</string>
     <string name="pref_hide_launcher_icon">런처에서 앱 아이콘 숨기기</string>
     <string name="hide_launcher_icon_dialog_message">이 기능이 활성화된 경우에 MicroG가 앱 런처에서 숨겨집니다. MicroG는 기기 시스템 앱 목록에 있는 앱 정보에서 열 수 있습니다.</string>

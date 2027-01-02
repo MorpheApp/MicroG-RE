@@ -489,7 +489,7 @@ Noen apper kan kanskje ikke registrere seg på nytt etter denne handlingen. Du m
     <string name="location_sharing_switch_text">Bruk posisjonsdeling</string>
     <string name="location_sharing_turn_off_notify_hint">Hvis du slår av posisjonsdeling for denne enheten, vil personene du deler med ikke bli varslet.</string>
     <string name="location_sharing_off_previous_hint">Bare din siste delte posisjon vil være tilgjengelig til du slår den på igjen.</string>
-    <string name="location_sharing_disabled">Ingen aktive plasseringdelinger for denne kontoen</string>
+    <string name="location_sharing_disabled">Ingen aktive plasseringsdelinger for denne kontoen</string>
     <string name="location_sharing_turn_on_hint">Når du begynner å dele posisjonen din fra en Google-app eller -tjeneste, kan du administrere posisjonsdeling herfra.\n\nFor å begynne å dele posisjonen din, gå til Google Maps eller Family Link.</string>
     <string name="location_sharing_turn_off_title">Slå av posisjonsdeling</string>
     <string name="location_sharing_turn_off_hint">Du kan fremdeles dele posisjonen din fra andre enheter som er logget på den samme Google-kontoen, eller fra ikke-Google-apper. Sørg for å sjekke posisjonsdelingsinnstillingene dine der det er aktuelt.\n\nPersonene du deler med vil fortsatt se din siste delte posisjon.</string>
