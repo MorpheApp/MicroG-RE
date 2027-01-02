@@ -17,81 +17,149 @@
 
 package org.microg.gms.gcm;
 
+import android.content.Context;
 import android.net.ConnectivityManager;
 import android.net.Network;
 import android.net.NetworkCapabilities;
+import android.net.NetworkInfo;
 import android.net.TransportInfo;
-import java.lang.reflect.Constructor;
-import java.lang.reflect.Method;
+
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
-import org.robolectric.Robolectric;
 import org.robolectric.RobolectricTestRunner;
+import org.robolectric.RuntimeEnvironment;
 import org.robolectric.annotation.Config;
 import org.robolectric.shadow.api.Shadow;
 import org.robolectric.shadows.ShadowConnectivityManager;
 import org.robolectric.shadows.ShadowNetwork;
 import org.robolectric.shadows.ShadowNetworkCapabilities;
+import org.robolectric.shadows.ShadowNetworkInfo;
 
+import java.lang.reflect.Constructor;
+
+import static android.net.ConnectivityManager.TYPE_ETHERNET;
+import static android.net.ConnectivityManager.TYPE_MOBILE;
+import static android.net.ConnectivityManager.TYPE_VPN;
+import static android.net.ConnectivityManager.TYPE_WIFI;
+import static android.net.NetworkCapabilities.NET_CAPABILITY_FOREGROUND;
+import static android.net.NetworkCapabilities.NET_CAPABILITY_INTERNET;
+import static android.net.NetworkCapabilities.NET_CAPABILITY_NOT_RESTRICTED;
+import static android.net.NetworkCapabilities.NET_CAPABILITY_VALIDATED;
+import static android.net.NetworkCapabilities.TRANSPORT_CELLULAR;
+import static android.net.NetworkCapabilities.TRANSPORT_ETHERNET;
+import static android.net.NetworkCapabilities.TRANSPORT_VPN;
+import static android.net.NetworkCapabilities.TRANSPORT_WIFI;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNull;
 
 @RunWith(RobolectricTestRunner.class)
 @Config(manifest = Config.NONE, sdk = 35)
 public class McsServiceTest {
-    private McsService service;
-    private ShadowConnectivityManager connectivityManager;
+    private static final int DISABLED = -1;
+    private static final int AUTOMATIC = 0;
+
+    private ConnectivityManager manager;
+    private ShadowConnectivityManager shadowManager;
 
     @Before
     public void setUp() {
-        service = Robolectric.buildService(McsService.class).get();
-        ConnectivityManager manager = (ConnectivityManager) service.getSystemService(
-                android.content.Context.CONNECTIVITY_SERVICE);
-        connectivityManager = Shadow.extract(manager);
-        connectivityManager.clearAllNetworks();
+        manager = (ConnectivityManager) RuntimeEnvironment.getApplication()
+                .getSystemService(Context.CONNECTIVITY_SERVICE);
+        shadowManager = Shadow.extract(manager);
+        shadowManager.clearAllNetworks();
     }
 
     @Test
-    public void bypassableVpnWithoutUnderlyingNetworksUsesWifi() throws Exception {
-        addNetwork(1, NetworkCapabilities.TRANSPORT_CELLULAR, false, false);
-        Network wifi = addNetwork(2, NetworkCapabilities.TRANSPORT_WIFI, false, false);
-        addNetwork(3, NetworkCapabilities.TRANSPORT_VPN, true, true);
+    public void prefersWifi() throws Exception {
+        addNetwork(TYPE_MOBILE, TRANSPORT_CELLULAR);
+        Network wifi = addNetwork(TYPE_WIFI, TRANSPORT_WIFI);
+        setActive(addVpn(true));
 
-        assertEquals(wifi, getBypassNetwork());
+        assertEquals(wifi, getBypassNetwork(AUTOMATIC));
     }
 
     @Test
-    public void nonBypassableVpnDoesNotBypass() throws Exception {
-        addNetwork(1, NetworkCapabilities.TRANSPORT_WIFI, false, false);
-        addNetwork(2, NetworkCapabilities.TRANSPORT_VPN, true, false);
+    public void nonBypassableVpnIsNotBypassed() throws Exception {
+        addNetwork(TYPE_WIFI, TRANSPORT_WIFI);
+        setActive(addVpn(false));
 
-        assertNull(getBypassNetwork());
+        assertNull(getBypassNetwork(AUTOMATIC));
     }
 
-    private Network addNetwork(int netId, int transport, boolean vpn, boolean bypassable) throws Exception {
-        Network network = ShadowNetwork.newInstance(netId);
+    @Test
+    public void vpnThatIsNotUsedByThisAppIsIgnored() throws Exception {
+        setActive(addNetwork(TYPE_WIFI, TRANSPORT_WIFI));
+        addVpn(true);
+
+        assertNull(getBypassNetwork(AUTOMATIC));
+    }
+
+    @Test
+    public void unusableNetworksAreSkipped() throws Exception {
+        Network mobile = addNetwork(TYPE_MOBILE, TRANSPORT_CELLULAR);
+        Network wifi = addNetwork(TYPE_WIFI, TRANSPORT_WIFI);
+        Network ethernet = addNetwork(TYPE_ETHERNET, TRANSPORT_ETHERNET);
+        setActive(addVpn(true));
+
+        removeCapability(wifi, NET_CAPABILITY_VALIDATED);
+        removeCapability(mobile, NET_CAPABILITY_FOREGROUND);
+        assertEquals(ethernet, getBypassNetwork(AUTOMATIC));
+
+        removeCapability(ethernet, NET_CAPABILITY_NOT_RESTRICTED);
+        assertNull(getBypassNetwork(AUTOMATIC));
+    }
+
+    @Test
+    public void networkDisabledInSettingsIsNotUsed() throws Exception {
+        Network mobile = addNetwork(TYPE_MOBILE, TRANSPORT_CELLULAR);
+        setActive(addVpn(true));
+
+        assertEquals(mobile, getBypassNetwork(AUTOMATIC));
+        assertNull(getBypassNetwork(DISABLED));
+    }
+
+    private Network getBypassNetwork(int networkMobile) {
+        int interval = 300000;
+        GcmPrefs prefs = new GcmPrefs(false, null, false, true, networkMobile,
+                AUTOMATIC, AUTOMATIC, AUTOMATIC, interval, interval, interval);
+        return McsService.getBypassNetwork(manager, prefs);
+    }
+
+    /**
+     * Uses the network type as the network id, because the shadow finds the active network that way.
+     */
+    private Network addNetwork(int type, int transport) {
+        Network network = ShadowNetwork.newInstance(type);
         NetworkCapabilities capabilities = ShadowNetworkCapabilities.newInstance();
         ShadowNetworkCapabilities shadowCapabilities = Shadow.extract(capabilities);
         shadowCapabilities.addTransportType(transport);
-        shadowCapabilities.addCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET);
-        shadowCapabilities.addCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED);
-        if (vpn) {
-            Class<?> vpnTransportClass = Class.forName("android.net.VpnTransportInfo");
-            Constructor<?> constructor = vpnTransportClass.getDeclaredConstructor(
-                    int.class, String.class, boolean.class, boolean.class);
-            constructor.setAccessible(true);
-            TransportInfo transportInfo = (TransportInfo) constructor.newInstance(1, "test", bypassable, false);
-            shadowCapabilities.setTransportInfo(transportInfo);
-        }
-        connectivityManager.addNetwork(network, null);
-        connectivityManager.setNetworkCapabilities(network, capabilities);
+        shadowCapabilities.addCapability(NET_CAPABILITY_INTERNET);
+        shadowCapabilities.addCapability(NET_CAPABILITY_VALIDATED);
+        shadowCapabilities.addCapability(NET_CAPABILITY_NOT_RESTRICTED);
+        shadowCapabilities.addCapability(NET_CAPABILITY_FOREGROUND);
+        shadowManager.addNetwork(network, ShadowNetworkInfo.newInstance(
+                NetworkInfo.DetailedState.CONNECTED, type, 0, true, NetworkInfo.State.CONNECTED));
+        shadowManager.setNetworkCapabilities(network, capabilities);
         return network;
     }
 
-    private Network getBypassNetwork() throws Exception {
-        Method method = McsService.class.getDeclaredMethod("getBypassNetwork");
-        method.setAccessible(true);
-        return (Network) method.invoke(service);
+    private Network addVpn(boolean bypassable) throws Exception {
+        Network network = addNetwork(TYPE_VPN, TRANSPORT_VPN);
+        Constructor<?> constructor = Class.forName("android.net.VpnTransportInfo").getDeclaredConstructor(
+                int.class, String.class, boolean.class, boolean.class);
+        constructor.setAccessible(true);
+        ShadowNetworkCapabilities shadowCapabilities = Shadow.extract(manager.getNetworkCapabilities(network));
+        shadowCapabilities.setTransportInfo((TransportInfo) constructor.newInstance(1, "test", bypassable, false));
+        return network;
+    }
+
+    private void setActive(Network network) {
+        shadowManager.setActiveNetworkInfo(manager.getNetworkInfo(network));
+    }
+
+    private void removeCapability(Network network, int capability) {
+        ShadowNetworkCapabilities shadowCapabilities = Shadow.extract(manager.getNetworkCapabilities(network));
+        shadowCapabilities.removeCapability(capability);
     }
 }

@@ -30,6 +30,7 @@ import android.net.ConnectivityManager;
 import android.net.Network;
 import android.net.NetworkCapabilities;
 import android.net.NetworkInfo;
+import android.net.TransportInfo;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.IBinder;
@@ -67,6 +68,7 @@ import org.microg.gms.gcm.mcs.LoginResponse;
 import org.microg.gms.gcm.mcs.Setting;
 
 import java.io.Closeable;
+import java.io.IOException;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.net.InetSocketAddress;
@@ -496,92 +498,73 @@ public class McsService extends Service implements Handler.Callback {
         }
     }
 
+    // Morphe MicroG changes start: Connect outside of a VPN if the VPN allows it
+    /**
+     * @return The network to use instead of the VPN, or null if no VPN applies to this app,
+     * the VPN does not allow to bypass it, or there is no other usable network.
+     */
     @Nullable
-    private Network getBypassNetwork() {
-        if (SDK_INT < 29) return null;
+    static Network getBypassNetwork(ConnectivityManager cm, GcmPrefs prefs) {
+        // Before Android 14 apps cannot find out if a VPN is bypassable.
+        if (SDK_INT < 34) return null;
 
-        ConnectivityManager cm = (ConnectivityManager) getSystemService(Context.CONNECTIVITY_SERVICE);
-        Network[] networks = cm.getAllNetworks();
-        if (networks == null) return null;
+        // Check only the active network. The list of all networks also has VPNs that do not apply
+        // to this app, such as the VPN of a work profile.
+        NetworkCapabilities activeCapabilities = cm.getNetworkCapabilities(cm.getActiveNetwork());
+        if (activeCapabilities == null
+                || !activeCapabilities.hasTransport(NetworkCapabilities.TRANSPORT_VPN)
+                || !isBypassableVpn(activeCapabilities.getTransportInfo())) {
+            return null;
+        }
 
-        for (Network vpnNetwork : networks) {
-            NetworkCapabilities capabilities = cm.getNetworkCapabilities(vpnNetwork);
-            if (capabilities == null || !capabilities.hasTransport(NetworkCapabilities.TRANSPORT_VPN)) {
+        Network bypassNetwork = null;
+        for (Network network : cm.getAllNetworks()) {
+            NetworkCapabilities capabilities = cm.getNetworkCapabilities(network);
+            if (capabilities == null || !isUsableBypassNetwork(capabilities)
+                    || !prefs.isEnabledFor(cm.getNetworkInfo(network))) {
                 continue;
             }
-
-            try {
-                Method getTransportInfo = NetworkCapabilities.class.getMethod("getTransportInfo");
-                Method getUnderlyingNetworks = NetworkCapabilities.class.getMethod("getUnderlyingNetworks");
-                Object transportInfo = getTransportInfo.invoke(capabilities);
-                if (transportInfo == null
-                        || !"android.net.VpnTransportInfo".equals(transportInfo.getClass().getName())) {
-                    continue;
-                }
-
-                Method isBypassable = transportInfo.getClass().getMethod("isBypassable");
-                if (!Boolean.TRUE.equals(isBypassable.invoke(transportInfo))) continue;
-
-                Object underlyingNetworks = getUnderlyingNetworks.invoke(capabilities);
-                if (underlyingNetworks instanceof List) {
-                    for (Object item : (List<?>) underlyingNetworks) {
-                        if (!(item instanceof Network)) continue;
-                        Network network = (Network) item;
-                        if (isUsableUnderlyingNetwork(cm, network)) {
-                            return network;
-                        }
-                    }
-                }
-
-                // Apps can receive a bypassable VPN without its underlying networks.
-                // In that case, choose a validated non-VPN network instead, preferring Wi-Fi.
-                Network fallbackNetwork = null;
-                for (Network network : networks) {
-                    if (network.equals(vpnNetwork) || !isUsableUnderlyingNetwork(cm, network)) continue;
-                    if (fallbackNetwork == null) fallbackNetwork = network;
-                    NetworkCapabilities networkCapabilities = cm.getNetworkCapabilities(network);
-                    if (networkCapabilities.hasTransport(NetworkCapabilities.TRANSPORT_WIFI)) {
-                        fallbackNetwork = network;
-                        break;
-                    }
-                }
-                if (fallbackNetwork != null) {
-                    return fallbackNetwork;
-                }
-            } catch (Exception e) {
-                Log.w(TAG, "Unable to determine the bypassable VPN network", e);
-            }
+            if (capabilities.hasTransport(NetworkCapabilities.TRANSPORT_WIFI)) return network;
+            if (bypassNetwork == null) bypassNetwork = network;
         }
-        return null;
+        return bypassNetwork;
     }
 
-    private boolean isUsableUnderlyingNetwork(ConnectivityManager cm, Network network) {
-        NetworkCapabilities capabilities = cm.getNetworkCapabilities(network);
-        return capabilities != null
-                && capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
+    @RequiresApi(34)
+    private static boolean isBypassableVpn(@Nullable TransportInfo transportInfo) {
+        if (transportInfo == null) return false;
+        try {
+            // VpnTransportInfo is a system API. It is not in the SDK, but apps can access it.
+            return (boolean) transportInfo.getClass().getMethod("isBypassable").invoke(transportInfo);
+        } catch (Exception e) {
+            Log.w(TAG, "Could not check if the VPN is bypassable", e);
+            return false;
+        }
+    }
+
+    @RequiresApi(28)
+    private static boolean isUsableBypassNetwork(NetworkCapabilities capabilities) {
+        return capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
                 && capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)
+                // Apps without additional permissions cannot use restricted or background networks.
+                && capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_NOT_RESTRICTED)
+                && capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_FOREGROUND)
                 && !capabilities.hasTransport(NetworkCapabilities.TRANSPORT_VPN);
     }
+    // Morphe MicroG changes end
 
-    private void connect(int port) throws Exception {
-        this.wasTornDown = false;
-
+    /**
+     * @param network Network to connect with, or null to use the active network.
+     */
+    private void openSocket(@Nullable Network network, int port) throws Exception {
         logd(this, "Starting MCS connection to port " + port + "...");
         // RE changes start
         Socket socket = new Socket();
-        Network bypassNetwork = getBypassNetwork();
-        if (bypassNetwork != null) {
-            logd(this, "MCS will bypass VPN using " + bypassNetwork);
-            try {
-                bypassNetwork.bindSocket(socket);
-                socket.connect(new InetSocketAddress(bypassNetwork.getByName(SERVICE_HOST), port),
-                        CONNECT_TIMEOUT_MS);
-            } catch (Exception e) {
-                Log.w(TAG, "Failed to connect MCS over the bypass network; using the active network", e);
-                socket.close();
-                socket = new Socket();
-                socket.connect(new InetSocketAddress(SERVICE_HOST, port), CONNECT_TIMEOUT_MS);
-            }
+        // Set the field already here, so closeAll() closes the socket if anything below fails.
+        sslSocket = socket;
+        if (network != null) {
+            network.bindSocket(socket);
+            socket.connect(new InetSocketAddress(network.getByName(SERVICE_HOST), port), CONNECT_TIMEOUT_MS);
         } else {
             socket.connect(new InetSocketAddress(SERVICE_HOST, port), CONNECT_TIMEOUT_MS);
         }
@@ -593,6 +576,31 @@ public class McsService extends Service implements Handler.Callback {
         sslSocket.setSoTimeout(0);
         // RE changes end
         logd(this, "Activated SSL with " + SERVICE_HOST + ":" + port);
+    }
+
+    private void connect(int port) throws Exception {
+        this.wasTornDown = false;
+
+        // Morphe MicroG changes start: Connect outside of a VPN if the VPN allows it
+        ConnectivityManager cm = (ConnectivityManager) getSystemService(Context.CONNECTIVITY_SERVICE);
+        GcmPrefs prefs = GcmPrefs.get(this);
+        Network bypassNetwork = getBypassNetwork(cm, prefs);
+        if (bypassNetwork != null) {
+            logd(this, "MCS will bypass VPN using " + bypassNetwork);
+            try {
+                openSocket(bypassNetwork, port);
+                // Use the heartbeat settings of the network that is really used
+                activeNetworkPref = prefs.getNetworkPrefForInfo(cm.getNetworkInfo(bypassNetwork));
+            } catch (IOException e) {
+                Log.w(TAG, "Failed to connect MCS over the bypass network; using the active network", e);
+                closeAll();
+                openSocket(null, port);
+            }
+        } else {
+            openSocket(null, port);
+        }
+        // Morphe MicroG changes end
+
         inputStream = new McsInputStream(sslSocket.getInputStream(), rootHandler);
         outputStream = new McsOutputStream(sslSocket.getOutputStream(), rootHandler);
         inputStream.start();
