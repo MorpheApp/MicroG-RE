@@ -23,6 +23,7 @@ import android.content.ContentValues
 import android.content.Context
 import android.net.Uri
 import android.os.ParcelFileDescriptor
+import android.util.Log
 import android.util.LruCache
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
@@ -40,6 +41,7 @@ import java.io.File
 import java.io.IOException
 import java.util.concurrent.TimeUnit
 
+private const val TAG = "ProfileStore"
 internal const val PROFILE_FILE = "profile_info.pb"
 private const val PHOTO_PREFIX = "avatar-"
 private val PHOTO_TTL = TimeUnit.HOURS.toMillis(6)
@@ -82,9 +84,11 @@ internal class ProfileStore(
      */
     suspend fun open(context: Context, pkg: String, path: MobStorePath): ParcelFileDescriptor {
         val parts = path.segments
-        require(path.isProfile && parts.size == 6)
+        require(path.isProfile)
+        // Clients only handle a missing file, so do not reject paths that never have a profile.
+        if (parts.size != 6) throw NoSuchFileException(path.file)
         val type = parts[2].substringBefore(':')
-        require(type == AuthConstants.DEFAULT_ACCOUNT_TYPE)
+        if (type != AuthConstants.DEFAULT_ACCOUNT_TYPE) throw NoSuchFileException(path.file)
         val account = Account(parts[2].substringAfter(':', ""), type)
         val key = Key(context.filesDir, account)
         return lock(key).withLock {
@@ -182,8 +186,9 @@ internal class ProfileStore(
             // both generations have the same verified owner and source URL.
             try {
                 replace(File(target.parentFile, ".previous"), "${current.name}\n${old.name}\n${now()}".toByteArray())
-            } catch (_: IOException) {
+            } catch (e: IOException) {
                 // The new pair has committed. An optional grace period must not undo it.
+                Log.w(TAG, "Could not keep the previous photo", e)
             }
         }
         prune(target, current, previousPhoto(target, current))
@@ -209,9 +214,8 @@ internal class ProfileStore(
         if (!profile.isFile || profile.length() !in 1..65536L) return null
         val uri = try {
             MdiSyncProfileInfo.ADAPTER.decode(profile.readBytes()).photoUris?.uri1
-        } catch (_: IOException) {
-            null
-        } catch (_: RuntimeException) {
+        } catch (e: Exception) {
+            Log.w(TAG, "Could not read the published profile", e)
             null
         } ?: return null
         val name = Uri.parse(uri).lastPathSegment ?: return null
@@ -224,7 +228,8 @@ internal class ProfileStore(
         if (current == null || marker.canonicalFile != marker || !marker.isFile || marker.length() !in 1..512L) return null
         val fields = try {
             marker.readLines()
-        } catch (_: IOException) {
+        } catch (e: IOException) {
+            Log.w(TAG, "Could not read the previous photo", e)
             return null
         }
         if (fields.size != 3 || fields[0] != current.name) return null
@@ -249,7 +254,8 @@ internal class ProfileStore(
         }
         val bytes = try {
             download(url)?.takeIf(ProfilePhoto::valid)
-        } catch (_: IOException) {
+        } catch (e: IOException) {
+            Log.w(TAG, "Photo download failed", e)
             null
         }
         currentCoroutineContext().ensureActive()

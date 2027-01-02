@@ -14,6 +14,7 @@ import android.util.Log
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
+import org.microg.gms.auth.AuthConstants
 
 internal data class OwnerProfileSnapshot(
     val accountName: String,
@@ -28,10 +29,20 @@ internal object OwnerProfileHelper {
     private const val TAG = "OwnerProfileHelper"
 
     fun readSnapshot(context: Context, accountName: String): OwnerProfileSnapshot? = try {
-        DatabaseHelper(context).use { readSnapshot(it, accountName) }
-    } catch (_: Exception) {
-        Log.w(TAG, "readSnapshot failed")
+        withDatabase(context) { readSnapshot(it, accountName) }
+    } catch (e: Exception) {
+        Log.w(TAG, "readSnapshot failed", e)
         null
+    }
+
+    // SQLiteOpenHelper is AutoCloseable only since API 29, use() throws a ClassCastException before that.
+    private inline fun <T> withDatabase(context: Context, block: (DatabaseHelper) -> T): T {
+        val helper = DatabaseHelper(context)
+        try {
+            return block(helper)
+        } finally {
+            helper.close()
+        }
     }
 
     private fun readSnapshot(db: DatabaseHelper, accountName: String): OwnerProfileSnapshot? =
@@ -58,7 +69,7 @@ internal object OwnerProfileHelper {
     fun currentId(context: Context, account: Account): String? {
         val am = AccountManager.get(context)
         if (account !in am.getAccountsByType(account.type)) return null
-        return am.getUserData(account, "GoogleUserId")?.takeIf { it.isNotBlank() }
+        return am.getUserData(account, AuthConstants.GOOGLE_USER_ID)?.takeIf { it.isNotBlank() }
     }
 
     suspend fun getOrRefreshSnapshot(
@@ -71,29 +82,39 @@ internal object OwnerProfileHelper {
             return verified
         }
         // An explicit sync can recover stale rows and accounts which have since added a photo.
-        // A missing authenticator ID can only be established by auth itself, never by the cache.
         val values = try {
             fetch(context, account)
         } catch (e: CancellationException) {
             throw e
-        } catch (_: Exception) {
-            Log.w(TAG, "Owner metadata refresh failed")
+        } catch (e: Exception) {
+            Log.w(TAG, "Owner metadata refresh failed", e)
             null
         }
         currentCoroutineContext().ensureActive()
-        val current = currentId(context, account) ?: return null
+        var current = currentId(context, account)
         if (id != null && id != current) return null
         if (values == null) return verified
-        if (values.getAsString("account_name") != account.name || values.getAsString("gaia_id") != current) return null
+        val fetchedId = values.getAsString("gaia_id")
+        if (values.getAsString("account_name") != account.name || fetchedId.isNullOrBlank()) return null
+        if (current == null) {
+            // Signing in normally stores the ID. If it did not, use the ID that belongs to the token
+            // of this account, same as LoginActivity. Without it the account never gets a profile.
+            val am = AccountManager.get(context)
+            if (account !in am.getAccountsByType(account.type)) return null
+            am.setUserData(account, AuthConstants.GOOGLE_USER_ID, fetchedId)
+            current = fetchedId
+        }
+        if (fetchedId != current) return null
 
-        // Do not overwrite a newer login or check-in that completed during the request.
-        DatabaseHelper(context).use { helper ->
+        withDatabase(context) { helper ->
             val db = helper.writableDatabase
             db.beginTransaction()
             try {
-                if (readSnapshot(helper, account.name) != existing) return null
-                val row = db.insertWithOnConflict(DatabaseHelper.OWNERS_TABLE, null, values, SQLiteDatabase.CONFLICT_REPLACE)
-                if (row == -1L) return null
+                // Do not overwrite a newer login or check-in that completed during the request, use its row.
+                if (readSnapshot(helper, account.name) == existing) {
+                    val row = db.insertWithOnConflict(DatabaseHelper.OWNERS_TABLE, null, values, SQLiteDatabase.CONFLICT_REPLACE)
+                    if (row == -1L) return null
+                }
                 currentCoroutineContext().ensureActive()
                 if (currentId(context, account) != current) return null
                 db.setTransactionSuccessful()

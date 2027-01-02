@@ -92,6 +92,7 @@ internal class MdiSyncServiceImpl(
         if (Binder.getCallingUid() != callingUid ||
             context.packageManager.getPackagesForUid(callingUid)?.contains(callingPackage) != true ||
             !PackageUtils.callerHasGooglePackagePermission(context, GooglePackagePermission.OWNER)) {
+            Log.w(TAG, "sync: no access for $callingPackage")
             callbacks.complete(Status(CommonStatusCodes.DEVELOPER_ERROR))
             return
         }
@@ -104,11 +105,13 @@ internal class MdiSyncServiceImpl(
             try {
                 val account = resolveAccount()
                 if (account == null) {
+                    Log.w(TAG, "sync: no matching account")
                     callbacks.complete(Status(CommonStatusCodes.SIGN_IN_REQUIRED, "No account"))
                     return@launch
                 }
                 val response = store.sync(context, callingPackage, account)
                 if (response == null) {
+                    Log.w(TAG, "sync: no profile available")
                     callbacks.complete(Status(CommonStatusCodes.NETWORK_ERROR, "Profile not available"))
                     return@launch
                 }
@@ -116,7 +119,7 @@ internal class MdiSyncServiceImpl(
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                Log.w(TAG, "Profile sync failed")
+                Log.w(TAG, "sync failed for $callingPackage", e)
                 callbacks.complete(Status.INTERNAL_ERROR)
             }
         }
@@ -126,7 +129,7 @@ internal class MdiSyncServiceImpl(
         try {
             onSyncComplete(status, result)
         } catch (e: RemoteException) {
-            Log.w(TAG, "sync: callback failed")
+            Log.w(TAG, "sync: callback failed", e)
         }
     }
 

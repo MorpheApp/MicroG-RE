@@ -27,6 +27,9 @@ internal class MobStorePath(filesDir: File, callingPackage: String, val segments
     val isProfile = segments.take(2) == listOf("managed", "mdisync") &&
             segments.drop(3).take(2) == listOf("profilesync", "public")
 
+    /** If this is "managed", "managed/mdisync" or anything below it. */
+    val isProfileParent = segments.zip(listOf("managed", "mdisync")).all { (a, b) -> a == b }
+
     init {
         require(segments.isNotEmpty())
         val base = filesDir.canonicalFile

@@ -79,7 +79,7 @@ internal class MobStoreFileServiceImpl(
     override fun openFileDescriptor(callbacks: IMobStoreFileCallbacks?, request: OpenFileDescriptorRequest?) {
         if (callbacks == null) return
         var opened: ParcelFileDescriptor? = null
-        val status = runOperation("openFileDescriptor") {
+        val status = runOperation("openFileDescriptor", request?.uri) {
             val path = resolve(request?.uri)
             if (path.isProfile) {
                 // Check Binder identity before switching threads. Legacy profiles may need network I/O.
@@ -87,7 +87,7 @@ internal class MobStoreFileServiceImpl(
                         PackageUtils.callerHasGooglePackagePermission(context, GooglePackagePermission.OWNER))
                 scope.launch(Dispatchers.IO) {
                     var profile: ParcelFileDescriptor? = null
-                    val result = runOperation("openProfile") {
+                    val result = runOperation("openProfile", request?.uri) {
                         profile = store.open(context, callingPackage, path)
                     }
                     callbacks.opened(result, profile)
@@ -108,8 +108,8 @@ internal class MobStoreFileServiceImpl(
 
     override fun deleteFile(callbacks: IMobStoreFileCallbacks?, request: DeleteFileRequest?) {
         if (callbacks == null) return
-        val status = runOperation("deleteFile") {
-            val target = writable(request?.uri)
+        val status = runOperation("deleteFile", request?.uri) {
+            val target = writable(request?.uri).file
             if (!target.exists()) throw NoSuchFileException(target)
             require(!target.isDirectory)
             if (!target.delete()) throw IOException("Unable to delete $target")
@@ -119,11 +119,14 @@ internal class MobStoreFileServiceImpl(
 
     override fun rename(callbacks: IMobStoreFileCallbacks?, request: RenameRequest?) {
         if (callbacks == null) return
-        val status = runOperation("rename") {
-            val from = writable(request?.from)
-            val to = writable(request?.to)
+        val status = runOperation("rename", request?.from) {
+            val fromPath = writable(request?.from)
+            val toPath = writable(request?.to)
+            val from = fromPath.file
+            val to = toPath.file
             if (!from.exists()) throw NoSuchFileException(from)
-            require(from.isFile)
+            // Moving a parent directory would bypass the protection of the profile files.
+            require(from.isFile || !fromPath.isProfileParent && !toPath.isProfileParent)
             createParentDirectory(to)
             // Atomically replaces an existing target, which is left untouched if the rename fails.
             if (!from.renameTo(to)) throw IOException("Unable to rename $from to $to")
@@ -160,24 +163,28 @@ internal class MobStoreFileServiceImpl(
         return MobStorePath.resolve(context.filesDir, callingPackage, uri)
     }
 
-    private fun writable(uri: Uri?): File {
-        val path = resolve(uri)
-        require(!path.isProfile)
-        return path.file
-    }
+    private fun writable(uri: Uri?): MobStorePath = resolve(uri).also { require(!it.isProfile) }
 
-    private inline fun runOperation(name: String, operation: () -> Unit): Status = try {
+    /** Path of the uri for logging. The third segment is the account, which is not logged. */
+    private fun describe(uri: Uri?): String? = uri?.pathSegments
+        ?.mapIndexed { index, segment -> if (index == 2) "<account>" else segment }
+        ?.joinToString("/")
+
+    private inline fun runOperation(name: String, uri: Uri?, operation: () -> Unit): Status = try {
         operation()
+        Log.d(TAG, "$name: ${describe(uri)} for $callingPackage")
         Status.SUCCESS
     } catch (e: NoSuchFileException) {
+        // Clients open files to check whether they exist, so this is expected.
+        Log.d(TAG, "$name: file not found, ${describe(uri)} for $callingPackage")
         Status(STATUS_FILE_NOT_FOUND, "File not found")
     } catch (e: CancellationException) {
         throw e
     } catch (e: IllegalArgumentException) {
-        Log.w(TAG, "$name rejected")
+        Log.w(TAG, "$name: rejected ${describe(uri)} for $callingPackage", e)
         Status(CommonStatusCodes.DEVELOPER_ERROR, "Invalid request")
     } catch (e: Exception) {
-        Log.w(TAG, "$name failed")
+        Log.w(TAG, "$name failed: ${describe(uri)} for $callingPackage", e)
         Status.INTERNAL_ERROR
     }
 
@@ -185,7 +192,7 @@ internal class MobStoreFileServiceImpl(
         try {
             callback()
         } catch (e: RemoteException) {
-            Log.w(TAG, "Unable to send result")
+            Log.w(TAG, "Unable to send result to $callingPackage", e)
         }
     }
 

@@ -25,6 +25,8 @@ import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.util.Log;
 
+import androidx.annotation.Nullable;
+
 import com.google.android.gms.common.Scopes;
 
 import org.json.JSONObject;
@@ -157,12 +159,13 @@ public class PeopleManager {
             }
             return values.getAsString("gaia_id");
         } catch (Exception e) {
-            Log.w(TAG, "Could not load owner information");
+            Log.w(TAG, "Could not load owner information", e);
             return null;
         }
     }
 
     // Fetch separately so MDI can verify the account again before updating the People row.
+    @Nullable
     static ContentValues fetchUserInfo(Context context, Account account) throws Exception {
         String auth = getUserInfoAuthKey(context, account);
         if (auth == null || auth.isEmpty()) return null;
@@ -172,7 +175,11 @@ public class PeopleManager {
             conn.setReadTimeout(30000);
             conn.setInstanceFollowRedirects(false);
             conn.addRequestProperty("Authorization", "Bearer " + auth);
-            if (conn.getResponseCode() != HttpURLConnection.HTTP_OK) return null;
+            int responseCode = conn.getResponseCode();
+            if (responseCode != HttpURLConnection.HTTP_OK) {
+                Log.w(TAG, "Could not load owner information, response code " + responseCode);
+                return null;
+            }
             JSONObject info;
             try (InputStream input = conn.getInputStream()) {
                 info = new JSONObject(new String(Utils.readStreamToEnd(input)));
@@ -204,7 +211,7 @@ public class PeopleManager {
                 AuthResponse response = authManager.requestAuthWithBackgroundResolution(false);
                 result = response.auth;
             } catch (IOException e) {
-                Log.w(TAG, "Owner authorization failed");
+                Log.w(TAG, "Owner authorization failed", e);
                 return null;
             }
         }

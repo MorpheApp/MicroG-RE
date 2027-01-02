@@ -31,6 +31,7 @@ import android.os.Binder
 import android.os.Bundle
 import android.os.IBinder
 import android.os.ParcelFileDescriptor
+import android.util.Base64
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.LifecycleRegistry
@@ -339,20 +340,38 @@ class ProfileStoreTest : LifecycleOwner {
     }
 
     @Test
-    fun missingIdNeedsIndependentAuthenticatorBinding() {
+    fun missingIdIsNeverTakenFromTheCachedRow() {
         accounts.setUserData(account, "GoogleUserId", null)
-        metadata = { refreshed("456") }
+        metadata = { null }
         assertEquals(CommonStatusCodes.NETWORK_ERROR, sync().first)
         assertNull(accounts.getUserData(account, "GoogleUserId"))
         assertFalse(path.file.exists())
-        assertEquals("123", OwnerProfileHelper.readSnapshot(context, account.name)?.gaiaId)
-        // The authenticator, not the cached row, establishes the ID during token refresh.
+        // The user info request of the account establishes the ID.
+        metadata = { refreshed("789") }
+        assertEquals(0, sync().first)
+        assertEquals("789", accounts.getUserData(account, "GoogleUserId"))
+        assertEquals("789", info().profile!!.entries.single().person!!.personId)
+        // So does the token refresh before it.
+        accounts.setUserData(account, "GoogleUserId", null)
         metadata = {
             accounts.setUserData(account, "GoogleUserId", "456")
             refreshed("456")
         }
         assertEquals(0, sync().first)
         assertEquals("456", info().profile!!.entries.single().person!!.personId)
+    }
+
+    @Test
+    fun newerRowWrittenDuringMetadataRequestIsUsed() {
+        owner(photo = null)
+        metadata = {
+            owner(photo = "$url-checkin")
+            refreshed("123")
+        }
+        val (status, data) = sync()
+        assertEquals(0, status)
+        val person = MdiSyncProfileResponse.ADAPTER.decode(data!!).entries.single().person!!
+        assertEquals("$url-checkin", person.photos.single().url)
     }
 
     @Test
@@ -489,7 +508,9 @@ class ProfileStoreTest : LifecycleOwner {
     @Test
     fun invalidResponsesNeverProduceDanglingUris() = runBlocking {
         assertTrue(ProfilePhoto.valid(bitmap(Color.RED, format = Bitmap.CompressFormat.JPEG)))
-        for (bad in listOf(null, "invalid".toByteArray(), image.copyOf(image.size - 1),
+        assertTrue(ProfilePhoto.valid(bitmap(Color.RED, format = Bitmap.CompressFormat.JPEG) + ByteArray(8)))
+        assertTrue(ProfilePhoto.valid(Base64.decode("R0lGODlhAQABAIAAAP8AAP///yH5BAAAAAAALAAAAAABAAEAAAICRAEAOw==", 0)))
+        for (bad in listOf(null, "invalid".toByteArray(), image.copyOf(image.size / 2),
                 bitmap(Color.RED, 1537), ByteArray(ProfilePhoto.MAX_BYTES + 1))) {
             result = bad
             time += 61000
@@ -524,6 +545,26 @@ class ProfileStoreTest : LifecycleOwner {
         assertEquals(0, open(uri).first)
         assertEquals(33500, open(uri, "test.other").first)
         assertEquals(10, open(uri, "test.unrelated").first)
+        assertEquals(33500, open(path.uri().replace("app.morphe", "com.google")).first)
+    }
+
+    @Test
+    fun renameDirectories() = runBlocking {
+        val root = "android://${Constants.GMS_PACKAGE_NAME}"
+        suspend fun rename(from: String, to: String): Int {
+            val cb = Callback()
+            MobStoreFileServiceImpl(context, pkg, this@runBlocking, store)
+                .rename(cb, RenameRequest(Uri.parse("$root/$from"), Uri.parse("$root/$to")))
+            return cb.done.await().first
+        }
+        store.sync(context, pkg, account)
+        assertEquals(0, open("$root/files/test/shared/file", mode = 1).first)
+        assertEquals(0, rename("files/test", "files/renamed"))
+        assertEquals(0, open("$root/files/renamed/shared/file").first)
+        assertEquals(10, rename("managed", "files/moved"))
+        assertEquals(10, rename("managed/mdisync", "files/moved"))
+        assertEquals(10, rename("files/renamed", "managed/mdisync"))
+        assertEquals(0, open(path.uri()).first)
     }
 
     @Test

@@ -51,7 +51,10 @@ public abstract class BaseService extends LifecycleService {
                 } catch (Exception e) {
                     // Sometimes we need to define the correct ClassLoader before unparcel(). Ignore those.
                 }
-                Log.d(TAG, "bound by: " + request.packageName);
+                // The account and extras of the request are private and not logged.
+                Log.d(TAG, "bound by: " + request.packageName + ", service=" + service
+                        + ", gmsVersion=" + request.gmsVersion
+                        + ", apiFeatures=" + Arrays.toString(request.apiFeatures));
                 BaseService.this.handleServiceRequest(callback, request, service);
             }
         };
