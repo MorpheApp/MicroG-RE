@@ -13,6 +13,9 @@ configurations {
 
 dependencies {
     implementation "com.squareup.wire:wire-runtime:$wireVersion"
+    implementation "com.squareup.okhttp3:okhttp:$okHttpVersion"
+    testImplementation "junit:junit:4.13.2"
+    testImplementation "org.robolectric:robolectric:4.14.1"
     implementation "de.hdodenhof:circleimageview:1.3.0"
 
     implementation project(':fake-signature')

@@ -1,0 +1,399 @@
+/*
+ * Copyright 2026 Morphe.
+ * https://github.com/MorpheApp/morphe-microg
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+package org.microg.gms.mdisync
+
+import android.accounts.Account
+import android.accounts.AccountManager
+import android.content.ContentValues
+import android.content.Context
+import android.content.ContextWrapper
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.graphics.Bitmap
+import android.graphics.Color
+import android.net.Uri
+import android.os.Binder
+import android.os.Bundle
+import android.os.IBinder
+import android.os.ParcelFileDescriptor
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleOwner
+import androidx.lifecycle.LifecycleRegistry
+import com.google.android.gms.common.api.CommonStatusCodes
+import com.google.android.gms.common.api.Status
+import com.google.android.gms.common.internal.ConnectionInfo
+import com.google.android.gms.common.internal.GetServiceRequest
+import com.google.android.gms.common.internal.IGmsCallbacks
+import com.google.android.gms.common.internal.IGmsServiceBroker
+import com.google.android.gms.mdisync.SyncRequest
+import com.google.android.gms.mdisync.SyncResult
+import com.google.android.gms.mdisync.internal.IMdiSyncCallbacks
+import com.google.android.gms.mdisync.internal.IMdiSyncService
+import com.google.android.gms.mobstore.IMobStoreFileCallbacks
+import com.google.android.gms.mobstore.IMobStoreFileService
+import com.google.android.gms.mobstore.OpenFileDescriptorRequest
+import com.google.android.gms.mobstore.OpenFileDescriptorResponse
+import com.google.android.gms.mobstore.RenameRequest
+import kotlinx.coroutines.*
+import org.junit.Assert.*
+import org.junit.Before
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.microg.gms.BaseService
+import org.microg.gms.auth.AuthConstants
+import org.microg.gms.common.Constants
+import org.microg.gms.mdisync.proto.MdiSyncProfileInfo
+import org.microg.gms.mdisync.proto.MdiSyncProfileResponse
+import org.microg.gms.mobstore.MobStoreFileService
+import org.microg.gms.mobstore.MobStoreFileServiceImpl
+import org.microg.gms.mobstore.MobStorePath
+import org.microg.gms.people.DatabaseHelper
+import org.microg.gms.people.OwnerProfileHelper
+import org.robolectric.Robolectric
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.Shadows.shadowOf
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+import java.io.ByteArrayOutputStream
+import java.io.File
+import java.io.IOException
+import java.nio.file.Files
+import java.util.concurrent.TimeUnit
+import java.util.concurrent.atomic.AtomicInteger
+
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [34], manifest = Config.NONE)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+class ProfileStoreTest : LifecycleOwner {
+    override val lifecycle = LifecycleRegistry.createUnsafe(this)
+    private val account = Account("a+test@example.invalid", AuthConstants.DEFAULT_ACCOUNT_TYPE)
+    private val pkg = "test.reader"
+    private val url = "https://lh3.googleusercontent.com/a/sample"
+    private var authorized = true
+    private val context = object : ContextWrapper(RuntimeEnvironment.getApplication()) {
+        override fun checkCallingPermission(permission: String) =
+            if (authorized && permission.endsWith(".EXTENDED_ACCESS")) PackageManager.PERMISSION_GRANTED
+            else PackageManager.PERMISSION_DENIED
+    }
+    private val accounts = AccountManager.get(context)
+    private val path = MobStorePath(context.filesDir, pkg, listOf("managed", "mdisync",
+        "${account.type}:${account.name}", "profilesync", "public", PROFILE_FILE))
+    private val image = bitmap(Color.GREEN)
+    private var result: ByteArray? = image
+    private val calls = AtomicInteger()
+    private var time = 0L
+    private val store = ProfileStore({ calls.incrementAndGet(); result }, { time })
+
+    @Before
+    fun setup() {
+        lifecycle.currentState = Lifecycle.State.CREATED
+        shadowOf(context.packageManager).setPackagesForUid(Binder.getCallingUid(), pkg, "test.other")
+        owner()
+    }
+
+    private fun bitmap(color: Int, width: Int = 2, format: Bitmap.CompressFormat = Bitmap.CompressFormat.PNG): ByteArray {
+        val bitmap = Bitmap.createBitmap(width, 2, Bitmap.Config.ARGB_8888)
+        bitmap.eraseColor(color)
+        val out = ByteArrayOutputStream()
+        assertTrue(bitmap.compress(format, 90, out))
+        bitmap.recycle()
+        return out.toByteArray()
+    }
+
+    private fun owner(user: Account = account, id: String = "123", photo: String? = url) {
+        if (user !in accounts.accounts) accounts.addAccountExplicitly(user, null, null)
+        accounts.setUserData(user, "GoogleUserId", id)
+        DatabaseHelper(context).putOwner(ContentValues().apply {
+            put("account_name", user.name)
+            put("gaia_id", id)
+            put("display_name", "Test Owner")
+            put("avatar", photo)
+        })
+    }
+
+    private fun sync(operation: Int = 1, uid: Int = Binder.getCallingUid()): Pair<Int, ByteArray?> {
+        val done = CompletableDeferred<Pair<Int, ByteArray?>>()
+        MdiSyncServiceImpl(context, pkg, account, lifecycle, store, uid).sync(object : IMdiSyncCallbacks.Stub() {
+            override fun onSyncComplete(status: Status, result: SyncResult?) {
+                done.complete(status.statusCode to result?.data)
+            }
+        }, SyncRequest(operation, null, null, 0), null)
+        return runBlocking { withTimeout(5000) { done.await() } }
+    }
+
+    private class Callback(private val read: Boolean = true) : IMobStoreFileCallbacks.Stub() {
+        val done = CompletableDeferred<Pair<Int, ByteArray?>>()
+        override fun onFileDescriptorOpened(status: Status, response: OpenFileDescriptorResponse?) {
+            done.complete(status.statusCode to response?.fileDescriptor?.let {
+                if (read) ParcelFileDescriptor.AutoCloseInputStream(it).readBytes() else null
+            })
+        }
+        override fun onDeleted(status: Status) { done.complete(status.statusCode to null) }
+        override fun onRenamed(status: Status) { done.complete(status.statusCode to null) }
+    }
+
+    private fun open(uri: String, caller: String = pkg, mode: Int = 0, uid: Int = Binder.getCallingUid()) = runBlocking {
+        val cb = Callback(mode == 0)
+        MobStoreFileServiceImpl(context, caller, this, store, uid)
+            .openFileDescriptor(cb, OpenFileDescriptorRequest(Uri.parse(uri), mode))
+        withTimeout(5000) { cb.done.await() }
+    }
+
+    private fun info() = MdiSyncProfileInfo.ADAPTER.decode(checkNotNull(open(path.uri()).second))
+
+    private fun connect(service: BaseService, id: Int, caller: String): IBinder? {
+        var connected: IBinder? = null
+        val broker = IGmsServiceBroker.Stub.asInterface(service.onBind(Intent()))
+        broker.getService(object : IGmsCallbacks.Stub() {
+            override fun onPostInitComplete(status: Int, binder: IBinder?, params: Bundle?) { connected = binder }
+            override fun onAccountValidationComplete(status: Int, params: Bundle?) = Unit
+            override fun onPostInitCompleteWithConnectionInfo(status: Int, binder: IBinder?, info: ConnectionInfo?) {
+                connected = binder
+            }
+        }, GetServiceRequest(id).apply {
+            packageName = caller
+            account = this@ProfileStoreTest.account
+            extras = Bundle()
+        })
+        return connected
+    }
+
+    @Test
+    fun bindBothServicesThroughBroker() = runBlocking {
+        val mdi = Robolectric.buildService(MdiSyncService::class.java).create()
+        val mob = Robolectric.buildService(MobStoreFileService::class.java).create()
+        val caller = Constants.GMS_PACKAGE_NAME
+        val pm = shadowOf(context.packageManager)
+        pm.setPackagesForUid(Binder.getCallingUid(), pkg)
+        assertThrows(SecurityException::class.java) { connect(mdi.get(), 215, caller) }
+        assertNull(connect(mdi.get(), 215, pkg))
+        pm.setPackagesForUid(Binder.getCallingUid(), caller)
+        // Seed the private directory with a fresh synthetic image. Neither service needs a network.
+        time = System.currentTimeMillis()
+        store.sync(context, caller, account)
+        val sync = IMdiSyncService.Stub.asInterface(connect(mdi.get(), 215, caller))
+        val files = IMobStoreFileService.Stub.asInterface(connect(mob.get(), 160, caller))
+        val done = CompletableDeferred<Int>()
+        sync.sync(object : IMdiSyncCallbacks.Stub() {
+            override fun onSyncComplete(status: Status, result: SyncResult?) { done.complete(status.statusCode) }
+        }, SyncRequest(1, null, null, 0), null)
+        assertEquals(0, withTimeout(5000) { done.await() })
+        suspend fun read(uri: String): ByteArray {
+            val cb = Callback()
+            files.openFileDescriptor(cb, OpenFileDescriptorRequest(Uri.parse(uri), 0))
+            return withTimeout(5000) { cb.done.await() }.second!!
+        }
+        val profile = MdiSyncProfileInfo.ADAPTER.decode(read(path.uri()))
+        assertArrayEquals(image, read(profile.photoUris!!.uri1!!))
+        mdi.destroy()
+        mob.destroy()
+        Unit
+    }
+
+    @Test
+    fun syncAndResolveAllPhotoSlots() {
+        val (status, data) = sync()
+        assertEquals(0, status)
+        val info = info()
+        assertArrayEquals(data, info.profile!!.encode())
+        val person = MdiSyncProfileResponse.ADAPTER.decode(data!!).entries.single().person!!
+        assertEquals("123", person.metadata!!.ownerId)
+        assertEquals("Test Owner", person.names.single().displayName)
+        assertEquals(url, person.photos.single().url)
+        val slots = info.photoUris!!
+        for (uri in listOf(slots.uri1, slots.uri2, slots.uri3, slots.uri4, slots.uri5, slots.uri6)) {
+            assertTrue(uri!!.startsWith("android://${Constants.GMS_PACKAGE_NAME}/managed/mdisync/app.morphe%3Aa%2Btest%40example.invalid/"))
+            assertArrayEquals(image, open(uri).second)
+        }
+        assertEquals(1, calls.get())
+        assertEquals(CommonStatusCodes.ERROR, sync(operation = 2).first)
+    }
+
+    @Test
+    fun repairBeforeSyncAndRecoverMissingOrCorruptFile() {
+        path.file.parentFile!!.mkdirs()
+        val owner = checkNotNull(OwnerProfileHelper.readSnapshot(context, account.name))
+        val legacy = MdiSyncProfileInfo(profile = buildProfileResponse(owner))
+        path.file.writeBytes(legacy.encode())
+        val repaired = info()
+        assertEquals(legacy.profile, repaired.profile)
+        val uri = repaired.photoUris!!.uri1!!
+        val file = MobStorePath.resolve(context.filesDir, pkg, Uri.parse(uri)).file
+        file.writeText("corrupt")
+        assertNull(open(uri).second)
+        assertEquals(uri, info().photoUris!!.uri1)
+        assertTrue(file.delete())
+        assertEquals(uri, info().photoUris!!.uri1)
+        assertArrayEquals(image, open(uri).second)
+        assertEquals(1, calls.get())
+    }
+
+    @Test
+    fun checkedOnEveryReadAndMutation() = runBlocking {
+        store.sync(context, pkg, account)
+        val uri = info().photoUris!!.uri1!!
+        assertEquals(33500, open(uri, "test.other").first)
+        assertEquals(33500, open(path.uri(), "test.other").first)
+        assertEquals(10, open(uri, mode = 1).first)
+        assertEquals(10, open(path.uri(), mode = 1).first)
+        assertEquals(10, open(uri, uid = -1).first)
+        assertEquals(10, sync(uid = -1).first)
+        val cb = Callback()
+        MobStoreFileServiceImpl(context, pkg, this, store).rename(cb, RenameRequest(Uri.parse(uri), Uri.parse("android://${Constants.GMS_PACKAGE_NAME}/other")))
+        assertEquals(10, cb.done.await().first)
+        authorized = false
+        assertEquals(10, open(uri).first)
+        assertEquals(10, open(path.uri()).first)
+        assertEquals(10, sync().first)
+    }
+
+    @Test
+    fun removalAndIdentityChange() = runBlocking {
+        store.sync(context, pkg, account)
+        val uri = info().photoUris!!.uri1!!
+        accounts.removeAccountExplicitly(account)
+        accounts.addAccountExplicitly(account, null, null)
+        accounts.setUserData(account, "GoogleUserId", null)
+        assertEquals(33500, open(path.uri()).first)
+        accounts.setUserData(account, "GoogleUserId", "different")
+        assertEquals(33500, open(uri).first)
+        assertEquals(33500, open(path.uri()).first)
+        owner(photo = null)
+        assertEquals(0, sync().first)
+        assertNull(info().photoUris)
+        assertTrue(info().profile!!.entries.single().person!!.photos.isEmpty())
+        assertEquals(33500, open(uri).first)
+        assertEquals(1, calls.get())
+        accounts.removeAccountExplicitly(account)
+        assertEquals(33500, open(path.uri()).first)
+        assertFalse(path.file.exists())
+        assertEquals(CommonStatusCodes.SIGN_IN_REQUIRED, sync().first)
+    }
+
+    @Test
+    fun refreshOutageAndRecovery() = runBlocking {
+        store.sync(context, pkg, account)
+        val old = info().photoUris!!.uri1!!
+        time += TimeUnit.HOURS.toMillis(7)
+        result = null
+        assertEquals(old, info().photoUris!!.uri1)
+        assertArrayEquals(image, open(old).second)
+        assertEquals(2, calls.get())
+        ProfileStore({ null }).sync(context, pkg, account)
+        assertArrayEquals(image, open(old).second)
+        time += 61000
+        result = bitmap(Color.BLUE)
+        val new = info().photoUris!!.uri1!!
+        assertNotEquals(old, new)
+        assertArrayEquals(result, open(new).second)
+        assertEquals(33500, open(old).first)
+        assertEquals(2, path.file.parentFile!!.list()!!.size)
+    }
+
+    @Test
+    fun invalidResponsesNeverProduceDanglingUris() = runBlocking {
+        assertTrue(ProfilePhoto.valid(bitmap(Color.RED, format = Bitmap.CompressFormat.JPEG)))
+        for (bad in listOf(null, "invalid".toByteArray(), image.copyOf(image.size - 1),
+                bitmap(Color.RED, 1537), ByteArray(ProfilePhoto.MAX_BYTES + 1))) {
+            result = bad
+            time += 61000
+            store.sync(context, pkg, account)
+            val info = info()
+            assertNull(info.photoUris)
+            assertEquals(url, info.profile!!.entries.single().person!!.photos.single().url)
+        }
+        assertEquals(5, calls.get())
+    }
+
+    @Test
+    fun diskTtlAndUrlChange() = runBlocking {
+        time = 10_000
+        store.sync(context, pkg, account)
+        val old = info().photoUris!!.uri1!!
+        val restarted = ProfileStore({ calls.incrementAndGet(); image }, { time })
+        restarted.sync(context, pkg, account)
+        assertEquals(1, calls.get())
+        owner(photo = "$url-new")
+        assertEquals(33500, open(old).first)
+        restarted.sync(context, pkg, account)
+        assertEquals(2, calls.get())
+        val changed = MdiSyncProfileInfo.ADAPTER.decode(path.file.readBytes())
+        assertNotEquals(old, changed.photoUris!!.uri1)
+    }
+
+    @Test
+    fun ordinaryMobStoreFilesStillWork() {
+        val uri = "android://${Constants.GOOGLE_GMS_PACKAGE_NAME}/managed/test/other/file"
+        assertEquals(0, open(uri, mode = 1).first)
+        assertEquals(0, open(uri).first)
+        assertEquals(33500, open(uri, "test.other").first)
+        assertEquals(10, open(uri, "test.unrelated").first)
+    }
+
+    @Test
+    fun concurrentPackagesShareOneFetchAndSeparateDiskFiles() = runBlocking {
+        val other = Account("b@example.invalid", account.type)
+        owner(other, "456")
+        val pending = CompletableDeferred<Unit>()
+        val shared = ProfileStore({ calls.incrementAndGet(); pending.await(); image })
+        val jobs = List(8) { async(Dispatchers.IO) { shared.sync(context, "test.app$it", account) } }
+        pending.complete(Unit)
+        jobs.awaitAll()
+        assertEquals(1, calls.get())
+        shared.sync(context, pkg, other)
+        assertEquals(2, calls.get())
+        assertFalse(path.file.exists())
+        assertTrue(MobStorePath(context.filesDir, "test.app0", path.segments).file.isFile)
+    }
+
+    @Test
+    fun staleAndCancelledDownloadsCannotPublish() = runBlocking {
+        val started = CompletableDeferred<Unit>()
+        val finish = CompletableDeferred<Unit>()
+        val delayed = ProfileStore({ started.complete(Unit); finish.await(); image })
+        val job = launch { delayed.sync(context, pkg, account) }
+        started.await()
+        job.cancelAndJoin()
+        assertFalse(path.file.exists())
+        val changed = ProfileStore({ owner(photo = null); image })
+        assertThrows(IOException::class.java) { runBlocking { changed.sync(context, pkg, account) } }
+        assertFalse(path.file.exists())
+    }
+
+    @Test
+    fun failedCommitLeavesNoOrphan() {
+        path.file.mkdirs()
+        assertEquals(CommonStatusCodes.INTERNAL_ERROR, sync().first)
+        assertTrue(path.file.isDirectory)
+        assertEquals(listOf(PROFILE_FILE), path.file.parentFile!!.list()!!.toList())
+    }
+
+    @Test
+    fun rejectTraversalAndSymlinks() {
+        for (part in listOf("..", "%2F", "%00", "%2e%2e", "%5c")) {
+            assertEquals(10, open("android://${Constants.GMS_PACKAGE_NAME}/managed/$part/file").first)
+        }
+        val link = File(context.filesDir, "mobstore/$pkg")
+        link.parentFile!!.mkdirs()
+        Files.createSymbolicLink(link.toPath(), context.cacheDir.toPath())
+        assertEquals(10, open(path.uri()).first)
+        assertEquals(CommonStatusCodes.INTERNAL_ERROR, sync().first)
+        assertFalse(File(context.cacheDir, "managed").exists())
+    }
+}

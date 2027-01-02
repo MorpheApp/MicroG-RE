@@ -41,7 +41,7 @@ internal object OwnerProfileHelper {
                 )
             }
         } catch (e: Exception) {
-            Log.w(TAG, "readSnapshot failed for $accountName", e)
+            Log.w(TAG, "readSnapshot failed")
             null
         } finally {
             db.close()
@@ -50,13 +50,14 @@ internal object OwnerProfileHelper {
 
     fun getOrRefreshSnapshot(context: Context, account: Account): OwnerProfileSnapshot? {
         val existing = readSnapshot(context, account.name)
-        if (existing != null && !existing.displayName.isNullOrEmpty() && !existing.avatarUrl.isNullOrEmpty()) {
+        // An owner without a photo is valid. Do not fetch account metadata on every sync.
+        if (existing != null && !existing.gaiaId.isNullOrEmpty() && !existing.displayName.isNullOrEmpty()) {
             return existing
         }
         runCatching {
             PeopleManager.loadUserInfo(context, account)
         }.onFailure {
-            Log.w(TAG, "loadUserInfo failed for ${account.name}", it)
+            Log.w(TAG, "loadUserInfo failed")
         }
         return readSnapshot(context, account.name) ?: existing
     }
