@@ -127,7 +127,7 @@ public class PeopleManager {
             outputStream.close();
             return file;
         } catch (Exception e) {
-            Log.w(TAG, e);
+            Log.w(TAG, "Could not load owner avatar");
             return null;
         }
 
@@ -146,20 +146,20 @@ public class PeopleManager {
             int rowsAffected = db.update(DatabaseHelper.OWNERS_TABLE, contentValues, "account_name = ?", new String[]{accountName});
             Log.d(TAG, "updateOwnerAvatar affected: " + rowsAffected);
         } catch (Exception e) {
-            Log.e(TAG, "Error updating avatar: " + e.getMessage());
+            Log.e(TAG, "Error updating avatar");
         }
     }
 
     public static String loadUserInfo(Context context, Account account) {
         try {
-            ContentValues values = fetchUserInfo(context, account);
+            ContentValues values = fetchUserInfo(account, getUserInfoAuthKey(context, account));
             if (values == null) return null;
             try (DatabaseHelper db = new DatabaseHelper(context)) {
                 db.putOwner(values);
             }
             return values.getAsString("gaia_id");
         } catch (Exception e) {
-            Log.w(TAG, "Could not load owner information", e);
+            Log.w(TAG, "Could not load owner information");
             return null;
         }
     }
@@ -167,7 +167,14 @@ public class PeopleManager {
     // Fetch separately so MDI can verify the account again before updating the People row.
     @Nullable
     static ContentValues fetchUserInfo(Context context, Account account) throws Exception {
-        String auth = getUserInfoAuthKey(context, account);
+        // MDI must not install an ID or token from an in-flight request on a replacement account.
+        AuthManager authManager = new AuthManager(context, account.name, Constants.GOOGLE_GMS_PACKAGE_NAME, USERINFO_SCOPE);
+        authManager.persistAuthResponse = false;
+        return fetchUserInfo(account, getUserInfoAuthKey(authManager));
+    }
+
+    @Nullable
+    private static ContentValues fetchUserInfo(Account account, String auth) throws Exception {
         if (auth == null || auth.isEmpty()) return null;
         HttpURLConnection conn = (HttpURLConnection) new URL(USERINFO_URL).openConnection();
         try {
@@ -203,7 +210,10 @@ public class PeopleManager {
     }
 
     public static String getUserInfoAuthKey(Context context, Account account) {
-        AuthManager authManager = new AuthManager(context, account.name, Constants.GOOGLE_GMS_PACKAGE_NAME, USERINFO_SCOPE);
+        return getUserInfoAuthKey(new AuthManager(context, account.name, Constants.GOOGLE_GMS_PACKAGE_NAME, USERINFO_SCOPE));
+    }
+
+    private static String getUserInfoAuthKey(AuthManager authManager) {
         authManager.setPermitted(true);
         String result = authManager.getAuthToken();
         if (result == null) {
@@ -211,7 +221,7 @@ public class PeopleManager {
                 AuthResponse response = authManager.requestAuthWithBackgroundResolution(false);
                 result = response.auth;
             } catch (IOException e) {
-                Log.w(TAG, "Owner authorization failed", e);
+                Log.w(TAG, "Owner authorization failed");
                 return null;
             }
         }

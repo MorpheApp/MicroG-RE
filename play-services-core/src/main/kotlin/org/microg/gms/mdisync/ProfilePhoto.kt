@@ -63,7 +63,7 @@ internal object ProfilePhoto {
         var next = url.toHttpUrlOrNull() ?: return@withTimeoutOrNull null
         repeat(3) {
             if (!allowed(next)) {
-                Log.w(TAG, "Photo host not supported: ${next.host}")
+                Log.w(TAG, "Photo host not supported")
                 return@withTimeoutOrNull null
             }
             val result = fetch(calls.newCall(Request.Builder().url(next).build())) ?: return@withTimeoutOrNull null
@@ -79,7 +79,7 @@ internal object ProfilePhoto {
         continuation.invokeOnCancellation { call.cancel() }
         call.enqueue(object : Callback {
             override fun onFailure(call: Call, e: IOException) {
-                Log.w(TAG, "Photo download failed", e)
+                Log.w(TAG, "Photo download failed")
                 continuation.resume(null)
             }
 
@@ -95,8 +95,8 @@ internal object ProfilePhoto {
                         }
                         Result(bytes = source.readByteArray())
                     }
-                } catch (e: IOException) {
-                    Log.w(TAG, "Photo download failed", e)
+                } catch (_: IOException) {
+                    Log.w(TAG, "Photo download failed")
                     null
                 }
                 continuation.resume(result)
@@ -106,9 +106,9 @@ internal object ProfilePhoto {
 
     fun valid(bytes: ByteArray): Boolean = try {
         decode(bytes)
-    } catch (e: Exception) {
+    } catch (_: Exception) {
         // Platform codecs may throw on malformed input even during the bounds pass.
-        Log.w(TAG, "Photo is not a valid image", e)
+        Log.w(TAG, "Photo is not a valid image")
         false
     }
 

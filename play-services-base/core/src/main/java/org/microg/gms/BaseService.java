@@ -51,10 +51,7 @@ public abstract class BaseService extends LifecycleService {
                 } catch (Exception e) {
                     // Sometimes we need to define the correct ClassLoader before unparcel(). Ignore those.
                 }
-                // The account and extras of the request are private and not logged.
-                Log.d(TAG, "bound by: " + request.packageName + ", service=" + service
-                        + ", gmsVersion=" + request.gmsVersion
-                        + ", apiFeatures=" + Arrays.toString(request.apiFeatures));
+                Log.d(TAG, "service=" + service + ", gmsVersion=" + request.gmsVersion);
                 BaseService.this.handleServiceRequest(callback, request, service);
             }
         };
@@ -63,7 +60,6 @@ public abstract class BaseService extends LifecycleService {
     @Override
     public IBinder onBind(Intent intent) {
         super.onBind(intent);
-        Log.d(TAG, "onBind: " + intent);
         return broker.asBinder();
     }
 

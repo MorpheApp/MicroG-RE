@@ -186,9 +186,9 @@ internal class ProfileStore(
             // both generations have the same verified owner and source URL.
             try {
                 replace(File(target.parentFile, ".previous"), "${current.name}\n${old.name}\n${now()}".toByteArray())
-            } catch (e: IOException) {
+            } catch (_: IOException) {
                 // The new pair has committed. An optional grace period must not undo it.
-                Log.w(TAG, "Could not keep the previous photo", e)
+                Log.w(TAG, "Could not keep the previous photo")
             }
         }
         prune(target, current, previousPhoto(target, current))
@@ -214,8 +214,8 @@ internal class ProfileStore(
         if (!profile.isFile || profile.length() !in 1..65536L) return null
         val uri = try {
             MdiSyncProfileInfo.ADAPTER.decode(profile.readBytes()).photoUris?.uri1
-        } catch (e: Exception) {
-            Log.w(TAG, "Could not read the published profile", e)
+        } catch (_: Exception) {
+            Log.w(TAG, "Could not read the published profile")
             null
         } ?: return null
         val name = Uri.parse(uri).lastPathSegment ?: return null
@@ -228,8 +228,8 @@ internal class ProfileStore(
         if (current == null || marker.canonicalFile != marker || !marker.isFile || marker.length() !in 1..512L) return null
         val fields = try {
             marker.readLines()
-        } catch (e: IOException) {
-            Log.w(TAG, "Could not read the previous photo", e)
+        } catch (_: IOException) {
+            Log.w(TAG, "Could not read the previous photo")
             return null
         }
         if (fields.size != 3 || fields[0] != current.name) return null
@@ -254,8 +254,8 @@ internal class ProfileStore(
         }
         val bytes = try {
             download(url)?.takeIf(ProfilePhoto::valid)
-        } catch (e: IOException) {
-            Log.w(TAG, "Photo download failed", e)
+        } catch (_: IOException) {
+            Log.w(TAG, "Photo download failed")
             null
         }
         currentCoroutineContext().ensureActive()

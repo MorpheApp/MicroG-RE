@@ -30,8 +30,8 @@ internal object OwnerProfileHelper {
 
     fun readSnapshot(context: Context, accountName: String): OwnerProfileSnapshot? = try {
         withDatabase(context) { readSnapshot(it, accountName) }
-    } catch (e: Exception) {
-        Log.w(TAG, "readSnapshot failed", e)
+    } catch (_: Exception) {
+        Log.w(TAG, "readSnapshot failed")
         null
     }
 
@@ -86,30 +86,24 @@ internal object OwnerProfileHelper {
             fetch(context, account)
         } catch (e: CancellationException) {
             throw e
-        } catch (e: Exception) {
-            Log.w(TAG, "Owner metadata refresh failed", e)
+        } catch (_: Exception) {
+            Log.w(TAG, "Owner metadata refresh failed")
             null
         }
         currentCoroutineContext().ensureActive()
-        var current = currentId(context, account)
+        // A new Account with the same name and type compares equal. Only login or an
+        // independent authentication can establish its ID, never this request or a People row.
+        val current = currentId(context, account) ?: return null
         if (id != null && id != current) return null
         if (values == null) return verified
-        val fetchedId = values.getAsString("gaia_id")
-        if (values.getAsString("account_name") != account.name || fetchedId.isNullOrBlank()) return null
-        if (current == null) {
-            // Signing in normally stores the ID. If it did not, use the ID that belongs to the token
-            // of this account, same as LoginActivity. Without it the account never gets a profile.
-            val am = AccountManager.get(context)
-            if (account !in am.getAccountsByType(account.type)) return null
-            am.setUserData(account, AuthConstants.GOOGLE_USER_ID, fetchedId)
-            current = fetchedId
-        }
-        if (fetchedId != current) return null
+        if (values.getAsString("account_name") != account.name || values.getAsString("gaia_id") != current) return null
 
         withDatabase(context) { helper ->
             val db = helper.writableDatabase
             db.beginTransaction()
             try {
+                currentCoroutineContext().ensureActive()
+                if (currentId(context, account) != current) return null
                 // Do not overwrite a newer login or check-in that completed during the request, use its row.
                 if (readSnapshot(helper, account.name) == existing) {
                     val row = db.insertWithOnConflict(DatabaseHelper.OWNERS_TABLE, null, values, SQLiteDatabase.CONFLICT_REPLACE)
@@ -122,6 +116,8 @@ internal object OwnerProfileHelper {
                 db.endTransaction()
             }
         }
-        return readSnapshot(context, account.name)?.takeIf { it.gaiaId == current }
+        return readSnapshot(context, account.name)?.takeIf {
+            it.gaiaId == current && currentId(context, account) == current
+        }
     }
 }

@@ -57,6 +57,8 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.microg.gms.BaseService
 import org.microg.gms.auth.AuthConstants
+import org.microg.gms.auth.AuthManager
+import org.microg.gms.auth.AuthResponse
 import org.microg.gms.common.Constants
 import org.microg.gms.mdisync.proto.MdiSyncProfileInfo
 import org.microg.gms.mdisync.proto.MdiSyncProfileResponse
@@ -71,6 +73,7 @@ import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
+import org.robolectric.shadows.ShadowLog
 import java.io.ByteArrayOutputStream
 import java.io.File
 import java.io.IOException
@@ -346,19 +349,105 @@ class ProfileStoreTest : LifecycleOwner {
         assertEquals(CommonStatusCodes.NETWORK_ERROR, sync().first)
         assertNull(accounts.getUserData(account, "GoogleUserId"))
         assertFalse(path.file.exists())
-        // The user info request of the account establishes the ID.
+        // A userinfo response alone is not proof that the account survived the request.
         metadata = { refreshed("789") }
-        assertEquals(0, sync().first)
-        assertEquals("789", accounts.getUserData(account, "GoogleUserId"))
-        assertEquals("789", info().profile!!.entries.single().person!!.personId)
-        // So does the token refresh before it.
-        accounts.setUserData(account, "GoogleUserId", null)
+        assertEquals(CommonStatusCodes.NETWORK_ERROR, sync().first)
+        assertNull(accounts.getUserData(account, "GoogleUserId"))
+        assertFalse(path.file.exists())
+        // Independent authentication can establish an ID during the request.
         metadata = {
             accounts.setUserData(account, "GoogleUserId", "456")
             refreshed("456")
         }
         assertEquals(0, sync().first)
         assertEquals("456", info().profile!!.entries.single().person!!.personId)
+    }
+
+    @Test
+    fun pendingTokenResponseCannotSetProfileIdentity() {
+        accounts.setUserData(account, "GoogleUserId", null)
+        val response = AuthResponse().apply { accountId = "456" }
+        val lookup = AuthManager(context, account.name, pkg, "oauth2:test")
+        lookup.persistAuthResponse = false
+        lookup.storeResponse(response)
+        assertNull(accounts.getUserData(account, "GoogleUserId"))
+        AuthManager(context, account.name, pkg, "oauth2:test").storeResponse(response)
+        assertEquals("456", accounts.getUserData(account, "GoogleUserId"))
+    }
+
+    @Test
+    fun replacementWithoutIdCannotInheritPendingOwner() {
+        assertEquals(0, sync().first)
+        val oldUri = info().photoUris!!.uri1!!
+        accounts.setUserData(account, "GoogleUserId", null)
+        metadata = {
+            check(accounts.removeAccountExplicitly(account))
+            check(accounts.addAccountExplicitly(account, null, null))
+            assertNull(accounts.getUserData(account, "GoogleUserId"))
+            refreshed("123")
+        }
+        assertEquals(CommonStatusCodes.NETWORK_ERROR, sync().first)
+        assertEquals(1, metadataCalls.get())
+        assertNull(accounts.getUserData(account, "GoogleUserId"))
+        assertEquals("Test Owner", OwnerProfileHelper.readSnapshot(context, account.name)?.displayName)
+        assertEquals(33500, open(path.uri()).first)
+        assertEquals(33500, open(oldUri).first)
+        accounts.setUserData(account, "GoogleUserId", "456")
+        metadata = { refreshed("456") }
+        assertEquals(0, sync().first)
+        assertEquals("456", info().profile!!.entries.single().person!!.personId)
+        assertEquals(33500, open(oldUri).first)
+    }
+
+    private fun assertPrivateLogs(tag: String, marker: String) {
+        val logs = ShadowLog.getLogsForTag(tag)
+        assertTrue(logs.isNotEmpty())
+        assertFalse(logs.any { marker in it.msg || it.throwable != null })
+    }
+
+    @Test
+    fun malformedMetadataStaysPrivate() {
+        owner(photo = null)
+        metadata = {
+            org.json.JSONObject("""{"name":"private-marker","picture":"https://example.invalid/test" """)
+            null
+        }
+        assertEquals(0, sync().first)
+        assertPrivateLogs("OwnerProfileHelper", "private-marker")
+    }
+
+    @Test
+    fun failedMobStoreWriteKeepsPathPrivate() {
+        val uri = "android://${Constants.GMS_PACKAGE_NAME}/managed/test/${account.name}/file"
+        assertEquals(0, open(uri, mode = 1).first)
+        assertNotEquals(0, open("$uri/child", mode = 1).first)
+        assertPrivateLogs("MobStoreFileService", account.name)
+    }
+
+    @Test
+    fun parallelMetadataRequestsCannotBootstrapFromAnUnboundResponse() = runBlocking {
+        accounts.setUserData(account, "GoogleUserId", null)
+        metadata = { refreshed("123") }
+        val results = listOf(pkg, "test.other").map { async(Dispatchers.IO) { store.sync(context, it, account) } }
+        assertTrue(results.awaitAll().all { it == null })
+        assertNull(accounts.getUserData(account, "GoogleUserId"))
+        assertFalse(path.file.exists())
+        assertFalse(MobStorePath(context.filesDir, "test.other", path.segments).file.exists())
+    }
+
+    @Test
+    fun cancelledMetadataRefreshLeavesOwnerAlone() = runBlocking {
+        owner(photo = null)
+        val job = launch(start = CoroutineStart.LAZY) { store.sync(context, pkg, account) }
+        metadata = {
+            job.cancel()
+            refreshed("123")
+        }
+        job.start()
+        job.join()
+        assertTrue(job.isCancelled)
+        assertNull(OwnerProfileHelper.readSnapshot(context, account.name)?.avatarUrl)
+        assertFalse(path.file.exists())
     }
 
     @Test

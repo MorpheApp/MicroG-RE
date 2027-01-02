@@ -28,6 +28,8 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
+import org.robolectric.shadows.ShadowLog
+import java.io.IOException
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34], manifest = Config.NONE)
@@ -42,6 +44,18 @@ class ProfilePhotoTest {
             assertFalse(ProfilePhoto.allowed(invalid.toHttpUrl()))
         }
         assertTrue(ProfilePhoto.allowed(url.toHttpUrl()))
+    }
+
+    @Test
+    fun failedImageRequestsDoNotLogHostsOrExceptions() = runBlocking {
+        val client = OkHttpClient.Builder().addInterceptor {
+            throw IOException("https://example.invalid/private-marker?token=private-marker")
+        }.build()
+        assertNull(ProfilePhoto.download("https://private-marker.invalid/photo", client))
+        assertNull(ProfilePhoto.download(url, client))
+        val logs = ShadowLog.getLogsForTag("ProfilePhoto")
+        assertTrue(logs.size >= 2)
+        assertFalse(logs.any { "private-marker" in it.msg || it.throwable != null })
     }
 
     @Test

@@ -64,7 +64,7 @@ class MdiSyncService : BaseService(TAG, GmsService.MDI_SYNC) {
     override fun handleServiceRequest(callback: IGmsCallbacks, request: GetServiceRequest, service: GmsService) {
         val callingPackage = PackageUtils.getAndCheckCallingPackageWithoutSpoofing(this, request.packageName)
         if (callingPackage == null || !PackageUtils.callerHasGooglePackagePermission(this, GooglePackagePermission.OWNER)) {
-            Log.w(TAG, "No access for $callingPackage, lacks permission.")
+            Log.w(TAG, "Missing owner permission")
             callback.onPostInitComplete(ConnectionResult.API_DISABLED_FOR_CONNECTION, null, null)
             return
         }
@@ -92,7 +92,7 @@ internal class MdiSyncServiceImpl(
         if (Binder.getCallingUid() != callingUid ||
             context.packageManager.getPackagesForUid(callingUid)?.contains(callingPackage) != true ||
             !PackageUtils.callerHasGooglePackagePermission(context, GooglePackagePermission.OWNER)) {
-            Log.w(TAG, "sync: no access for $callingPackage")
+            Log.w(TAG, "sync: no access")
             callbacks.complete(Status(CommonStatusCodes.DEVELOPER_ERROR))
             return
         }
@@ -118,8 +118,8 @@ internal class MdiSyncServiceImpl(
                 callbacks.complete(Status.SUCCESS, SyncResult(response.encode()))
             } catch (e: CancellationException) {
                 throw e
-            } catch (e: Exception) {
-                Log.w(TAG, "sync failed for $callingPackage", e)
+            } catch (_: Exception) {
+                Log.w(TAG, "sync failed")
                 callbacks.complete(Status.INTERNAL_ERROR)
             }
         }
@@ -128,8 +128,8 @@ internal class MdiSyncServiceImpl(
     private fun IMdiSyncCallbacks.complete(status: Status, result: SyncResult? = null) {
         try {
             onSyncComplete(status, result)
-        } catch (e: RemoteException) {
-            Log.w(TAG, "sync: callback failed", e)
+        } catch (_: RemoteException) {
+            Log.w(TAG, "sync: callback failed")
         }
     }
 

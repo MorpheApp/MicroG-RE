@@ -69,6 +69,8 @@ public class AuthManager {
     public boolean isGmsApp;
     public boolean ignoreStoredPermission = false;
     public boolean forceRefreshToken = false;
+    // A profile lookup can outlive the account that initiated it.
+    public boolean persistAuthResponse = true;
 
     public AuthManager(Context context, String accountName, String packageName, String service) {
         this.context = context;
@@ -272,7 +274,7 @@ public class AuthManager {
     }
 
     public void storeResponse(AuthResponse response) {
-        if (service.startsWith("weblogin:")) return;
+        if (!persistAuthResponse || service.startsWith("weblogin:")) return;
         if (response.accountId != null)
             setUserData("GoogleUserId", response.accountId);
         if (response.Sid != null)
@@ -490,7 +492,7 @@ public class AuthManager {
         if (!canUseToken()) {
             // Without a token, the caller asks the user for permission.
             response.auth = null;
-        } else if (service.startsWith(AuthConstants.SCOPE_OAUTH2) && response.auth != null && response.expiry > 0) {
+        } else if (persistAuthResponse && service.startsWith(AuthConstants.SCOPE_OAUTH2) && response.auth != null && response.expiry > 0) {
             String key = buildFamilyLinkTokenKey();
             getAccountManager().setAuthToken(getAccount(), key, response.auth);
             setUserData("EXP." + key, Long.toString(response.expiry));

@@ -58,7 +58,6 @@ class MobStoreFileService : BaseService(TAG, GmsService.MOBSTORE_FILE) {
                 callback.onPostInitComplete(CommonStatusCodes.DEVELOPER_ERROR, null, null)
                 return
             }
-        Log.d(TAG, "handleServiceRequest: caller=$callingPackage, features=${request.apiFeatures?.map { it.name }}")
         val binder = MobStoreFileServiceImpl(this, callingPackage, lifecycleScope).asBinder()
         callback.onPostInitCompleteWithConnectionInfo(
             CommonStatusCodes.SUCCESS,
@@ -79,7 +78,7 @@ internal class MobStoreFileServiceImpl(
     override fun openFileDescriptor(callbacks: IMobStoreFileCallbacks?, request: OpenFileDescriptorRequest?) {
         if (callbacks == null) return
         var opened: ParcelFileDescriptor? = null
-        val status = runOperation("openFileDescriptor", request?.uri) {
+        val status = runOperation("openFileDescriptor") {
             val path = resolve(request?.uri)
             if (path.isProfile) {
                 // Check Binder identity before switching threads. Legacy profiles may need network I/O.
@@ -87,7 +86,7 @@ internal class MobStoreFileServiceImpl(
                         PackageUtils.callerHasGooglePackagePermission(context, GooglePackagePermission.OWNER))
                 scope.launch(Dispatchers.IO) {
                     var profile: ParcelFileDescriptor? = null
-                    val result = runOperation("openProfile", request?.uri) {
+                    val result = runOperation("openProfile") {
                         profile = store.open(context, callingPackage, path)
                     }
                     callbacks.opened(result, profile)
@@ -108,7 +107,7 @@ internal class MobStoreFileServiceImpl(
 
     override fun deleteFile(callbacks: IMobStoreFileCallbacks?, request: DeleteFileRequest?) {
         if (callbacks == null) return
-        val status = runOperation("deleteFile", request?.uri) {
+        val status = runOperation("deleteFile") {
             val target = writable(request?.uri).file
             if (!target.exists()) throw NoSuchFileException(target)
             require(!target.isDirectory)
@@ -119,7 +118,7 @@ internal class MobStoreFileServiceImpl(
 
     override fun rename(callbacks: IMobStoreFileCallbacks?, request: RenameRequest?) {
         if (callbacks == null) return
-        val status = runOperation("rename", request?.from) {
+        val status = runOperation("rename") {
             val fromPath = writable(request?.from)
             val toPath = writable(request?.to)
             val from = fromPath.file
@@ -165,34 +164,28 @@ internal class MobStoreFileServiceImpl(
 
     private fun writable(uri: Uri?): MobStorePath = resolve(uri).also { require(!it.isProfile) }
 
-    /** Path of the uri for logging. The third segment is the account, which is not logged. */
-    private fun describe(uri: Uri?): String? = uri?.pathSegments
-        ?.mapIndexed { index, segment -> if (index == 2) "<account>" else segment }
-        ?.joinToString("/")
-
-    private inline fun runOperation(name: String, uri: Uri?, operation: () -> Unit): Status = try {
+    private inline fun runOperation(name: String, operation: () -> Unit): Status = try {
         operation()
-        Log.d(TAG, "$name: ${describe(uri)} for $callingPackage")
         Status.SUCCESS
-    } catch (e: NoSuchFileException) {
+    } catch (_: NoSuchFileException) {
         // Clients open files to check whether they exist, so this is expected.
-        Log.d(TAG, "$name: file not found, ${describe(uri)} for $callingPackage")
+        Log.d(TAG, "$name: file not found")
         Status(STATUS_FILE_NOT_FOUND, "File not found")
     } catch (e: CancellationException) {
         throw e
-    } catch (e: IllegalArgumentException) {
-        Log.w(TAG, "$name: rejected ${describe(uri)} for $callingPackage", e)
+    } catch (_: IllegalArgumentException) {
+        Log.w(TAG, "$name: rejected")
         Status(CommonStatusCodes.DEVELOPER_ERROR, "Invalid request")
-    } catch (e: Exception) {
-        Log.w(TAG, "$name failed: ${describe(uri)} for $callingPackage", e)
+    } catch (_: Exception) {
+        Log.w(TAG, "$name failed")
         Status.INTERNAL_ERROR
     }
 
     private inline fun respond(callback: () -> Unit) {
         try {
             callback()
-        } catch (e: RemoteException) {
-            Log.w(TAG, "Unable to send result to $callingPackage", e)
+        } catch (_: RemoteException) {
+            Log.w(TAG, "Unable to send result")
         }
     }
 
