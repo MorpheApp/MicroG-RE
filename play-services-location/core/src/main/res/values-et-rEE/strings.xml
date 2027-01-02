@@ -13,7 +13,7 @@
     <string name="pref_location_wifi_online_enabled_summary">Tuvasta Wi-Fi põhinev asukoht veebipõhise asukohateenuse abil.</string>
     <string name="pref_location_wifi_moving_enabled_title">Päring hotspotilt</string>
     <string name="pref_location_wifi_moving_enabled_summary">Tuvasta Wi-Fi asukoht otse toetatud hotspotidelt, kui oled ühendatud.</string>
-    <string name="pref_location_wifi_learning_enabled_title">Meelda GPS-ist</string>
+    <string name="pref_location_wifi_learning_enabled_title">Mäleta GPS-ist</string>
     <string name="pref_location_wifi_learning_enabled_summary">Salvesta Wi-Fi asukohad kohalikult, kui kasutatakse GPS-i.</string>
     <string name="pref_location_cell_online_enabled_title">Päring võrguteenuselt</string>
     <string name="pref_location_cell_online_enabled_summary">Laadi mobiilvõrgu mastide asukohad veebipõhise asukohateenuse kaudu.</string>
@@ -26,7 +26,7 @@
     <string name="pref_location_app_force_coarse_title">Sunni ligikaudne asukoht</string>
     <string name="pref_location_app_force_coarse_summary">Tagasta sellele rakendusele alati ligikaudsed asukohad, ignoreerides selle õiguste taset.</string>
     <string name="prefcat_app_last_location">Viimane teatatud asukoht</string>
-    <string name="location_settings_dialog_message_title_for_better_experience">Parema kogukustuse jaoks lülitage sisse seadme asukohateenus, mis kasutab microG asukohateenust</string>
+    <string name="location_settings_dialog_message_title_for_better_experience">Parema kogemuse jaoks lülitage sisse seadme asukohateenus, mis kasutab microG asukohateenust</string>
     <string name="location_settings_dialog_message_title_to_continue">Jätkamiseks lülitage sisse seadme asukohateenus, mis kasutab microG asukohateenust</string>
     <string name="location_settings_dialog_message_details_start_paragraph">Teie seadmel on vaja:</string>
     <string name="location_settings_dialog_message_location_services_gps_and_nlp">Kasutada GPS-i, Wi-Fi-d, mobiilvõrke ja sensoreid</string>
@@ -54,7 +54,7 @@
     <string name="pref_location_timeline_summary">"Registreeri perioodiliselt oma asukohateabe ja tee see saadaval Google Mapsi ajakavas."</string>
     <string name="pref_location_timeline_upload_title">Sünkroonimine Google\'i kontoga</string>
     <string name="pref_location_timeline_upload_summary">"Sünkroonige asukooajalugu Google'i serveritega, et seda saaksi kuvada teistel seadmetel."</string>
-    <!-- RE strings -->
+    <!-- Morphe MicroG strings -->
     <string name="prefcat_location_maps_title">Google Maps</string>
     <string name="pref_map_engine_title">Kaardi renderija</string>
     <!-- "Mapbox (MapLibre)" must be left untranslated .-->

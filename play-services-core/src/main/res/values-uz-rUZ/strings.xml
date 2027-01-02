@@ -17,24 +17,22 @@ Ma'lumotlaringiz yo'qolmaydi"</string>
     <string name="gms_settings_name">MicroG sozlamalari</string>
     <string name="gms_settings_summary">MicroG xizmatlarini sozlash.</string>
     <string name="just_a_sec">Bir soniya…</string>
-    <string name="ask_permission_tos">Davom etish orqali siz ushbu ilova va Google’ga ma―lumotlaringizdan ularning tegishli xizmat ko‘rsatish shartlari va maxfiylik siyosatiga muvofiq foydalanishga ruxsat berasiz.</string>
+    <string name="ask_permission_tos">Davom etish orqali siz ushbu ilova va Google’ga ma\'lumotlaringizdan ularning tegishli xizmat ko‘rsatish shartlari va maxfiylik siyosatiga muvofiq foydalanishga ruxsat berasiz.</string>
     <string name="ask_scope_permission_title"><xliff:g example="F-Droid">%1$s</xliff:g> quyidagini ishlatmoqchi:</string>
     <string name="ask_service_permission_title"><xliff:g example="F-Droid">%1$s</xliff:g> quyidagilardan foydalanishni xohlaydi:</string>
-    <string name="account_manager_title">Kechirasiz…</string>
-    <string name="sorry">Qurilmangiz sizni tizimga kiritish uchun Google serverlariga ulanishni o\'rnatmoqda.
-
-Bu bir necha soniya davom etishi mumkin.</string>
+    <string name="account_manager_title">Google hisoblari boshqaruvchisi</string>
+    <string name="sorry">Kechirasiz…</string>
     <string name="auth_before_connect">Google hisobini microG bilan ulang.\n\nKeling, Google hisobiga ulanamiz, <b>Sign in</b> tugmasidan foydalaning yoki agar sizda shu ishlab chiqaruvchi qurilmasi bo\'lsa, <b>Huawei</b> tugmasidan foydalaning. Tugmalardan birini bosish orqali hisobingizga kirish sahifasiga yo\'naltirilasiz.</string>
     <string name="auth_sign_in">Kirish</string>
-    <string name="auth_connecting">"Sizda tarmoq aloqasi yo'q.
+    <string name="auth_connecting">"Qurilmangiz sizni tizimga kiritish uchun Google serverlariga ulanishni o'rnatmoqda.
+
+Bu bir necha soniya davom etishi mumkin."</string>
+    <string name="no_network_error_desc">"Sizda tarmoq aloqasi yo'q.
 
 Bu vaqtinchalik muammo bo'lishi mumkin yoki Android qurilmangiz ma'lumot xizmatlari uchun sozlanmagan bo'lishi mumkin. Mobil tarmoqqa ulanganda qayta urinib ko'ring yoki Wi-Fi tarmog'iga ulaning."</string>
-    <string name="no_network_error_desc">"Google serverlari bilan aloqa qilishda muammo yuz berdi.
+    <string name="auth_general_error_desc">"Google serverlari bilan aloqa qilishda muammo yuz berdi.
 
 Keyinroq qayta urinib ko'ring."</string>
-    <string name="auth_general_error_desc">"Qurilmangiz ma'lumotlarni hisobingizga saqlash uchun Google bilan bog'lanmoqda.
-
-Bu bir necha daqiqa davom etishi mumkin."</string>
     <string name="auth_finalize">"Qurilmangiz hisobingizga ma'lumotni saqlash uchun Google bilan bog'lanmoqda.
 
 Bu bir necha daqiqa davom etishi mumkin."</string>
@@ -44,9 +42,9 @@ Bu bir necha daqiqa davom etishi mumkin."</string>
     <string name="auth_notification_content"><xliff:g example="F-Droid">%1$s</xliff:g> Google hisobingizga kirish uchun sizning ruxsatingizni talab qiladi.</string>
     <string name="auth_package_override_request_title"><b><xliff:g example="F-Droid">%1$s</xliff:g></b> ilovasiga <xliff:g example="account@example.com">%2$s</xliff:g> hisobiga imtiyozli kirishga ruxsat berilsinmi?</string>
     <string name="auth_package_override_request_message"><b><xliff:g example="F-Droid">%1$s</xliff:g></b> ilovasi hisobingizga <b><xliff:g example="F-Droid">%2$s</xliff:g></b> sifatida, ya\'ni <xliff:g example="F-Droid Inc.">%3$s</xliff:g> tomonidan ishlab chiqilgandek kirishga harakat qilmoqda. Bu unga hisobingizga imtiyozli kirish berishi mumkin.</string>
-    <string name="auth_action_notification_channel_name">Bu amalni bekor qilib bo\'lmaydi.</string>
-    <string name="auth_action_notification_channel_description">Profilingizni o\'chirib bo\'lmadi. Keyinroq qayta urinib ko\'ring.</string>
-    <string name="auth_action_notification_title">%1$s uchun ma\'lumotlarni o\'chirish</string>
+    <string name="auth_action_notification_channel_name">Google hisoblari bildirishnomalari</string>
+    <string name="auth_action_notification_channel_description">Google hisoblaringizdan biri ishlatishdan oldin qo\'shimcha sozlashni talab qilganda yoki hisob microG bilan mos kelmaganda xabar beradi.</string>
+    <string name="auth_action_notification_title">Hisob uchun harakat talab qilinadi</string>
     <string name="auth_action_notification_content">Google hisobingiz qo\'shimcha sozlashni talab qiladi.</string>
     <string name="auth_action_reauth_notification_title">Hisob uchun harakat talab qilinadi</string>
     <string name="auth_action_activity_header">Google hisobingizni sozlashni yakunlang</string>
@@ -74,7 +72,7 @@ Iltimos, parol, PIN-kod yoki grafik qulfni sozlang."</string>
     <string name="signin_picker_add_account_label">Boshqa hisob qo\'shish</string>
     <string name="signin_confirm_title">Sizga <xliff:g example="F-Droid">%1$s</xliff:g> sahifasiga kirishga ruxsat bering</string>
     <string name="signin_confirm_button_text">Ruxsat berish va ulashish</string>
-    <string name="signin_subtext_sharing">Davom etish uchun, microG sizning Google hisobingizdagi ismingiz, elektron pochta manzilingiz va profil rasmingizni <xliff:g example="F-Droid">%1$s</xliff:g> bilan baham ko\"radi.</string>
+    <string name="signin_subtext_sharing">Davom etish uchun, microG sizning Google hisobingizdagi ismingiz, elektron pochta manzilingiz va profil rasmingizni <xliff:g example="F-Droid">%1$s</xliff:g> bilan baham ko\'radi.</string>
     <string name="perm_status_broadcast_label">ichki holat xabarlarini tinglash</string>
     <string name="perm_gsf_read_gservices_label">Google xizmati konfiguratsiyasini o\'qish</string>
     <string name="perm_c2dm_receive_label">C2DM xabarlarini tinglash</string>
@@ -134,20 +132,20 @@ Iltimos, parol, PIN-kod yoki grafik qulfni sozlang."</string>
     <string name="prefs_account_privacy">Shaxsiy ma\'lumotlar &amp; maxfiylik</string>
     <string name="prefs_account_security">Tizimga kirish &amp; xavfsizlik</string>
     <string name="pref_auth_trust_google_title">Ilova ruxsatlari uchun Google\'ga ishonish</string>
-    <string name="pref_auth_trust_google_summary">O\"chirilgan bo\"lganda, ilovaning avtorizatsiya so\"rovi Google\"ga yuborilishidan oldin foydalanuvchidan tasdiq so\"raladi. Agar bu o\"chirilgan bo\"lsa, ba\"zi ilovalar Google hisobidan foydalana olmasligi mumkin.</string>
+    <string name="pref_auth_trust_google_summary">O\'chirilgan bo\'lganda, ilovaning avtorizatsiya so\'rovi Google\'ga yuborilishidan oldin foydalanuvchidan tasdiq so\'raladi. Agar bu o\'chirilgan bo\'lsa, ba\'zi ilovalar Google hisobidan foydalana olmasligi mumkin.</string>
     <string name="pref_auth_visible_title">Ilovalarga hisoblarni topishga ruxsat berish</string>
     <string name="pref_auth_visible_summary">Yoqilganda, ushbu qurilmadagi barcha ilovalar oldindan ruxsatsiz Google hisoblaringizning elektron pochta manzilini ko\'ra oladi.</string>
     <string name="pref_auth_include_android_id_title">Qurilma ro\'yxatidan o\'tishi orqali autentifikatsiya</string>
-    <string name="pref_auth_include_android_id_summary">O\"chirilgan bo\"lganda, autentifikatsiya so\"rovlari qurilma ro\"yxatidan o\"tkazilishi bilan bog\"lanmaydi, bu ruxsat etilmagan qurilmalarga tizimga kirish imkonini berishi mumkin, ammo kutilmagan oqibatlarga olib kelishi mumkin.</string>
+    <string name="pref_auth_include_android_id_summary">O\'chirilgan bo\'lganda, autentifikatsiya so\'rovlari qurilma ro\'yxatdan o\'tkazilishi bilan bog\'lanmaydi, bu ruxsat etilmagan qurilmalarga tizimga kirish imkonini berishi mumkin, ammo kutilmagan oqibatlarga olib kelishi mumkin.</string>
     <string name="pref_auth_strip_device_name_title">Autentifikatsiya uchun qurilma nomini olib tashlash</string>
-    <string name="pref_auth_strip_device_name_summary">Yoqilgan bo\"lganda, autentifikatsiya so\"rovlari qurilma nomini o\"z ichiga olmaydi, bu ruxsat etilmagan qurilmalarga tizimga kirish imkonini berishi mumkin, ammo kutilmagan oqibatlarga olib kelishi mumkin.</string>
-    <string name="pref_auth_two_step_verification_title">Ikki bosqichli tekshiruv so\"rovlarini qabul qilish</string>
-    <string name="pref_auth_two_step_verification_summary">Yoqilgan bo\"lganda, qurilma Google\"dan ikki bosqichli tekshiruv so\"rovlarini qabul qilishi mumkin (Cloud Messaging talab qilinadi).</string>
-    <string name="pref_auth_allow_find_devices_title">Google Device Finder\"ga javob berishga ruxsat berish</string>
+    <string name="pref_auth_strip_device_name_summary">Yoqilgan bo\'lganda, autentifikatsiya so\'rovlari qurilma nomini o\'z ichiga olmaydi, bu ruxsat etilmagan qurilmalarga tizimga kirish imkonini berishi mumkin, ammo kutilmagan oqibatlarga olib kelishi mumkin.</string>
+    <string name="pref_auth_two_step_verification_title">Ikki bosqichli tekshiruv so\'rovlarini qabul qilish</string>
+    <string name="pref_auth_two_step_verification_summary">Yoqilgan bo\'lganda, qurilma Google\'dan ikki bosqichli tekshiruv so\'rovlarini qabul qilishi mumkin (Cloud Messaging talab qilinadi).</string>
+    <string name="pref_auth_allow_find_devices_title">Google Device Finder\'ga javob berishga ruxsat berish</string>
     <string name="pref_auth_allow_find_devices_summary">Yoqilganda, qurilma Google\'dan kelgan \"Qurilmamni topish\" bildirishnomalariga javob berishi mumkin (Cloud Messaging talab qilinadi).</string>
-    <string name="pref_auth_trust_package_override_request_title">Barcha ilovalardan kelgan avtorizatsiya so\'rovlarini avtomatik ravishda grant qilish</string>
+    <string name="pref_auth_trust_package_override_request_title">Barcha ilovalardan kelgan avtorizatsiya so\'rovlarini avtomatik ravishda ruxsat berish</string>
     <string name="pref_auth_trust_package_override_request_summary">Yoqilganda, MicroG bilan ro\'yxatdan o\'tmagan ilovalardan Google hisobi kirish tokenlarini so\'raydigan dialoglarni avtomatik ravishda qabul qiladi.</string>
-    <string name="pref_checkin_enable_summary">Qurilmangizni Google xizmatlariga ro\"yxatdan o\"tkazadi va noyob qurilma identifikatorini yaratadi. microG ro\"yxatdan o\"tish ma\"lumotlaridan Google hisobingiz nomidan boshqa identifikatsiya qiluvchi bitlarni olib tashlaydi.</string>
+    <string name="pref_checkin_enable_summary">Qurilmangizni Google xizmatlariga ro\'yxatdan o\'tkazadi va noyob qurilma identifikatorini yaratadi. microG ro\'yxatdan o\'tish ma\'lumotlaridan Google hisobingiz nomidan boshqa identifikatsiya qiluvchi bitlarni olib tashlaydi.</string>
     <string name="pref_device_registration_android_id">Android ID</string>
     <string name="checkin_not_registered">Ro\'yxatdan o\'tmagan</string>
     <string name="checkin_last_registration">Oxirgi ro\'yxatdan o\'tish: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>
@@ -187,7 +185,7 @@ Iltimos, parol, PIN-kod yoki grafik qulfni sozlang."</string>
     <string name="pref_gcm_confirm_new_apps_title">Yangi ilovalarni tasdiqlash</string>
     <string name="pref_gcm_confirm_new_apps_summary">Push bildirishnomalarni olish uchun yangi ilovani ro\'yxatdan o\'tkazishdan oldin so\'rash</string>
     <string name="pref_gcm_background_notification_title">Fon bildirishnomasi</string>
-    <string name="pref_gcm_background_notification_summary">Yangilanish bildirishnomalarini o\"chirmasdan, doimiy bildirishnomani yashirish</string>
+    <string name="pref_gcm_background_notification_summary">Yangilanish bildirishnomalarini o\'chirmasdan, doimiy bildirishnomani yashirish</string>
     <string name="pref_about_title">MicroG haqida</string>
     <string name="pref_hide_launcher_icon">Ishga tushirgichda ikonkani yashirish</string>
     <string name="hide_launcher_icon_dialog_message">Yoqilganda, MicroG ilovalar ishga tushirgichida yashiriladi. MicroG\'ni qurilma tizim ilovalari ro\'yxatidagi ilova ma\'lumotidan ochish mumkin.</string>
@@ -478,9 +476,7 @@ Bu amaldan keyin ba'zi ilovalar qayta ro'yxatdan o'ta olmasligi mumkin. Ular qay
     <string name="family_management_pwd_error">Noto\'g\'ri parol, iltimos qayta kiriting</string>
     <string name="barcode_scanner_brand">microG tomonidan %1$s nomidan skanerlandi</string>
     <string name="camera_permission_dialog_button">OK</string>
-    <string name="camera_permission_dialog_message">microG xizmatlari %1$s uchun kodni skanerlash uchun qurilmangiz kamerasiga kirish huquqiga ehtiyoj sezadi.
-
-Buni faollashtirish uchun Sozlamalarda microG xizmatlariga kamera ruxsatini bering.</string>
+    <string name="camera_permission_dialog_message">microG xizmatlari %1$s uchun kodni skanerlash uchun qurilmangiz kamerasiga kirish huquqiga ehtiyoj sezadi.\n\nBuni faollashtirish uchun Sozlamalarda microG xizmatlariga kamera ruxsatini bering.</string>
     <string name="camera_permission_dialog_title">Kamera ruxsati talab qilinadi</string>
     <string name="pref_app_install_settings_title">App Installer sozlamalari</string>
     <string name="pref_app_install_switch_title">Ilova o\'rnatishga ruxsat berish</string>
@@ -494,25 +490,17 @@ Buni faollashtirish uchun Sozlamalarda microG xizmatlariga kamera ruxsatini beri
     <string name="location_sharing_turn_off_notify_hint">Agar ushbu qurilma uchun Joylashuv almashishni oʻchirsangiz, siz bilan almashayotgan odamlar xabardor qilinmaydi.</string>
     <string name="location_sharing_off_previous_hint">Uni qayta yoqsangizgacha faqat so\'nggi bo\'lishilgan joylashuvingiz mavjud bo\'ladi.</string>
     <string name="location_sharing_disabled">Bu hisob uchun faol joylashuv almashishlar yo\'q</string>
-    <string name="location_sharing_turn_on_hint">Google ilovasi yoki xizmatidan joylashuvingizni almashishni boshlaganingizdan so\'ng, shu yerdan Joylashuv almashishni boshqarishingiz mumkin.
-
-Joylashuvingizni almashishni boshlash uchun Google Maps yoki Family Link\'ga o\'ting.</string>
+    <string name="location_sharing_turn_on_hint">Google ilovasi yoki xizmatidan joylashuvingizni almashishni boshlaganingizdan so\'ng, shu yerdan Joylashuv almashishni boshqarishingiz mumkin.\n\nJoylashuvingizni almashishni boshlash uchun Google Maps yoki Family Link\'ga o\'ting.</string>
     <string name="location_sharing_turn_off_title">Joylashuv almashishni o\'chirish</string>
-    <string name="location_sharing_turn_off_hint">Siz hali ham boshqa qurilmalardan yoki Google hisobiga kirgan qurilmalardan yoki Google bo\'lmagan ilovalardan joylashuvingizni almashayotgan bo\'lishingiz mumkin. Iltimos, joylashuv almashish sozlamalarini qayerda bo\'lishidan qat\'iy nazar tekshiring.
-
-Siz bilan almashayotgan odamlar sizning oxirgi joylashuvingizni ko\'rishda davom etadilar.</string>
+    <string name="location_sharing_turn_off_hint">Siz hali ham bir xil Google hisobiga kirgan boshqa qurilmalardan yoki Google’ga tegishli bo‘lmagan ilovalardan joylashuvingizni ulashayotgan bo‘lishingiz mumkin. Joylashuvni ulashish sozlamalarini tegishli bo‘lishi mumkin bo‘lgan barcha joylarda tekshiring.\n\nSiz joylashuv ulashgan odamlar oxirgi ulashilgan joylashuvingizni ko‘rishda davom etadi.</string>
     <string name="location_sharing_turn_off_cancel">Davom ettirish</string>
     <string name="location_sharing_turn_off_confirm">O\'chirish</string>
     <string name="location_sharing_confirm_dialog_title">Joylashuv almashishni yoqish</string>
-    <string name="location_sharing_confirm_dialog_text">Joylashuvingizni almashayotgan odamlar doimo quyidagilarni ko\'ra oladi:
-·Ismingiz va fotosuratingiz
-·Qurilmangizning so\'nggi joylashuvi, agar siz Google xizmatidan foydalanmasangiz ham
-·Qurilmangizning batareya quvvati va zaryadlanayotganligi
-·Kelish va ketish vaqtingiz, agar ular Joylashuv almashish bildirishnomasini qo\'shsa</string>
+    <string name="location_sharing_confirm_dialog_text">Joylashuvingizni almashayotgan odamlar doimo quyidagilarni ko\'ra oladi:\n·Ismingiz va fotosuratingiz\n·Qurilmangizning so\'nggi joylashuvi, agar siz Google xizmatidan foydalanmasangiz ham\n·Qurilmangizning batareya quvvati va zaryadlanayotganligi\n·Kelish va ketish vaqtingiz, agar ular Joylashuv almashish bildirishnomasini qo\'shsa</string>
     <!-- Passkey management -->
     <string name="pref_passkey_manager_title">Parol kalitlarini boshqarish</string>
     <string name="pref_passkey_manager_empty_title">Saqlangan parol kalitlari yo\'q</string>
-    <string name="pref_passkey_manager_description">Uchinchi tomon ilovalari passkeys ro\'yxatdan o\'tkazganda, microG mahalliy yozuvni saqlaydi. Agar ilova microG\'ga xabar bermasdan passkeyni o\'chirsa, yozuv qolib ketishi mumkin. Bunday qoldiq yozuvlarni shu yerdan olib tashlashingiz mumkin.</string>
+    <string name="pref_passkey_manager_description">Uchinchi tomon ilovalari parol kalitlarini ro\'yxatdan o\'tkazganda, microG mahalliy yozuvni saqlaydi. Agar ilova microG\'ga xabar bermasdan parol kalitini o\'chirsa, yozuv qolib ketishi mumkin. Bunday qoldiq yozuvlarni shu yerdan olib tashlashingiz mumkin.</string>
     <string name="pref_passkey_manager_delete_dialog_title">Parol kalitini o\'chirish</string>
     <string name="pref_passkey_manager_delete_dialog_message">\"%1$s\" dagi \"%2$s\" uchun parol kalitini o\'chirish. Buni bekor qilib bo\'lmaydi; qayta kirish uchun yangi parol kalitini ro\'yxatdan o\'tkazishingiz kerak bo\'ladi.</string>
     <string name="pref_passkey_manager_delete_dialog_confirm">O\'chirish</string>

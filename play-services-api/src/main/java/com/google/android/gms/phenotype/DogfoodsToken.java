@@ -8,7 +8,7 @@ package com.google.android.gms.phenotype;
 import org.microg.safeparcel.AutoSafeParcelable;
 
 public class DogfoodsToken extends AutoSafeParcelable {
-    // RE changes start
+    // Morphe MicroG changes start
     @Field(2)
     public byte[] token;
 
@@ -18,7 +18,7 @@ public class DogfoodsToken extends AutoSafeParcelable {
     public DogfoodsToken(byte[] token) {
         this.token = token;
     }
-    // RE changes end
+    // Morphe MicroG changes end
 
     public static final Creator<DogfoodsToken> CREATOR = new AutoCreator<>(DogfoodsToken.class);
 }

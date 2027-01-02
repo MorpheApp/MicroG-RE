@@ -54,7 +54,7 @@
     <string name="pref_location_timeline_summary">"Καταγράφει περιοδικά τις πληροφορίες τοποθεσίας σας και τις καθιστά διαθέσιμες στο Χρονολόγιο Google Maps."</string>
     <string name="pref_location_timeline_upload_title">Συγχρονισμός με λογαριασμό Google</string>
     <string name="pref_location_timeline_upload_summary">"Συγχρονίζει το ιστορικό τοποθεσίας με τους διακομιστές της Google, ώστε να μπορεί να εμφανίζεται σε άλλες συσκευές."</string>
-    <!-- RE strings -->
+    <!-- Morphe MicroG strings -->
     <string name="prefcat_location_maps_title">Google Maps</string>
     <string name="pref_map_engine_title">Απόδοση χάρτη</string>
     <!-- "Mapbox (MapLibre)" must be left untranslated .-->

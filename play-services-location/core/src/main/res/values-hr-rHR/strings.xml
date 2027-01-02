@@ -18,7 +18,7 @@
     <string name="pref_location_cell_online_enabled_title">Zahtjev od online usluge</string>
     <string name="pref_location_cell_online_enabled_summary">Dohvati lokacije tornjeva mobilne mreže s online usluge lokacije.</string>
     <string name="pref_location_cell_learning_enabled_title">Zapamti iz GPS-a</string>
-    <string name="pref_location_cell_learning_enabled_summary">Pohrani Wi-Fi lokacije lokalno kada se koristi GPS.</string>
+    <string name="pref_location_cell_learning_enabled_summary">Pohranjuje lokacije mobilnih mreža lokalno kada se koristi GPS.</string>
     <string name="pref_geocoder_nominatim_enabled_title">Koristi Nominatim</string>
     <string name="pref_geocoder_nominatim_enabled_summary">Razrješi adrese pomoću OpenStreetMap Nominatim-a.</string>
     <string name="fragment_location_apps_title">Aplikacije s pristupom lokaciji</string>
@@ -54,7 +54,7 @@
     <string name="pref_location_timeline_summary">"Povremeno bilježite podatke o svojoj lokaciji i učinite ih dostupnima vremenskoj traci Google karata."</string>
     <string name="pref_location_timeline_upload_title">Sinkroniziraj s Google računom</string>
     <string name="pref_location_timeline_upload_summary">"Sinkronizirajte povijest lokacije s Googleovim poslužiteljima kako bi se mogla prikazivati ​​na drugim uređajima."</string>
-    <!-- RE strings -->
+    <!-- Morphe MicroG strings -->
     <string name="prefcat_location_maps_title">Google karte</string>
     <string name="pref_map_engine_title">Renderer karte</string>
     <!-- "Mapbox (MapLibre)" must be left untranslated .-->

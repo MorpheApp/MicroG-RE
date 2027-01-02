@@ -54,7 +54,7 @@
     <string name="pref_location_timeline_summary">"רשום מעת לעת את פרטי המיקום שלך והפוך אותם לזמינים עבור ציר הזמן של Google Maps."</string>
     <string name="pref_location_timeline_upload_title">סנכרן לחשבון Google</string>
     <string name="pref_location_timeline_upload_summary">"סנכרן את היסטוריית המיקום לשרתי Google, כך שניתן יהיה להציג אותה במכשירים אחרים."</string>
-    <!-- RE strings -->
+    <!-- Morphe MicroG strings -->
     <string name="prefcat_location_maps_title">Google Maps</string>
     <string name="pref_map_engine_title">מנוע עיבוד מפה</string>
     <!-- "Mapbox (MapLibre)" must be left untranslated .-->

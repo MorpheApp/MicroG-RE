@@ -54,7 +54,7 @@
     <string name="pref_location_timeline_summary">"Məkan məlumatınızı vaxtaşırı qeydə alın və Google Maps Timeline üçün əlçatan edin."</string>
     <string name="pref_location_timeline_upload_title">Google hesabı ilə sinxronlaşdırın</string>
     <string name="pref_location_timeline_upload_summary">"Məkan tarixçəsini Google serverləri ilə sinxronlaşdırın ki, digər cihazlarda göstərilə bilsin."</string>
-    <!-- RE strings -->
+    <!-- Morphe MicroG strings -->
     <string name="prefcat_location_maps_title">Google Xəritələr</string>
     <string name="pref_map_engine_title">Xəritə renderer</string>
     <!-- "Mapbox (MapLibre)" must be left untranslated .-->

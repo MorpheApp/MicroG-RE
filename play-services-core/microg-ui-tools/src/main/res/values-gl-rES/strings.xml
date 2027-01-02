@@ -19,7 +19,7 @@
     <string name="lib_license">Licenza Apache 2.0, equipo de microG</string>
     <string name="about_version_str">Versión %1$s</string>
     <string name="about_default_license">Tódolos dereitos reservados.</string>
-    <string name="prefcat_setup">Configuran</string>
+    <string name="prefcat_setup">Configuración</string>
     <string name="self_check_title">Autoevaluación</string>
     <string name="self_check_desc">Verifica se o sistema está configurado correctamente para usar microG.</string>
     <string name="self_check_cat_permissions">Permisos concedidos</string>
@@ -36,7 +36,7 @@
     <string name="about_morphe_donate">Doar</string>
     <string name="about_morphe_website">Sitio web</string>
     <string name="about_morphe_translations">Traducións</string>
-    <string name="about_morphe_supporters">Supports</string>
+    <string name="about_morphe_supporters">Apoiadores</string>
     <string name="about_morphe_contributors">Contribuidores</string>
     <string name="about_morphe_version">Versión</string>
     <string name="about_morphe_prerelease">Versión preliminar</string>

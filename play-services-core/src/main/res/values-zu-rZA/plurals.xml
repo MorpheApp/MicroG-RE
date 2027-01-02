@@ -16,8 +16,8 @@
   -->
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <plurals name="gcm_registered_apps_counter">
-        <item quantity="one">I-App eyandiswe <xliff:g example="1">%1$d</xliff:g></item>
-        <item quantity="other">Ama-App ayandiswe <xliff:g example="123">%1$d</xliff:g></item>
+        <item quantity="one">I-App ebhalisiwe <xliff:g example="1">%1$d</xliff:g></item>
+        <item quantity="other">Ama-App abhalisiwe <xliff:g example="123">%1$d</xliff:g></item>
     </plurals>
     <plurals name="cond_perm_summary">
         <item quantity="one">Imvume edingekile ukuze i-microG Services isebenze ngendlela efanele ayinikezwa.</item>
@@ -29,7 +29,7 @@
     </plurals>
     <plurals name="update_download_seconds_left">
         <item quantity="one">sekondi eyodwa esele %d</item>
-        <item quantity="other">izikondi %d ezisele</item>
+        <item quantity="other">amasekhondi %d asele</item>
     </plurals>
     <plurals name="update_download_minutes_left">
         <item quantity="one">iminithi eyodwa esele %d</item>

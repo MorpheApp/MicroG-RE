@@ -228,9 +228,9 @@
     <string name="update_ignore">Игнорировать</string>
     <string name="update_later">Позже</string>
     <string name="update_prerelease_badge">Предрелиз</string>
-    <string name="update_installed_label">Установлено</string>
-    <string name="update_new_label">Новое</string>
-    <string name="update_download_size">Размер загрузки: %s</string>
+    <string name="update_installed_label">Установленная</string>
+    <string name="update_new_label">Новая</string>
+    <string name="update_download_size">Размер скачивания: %s</string>
     <string name="update_download_connecting">Подключение…</string>
     <string name="update_download_progress">%1$s из %2$s</string>
     <string name="update_download_speed">%s/с</string>

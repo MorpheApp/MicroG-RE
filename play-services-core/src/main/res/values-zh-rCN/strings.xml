@@ -305,9 +305,9 @@
     <string name="menu_clear_recent_requests">清除最近请求</string>
     <string name="safetynet_last_run_at">上次使用：<xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>
     <string name="profile_name_native">原生</string>
-    <string name="profile_name_real">自定义：%s</string>
-    <string name="profile_name_user">自动：%s</string>
-    <string name="profile_name_auto">系统：%s</string>
+    <string name="profile_name_real">真实</string>
+    <string name="profile_name_user">自定义：%s</string>
+    <string name="profile_name_auto">自动：%s</string>
     <string name="profile_name_system">系統：%s</string>
     <string name="pref_device_registration_import_custom_profile_title">导入自定义配置文件</string>
     <string name="pref_device_registration_serial_title">序列号</string>
@@ -513,7 +513,7 @@
     <string name="pref_passkey_manager_credential_id_format_internal">ID：%1$s</string>
     <string name="self_check_cat_patched_apps">已修补应用</string>
     <string name="self_check_source_morphe">Morphe 补丁</string>
-    <string name="self_check_source_alternative">不兼容的补丁</string>
+    <string name="self_check_source_alternative">替代补丁</string>
     <string name="self_check_resolution_patched_app_installed">找不到使用 %1$s 的应用程序。请修补并安装修改后的应用程序</string>
     <string name="self_check_name_notifications">已启用通知</string>
     <string name="self_check_resolution_notifications">点击此处打开通知设置。启用通知以在启用电池优化时保持 GcmService 在后台运行</string>

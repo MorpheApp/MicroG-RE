@@ -70,13 +70,13 @@ public class PushRegisterManager {
     public static void completeRegisterRequest(Context context, GcmDatabase database, String requestId, RegisterRequest request, BundleCallback callback) {
         String realPackage = request.app;
         if (request.app != null) {
-            // RE changes start: Resolve spoofed package and signature for modded Google apps
+            // Morphe MicroG changes start: Resolve spoofed package and signature for modded Google apps
             String spoofedPackage = org.microg.gms.common.PackageSpoofUtils.spoofPackageName(context.getPackageManager(), realPackage);
             if (spoofedPackage != null && !spoofedPackage.equals(realPackage)) {
                 request.realApp = realPackage;
                 request.app = spoofedPackage;
             }
-            // RE changes end
+            // Morphe MicroG changes end
 
             ExtendedPackageInfo packageInfo = new ExtendedPackageInfo(context, realPackage);
             if (request.appVersion <= 0)
@@ -85,29 +85,29 @@ public class PushRegisterManager {
                 if (request.appSignature == null) {
                     request.appSignature = packageInfo.getFirstCertificateSha1Hex();
                 }
-                // RE changes start: Resolve spoofed signature if declared
+                // Morphe MicroG changes start: Resolve spoofed signature if declared
                 request.realAppSignature = request.appSignature;
                 String spoofedSig = org.microg.gms.common.PackageSpoofUtils.spoofStringSignature(context.getPackageManager(), realPackage, request.appSignature);
                 if (spoofedSig != null) {
                     request.appSignature = spoofedSig;
                 }
-                // RE changes end
+                // Morphe MicroG changes end
                 request.sdkVersion = packageInfo.getTargetSdkVersion();
                 if (!request.hasExtraParam(GcmConstants.EXTRA_APP_VERSION_NAME))
                     request.extraParam(GcmConstants.EXTRA_APP_VERSION_NAME, packageInfo.getVersionName());
             }
 
-            // RE changes start: Strip unauthenticated FIS extras for spoofed/cloned Google apps
+            // Morphe MicroG changes start: Strip unauthenticated FIS extras for spoofed/cloned Google apps
             if (request.realApp != null) {
                 request.removeExtraParam("appid");
                 request.removeExtraParam("gmp_app_id");
             }
-            // RE changes end
+            // Morphe MicroG changes end
         }
 
-        // RE changes start: Check registration and prefs using real installed package
+        // Morphe MicroG changes start: Check registration and prefs using real installed package
         GcmDatabase.App app = database.getApp(realPackage);
-        // RE changes end
+        // Morphe MicroG changes end
         GcmPrefs prefs = GcmPrefs.get(context);
         if (!request.delete) {
             if (!prefs.isEnabled() ||
@@ -120,14 +120,14 @@ public class PushRegisterManager {
                 return;
             }
         } else {
-            // RE changes start: Use realPackage for unregistration check
+            // Morphe MicroG changes start: Use realPackage for unregistration check
             if (database.getRegistrationsByApp(realPackage).isEmpty()) {
                 Bundle bundle = new Bundle();
                 bundle.putString(EXTRA_UNREGISTERED, attachRequestId(realPackage, requestId));
                 callback.onResult(bundle);
                 return;
             }
-            // RE changes end
+            // Morphe MicroG changes end
         }
 
         request.getResponseAsync(new HttpFormClient.Callback<RegisterResponse>() {
@@ -156,10 +156,10 @@ public class PushRegisterManager {
 
     private static Bundle handleResponse(GcmDatabase database, RegisterRequest request, RegisterResponse response, Exception e, String requestId) {
         Bundle resultBundle = new Bundle();
-        // RE changes start: Record registration against the real installed package and signature
+        // Morphe MicroG changes start: Record registration against the real installed package and signature
         String targetApp = (request.realApp != null && !request.realApp.isEmpty()) ? request.realApp : request.app;
         String targetSig = (request.realAppSignature != null && !request.realAppSignature.isEmpty()) ? request.realAppSignature : request.appSignature;
-        // RE changes end
+        // Morphe MicroG changes end
         if (response == null && e == null) {
             resultBundle.putString(EXTRA_ERROR, attachRequestId(ERROR_SERVICE_NOT_AVAILABLE, requestId));
         } else if (e != null) {
@@ -180,21 +180,21 @@ public class PushRegisterManager {
                     resultBundle.putString(EXTRA_ERROR, attachRequestId(ERROR_SERVICE_NOT_AVAILABLE, requestId));
                 } else {
                     database.noteAppRegistered(targetApp, targetSig, response.token);
-                    // RE changes start: Register alias mapping if spoofed
+                    // Morphe MicroG changes start: Register alias mapping if spoofed
                     if (!targetApp.equals(request.app)) {
                         database.notePackageAlias(request.app, targetApp);
                     }
-                    // RE changes end
+                    // Morphe MicroG changes end
                     resultBundle.putString(EXTRA_REGISTRATION_ID, attachRequestId(response.token, requestId));
                 }
             } else {
-                // RE changes start: sender may be missing from an app's own unregister
+                // Morphe MicroG changes start: sender may be missing from an app's own unregister
                 if (!request.app.equals(response.deleted)
                         && !request.app.equals(response.token)
                         && (request.sender == null
                         || !request.sender.equals(response.token))
                         && !"".equals(response.token)) {
-                // RE changes end
+                // Morphe MicroG changes end
                     database.noteAppRegistrationError(targetApp, response.error != null ? response.error : response.responseText);
                     resultBundle.putString(EXTRA_ERROR, attachRequestId(ERROR_SERVICE_NOT_AVAILABLE, requestId));
                 } else {

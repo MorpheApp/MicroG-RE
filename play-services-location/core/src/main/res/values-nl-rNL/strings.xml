@@ -54,7 +54,7 @@
     <string name="pref_location_timeline_summary">"Neem periodiek je locatiegegevens op en maak ze beschikbaar voor Google Maps-tijdlijn."</string>
     <string name="pref_location_timeline_upload_title">Synchroniseren met Google-account</string>
     <string name="pref_location_timeline_upload_summary">"Synchroniseer locatiegeschiedenis naar Google-servers, zodat deze op andere apparaten kan worden weergegeven."</string>
-    <!-- RE strings -->
+    <!-- Morphe MicroG strings -->
     <string name="prefcat_location_maps_title">Google Maps</string>
     <string name="pref_map_engine_title">Kaartrenderer</string>
     <!-- "Mapbox (MapLibre)" must be left untranslated .-->

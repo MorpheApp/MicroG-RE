@@ -89,7 +89,7 @@ public class InstanceIDListenerService extends Service {
         IntentFilter filter = new IntentFilter(ACTION_C2DM_REGISTRATION);
         filter.addAction(ACTION_C2DM_REGISTRATION_PACKAGE);
         filter.addCategory(getPackageName());
-        // RE fix: Unclear if this should be exported or not exported.
+        // Morphe MicroG fix: Unclear if this should be exported or not exported.
         ContextCompat.registerReceiver(this, registrationReceiver, filter, ContextCompat.RECEIVER_NOT_EXPORTED);
     }
 

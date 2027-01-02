@@ -62,7 +62,7 @@ abstract class AbstractCircle(
     internal var strokePattern: MutableList<PatternItem>? = options.strokePattern
     internal var tag: Any? = null
 
-    // Morphe start
+    // Morphe MicroG changes start
     internal val line: LineMarkup = object : LineMarkup {
         override var annotation: Line? = null
         override val linePattern: List<PatternItem>
@@ -72,7 +72,7 @@ abstract class AbstractCircle(
         override val lineWidth: Float
             get() = strokeWidth
         override var owner: LineManager? = null
-        // Morphe end
+        // Morphe MicroG changes end
         override val annotationOptions: LineOptions
             get() = LineOptions()
                 .withGeometry(
@@ -83,9 +83,9 @@ abstract class AbstractCircle(
                 .withLineColor(ColorUtils.colorToRgbaString(strokeColor))
                 .withLineOpacity(if (visible) 1f else 0f)
                 .apply {
-                    // Morphe start
+                    // Morphe MicroG changes start
                     strokePattern?.takeIf { it.isNotEmpty() }?.let {
-                        // Morphe end
+                        // Morphe MicroG changes end
                         withLinePattern(it.getName(strokeColor, strokeWidth))
                     }
                 }
@@ -299,18 +299,18 @@ class CircleImpl(private val map: GoogleMapImpl, private val id: String, options
         }
 
         map.fillManager?.let { update(it) }
-        // Morphe start
+        // Morphe MicroG changes start
         map.updateLine(line)
-        // Morphe end
+        // Morphe MicroG changes end
     }
 
     override fun remove() {
         removed = true
         line.removed = true
         map.fillManager?.let { update(it) }
-        // Morphe start
+        // Morphe MicroG changes start
         map.updateLine(line)
-        // Morphe end
+        // Morphe MicroG changes end
     }
 
 

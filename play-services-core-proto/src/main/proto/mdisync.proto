@@ -12,6 +12,17 @@ option java_multiple_files = true;
 
 message MdiSyncProfileInfo {
   optional MdiSyncProfileResponse profile = 1;
+  optional MdiSyncPhotoUris photoUris = 2;
+}
+
+// Clients use six strings (#518). Until the size mapping is known, share one image.
+message MdiSyncPhotoUris {
+  optional string uri1 = 1;
+  optional string uri2 = 2;
+  optional string uri3 = 3;
+  optional string uri4 = 4;
+  optional string uri5 = 5;
+  optional string uri6 = 6;
 }
 
 message MdiSyncProfileResponse {

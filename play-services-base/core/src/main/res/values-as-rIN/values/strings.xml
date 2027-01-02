@@ -17,7 +17,7 @@
     <string name="open_app">খোলক</string>
     <string name="service_status_disabled">অক্ষম কৰা হৈছে</string>
     <string name="service_status_enabled">সক্ৰিয় কৰা হৈছে</string>
-    <string name="service_status_automatic">স্বয়ংস্বকীয়</string>
+    <string name="service_status_automatic">স্বয়ংক্ৰিয়</string>
     <string name="service_status_manual">ম্যানুৱেল</string>
     <string name="service_status_enabled_short">অন</string>
     <string name="service_status_disabled_short">অফ</string>

@@ -6,7 +6,7 @@
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="foreground_service_notification_title">Sisebenza ngemuva</string>
     <string name="foreground_service_notification_text"><xliff:g example="Exposure Notification">%1$s</xliff:g> isebenza ngemuva.</string>
-    <string name="foreground_service_notification_big_text">Khipha u<xliff:g example="microG Services">%1$s</xliff:g> ekuhambelaneni nokulondolozwa kwamandla ebhethri noma ushintshe izilungiselelo zezaziso ukuze ufihle le nozzles aziso.</string>
+    <string name="foreground_service_notification_big_text">Khipha u<xliff:g example="microG Services">%1$s</xliff:g> ekulondolozweni kwamandla ebhethri noma ushintshe izilungiselelo zezaziso ukuze ufihle lesi saziso.</string>
     <string name="foreground_action_battery_optimization">Ukuhambisana kwebhethri</string>
     <string name="foreground_action_notification_settings">Izilungiselelo</string>
     <string name="menu_advanced">Okuthuthukile</string>
@@ -19,6 +19,6 @@
     <string name="service_status_enabled">Ivunyelwe</string>
     <string name="service_status_automatic">Ngokuzenzakalela</string>
     <string name="service_status_manual">Ngezandla</string>
-    <string name="service_status_enabled_short">Kuvalwe</string>
-    <string name="service_status_disabled_short">Kuvuliwe</string>
+    <string name="service_status_enabled_short">Kuvuliwe</string>
+    <string name="service_status_disabled_short">Kuvaliwe</string>
 </resources>

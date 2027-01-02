@@ -218,7 +218,7 @@ Nastavte si heslo, PIN alebo zámok obrazovky so vzorom."</string>
     <string name="people_unavailable">Nepodarilo sa načítať zoznam</string>
     <string name="people_prior_development">Predchádzajúci vývoj</string>
     <string name="contributor_profile">Profil na GitHub</string>
-    <string name="contributor_commits_search">Hľadať ich commitov na GitHub</string>
+    <string name="contributor_commits_search">Hľadať ich commity na GitHub</string>
     <string name="update_include_prerelease">Zahrnúť vývojové verzie</string>
     <string name="update_available_title">Aktualizácia je k dispozícii</string>
     <string name="update_available_prerelease_title">Dostupná aktualizácia (predbežná verzia)</string>
@@ -319,7 +319,7 @@ microG GmsCore obsahuje bezplatnú implementáciu SafetyNet, ale oficiálny serv
     <string name="pref_safetynet_recent_uses">Nedávne použitia</string>
     <string name="pref_safetynet_recent_attestation_summary">Atestácia: %s</string>
     <string name="pref_safetynet_recent_recaptcha_summary">ReCaptcha: %s</string>
-    <string name="pref_safetynet_recent_recaptcha_enterprise_summary">ReCaptcha: %s</string>
+    <string name="pref_safetynet_recent_recaptcha_enterprise_summary">ReCaptcha Enterprise: %s</string>
     <string name="pref_safetynet_recent_copy_json">Kopírovať údaje JSON JWS</string>
     <string name="pref_safetynet_recent_advice">Rada</string>
     <string name="pref_safetynet_recent_eval_type">Typ hodnotenia</string>
@@ -496,7 +496,7 @@ Ak to chcete povoliť, udeľte v Nastaveniach povolenie na fotoaparát pre služ
     <string name="location_sharing_disabled">Žiadne aktívne zdieľania polohy pre tento účet</string>
     <string name="location_sharing_turn_on_hint">Keď začnete zdieľať svoju polohu z aplikácie alebo služby Google, môžete zdieľanie polohy spravovať odtiaľto.
 
-Ak chcete začať zdieľať svoju polohu, prejdite do Map Google alebo Family Link.</string>
+Ak chcete začať zdieľať svoju polohu, prejdite do Máp Google alebo Family Link.</string>
     <string name="location_sharing_turn_off_title">Vypnúť zdieľanie polohy</string>
     <string name="location_sharing_turn_off_hint">Stále môžete zdieľať svoju polohu z iných zariadení prihlásených do rovnakého účtu Google alebo z aplikácií, ktoré nie sú od Googlu. Nezabudnite skontrolovať nastavenia zdieľania polohy všade, kde sa to môže uplatňovať.
 
@@ -544,7 +544,7 @@ Ak chcete začať zdieľať svoju polohu, prejdite do Map Google alebo Family Li
     <string name="abi_mismatch_title">Nainštalovaný nesprávny variant architektúry</string>
     <string name="abi_mismatch_message">"Táto verzia MicroG obsahuje iba 64-bitové (arm64) knižnice, ale toto zariadenie využíva 32-bitový používateľský priestor.
 
-Funkcie, ktoré vyžadujú Conscrypt (prihlásenie do účtu, streamovanie, BotGuard, spoofovanie videostúdov, SponsorBlock, Return YouTube Dislike atď.), nebudú fungovať správne a môžu spôsobiť problémy s prehrávaním alebo chybu \"Unable to find a default SSL provider\".
+Funkcie, ktoré vyžadujú Conscrypt (prihlásenie do účtu, streamovanie, BotGuard, spoofovanie video streamov, SponsorBlock, Return YouTube Dislike atď.), nebudú fungovať správne a môžu spôsobiť problémy s prehrávaním alebo chybu \"Unable to find a default SSL provider\".
 
 Namiesto toho nainštalujte ARMv7 alebo univerzálny APK."</string>
     <string name="abi_mismatch_download_armv7">Stiahnuť ARMv7 APK</string>

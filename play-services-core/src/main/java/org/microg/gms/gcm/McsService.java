@@ -1,4 +1,8 @@
 /*
+ * This file has been heavily modified by Morphe.
+ */
+
+/*
  * Copyright (C) 2013-2017 microG Project Team
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -63,6 +67,7 @@ import org.microg.gms.gcm.mcs.IqStanza;
 import org.microg.gms.gcm.mcs.LoginRequest;
 import org.microg.gms.gcm.mcs.LoginResponse;
 import org.microg.gms.gcm.mcs.Setting;
+import org.microg.gms.settings.SettingsUnavailableException;
 
 import java.io.Closeable;
 import java.lang.reflect.Field;
@@ -106,9 +111,9 @@ public class McsService extends Service implements Handler.Callback {
     public static final int[] SERVICE_PORTS = {5228, 443};
 
     private static final int WAKELOCK_TIMEOUT = 5000;
-    // RE changes start
+    // Morphe MicroG changes start
     private static final int CONNECT_TIMEOUT_MS = 20000;
-    // RE changes end
+    // Morphe MicroG changes end
     // On bad mobile network a ping can take >60s, so we wait for an ACK for 90s
     private static final int HEARTBEAT_ACK_AFTER_PING_TIMEOUT_MS = 90000;
 
@@ -118,9 +123,9 @@ public class McsService extends Service implements Handler.Callback {
     private static long startTimestamp = 0;
     public static String activeNetworkPref = null;
     private boolean wasTornDown = false;
-    // RE changes start
+    // Morphe MicroG changes start
     private boolean isForeground = false;
-    // RE changes end
+    // Morphe MicroG changes end
     private AtomicInteger nextMessageId = new AtomicInteger(0x1000000);
 
     private static Socket sslSocket;
@@ -277,12 +282,25 @@ public class McsService extends Service implements Handler.Callback {
     }
 
     public static void scheduleReconnect(Context context) {
-        AlarmManager alarmManager = (AlarmManager) context.getSystemService(ALARM_SERVICE);
         long delay = getCurrentDelay();
         logd(context, "Scheduling reconnect in " + delay / 1000 + " seconds...");
+        setReconnectAlarm(context, delay);
+    }
+
+    /**
+     * Same as {@link #scheduleReconnect(Context)}, but does not read any setting.
+     */
+    static void scheduleReconnectWithoutSettings(Context context) {
+        long delay = getCurrentDelay();
+        Log.d(TAG, "Settings are not available, trying again in " + delay / 1000 + " seconds...");
+        setReconnectAlarm(context, delay);
+    }
+
+    private static void setReconnectAlarm(Context context, long delay) {
+        AlarmManager alarmManager = (AlarmManager) context.getSystemService(ALARM_SERVICE);
         PendingIntent pi = PendingIntentCompat.getBroadcast(context, 1, new Intent(ACTION_RECONNECT, null, context, TriggerReceiver.class), 0, false);
         if (SDK_INT >= 23) {
-            // RE changes start
+            // Morphe MicroG changes start
             try {
                 if (SDK_INT < 31 || alarmManager.canScheduleExactAlarms()) {
                     alarmManager.setExactAndAllowWhileIdle(ELAPSED_REALTIME_WAKEUP, SystemClock.elapsedRealtime() + delay, pi);
@@ -292,7 +310,7 @@ public class McsService extends Service implements Handler.Callback {
                 Log.w(TAG, "Failed to schedule exact alarm for reconnect", e);
             }
             alarmManager.setAndAllowWhileIdle(ELAPSED_REALTIME_WAKEUP, SystemClock.elapsedRealtime() + delay, pi);
-            // RE changes end
+            // Morphe MicroG changes end
         } else {
             alarmManager.set(ELAPSED_REALTIME_WAKEUP, SystemClock.elapsedRealtime() + delay, pi);
         }
@@ -342,20 +360,20 @@ public class McsService extends Service implements Handler.Callback {
 
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
-        // RE changes start: Always keep McsService in foreground on Xiaomi, even if the app is excluded from
+        // Morphe MicroG changes start: Always keep McsService in foreground on Xiaomi, even if the app is excluded from
         // battery optimizations. The heartbeat alarm starts the service without EXTRA_FOREGROUND.
         if (SDK_INT >= 26) {
             boolean explicitForeground = intent != null
                     && intent.getBooleanExtra(ForegroundServiceContext.EXTRA_FOREGROUND, false);
             if (explicitForeground || (!isForeground
                     && ForegroundServiceOemUtils.isXiaomi()
-                    && GcmPrefs.get(this).isEnabled())) {
+                    && isGcmEnabled())) {
                 if (ForegroundServiceContext.startForeground(this, TAG)) {
                     isForeground = true;
                 }
             }
         }
-        // RE changes end
+        // Morphe MicroG changes end
         synchronized (McsService.class) {
             if (rootHandler != null) {
                 if (intent == null) return START_REDELIVER_INTENT;
@@ -378,6 +396,19 @@ public class McsService extends Service implements Handler.Callback {
             }
         }
         return START_REDELIVER_INTENT;
+    }
+
+    /**
+     * @return If GCM is enabled, or false if the settings are not available. The next start of the
+     * service checks again.
+     */
+    private boolean isGcmEnabled() {
+        try {
+            return GcmPrefs.get(this).isEnabled();
+        } catch (SettingsUnavailableException e) {
+            Log.w(TAG, "Could not read if GCM is enabled", e);
+            return false;
+        }
     }
 
     private void handleSendMessage(Intent intent) {
@@ -498,7 +529,7 @@ public class McsService extends Service implements Handler.Callback {
         this.wasTornDown = false;
 
         logd(this, "Starting MCS connection to port " + port + "...");
-        // RE changes start
+        // Morphe MicroG changes start
         Socket socket = new Socket();
         socket.connect(new InetSocketAddress(SERVICE_HOST, port), CONNECT_TIMEOUT_MS);
         logd(this, "Connected to " + SERVICE_HOST + ":" + port);
@@ -507,7 +538,7 @@ public class McsService extends Service implements Handler.Callback {
         sslSocket.setSoTimeout(CONNECT_TIMEOUT_MS);
         startHandshake((SSLSocket) sslSocket);
         sslSocket.setSoTimeout(0);
-        // RE changes end
+        // Morphe MicroG changes end
         logd(this, "Activated SSL with " + SERVICE_HOST + ":" + port);
         inputStream = new McsInputStream(sslSocket.getInputStream(), rootHandler);
         outputStream = new McsOutputStream(sslSocket.getOutputStream(), rootHandler);
@@ -619,19 +650,19 @@ public class McsService extends Service implements Handler.Callback {
 
     private void handleAppMessage(DataMessageStanza msg) {
         String packageName = msg.category;
-        // RE changes start: Resolve real package name if this is an aliased Google app
+        // Morphe MicroG changes start: Resolve real package name if this is an aliased Google app
         String realPackage = database.resolveRealPackage(packageName);
         if (realPackage != null && !realPackage.equals(packageName)) {
             logd(this, "handleAppMessage: resolving spoofed category " + packageName + " -> " + realPackage);
             packageName = realPackage;
         }
-        // RE changes end
+        // Morphe MicroG changes end
         database.noteAppMessage(packageName, DataMessageStanza.ADAPTER.encodedSize(msg));
         GcmDatabase.App app = database.getApp(packageName);
 
         // Apps patched for the renamed base package listen on the package-scoped action;
         // deliver with whichever action the app actually has a receiver registered for.
-        // RE changes start: Probe candidate actions (basePackage, morphe, legacy)
+        // Morphe MicroG changes start: Probe candidate actions (basePackage, morphe, legacy)
         String deliveryAction = ACTION_C2DM_RECEIVE_LEGACY;
         String[] actionsToProbe = new String[] {
             ACTION_C2DM_RECEIVE_PACKAGE,
@@ -647,7 +678,7 @@ public class McsService extends Service implements Handler.Callback {
                 break;
             }
         }
-        // RE changes end
+        // Morphe MicroG changes end
 
         Intent intent = new Intent();
         intent.setAction(deliveryAction);
@@ -661,14 +692,14 @@ public class McsService extends Service implements Handler.Callback {
             intent.putExtra(EXTRA_RAWDATA_BASE64, Base64.encodeToString(msg.raw_data.toByteArray(), Base64.DEFAULT));
             intent.putExtra(EXTRA_RAWDATA, msg.raw_data.toByteArray());
         }
-        // RE changes start: Safe wakeForDelivery guard against null app
+        // Morphe MicroG changes start: Safe wakeForDelivery guard against null app
         boolean wakeForDelivery = (app != null) ? app.wakeForDelivery : true;
         if (wakeForDelivery) {
             intent.addFlags(Intent.FLAG_INCLUDE_STOPPED_PACKAGES);
         } else {
             intent.addFlags(Intent.FLAG_EXCLUDE_STOPPED_PACKAGES);
         }
-        // RE changes end
+        // Morphe MicroG changes end
         for (AppData appData : msg.app_data) {
             if (appData.key == null) continue;
             String key = appData.key.toLowerCase(Locale.US);
@@ -690,9 +721,9 @@ public class McsService extends Service implements Handler.Callback {
 
         if (receiverPermission == null) {
             // Without receiver permission, we only restrict by package name
-            // RE changes start: Use guarded wakeForDelivery
+            // Morphe MicroG changes start: Use guarded wakeForDelivery
             if (wakeForDelivery) addPowerSaveTempWhitelistApp(packageName);
-            // RE changes end
+            // Morphe MicroG changes end
             logd(this, "Deliver message to all receivers in package " + packageName);
             intent.setPackage(packageName);
             sendOrderedBroadcast(intent, null);
@@ -705,15 +736,15 @@ public class McsService extends Service implements Handler.Callback {
                     Intent targetIntent = new Intent(intent);
                     targetIntent.setComponent(new ComponentName(resolveInfo.activityInfo.packageName, resolveInfo.activityInfo.name));
                     if (resolveInfo.activityInfo.packageName.equals(packageName)) {
-                        // RE changes start: Use guarded wakeForDelivery
+                        // Morphe MicroG changes start: Use guarded wakeForDelivery
                         if (wakeForDelivery) addPowerSaveTempWhitelistApp(packageName);
-                        // RE changes end
+                        // Morphe MicroG changes end
                         // We don't need receiver permission for our own package
                         logd(this, "Deliver message to own receiver " + resolveInfo);
                         sendOrderedBroadcast(targetIntent, null);
-                    // RE changes start: Null-safe filter check
+                    // Morphe MicroG changes start: Null-safe filter check
                     } else if (resolveInfo.filter != null && resolveInfo.filter.hasCategory(packageName)) {
-                    // RE changes end
+                    // Morphe MicroG changes end
                         // Permission required
                         logd(this, "Deliver message to third-party receiver (with permission check)" + resolveInfo);
                         sendOrderedBroadcast(targetIntent, receiverPermission);
@@ -779,6 +810,21 @@ public class McsService extends Service implements Handler.Callback {
 
     @Override
     public boolean handleMessage(android.os.Message msg) {
+        try {
+            return handleMessageInternal(msg);
+        } catch (SettingsUnavailableException e) {
+            // The settings are in the main process, which the system can kill or refuse to start
+            // while this process keeps running. Connect again later instead of crashing.
+            Log.w(TAG, "Settings are not available while handling message " + msg.what, e);
+            wasTornDown = true;
+            closeAll();
+            scheduleReconnectWithoutSettings(this);
+            cancelHeartbeatAndReleaseWakeLock();
+            return true;
+        }
+    }
+
+    private boolean handleMessageInternal(android.os.Message msg) {
         switch (msg.what) {
             case MSG_INPUT:
                 handleInput(msg.arg1, (Message) msg.obj);
@@ -922,6 +968,10 @@ public class McsService extends Service implements Handler.Callback {
 
         scheduleReconnect(this);
 
+        cancelHeartbeatAndReleaseWakeLock();
+    }
+
+    private void cancelHeartbeatAndReleaseWakeLock() {
         alarmManager.cancel(heartbeatIntent);
         if (wakeLock != null) {
             try {

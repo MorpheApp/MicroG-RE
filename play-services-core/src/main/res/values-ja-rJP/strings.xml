@@ -229,7 +229,7 @@
     <string name="update_later">後で</string>
     <string name="update_prerelease_badge">プレリリース版</string>
     <string name="update_installed_label">インストール済み</string>
-    <string name="update_new_label">新機能</string>
+    <string name="update_new_label">新規</string>
     <string name="update_download_size">ダウンロードサイズ: %s</string>
     <string name="update_download_connecting">接続中…</string>
     <string name="update_download_progress">%1$s / %2$s</string>
@@ -347,7 +347,7 @@
     <string name="pref_vending_licensing_purchase_free_apps_switch">無料アプリをライブラリに自動追加</string>
     <string name="pref_vending_licensing_purchase_free_apps_summary">無料アプリは、Google Play ストアからダウンロードされたかどうかを確認する場合があります。無料アプリをアカウント ライブラリに自動的に追加することで、現在利用可能なすべての無料アプリが常にチェックを通過するようになります。</string>
     <string name="pref_vending_feature_delivery">Google Play 機能配信</string>
-    <string name="pref_vending_split_install_switch">プレースホルダー</string>
+    <string name="pref_vending_split_install_switch">オンデマンドのコンポーネントインストール</string>
     <string name="pref_vending_licensing_split_install_summary">アプリが追加コンポーネントをダウンロードしてインストールすることを許可</string>
     <string name="feedback_disabled">現在フィードバックは利用できません</string>
     <string name="backup_disabled">現在バックアップは利用できません</string>
@@ -495,7 +495,7 @@
     <string name="location_sharing_turn_off_cancel">オンを維持</string>
     <string name="location_sharing_turn_off_confirm">オフにする</string>
     <string name="location_sharing_confirm_dialog_title">位置情報共有を有効にする</string>
-    <string name="location_sharing_confirm_dialog_text">位置情報を共有している相手には、常に以下の情報が表示されます：\n・あなたの名前と写真\n・デバイスの最近の位置情報（Google サービスを使用していない場合でも）\n・デバイスのバッテリー残量と充電状態\n・到着時刻と出発時刻（位置情報表有の通知が追加された場合）</string>
+    <string name="location_sharing_confirm_dialog_text">位置情報を共有している相手には、常に以下の情報が表示されます：\n・あなたの名前と写真\n・デバイスの最近の位置情報（Google サービスを使用していない場合でも）\n・デバイスのバッテリー残量と充電状態\n・到着時刻と出発時刻（位置情報共有の通知が追加された場合）</string>
     <!-- Passkey management -->
     <string name="pref_passkey_manager_title">パスキーを管理</string>
     <string name="pref_passkey_manager_empty_title">保存されたパスキーはありません</string>

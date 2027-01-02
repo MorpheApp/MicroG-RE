@@ -35,25 +35,26 @@
     <string name="location_settings_dialog_message_details_end_paragraph">Кененирээк маалымат алуу үчүн жайгашуу жөндөөлөрүнө өтүңүз.</string>
     <string name="location_settings_dialog_btn_cancel">Жок, рахмат</string>
     <string name="location_settings_dialog_btn_sure">Макул</string>
-    <string name="pref_location_custom_url_summary">Бул кызматтын自定义 URL дарегин орнотууга мүмкүндүк берет. Туура эмес маанилер жайгашуу кызматтарынын жооп бербегендигине же такыр жеткиликсиз болуп калуусуна алып келиши мүмкүн.</string>
-    <string name="pref_location_custom_url_details">/v1/geolocate жолу автоматтуу түрдө кошулат. Эгерде жайгашуу sağlayıcısına ачкыч керек болсо, аны негизги URL дарегине сурам параметри катары кошууга болот.</string>
-    <string name="pref_location_custom_url_input_hint">Кызматтын自定义 URL дареги</string>
+    <string name="pref_location_custom_url_summary">Бул ыңгайлаштырылган кызматтын URL дарегин орнотууга мүмкүндүк берет. Туура эмес маанилер жайгашуу кызматтарынын жооп бербегендигине же такыр жеткиликсиз болуп калуусуна алып келиши мүмкүн.</string>
+    <string name="pref_location_custom_url_details">/v1/geolocate жолу автоматтык түрдө кошулат. Эгерде жайгашуу камсыздоочусуна ачкыч керек болсо, аны негизги URL дарегине сурам параметри катары кошууга болот.</string>
+    <string name="pref_location_custom_url_input_hint">Кызматтын ыңгайлаштырылган URL дареги</string>
     <string name="pref_location_custom_source_title">Custom</string>
     <string name="pref_location_source_title">Жайгашуунун онлайн кызматын тандаңыз</string>
     <string name="pref_location_source_terms">Шарттары / Купуялуулук</string>
     <string name="pref_location_source_suggested">Сунушталган</string>
     <string name="pref_location_import_export_title">Жайгашуу маалыматтарын импорттоо же экспорттоо</string>
     <string name="notification_config_required_title">Конфигурация талап кылынат</string>
-    <string name="notification_config_required_text_online_sources">Жасалма жерди аныктоо кызматтарын колдонууну улантуу үчүн, жерди аныктоо маалыматтарынын кызматын тандооңуз керек.</string>
+    <string name="notification_config_required_text_online_sources">Онлайн жерди аныктоо кызматтарын колдонууну улантуу үчүн, жерди аныктоо маалыматтарынын кызматын тандооңуз керек.</string>
     <string name="location_data_export_wifi_title">Жергиликтүү Wi-Fi жайгашуу маалыматтарынын базасын экспорттоо</string>
-    <string name="location_data_export_cell_title">Жергиликтүү у cellulaire мунаралардын жайгашуу маалыматтарынын базасын экспорттоо</string>
+    <string name="location_data_export_cell_title">Жергиликтүү уюлдук мунаралардын жайгашуу маалыматтарынын базасын экспорттоо</string>
     <string name="location_data_import_title">Жайгашуу маалыматтарын файлдан импорттоо</string>
+    <string name="location_data_import_result_toast">%1$d жазуу импорттолду.</string>
     <string name="prefcat_location_timeline_title">Google Maps Хронологиясы</string>
     <string name="pref_location_timeline_title">Жайгашуу тарыхын күйгүзүү</string>
     <string name="pref_location_timeline_summary">"Жайгашууңуз тууралуу маалыматты мезгил-мезгил менен жазып, аны Google Maps Timeline үчүн жеткиликтүү кылыңыз."</string>
     <string name="pref_location_timeline_upload_title">Google аккаунту менен синхрондоштуруу</string>
     <string name="pref_location_timeline_upload_summary">"Жайгашуу тарыхын Google серверлерине синхрондоштуруу, ошондо ал башка түзүлүштөрдө көрсөтүлүшү мүмкүн."</string>
-    <!-- RE strings -->
+    <!-- Morphe MicroG strings -->
     <string name="prefcat_location_maps_title">Google Maps</string>
     <string name="pref_map_engine_title">Карта рендерери</string>
     <!-- "Mapbox (MapLibre)" must be left untranslated .-->

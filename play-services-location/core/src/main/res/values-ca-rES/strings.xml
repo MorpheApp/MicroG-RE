@@ -18,7 +18,7 @@
     <string name="pref_location_cell_online_enabled_title">Sol·licitud d\'un servei en línia</string>
     <string name="pref_location_cell_online_enabled_summary">Obté les ubicacions de les torres de xarxa mòbil d\'un servei d\'ubicació en línia.</string>
     <string name="pref_location_cell_learning_enabled_title">Recorda del GPS</string>
-    <string name="pref_location_cell_learning_enabled_summary">Desenvolupa i guarda les ubicacions de la xarxa mòbil localment quan s\'utilitza el GPS.</string>
+    <string name="pref_location_cell_learning_enabled_summary">Desa les ubicacions de la xarxa mòbil localment quan s\'utilitza el GPS.</string>
     <string name="pref_geocoder_nominatim_enabled_title">Utilitza Nominatim</string>
     <string name="pref_geocoder_nominatim_enabled_summary">Resol les adreces utilitzant OpenStreetMap Nominatim.</string>
     <string name="fragment_location_apps_title">Aplicacions amb accés a la ubicació</string>
@@ -48,13 +48,13 @@
     <string name="location_data_export_wifi_title">Exportar la base de dades local d\'ubicació Wi-Fi</string>
     <string name="location_data_export_cell_title">Exportar la base de dades local d\'ubicació de torres de telefonia</string>
     <string name="location_data_import_title">Importar dades d\'ubicació des d\'un fitxer</string>
-    <string name="location_data_import_result_toast">{one,Importat 1 registre.,other,Importats %1$d registres.}</string>
+    <string name="location_data_import_result_toast">S\'han importat %1$d registres.</string>
     <string name="prefcat_location_timeline_title">Línia de temps de Google Maps</string>
     <string name="pref_location_timeline_title">Habilitar l\'historial d\'ubicació</string>
     <string name="pref_location_timeline_summary">"Enregistra periòdicament la vostra informació d'ubicació i la posa a disposició de la Línia de temps de Google Maps."</string>
     <string name="pref_location_timeline_upload_title">Sincronitzar amb el compte de Google</string>
     <string name="pref_location_timeline_upload_summary">"Sincronitza l'historial d'ubicació amb els servidors de Google perquè es pugui mostrar en altres dispositius."</string>
-    <!-- RE strings -->
+    <!-- Morphe MicroG strings -->
     <string name="prefcat_location_maps_title">Google Maps</string>
     <string name="pref_map_engine_title">Renderitzador de mapes</string>
     <!-- "Mapbox (MapLibre)" must be left untranslated .-->

@@ -54,7 +54,7 @@
     <string name="pref_location_timeline_summary">"Rendszeresen rögzítse a helyadatait, és tegye elérhetővé a Google Maps Idővonal számára."</string>
     <string name="pref_location_timeline_upload_title">Szinkronizálás Google-fiókkal</string>
     <string name="pref_location_timeline_upload_summary">"Helyelőzmények szinkronizálása a Google szervereire, hogy más eszközökön is megjeleníthetők legyenek."</string>
-    <!-- RE strings -->
+    <!-- Morphe MicroG strings -->
     <string name="prefcat_location_maps_title">Google Maps</string>
     <string name="pref_map_engine_title">Térkép-megjelenítő</string>
     <!-- "Mapbox (MapLibre)" must be left untranslated .-->

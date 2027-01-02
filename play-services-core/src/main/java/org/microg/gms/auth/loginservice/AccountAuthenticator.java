@@ -151,9 +151,9 @@ public class AccountAuthenticator extends AbstractAccountAuthenticator {
         try {
             AuthResponse res = requestAuthForAccountManager(authManager, account, true);
             if (res.auth != null) {
-                // RE changes start
+                // Morphe MicroG changes start
                 Log.d(TAG, "getAuthToken: token issued");
-                // RE changes end
+                // Morphe MicroG changes end
                 Bundle result = new Bundle();
                 result.putString(KEY_ACCOUNT_TYPE, account.type);
                 result.putString(KEY_ACCOUNT_NAME, account.name);

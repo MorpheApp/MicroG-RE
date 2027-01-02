@@ -1,4 +1,4 @@
-// RE specific changes
+// Morphe MicroG specific changes
 /*
  * SPDX-FileCopyrightText: 2026 microG Project Team
  * SPDX-License-Identifier: Apache-2.0
@@ -15,9 +15,9 @@ import android.content.Context
 import android.util.Log
 import java.io.ByteArrayOutputStream
 import java.io.IOException
-// RE changes start
+// Morphe MicroG changes start
 import java.util.Locale
-// RE changes end
+// Morphe MicroG changes end
 import java.util.concurrent.TimeUnit
 import java.util.zip.GZIPOutputStream
 import okhttp3.Dns
@@ -25,9 +25,9 @@ import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import okhttp3.RequestBody.Companion.toRequestBody
-// RE changes start
+// Morphe MicroG changes start
 import org.microg.gms.checkin.LastCheckinInfo
-// RE changes end
+// Morphe MicroG changes end
 import org.microg.gms.profile.Build
 import org.microg.gms.profile.ProfileManager
 import androidx.core.content.edit
@@ -187,7 +187,7 @@ internal class PhenotypeSyncClient(private val context: Context) {
         packages: List<PackageInfo>, fetchReason: FetchReason,
         users: List<String>
     ): PhenotypeDatabase.SyncRequestSnapshot {
-        // RE changes start
+        // Morphe MicroG changes start
         ProfileManager.ensureInitialized(context)
         val androidId = LastCheckinInfo.read(context).androidId
         val locale = Locale.getDefault()
@@ -210,7 +210,7 @@ internal class PhenotypeSyncClient(private val context: Context) {
             gmsVersionCode(getGmsVersionCode())
             buildType(Build.TYPE)
         }.build()
-        // RE changes end
+        // Morphe MicroG changes end
 
         val syncInfo = SyncInfo.Builder()
             .syncType(4)

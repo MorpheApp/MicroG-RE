@@ -81,7 +81,7 @@ suspend fun completeRegisterRequest(context: Context, database: GcmDatabase, req
     PushRegisterManager.completeRegisterRequest(context, database, requestId, request) {
         val errorMsg = it.getString(EXTRA_ERROR)
         Log.w(TAG, "completeRegisterRequest error: $errorMsg")
-        // RE changes start: Retry without invalid FID if FIS authentication fails
+        // Morphe MicroG changes start: Retry without invalid FID if FIS authentication fails
         if (errorMsg != null && errorMsg.contains("FIS_AUTH_ERROR") && !request.delete && request.hasExtraParam("appid")) {
             Log.d(TAG, "FIS_AUTH_ERROR encountered, retrying registration without unauthenticated FID")
             request.removeExtraParam("appid")
@@ -90,7 +90,7 @@ suspend fun completeRegisterRequest(context: Context, database: GcmDatabase, req
                 continuation.resume(result)
             }
         } else if (errorMsg == PushRegisterManager.attachRequestId(ERROR_INVALID_FID, requestId) && !request.delete) {
-        // RE changes end
+        // Morphe MicroG changes end
             Log.d(TAG, "completeRegisterRequest register error, You need to call delete first before you can re-register")
             request.delete = true
             request.response
@@ -181,9 +181,9 @@ class PushRegisterService : LifecycleService() {
     private suspend fun register(intent: Intent) {
         val packageName = intent.appPackageName ?: throw RuntimeException("No package provided")
         ensureAppRegistrationAllowed(this, database, packageName)
-        // RE changes start
+        // Morphe MicroG changes start
         Log.d(TAG, "register[req]: " + intent.toString() + " extras=" + intent.extras?.keySet())
-        // RE changes end
+        // Morphe MicroG changes end
         val bundle = completeRegisterRequest(this, database,
                 RegisterRequest()
                         .build(this)
@@ -194,17 +194,17 @@ class PushRegisterService : LifecycleService() {
 
         val outIntent = Intent(intent.replyAction)
         outIntent.putExtras(bundle)
-        // RE changes start
+        // Morphe MicroG changes start
         Log.d(TAG, "register[res]: " + outIntent.toString() + " extras=" + outIntent.extras?.keySet())
-        // RE changes end
+        // Morphe MicroG changes end
         sendReply(intent, packageName, outIntent)
     }
 
     private suspend fun unregister(intent: Intent) {
         val packageName = intent.appPackageName ?: throw RuntimeException("No package provided")
-        // RE changes start
+        // Morphe MicroG changes start
         Log.d(TAG, "unregister[req]: " + intent.toString() + " extras=" + intent.extras?.keySet())
-        // RE changes end
+        // Morphe MicroG changes end
         val bundle = completeRegisterRequest(this, database, RegisterRequest()
                 .delete(true)
                 .build(this)
@@ -215,9 +215,9 @@ class PushRegisterService : LifecycleService() {
         )
         val outIntent = Intent(intent.replyAction)
         outIntent.putExtras(bundle)
-        // RE changes start
+        // Morphe MicroG changes start
         Log.d(TAG, "unregister[res]: " + outIntent.toString() + " extras=" + outIntent.extras?.keySet())
-        // RE changes end
+        // Morphe MicroG changes end
         sendReply(intent, packageName, outIntent)
     }
 
@@ -382,7 +382,7 @@ internal class PushRegisterHandler(private val context: Context, private val dat
                 ForegroundServiceContext(context).startService(i)
             }
             else -> {
-                // RE changes start: Handle one-way requests and proxied notification queries
+                // Morphe MicroG changes start: Handle one-way requests and proxied notification queries
                 if (oneWay) {
                     val bundle = Bundle()
                     bundle.putBoolean("ack", true)
@@ -396,7 +396,7 @@ internal class PushRegisterHandler(private val context: Context, private val dat
                     sendReplyViaMessage(what, id, replyTo, bundle)
                     return
                 }
-                // RE changes end
+                // Morphe MicroG changes end
                 val bundle = Bundle()
                 bundle.putBoolean("unsupported", true)
                 sendReplyViaMessage(what, id, replyTo, bundle)

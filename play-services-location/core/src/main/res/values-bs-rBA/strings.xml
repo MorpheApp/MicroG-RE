@@ -54,9 +54,9 @@
     <string name="pref_location_timeline_summary">"Periodično zapisujte svoje informacije o lokaciji i učinite ih dostupnim za Google Maps Timeline."</string>
     <string name="pref_location_timeline_upload_title">Sinhronizuj s Google računom</string>
     <string name="pref_location_timeline_upload_summary">"Sinhronizuj historiju lokacije sa Google serverima, kako bi se mogla prikazati na drugim uređajima."</string>
-    <!-- RE strings -->
+    <!-- Morphe MicroG strings -->
     <string name="prefcat_location_maps_title">Google mape</string>
-    <string name="pref_map_engine_title">RenderMapa</string>
+    <string name="pref_map_engine_title">Prikazivač karte</string>
     <!-- "Mapbox (MapLibre)" must be left untranslated .-->
     <string name="pref_map_engine_summary">Odaberite engine koji se koristi za renderovanje mapa u aplikacijama. Preporučuje se Mapbox (MapLibre).</string>
     <!-- "Stadia Maps" must be left untranslated .-->

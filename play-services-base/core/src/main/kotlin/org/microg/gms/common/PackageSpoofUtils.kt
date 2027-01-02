@@ -8,9 +8,9 @@ import org.microg.gms.base.core.BuildConfig
 /**
  * utilities to spoof package information
  */
-// RE changes start
+// Morphe MicroG changes start
 object PackageSpoofUtils {
-// RE changes end
+// Morphe MicroG changes end
     private const val TAG = "SpoofUtils"
     private val CANDIDATE_SPOOF_PACKAGE_NAME_KEYS = listOf(
         "${BuildConfig.BASE_PACKAGE_NAME}.android.gms.SPOOFED_PACKAGE_NAME",

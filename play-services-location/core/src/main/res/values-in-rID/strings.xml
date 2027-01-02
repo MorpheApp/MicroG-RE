@@ -54,7 +54,7 @@
     <string name="pref_location_timeline_summary">"Catat informasi lokasi Anda secara berkala dan buat tersedia untuk Linimasa Google Maps."</string>
     <string name="pref_location_timeline_upload_title">Sinkronkan ke akun Google</string>
     <string name="pref_location_timeline_upload_summary">"Sinkronkan riwayat lokasi ke server Google, sehingga dapat ditampilkan di perangkat lain."</string>
-    <!-- RE strings -->
+    <!-- Morphe MicroG strings -->
     <string name="prefcat_location_maps_title">Google Maps</string>
     <string name="pref_map_engine_title">Perender peta</string>
     <!-- "Mapbox (MapLibre)" must be left untranslated .-->

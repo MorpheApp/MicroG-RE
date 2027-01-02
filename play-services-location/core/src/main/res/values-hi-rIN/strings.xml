@@ -54,7 +54,7 @@
     <string name="pref_location_timeline_summary">"समय-समय पर आपकी लोकेशन रिकॉर्ड होती है और यह जानकारी Google Maps टाइमलाइन पर उपलब्ध रहती है।"</string>
     <string name="pref_location_timeline_upload_title">Google अकाउंट से सिंक्रनाइज़ करें</string>
     <string name="pref_location_timeline_upload_summary">"लोकेशन हिस्ट्री Google सर्वर पर सिंक होती है, ताकि इसे दूसरे डिवाइसों पर भी देखा जा सके।"</string>
-    <!-- RE strings -->
+    <!-- Morphe MicroG strings -->
     <string name="prefcat_location_maps_title">Google Maps</string>
     <string name="pref_map_engine_title">मैप रेंडरर</string>
     <!-- "Mapbox (MapLibre)" must be left untranslated .-->

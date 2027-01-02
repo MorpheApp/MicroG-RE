@@ -387,7 +387,7 @@
     <string name="credentials_assisted_choose_account_error_tips">ความผิดปกติของบัญชี</string>
     <string name="credentials_assisted_signin_button_text_long">ลงชื่อเข้าด้วย Google</string>
     <string name="credentials_assisted_signin_add_account">เพิ่มบัญชี</string>
-    <string name="credentials_service_sign_in_with_google_label">คีย์ความปลอดภัย สมาร์ทโฟน หรือแท็บเล็ต</string>
+    <string name="credentials_service_sign_in_with_google_label">ลงชื่อเข้าใช้ด้วย Google</string>
     <string name="credentials_service_remote_custom_subtitle">คีย์ความปลอดภัย สมาร์ทโฟน หรือแท็บเล็ต</string>
     <string name="limited_services_dialog_information">คุณกำลังใช้บริการจำกัดของ microG แตกต่างจากบริการ microG ทั่วไป เวอร์ชันนี้ใช้งานได้เฉพาะกับแอปที่ใช้ไลบรารี microG ไม่ใช่แอปบน Google Play ซึ่งหมายความว่าแอปพลิเคชันส่วนใหญ่จะไม่สนใจบริการเหล่านี้</string>
     <string name="limited_services_dialog_information_ack">ฉันเข้าใจ</string>

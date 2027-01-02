@@ -37,7 +37,7 @@ import java.util.Set;
 public class HttpFormClient {
     private static final String TAG = "GmsHttpFormClient";
 
-    // RE changes start
+    // Morphe MicroG changes start
     private static final String REDACTED = "<redacted>";
 
     /**
@@ -51,10 +51,7 @@ public class HttpFormClient {
             "_opt_is_called_from_account_manager", "system_partition", "get_accountid", "has_permission",
             "add_account", "delegation_type", "oauth2_foreground", "oauth2_prompt", "oauth2_include_profile",
             "oauth2_include_email", "include_granted_scopes", "it_caveat_types", "check_email",
-            "cert", "app_ver", "sender", "delete", "target_ver",
-            // Responses
-            "issueAdvice", "Expiry", "ExpiresInDurationSec", "storeConsentRemotely", "grantedScopes",
-            "services", "GooglePlusUpgrade", "RopRevision", "Permission", "capabilities", "Error", "deleted"
+            "cert", "app_ver", "sender", "delete", "target_ver"
     ));
 
     /**
@@ -79,15 +76,15 @@ public class HttpFormClient {
         }
         return redacted.toString();
     }
-    // RE changes end
+    // Morphe MicroG changes end
 
     public static <T> T request(String url, Request request, Class<T> tClass) throws IOException {
         HttpURLConnection connection = (HttpURLConnection) new URL(url).openConnection();
-        // RE changes start
+        // Morphe MicroG changes start
         connection.setConnectTimeout(15000);
         connection.setReadTimeout(30000);
         try {
-        // RE changes end
+        // Morphe MicroG changes end
             connection.setRequestMethod("POST");
             connection.setDoInput(true);
             connection.setDoOutput(true);
@@ -132,9 +129,9 @@ public class HttpFormClient {
                 }
             }
 
-            // RE changes start
+            // Morphe MicroG changes start
             Log.d(TAG, "-- Request --\n" + redactForLog(content.toString(), "&"));
-            // RE changes end
+            // Morphe MicroG changes end
             String replace = content.toString().trim().replace("\n", "");
             OutputStream os = connection.getOutputStream();
             os.write(replace.trim().getBytes());
@@ -151,16 +148,16 @@ public class HttpFormClient {
             }
 
             String result = new String(Utils.readStreamToEnd(connection.getInputStream()));
-            // RE changes start
-            Log.d(TAG, "-- Response --\n" + redactForLog(result, "\n"));
-            // RE changes end
+            // Morphe MicroG changes start
+            Log.d(TAG, "Received HTTP response");
+            // Morphe MicroG changes end
             return parseResponse(tClass, connection, result);
-        // RE changes start
+        // Morphe MicroG changes start
         } finally {
             // Release the socket even when the request fails midway
             connection.disconnect();
         }
-        // RE changes end
+        // Morphe MicroG changes end
     }
 
     private static String valueFromBoolVal(String value, Boolean boolVal, boolean truePresent, boolean falsePresent) {
@@ -219,12 +216,12 @@ public class HttpFormClient {
                     }
                 }
             } catch (Exception e) {
-                Log.w(TAG, e);
+                Log.w(TAG, "Could not parse response field");
             }
             if (!matched) {
-                // RE changes start
-                Log.w(TAG, "Response line '" + redactForLog(s, "\n") + "' not processed");
-                // RE changes end
+                // Morphe MicroG changes start
+                Log.w(TAG, "Unrecognized response field");
+                // Morphe MicroG changes end
             }
         }
         for (Field field : tClass.getDeclaredFields()) {
@@ -244,7 +241,7 @@ public class HttpFormClient {
                         field.setInt(response, Integer.parseInt(value));
                     }
                 } catch (Exception e) {
-                    Log.w(TAG, e);
+                    Log.w(TAG, "Could not parse response field");
                 }
             }
             if (field.isAnnotationPresent(ResponseStatusCode.class) && field.getType() == int.class) {
@@ -252,7 +249,7 @@ public class HttpFormClient {
                     field.setAccessible(true);
                     field.setInt(response, connection.getResponseCode());
                 } catch (IllegalAccessException e) {
-                    Log.w(TAG, e);
+                    Log.w(TAG, "Could not parse response field");
                 }
             }
             if (field.isAnnotationPresent(ResponseStatusText.class) && field.getType() == String.class) {
@@ -260,7 +257,7 @@ public class HttpFormClient {
                     field.setAccessible(true);
                     field.set(response, connection.getResponseMessage());
                 } catch (IllegalAccessException e) {
-                    Log.w(TAG, e);
+                    Log.w(TAG, "Could not parse response field");
                 }
             }
         }

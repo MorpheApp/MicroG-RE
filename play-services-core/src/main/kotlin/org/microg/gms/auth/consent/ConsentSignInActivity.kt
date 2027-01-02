@@ -138,9 +138,9 @@ class ConsentSignInActivity : Activity() {
 
     private fun sendReplay(result: String?) {
         try {
-            // RE changes start
+            // Morphe MicroG changes start
             Log.d(TAG, "sendReplay result present: ${result != null}")
-            // RE changes end
+            // Morphe MicroG changes end
             val obtain = Message.obtain()
             obtain.data = bundleOf(Pair(CONSENT_RESULT, result))
             messenger?.send(obtain)
@@ -192,9 +192,9 @@ class ConsentSignInActivity : Activity() {
 
         @JavascriptInterface
         fun setConsentResult(result: String) {
-            // RE changes start
+            // Morphe MicroG changes start
             Log.d(TAG, "consent success: sendReplay")
-            // RE changes end
+            // Morphe MicroG changes end
             if ("CAA" != result) {
                 sendReplay(result)
             }

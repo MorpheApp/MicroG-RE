@@ -4,6 +4,16 @@
   ~ SPDX-License-Identifier: Apache-2.0
   -->
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="dialog_title_remove_account">Бүртгэлийг хасах</string>
+    <string name="dialog_message_remove_account">"Та энэ бүртгэлийг хасахдаа итгэлтэй байна уу?
+
+Зарим үйлчилгээ болон функц боломжгүй болно
+
+Таны өгөгдөл алдагдахгүй"</string>
+    <string name="dialog_confirm_button">Устгах</string>
+    <string name="dialog_cancel_button">Цуцлах</string>
+    <string name="snackbar_remove_account">%s бүртгэл хасагдлаа</string>
+    <string name="snackbar_undo_button">Буцаах</string>
     <string name="gms_settings_name">MicroG тохиргоо</string>
     <string name="gms_settings_summary">MicroG үйлчилгээнүүдийг тохируулах.</string>
     <string name="just_a_sec">Түр хүлээнэ үү…</string>
@@ -13,6 +23,7 @@
     <string name="account_manager_title">Google-ийн бүртгэлийн менежер</string>
     <string name="sorry">Уучлаарай…</string>
     <string name="auth_before_connect">Google бүртгэлийг microG-тэй холбох.\n\nGoogle бүртгэлтэй холбохын тулд <b style="font-weight: bold;">Нэвтрэх</b> товчийг, эсвэл та Huawei үйлдвэрлэлийн төхөөрөмжтэй бол <b style="font-weight: bold;">Huawei</b> товчийг ашиглана уу. Товчнуудын аль нэгийг дарснаар та бүртгэлд нэвтрэх хуудас руу шилжнэ.</string>
+    <string name="auth_sign_in">Нэвтрэх</string>
     <string name="auth_connecting">"Таныг нэвтрүүлэхийн тулд төхөөрөмж Google-ийн серверүүдтэй холболт тогтоож байна.
 
 Үүнд хэдэн секунд зарцуулагдаж болно."</string>
@@ -25,6 +36,9 @@
     <string name="auth_finalize">"Таны төхөөрөмж мэдээллийг таны бүртгэлд хадгалахын тулд Google-тэй холбогдож байна.
 
 Үүнд хэдэн минут зарцуулагдаж магадгүй юм."</string>
+    <string name="allow">Зөвшөөрөх</string>
+    <string name="deny">Татгалзах</string>
+    <string name="auth_notification_title">Баталгаажуулалт шаардлагатай</string>
     <string name="auth_notification_content"><xliff:g example="F-Droid">%1$s</xliff:g> нь таны Google бүртгэлд хандахын тулд таны зөвшөөрлийг шаардаж байна.</string>
     <string name="auth_package_override_request_title"><b><xliff:g example="F-Droid">%1$s</xliff:g></b>-д <xliff:g example="account@example.com">%2$s</xliff:g> хаяг руу онцгой эрхээр хандахыг зөвшөөрөх үү?</string>
     <string name="auth_package_override_request_message"><b><xliff:g example="F-Droid">%1$s</xliff:g></b> нь <xliff:g example="F-Droid Inc.">%3$s</xliff:g> компанийн <b><xliff:g example="F-Droid">%2$s</xliff:g></b> мэтээр таны бүртгэлд хандахыг хүсэж байна. Энэ нь таны бүртгэлд онцгой эрхээр хандах боломжийг олгож магадгүй юм.</string>
@@ -42,20 +56,29 @@
     <string name="auth_action_step_enable_gcm">Cloud Messaging-ийг идэвхжүүлэх</string>
     <string name="auth_action_step_enable_gcm_description">Та бүртгэлийн тохиргоог дуусгасны дараа Cloud Messaging-ийг идэвхгүй болгох боломжтой.</string>
     <string name="auth_action_step_allow_microg_gcm">microG-д Cloud Messaging-ийг зөвшөөрөх</string>
-    <string name="auth_action_step_allow_microg_gcm_description">Таны тохиргооны дагуу microG нь Cloud Messaging-д бүртгүүлэхийн önдө танаас зөвшөөрөл авах шаардлагатай.</string>
+    <string name="auth_action_step_allow_microg_gcm_description">Таны тохиргооны дагуу microG нь Cloud Messaging-д бүртгүүлэхийн өмнө танаас зөвшөөрөл авах шаардлагатай.</string>
     <string name="auth_action_step_enable_lockscreen">Дэлгэцийн найдвартай түгжээг тохируулах</string>
-    <string name="auth_action_step_enable_lockscreen_description">"Таны Google бүртгэлийг ажлын байр эсвэл боловсролын байгууллага удирддаг. Таны администратор бүртгэлийн мэдээлэлд хандахын önд төхөөрөмжүүдэд дэлгэцийн найдвартай түгжээ шаардлагатай гэж шийдсэн байна.
+    <string name="auth_action_step_enable_lockscreen_description">"Таны Google бүртгэлийг ажлын байр эсвэл боловсролын байгууллага удирддаг. Таны администратор бүртгэлийн мэдээлэлд хандахын өмнө төхөөрөмжүүдэд дэлгэцийн найдвартай түгжээ шаардлагатай гэж шийдсэн байна.
 
-Гуравдагч нууц үг, PIN код эсвэл хээгээр дэлгэцээ түгжээрэй."</string>
+Нууц үг, PIN код эсвэл хээгээр дэлгэцээ түгжээрэй."</string>
     <string name="auth_action_step_perform_content_description">Алхмыг гүйцэтгэхийн тулд дарна уу</string>
     <string name="auth_action_step_completed_content_description">Алхам дууслаа</string>
     <string name="auth_action_activity_finish">Дуусгах</string>
     <string name="auth_family_link_title">Family Link-ийн хяналтыг баталгаажуулах</string>
     <string name="auth_family_link_message">Android дээрх энэхүү бүртгэлийг Family Link хянаж байгааг баталгаажуулахын тулд %1$s-ийг сонгоно уу. Хэрэв Google хяналт шаардвал, MicroG нь өөрийн төхөөрөмжийн ID-г илгээхгүйгээр зөвшөөрөгдсөн апп-уудын нэвтрэх хүсэлтийг дахин илгээж болно. Family Link идэвхтэй хэвээр үлдэх болно.</string>
     <string name="auth_family_link_mismatch">Энэхүү төхөөрөмж дээр %1$s-ийн Family Link хяналтыг баталгаажуулж чадсангүй.</string>
+    <string name="signin_picker_title">Бүртгэл сонгох</string>
     <string name="signin_picker_subtitle"><xliff:g example="F-Droid">%1$s</xliff:g> рүү үргэлжлүүлэх</string>
+    <string name="signin_picker_add_account_label">Өөр бүртгэл нэмэх</string>
     <string name="signin_confirm_title"><xliff:g example="F-Droid">%1$s</xliff:g> дээр нэвтрэх зөвшөөрөл</string>
+    <string name="signin_confirm_button_text">Зөвшөөрч хуваалцах</string>
     <string name="signin_subtext_sharing">Үргэлжлүүлэхийн тулд microG таны Google хаягийн нэр, имэйл хаяг болон профайл зургийг <xliff:g example="F-Droid">%1$s</xliff:g>-тэй хуваалцах болно.</string>
+    <string name="perm_status_broadcast_label">системийн төлөвийн нэвтрүүлгийг сонсох</string>
+    <string name="perm_gsf_read_gservices_label">Google үйлчилгээний тохиргоог унших</string>
+    <string name="perm_c2dm_receive_label">C2DM мессежийг сонсох</string>
+    <string name="perm_c2dm_send_label">бусад апп-уудад C2DM мессеж илгээх</string>
+    <string name="perm_gtalk_svc_label">Google серверүүдтэй мессеж солилцож, синк мэдэгдэл хүлээн авах</string>
+    <string name="perm_extended_access_label">Google үйлчилгээнд өргөтгөсөн хандалт</string>
     <string name="perm_provision_label">microG үйлчилгээг бэлдэх</string>
     <string name="perm_provision_description">Хэрэглэгчийн оролцоогүйгээр аппликейшнд microG үйлчилгээг тохируулахыг зөвшөөрнө</string>
     <string name="perm_car_speed_label">Машины хурд</string>
@@ -79,38 +102,63 @@
     <string name="pick_place_title">Газар сонгох</string>
     <string name="place_picker_select_title">Энэ байршлыг сонгох</string>
     <string name="place_picker_nearby_places">Ойр орчмын газрууд</string>
+    <string name="network_type_mobile">Мобайл сүлжээ</string>
+    <string name="network_type_wifi">Wi-Fi</string>
+    <string name="network_type_roaming">Роуминг</string>
+    <string name="network_type_other">Бусад сүлжээ</string>
     <!-- Self check -->
+    <string name="self_check_cat_fake_sig">Гарын үсэг хуурахыг дэмжих</string>
+    <string name="self_check_cat_gms_packages">Суулгасан багцууд</string>
+    <string name="self_check_cat_system">Систем</string>
     <string name="self_check_name_system_spoofs">Системийн гарын үсгийн хуурамчлал: </string>
     <string name="self_check_resolution_system_spoofs">Ямар алхмууд шаардлагатай байж болох талаарх баримт бичгийг шалгана уу.</string>
     <string name="self_check_pkg_gms">microG-ийн үйлчилгээ</string>
     <string name="self_check_pkg_vending">microG Companion / Play Store</string>
     <string name="self_check_pkg_gsf">microG Services Framework</string>
     <string name="self_check_name_app_installed"><xliff:g example="F-Droid">%1$s</xliff:g> суурилуулсан: </string>
-    <string name="self_check_resolution_app_installed"><xliff:g example="F-Droid">%1$s</xliff:g> эсвэл үそれに тохирох аппликейшн суурилуулна уу. Аль аппликейшнүүд тохиромжтойг баримт бичгээс шалгана уу.</string>
+    <string name="self_check_resolution_app_installed"><xliff:g example="F-Droid">%1$s</xliff:g> эсвэл түүнтэй тохирох аппликейшн суурилуулна уу. Аль аппликейшнүүд тохиромжтойг баримт бичгээс шалгана уу.</string>
     <string name="self_check_name_correct_sig"><xliff:g example="F-Droid">%1$s</xliff:g> зөв гарын үсэгтэй: </string>
     <string name="self_check_resolution_correct_sig">Суурилуулсан <xliff:g example="F-Droid">%1$s</xliff:g> нь тохиромжгүй эсвэл түүнд зориулсан гарын үсгийг хуурах функц идэвхгүй байна. Аль аппликейшн болон ROM-ууд тохиромжтойг баримт бичгээс шалгана уу.</string>
     <string name="self_check_name_battery_optimizations">Батерейны оновчлолыг үл тоомсорлосон:</string>
-    <string name="self_check_resolution_battery_optimizations">Батерейны оновчлолыг идэвхгүй болгохын тулд энд дарна уу. Үүнийг хийхгүй бол аппликейшнүүд буруу ажиллах可能性があります.</string>
+    <string name="self_check_resolution_battery_optimizations">Батерейны оновчлолыг идэвхгүй болгохын тулд энд дарна уу. Үүнийг хийхгүй бол аппликейшнүүд буруу ажиллаж магадгүй.</string>
     <!-- Settings strings -->
-    <string name="cond_gcm_bat_summary">Та Cloud Messaging-ийг идэвхжүүлсэн боловч microG Services-ийн зай батлуурлах оновчлол идэвхтэй байна. Push мэдэгдлүүд хүрдэг байхын тулд зай батлуурлах оновчлолыг алгасах ёстой.</string>
+    <string name="prefcat_about">Тухай</string>
+    <string name="prefcat_details">Дэлгэрэнгүй</string>
+    <string name="cond_gcm_bat_title">Батарейн оновчлол идэвхтэй</string>
+    <string name="cond_gcm_bat_summary">Та Cloud Messaging-ийг идэвхжүүлсэн боловч microG Services-ийн батерейны оновчлол идэвхтэй байна. Push мэдэгдлүүд хүрдэг байхын тулд батерейны оновчлолыг алгасах ёстой.</string>
+    <string name="cond_gcm_bat_action">Оновчлолыг үл тоомсорлох</string>
+    <string name="cond_perm_title">Зөвшөөрөл дутуу байна</string>
     <string name="prefs_account">Бүртгэлийн тохиргоо</string>
     <string name="prefs_account_privacy">Хувийн мэдээлэл &amp; нууцлал</string>
     <string name="prefs_account_security">Нэвтрэх &amp; аюулгүй байдал</string>
+    <string name="pref_auth_trust_google_title">Апп-ын зөвшөөрлийн хувьд Google-д итгэх</string>
     <string name="pref_auth_trust_google_summary">Идэвхгүй болгосон тохиолдолд, апп-ын эрх шалгах хүсэлтийг Google рүү илгээхээс өмнө хэрэглэгчээс асууна. Идэвхгүй болгосон тохиолдолд зарим аппликейшнүүд Google бүртгэлийг ашиглаж чадахгүй болно.</string>
+    <string name="pref_auth_visible_title">Апп-ууд бүртгэлийг олохыг зөвшөөрөх</string>
     <string name="pref_auth_visible_summary">Идэвхжүүлсэн тохиолдолд энэ төхөөрөмж дээрх бүх програмууд урьдчилсан зөвшөөрөлгүйгээр таны Google бүртгэлийн имэйл хаягийг харах боломжтой болно.</string>
+    <string name="pref_auth_include_android_id_title">Төхөөрөмжийн бүртгэлээр баталгаажуулах</string>
     <string name="pref_auth_include_android_id_summary">Идэвхгүй болгосон тохиолдолд, баталгаажуулах хүсэлтүүд төхөөрөмжийн бүртгэлтэй холбогдохгүй бөгөөд энэ нь зөвшөөрөлгүй төхөөрөмжүүдэд нэвтрэх боломж олгож, гэнэтийн үр дагавартай байж болзошгүй.</string>
+    <string name="pref_auth_strip_device_name_title">Баталгаажуулахдаа төхөөрөмжийн нэрийг хасах</string>
     <string name="pref_auth_strip_device_name_summary">Идэвхжүүлсэн тохиолдолд, баталгаажуулах хүсэлтүүдэд төхөөрөмжийн нэрийг багтаахгүй бөгөөд энэ нь зөвшөөрөлгүй төхөөрөмжүүдэд нэвтрэх боломж олгож, гэнэтийн үр дагавартай байж болзошгүй.</string>
     <string name="pref_auth_two_step_verification_title">Хоёр шатлалт баталгаажуулалтын сануулга хүлээн авах</string>
     <string name="pref_auth_two_step_verification_summary">Идэвхжүүлсэн тохиолдолд төхөөрөмж Google-ээс хоёр шатлалт баталгаажуулалтын сануулга хүлээн авах боломжтой (Cloud Messaging шаардлагатай).</string>
     <string name="pref_auth_allow_find_devices_title">Google-ийн Төхөөрөмж хайгчид хариу өгөх зөвшөөрөл</string>
     <string name="pref_auth_allow_find_devices_summary">Идэвхжүүлсэн тохиолдолд төхөөрөмж нь Google-ийн \"Төхөөрөмжөө ол\" мэдэгдэлд хариу өгөх боломжтой (Cloud Messaging шаардлагатай).</string>
-    <string name="pref_auth_trust_package_override_request_title">Бүх аппликейшнээс ирэх эрх求める хүсэлтүүдийг автоматаар зөвшөөрөх</string>
+    <string name="pref_auth_trust_package_override_request_title">Бүх аппликейшнээс ирэх эрхийн хүсэлтүүдийг автоматаар зөвшөөрөх</string>
     <string name="pref_auth_trust_package_override_request_summary">Идэвхжүүлсэн тохиолдолд, MicroG-д бүртгэлгүй аппликейшнуудаас Google хаягийн хандалтын токен хүсэж буй диалогиудыг автоматаар зөвшөөрнө.</string>
     <string name="pref_checkin_enable_summary">Таны төхөөрөмжийг Google-ийн үйлчилгээнүүдэд бүртгэж, төхөөрөмжийн дахин давтагдашгүй танилах дугаарыг үүсгэнэ. microG нь бүртгэлийн өгөгдлөөс Google хаягийн нэрээс бусад таних мэдээллүүдийг устгадаг.</string>
+    <string name="pref_device_registration_android_id">Android ID</string>
+    <string name="checkin_not_registered">Бүртгэгдээгүй</string>
     <string name="checkin_last_registration">Сүүлийн бүртгэл: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>
+    <string name="checkin_enable_switch">Төхөөрөмжийг бүртгэх</string>
+    <string name="pref_info_status">Төлөв</string>
     <string name="pref_accounts_title">Бүртгэлүүд</string>
     <string name="pref_game_accounts_title">Google тоглоомын бүртгэлүүд</string>
+    <string name="pref_accounts_summary">Google бүртгэлүүдийг нэмэх, удирдах</string>
     <string name="prefcat_accounts_settings_title">Тохиргоо</string>
+    <string name="prefcat_accounts_login_accounts_title">Нэвтэрсэн</string>
+    <string name="prefcat_accounts_options_title">Сонголтууд</string>
+    <string name="pref_accounts_manage_accounts_title">Бүртгэлүүдийг удирдах</string>
+    <string name="pref_accounts_manage_accounts_summary">Төхөөрөмжийн бүртгэлийн менежерийг нээх</string>
     <string name="prefcat_accounts_backup_title">Дансны нөөцлөлт</string>
     <string name="pref_accounts_backup_title">Данснуудыг нөөцлөх</string>
     <string name="pref_accounts_backup_summary">Google данснуудаа файл руу экспортлох</string>
@@ -120,11 +168,22 @@
     <string name="pref_accounts_backup_warning_message">Энэ нь таны данс болон нэвтрэх токенуудыг (SID/LSID) файл руу бичнэ. Энэ файлыг олж авсан хэн ч таны дансанд нэвтрэх боломжтой тул үүнийг найдвартай хадгалж, хэзээ ч бусдад бүү хуваалцаарай.</string>
     <string name="button_backup_accounts">Нөөцлөх</string>
     <string name="snackbar_accounts_backed_up">Дансуудыг нөөцлөв</string>
+    <string name="snackbar_accounts_restored">%1$d бүртгэл сэргээгдлээ</string>
     <string name="snackbar_accounts_export_failed">Нөөцлөх үйлдэл амжилтгүй боллоо</string>
     <string name="snackbar_accounts_import_failed">Сэргээлт амжилтгүй боллоо</string>
+    <string name="prefcat_youtube_activity">YouTube-ийн үйл ажиллагаа</string>
+    <string name="pref_manage_all_history">Бүх түүхийг удирдах</string>
+    <string name="pref_data_in_youtube">YouTube дахь таны өгөгдөл</string>
+    <string name="pref_accounts_login_accounts_summary">Бүртгэлүүд зөвхөн энэ төхөөрөмж дээр хадгалагдана. Төхөөрөмжөөс бүрмөсөн хасахын тулд бүртгэл дээр дарна уу</string>
+    <string name="pref_privacy_title">Нууцлал</string>
+    <string name="pref_privacy_summary">Баталгаажуулалт болон апп-уудын нууцлалын тохиргоо</string>
     <string name="auth_add_account">Бүртгэл нэмэх</string>
+    <string name="prefcat_applications">Апп-ууд</string>
+    <string name="prefcat_authentication">Баталгаажуулалт</string>
     <string name="pref_add_account_summary">Google бүртгэл нэмэх</string>
     <string name="pref_gcm_enable_mcs_summary">Cloud Messaging нь олон гуравдагч талын программуудад ашиглагддаг push мэдэгдлийн үйлчилгээ юм. Үүнийг ашиглахын тулд төхөөрөмжийн бүртгэлийг идэвхжүүлэх ёстой.</string>
+    <string name="pref_gcm_confirm_new_apps_title">Шинэ апп-уудыг баталгаажуулах</string>
+    <string name="pref_gcm_confirm_new_apps_summary">Push мэдэгдэл хүлээн авахаар шинэ апп бүртгэхээс өмнө асуух</string>
     <string name="pref_gcm_background_notification_title">Арын дэвсгэрийн мэдэгдэл</string>
     <string name="pref_gcm_background_notification_summary">Шинэчлэлтийн мэдэгдлийг унтраалахгүйгээр байнгын мэдэгдлийг нуух</string>
     <string name="pref_about_title">MicroG-ийн тухай</string>
@@ -137,6 +196,7 @@
     <string name="hide_launcher_icon_updating_title">Апп шинэчлэгдэж байгаа тул түр хүлээнэ үү</string>
     <string name="pref_language_title">Хэл</string>
     <string name="pref_language_system_default">Системийн анхны тохиргоо</string>
+    <string name="pref_github_summary">Эх кодын агуулах</string>
     <string name="pref_update_title">Шинэчлэлт шалгах</string>
     <string name="pref_update_summary">GitHub-ээс илүү шинэ хувилбарыг шалгана уу.</string>
     <string name="pref_app_settings_title">Аппликейшны тохиргоо</string>
@@ -196,18 +256,39 @@
     <string name="update_notification_permission_not_now">Одоогоор үгүй</string>
     <string name="update_notification_permission_open_settings">Тохиргоог нээх</string>
     <string name="update_notification_permission_dont_show_again">Дахин бүү харуул</string>
+    <string name="gcm_unregister_app">Бүртгэлээс хасах</string>
+    <string name="gcm_no_message_yet">Одоогоор мессеж ирээгүй байна</string>
     <string name="gcm_last_message_at">Сүүлийн зурвас: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>
+    <string name="gcm_registered">Бүртгэгдсэн</string>
     <string name="gcm_registered_since">Бүртгүүлсэн огноо: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>
     <string name="gcm_unregister_confirm_title"><xliff:g example="F-Droid">%1$s</xliff:g> бүртгэлийг цуцлах уу?</string>
     <string name="gcm_unregister_confirm_message">Зарим аппликейшнүүд автоматаар дахин бүртгүүлэхгүй эсвэл гараар бүртгүүлэх сонголтгүй байдаг. Эдгээр аппликейшнүүд бүртгэлээ цуцласны дараа зөв ажиллахгүй байж магадгүй юм.\nҮргэлжлүүлэх үү?</string>
     <string name="gcm_unregister_after_deny_message">Та аль хэдийн бүртгэлтэй байгаа аппликейшний түлхэц мэдэгдэлд бүртгүүлэхийг татгалзлаа.\nИрээдүйд түлхэц зурвас хүлээн авахгүй байхын тулд одоо бүртгэлийг цуцлах уу?</string>
     <string name="gcm_messages_counter">Зурвас: <xliff:g example="123">%1$d</xliff:g> (<xliff:g example="12345">%2$d</xliff:g> байт)</string>
+    <string name="gcm_network_state_disconnected">Салсан</string>
     <string name="gcm_network_state_connected"><xliff:g example="2 hours ago">%1$s</xliff:g>-аас хойш холбогдсон</string>
     <string name="gcm_enable_switch">Push мэдэгдэл хүлээн авах</string>
     <string name="gcm_allow_app_popup"><xliff:g example="F-Droid">%1$s</xliff:g> аппликейшнд push мэдэгдэлд бүртгүүлэх зөвшөөрөл өгөх үү?</string>
+    <string name="pref_push_app_allow_register_title">Бүртгүүлэхийг зөвшөөрөх</string>
     <string name="pref_push_app_allow_register_summary">Аппликейшнийг түлхэц мэдэгдэлд бүртгүүлэхийг зөвшөөрөх.</string>
+    <string name="pref_push_app_wake_for_delivery_title">Push мессеж ирэхэд апп-ыг эхлүүлэх</string>
     <string name="pref_push_app_wake_for_delivery_summary">Ирэх push мэдэгдлүүдийг хүлээн авахын тулд аппликейшнийг арын горимд ажиллуулна уу.</string>
-    <string name="safetynet_intro">Google SafetyNet нь төхөөрөмжийг зөв хамгаалагдсан, Android CTS-тэй нийцтэй эсэхийг баталгаажуулдаг гэрчилгээний систем юм. Зарим аппликейшнүүд нь аюулгүй байдлын үүднээс эсвэл засварлалтаас хамгаалах урьдчилсан нөхцөл болгон SafetyNet-ийг ашигладаг.\n\nmicroG GmsCore нь SafetyNet-ийн үнэгүй хэрэгжүүлэлтийг агуулдаг боловч албан ёсны сервер нь SafetyNet-ийн хүсэлтүүдийг DroidGuard proprietary системээр гарын үсэг зурсан байхыг шаарддаг.</string>
+    <string name="prefcat_push_apps_title">Push мэдэгдэл ашигладаг апп-ууд</string>
+    <string name="prefcat_push_apps_registered_title">Бүртгэгдсэн апп-ууд</string>
+    <string name="prefcat_push_apps_unregistered_title">Бүртгэгдээгүй апп-ууд</string>
+    <string name="prefcat_gcm_registers">Бүртгэлүүд</string>
+    <string name="prefcat_advanced">Нэмэлт</string>
+    <string name="pref_gcm_remove_registers">Бүртгэгдсэн бүх апп-уудыг хасах</string>
+    <string name="pref_gcm_remove_registers_summary">Апп бүртгэх эсвэл мэдэгдэл хүлээн авахад асуудал гарч байгаа үед л энэ сонголтыг ашиглана уу</string>
+    <string name="gcm_remove_registers_dialog_title">Бүх бүртгэлийг устгах уу?</string>
+    <string name="gcm_remove_registers_dialog_message">"Энэ нь бүх бүртгэгдсэн апп-уудыг push мэдэгдэл хүлээн авахаас нэг дор хасна
+
+Апп бүртгэхэд шинэ securityToken болон AndroidID хэрэгтэй болно. Төхөөрөмжийн бүртгэлийн төлөвийг шалгана уу
+
+Энэ үйлдлийн дараа зарим апп дахин бүртгүүлэх боломжгүй байж магадгүй. Дахин бүртгүүлэхээс өмнө эдгээр апп-ын өгөгдлийг цэвэрлэх шаардлагатай байж болно"</string>
+    <string name="gcm_remove_registers_toast_message">Бүх апп push мэдэгдлээс хасагдлаа</string>
+    <string name="prefcat_push_networks_title">Push мэдэгдэлд ашиглах сүлжээнүүд</string>
+    <string name="safetynet_intro">Google SafetyNet нь төхөөрөмжийг зөв хамгаалагдсан, Android CTS-тэй нийцтэй эсэхийг баталгаажуулдаг гэрчилгээний систем юм. Зарим аппликейшнүүд нь аюулгүй байдлын үүднээс эсвэл өөрчлөлтөөс хамгаалах урьдчилсан нөхцөл болгон SafetyNet-ийг ашигладаг.\n\nmicroG GmsCore нь SafetyNet-ийн үнэгүй хэрэгжүүлэлтийг агуулдаг боловч албан ёсны сервер нь SafetyNet-ийн хүсэлтүүдийг DroidGuard өмчийн системээр гарын үсэг зурсан байхыг шаарддаг.</string>
     <string name="safetynet_enable_switch">Төхөөрөмжийн баталгаажуулалтыг зөвшөөрөх</string>
     <string name="pref_safetynet_test_title">SafetyNet баталгаажуулалтыг шалгах</string>
     <string name="pref_recaptcha_test_title">ReCAPTCHA-г шалгах</string>
@@ -223,6 +304,16 @@
     <string name="pref_device_attestation_app_allow_requests_summary">Аппликейшнд төхөөрөмжийн баталгаажуулалт хийх хүсэлт гаргахыг зөвшөөрөх</string>
     <string name="menu_clear_recent_requests">Сүүлийн үеийн хүсэлтүүдийг цэвэрлэх</string>
     <string name="safetynet_last_run_at">Сүүлд ашигласан: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>
+    <string name="profile_name_native">Төрөлхийн</string>
+    <string name="profile_name_real">Жинхэнэ</string>
+    <string name="profile_name_user">Захиалгат: %s</string>
+    <string name="profile_name_auto">Автомат: %s</string>
+    <string name="profile_name_system">Систем: %s</string>
+    <string name="pref_device_registration_import_custom_profile_title">Захиалгат профайл импортлох</string>
+    <string name="pref_device_registration_serial_title">Серийн дугаар</string>
+    <string name="pref_device_registration_import_custom_profile_summary">Төхөөрөмжийн профайлыг файлаас импортлох</string>
+    <string name="pref_device_registration_select_profile_title">Профайл сонгох</string>
+    <string name="pref_device_registration_device_profile_category">Төхөөрөмжийн профайл</string>
     <string name="pref_safetynet_recent_uses">Сүүлийн үеийн ашиглалтууд</string>
     <string name="pref_safetynet_recent_attestation_summary">Баталгаажуулалт: %s</string>
     <string name="pref_safetynet_recent_recaptcha_summary">ReCaptcha: %s</string>
@@ -232,24 +323,29 @@
     <string name="pref_safetynet_recent_eval_type">Үнэлгээний төрөл</string>
     <string name="pref_safetynet_recent_response_status">Хариултын төлөв</string>
     <string name="pref_safetynet_recent_cat_response">Хариултын өгөгдөл</string>
-    <string name="pref_safetynet_recent_cat_request">Захисгалын өгөгдөл</string>
+    <string name="pref_safetynet_recent_cat_request">Хүсэлтийн өгөгдөл</string>
     <string name="pref_safetynet_recent_nonce">Nonce (Hex)</string>
-    <string name="pref_safetynet_recent_request_time">Захисгалын цаг</string>
-    <string name="pref_safetynet_recent_request_type">Захисгалын төрөл</string>
+    <string name="pref_safetynet_recent_request_time">Хүсэлтийн цаг</string>
+    <string name="pref_safetynet_recent_request_type">Хүсэлтийн төрөл</string>
     <string name="pref_safetynet_recent_cat_basic">Үндсэн өгөгдөл</string>
     <string name="pref_safetynet_recent_token">Токен</string>
-    <string name="pref_safetynet_recent_copied">Хавхлагаас хууллаа!</string>
+    <string name="pref_safetynet_recent_copied">Түр санах ойд хуулагдлаа!</string>
     <string name="pref_safetynet_test_integrity_cts_passed">Integrity болон CTS шалгалт амжилттай</string>
     <string name="pref_safetynet_test_cts_failed">CTS амжилтгүй боллоо</string>
     <string name="pref_safetynet_test_integrity_failed">Integrity амжилтгүй боллоо</string>
     <string name="pref_safetynet_test_not_completed">Хараахан дуусаагүй байна</string>
     <string name="pref_safetynet_test_no_result">Үр дүн байхгүй</string>
     <string name="pref_safetynet_test_invalid_json">Буруу JSON</string>
+    <string name="push_notifications_summary_off">ХААЛТТАЙ</string>
+    <string name="push_notifications_summary_automatic">АСААЛТТАЙ / Автомат: %s</string>
+    <string name="push_notifications_summary_manual">АСААЛТТАЙ / Гараар: %s</string>
+    <string name="push_notifications_summary_values_seconds">%s секунд</string>
+    <string name="push_notifications_summary_values_minutes">%s минут</string>
     <string name="pref_vending_licensing_category">Google Play Лиценз</string>
     <string name="pref_vending_licensing_enable_switch">Лицензийн баталгаажуулалтын хүсэлтэд хариулах</string>
     <string name="pref_vending_license_enable_summary">Зарим аппликейшнүүд нь Google Play-ээс худалдан авсан эсэхийг баталгаажуулах шаардлагатай байдаг. Аппликейшнээс хүсэлт ирүүлсэн тохиолдолд microG нь Google-ээс худалдан авалтын нотолгоог татаж авч болно. Хэрэв идэвхгүй болгосон эсвэл Google бүртгэл нэмээгүй бол лицензийн баталгаажуулалтын хүсэлтийг үл тоомсорлоно.</string>
     <string name="pref_vending_licensing_purchase_free_apps_switch">Үнэгүй аппликейшнүүдийг сан руу автоматаар нэмэх</string>
-    <string name="pref_vending_licensing_purchase_free_apps_summary">Үнэгүй аппликейшнүүд нь Google Play-ээс татаж авсан эсэхийг шалгаж болно. Танд одоо боломжтой бүх үнэгүй аппликейшнүүдийн шалгалтыг үргэлж давpassing-аар байхын тулд тэдгээрийг бүртгэлийн сандаа автоматаар нэмээрэй.</string>
+    <string name="pref_vending_licensing_purchase_free_apps_summary">Үнэгүй аппликейшнүүд нь Google Play-ээс татаж авсан эсэхийг шалгаж болно. Танд одоо боломжтой бүх үнэгүй аппликейшнүүдийн шалгалтыг үргэлж давж байхын тулд тэдгээрийг бүртгэлийн сандаа автоматаар нэмээрэй.</string>
     <string name="pref_vending_feature_delivery">Google Play Feature Delivery</string>
     <string name="pref_vending_split_install_switch">Шаардлагатай компонентыг суулгах</string>
     <string name="pref_vending_licensing_split_install_summary">Аппликейшнүүдэд нэмэлт компонент татаж аваад суулгахыг зөвшөөрөх</string>
@@ -269,7 +365,7 @@
     <string name="pref_workprofile_intro">Ажлын байр эсвэл боловсролын байгууллагынхаа ажлын профайл тохируулах үед
         тухайн профайл дээр аппликейшн татаж авахад Google-тэй холбогдох оролдлого хийж болзошгүй.</string>
     <string name="pref_workprofile_disclaimer">microG-ийг ашиглах нь компанийн бодлоготой нийцтэй эсэхийг баталгаажуулах нь таны хариуцлага юм.
-        microG нь боломжит хамгийн сайн түвшинд提供されており, яг хүлээгдэж буй байдлаар ажиллана гэсэн баталгаа өгөхгүй.</string>
+        microG нь боломжит хамгийн сайн түвшинд өгөгдсөн, яг хүлээгдэж буй байдлаар ажиллана гэсэн баталгаа өгөхгүй.</string>
     <string name="pref_auto_create_player">Play Games-ийн бүртгэлийг зөвшөөрөх</string>
     <string name="pref_auto_create_player_intro">Тоглоом тоглох үед та амжилт, тэргүүлэх жагсаалт, архив гэх мэт тоглоомтой холбоотой функцуудыг бүртгэж, нэвтрэхийн тулд Play Games-ийн бүртгэлийг ашиглах шаардлагатай. Идэвхгүй болгосны дараа Play Games-ийн бүртгэлтэй холбогдоогүй Google бүртгэлүүдийг автоматаар бүртгэхгүй бөгөөд тоглоомд нэвтэрч тоглох боломжгүй болно.</string>
     <string name="pref_allow_upload_game_played">Тоглосон тоглоомын мэдээллийг илгээхийг зөвшөөрөх</string>
@@ -361,6 +457,7 @@
     <string name="family_management_delete_family_password_title">Гэр бүлийн бүлгийг устгахын тулд нууц үгээ баталгаажуулна уу</string>
     <string name="family_management_remove_member_password_title">\"%s\"-ийг хасахын тулд нууц үгээ баталгаажуулна уу</string>
     <string name="family_management_invite_family_member">Гэр бүлийн гишүүдийг урих</string>
+    <string name="family_management_invite_slots_left">%1$d урилга үлдсэн</string>
     <string name="family_management_cancel_invite">Урилгыг цуцлах</string>
     <string name="family_management_cancel_invite_success">Урилгыг амжилттай цуцавлаа</string>
     <string name="family_management_cancel_invite_error">Урилгыг цуцлахад алдаа гарлаа. Дахин оролдоно уу.</string>
@@ -391,7 +488,7 @@
     <string name="location_sharing_learn_more">&quot;Байршил хуваалцах&quot;-ийн талаар дэлгэрэнгүй мэдэх</string>
     <string name="location_sharing_switch_text">Байршлын хуваалцахыг ашиглах</string>
     <string name="location_sharing_turn_off_notify_hint">Хэрэв та энэ төхөөрөмжийн Байршлын хуваалцах функцийг унтраавал, таны хуваалцаж буй хүмүүст мэдэгдэл очихгүй.</string>
-    <string name="location_sharing_off_previous_hint">Та эргүүлэн асаа അതുлж, зөвхөн хамгийн сүүлд хуваалцсан байршил чинь харагдах болно.</string>
+    <string name="location_sharing_off_previous_hint">Та эргүүлэн асаах хүртэл, зөвхөн хамгийн сүүлд хуваалцсан байршил чинь харагдах болно.</string>
     <string name="location_sharing_disabled">Энэ бүртгэлд идэвхтэй байршлын хуваалцаа байхгүй байна</string>
     <string name="location_sharing_turn_on_hint">Та Google апп эсвэл үйлчилгээнээс байршлаа хуваалцаж эхэлсний дараа Байршлын хуваалцах тохиргоогоо эндээс удирдах боломжтой.\n\nБайршлаа хуваалцаж эхлэхийн тулд Google Maps эсвэл Family Link руу орно уу.</string>
     <string name="location_sharing_turn_off_title">Байршлын хуваалцахыг унтраах</string>
@@ -414,14 +511,23 @@
     <string name="pref_passkey_manager_transport_bluetooth">Bluetooth</string>
     <string name="pref_passkey_manager_transport_hybrid">Холимог</string>
     <string name="pref_passkey_manager_credential_id_format_internal">ID: %1$s</string>
+    <string name="self_check_cat_patched_apps">Патчлагдсан апп-ууд</string>
+    <string name="self_check_source_morphe">Morphe патчууд</string>
+    <string name="self_check_source_alternative">бусад патчууд</string>
+    <string name="self_check_resolution_patched_app_installed">%1$s ашигласан апп-ууд олдсонгүй. Өөрчилсөн аппаа патчлаад суулгана уу</string>
+    <string name="self_check_name_notifications">Мэдэгдэл зөвшөөрөгдсөн</string>
+    <string name="self_check_resolution_notifications">Мэдэгдлийн тохиргоог нээхийн тулд энд дарна уу. Батарей оновчлол идэвхтэй эсвэл бусад нөхцөлд GcmService-г арын дэвсгэрт ажиллуулахын тулд мэдэгдлийг ашигладаг</string>
+    <string name="self_check_name_oem_restriction">Арын процессын хязгаарлалт</string>
     <string name="self_check_resolution_oem_restriction">Таны систем арын процессыг хязгаарлаж болзошгүй. Эдгээр хязгаарлалтыг хэрхэн идэвхгүй болгох талаар мэдэхийн тулд энд дарж \"Don\'t Kill My App!\" сайтыг нээнэ үү</string>
     <!-- Shown when MicroG 7 or older, which has another package name, is still installed. -->
     <string name="legacy_microg_title">Хуучин MicroG суулгасан хэвээр байна</string>
     <string name="legacy_microg_uninstall_message">Таны бүртгэлүүдийг хуучин MicroG v%1$s-ээс хуулсан бөгөөд суулгасан апп-уудаас аль нь ч үүнийг ашиглаж байгаагүй}}\n\nХуучин MicroG-г устгах уу?</string>
     <string name="legacy_microg_in_use_message">Таны бүртгэлүүдийг хуучин MicroG v%1$s-ээс хуулсан боловч дараах апп-ууд үүнийг ашигласаар байна:\n\n%2$s\n\nШинэ MicroG-г ашиглахын тулд тэдгээрийг хамгийн сүүлийн үеийн патчаар дахин патчална уу. Үүний дараа хуучин MicroG-г устгаж болно.</string>
     <string name="legacy_microg_uninstall">Устгах</string>
-    <string name="legacy_microg_notification_text">Аль ч апп үүнийг ашиглаж байгаагүй. Устгахын тулд тов시лно уу.</string>
+    <string name="legacy_microg_notification_text">Аль ч апп үүнийг ашиглахаа больсон бололтой. Устгахын тулд товшино уу.</string>
     <string name="morphe_sign_in_with_google_microg_label">MicroG ашиглан Google-ээр нэвтрэх</string>
+    <string name="self_check_patched_app_installed">%1$s-ээр ажиллаж байна</string>
+    <string name="self_check_action_download_morphe">Morphe татах</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
     <string name="abi_mismatch_title">Буруу архитектурын хувилбар суулгасан байна</string>
     <string name="abi_mismatch_message">"Энэхүү MicroG хувилбар нь зөвхөн 64-бит (arm64) сангуудыг агуулсан боловч энэ төхөөрөмж нь 32-бит хэрэглэгчийн орчинд ажиллаж байна.

@@ -44,9 +44,9 @@ public class AuthManager {
     public static final String PREF_AUTH_VISIBLE = SettingsContract.Auth.VISIBLE;
     public static final int ONE_HOUR_IN_SECONDS = 60 * 60;
     public Map<Object, Object> dynamicFields = new HashMap<>();
-    // RE changes start
+    // Morphe MicroG changes start
     private static final ConcurrentHashMap<String, Object> REQUEST_LOCKS = new ConcurrentHashMap<>();
-    // RE changes end
+    // Morphe MicroG changes end
     private final Context context;
     private final String accountName;
     private final String packageName;
@@ -69,6 +69,8 @@ public class AuthManager {
     public boolean isGmsApp;
     public boolean ignoreStoredPermission = false;
     public boolean forceRefreshToken = false;
+    // A profile lookup can outlive the account that initiated it.
+    public boolean persistAuthResponse = true;
 
     public AuthManager(Context context, String accountName, String packageName, String service) {
         this.context = context;
@@ -132,14 +134,14 @@ public class AuthManager {
 
     public void setPermitted(boolean value) {
         setUserData(buildPermKey(), value ? "1" : "0");
-        // RE changes start
+        // Morphe MicroG changes start
         if (value) {
             ensureAccountVisibility(getAccount(), packageName);
         }
-        // RE changes end
+        // Morphe MicroG changes end
     }
 
-    // RE changes start
+    // Morphe MicroG changes start
     /**
      * Make account persistently visible as we already granted access
      */
@@ -154,7 +156,7 @@ public class AuthManager {
         }
         getAccountManager().setAccountVisibility(targetAccount, targetPackage, AccountManager.VISIBILITY_VISIBLE);
     }
-    // RE changes end
+    // Morphe MicroG changes end
 
     public boolean isPermitted() {
         if (!service.startsWith("oauth")) {
@@ -225,9 +227,9 @@ public class AuthManager {
 
     public String getAuthToken() {
         if (service.startsWith("weblogin:")) return null;
-        // RE changes start
+        // Morphe MicroG changes start
         if (isTokenExpired(getExpiry())) {
-            // RE changes end
+            // Morphe MicroG changes end
             Log.d(TAG, "token present, but expired");
             return null;
         }
@@ -250,20 +252,20 @@ public class AuthManager {
 
     public void setAuthToken(String service, String auth) {
         getAccountManager().setAuthToken(getAccount(), buildTokenKey(service), auth);
-        // RE changes start
+        // Morphe MicroG changes start
         if (auth != null) {
             ensureAccountVisibility(getAccount(), packageName);
         }
-        // RE changes end
+        // Morphe MicroG changes end
     }
 
     public void invalidateAuthToken() {
         String authToken = peekAuthToken();
-        // RE changes start
+        // Morphe MicroG changes start
         if (authToken != null) invalidateAuthToken(authToken);
         String familyLinkToken = getAccountManager().peekAuthToken(getAccount(), buildFamilyLinkTokenKey());
         if (familyLinkToken != null) invalidateAuthToken(familyLinkToken);
-        // RE changes end
+        // Morphe MicroG changes end
     }
 
     @SuppressLint("MissingPermission")
@@ -272,7 +274,7 @@ public class AuthManager {
     }
 
     public void storeResponse(AuthResponse response) {
-        if (service.startsWith("weblogin:")) return;
+        if (!persistAuthResponse || service.startsWith("weblogin:")) return;
         if (response.accountId != null)
             setUserData("GoogleUserId", response.accountId);
         if (response.Sid != null)
@@ -350,7 +352,7 @@ public class AuthManager {
         }
     }
 
-    // RE changes start
+    // Morphe MicroG changes start
     /**
      * Coalesce concurrent requests for the same token: callers waiting on the lock
      * get the freshly stored token instead of each performing a network refresh.
@@ -371,7 +373,7 @@ public class AuthManager {
 
     @NonNull
     private AuthResponse requestAuthLocked(boolean legacy) throws IOException {
-        // RE changes end
+        // Morphe MicroG changes end
         if (service.equals(AuthConstants.SCOPE_GET_ACCOUNT_ID)) {
             AuthResponse response = new AuthResponse();
             response.accountId = response.auth = getAccountManager().getUserData(getAccount(), "GoogleUserId");
@@ -425,7 +427,7 @@ public class AuthManager {
         if (Constants.GMS_PACKAGE_NAME.equals(packageName) && (GMS_NOTS_OAUTH_SERVICE.equals(service) || CRYPTAUTH_OAUTH_SERVICE.equals(service))) {
             request.app(Constants.GOOGLE_GMS_PACKAGE_NAME, Constants.GMS_PACKAGE_SIGNATURE_SHA1);
         }
-        // RE changes start
+        // Morphe MicroG changes start
         if (!forceRefreshToken && !ignoreStoredPermission && FamilyLink.supports(getAccount(), request)) {
             AuthResponse stored = getStoredFamilyLinkResponse();
             if (stored != null) return stored;
@@ -437,7 +439,7 @@ public class AuthManager {
         } catch (NotOkayException e) {
             return retryWithFamilyLink(request, e);
         }
-        // RE changes end
+        // Morphe MicroG changes end
         if (!isPermitted() && !isTrustGooglePermitted(context)) {
             response.auth = null;
         } else {
@@ -446,7 +448,7 @@ public class AuthManager {
         return response;
     }
 
-    // RE changes start
+    // Morphe MicroG changes start
     private static boolean isTokenExpired(long expiry) {
         return System.currentTimeMillis() / 1000L >= expiry - 300L;
     }
@@ -490,7 +492,7 @@ public class AuthManager {
         if (!canUseToken()) {
             // Without a token, the caller asks the user for permission.
             response.auth = null;
-        } else if (service.startsWith(AuthConstants.SCOPE_OAUTH2) && response.auth != null && response.expiry > 0) {
+        } else if (persistAuthResponse && service.startsWith(AuthConstants.SCOPE_OAUTH2) && response.auth != null && response.expiry > 0) {
             String key = buildFamilyLinkTokenKey();
             getAccountManager().setAuthToken(getAccount(), key, response.auth);
             setUserData("EXP." + key, Long.toString(response.expiry));
@@ -498,7 +500,7 @@ public class AuthManager {
         }
         return response;
     }
-    // RE changes end
+    // Morphe MicroG changes end
 
     public String getService() {
         return service;

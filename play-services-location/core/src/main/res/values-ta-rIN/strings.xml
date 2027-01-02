@@ -4,6 +4,7 @@
   ~ SPDX-License-Identifier: Apache-2.0
   -->
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="service_name_location">இருப்பிடம்</string>
     <string name="prefcat_location_apps_title">சமீபத்திய அணுகல்</string>
     <string name="prefcat_location_wifi_title">Wi-Fi இருப்பிடம்</string>
     <string name="prefcat_location_cell_title">மொபைல் நெட்வொர்க் இருப்பிடம்</string>
@@ -47,12 +48,13 @@
     <string name="location_data_export_wifi_title">உள்ளூர் Wi-Fi இருப்பிடத் தரவுத்தளத்தை ஏற்றுமதி செய்க</string>
     <string name="location_data_export_cell_title">உள்ளூர் செல் டவர் இருப்பிடத் தரவுத்தளத்தை ஏற்றுமதி செய்க</string>
     <string name="location_data_import_title">கோப்பிலிருந்து இருப்பிடத் தரவை இறக்குமதி செய்க</string>
+    <string name="location_data_import_result_toast">%1$d பதிவுகள் இறக்குமதி செய்யப்பட்டன.</string>
     <string name="prefcat_location_timeline_title">Google Maps காலவரிசை</string>
     <string name="pref_location_timeline_title">இருப்பிட வரலாற்றை இயக்கு</string>
     <string name="pref_location_timeline_summary">"உங்கள் இருப்பிடத் தகவலை அவ்வப்போது பதிவு செய்து, அதை Google Maps காலவரிசையில் கிடைக்கச் செய்யுங்கள்."</string>
     <string name="pref_location_timeline_upload_title">Google கணக்குடன் ஒத்திசைக்கவும்</string>
     <string name="pref_location_timeline_upload_summary">"இருப்பிட வரலாற்றை Google சேவையகங்களுடன் ஒத்திசைக்கவும், இதன் மூலம் அதை மற்ற சாதனங்களில் காண்பிக்க முடியும்."</string>
-    <!-- RE strings -->
+    <!-- Morphe MicroG strings -->
     <string name="prefcat_location_maps_title">கூகுள் மேப்ஸ்</string>
     <string name="pref_map_engine_title">வரைபட ரெண்டரர்</string>
     <!-- "Mapbox (MapLibre)" must be left untranslated .-->

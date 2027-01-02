@@ -54,7 +54,7 @@
     <string name="pref_location_timeline_summary">"Zeichnen Sie regelmäßig Ihre Standortinformationen auf und stellen Sie sie Google Maps Zeitleiste zur Verfügung."</string>
     <string name="pref_location_timeline_upload_title">Mit Google-Konto synchronisieren</string>
     <string name="pref_location_timeline_upload_summary">"Synchronisieren Sie den Standortverlauf mit Google-Servern, damit er auf anderen Geräten angezeigt werden kann."</string>
-    <!-- RE strings -->
+    <!-- Morphe MicroG strings -->
     <string name="prefcat_location_maps_title">Google Maps</string>
     <string name="pref_map_engine_title">Karten-Renderer</string>
     <!-- "Mapbox (MapLibre)" must be left untranslated .-->

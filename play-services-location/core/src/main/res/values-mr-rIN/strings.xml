@@ -54,7 +54,7 @@
     <string name="pref_location_timeline_summary">"तुमची स्थान माहिती नियमितपणे रेकॉर्ड करा आणि ती Google Maps टाइमलाइनसाठी उपलब्ध करा."</string>
     <string name="pref_location_timeline_upload_title">Google खात्याशी समक्रमित करा</string>
     <string name="pref_location_timeline_upload_summary">"स्थान इतिहास Google सर्व्हरवर समक्रमित करा, जेणेकरून ते इतर डिव्हाइसवर प्रदर्शित केले जाऊ शकेल."</string>
-    <!-- RE strings -->
+    <!-- Morphe MicroG strings -->
     <string name="prefcat_location_maps_title">Google Maps</string>
     <string name="pref_map_engine_title">नकाशा रेंडरर</string>
     <!-- "Mapbox (MapLibre)" must be left untranslated .-->

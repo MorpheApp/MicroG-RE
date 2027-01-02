@@ -5,6 +5,7 @@
 
 package org.microg.gms.settings
 
+import android.content.ContentProviderClient
 import android.content.ContentValues
 import android.content.Context
 import android.content.Context.MODE_PRIVATE
@@ -17,9 +18,8 @@ import android.net.Uri
 import android.os.Binder
 import android.os.Build.VERSION.SDK_INT
 import android.os.Bundle
-// Morphe start
 import android.os.RemoteException
-// Morphe end
+import android.os.SystemClock
 import android.os.UserManager
 import android.util.Log
 import androidx.core.net.toUri
@@ -35,6 +35,12 @@ object SettingsContract {
      */
     const val CROSS_PROFILE_SHARED_PREFERENCES_NAME = "crossProfile"
     const val CROSS_PROFILE_PERMISSION = "uri"
+
+    // Morphe MicroG changes start
+    private const val PROVIDER_ATTEMPTS = 3
+    private const val PROVIDER_RETRY_DELAY_MILLISECONDS = 200L
+    private const val PROVIDER_SLOW_MILLISECONDS = 3_000L
+    // Morphe MicroG changes end
 
     fun getAuthority(context: Context): String {
         val metaData = runCatching { context.packageManager.getApplicationInfo(context.packageName, PackageManager.GET_META_DATA).metaData }.getOrNull() ?: Bundle.EMPTY
@@ -167,9 +173,9 @@ object SettingsContract {
         const val STRIP_DEVICE_NAME = "auth_strip_device_name"
         const val TWO_STEP_VERIFICATION = "auth_two_step_verification"
         const val FIND_DEVICES = "auth_allow_find_devices"
-        // RE changes start
+        // Morphe MicroG changes start
         const val TRUST_PACKAGE_OVERRIDE_REQUEST = "auth_trust_package_override_request"
-        // RE changes end
+        // Morphe MicroG changes end
 
         val PROJECTION = arrayOf(
             TRUST_GOOGLE,
@@ -178,9 +184,9 @@ object SettingsContract {
             STRIP_DEVICE_NAME,
             TWO_STEP_VERIFICATION,
             FIND_DEVICES,
-            // RE changes start
+            // Morphe MicroG changes start
             TRUST_PACKAGE_OVERRIDE_REQUEST
-            // RE changes end
+            // Morphe MicroG changes end
         )
     }
 
@@ -258,12 +264,12 @@ object SettingsContract {
         const val MAPS_TIMELINE = "location_timeline"
         const val MAPS_TIMELINE_UPLOAD = "location_timeline_upload"
 
-        // RE changes start
+        // Morphe MicroG changes start
         // Map renderer, under the keys the settings screen used to save them with
         const val MAP_ENGINE = "pref_map_engine"
         const val STADIA_API_KEY = "pref_stadia_api_key"
         const val HMS_API_KEY = "pref_hms_api_key"
-        // RE changes end
+        // Morphe MicroG changes end
 
         val PROJECTION = arrayOf(
             WIFI_ICHNAEA,
@@ -279,11 +285,11 @@ object SettingsContract {
             ICHNAEA_CONTRIBUTE,
             MAPS_TIMELINE,
             MAPS_TIMELINE_UPLOAD,
-            // RE changes start
+            // Morphe MicroG changes start
             MAP_ENGINE,
             STADIA_API_KEY,
             HMS_API_KEY,
-            // RE changes end
+            // Morphe MicroG changes end
         )
     }
 
@@ -338,7 +344,7 @@ object SettingsContract {
         )
     }
 
-    // RE changes start
+    // Morphe MicroG changes start
     /**
      * Options about the app itself. They live in the default preferences file, which only the
      * main process may write: a direct write from another process saves that process's stale
@@ -390,7 +396,7 @@ object SettingsContract {
             LATEST_SEEN_PRERELEASE
         )
     }
-    // RE changes end
+    // Morphe MicroG changes end
 
     private fun <T> withoutCallingIdentity(f: () -> T): T {
         val identity = Binder.clearCallingIdentity()
@@ -401,37 +407,76 @@ object SettingsContract {
         }
     }
 
-    @JvmStatic
-    fun <T> getSettings(context: Context, uri: Uri, projection: Array<out String>?, f: (Cursor) -> T): T = withoutCallingIdentity {
-        // Morphe start
-        // The provider always returns one row. It is missing if the system killed the provider's
-        // process before the row was read. The next query may still reach the dead process, and the
-        // one after it starts the process again.
-        repeat(3) {
-            // ContentResolver.query() holds a stable reference to the provider while the cursor is
-            // open, and the system then kills this process together with the provider's.
+    // Morphe MicroG changes start
+    /**
+     * Calls [attempt] with the settings provider until it returns from the calling function.
+     *
+     * The provider is in the main process, which the system may kill or refuse to start at any time.
+     *
+     * @throws SettingsUnavailableException If no attempt succeeded.
+     */
+    private inline fun withSettingsProvider(context: Context, uri: Uri, attempt: (ContentProviderClient) -> Unit): Nothing {
+        var cause: RemoteException? = null
+        // After the process died, the next call may still reach the dead process, and the one
+        // after it starts the process again.
+        for (attemptNumber in 1..PROVIDER_ATTEMPTS) {
+            val startTime = SystemClock.elapsedRealtime()
+            // ContentResolver holds a stable reference to the provider during a call and while a
+            // cursor is open, and the system then kills this process together with the provider's.
             val client = context.contentResolver.acquireUnstableContentProviderClient(uri)
-            requireNotNull(client) { "No provider for $uri" }
+            if (client == null) {
+                // Also happens for a provider that exists, if its process could not be started or
+                // ended before the provider was ready.
+                Log.w(TAG, "No provider for $uri (attempt $attemptNumber)")
+                // The system waits up to 20 seconds for the provider. Do not block for that long again.
+                if (SystemClock.elapsedRealtime() - startTime >= PROVIDER_SLOW_MILLISECONDS) break
+                if (attemptNumber < PROVIDER_ATTEMPTS) SystemClock.sleep(PROVIDER_RETRY_DELAY_MILLISECONDS)
+                continue
+            }
             try {
-                client.query(uri, projection, null, null, null)?.use { c ->
-                    if (c.moveToFirst()) return@withoutCallingIdentity f.invoke(c)
-                }
+                attempt(client)
             } catch (e: RemoteException) {
-                Log.w(TAG, "Settings provider died during query for $uri", e)
+                Log.w(TAG, "Settings provider died during call for $uri", e)
+                cause = e
             } finally {
                 @Suppress("DEPRECATION") // close() needs API 24
                 client.release()
             }
         }
-        error("Query for $uri ${projection?.toList()} returned no row")
-        // Morphe end
+        throw SettingsUnavailableException("Settings provider not available for $uri", cause)
     }
 
+    /** @throws SettingsUnavailableException If the settings provider cannot be reached right now. */
     @JvmStatic
-    fun setSettings(context: Context, uri: Uri, v: ContentValues.() -> Unit) = withoutCallingIdentity {
-        val values = ContentValues().apply { v.invoke(this) }
-        val affected = context.contentResolver.update(uri, values, null, null)
-        require(affected == 1) { "Update for $uri with $values affected 0 rows"}
+    fun <T> getSettings(context: Context, uri: Uri, projection: Array<out String>?, f: (Cursor) -> T): T = withoutCallingIdentity {
+        withSettingsProvider(context, uri) { client ->
+            // The provider always returns one row. It is missing if the system killed the
+            // provider's process before the row was read.
+            client.query(uri, projection, null, null, null)?.use { c ->
+                if (c.moveToFirst()) return@withoutCallingIdentity f.invoke(c)
+            }
+            Log.w(TAG, "Query for $uri ${projection?.toList()} returned no row")
+        }
     }
+
+    /** @throws SettingsUnavailableException If the settings provider cannot be reached right now. */
+    @JvmStatic
+    fun setSettings(context: Context, uri: Uri, v: ContentValues.() -> Unit): Unit = withoutCallingIdentity {
+        val values = ContentValues().apply { v.invoke(this) }
+        withSettingsProvider(context, uri) { client ->
+            val affected = client.update(uri, values, null, null)
+            require(affected == 1) { "Update for $uri with $values affected 0 rows"}
+            return@withoutCallingIdentity
+        }
+    }
+    // Morphe MicroG changes end
 
 }
+
+// Morphe MicroG changes start
+/**
+ * The settings provider could not be reached. This is usually temporary, so code that runs in the
+ * background should try again later instead of crashing.
+ */
+class SettingsUnavailableException(message: String, cause: Throwable?) : IllegalStateException(message, cause)
+// Morphe MicroG changes end

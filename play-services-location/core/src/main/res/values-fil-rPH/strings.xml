@@ -54,7 +54,7 @@
     <string name="pref_location_timeline_summary">"Regular na itala ang iyong impormasyon ng lokasyon at gawing magagamit ito sa Google Maps Timeline."</string>
     <string name="pref_location_timeline_upload_title">I-synchronize sa Google account</string>
     <string name="pref_location_timeline_upload_summary">"I-synchronize ang kasaysayan ng lokasyon sa mga server ng Google, upang maipakita ito sa ibang mga device."</string>
-    <!-- RE strings -->
+    <!-- Morphe MicroG strings -->
     <string name="prefcat_location_maps_title">Google Maps</string>
     <string name="pref_map_engine_title">Tagapag-render ng mapa</string>
     <!-- "Mapbox (MapLibre)" must be left untranslated .-->

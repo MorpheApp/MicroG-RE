@@ -22,7 +22,7 @@ I tuoi dati non andranno persi"</string>
     <string name="ask_service_permission_title"><xliff:g example="F-Droid">%1$s</xliff:g> vorrebbe utilizzare:</string>
     <string name="account_manager_title">Gestore account Google</string>
     <string name="sorry">Spiacenti…</string>
-    <string name="auth_before_connect">Connetti l\'account Google con microG.\n\nColleghiamoci a un account Google, usa il pulsante <b>Accedi</b> oppure usa il pulsante <b>Huawei</b> se hai un dispositivo di questo produttore. Premendo uno dei pulsanti verrai reindirizzato alla pagina per accedere al tuo account.}],</string>
+    <string name="auth_before_connect">Connetti l\'account Google con microG.\n\nPer collegare un account Google, usa il pulsante <b>Accedi</b> oppure il pulsante <b>Huawei</b> se hai un dispositivo di questo produttore. Premendo uno dei pulsanti verrai reindirizzato alla pagina per accedere al tuo account.</string>
     <string name="auth_sign_in">Accedi</string>
     <string name="auth_connecting">"Il tuo dispositivo sta stabilendo una connessione ai server di Google per effettuare l'accesso.
 
@@ -514,7 +514,7 @@ Alcune app potrebbero non essere in grado di registrarsi nuovamente dopo questa 
     <string name="self_check_cat_patched_apps">App modificate</string>
     <string name="self_check_source_morphe">Patch Morphe</string>
     <string name="self_check_source_alternative">Patch alternativi</string>
-    <string name="self_check_resolution_patched_app_installed">Apps che utilizzano %1$s non trovate. Si prega di patch e installare l\'app modificata</string>
+    <string name="self_check_resolution_patched_app_installed">App che utilizzano %1$s non trovate. Applica la patch e installa l\'app modificata</string>
     <string name="self_check_name_notifications">Notifiche consentite</string>
     <string name="self_check_resolution_notifications">Fai clic qui per aprire le impostazioni delle notifiche. Le notifiche sono utilizzate per mantenere GcmService in esecuzione in background quando l\'ottimizzazione della batteria è abilitata o in altre condizioni</string>
     <string name="self_check_name_oem_restriction">Restrizioni dei processi in background</string>

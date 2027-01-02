@@ -438,7 +438,7 @@ Bazı uygulamalar bu işlemden sonra tekrar kayıt olamayabilir. Bu uygulamalar�
     <string name="games_delete_game_data_header">Tek tek oyun verilerini sil</string>
     <string name="games_delete_game_data_explanation">Google Play Oyunlar\'ı kullanarak oynadığınız oyunların bireysel verilerini kalıcı olarak silebilirsiniz. Bu işlem, seçtiğiniz oyun için skorlarınızı, ilerlemenizi (kayıtlı oyunlar) ve ayarlarınızı siler.</string>
     <string name="games_delete_profile_dialog_title">Bu hesabı silmek istediğinizden emin misiniz?</string>
-    <string name="games_delete_profile_explanation_with_gamer_name">Permanently delete your Google Play Games account for gamer name &lt;b&gt;%1$s&lt;/b&gt; (&lt;b&gt;%2$s&lt;/b&gt;), XP, and all profile data. This action might also delete your scores, progress (saved games), and settings in games you\'ve played.</string>
+    <string name="games_delete_profile_explanation_with_gamer_name">Oyuncu adı &lt;b&gt;%1$s&lt;/b&gt; (&lt;b&gt;%2$s&lt;/b&gt;) olan Google Play Oyunlar hesabınızı, XP\'nizi ve tüm profil verilerinizi kalıcı olarak silin. Bu işlem, oynadığınız oyunlardaki skorlarınızı, ilerlemenizi (kayıtlı oyunlar) ve ayarlarınızı da silebilir.</string>
     <string name="games_delete_profile_dialog_message">Bu işlem geri alınamaz.</string>
     <string name="games_delete_profile_fail">Profiliniz silinemedi. Lütfen daha sonra tekrar deneyin.</string>
     <string name="games_delete_game_data_confirm_dialog_title">%1$s için verileri sil</string>

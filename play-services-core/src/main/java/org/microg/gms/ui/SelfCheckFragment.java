@@ -92,9 +92,9 @@ public class SelfCheckFragment extends AbstractSelfCheckFragment {
             }
             permissions.add(GET_ACCOUNTS);
             permissions.add(READ_PHONE_STATE);
-            // RE changes start
+            // Morphe MicroG changes start
             // permissions.add(RECEIVE_SMS);
-            // RE changes end
+            // Morphe MicroG changes end
             checks.add(new PermissionCheckGroup(permissions.toArray(new String[0])) {
                 @Override
                 public void doChecks(Context context, ResultCollector collector) {
@@ -116,7 +116,7 @@ public class SelfCheckFragment extends AbstractSelfCheckFragment {
                         );
                     }
 
-                    // RE changes start
+                    // Morphe MicroG changes start
                     // Add SYSTEM_ALERT_WINDOW appops permission. Advisory: the targeted apps work
                     // without it, so the row is listed but cannot fail the check.
                     if (false) try {
@@ -134,7 +134,7 @@ public class SelfCheckFragment extends AbstractSelfCheckFragment {
                     } catch (Exception e) {
                         Log.w("SelfCheckPerms", e);
                     }
-                    // RE changes end
+                    // Morphe MicroG changes end
 
                     // Add INTERACT_ACROSS_PROFILES appop permission (INTERACT_ACROSS_USERS is superior),
                     // advisory for the same reason as the permission above.

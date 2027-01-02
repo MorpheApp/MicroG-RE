@@ -54,7 +54,7 @@
     <string name="pref_location_timeline_summary">"Tallenna sijaintitietosi säännöllisesti ja aseta ne saataville Google Maps Timelineen."</string>
     <string name="pref_location_timeline_upload_title">Synkronoi Google-tiliin</string>
     <string name="pref_location_timeline_upload_summary">"Synkronoi sijaintihistoria Googlen palvelimille, jotta se voidaan näyttää muilla laitteilla."</string>
-    <!-- RE strings -->
+    <!-- Morphe MicroG strings -->
     <string name="prefcat_location_maps_title">Google Maps</string>
     <string name="pref_map_engine_title">Kartan piirtäjä</string>
     <!-- "Mapbox (MapLibre)" must be left untranslated .-->

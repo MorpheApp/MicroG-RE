@@ -46,9 +46,9 @@ abstract class AbstractPolylineImpl(private val id: String, options: GmsLineOpti
             .withLineWidth(width / dpiFactor.invoke())
             .withLineColor(ColorUtils.colorToRgbaString(color))
             .withLineOpacity(if (visible) 1f else 0f)
-            // Morphe start
+            // Morphe MicroG changes start
             .apply { if (pattern.isNotEmpty()) withLinePattern(pattern.getName(color, width)) }
-            // Morphe end
+            // Morphe MicroG changes end
 
     internal abstract fun update()
 
@@ -124,9 +124,9 @@ abstract class AbstractPolylineImpl(private val id: String, options: GmsLineOpti
 
     override fun setPattern(pattern: MutableList<PatternItem>?) {
         this.pattern = ArrayList(pattern.orEmpty())
-        // Morphe start
+        // Morphe MicroG changes start
         update()
-        // Morphe end
+        // Morphe MicroG changes end
     }
 
     override fun getPattern(): MutableList<PatternItem> = pattern
@@ -165,7 +165,7 @@ class PolylineImpl(private val map: GoogleMapImpl, id: String, options: GmsLineO
     override var annotation: Line? = null
     override var removed: Boolean = false
 
-    // Morphe start
+    // Morphe MicroG changes start
     override val linePattern: List<PatternItem>
         get() = pattern
     override val lineColor: Int
@@ -178,13 +178,13 @@ class PolylineImpl(private val map: GoogleMapImpl, id: String, options: GmsLineO
         annotation?.let { map.polylinesOf(owner).remove(it.id) }
         super.detach()
     }
-    // Morphe end
+    // Morphe MicroG changes end
 
     override fun remove() {
         removed = true
-        // Morphe start
+        // Morphe MicroG changes start
         map.updateLine(this)
-        // Morphe end
+        // Morphe MicroG changes end
     }
 
     override fun update() {
@@ -194,25 +194,25 @@ class PolylineImpl(private val map: GoogleMapImpl, id: String, options: GmsLineO
             setLineColor(color)
             lineOpacity = if (visible) 1f else 0f
         }
-        // Morphe start
+        // Morphe MicroG changes start
         map.updateLine(this)
-        // Morphe end
+        // Morphe MicroG changes end
     }
 
     override fun update(manager: AnnotationManager<*, Line, LineOptions, *, *, *>) {
         synchronized(this) {
             val id = annotation?.id
             if (removed && id != null) {
-                // Morphe start
+                // Morphe MicroG changes start
                 map.polylinesOf(manager).remove(id)
-                // Morphe end
+                // Morphe MicroG changes end
             }
             super.update(manager)
             val annotation = annotation
             if (annotation != null && id == null) {
-                // Morphe start
+                // Morphe MicroG changes start
                 map.polylinesOf(manager)[annotation.id] = this
-                // Morphe end
+                // Morphe MicroG changes end
             }
         }
     }

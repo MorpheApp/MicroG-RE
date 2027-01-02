@@ -25,6 +25,8 @@ import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.util.Log;
 
+import androidx.annotation.Nullable;
+
 import com.google.android.gms.common.Scopes;
 
 import org.json.JSONObject;
@@ -37,6 +39,8 @@ import org.microg.gms.common.Utils;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.InputStream;
+import java.net.HttpURLConnection;
 import java.net.URL;
 import java.net.URLConnection;
 
@@ -78,7 +82,7 @@ public class PeopleManager {
         return displayName;
     }
 
-    // RE changes start
+    // Morphe MicroG changes start
     private static String getOwnerAvatarUrl(Context context, String accountName) {
         DatabaseHelper databaseHelper = new DatabaseHelper(context);
         Cursor cursor = databaseHelper.getOwner(accountName);
@@ -91,10 +95,10 @@ public class PeopleManager {
         databaseHelper.close();
         return url;
     }
-    // RE changes end
+    // Morphe MicroG changes end
 
     public static File getOwnerAvatarFile(Context context, String accountName, boolean network) {
-        // RE changes start
+        // Morphe MicroG changes start
         String url = getOwnerAvatarUrl(context, accountName);
         if (url == null && network) {
             // Only signing in and the check-in load the name and the avatar. An account that was copied from
@@ -102,7 +106,7 @@ public class PeopleManager {
             loadUserInfo(context, new Account(accountName, AuthConstants.DEFAULT_ACCOUNT_TYPE));
             url = getOwnerAvatarUrl(context, accountName);
         }
-        // RE changes end
+        // Morphe MicroG changes end
         if (url == null) return null;
         String urlLastPart = url.replaceFirst(REGEX_SEARCH_USER_PHOTO, "");
         File file = new File(context.getCacheDir(), urlLastPart);
@@ -112,10 +116,10 @@ public class PeopleManager {
         if (!network) return null;
         try {
             URLConnection conn = new URL(url).openConnection();
-            // RE changes start
+            // Morphe MicroG changes start
             conn.setConnectTimeout(15000);
             conn.setReadTimeout(30000);
-            // RE changes end
+            // Morphe MicroG changes end
             conn.setDoInput(true);
             byte[] bytes = Utils.readStreamToEnd(conn.getInputStream());
             FileOutputStream outputStream = new FileOutputStream(file);
@@ -123,7 +127,7 @@ public class PeopleManager {
             outputStream.close();
             return file;
         } catch (Exception e) {
-            Log.w(TAG, e);
+            Log.w(TAG, "Could not load owner avatar");
             return null;
         }
 
@@ -142,44 +146,74 @@ public class PeopleManager {
             int rowsAffected = db.update(DatabaseHelper.OWNERS_TABLE, contentValues, "account_name = ?", new String[]{accountName});
             Log.d(TAG, "updateOwnerAvatar affected: " + rowsAffected);
         } catch (Exception e) {
-            Log.e(TAG, "Error updating avatar: " + e.getMessage());
+            Log.e(TAG, "Error updating avatar");
         }
     }
 
     public static String loadUserInfo(Context context, Account account) {
         try {
-            URLConnection conn = new URL(USERINFO_URL).openConnection();
-            // RE changes start
-            conn.setConnectTimeout(15000);
-            conn.setReadTimeout(30000);
-            // RE changes end
-            conn.addRequestProperty("Authorization", "Bearer " + getUserInfoAuthKey(context, account));
-            conn.setDoInput(true);
-            byte[] bytes = Utils.readStreamToEnd(conn.getInputStream());
-            JSONObject info = new JSONObject(new String(bytes));
-            ContentValues contentValues = new ContentValues();
-            contentValues.put("account_name", account.name);
-            if (info.has("id")) contentValues.put("gaia_id", info.getString("id"));
-            if (info.has("picture")) contentValues.put("avatar", info.getString("picture"));
-            if (info.has("name")) contentValues.put("display_name", info.getString("name"));
-            if (info.has("given_name")) contentValues.put("given_name", info.getString("given_name"));
-            if (info.has("family_name")) contentValues.put("family_name", info.getString("family_name"));
-            contentValues.put("last_sync_start_time", System.currentTimeMillis());
-            contentValues.put("last_sync_finish_time", System.currentTimeMillis());
-            contentValues.put("last_successful_sync_time", System.currentTimeMillis());
-            contentValues.put("last_full_people_sync_time", System.currentTimeMillis());
-            DatabaseHelper databaseHelper = new DatabaseHelper(context);
-            databaseHelper.putOwner(contentValues);
-            databaseHelper.close();
-            return contentValues.getAsString("gaia_id");
+            ContentValues values = fetchUserInfo(account, getUserInfoAuthKey(context, account));
+            if (values == null) return null;
+            try (DatabaseHelper db = new DatabaseHelper(context)) {
+                db.putOwner(values);
+            }
+            return values.getAsString("gaia_id");
         } catch (Exception e) {
-            Log.w(TAG, e);
+            Log.w(TAG, "Could not load owner information");
             return null;
         }
     }
 
-    public static String getUserInfoAuthKey(Context context, Account account) {
+    // Fetch separately so MDI can verify the account again before updating the People row.
+    @Nullable
+    static ContentValues fetchUserInfo(Context context, Account account) throws Exception {
+        // MDI must not install an ID or token from an in-flight request on a replacement account.
         AuthManager authManager = new AuthManager(context, account.name, Constants.GOOGLE_GMS_PACKAGE_NAME, USERINFO_SCOPE);
+        authManager.persistAuthResponse = false;
+        return fetchUserInfo(account, getUserInfoAuthKey(authManager));
+    }
+
+    @Nullable
+    private static ContentValues fetchUserInfo(Account account, String auth) throws Exception {
+        if (auth == null || auth.isEmpty()) return null;
+        HttpURLConnection conn = (HttpURLConnection) new URL(USERINFO_URL).openConnection();
+        try {
+            conn.setConnectTimeout(15000);
+            conn.setReadTimeout(30000);
+            conn.setInstanceFollowRedirects(false);
+            conn.addRequestProperty("Authorization", "Bearer " + auth);
+            int responseCode = conn.getResponseCode();
+            if (responseCode != HttpURLConnection.HTTP_OK) {
+                Log.w(TAG, "Could not load owner information, response code " + responseCode);
+                return null;
+            }
+            JSONObject info;
+            try (InputStream input = conn.getInputStream()) {
+                info = new JSONObject(new String(Utils.readStreamToEnd(input)));
+            }
+            ContentValues contentValues = new ContentValues();
+            contentValues.put("account_name", account.name);
+            if (!info.isNull("id")) contentValues.put("gaia_id", info.getString("id"));
+            if (!info.isNull("picture")) contentValues.put("avatar", info.getString("picture"));
+            if (!info.isNull("name")) contentValues.put("display_name", info.getString("name"));
+            if (!info.isNull("given_name")) contentValues.put("given_name", info.getString("given_name"));
+            if (!info.isNull("family_name")) contentValues.put("family_name", info.getString("family_name"));
+            long now = System.currentTimeMillis();
+            contentValues.put("last_sync_start_time", now);
+            contentValues.put("last_sync_finish_time", now);
+            contentValues.put("last_successful_sync_time", now);
+            contentValues.put("last_full_people_sync_time", now);
+            return contentValues;
+        } finally {
+            conn.disconnect();
+        }
+    }
+
+    public static String getUserInfoAuthKey(Context context, Account account) {
+        return getUserInfoAuthKey(new AuthManager(context, account.name, Constants.GOOGLE_GMS_PACKAGE_NAME, USERINFO_SCOPE));
+    }
+
+    private static String getUserInfoAuthKey(AuthManager authManager) {
         authManager.setPermitted(true);
         String result = authManager.getAuthToken();
         if (result == null) {
@@ -187,7 +221,7 @@ public class PeopleManager {
                 AuthResponse response = authManager.requestAuthWithBackgroundResolution(false);
                 result = response.auth;
             } catch (IOException e) {
-                Log.w(TAG, e);
+                Log.w(TAG, "Owner authorization failed");
                 return null;
             }
         }

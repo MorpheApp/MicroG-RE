@@ -13,7 +13,7 @@ Gögnin þín verða ekki glötuð"</string>
     <string name="dialog_confirm_button">Fjarlægja</string>
     <string name="dialog_cancel_button">Hætta við</string>
     <string name="snackbar_remove_account">Reikningur %s fjarlægður</string>
-    <string name="snackbar_undo_button">Afturreima</string>
+    <string name="snackbar_undo_button">Afturkalla</string>
     <string name="gms_settings_name">MicroG stillingar</string>
     <string name="gms_settings_summary">Settu upp MicroG þjónustur.</string>
     <string name="just_a_sec">Augnablik... </string>
@@ -173,7 +173,7 @@ Vinsamlegast stilltu lykilorð, PIN eða mynsturlás á skjánum."</string>
     <string name="snackbar_accounts_import_failed">Endurheimt mistókst</string>
     <string name="prefcat_youtube_activity">YouTube virkni</string>
     <string name="pref_manage_all_history">Stjórna öllum sögum</string>
-    <string name="pref_data_in_youtube">Gagnagrunnur þín á YouTube</string>
+    <string name="pref_data_in_youtube">Gögnin þín á YouTube</string>
     <string name="pref_accounts_login_accounts_summary">Reikningar eru vistaðir og geymdir aðeins á þessu tæki. Tappaðu á reikning til að fjarlægja hann varanlega</string>
     <string name="pref_privacy_title">Friðhelgi</string>
     <string name="pref_privacy_summary">Friðhelgisstillingar fyrir staðfestingu og forrit</string>
@@ -196,17 +196,17 @@ Vinsamlegast stilltu lykilorð, PIN eða mynsturlás á skjánum."</string>
     <string name="hide_launcher_icon_updating_title">Bíddu aðeins meðan forritið er uppfært</string>
     <string name="pref_language_title">Language</string>
     <string name="pref_language_system_default">System default</string>
-    <string name="pref_github_summary">Gagnagrunnur kóði</string>
+    <string name="pref_github_summary">Kóðasafn</string>
     <string name="pref_update_title">Leita að uppfærslum</string>
     <string name="pref_update_summary">Leitaðu á GitHub að nýrri útgáfu.</string>
     <string name="pref_app_settings_title">Stillingar appsins</string>
-    <string name="pref_app_settings_summary">Tungumál, útlitsstillingar, tákn rásarinnar og uppfærslur</string>
+    <string name="pref_app_settings_summary">Tungumál, útlitsstillingar, tákn forritsins og uppfærslur</string>
     <string name="prefcat_app_settings_general">Almennt</string>
     <string name="prefcat_app_settings_updates">Uppfærslur</string>
     <string name="pref_pure_black_title">Hreinn svartur</string>
     <string name="pref_pure_black_summary">Notar sanna svarta bakgrunna í dimmum ham</string>
-    <string name="pref_blur_effect_title">Óskýrskaáhrif</string>
-    <string name="pref_blur_effect_summary">Óskýrslar efnið á bak við valmyndir, glugga og flotandi hnappa</string>
+    <string name="pref_blur_effect_title">Þokuáhrif</string>
+    <string name="pref_blur_effect_summary">Gerir óskýrt efnið á bak við valmyndir, glugga og flotandi hnappa</string>
     <!-- Contributors and supporters sheets (opened from About), as in Morphe Manager -->
     <string name="people_all_time">Allan tíma</string>
     <string name="people_6_months">6 mánuðir</string>
@@ -227,7 +227,7 @@ Vinsamlegast stilltu lykilorð, PIN eða mynsturlás á skjánum."</string>
     <string name="update_whats_new">Hvað er nýtt</string>
     <string name="update_ignore">Hunsa</string>
     <string name="update_later">Síðar</string>
-    <string name="update_prerelease_badge">Fyrirboðun</string>
+    <string name="update_prerelease_badge">Forútgáfa</string>
     <string name="update_installed_label">Uppsett</string>
     <string name="update_new_label">Nýtt</string>
     <string name="update_download_size">Hlaðunstærð: %s</string>
@@ -257,7 +257,7 @@ Vinsamlegast stilltu lykilorð, PIN eða mynsturlás á skjánum."</string>
     <string name="update_notification_permission_open_settings">Opna stillingar</string>
     <string name="update_notification_permission_dont_show_again">Ekki sýna aftur</string>
     <string name="gcm_unregister_app">Afskrá</string>
-    <string name="gcm_no_message_yet">Engar skilaboð móttökur ennþá</string>
+    <string name="gcm_no_message_yet">Engin skilaboð móttekin ennþá</string>
     <string name="gcm_last_message_at">Síðasta skilaboð: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>
     <string name="gcm_registered">Skráður</string>
     <string name="gcm_registered_since">Skráð síðan: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>
@@ -265,7 +265,7 @@ Vinsamlegast stilltu lykilorð, PIN eða mynsturlás á skjánum."</string>
     <string name="gcm_unregister_confirm_message">Some apps do not automatically re-register and/or do not provide an option to do so manually. These apps might not work correctly after unregistering.\nContinue?</string>
     <string name="gcm_unregister_after_deny_message">Þú neitaðir forriti sem er þegar skráð um að skrá sig fyrir ýtitilkynningar.\nViltu afskrá það núna svo það fái ekki ýtiskilaboð í framtíðinni?</string>
     <string name="gcm_messages_counter">Skilaboð: <xliff:g example="123">%1$d</xliff:g> (<xliff:g example="12345">%2$d</xliff:g> bæti)</string>
-    <string name="gcm_network_state_disconnected">Afstöðug</string>
+    <string name="gcm_network_state_disconnected">Aftengt</string>
     <string name="gcm_network_state_connected">Tengt síðan <xliff:g example="2 hours ago">%1$s</xliff:g></string>
     <string name="gcm_enable_switch">Fá ýtitilkynningar</string>
     <string name="gcm_allow_app_popup">Leyfa <xliff:g example="F-Droid">%1$s</xliff:g> að skrá sig fyrir ýtitilkynningar?</string>
@@ -277,8 +277,7 @@ Vinsamlegast stilltu lykilorð, PIN eða mynsturlás á skjánum."</string>
     <string name="prefcat_push_apps_registered_title">Skráð forrit</string>
     <string name="prefcat_push_apps_unregistered_title">Óskráð forrit</string>
     <string name="prefcat_gcm_registers">Skráningar</string>
-    <string name="prefcat_advanced">Þú hefur neitað forriti að skrá sig fyrir ýta tilkynningar sem er þegar skráð.
-Villtu afskrá það núna svo það fái ekki ýta tilkynningar í framtíðinni?</string>
+    <string name="prefcat_advanced">Ítarlegt</string>
     <string name="pref_gcm_remove_registers">Fjarlægja öll skráð forrit</string>
     <string name="pref_gcm_remove_registers_summary">Notaðu þennan valkost eingöngu ef þú ert með vandamál með að skrá forrit eða taka á móti tilkynningum</string>
     <string name="gcm_remove_registers_dialog_title">Fjarlægja allar skrár?</string>
@@ -289,7 +288,7 @@ Villtu afskrá það núna svo það fái ekki ýta tilkynningar í framtíðinn
 Sum forrit geta ekki skráð sig á nýtt eftir þennan aðgerð. Þú gætir þurft að hreinsa gögnin fyrir þessi forrit áður en þau geta óskað eftir skráningu aftur"</string>
     <string name="gcm_remove_registers_toast_message">Öll forrit fjarlægð frá ýta tilkynningum</string>
     <string name="prefcat_push_networks_title">Nettæði til að nota fyrir ýta tilkynninga</string>
-    <string name="safetynet_intro">Google SafetyNet er vottunarkerfi tækja, sem tryggir að tækið sé öruggt og samhæft við Android CTS. Sum forrit nota SafetyNet af öryggisástæðum eða sem skilyrði fyrir vernd gegn áttun.\n\nmicroG GmsCore inniheldur fría útfærslu af SafetyNet, en opinbera þjónustan krefst þess að SafetyNet beiðnir séu undirritaðar með sértæka DroidGuard kerfinu.</string>
+    <string name="safetynet_intro">Google SafetyNet er vottunarkerfi tækja, sem tryggir að tækið sé öruggt og samhæft við Android CTS. Sum forrit nota SafetyNet af öryggisástæðum eða sem skilyrði fyrir vernd gegn íhlutun.\n\nmicroG GmsCore inniheldur fría útfærslu af SafetyNet, en opinbera þjónustan krefst þess að SafetyNet beiðnir séu undirritaðar með lokuðu DroidGuard kerfinu.</string>
     <string name="safetynet_enable_switch">Leyfa vottun tækis</string>
     <string name="pref_safetynet_test_title">Prófa SafetyNet vottun</string>
     <string name="pref_recaptcha_test_title">Prófa ReCAPTCHA</string>
@@ -311,7 +310,7 @@ Sum forrit geta ekki skráð sig á nýtt eftir þennan aðgerð. Þú gætir þ
     <string name="profile_name_auto">Sjálfvirkt: %s</string>
     <string name="profile_name_system">Kerfi: %s</string>
     <string name="pref_device_registration_import_custom_profile_title">Innflytja sérsniðna prófíl</string>
-    <string name="pref_device_registration_serial_title">Röðun númer</string>
+    <string name="pref_device_registration_serial_title">Raðnúmer</string>
     <string name="pref_device_registration_import_custom_profile_summary">Innflytja tækjaprófíl frá skrá</string>
     <string name="pref_device_registration_select_profile_title">Veldu prófíl</string>
     <string name="pref_device_registration_device_profile_category">Tækja prófíl</string>
@@ -326,7 +325,7 @@ Sum forrit geta ekki skráð sig á nýtt eftir þennan aðgerð. Þú gætir þ
     <string name="pref_safetynet_recent_cat_response">Svargögn</string>
     <string name="pref_safetynet_recent_cat_request">Beiðnigögn</string>
     <string name="pref_safetynet_recent_nonce">Nonce (Hex)</string>
-    <string name="pref_safetynet_recent_request_time">Tími beiðni</string>
+    <string name="pref_safetynet_recent_request_time">Tími beiðnar</string>
     <string name="pref_safetynet_recent_request_type">Tegund beiðni</string>
     <string name="pref_safetynet_recent_cat_basic">Grunnupplýsingar</string>
     <string name="pref_safetynet_recent_token">Token</string>
@@ -512,20 +511,20 @@ Sum forrit geta ekki skráð sig á nýtt eftir þennan aðgerð. Þú gætir þ
     <string name="pref_passkey_manager_transport_bluetooth">Bluetooth</string>
     <string name="pref_passkey_manager_transport_hybrid">Hybrid</string>
     <string name="pref_passkey_manager_credential_id_format_internal">ID: %1$s</string>
-    <string name="self_check_cat_patched_apps">Patched app</string>
+    <string name="self_check_cat_patched_apps">Breytt forrit</string>
     <string name="self_check_source_morphe">Morphe breytingar</string>
     <string name="self_check_source_alternative">Alternative breytingar</string>
-    <string name="self_check_resolution_patched_app_installed">Forrit sem nota %1$s finnst ekki. Vinsamlegast jarðberjusaðu og installaðu breyttu forritið</string>
+    <string name="self_check_resolution_patched_app_installed">Forrit sem nota %1$s finnast ekki. Vinsamlegast breyttu og settu upp breytta forritið</string>
     <string name="self_check_name_notifications">Tilkynningar leyfðar</string>
     <string name="self_check_resolution_notifications">Banka hér til að opna stillingar tilkynninga. Tilkynningar eru notaðar til að halda GcmService gangandi á bakgrunni þegar rafhlöðu sparnaður er virkaður eða undir öðrum aðstæðum</string>
     <string name="self_check_name_oem_restriction">Takmarkanir á bakgrunnsferlum</string>
     <string name="self_check_resolution_oem_restriction">Your system may restrict background processes. Tap here to open Don\'t Kill My App! site and learn how to disable these restrictions</string>
     <!-- Shown when MicroG 7 or older, which has another package name, is still installed. -->
     <string name="legacy_microg_title">Gamalt MicroG er enn uppsett</string>
-    <string name="legacy_microg_uninstall_message">Reikningarnir þínir voru afritaðir úr gamla MicroG v%1$s og engin uppsett forrit virðast nota það lengur.\n\nViltu fjarlæga gamla MicroG?</string>
+    <string name="legacy_microg_uninstall_message">Reikningarnir þínir voru afritaðir úr gamla MicroG v%1$s og engin uppsett forrit virðast nota það lengur.\n\nViltu fjarlægja gamla MicroG?</string>
     <string name="legacy_microg_in_use_message">Reikningarnir þínir voru afritaðir úr gamla MicroG v%1$s, en þessi forrit nota það enn:\n\n%2$s\n\nBætið þau aftur með nýjastu bætingunum til að nota nýja MicroG. Þá er hægt að fjarlæga gamla MicroG.</string>
     <string name="legacy_microg_uninstall">Fjarlæga</string>
-    <string name="legacy_microg_notification_text">Engin forrit virðast nota þetta lengur. Ýttu til að afstalla það.</string>
+    <string name="legacy_microg_notification_text">Engin forrit virðast nota þetta lengur. Ýttu til að fjarlægja það.</string>
     <string name="morphe_sign_in_with_google_microg_label">Skráðu þig inn með Google í gegnum MicroG</string>
     <string name="self_check_patched_app_installed">Keyra með %1$s</string>
     <string name="self_check_action_download_morphe">Niðurhala Morphe</string>
@@ -539,6 +538,6 @@ Uppsetja ARMv7 eða Universal APK í staðinn."</string>
     <string name="abi_mismatch_download_armv7">Sækja ARMv7 APK</string>
     <string name="abi_mismatch_downloading_title">Sæki rétta afbrigðið…</string>
     <!-- Toast shown after a crash log file is written -->
-    <string name="crash_log_saved_documents">Hlaðningsskrá MicroG var vist í skjöl notanda: %s</string>
-    <string name="crash_log_saved">Hlaðningsskrá MicroG var vist: %s</string>
+    <string name="crash_log_saved_documents">Hrunskrá MicroG var vistuð í skjölum notanda: %s</string>
+    <string name="crash_log_saved">Hrunskrá MicroG var vist: %s</string>
 </resources>

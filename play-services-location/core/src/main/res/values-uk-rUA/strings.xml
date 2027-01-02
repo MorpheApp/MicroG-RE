@@ -54,7 +54,7 @@
     <string name="pref_location_timeline_summary">"Періодично записувати ваше місцезнаходження та робити його доступним для Хронології Google Карт."</string>
     <string name="pref_location_timeline_upload_title">Синхронізувати з обліковим записом Google</string>
     <string name="pref_location_timeline_upload_summary">"Синхронізувати історію місцезнаходжень із серверами Google, щоб її можна було переглядати на інших пристроях."</string>
-    <!-- RE strings -->
+    <!-- Morphe MicroG strings -->
     <string name="prefcat_location_maps_title">Google Карти</string>
     <string name="pref_map_engine_title">Рушій карт</string>
     <!-- "Mapbox (MapLibre)" must be left untranslated .-->

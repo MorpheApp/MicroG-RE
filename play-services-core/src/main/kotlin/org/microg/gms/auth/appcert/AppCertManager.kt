@@ -152,7 +152,7 @@ class AppCertManager(private val context: Context) {
     suspend fun getSpatulaHeader(packageName: String): String? {
         val deviceKey = deviceKey ?: if (fetchDeviceKey()) deviceKey else null
         // The auth service uses the original package, which may not be installed.
-        // RE changes start
+        // Morphe MicroG changes start
         val effectivePackage = PackageSpoofUtils.spoofPackageName(context.packageManager, packageName) ?: packageName
         val certPackage = if (PackageUtils.firstSignatureDigest(context, packageName) != null) {
             packageName
@@ -160,7 +160,7 @@ class AppCertManager(private val context: Context) {
             GcmDatabase(context).resolveRealPackage(packageName)
         }
         val packageCertificateHash = PackageUtils.firstSignatureDigest(context, certPackage)?.decodeHex()?.base64()
-        // RE changes end
+        // Morphe MicroG changes end
         val proto = if (deviceKey != null) {
             val macSecret = deviceKey.macSecret?.toByteArray()
             if (macSecret == null) {

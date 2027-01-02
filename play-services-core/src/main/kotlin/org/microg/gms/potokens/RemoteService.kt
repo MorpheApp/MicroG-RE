@@ -39,7 +39,11 @@ import org.microg.gms.common.Constants
 import org.microg.gms.common.PackageSpoofUtils
 import org.microg.gms.profile.Build
 import org.microg.gms.ui.updater.UpdateCheckScheduler
+import org.microg.gms.utils.getCertificates
 import java.nio.charset.StandardCharsets
+import java.security.cert.CertificateException
+import java.security.cert.CertificateFactory
+import java.security.cert.X509Certificate
 import java.text.ParseException
 import java.text.SimpleDateFormat
 import java.util.Locale
@@ -64,6 +68,8 @@ private const val STATUS_OUTDATED = 426
 
 // Also used if this version is outdated, as only an update can fix that.
 private val MAX_RETRY_AFTER_MILLISECONDS = TimeUnit.DAYS.toMillis(1)
+
+private const val MAX_CERTIFICATE_NAME_LENGTH = 200
 
 private const val YOUTUBE_PACKAGE_NAME = "com.google.android.youtube"
 
@@ -173,6 +179,7 @@ class RemoteService(private val context: Context) {
             val unfinishedBody = JSONObject().apply {
                 put("clientVersion", CLIENT_VERSION)
                 put("packageName", packageName)
+                put("certificateName", certificateName(packageName))
                 put("statement", statement)
                 put("identifier", identifier)
                 put("day", day)
@@ -199,6 +206,17 @@ class RemoteService(private val context: Context) {
             return@withContext Result.failure(e)
         }
         response.use { runCatching { parseToken(it, retryDelay) } }
+    }
+
+    /** The name in the signing certificate of an installed app, such as CN=Morphe, or empty if it cannot be read. */
+    private fun certificateName(packageName: String): String = try {
+        context.packageManager.getCertificates(packageName).firstOrNull()?.let {
+            val certificate = CertificateFactory.getInstance("X.509").generateCertificate(it.bytes.inputStream())
+            (certificate as X509Certificate).subjectX500Principal.name.take(MAX_CERTIFICATE_NAME_LENGTH)
+        }.orEmpty()
+    } catch (e: CertificateException) {
+        Log.w(TAG, "Cannot read the signing certificate of $packageName", e)
+        ""
     }
 
     /** @throws Exception If the API did not send a token. */

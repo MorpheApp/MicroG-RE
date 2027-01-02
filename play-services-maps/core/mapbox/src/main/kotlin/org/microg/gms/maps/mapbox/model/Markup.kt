@@ -48,7 +48,7 @@ interface Markup<T : Annotation<*>, S : Options<T>> {
     }
 }
 
-// Morphe start
+// Morphe MicroG changes start
 /** A line that is drawn by a different manager depending on whether it has a pattern. */
 interface LineMarkup : Markup<Line, LineOptions> {
     /** Empty for a solid line. */
@@ -70,4 +70,4 @@ interface LineMarkup : Markup<Line, LineOptions> {
         owner = null
     }
 }
-// Morphe end
+// Morphe MicroG changes end

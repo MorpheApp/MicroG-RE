@@ -148,10 +148,10 @@ class MovingWifiHelper(private val context: Context) {
 
     private fun openConnection(network: Network?, url: URL, proxy: Proxy = Proxy.NO_PROXY): URLConnection =
         ((if (SDK_INT >= 23) network?.openConnection(url, proxy) else null) ?: url.openConnection()).apply {
-            // RE changes start
+            // Morphe MicroG changes start
             connectTimeout = 15000
             readTimeout = 30000
-            // RE changes end
+            // Morphe MicroG changes end
         }
 
     @SuppressLint("CustomX509TrustManager")

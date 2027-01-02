@@ -77,7 +77,7 @@ Vă rugăm să configurați o parolă, un PIN sau un model de blocare."</string>
     <string name="perm_gsf_read_gservices_label">citiți configurarea serviciului Google</string>
     <string name="perm_c2dm_receive_label">Ascultați mesaje C2DM</string>
     <string name="perm_c2dm_send_label">trimite mesaje C2DM la alte aplicații</string>
-    <string name="perm_gtalk_svc_label">schimbă mesaje și primeste notificări de sinchronizare de la serverele Google</string>
+    <string name="perm_gtalk_svc_label">schimbă mesaje și primește notificări de sincronizare de la serverele Google</string>
     <string name="perm_extended_access_label">Acces extins la servicii Google</string>
     <string name="perm_provision_label">furnizarea serviciilor microG</string>
     <string name="perm_provision_description">Permite aplicației să configureze serviciile microG fără interacțiunea utilizatorului</string>
@@ -107,7 +107,7 @@ Vă rugăm să configurați o parolă, un PIN sau un model de blocare."</string>
     <string name="network_type_roaming">Roaming</string>
     <string name="network_type_other">Alte rețele</string>
     <!-- Self check -->
-    <string name="self_check_cat_fake_sig">Sustină semnăturilor de fals</string>
+    <string name="self_check_cat_fake_sig">Suport pentru falsificarea semnăturilor</string>
     <string name="self_check_cat_gms_packages">Pachete instalate</string>
     <string name="self_check_cat_system">Sistem</string>
     <string name="self_check_name_system_spoofs">Semnătura sistemului: </string>
@@ -131,7 +131,7 @@ Vă rugăm să configurați o parolă, un PIN sau un model de blocare."</string>
     <string name="prefs_account">Preferințe cont</string>
     <string name="prefs_account_privacy">Informații personale &amp; confidențialitate</string>
     <string name="prefs_account_security">Autentificare &amp; securitate</string>
-    <string name="pref_auth_trust_google_title">Confia în Google pentru permisiuni de aplicație</string>
+    <string name="pref_auth_trust_google_title">Încredere în Google pentru permisiuni de aplicație</string>
     <string name="pref_auth_trust_google_summary">Când este dezactivat, utilizatorul este întrebat înainte ca cererea de autorizare a unei aplicații să fie trimisă către Google. Unele aplicații nu vor putea utiliza contul Google dacă aceasta este dezactivată.</string>
     <string name="pref_auth_visible_title">Permiteți aplicațiilor să găsească conturi</string>
     <string name="pref_auth_visible_summary">Când este activat, toate aplicațiile de pe acest dispozitiv vor putea vedea adresa de e-mail a conturilor dvs. Google fără autorizare prealabilă.</string>
@@ -146,19 +146,19 @@ Vă rugăm să configurați o parolă, un PIN sau un model de blocare."</string>
     <string name="pref_auth_trust_package_override_request_title">Acordă automat cererile de autorizare de la toate aplicațiile</string>
     <string name="pref_auth_trust_package_override_request_summary">Când este activată, acceptă automat dialogurile care solicită tokenuri de acces pentru contul Google de la aplicații care nu sunt înregistrate în MicroG.</string>
     <string name="pref_checkin_enable_summary">Înregistrează dispozitivul dvs. la serviciile Google și creează un identificator unic al dispozitivului. microG elimină informațiile de identificare, altele decât numele contului dvs. Google, din datele de înregistrare.</string>
-    <string name="pref_device_registration_android_id">Înregistrarea dispozitivului la servicii Google și creează un identificator unic al dispozitivului. MicroG elimină biturile de identificare ale registrării, cu excepția numelui contului Google</string>
+    <string name="pref_device_registration_android_id">ID Android</string>
     <string name="checkin_not_registered">Nu este înregistrat</string>
     <string name="checkin_last_registration">Ultima înregistrare: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>
     <string name="checkin_enable_switch">Înregistrați dispozitivul</string>
-    <string name="pref_info_status">Conturi</string>
+    <string name="pref_info_status">Stare</string>
     <string name="pref_accounts_title">Conturi</string>
     <string name="pref_game_accounts_title">Conturi de jocuri Google</string>
     <string name="pref_accounts_summary">Gestionați conturi</string>
     <string name="prefcat_accounts_settings_title">Setări</string>
     <string name="prefcat_accounts_login_accounts_title">Autentificat</string>
     <string name="prefcat_accounts_options_title">Opțiuni</string>
-    <string name="pref_accounts_manage_accounts_title">Deschideți gerentul de conturi al dispozitivului</string>
-    <string name="pref_accounts_manage_accounts_summary">Gestionați toate istoricul</string>
+    <string name="pref_accounts_manage_accounts_title">Gestionați conturile</string>
+    <string name="pref_accounts_manage_accounts_summary">Deschideți gestionarul de conturi al dispozitivului</string>
     <string name="prefcat_accounts_backup_title">Backup conturi</string>
     <string name="pref_accounts_backup_title">Salvează conturile</string>
     <string name="pref_accounts_backup_summary">Exportă conturile Google într-un fișier</string>
@@ -172,9 +172,9 @@ Vă rugăm să configurați o parolă, un PIN sau un model de blocare."</string>
     <string name="snackbar_accounts_export_failed">Salvarea a eșuat</string>
     <string name="snackbar_accounts_import_failed">Restaurarea a eșuat</string>
     <string name="prefcat_youtube_activity">Activitate YouTube</string>
-    <string name="pref_manage_all_history">Datele dumneavoastră de la YouTube</string>
-    <string name="pref_data_in_youtube">Conturile sunt salvate și stocate doar pe acest dispozitiv. Apăsați un cont pentru a-l elimina de pe acest dispozitiv permanent</string>
-    <string name="pref_accounts_login_accounts_summary">Profilul dispozitivului</string>
+    <string name="pref_manage_all_history">Gestionați tot istoricul</string>
+    <string name="pref_data_in_youtube">Datele dvs. în YouTube</string>
+    <string name="pref_accounts_login_accounts_summary">Conturile sunt salvate și stocate doar pe acest dispozitiv. Apăsați un cont pentru a-l elimina de pe acest dispozitiv permanent</string>
     <string name="pref_privacy_title">Confidențialitate</string>
     <string name="pref_privacy_summary">Setări de confidențialitate pentru autentificare și aplicații</string>
     <string name="auth_add_account">Adăugați cont</string>
@@ -183,7 +183,7 @@ Vă rugăm să configurați o parolă, un PIN sau un model de blocare."</string>
     <string name="pref_add_account_summary">Adăugați cont Google</string>
     <string name="pref_gcm_enable_mcs_summary">Cloud Messaging este un furnizor de notificări push utilizat de multe aplicații terțe. Pentru a-l utiliza, trebuie să activați înregistrarea dispozitivului.</string>
     <string name="pref_gcm_confirm_new_apps_title">Confirmă aplicații noi</string>
-    <string name="pref_gcm_confirm_new_apps_summary">Pergăteți înainte de a înregistra o aplicație nouă pentru a primi notificări push</string>
+    <string name="pref_gcm_confirm_new_apps_summary">Întrebați înainte de a înregistra o aplicație nouă pentru a primi notificări push</string>
     <string name="pref_gcm_background_notification_title">Notificare în fundal</string>
     <string name="pref_gcm_background_notification_summary">Ascunde notificarea persistentă fără a dezactiva notificările de actualizare</string>
     <string name="pref_about_title">Despre MicroG</string>
@@ -256,7 +256,7 @@ Vă rugăm să configurați o parolă, un PIN sau un model de blocare."</string>
     <string name="update_notification_permission_not_now">Nu acum</string>
     <string name="update_notification_permission_open_settings">Deschide setările</string>
     <string name="update_notification_permission_dont_show_again">Nu mai afișa</string>
-    <string name="gcm_unregister_app">Dezinstalați aplicația</string>
+    <string name="gcm_unregister_app">Anulați înregistrarea</string>
     <string name="gcm_no_message_yet">Nu au fost primite încă mesaje</string>
     <string name="gcm_last_message_at">Ultimul mesaj: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>
     <string name="gcm_registered">Înregistrat</string>
@@ -273,13 +273,13 @@ Vă rugăm să configurați o parolă, un PIN sau un model de blocare."</string>
     <string name="pref_push_app_allow_register_summary">Permiteți aplicației să se înregistreze pentru notificări push.</string>
     <string name="pref_push_app_wake_for_delivery_title">Pornește aplicația la primirea mesajelor push</string>
     <string name="pref_push_app_wake_for_delivery_summary">Porniți aplicația în fundal pentru a primi mesajele push primite.</string>
-    <string name="prefcat_push_apps_title">Permiteți aplicațiilor să se înregistreze pentru notificări push</string>
+    <string name="prefcat_push_apps_title">Aplicații care utilizează notificări push</string>
     <string name="prefcat_push_apps_registered_title">Aplicații înregistrate</string>
     <string name="prefcat_push_apps_unregistered_title">Aplicații neînscripte</string>
     <string name="prefcat_gcm_registers">Înregistrări</string>
     <string name="prefcat_advanced">Avansat</string>
     <string name="pref_gcm_remove_registers">Eliminați toate înregistrările</string>
-    <string name="pref_gcm_remove_registers_summary">Folosați această opțiune doar dacă aveți probleme în înregistrarea unei aplicații sau în primirea de notificări</string>
+    <string name="pref_gcm_remove_registers_summary">Folosiți această opțiune doar dacă aveți probleme în înregistrarea unei aplicații sau în primirea de notificări</string>
     <string name="gcm_remove_registers_dialog_title">Eliminați toate înregistrările?</string>
     <string name="gcm_remove_registers_dialog_message">"Acestă acțiune va elimina toate aplicațiile înregistrate care primesc notificări push instantaneu
 
@@ -309,11 +309,11 @@ Unele aplicații pot nu mai putea fi înregistrate din nou după această acțiu
     <string name="profile_name_user">Personalizat: %s</string>
     <string name="profile_name_auto">Automatic: %s</string>
     <string name="profile_name_system">Sistem: %s</string>
-    <string name="pref_device_registration_import_custom_profile_title">Importați profilul dispozitivului din fișier</string>
-    <string name="pref_device_registration_serial_title">ID Android</string>
-    <string name="pref_device_registration_import_custom_profile_summary">Serial</string>
-    <string name="pref_device_registration_select_profile_title">Importați profilul personalizat</string>
-    <string name="pref_device_registration_device_profile_category">Selectați profilul</string>
+    <string name="pref_device_registration_import_custom_profile_title">Importați profilul personalizat</string>
+    <string name="pref_device_registration_serial_title">Serial</string>
+    <string name="pref_device_registration_import_custom_profile_summary">Importați profilul dispozitivului din fișier</string>
+    <string name="pref_device_registration_select_profile_title">Selectați profilul</string>
+    <string name="pref_device_registration_device_profile_category">Profilul dispozitivului</string>
     <string name="pref_safetynet_recent_uses">Utilizări recente</string>
     <string name="pref_safetynet_recent_attestation_summary">Atestare: %s</string>
     <string name="pref_safetynet_recent_recaptcha_summary">ReCaptcha: %s</string>

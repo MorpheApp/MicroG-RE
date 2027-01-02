@@ -5,11 +5,14 @@
 
 package org.microg.gms.mobstore
 
+import android.content.Context
 import android.net.Uri
+import android.os.Binder
 import android.os.Parcel
 import android.os.ParcelFileDescriptor
 import android.os.RemoteException
 import android.util.Log
+import androidx.lifecycle.lifecycleScope
 import com.google.android.gms.common.Feature
 import com.google.android.gms.common.api.CommonStatusCodes
 import com.google.android.gms.common.api.Status
@@ -22,10 +25,15 @@ import com.google.android.gms.mobstore.IMobStoreFileService
 import com.google.android.gms.mobstore.OpenFileDescriptorRequest
 import com.google.android.gms.mobstore.OpenFileDescriptorResponse
 import com.google.android.gms.mobstore.RenameRequest
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import org.microg.gms.BaseService
-import org.microg.gms.common.Constants
 import org.microg.gms.common.GmsService
+import org.microg.gms.common.GooglePackagePermission
 import org.microg.gms.common.PackageUtils
+import org.microg.gms.mdisync.ProfileStore
 import org.microg.gms.utils.warnOnTransactionIssues
 import java.io.File
 import java.io.IOException
@@ -50,8 +58,7 @@ class MobStoreFileService : BaseService(TAG, GmsService.MOBSTORE_FILE) {
                 callback.onPostInitComplete(CommonStatusCodes.DEVELOPER_ERROR, null, null)
                 return
             }
-        Log.d(TAG, "handleServiceRequest: caller=$callingPackage, features=${request.apiFeatures?.map { it.name }}")
-        val binder = MobStoreFileServiceImpl(File(filesDir, "mobstore"), callingPackage).asBinder()
+        val binder = MobStoreFileServiceImpl(this, callingPackage, lifecycleScope).asBinder()
         callback.onPostInitCompleteWithConnectionInfo(
             CommonStatusCodes.SUCCESS,
             binder,
@@ -60,32 +67,50 @@ class MobStoreFileService : BaseService(TAG, GmsService.MOBSTORE_FILE) {
     }
 }
 
-/**
- * Every calling package gets its own directory below [rootDir], so apps can not reach the files of each other.
- */
-private class MobStoreFileServiceImpl(
-    private val rootDir: File,
-    private val callingPackage: String
+internal class MobStoreFileServiceImpl(
+    private val context: Context,
+    private val callingPackage: String,
+    private val scope: CoroutineScope,
+    private val store: ProfileStore = ProfileStore.shared,
+    private val callingUid: Int = Binder.getCallingUid()
 ) : IMobStoreFileService.Stub() {
 
     override fun openFileDescriptor(callbacks: IMobStoreFileCallbacks?, request: OpenFileDescriptorRequest?) {
         if (callbacks == null) return
         var opened: ParcelFileDescriptor? = null
-        val status = runOperation("openFileDescriptor", request) {
-            opened = open(resolve(request?.uri), request?.mode)
+        val status = runOperation("openFileDescriptor") {
+            val path = resolve(request?.uri)
+            if (path.isProfile) {
+                // Check Binder identity before switching threads. Legacy profiles may need network I/O.
+                require(request?.mode == OpenFileDescriptorRequest.MODE_READ &&
+                        PackageUtils.callerHasGooglePackagePermission(context, GooglePackagePermission.OWNER))
+                scope.launch(Dispatchers.IO) {
+                    var profile: ParcelFileDescriptor? = null
+                    val result = runOperation("openProfile") {
+                        profile = store.open(context, callingPackage, path)
+                    }
+                    callbacks.opened(result, profile)
+                }
+                return
+            }
+            opened = open(path.file, request?.mode)
         }
-        // Sending duplicates the descriptor, so the copy owned by this process must be closed afterwards.
-        opened.use { descriptor ->
-            respond { callbacks.onFileDescriptorOpened(status, descriptor?.let { OpenFileDescriptorResponse(it) }) }
+        callbacks.opened(status, opened)
+    }
+
+    private fun IMobStoreFileCallbacks.opened(status: Status, descriptor: ParcelFileDescriptor?) {
+        // Sending duplicates the descriptor, so close the service copy afterwards.
+        descriptor.use { fd ->
+            respond { onFileDescriptorOpened(status, fd?.let { OpenFileDescriptorResponse(it) }) }
         }
     }
 
     override fun deleteFile(callbacks: IMobStoreFileCallbacks?, request: DeleteFileRequest?) {
         if (callbacks == null) return
-        val status = runOperation("deleteFile", request) {
-            val target = resolve(request?.uri)
+        val status = runOperation("deleteFile") {
+            val target = writable(request?.uri).file
             if (!target.exists()) throw NoSuchFileException(target)
-            require(!target.isDirectory) { "Uri is not a file: ${request?.uri}" }
+            require(!target.isDirectory)
             if (!target.delete()) throw IOException("Unable to delete $target")
         }
         respond { callbacks.onDeleted(status) }
@@ -93,10 +118,14 @@ private class MobStoreFileServiceImpl(
 
     override fun rename(callbacks: IMobStoreFileCallbacks?, request: RenameRequest?) {
         if (callbacks == null) return
-        val status = runOperation("rename", request) {
-            val from = resolve(request?.from)
-            val to = resolve(request?.to)
+        val status = runOperation("rename") {
+            val fromPath = writable(request?.from)
+            val toPath = writable(request?.to)
+            val from = fromPath.file
+            val to = toPath.file
             if (!from.exists()) throw NoSuchFileException(from)
+            // Moving a parent directory would bypass the protection of the profile files.
+            require(from.isFile || !fromPath.isProfileParent && !toPath.isProfileParent)
             createParentDirectory(to)
             // Atomically replaces an existing target, which is left untouched if the rename fails.
             if (!from.renameTo(to)) throw IOException("Unable to rename $from to $to")
@@ -127,45 +156,36 @@ private class MobStoreFileServiceImpl(
         if (!parent.mkdirs() && !parent.isDirectory) throw IOException("Unable to create directory $parent")
     }
 
-    /**
-     * Maps a MobStore uri (android://package/location/module/account/path) to a file of the calling package.
-     */
-    private fun resolve(uri: Uri?): File {
-        require(uri != null && uri.scheme == "android") { "Expected an android uri: $uri" }
-        // Patched apps use the renamed package. Files of other packages are not served by this service.
-        require(uri.authority == Constants.GMS_PACKAGE_NAME || uri.authority == Constants.GOOGLE_GMS_PACKAGE_NAME) {
-            "Unexpected uri package: $uri"
-        }
-        val segments = uri.pathSegments
-        // Segments are already decoded here, so an encoded separator shows up as a slash.
-        require(segments.isNotEmpty() && segments.none { it == "." || it == ".." || '/' in it }) { "Invalid uri path: $uri" }
-        val callerRoot = File(rootDir, callingPackage).canonicalFile
-        val target = segments.fold(callerRoot) { parent, segment -> File(parent, segment) }.canonicalFile
-        require(target.path.startsWith(callerRoot.path + File.separator)) { "Invalid uri path: $uri" }
-        return target
+    private fun resolve(uri: Uri?): MobStorePath {
+        require(Binder.getCallingUid() == callingUid &&
+                context.packageManager.getPackagesForUid(callingUid)?.contains(callingPackage) == true)
+        return MobStorePath.resolve(context.filesDir, callingPackage, uri)
     }
 
-    private inline fun runOperation(name: String, request: Any?, operation: () -> Unit): Status = try {
+    private fun writable(uri: Uri?): MobStorePath = resolve(uri).also { require(!it.isProfile) }
+
+    private inline fun runOperation(name: String, operation: () -> Unit): Status = try {
         operation()
-        Log.d(TAG, "$name: $request for $callingPackage")
         Status.SUCCESS
-    } catch (e: NoSuchFileException) {
+    } catch (_: NoSuchFileException) {
         // Clients open files to check whether they exist, so this is expected.
-        Log.d(TAG, "$name: file not found, $request for $callingPackage")
-        Status(STATUS_FILE_NOT_FOUND, "File not found: $request")
-    } catch (e: IllegalArgumentException) {
-        Log.w(TAG, "$name: rejected $request for $callingPackage", e)
-        Status(CommonStatusCodes.DEVELOPER_ERROR, e.message)
-    } catch (e: IOException) {
-        Log.w(TAG, "$name failed: $request for $callingPackage", e)
+        Log.d(TAG, "$name: file not found")
+        Status(STATUS_FILE_NOT_FOUND, "File not found")
+    } catch (e: CancellationException) {
+        throw e
+    } catch (_: IllegalArgumentException) {
+        Log.w(TAG, "$name: rejected")
+        Status(CommonStatusCodes.DEVELOPER_ERROR, "Invalid request")
+    } catch (_: Exception) {
+        Log.w(TAG, "$name failed")
         Status.INTERNAL_ERROR
     }
 
     private inline fun respond(callback: () -> Unit) {
         try {
             callback()
-        } catch (e: RemoteException) {
-            Log.w(TAG, "Unable to send result to $callingPackage", e)
+        } catch (_: RemoteException) {
+            Log.w(TAG, "Unable to send result")
         }
     }
 

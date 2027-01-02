@@ -53,12 +53,12 @@ public class GcmDatabase extends SQLiteOpenHelper implements Closeable {
     private static final String FIELD_TIMESTAMP = "timestamp";
     private static final String FIELD_REGISTER_ID = "register_id";
 
-    // RE changes start
+    // Morphe MicroG changes start
     private static final String TABLE_PACKAGE_ALIASES = "package_aliases";
     private static final String CREATE_TABLE_PACKAGE_ALIASES = "CREATE TABLE IF NOT EXISTS package_aliases (" +
             "spoofed_package TEXT PRIMARY KEY," +
             "real_package TEXT);";
-    // RE changes end
+    // Morphe MicroG changes end
 
     private Context context;
 
@@ -112,19 +112,19 @@ public class GcmDatabase extends SQLiteOpenHelper implements Closeable {
     public void onCreate(SQLiteDatabase db) {
         db.execSQL(CREATE_TABLE_APPS);
         db.execSQL(CREATE_TABLE_REGISTRATIONS);
-        // RE changes start
+        // Morphe MicroG changes start
         db.execSQL(CREATE_TABLE_PACKAGE_ALIASES);
-        // RE changes end
+        // Morphe MicroG changes end
         importLegacyData(db);
     }
 
-    // RE changes start
+    // Morphe MicroG changes start
     @Override
     public void onOpen(SQLiteDatabase db) {
         super.onOpen(db);
         db.execSQL(CREATE_TABLE_PACKAGE_ALIASES);
     }
-    // RE changes end
+    // Morphe MicroG changes end
 
     public synchronized List<App> getAppList() {
         SQLiteDatabase db = getReadableDatabase();
@@ -188,18 +188,18 @@ public class GcmDatabase extends SQLiteOpenHelper implements Closeable {
         SQLiteDatabase db = getWritableDatabase();
         db.delete(TABLE_REGISTRATIONS, FIELD_PACKAGE_NAME + " LIKE ?", new String[]{packageName});
         db.delete(TABLE_APPS, FIELD_PACKAGE_NAME + " LIKE ?", new String[]{packageName});
-        // RE changes start
+        // Morphe MicroG changes start
         db.delete(TABLE_PACKAGE_ALIASES, "real_package = ?", new String[]{packageName});
-        // RE changes end
+        // Morphe MicroG changes end
     }
 
     public synchronized void resetDatabase() {
         SQLiteDatabase db = getWritableDatabase();
         db.delete(TABLE_APPS, null, null);
         db.delete(TABLE_REGISTRATIONS, null, null);
-        // RE changes start
+        // Morphe MicroG changes start
         db.delete(TABLE_PACKAGE_ALIASES, null, null);
-        // RE changes end
+        // Morphe MicroG changes end
     }
 
     public synchronized void noteAppRegistrationError(String packageName, String error) {
@@ -277,14 +277,14 @@ public class GcmDatabase extends SQLiteOpenHelper implements Closeable {
 
     public synchronized void noteAppUnregistered(String packageName, String signature) {
         SQLiteDatabase db = getWritableDatabase();
-        // RE changes start
+        // Morphe MicroG changes start
         // An unregister an app asks for itself carries no signature, and
         // "signature LIKE NULL" matches nothing: drop all of the package's registrations then.
         if (signature == null) {
             db.delete(TABLE_REGISTRATIONS, FIELD_PACKAGE_NAME + " LIKE ?", new String[]{packageName});
             return;
         }
-        // RE changes end
+        // Morphe MicroG changes end
         db.delete(TABLE_REGISTRATIONS, FIELD_PACKAGE_NAME + " LIKE ? AND " + FIELD_SIGNATURE + " LIKE ?", new String[]{packageName, signature});
     }
 
@@ -354,7 +354,7 @@ public class GcmDatabase extends SQLiteOpenHelper implements Closeable {
         throw new IllegalStateException("Upgrades not supported");
     }
 
-    // RE changes start
+    // Morphe MicroG changes start
     public synchronized void notePackageAlias(String spoofedPackage, String realPackage) {
         if (spoofedPackage == null || realPackage == null || spoofedPackage.equals(realPackage)) return;
         SQLiteDatabase db = getWritableDatabase();
@@ -382,6 +382,6 @@ public class GcmDatabase extends SQLiteOpenHelper implements Closeable {
         }
         return categoryPackage;
     }
-    // RE changes end
+    // Morphe MicroG changes end
 
 }

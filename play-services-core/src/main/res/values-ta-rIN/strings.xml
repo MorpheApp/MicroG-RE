@@ -4,11 +4,44 @@
   ~ SPDX-License-Identifier: Apache-2.0
   -->
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="dialog_title_remove_account">கணக்கை அகற்று</string>
+    <string name="dialog_message_remove_account">"இந்தக் கணக்கை அகற்ற விரும்புகிறீர்களா?
+
+சில சேவைகளும் செயல்பாடுகளும் கிடைக்காது
+
+உங்கள் தரவு இழக்கப்படாது"</string>
+    <string name="dialog_confirm_button">அகற்று</string>
+    <string name="dialog_cancel_button">ரத்துசெய்</string>
+    <string name="snackbar_remove_account">கணக்கு %s அகற்றப்பட்டது</string>
+    <string name="snackbar_undo_button">செயல்தவிர்</string>
+    <string name="gms_settings_name">MicroG அமைப்புகள்</string>
     <string name="gms_settings_summary">MicroG சேவைகளை அமைக்கவும்.</string>
+    <string name="just_a_sec">ஒரு நொடி…</string>
+    <string name="ask_permission_tos">தொடர்வதன் மூலம், அந்தந்த சேவை விதிமுறைகள் மற்றும் தனியுரிமைக் கொள்கைகளுக்கு இணங்க இந்தச் செயலியும் Google-உம் உங்கள் தகவலைப் பயன்படுத்த அனுமதிக்கிறீர்கள்.</string>
+    <string name="ask_scope_permission_title"><xliff:g example="F-Droid">%1$s</xliff:g> பின்வருவனவற்றைச் செய்ய விரும்புகிறது:</string>
+    <string name="ask_service_permission_title"><xliff:g example="F-Droid">%1$s</xliff:g> இதைப் பயன்படுத்த விரும்புகிறது:</string>
+    <string name="account_manager_title">Google கணக்கு மேலாளர்</string>
+    <string name="sorry">மன்னிக்கவும்…</string>
+    <string name="auth_before_connect">microG உடன் Google கணக்கை இணைக்கவும்.\n\nGoogle கணக்குடன் இணைக்க, <b>உள்நுழை</b> பொத்தானைப் பயன்படுத்தவும், அல்லது இந்த உற்பத்தியாளரின் சாதனம் உங்களிடம் இருந்தால் <b>Huawei</b> பொத்தானைப் பயன்படுத்தவும். எந்தப் பொத்தானை அழுத்தினாலும் உங்கள் கணக்கில் உள்நுழையும் பக்கத்திற்கு அனுப்பப்படுவீர்கள்.</string>
+    <string name="auth_sign_in">உள்நுழை</string>
+    <string name="auth_connecting">"நீங்கள் உள்நுழைவதற்காக உங்கள் சாதனம் Google-இன் சேவையகங்களுடன் இணைப்பை ஏற்படுத்துகிறது.
+
+இதற்கு சில விநாடிகள் ஆகலாம்."</string>
     <string name="no_network_error_desc">"உங்களுக்கு நெட்வொர்க் இணைப்பு இல்லை.
 
 இது ஒரு தற்காலிகப் பிரச்சனையாக இருக்கலாம் அல்லது உங்கள் ஆண்ட்ராய்டு சாதனத்திற்கு டேட்டா சேவைகள் வழங்கப்படவில்லை இருக்கலாம். மொபைல் நெட்வொர்க்குடன் இணைக்கப்பட்டிருக்கும் போது மீண்டும் முயற்சிக்கவும், அல்லது வைஃபை நெட்வொர்க்குடன் இணைக்கவும்."</string>
+    <string name="auth_general_error_desc">"Google சேவையகங்களுடன் தொடர்புகொள்வதில் சிக்கல் ஏற்பட்டது.
+
+பின்னர் மீண்டும் முயற்சிக்கவும்."</string>
+    <string name="auth_finalize">"உங்கள் கணக்கில் தகவலைச் சேமிக்க உங்கள் சாதனம் Google-ஐத் தொடர்புகொள்கிறது.
+
+இதற்கு ஓரிரு நிமிடங்கள் ஆகலாம்."</string>
+    <string name="allow">அனுமதி</string>
+    <string name="deny">நிராகரி</string>
+    <string name="auth_notification_title">அங்கீகரிப்பு தேவை</string>
     <string name="auth_notification_content">உங்கள் கூகுள் கணக்கை அணுக <xliff:g example="F-Droid">%1$s</xliff:g>-க்கு உங்கள் அங்கீகாரம் தேவை.</string>
+    <string name="auth_package_override_request_title"><b><xliff:g example="F-Droid">%1$s</xliff:g></b>-க்கு <xliff:g example="account@example.com">%2$s</xliff:g> கணக்கிற்கான சிறப்புரிமை அணுகலை அனுமதிக்கவா?</string>
+    <string name="auth_package_override_request_message"><b><xliff:g example="F-Droid">%1$s</xliff:g></b> ஆனது <b><xliff:g example="F-Droid Inc.">%3$s</xliff:g> வழங்கும் <xliff:g example="F-Droid">%2$s</xliff:g></b> போல உங்கள் கணக்கை அணுக விரும்புகிறது. இது உங்கள் கணக்கிற்கான சிறப்புரிமை அணுகலை அதற்கு வழங்கக்கூடும்.</string>
     <string name="auth_action_notification_channel_name">கூகுள் கணக்கு எச்சரிக்கைகள்</string>
     <string name="auth_action_notification_channel_description">உங்கள் கூகுள் கணக்குகளில் ஒன்று பயன்படுத்தப்படுவதற்கு முன்பு கூடுதல் அமைப்பு தேவைப்படும்போது அல்லது ஒரு கணக்கு microG உடன் இணக்கமில்லாத போது அறிவிக்கும்.</string>
     <string name="auth_action_notification_title">கணக்கு நடவடிக்கை தேவை</string>
@@ -17,6 +50,9 @@
     <string name="auth_action_activity_header">உங்கள் கூகுள் கணக்கமைப்பை நிறைவு செய்யவும்</string>
     <string name="auth_action_activity_explanation">இந்தச் சாதனத்தில் உங்கள் கூகுள் கணக்கு %s-ஐப் பயன்படுத்த, பின்வரும் படிகளைப் பூர்த்தி செய்யவும்.</string>
     <string name="auth_action_step_enable_checkin">சாதனப் பதிவை இயக்கவும்</string>
+    <string name="auth_action_step_enable_checkin_description">"உங்கள் சாதனம் குறைந்தது ஒருமுறையாவது Google-இல் பதிவுசெய்ய வேண்டும்.
+
+கணக்கு அமைப்பு முடிந்த பிறகு Google சாதனப் பதிவை முடக்கலாம்."</string>
     <string name="auth_action_step_enable_gcm">கிளவுட் மெசேஜிங்கை இயக்கவும்</string>
     <string name="auth_action_step_enable_gcm_description">கணக்கு அமைப்பு முடிந்த பிறகு நீங்கள் கிளவுட் மெசேஜிங்கை முடக்கலாம்.</string>
     <string name="auth_action_step_allow_microg_gcm">microG-க்கான கிளவுட் மெசேஜிங்கை அனுமதிக்கவும்</string>
@@ -29,13 +65,22 @@
     <string name="auth_action_step_completed_content_description">படி பூர்த்தியானது</string>
     <string name="auth_action_activity_finish">முடித்தல்</string>
     <string name="auth_family_link_title">Family Link மேற்பார்வையை உறுதிப்படுத்தவும்</string>
-    <string name="auth_family_link_message">Android-இல் Family Link இந்த கணக்கைப் மேற்பார்வையிடுவதை உறுதிப்படுத்த %1$s ஐத் தேர்வு செய்யவும். Google மேற்பார்வையை வேண்டியிருந்தால், MicroG அதன் சொந்த சாதன அடையாளத்தை அனுப்பாமலேயே அனுமதிக்கப்பட்ட செயலிகளுக்கான உள்நுழைவு கோரிக்கைகளை மீண்டும் முயற்சிக்க முடியும். Family Link செயல்பாட்டில் இருக்கும்.</string>
+    <string name="auth_family_link_message">Android-இல் Family Link இந்த கணக்கை மேற்பார்வையிடுவதை உறுதிப்படுத்த %1$s ஐத் தேர்வு செய்யவும். Google மேற்பார்வையை வேண்டியிருந்தால், MicroG அதன் சொந்த சாதன அடையாளத்தை அனுப்பாமலேயே அனுமதிக்கப்பட்ட செயலிகளுக்கான உள்நுழைவு கோரிக்கைகளை மீண்டும் முயற்சிக்க முடியும். Family Link செயல்பாட்டில் இருக்கும்.</string>
     <string name="auth_family_link_mismatch">இந்தச் சாதனத்தில் %1$s க்கான Family Link மேற்பார்வையை உறுதிப்படுத்த முடியவில்லை.</string>
+    <string name="signin_picker_title">கணக்கைத் தேர்ந்தெடுக்கவும்</string>
     <string name="signin_picker_subtitle"><xliff:g example="F-Droid">%1$s</xliff:g>க்குத் தொடர</string>
+    <string name="signin_picker_add_account_label">இன்னொரு கணக்கைச் சேர்</string>
     <string name="signin_confirm_title"><xliff:g example="F-Droid">%1$s</xliff:g>ல் உங்களை உள்நுழைய அனுமதிக்கவும்</string>
+    <string name="signin_confirm_button_text">அனுமதித்துப் பகிர்</string>
     <string name="signin_subtext_sharing">தொடர, microG உங்கள் கூகுள் கணக்கின் பெயர், மின்னஞ்சல் முகவரி மற்றும் சுயவிவரப் படத்தை <xliff:g example="F-Droid">%1$s</xliff:g> உடன் பகிர்ந்து கொள்ளும்.</string>
+    <string name="perm_status_broadcast_label">உள் நிலை ஒளிபரப்புகளைக் கவனி</string>
+    <string name="perm_gsf_read_gservices_label">Google சேவை கட்டமைப்பைப் படி</string>
+    <string name="perm_c2dm_receive_label">C2DM செய்திகளைக் கவனி</string>
+    <string name="perm_c2dm_send_label">பிற செயலிகளுக்கு C2DM செய்திகளை அனுப்பு</string>
+    <string name="perm_gtalk_svc_label">Google சேவையகங்களுடன் செய்திகளைப் பரிமாறி ஒத்திசைவு அறிவிப்புகளைப் பெறு</string>
+    <string name="perm_extended_access_label">Google சேவைகளுக்கான கூடுதல் அணுகல்</string>
     <string name="perm_provision_label">microG சேவைகளை வழங்கவும்</string>
-    <string name="perm_provision_description">பயனர் ഇടപെடல் இல்லாமல் microG சேவைகளை உள்ளமைக்க இந்த செயலி அனுமதிக்கிறது</string>
+    <string name="perm_provision_description">பயனர் தலையீடு இல்லாமல் microG சேவைகளை உள்ளமைக்க இந்த செயலி அனுமதிக்கிறது</string>
     <string name="perm_car_speed_label">காரின் வேகம்</string>
     <string name="perm_car_speed_description">"உங்கள் காரின் வேகத்தை அணுகவும்"</string>
     <string name="perm_car_info_label">கார் தகவல்</string>
@@ -57,7 +102,16 @@
     <string name="pick_place_title">ஒரு இடத்தைத் தேர்ந்தெடுக்கவும்</string>
     <string name="place_picker_select_title">இந்த இடத்தைத் தேர்ந்தெடுக்கவும்</string>
     <string name="place_picker_nearby_places">அருகிலுள்ள இடங்கள்</string>
+    <string name="network_type_mobile">மொபைல் பிணையம்</string>
+    <string name="network_type_wifi">Wi-Fi</string>
+    <string name="network_type_roaming">ரோமிங்</string>
+    <string name="network_type_other">பிற பிணையங்கள்</string>
     <!-- Self check -->
+    <string name="self_check_cat_fake_sig">கையொப்பப் போலியாக்க ஆதரவு</string>
+    <string name="self_check_cat_gms_packages">நிறுவப்பட்ட தொகுப்புகள்</string>
+    <string name="self_check_cat_system">சிஸ்டம்</string>
+    <string name="self_check_name_system_spoofs">கணினி கையொப்பத்தைப் போலியாக்குகிறது: </string>
+    <string name="self_check_resolution_system_spoofs">தேவைப்படக்கூடிய படிகளுக்கு ஆவணத்தைப் பார்க்கவும்.</string>
     <string name="self_check_pkg_gms">microG சேவைகள்</string>
     <string name="self_check_pkg_vending">microG துணைவன் / Play Store</string>
     <string name="self_check_pkg_gsf">microG சர்வீசஸ் பிரேம்வொர்க்</string>
@@ -68,12 +122,22 @@
     <string name="self_check_name_battery_optimizations">பேட்டரி மேம்படுத்தல் புறக்கணிக்கப்பட்டது:</string>
     <string name="self_check_resolution_battery_optimizations">பேட்டரி மேம்படுத்தல்களை முடக்க இங்கே தொடவும். இதைச் செய்யாவிட்டால் செயலிகள் சரியாக இயங்காமல் போகலாம்.</string>
     <!-- Settings strings -->
+    <string name="prefcat_about">பற்றி</string>
+    <string name="prefcat_details">விவரங்கள்</string>
+    <string name="cond_gcm_bat_title">பேட்டரி மேம்படுத்தல்கள் இயக்கத்தில் உள்ளன</string>
     <string name="cond_gcm_bat_summary">நீங்கள் Cloud Messaging-ஐ இயக்கியுள்ளீர்கள், ஆனால் microG Services-க்கு பேட்டரி உகப்பாக்கங்கள் செயல்பாட்டில் உள்ளன. புஷ் அறிவிப்புகள் வந்து சேர, நீங்கள் பேட்டரி உகப்பாக்கங்களைப் புறக்கணிக்க வேண்டும்.</string>
+    <string name="cond_gcm_bat_action">மேம்படுத்தல்களைப் புறக்கணி</string>
+    <string name="cond_perm_title">அனுமதி இல்லை</string>
     <string name="prefs_account">கணக்கு விருப்பத்தேர்வுகள்</string>
     <string name="prefs_account_privacy">தனிப்பட்ட தகவல் &amp; தனியுரிமை</string>
     <string name="prefs_account_security">உள்நுழைவு &amp; பாதுகாப்பு</string>
-    <string name="pref_auth_trust_google_summary">இது செயலிழக்கப்Pedidoக்கப்பட்டால், ஒரு செயலியின் அங்கீகாரக் கோரிக்கை Google-க்கு அனுப்பப்படுவதற்கு முன்பு பயனரிடம் கேட்கப்படும். இது செயலிழக்கப்பட்டிருந்தால் சில பயன்பாடுகளால் Google கணக்கைப் பயன்படுத்த முடியாமல் போகலாம்.</string>
+    <string name="pref_auth_trust_google_title">செயலி அனுமதிகளுக்கு Google-ஐ நம்பு</string>
+    <string name="pref_auth_trust_google_summary">இது முடக்கப்பட்டால், ஒரு செயலியின் அங்கீகாரக் கோரிக்கை Google-க்கு அனுப்பப்படுவதற்கு முன்பு பயனரிடம் கேட்கப்படும். இது முடக்கப்பட்டிருந்தால் சில பயன்பாடுகளால் Google கணக்கைப் பயன்படுத்த முடியாமல் போகலாம்.</string>
+    <string name="pref_auth_visible_title">கணக்குகளைக் கண்டறிய செயலிகளை அனுமதி</string>
+    <string name="pref_auth_visible_summary">இயக்கப்பட்டிருந்தால், முன் அனுமதியின்றி இந்தச் சாதனத்தில் உள்ள அனைத்துச் செயலிகளும் உங்கள் Google கணக்குகளின் மின்னஞ்சல் முகவரிகளைப் பார்க்க முடியும்.</string>
+    <string name="pref_auth_include_android_id_title">சாதனப் பதிவு மூலம் அங்கீகரி</string>
     <string name="pref_auth_include_android_id_summary">இது செயலிழக்கப்பட்டால், அங்கீகாரக் கோரிக்கைகள் சாதனப் பதிவோடு இணைக்கப்படாது, இது அங்கீகரிக்கப்படாத சாதனங்களை உள்நுழைய அனுமதிக்கக்கூடும், ஆனால் எதிர்பாராத விளைவுகளை ஏற்படுத்தக்கூடும்.</string>
+    <string name="pref_auth_strip_device_name_title">அங்கீகரிப்புக்காக சாதனப் பெயரை நீக்கு</string>
     <string name="pref_auth_strip_device_name_summary">இது இயக்கப்பட்டால், அங்கீகாரக் கோரிக்கைகளில் சாதனத்தின் பெயர் சேர்க்கப்படாது, இது அங்கீகரிக்கப்படாத சாதனங்களை உள்நுழைய அனுமதிக்கக்கூடும், ஆனால் எதிர்பாராத விளைவுகளை ஏற்படுத்தக்கூடும்.</string>
     <string name="pref_auth_two_step_verification_title">இருபடி சரிபார்ப்பு அறிவிப்புகளைப் பெறவும்</string>
     <string name="pref_auth_two_step_verification_summary">இது இயக்கப்பட்டால், இந்தச் சாதனம் Google-லிருந்து இருபடி சரிபார்ப்பு அறிவிப்புகளைப் பெற முடியும் (இதற்கு Cloud Messaging அவசியம்).</string>
@@ -82,8 +146,19 @@
     <string name="pref_auth_trust_package_override_request_title">அனைத்து செயலிகளிலிருந்தும் அங்கீகாரக் கோரிக்கைகளைத் தானாகவே வழங்கவும்</string>
     <string name="pref_auth_trust_package_override_request_summary">இதை இயக்கும்போது, MicroG-இல் பதிவு செய்யப்படாத செயலிகளிடமிருந்து கூகுள் கணக்கு அணுகல் டோக்கன்களைக் கோரும் உரையாடல்களை இது தானாகவே ஏற்றுக்கொள்கிறது.</string>
     <string name="pref_checkin_enable_summary">உங்கள் சாதனத்தை Google சேவைகளில் பதிவு செய்து, ஒரு தனித்துவமான சாதன அடையாளங்காட்டியை உருவாக்குகிறது. பதிவுத் தரவிலிருந்து உங்கள் Google கணக்கு பெயர் தவிர மற்ற அடையாளத் தகவல்களை microG நீக்குகிறது.</string>
+    <string name="pref_device_registration_android_id">Android ID</string>
+    <string name="checkin_not_registered">பதிவு செய்யப்படவில்லை</string>
     <string name="checkin_last_registration">கடைசி பதிவு: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>
+    <string name="checkin_enable_switch">சாதனத்தைப் பதிவு செய்</string>
+    <string name="pref_info_status">நிலை</string>
+    <string name="pref_accounts_title">கணக்குகள்</string>
     <string name="pref_game_accounts_title">Google கேம் கணக்குகள்</string>
+    <string name="pref_accounts_summary">Google கணக்குகளைச் சேர்த்து நிர்வகிக்கவும்</string>
+    <string name="prefcat_accounts_settings_title">அமைப்புகள்</string>
+    <string name="prefcat_accounts_login_accounts_title">உள்நுழைந்தவை</string>
+    <string name="prefcat_accounts_options_title">விருப்பங்கள்</string>
+    <string name="pref_accounts_manage_accounts_title">கணக்குகளை நிர்வகி</string>
+    <string name="pref_accounts_manage_accounts_summary">சாதனக் கணக்கு மேலாளரைத் திறக்கவும்</string>
     <string name="prefcat_accounts_backup_title">கணக்கு காப்புப்பிரதி</string>
     <string name="pref_accounts_backup_title">கணக்குகளை காப்புப்பிரதி எடுக்கவும்</string>
     <string name="pref_accounts_backup_summary">Google கணக்குகளை ஒரு கோப்பிற்கு ஏற்றுமதி செய்யவும்</string>
@@ -93,20 +168,35 @@
     <string name="pref_accounts_backup_warning_message">இது உங்கள் கணக்குகள் மற்றும் உள்நுழைவு டோக்கன்களை (SID/LSID) ஒரு கோப்பில் எழுதும். இந்தக் கோப்பைப் பெறுபவர் எவரும் உங்கள் கணக்குகளை அணுக முடியும், எனவே அதைப் பாதுகாப்பாக வைத்திருக்கவும் மற்றும் ஒருபோதும் பகிர வேண்டாம்.</string>
     <string name="button_backup_accounts">காப்புப்பிரதி எடு</string>
     <string name="snackbar_accounts_backed_up">கணக்குகள் காப்புப்பிரதி எடுக்கப்பட்டன</string>
+    <string name="snackbar_accounts_restored">%1$d கணக்கு(கள்) மீட்டெடுக்கப்பட்டன</string>
     <string name="snackbar_accounts_export_failed">காப்புப்பிரதி தோல்வியுற்றது</string>
     <string name="snackbar_accounts_import_failed">மீட்டமைத்தல் தோல்வியுற்றது</string>
+    <string name="prefcat_youtube_activity">YouTube செயல்பாடு</string>
+    <string name="pref_manage_all_history">அனைத்து வரலாற்றையும் நிர்வகி</string>
+    <string name="pref_data_in_youtube">YouTube-இல் உள்ள உங்கள் தரவு</string>
+    <string name="pref_accounts_login_accounts_summary">கணக்குகள் இந்தச் சாதனத்தில் மட்டுமே சேமிக்கப்படும். இந்தச் சாதனத்திலிருந்து நிரந்தரமாக அகற்ற ஒரு கணக்கைத் தட்டவும்</string>
+    <string name="pref_privacy_title">தனியுரிமை</string>
+    <string name="pref_privacy_summary">அங்கீகரிப்பு மற்றும் செயலிகளுக்கான தனியுரிமை அமைப்புகள்</string>
     <string name="auth_add_account">கணக்கைச் சேர்</string>
+    <string name="prefcat_applications">செயலிகள்</string>
+    <string name="prefcat_authentication">அங்கீகரிப்பு</string>
     <string name="pref_add_account_summary">Google கணக்கைச் சேர்</string>
     <string name="pref_gcm_enable_mcs_summary">Cloud Messaging என்பது பல மூன்றாம் தரப்பு பயன்பாடுகளால் பயன்படுத்தப்படும் ஒரு புஷ் அறிவிப்பு வழங்குநராகும். அதைப் பயன்படுத்த நீங்கள் சாதனப் பதிவைச் செயல்படுத்த வேண்டும்.</string>
+    <string name="pref_gcm_confirm_new_apps_title">புதிய செயலிகளை உறுதிப்படுத்து</string>
+    <string name="pref_gcm_confirm_new_apps_summary">புஷ் அறிவிப்புகளைப் பெற புதிய செயலியைப் பதிவுசெய்வதற்கு முன் கேள்</string>
     <string name="pref_gcm_background_notification_title">பின்னணி அறிவிப்பு</string>
     <string name="pref_gcm_background_notification_summary">புதுப்பிப்பு அறிவிப்புகளை அணைக்காமல் நிலையான அறிவிப்பை மறைக்கவும்</string>
     <string name="pref_about_title">MicroG பற்றி</string>
+    <string name="pref_hide_launcher_icon">துவக்கியில் ஐகானை மறை</string>
+    <string name="hide_launcher_icon_dialog_message">இயக்கப்பட்டிருந்தால், உங்கள் செயலி துவக்கியில் MicroG மறைக்கப்படும். உங்கள் சாதனத்தின் கணினிச் செயலிப் பட்டியலில் உள்ள செயலித் தகவலிலிருந்து MicroG-ஐத் திறக்கலாம்.</string>
     <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
     <string name="hide_launcher_icon_switch_title">ஐகான் இல்லாத பதிப்பிற்கு மாற வேண்டுமா?</string>
     <string name="hide_launcher_icon_switch_message">இந்த பதிப்பால் அதன் ஐகானை மறைக்க முடியாது. அதை மறைக்க, MicroG கிட்ஹப்பிலிருந்து ஐகான் இல்லாத பதிப்பைப் பதிவிறக்கி, இதற்கு மேல் நிறுவும். உங்கள் கணக்குகள் மற்றும் அமைப்புகள் அப்படியே இருக்கும்.\n\nஅதன்பிறகு, உங்கள் சாதன அமைப்புகளில் உள்ள ஆப் தகவல் பக்கத்திலிருந்து MicroG-ஐத் திறக்கவும்.</string>
     <string name="hide_launcher_icon_switch_action">பதிவிறக்கம் செய்து நிறுவுங்கள்</string>
+    <string name="hide_launcher_icon_updating_title">செயலி புதுப்பிக்கப்படும் வரை காத்திருக்கவும்</string>
     <string name="pref_language_title">மொழி</string>
     <string name="pref_language_system_default">கணினி இயல்புநிலை</string>
+    <string name="pref_github_summary">மூலக் குறியீட்டுக் களஞ்சியம்</string>
     <string name="pref_update_title">புதுப்பிப்புகளைச் சரிபார்க்கவும்</string>
     <string name="pref_update_summary">புதிய பதிப்பிற்கு GitHub-ஐச் சரிபார்க்கவும்.</string>
     <string name="pref_app_settings_title">ஆப் அமைப்புகள்</string>
@@ -129,10 +219,13 @@
     <string name="people_prior_development">முந்தைய மேம்பாடு</string>
     <string name="contributor_profile">GitHub சுயவிவரம்</string>
     <string name="contributor_commits_search">GitHub-இல் அவர்களின் கமிட்களைத் தேடுங்கள்</string>
+    <string name="update_include_prerelease">டெவ் பில்ட்களையும் சேர்க்கவும்</string>
     <string name="update_available_title">புதுப்பிப்பு கிடைக்கிறது</string>
     <string name="update_available_prerelease_title">புதுப்பிப்பு கிடைக்கிறது (முன்-வெளியீடு)</string>
+    <string name="update_available_message">புதிய v%1$s கிடைக்கிறது. நீங்கள் நிறுவியுள்ள பதிப்பு v%2$s. புதுப்பிப்பைப் பதிவிறக்கி நிறுவவா?</string>
     <string name="update_now">புதுப்பி</string>
     <string name="update_whats_new">புதியவை என்ன</string>
+    <string name="update_ignore">புறக்கணி</string>
     <string name="update_later">பின்னார்</string>
     <string name="update_prerelease_badge">வெளியீட்டிற்கு முன்</string>
     <string name="update_installed_label">நிறுவப்பட்டது</string>
@@ -142,19 +235,60 @@
     <string name="update_download_progress">%2$s இல் %1$s</string>
     <string name="update_download_speed">%s/வி</string>
     <string name="update_download_speed_eta">%1$s/வி · %2$s</string>
+    <string name="update_downloading_title">புதுப்பிப்பு பதிவிறக்கப்படுகிறது…</string>
+    <string name="update_download_failed">பதிவிறக்கம் தோல்வியடைந்தது. இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.</string>
+    <string name="update_signature_mismatch">செயலியைப் புதுப்பிக்க முடியாது, கையொப்பங்கள் வேறுபடுகின்றன.</string>
+    <string name="update_failed_title">புதுப்பிப்பு தோல்வியுற்றது</string>
     <string name="update_download_from_website">Morphe இணையதளத்திலிருந்து புதுப்பிப்பை பதிவிறக்கவும்</string>
+    <string name="update_permission_required_title">அனுமதி தேவை</string>
+    <string name="update_permission_required_message">புதுப்பிப்புகளை நிறுவ, கணினி அமைப்புகளில் அறியப்படாத செயலிகளை நிறுவ MicroG-க்கு அனுமதி அளிக்கவும்.</string>
+    <string name="update_open_settings">அமைப்புகள்</string>
+    <string name="update_check_failed">புதுப்பிப்புகளைச் சரிபார்க்க முடியவில்லை. இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.</string>
+    <string name="update_up_to_date_title">நீங்கள் புதுப்பித்த நிலையில் உள்ளீர்கள்</string>
     <string name="update_up_to_date_message">MicroG v%s சமீபத்திய பதிப்பாகும்.</string>
     <string name="about_update_available">புதுப்பிப்பு கிடைக்கிறது: %s</string>
+    <string name="update_notification_title">புதுப்பிப்பு கிடைக்கிறது</string>
+    <string name="update_notification_text">புதிய v%s கிடைக்கிறது, புதுப்பிக்க தட்டவும்</string>
+    <string name="update_notification_channel">மேம்படுத்தல்கள்</string>
+    <string name="update_notification_permission_title">அறிவிப்புகள்</string>
     <string name="update_notification_permission_message">புதிய அப்டேட் கிடைக்கும்போது உங்களுக்குத் தெரியப்படுத்த, MicroG-க்கு அறிவிப்புகளை அனுப்ப அனுமதி தேவை. அப்டேட் எச்சரிக்கைகள் உங்களை அடைய அனுமதிக்கவும்.</string>
+    <string name="update_notification_permission_allow">அனுமதி</string>
+    <string name="update_notification_permission_not_now">இப்போது வேண்டாம்</string>
+    <string name="update_notification_permission_open_settings">அமைப்புகளைத் திற</string>
     <string name="update_notification_permission_dont_show_again">மீண்டும் காட்ட வேண்டாம்</string>
+    <string name="gcm_unregister_app">பதிவு நீக்கு</string>
+    <string name="gcm_no_message_yet">இதுவரை செய்திகள் எதுவும் பெறப்படவில்லை</string>
     <string name="gcm_last_message_at">கடைசி செய்தி: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>
+    <string name="gcm_registered">பதிவு செய்யப்பட்டது</string>
     <string name="gcm_registered_since">பதிவு செய்யப்பட்டது: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>
     <string name="gcm_unregister_confirm_title"><xliff:g example="F-Droid">%1$s</xliff:g> பதிவை நீக்க வேண்டுமா?</string>
+    <string name="gcm_unregister_confirm_message">சில செயலிகள் தானாக மீண்டும் பதிவுசெய்வதில்லை, அல்லது கைமுறையாகப் பதிவுசெய்யும் விருப்பத்தை வழங்குவதில்லை. பதிவுநீக்கிய பின் இந்தச் செயலிகள் சரியாக வேலை செய்யாமல் போகலாம்.\nதொடரவா?</string>
+    <string name="gcm_unregister_after_deny_message">ஏற்கனவே பதிவுசெய்யப்பட்ட செயலி ஒன்று புஷ் அறிவிப்புகளுக்குப் பதிவுசெய்வதை நீங்கள் மறுத்தீர்கள்.\nஎதிர்காலத்தில் அது புஷ் செய்திகளைப் பெறாமல் இருக்க, இப்போதே அதன் பதிவை நீக்க விரும்புகிறீர்களா?</string>
     <string name="gcm_messages_counter">செய்திகள்: <xliff:g example="123">%1$d</xliff:g> (<xliff:g example="12345">%2$d</xliff:g> பைட்டுகள்)</string>
+    <string name="gcm_network_state_disconnected">இணைப்பு துண்டிக்கப்பட்டது</string>
     <string name="gcm_network_state_connected">இணைக்கப்பட்டது: <xliff:g example="2 hours ago">%1$s</xliff:g></string>
     <string name="gcm_enable_switch">புஷ் அறிவிப்புகளைப் பெறுங்கள்</string>
     <string name="gcm_allow_app_popup">புஷ் அறிவிப்புகளுக்குப் பதிவு செய்ய <xliff:g example="F-Droid">%1$s</xliff:g> அனுமதி அளிக்க வேண்டுமா?</string>
-    <string name="safetynet_intro">Google SafetyNet என்பது ஒரு சாதனச் சான்றளிப்பு அமைப்பாகும், இது சாதனம் சரியாகப் பாதுகாக்கப்பட்டுள்ளது மற்றும் Android CTS உடன் இணக்கமானது என்பதை உறுதிப்படுத்துகிறது. சில பயன்பாடுகள் பாதுகாப்பு காரணங்களுக்காக அல்லது முறைகேடு தடுப்புக்கான முன்நிபந்தனையாக SafetyNet-ஐப் பயன்படுத்துகின்றன.\n\nmicroG GmsCore-இல் SafetyNet-இன் இலவச அமலாக்கம் உள்ளது, ஆனால் அதிகாரப்பூர்வ சேவையகம் SafetyNet கோரிக்கைகள் உரிமையாளரான DroidGuard அமைப்பைப் பயன்படுத்தி கையொப்பமிடப்பட வேண்டும் என்று கோருகிறது.</string>
+    <string name="pref_push_app_allow_register_title">பதிவுசெய்ய அனுமதி</string>
+    <string name="pref_push_app_allow_register_summary">புஷ் அறிவிப்புகளுக்குப் பதிவுசெய்ய செயலியை அனுமதிக்கவும்.</string>
+    <string name="pref_push_app_wake_for_delivery_title">புஷ் செய்தி வரும்போது செயலியைத் தொடங்கு</string>
+    <string name="pref_push_app_wake_for_delivery_summary">வரும் புஷ் செய்திகளைப் பெற, பின்னணியில் இருக்கும்போது செயலியைத் தொடங்கவும்.</string>
+    <string name="prefcat_push_apps_title">புஷ் அறிவிப்புகளைப் பயன்படுத்தும் செயலிகள்</string>
+    <string name="prefcat_push_apps_registered_title">பதிவுசெய்யப்பட்ட செயலிகள்</string>
+    <string name="prefcat_push_apps_unregistered_title">பதிவுசெய்யப்படாத செயலிகள்</string>
+    <string name="prefcat_gcm_registers">பதிவுகள்</string>
+    <string name="prefcat_advanced">மேம்பட்டவை</string>
+    <string name="pref_gcm_remove_registers">பதிவுசெய்யப்பட்ட அனைத்துச் செயலிகளையும் அகற்று</string>
+    <string name="pref_gcm_remove_registers_summary">செயலியைப் பதிவுசெய்வதிலோ அறிவிப்புகளைப் பெறுவதிலோ சிக்கல் இருந்தால் மட்டுமே இந்த விருப்பத்தைப் பயன்படுத்தவும்</string>
+    <string name="gcm_remove_registers_dialog_title">எல்லா பதிவுகளையும் அகற்றவா?</string>
+    <string name="gcm_remove_registers_dialog_message">"இது பதிவுசெய்யப்பட்ட அனைத்துச் செயலிகளும் புஷ் அறிவிப்புகளைப் பெறுவதை ஒரே நேரத்தில் நிறுத்தும்
+
+செயலிகளைப் பதிவுசெய்ய புதிய securityToken மற்றும் AndroidID தேவைப்படும். சாதனப் பதிவு நிலையைச் சரிபார்க்கவும்
+
+இந்தச் செயலுக்குப் பிறகு சில செயலிகள் மீண்டும் பதிவுசெய்ய முடியாமல் போகலாம். அவை மீண்டும் பதிவுக் கோரிக்கை வைக்கும் முன் அவற்றின் தரவை அழிக்க வேண்டியிருக்கலாம்"</string>
+    <string name="gcm_remove_registers_toast_message">அனைத்துச் செயலிகளும் புஷ் அறிவிப்பிலிருந்து அகற்றப்பட்டன</string>
+    <string name="prefcat_push_networks_title">புஷ் அறிவிப்புகளுக்குப் பயன்படுத்த வேண்டிய பிணையங்கள்</string>
+    <string name="safetynet_intro">Google SafetyNet என்பது ஒரு சாதனச் சான்றளிப்பு அமைப்பாகும், இது சாதனம் சரியாகப் பாதுகாக்கப்பட்டுள்ளது மற்றும் Android CTS உடன் இணக்கமானது என்பதை உறுதிப்படுத்துகிறது. சில பயன்பாடுகள் பாதுகாப்பு காரணங்களுக்காக அல்லது முறைகேடு தடுப்புக்கான முன்நிபந்தனையாக SafetyNet-ஐப் பயன்படுத்துகின்றன.\n\nmicroG GmsCore-இல் SafetyNet-இன் இலவச அமலாக்கம் உள்ளது, ஆனால் அதிகாரப்பூர்வ சேவையகம் SafetyNet கோரிக்கைகள் தனியுரிம DroidGuard அமைப்பைப் பயன்படுத்தி கையொப்பமிடப்பட வேண்டும் என்று கோருகிறது.</string>
     <string name="safetynet_enable_switch">சாதன அங்கீகாரத்தை அனுமதிக்கவும்</string>
     <string name="pref_safetynet_test_title">SafetyNet அங்கீகாரத்தைச் சோதிக்கவும்</string>
     <string name="pref_recaptcha_test_title">ReCAPTCHA-வைச் சோதிக்கவும்</string>
@@ -170,6 +304,16 @@
     <string name="pref_device_attestation_app_allow_requests_summary">சாதன சான்றுகளைக் கோர செயலியை அனுமதிக்கவும்</string>
     <string name="menu_clear_recent_requests">சமீபத்திய கோரிக்கைகளை நீக்கவும்</string>
     <string name="safetynet_last_run_at">கடைசியாகப் பயன்படுத்தியது: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>
+    <string name="profile_name_native">இயல்பு</string>
+    <string name="profile_name_real">உண்மையானது</string>
+    <string name="profile_name_user">தனிப்பயன்: %s</string>
+    <string name="profile_name_auto">தானியங்கி: %s</string>
+    <string name="profile_name_system">கணினி: %s</string>
+    <string name="pref_device_registration_import_custom_profile_title">தனிப்பயன் சுயவிவரத்தை இறக்குமதி செய்</string>
+    <string name="pref_device_registration_serial_title">வரிசை எண்</string>
+    <string name="pref_device_registration_import_custom_profile_summary">கோப்பிலிருந்து சாதன சுயவிவரத்தை இறக்குமதி செய்</string>
+    <string name="pref_device_registration_select_profile_title">சுயவிவரத்தைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="pref_device_registration_device_profile_category">சாதன சுயவிவரம்</string>
     <string name="pref_safetynet_recent_uses">சமீபத்திய பயன்பாடுகள்</string>
     <string name="pref_safetynet_recent_attestation_summary">சான்று: %s</string>
     <string name="pref_safetynet_recent_recaptcha_summary">ReCaptcha: %s</string>
@@ -192,6 +336,11 @@
     <string name="pref_safetynet_test_not_completed">இன்னும் பூர்த்தியாகவில்லை</string>
     <string name="pref_safetynet_test_no_result">முடிவு இல்லை</string>
     <string name="pref_safetynet_test_invalid_json">தவறான JSON</string>
+    <string name="push_notifications_summary_off">ஆஃப்</string>
+    <string name="push_notifications_summary_automatic">ஆன் / தானியங்கி: %s</string>
+    <string name="push_notifications_summary_manual">ஆன் / கைமுறை: %s</string>
+    <string name="push_notifications_summary_values_seconds">%s விநாடிகள்</string>
+    <string name="push_notifications_summary_values_minutes">%s நிமிடங்கள்</string>
     <string name="pref_vending_licensing_category">Google Play உரிமம்</string>
     <string name="pref_vending_licensing_enable_switch">உரிம சரிபார்ப்பு கோரிக்கைகளுக்குப் பதிலளிக்கவும்</string>
     <string name="pref_vending_license_enable_summary">சில செயலிகள் அவற்றை நீங்கள் Google Play-இல் வாங்கியுள்ளீர்கள் என்பதற்கான சரிபார்ப்பை கோருகின்றன. ஒரு செயலி கோரும்போது, microG கூகுளிடமிருந்து கொள்முதல் ஆதாரத்தைப் பதிவிறக்கம் செய்யும். இது முடக்கப்பட்டிருந்தால், அல்லது கூகுள் கணக்கு எதுவும் சேர்க்கப்படவில்லை என்றால், உரிமச் சரிபார்ப்பு கோரிக்கைகள் புறக்கணிக்கப்படும்.</string>
@@ -225,6 +374,7 @@
     <string name="pref_change_default_game_player_summary">விளையாட்டுகளுக்கான இயல்புநிலை கணக்கை மாற்றவும் &amp; விளையாட்டு வாரியாக கணக்கை மாற்றவும்.</string>
     <string name="pref_delete_game_account_data">Play Games தரவை நீக்கவும்</string>
     <string name="pref_delete_game_account_data_summary">Play Games கணக்கு &amp; அனைத்து தரவையும் நீக்கவும் &amp; தனிப்பட்ட விளையாட்டு தரவை நீக்கவும்.</string>
+    <string name="credentials_assisted_cancel">ரத்துசெய்</string>
     <string name="credentials_assisted_continue">தொடரவும்</string>
     <string name="credentials_assisted_confirmation_header">உங்களை உள்நுழைச் செய்கிறோம்</string>
     <string name="credentials_assisted_continue_as_user_button_label">%1$s ஆகத் தொடரவும்</string>
@@ -233,6 +383,7 @@
     <string name="credentials_assisted_signin_consent">நீங்கள் தொடர்வதன் மூலம், Google உங்கள் பெயர், மின்னஞ்சல் முகவரி மற்றும் சுயவிவரப் படத்தை %1$s உடன் பகிர்ந்துகொள்ளும். %1$s-இன் தனியுரிமைக் கொள்கை மற்றும் சேவை விதிமுறைகளைப் பார்க்கவும்.</string>
     <string name="credentials_assisted_signin_description">உங்கள் Google கணக்குகளில் Google மூலம் உள்நுழைவதை நீங்கள் நிர்வகிக்கலாம்.</string>
     <string name="credentials_assisted_choose_account_label">கணக்கைத் தேர்வு செய்யவும்</string>
+    <string name="credentials_assisted_choose_account_subtitle">%1$s-க்குத் தொடர</string>
     <string name="credentials_assisted_choose_account_error_tips">கணக்கு அசாதாரணமானது</string>
     <string name="credentials_assisted_signin_button_text_long">Google மூலம் உள்நுழையவும்</string>
     <string name="credentials_assisted_signin_add_account">கணக்கைச் சேர்க்கவும்</string>
@@ -254,6 +405,7 @@
     <string name="games_snapshot_delete_btn_text">நீக்கு</string>
     <string name="games_delete_snapshot_dialog_title">சேமிக்கப்பட்ட விளையாட்டை நீக்கு</string>
     <string name="games_delete_snapshot_dialog_message">இந்தச் சேமிக்கப்பட்ட விளையாட்டை நீங்கள் நீக்க விரும்புகிறீர்களா?</string>
+    <string name="games_delete_snapshot_dialog_cancel">ரத்துசெய்</string>
     <string name="games_delete_snapshot_dialog_ok">சரி</string>
     <string name="games_delete_snapshot_error">நீக்குதல் தோல்வியுற்றது, தயவுசெய்து பிறகு முயற்சிக்கவும்</string>
     <string name="games_state_description_signed_out">வெளியேறப்பட்டது</string>
@@ -297,6 +449,7 @@
     <string name="family_management_title">குடும்பம்</string>
     <string name="family_management_retry">மீண்டும் முயற்சிக்கவும்</string>
     <string name="family_management_load_error">உள்ளடக்கத்தை ஏற்றுவதில் தோல்வி</string>
+    <string name="family_management_toolbar_back">பின் செல்</string>
     <string name="family_management_toolbar_more">கூடுதல்</string>
     <string name="family_management_exit_family_group">குடும்பக் குழுவை விட்டு வெளியேறு</string>
     <string name="family_management_delete_family_group">குடும்பக் குழுவை நீக்கு</string>
@@ -304,6 +457,7 @@
     <string name="family_management_delete_family_password_title">குடும்பக் குழுவை நீக்க கடவுச்சொல்லை உறுதிப்படுத்தவும்</string>
     <string name="family_management_remove_member_password_title">\"%s\" என்பவரை நீக்க கடவுச்சொல்லை உறுதிப்படுத்தவும்</string>
     <string name="family_management_invite_family_member">குடும்ப உறுப்பினர்களை அழைக்கவும்</string>
+    <string name="family_management_invite_slots_left">மீதமுள்ள அழைப்புகள்: %1$d</string>
     <string name="family_management_cancel_invite">அழைப்பை ரத்து செய்</string>
     <string name="family_management_cancel_invite_success">அழைப்பு வெற்றிகரமாக ரத்து செய்யப்பட்டது</string>
     <string name="family_management_cancel_invite_error">அழைப்பை ரத்து செய்வதில் சிக்கல் உள்ளது. மீண்டும் முயற்சிக்கவும்.</string>
@@ -314,6 +468,7 @@
     <string name="family_management_exist_group_success">நீங்கள் உங்கள் குடும்பக் குழுவை விட்டு வெளியேறிவிட்டீர்கள்…</string>
     <string name="family_management_delete_group_success">குடும்பக் குழு நீக்கப்பட்டது</string>
     <string name="family_management_delete_group_failure">வீட்டுக் குழுவை நீக்க முடியவில்லை</string>
+    <string name="family_management_delete_group_cancel">ரத்துசெய்</string>
     <string name="family_management_delete_group_confirm">சரி</string>
     <string name="family_management_input_pwd">உங்கள் கடவுச்சொல்லை உள்ளிடவும்</string>
     <string name="family_management_invite_sent_date_format">அழைப்பிதழ் %s அன்று அனுப்பப்பட்டது</string>
@@ -356,6 +511,13 @@
     <string name="pref_passkey_manager_transport_bluetooth">புளூடூத்</string>
     <string name="pref_passkey_manager_transport_hybrid">ஹைப்ரிட்</string>
     <string name="pref_passkey_manager_credential_id_format_internal">ID: %1$s</string>
+    <string name="self_check_cat_patched_apps">பேட்ச் செய்யப்பட்ட செயலிகள்</string>
+    <string name="self_check_source_morphe">Morphe பேட்ச்கள்</string>
+    <string name="self_check_source_alternative">மாற்று பேட்ச்கள்</string>
+    <string name="self_check_resolution_patched_app_installed">%1$s-ஐப் பயன்படுத்தும் செயலிகள் கிடைக்கவில்லை. தயவுசெய்து மாற்றியமைக்கப்பட்ட செயலியை பேட்ச் செய்து நிறுவவும்</string>
+    <string name="self_check_name_notifications">அறிவிப்புகள் அனுமதிக்கப்பட்டுள்ளன</string>
+    <string name="self_check_resolution_notifications">அறிவிப்பு அமைப்புகளைத் திறக்க இங்கே தட்டவும். பேட்டரி மேம்படுத்தல் இயக்கத்தில் இருக்கும்போது அல்லது பிற நிலைமைகளில் GcmService பின்னணியில் தொடர்ந்து இயங்க அறிவிப்புகள் பயன்படுத்தப்படுகின்றன</string>
+    <string name="self_check_name_oem_restriction">பின்னணி செயல்முறை கட்டுப்பாடுகள்</string>
     <string name="self_check_resolution_oem_restriction">உங்கள் கணினி பின்னணி செயல்முறைகளைக் கட்டுப்படுத்தலாம். Don\'t Kill My App! தளத்தைத் திறந்து இந்தக் கட்டுப்பாடுகளை எவ்வாறு செயலிழக்கச் செய்வது என்பதை அறிய இங்கே தட்டுங்கள்</string>
     <!-- Shown when MicroG 7 or older, which has another package name, is still installed. -->
     <string name="legacy_microg_title">பழைய MicroG இன்னும் நிறுவப்பட்டுள்ளது</string>
@@ -364,12 +526,17 @@
     <string name="legacy_microg_uninstall">நீக்கு</string>
     <string name="legacy_microg_notification_text">எந்த ஆப்பும் அதை இனி பயன்படுத்துவதாகத் தெரியவில்லை. அதை நீக்க தட்டவும்.</string>
     <string name="morphe_sign_in_with_google_microg_label">MicroG வழியாக Google கணக்கில் நுழையவும்</string>
+    <string name="self_check_patched_app_installed">%1$s உடன் இயங்குகிறது</string>
+    <string name="self_check_action_download_morphe">Morphe-ஐ பதிவிறக்கவும்</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
+    <string name="abi_mismatch_title">தவறான கட்டமைப்பு பதிப்பு நிறுவப்பட்டுள்ளது</string>
     <string name="abi_mismatch_message">"இந்த MicroG பதிப்பு 64-பிட் (arm64) லைப்ரரிகளை மட்டுமே கொண்டுள்ளது, ஆனால் இந்த சாதனம் 32-பிட் யூசர்ஸ்பேஸில் இயங்குகிறது.
 
 Conscrypt தேவைப்படும் அம்சங்கள் (கணக்கு உள்நுழைவு, ஸ்ட்ரீமிங், BotGuard, வீடியோ ஸ்ட்ரீம்களை spoof செய்தல், SponsorBlock, Return YouTube Dislike போன்றவை) சரியாக வேலை செய்யாது மற்றும் பிளேபேக் சிக்கல்கள் அல்லது \"Unable to find a default SSL provider\" என்ற பிழையை ஏற்படுத்தக்கூடும்.
 
 அதற்கு பதிலாக ARMv7 அல்லது Universal APK-வை நிறுவவும்."</string>
+    <string name="abi_mismatch_download_armv7">ARMv7 APK-ஐ பதிவிறக்கவும்</string>
+    <string name="abi_mismatch_downloading_title">சரியான பதிப்பு பதிவிறக்கப்படுகிறது…</string>
     <!-- Toast shown after a crash log file is written -->
     <string name="crash_log_saved_documents">MicroG கிராஷ் பதிவு பயனர் ஆவணங்களில் சேமிக்கப்பட்டது: %s</string>
     <string name="crash_log_saved">MicroG கிராஷ் பதிவு சேமிக்கப்பட்டது: %s</string>

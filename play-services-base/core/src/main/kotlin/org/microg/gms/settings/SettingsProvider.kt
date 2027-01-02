@@ -18,9 +18,9 @@ import android.net.Uri
 import androidx.core.content.edit
 import androidx.preference.PreferenceManager
 import org.microg.gms.common.PackageUtils.warnIfNotMainProcess
-// RE changes start
+// Morphe MicroG changes start
 import org.microg.gms.settings.SettingsContract.App
-// RE changes end
+// Morphe MicroG changes end
 import org.microg.gms.settings.SettingsContract.Auth
 import org.microg.gms.settings.SettingsContract.CheckIn
 import org.microg.gms.settings.SettingsContract.DroidGuard
@@ -30,9 +30,9 @@ import org.microg.gms.settings.SettingsContract.Gcm
 import org.microg.gms.settings.SettingsContract.Location
 import org.microg.gms.settings.SettingsContract.Profile
 import org.microg.gms.settings.SettingsContract.SafetyNet
-// RE changes start
+// Morphe MicroG changes start
 import org.microg.gms.settings.SettingsContract.Updater
-// RE changes end
+// Morphe MicroG changes end
 import org.microg.gms.settings.SettingsContract.Vending
 import org.microg.gms.settings.SettingsContract.WorkProfile
 import org.microg.gms.settings.SettingsContract.getAuthority
@@ -40,9 +40,9 @@ import java.io.File
 
 
 private const val SETTINGS_PREFIX = "org.microg.gms.settings."
-// RE changes start
+// Morphe MicroG changes start
 private const val LEGACY_HIDE_LAUNCHER_ICON = "pref_hide_launcher_icon"
-// RE changes end
+// Morphe MicroG changes end
 
 /**
  * All settings access should go through this [ContentProvider],
@@ -95,22 +95,22 @@ class SettingsProvider : ContentProvider() {
     }
 
     private val preferences: SharedPreferences by lazy {
-        // RE changes start
+        // Morphe MicroG changes start
         PreferenceManager.getDefaultSharedPreferences(context!!).also {
             // Saved by older versions of the app settings screen; the switch now follows the
             // launcher alias and never reads it. Removed here, as only this process may write.
             if (it.contains(LEGACY_HIDE_LAUNCHER_ICON)) it.edit { remove(LEGACY_HIDE_LAUNCHER_ICON) }
         }
-        // RE changes end
+        // Morphe MicroG changes end
     }
     private val checkInPrefs by lazy {
         context!!.getSharedPreferences(CheckIn.PREFERENCES_NAME, MODE_PRIVATE)
     }
-    // RE changes start
+    // Morphe MicroG changes start
     private val updaterPreferences by lazy {
         context!!.getSharedPreferences(Updater.PREFERENCES_NAME, MODE_PRIVATE)
     }
-    // RE changes end
+    // Morphe MicroG changes end
     private val unifiedNlpPreferences by lazy {
         context!!.getSharedPreferences("unified_nlp", MODE_PRIVATE)
     }
@@ -143,10 +143,10 @@ class SettingsProvider : ContentProvider() {
         Vending.ID -> queryVending(projection ?: Vending.PROJECTION)
         WorkProfile.ID -> queryWorkProfile(projection ?: WorkProfile.PROJECTION)
         GameProfile.ID -> queryGameProfile(projection ?: GameProfile.PROJECTION)
-        // RE changes start
+        // Morphe MicroG changes start
         App.ID -> queryApp(projection ?: App.PROJECTION)
         Updater.ID -> queryUpdater(projection ?: Updater.PROJECTION)
-        // RE changes end
+        // Morphe MicroG changes end
         else -> null
     }
 
@@ -170,10 +170,10 @@ class SettingsProvider : ContentProvider() {
             Vending.ID -> updateVending(values)
             WorkProfile.ID -> updateWorkProfile(values)
             GameProfile.ID -> updateGameProfile(values)
-            // RE changes start
+            // Morphe MicroG changes start
             App.ID -> updateApp(values)
             Updater.ID -> updateUpdater(values)
-            // RE changes end
+            // Morphe MicroG changes end
             else -> return 0
         }
         return 1
@@ -281,9 +281,9 @@ class SettingsProvider : ContentProvider() {
             Auth.STRIP_DEVICE_NAME -> getSettingsBoolean(key, false)
             Auth.TWO_STEP_VERIFICATION -> getSettingsBoolean(key, false)
             Auth.FIND_DEVICES -> getSettingsBoolean(key, false)
-            // RE changes start
+            // Morphe MicroG changes start
             Auth.TRUST_PACKAGE_OVERRIDE_REQUEST -> getSettingsBoolean(key, false)
-            // RE changes end
+            // Morphe MicroG changes end
             else -> throw IllegalArgumentException("Unknown key: $key")
         }
     }
@@ -297,9 +297,9 @@ class SettingsProvider : ContentProvider() {
                 Auth.STRIP_DEVICE_NAME -> editor.putBoolean(key, value as Boolean)
                 Auth.TWO_STEP_VERIFICATION -> editor.putBoolean(key, value as Boolean)
                 Auth.FIND_DEVICES -> editor.putBoolean(key, value as Boolean)
-                // RE changes start
+                // Morphe MicroG changes start
                 Auth.TRUST_PACKAGE_OVERRIDE_REQUEST -> editor.putBoolean(key, value as Boolean)
-                // RE changes end
+                // Morphe MicroG changes end
                 else -> throw IllegalArgumentException("Unknown key: $key")
             }
         }
@@ -395,11 +395,11 @@ class SettingsProvider : ContentProvider() {
             Location.ICHNAEA_CONTRIBUTE -> getSettingsBoolean(key, false)
             Location.MAPS_TIMELINE -> getSettingsBoolean(key, false)
             Location.MAPS_TIMELINE_UPLOAD -> getSettingsBoolean(key, false)
-            // RE changes start
+            // Morphe MicroG changes start
             Location.MAP_ENGINE -> getSettingsString(key, null)
             Location.STADIA_API_KEY -> getSettingsString(key, null)
             Location.HMS_API_KEY -> getSettingsString(key, null)
-            // RE changes end
+            // Morphe MicroG changes end
             else -> throw IllegalArgumentException("Unknown key: $key")
         }
     }
@@ -420,10 +420,10 @@ class SettingsProvider : ContentProvider() {
                 Location.ICHNAEA_CONTRIBUTE -> editor.putBoolean(key, value as Boolean)
                 Location.MAPS_TIMELINE -> editor.putBoolean(key, value as Boolean)
                 Location.MAPS_TIMELINE_UPLOAD -> editor.putBoolean(key, value as Boolean)
-                // RE changes start
+                // Morphe MicroG changes start
                 Location.MAP_ENGINE, Location.STADIA_API_KEY, Location.HMS_API_KEY ->
                     (value as? String)?.trim().let { if (it.isNullOrEmpty()) editor.remove(key) else editor.putString(key, it) }
-                // RE changes end
+                // Morphe MicroG changes end
                 else -> throw IllegalArgumentException("Unknown key: $key")
             }
         }
@@ -495,7 +495,7 @@ class SettingsProvider : ContentProvider() {
         }
     }
 
-    // RE changes start
+    // Morphe MicroG changes start
     private fun queryApp(p: Array<out String>): Cursor = MatrixCursor(p).addRow(p) { key ->
         when (key) {
             App.PURE_BLACK -> getSettingsBoolean(key, false)
@@ -540,7 +540,7 @@ class SettingsProvider : ContentProvider() {
             }
         }
     }
-    // RE changes end
+    // Morphe MicroG changes end
 
     /** Saves nothing if [put] fails for any of the [values]. */
     private inline fun SharedPreferences.editEach(

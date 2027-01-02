@@ -24,7 +24,7 @@
     <string name="fragment_location_apps_title">Izinhlelo zezinhlelo ezinokufinyelela ezindaweni</string>
     <string name="location_app_last_access_at">Ukufinyelela okugcina: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>
     <string name="pref_location_app_force_coarse_title">Phusha indawo engentoqile</string>
-    <string name="pref_location_app_force_coarse_summary">Bhuyisela izindawo engentoqile kule nhlelo ngaso sonke isikhathi, ukze ukufinyela kwayo.</string>
+    <string name="pref_location_app_force_coarse_summary">Buyisela izindawo ezingacacile kule nhlelo njalo, ungakunaki izinga layo lemvume.</string>
     <string name="prefcat_app_last_location">Indawo ebikokugcina yabiwa</string>
     <string name="location_settings_dialog_message_title_for_better_experience">Ukuze uthole uxhumano olungcono, vula indawo yomshini, esebenzisa isevisi yendawo ka-microG</string>
     <string name="location_settings_dialog_message_title_to_continue">Ukuze uqhubeke, vula indawo yomshini, esebenzisa isevisi yendawo ka-microG</string>
@@ -54,7 +54,7 @@
     <string name="pref_location_timeline_summary">"Qopha imininingwane yakho yendawo ngezikhathi ezithile futhi uyenze itholakale ku-Google Maps Timeline."</string>
     <string name="pref_location_timeline_upload_title">Lungisa na-akhawunti ye-Google</string>
     <string name="pref_location_timeline_upload_summary">"Lungisa umlando wendawo kuma-server e-Google, ukuze ukwazi ukubonakala kwamanye amadivayisi."</string>
-    <!-- RE strings -->
+    <!-- Morphe MicroG strings -->
     <string name="prefcat_location_maps_title">Google Maps</string>
     <string name="pref_map_engine_title">Umdwebo wemephu</string>
     <!-- "Mapbox (MapLibre)" must be left untranslated .-->

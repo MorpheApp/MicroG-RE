@@ -59,9 +59,9 @@ public class AccountContentProvider extends ContentProvider {
         if (SDK_INT > 19) {
             suggestedPackageName = getCallingPackage();
         }
-        // RE changes start
+        // Morphe MicroG changes start
         String packageName = PackageUtils.getAndCheckCallingPackageWithoutSpoofing(getContext(), suggestedPackageName);
-        // RE changes end
+        // Morphe MicroG changes end
         if (!PackageUtils.callerHasExtendedAccess(getContext())) {
             String[] packagesForUid = getContext().getPackageManager().getPackagesForUid(Binder.getCallingUid());
             if (packagesForUid != null && packagesForUid.length != 0)

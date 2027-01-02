@@ -126,7 +126,7 @@
     <string name="prefcat_details">डिटेल्स</string>
     <string name="cond_gcm_bat_title">बैटरी ऑप्टिमाइज़ेशन सक्षम है</string>
     <string name="cond_gcm_bat_summary">आपने क्लाउड मैसेजिंग सक्षम किया है लेकिन microG सेवाओं के लिए बैटरी अनुकूलन सक्रिय है। पुश सूचनाएं प्राप्त करने के लिए आपको बैटरी अनुकूलन को अनदेखा करना चाहिए।</string>
-    <string name="cond_gcm_bat_action">ऑप्टिमाइज़ेशन को अनदर करें</string>
+    <string name="cond_gcm_bat_action">ऑप्टिमाइज़ेशन को अनदेखा करें</string>
     <string name="cond_perm_title">अनुमति नहीं है</string>
     <string name="prefs_account">खाता प्राथमिकताएँ</string>
     <string name="prefs_account_privacy">व्यक्तिगत जानकारी और गोपनीयता</string>
@@ -137,7 +137,7 @@
     <string name="pref_auth_visible_summary">सक्षम होने पर, इस डिवाइस के सभी एप्लिकेशन बिना पूर्व प्राधिकरण के आपके Google खातों का ईमेल पता देख सकेंगे।</string>
     <string name="pref_auth_include_android_id_title">डिवाइस रजिस्ट्रेशन के साथ सत्यापन करें</string>
     <string name="pref_auth_include_android_id_summary">अक्षम होने पर, प्रमाणीकरण अनुरोध डिवाइस पंजीकरण से लिंक नहीं होंगे, जो अनधिकृत डिवाइसों को साइन इन करने की अनुमति दे सकते हैं, लेकिन इसके अप्रत्याशित परिणाम हो सकते हैं।</string>
-    <string name="pref_auth_strip_device_name_title">गूगल सेवर्स के साथ कनेक्ट करने की अनुमति दें</string>
+    <string name="pref_auth_strip_device_name_title">सत्यापन के लिए डिवाइस का नाम हटाएं</string>
     <string name="pref_auth_strip_device_name_summary">सक्षम होने पर, प्रमाणीकरण अनुरोध में डिवाइस का नाम शामिल नहीं होगा, जो अनधिकृत डिवाइसों को साइन इन करने की अनुमति दे सकता है, लेकिन इसके अप्रत्याशित परिणाम हो सकते हैं।</string>
     <string name="pref_auth_two_step_verification_title">दो-चरणीय सत्यापन संकेत प्राप्त करें</string>
     <string name="pref_auth_two_step_verification_summary">सक्षम होने पर, डिवाइस Google से दो-चरणीय सत्यापन संकेत प्राप्त कर सकता है (क्लाउड मैसेजिंग आवश्यक है)।</string>
@@ -162,7 +162,7 @@
     <string name="prefcat_accounts_backup_title">खाते का बैकअप</string>
     <string name="pref_accounts_backup_title">खातों का बैकअप लें</string>
     <string name="pref_accounts_backup_summary">Google खातों को फ़ाइल में निर्यात करें</string>
-    <string name="pref_accounts_restore_title">खाते पुनर्सथापित करें</string>
+    <string name="pref_accounts_restore_title">खाते पुनर्स्थापित करें</string>
     <string name="pref_accounts_restore_summary">फ़ाइल से Google खाते आयात करें</string>
     <string name="pref_accounts_backup_warning_title">खातों का बैकअप लें?</string>
     <string name="pref_accounts_backup_warning_message">यह आपके खातों और लॉगिन टोकन (SID/LSID) को एक फ़ाइल में लिखता है। जिस किसी को भी यह फ़ाइल मिल जाए, वह आपके खातों तक पहुंच सकता है, इसलिए इस सुरकषित रखें और कभी साझा न करें।</string>
@@ -175,8 +175,8 @@
     <string name="pref_manage_all_history">सभी इतिहास प्रबंधित करें</string>
     <string name="pref_data_in_youtube">आपके यूट्यूब में आपके डेटा</string>
     <string name="pref_accounts_login_accounts_summary">अकाउंट केवल इस डिवाइस पर सहेजा किए जाते हैं। एक अकाउंट को स्थायी रूप से हटाने के लिए उस पर क्लिक करें</string>
-    <string name="pref_privacy_title">निजता सेटिंग्स के लिए सत्यापन और ऐप</string>
-    <string name="pref_privacy_summary">गूगल सर्वरों से कनेक्ट करने की अनुमति दें</string>
+    <string name="pref_privacy_title">निजता</string>
+    <string name="pref_privacy_summary">सत्यापन और ऐप के लिए निजता सेटिंग्स</string>
     <string name="auth_add_account">खाता जोड़ें</string>
     <string name="prefcat_applications">ऐप</string>
     <string name="prefcat_authentication">सत्यापन</string>
@@ -188,17 +188,17 @@
     <string name="pref_gcm_background_notification_summary">अपडेट नोटिफिकेशन बंद किए बिना स्थायी नोटिफिकेशन को छिपाएं</string>
     <string name="pref_about_title">MicroG के बारे में</string>
     <string name="pref_hide_launcher_icon">लॉन्चर में आइकन छुपाएं</string>
-    <string name="hide_launcher_icon_dialog_message">यद सकषम किया जाता है, तो MicroG आपके ऐप लॉन्चर में छिपा दिया जाएगा। MicroG को आपके डिवाइस सिस्टम ऐप सूची में मौजूद ऐप जानकारी से खोला जा सकता है।</string>
+    <string name="hide_launcher_icon_dialog_message">यदि सक्षम किया जाता है, तो MicroG आपके ऐप लॉन्चर में छिपा दिया जाएगा। MicroG को आपके डिवाइस सिस्टम ऐप सूची में मौजूद ऐप जानकारी से खोला जा सकता है।</string>
     <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
     <string name="hide_launcher_icon_switch_title">बिना-आइकन वाले बिल्ड पर स्विच करें?</string>
     <string name="hide_launcher_icon_switch_message">यह बिल्ड अपने आइकन को नहीं छिपा सकता। इसे छिपाने के लिए, MicroG GitHub से बिना-आइकन वाला बिल्ड डाउनलोड करेगा और इसे इसके ऊपर इंस्टॉल करेगा। आपके खाते और सेटिंग्स सुरक्षित रहेंगे।\n\nइसके बाद, अपने डिवाइस की सेटिंग्स में इसके ऐप जानकारी पेज से MicroG खोलें।</string>
     <string name="hide_launcher_icon_switch_action">डाउनलोड और इंस्टॉल करें</string>
-    <string name="hide_launcher_icon_updating_title">ऐप अपडेट होने तक कृपया परतीक्षा करें</string>
+    <string name="hide_launcher_icon_updating_title">ऐप अपडेट होने तक कृपया प्रतीक्षा करें</string>
     <string name="pref_language_title">भाषा</string>
     <string name="pref_language_system_default">सिस्टम डिफ़ॉल्ट</string>
-    <string name="pref_github_summary">%1$s में साइन इन करें</string>
+    <string name="pref_github_summary">स्रोत कोड रिपॉजिटरी</string>
     <string name="pref_update_title">अपडेट की जांच करें</string>
-    <string name="pref_update_summary">नए संकरण के लिए GitHub पर जांच करें।</string>
+    <string name="pref_update_summary">नए संस्करण के लिए GitHub पर जांच करें।</string>
     <string name="pref_app_settings_title">ऐप सेटिंग्स</string>
     <string name="pref_app_settings_summary">भाषा, उपस्थिति, लॉन्चर आइकन और अपडेट</string>
     <string name="prefcat_app_settings_general">सामान्य</string>
@@ -236,14 +236,14 @@
     <string name="update_download_speed">%s/s</string>
     <string name="update_download_speed_eta">%1$s/s · %2$s</string>
     <string name="update_downloading_title">अपडेट डाउनलोड हो रहा है…</string>
-    <string name="update_download_failed">डाउनलड विफल हुआ। अपना कनेक्शन जांचें और दोबारा प्रयास करें।</string>
-    <string name="update_signature_mismatch">ऐप को अपडेट नहीं किया जा सकता क्ोकि हस्ताक्षर अलग हैं।</string>
-    <string name="update_failed_title">उपडेट विफल हुआ</string>
+    <string name="update_download_failed">डाउनलोड विफल हुआ। अपना कनेक्शन जांचें और दोबारा प्रयास करें।</string>
+    <string name="update_signature_mismatch">ऐप को अपडेट नहीं किया जा सकता क्योंकि हस्ताक्षर अलग हैं।</string>
+    <string name="update_failed_title">अपडेट विफल हुआ</string>
     <string name="update_download_from_website">Morphe वेबसाइट से अपडेट डाउनलोड करें</string>
     <string name="update_permission_required_title">अनुमति आवश्यक है</string>
     <string name="update_permission_required_message">अपडेट इंस्टॉल करने के लिए, कृपया सिस्टम सेटिंग्स में MicroG को अज्ञात ऐप्स इंस्टॉल करने की अनुमति दें।</string>
     <string name="update_open_settings">सेटिंग्स</string>
-    <string name="update_check_failed">अपडेट की जांच नहीं हो सकी। अपना कनेकशन जांचें और दोबारा परयास करें।</string>
+    <string name="update_check_failed">अपडेट की जांच नहीं हो सकी। अपना कनेक्शन जांचें और दोबारा प्रयास करें।</string>
     <string name="update_up_to_date_title">आप अप-टू-डेट हैं</string>
     <string name="update_up_to_date_message">MicroG v%s नवीनतम संस्करण है।</string>
     <string name="about_update_available">अपडेट उपलब्ध है: %s</string>
@@ -279,7 +279,7 @@
     <string name="prefcat_gcm_registers">रजिस्टर</string>
     <string name="prefcat_advanced">विस्तृत</string>
     <string name="pref_gcm_remove_registers">सभी रजिस्टर किए गए ऐप हटाएं</string>
-    <string name="pref_gcm_remove_registers_summary">निजता</string>
+    <string name="pref_gcm_remove_registers_summary">इस विकल्प का उपयोग तभी करें जब किसी ऐप को रजिस्टर करने या उसकी नोटिफिकेशन प्राप्त करने में समस्या हो रही हो</string>
     <string name="gcm_remove_registers_dialog_title">सभी रजिस्टर हटाएं?</string>
     <string name="gcm_remove_registers_dialog_message">"यह सभी रजिस्टर किए गए ऐपों को एक साथ पुश नोटिफिकेशन से रोकने का विकल्प है
 
@@ -311,7 +311,7 @@
     <string name="pref_device_registration_serial_title">सीरियल</string>
     <string name="pref_device_registration_import_custom_profile_summary">डिवाइस प्रोफाइल फाइल से आयात करें</string>
     <string name="pref_device_registration_select_profile_title">प्रोफाइल चुनें</string>
-    <string name="pref_device_registration_device_profile_category">डिवाइस रजिस्ट्रेशन</string>
+    <string name="pref_device_registration_device_profile_category">डिवाइस प्रोफ़ाइल</string>
     <string name="pref_safetynet_recent_uses">हाल के उपयोग</string>
     <string name="pref_safetynet_recent_attestation_summary">प्रमाणीकरण: %s</string>
     <string name="pref_safetynet_recent_recaptcha_summary">ReCaptcha: %s</string>
@@ -512,10 +512,10 @@
     <string name="self_check_cat_patched_apps">पैच्ड एप्स</string>
     <string name="self_check_source_morphe">मोरफे पैच</string>
     <string name="self_check_source_alternative">अल्टरनेटिव पैच</string>
-    <string name="self_check_resolution_patched_app_installed">%1$s ऐप पुश नोटिफिकेशन प्राप्त करने में समस्या हो सकती है। प्लीज करें इन ऐप को स्थापित और संशोधित करें</string>
+    <string name="self_check_resolution_patched_app_installed">%1$s का उपयोग करने वाले ऐप नहीं मिले। कृपया पैच करें और संशोधित ऐप इंस्टॉल करें</string>
     <string name="self_check_name_notifications">नोटिफिकेशन अनुमत</string>
     <string name="self_check_resolution_notifications">यहाँ क्लिक करें और नोटिफिकेशन सेटिंग्स खोलें। नोटिफिकेशन गूगल सर्विस को रन करने के लिए आवश्यक है जब बैटरी ऑप्टिमाइज़ेशन सक्षम है या अन्य स्थितियों में</string>
-    <string name="self_check_name_oem_restriction">सिस्टम साइनच्यूरिटी स्पोफ करता है</string>
+    <string name="self_check_name_oem_restriction">पृष्ठभूमि प्रक्रिया प्रतिबंध</string>
     <string name="self_check_resolution_oem_restriction">आपकी प्रणाली पृष्ठभूमि प्रक्रियाओं को प्रतिबंधित कर सकती है। इन प्रतिबंधों को अक्षम करने के तरीके के बारे में जानने के लिए यहां Don\'t Kill My App! साइट खोलें टैप करें</string>
     <!-- Shown when MicroG 7 or older, which has another package name, is still installed. -->
     <string name="legacy_microg_title">पुराना MicroG अभी भी इंस्टॉल है</string>
@@ -524,7 +524,7 @@
     <string name="legacy_microg_uninstall">अनइंस्टॉल करें</string>
     <string name="legacy_microg_notification_text">ऐसा लगता है कि अब कोई भी ऐप इसका उपयोग नहीं कर रहा है। इसे अनइंस्टॉल करने के लिए टैप करें।</string>
     <string name="morphe_sign_in_with_google_microg_label">MicroG के माध्यम से Google के साथ साइन इन करें</string>
-    <string name="self_check_patched_app_installed">%1$s स्थापित किया गया है</string>
+    <string name="self_check_patched_app_installed">%1$s के साथ चल रहा है</string>
     <string name="self_check_action_download_morphe">मोरफे डाउनलोड करें</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
     <string name="abi_mismatch_title">गलत आर्किटेक्चर वैरिएंट स्थापित है</string>

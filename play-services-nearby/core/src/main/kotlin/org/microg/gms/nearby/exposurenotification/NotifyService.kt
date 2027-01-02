@@ -116,7 +116,7 @@ class NotifyService : LifecycleService() {
             if (SDK_INT >= 19) addAction(LocationManager.MODE_CHANGED_ACTION)
             addAction(LocationManager.PROVIDERS_CHANGED_ACTION)
             addAction(NOTIFICATION_UPDATE_ACTION)
-            // RE fix: Unclear if this should be RECEIVER_EXPORTED or RECEIVER_NOT_EXPORTED
+            // Morphe MicroG fix: Unclear if this should be RECEIVER_EXPORTED or RECEIVER_NOT_EXPORTED
         }, ContextCompat.RECEIVER_NOT_EXPORTED)
     }
 

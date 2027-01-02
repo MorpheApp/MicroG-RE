@@ -35,10 +35,10 @@
     <string name="location_settings_dialog_message_details_end_paragraph">Kwa maelezo zaidi, nenda kwenye mipangilio ya eneo.</string>
     <string name="location_settings_dialog_btn_cancel">Hapana, asante</string>
     <string name="location_settings_dialog_btn_sure">Sawa</string>
-    <string name="pref_location_custom_url_summary">Hii inaruhusu kuweka URL ya huduma ya kiofisi. Maadili batili yanaweza kusababisha huduma za eneo kutofanya kazi au kutopatikana kabisa.</string>
+    <string name="pref_location_custom_url_summary">Hii inaruhusu kuweka URL ya huduma maalum. Thamani batili zinaweza kusababisha huduma za eneo kutofanya kazi au kutopatikana kabisa.</string>
     <string name="pref_location_custom_url_details">Njia ya /v1/geolocate huongezwa kiotomatiki. Ikiwa mtoa huduma wa eneo anahitaji ufunguo, unaweza kuongezwa kama parameter ya hoja kwenye URL kuu.</string>
-    <string name="pref_location_custom_url_input_hint">URL ya huduma ya kiofisi</string>
-    <string name="pref_location_custom_source_title">Kiofisi</string>
+    <string name="pref_location_custom_url_input_hint">URL ya huduma maalum</string>
+    <string name="pref_location_custom_source_title">Maalum</string>
     <string name="pref_location_source_title">Chagua huduma ya eneo ya mtandaoni</string>
     <string name="pref_location_source_terms">Masharti / Faragha</string>
     <string name="pref_location_source_suggested">Inapendekezwa</string>
@@ -48,13 +48,13 @@
     <string name="location_data_export_wifi_title">Export kanzi-data ya mahali ya Wi-Fi ya ndani</string>
     <string name="location_data_export_cell_title">Export kanzi-data ya mahali ya mnara wa simu ya ndani</string>
     <string name="location_data_import_title">Import data ya mahali kutoka kwenye faili</string>
-    <string name="location_data_import_result_toast">Imekubaliwa rekodi %1$d.</string>
+    <string name="location_data_import_result_toast">Rekodi %1$d zimeingizwa.</string>
     <string name="prefcat_location_timeline_title">Timeline ya Google Maps</string>
     <string name="pref_location_timeline_title">Washa historia ya mahali</string>
     <string name="pref_location_timeline_summary">"Rekodi taarifa zako za mahali mara kwa mara na uzifanye zipatikane kwenye Google Maps Timeline."</string>
     <string name="pref_location_timeline_upload_title">Sawazisha na akaunti ya Google</string>
     <string name="pref_location_timeline_upload_summary">"Sawazisha historia ya mahali na seva za Google, ili iweze kuonyeshwa kwenye vifaa vingine."</string>
-    <!-- RE strings -->
+    <!-- Morphe MicroG strings -->
     <string name="prefcat_location_maps_title">Google Maps</string>
     <string name="pref_map_engine_title">Kichakata ramani</string>
     <!-- "Mapbox (MapLibre)" must be left untranslated .-->

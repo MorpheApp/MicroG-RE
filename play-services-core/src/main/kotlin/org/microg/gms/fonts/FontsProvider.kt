@@ -14,7 +14,7 @@ import android.os.Bundle
 import android.os.ParcelFileDescriptor
 import android.os.ParcelFileDescriptor.MODE_READ_ONLY
 import android.util.Log
-// RE changes start
+// Morphe MicroG changes start
 import android.os.SystemClock
 import android.util.Xml
 import okhttp3.OkHttpClient
@@ -27,11 +27,11 @@ import java.nio.ByteBuffer
 import java.security.MessageDigest
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.TimeUnit
-// RE changes end
+// Morphe MicroG changes end
 
 class FontsProvider : ContentProvider() {
 
-    // RE changes start
+    // Morphe MicroG changes start
     private data class FontEntry(
         val family: String,
         val weight: Int,
@@ -67,7 +67,7 @@ class FontsProvider : ContentProvider() {
             .readTimeout(20, TimeUnit.SECONDS)
             .build()
     }
-    // RE changes end
+    // Morphe MicroG changes end
 
     override fun onCreate(): Boolean {
         Log.d(TAG, "onCreate")
@@ -86,7 +86,7 @@ class FontsProvider : ContentProvider() {
         selectionArgs: Array<out String>?,
         sortOrder: String?
     ): Cursor {
-        // RE changes start
+        // Morphe MicroG changes start
         Log.d(TAG, "query: $uri ${selectionArgs?.toList()}")
         // Clients that apply their own variation settings ask for a variable font with a second "VF" argument
         val parsed = parseFontQuery(selectionArgs?.firstOrNull().orEmpty(), selectionArgs?.getOrNull(1) == "VF")
@@ -103,7 +103,7 @@ class FontsProvider : ContentProvider() {
         // when their expected font is not returned by Google's font provider.
         cursor.addRow(arrayOf<Any?>(FALLBACK_FILE_ID, 0, null, 400, 0, 0))
         return cursor
-        // RE changes end
+        // Morphe MicroG changes end
     }
 
     override fun insert(uri: Uri, values: ContentValues?): Uri {
@@ -133,14 +133,14 @@ class FontsProvider : ContentProvider() {
 
     override fun openFile(uri: Uri, mode: String): ParcelFileDescriptor? {
         Log.d(TAG, "openFile: $uri mode: $mode")
-        // RE changes start
+        // Morphe MicroG changes start
         val file = uri.lastPathSegment?.toLongOrNull()?.let { fontFile(it) }?.takeIf { it.isFile }
             ?: resolveSystemFontFallback()
         return ParcelFileDescriptor.open(file, MODE_READ_ONLY)
-        // RE changes end
+        // Morphe MicroG changes end
     }
 
-    // RE changes start
+    // Morphe MicroG changes start
     private fun parseFontQuery(raw: String, variable: Boolean): FontQuery? {
         if (raw.isBlank()) return null
         var family = ""
@@ -408,11 +408,11 @@ class FontsProvider : ContentProvider() {
         }
         return File("/system/fonts/Roboto-Regular.ttf")
     }
-    // RE changes end
+    // Morphe MicroG changes end
 
     companion object {
         private const val TAG = "FontsProvider"
-        // RE changes start
+        // Morphe MicroG changes start
         private const val DIRECTORY_URL = "https://fonts.gstatic.com/s/a/directory.xml"
         private const val FONTS_BASE_URL = "https://fonts.gstatic.com/s/"
         private const val DIRECTORY_CACHE_FILE = "directory.xml"
@@ -423,7 +423,7 @@ class FontsProvider : ContentProvider() {
         private val CSS2_URL_REGEX = Regex("""src:\s*url\((https://fonts\.gstatic\.com/[^)]+\.(?:ttf|otf|ttc))\)""")
         private val CSS2_WEIGHT_REGEX = Regex("""font-weight:\s*(\d+)""")
         private val CSS2_ITALIC_REGEX = Regex("""font-style:\s*italic""")
-        // RE changes end
+        // Morphe MicroG changes end
         private val COLUMNS = arrayOf(
             "file_id",
             "font_ttc_index",

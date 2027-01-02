@@ -45,7 +45,7 @@ class MultiArchLoader(private val mapContext: Context, private val appContext: C
                 val mapVersion = PackageUtils.versionName(mapContext, Constants.GMS_PACKAGE_NAME)
                 val apkFile = File(mapContext.packageCodePath)
                 if (!cacheFile.exists() || cacheVersion == null || cacheVersion != mapVersion) {
-                    // RE changes start
+                    // Morphe MicroG changes start
                     ZipFile(apkFile).use { zipFile ->
                         val entry = zipFile.getEntry(path)
                         if (entry != null) {
@@ -72,7 +72,7 @@ class MultiArchLoader(private val mapContext: Context, private val appContext: C
                 if (cacheFile.canWrite() && !cacheFile.setReadOnly()) {
                     Log.w(TAG, "Failed to mark $cacheFile read-only")
                 }
-                // RE changes end
+                // Morphe MicroG changes end
                 Log.d(TAG, "Loading $name from ${cacheFile.getPath()}")
                 System.load(cacheFile.absolutePath)
                 return

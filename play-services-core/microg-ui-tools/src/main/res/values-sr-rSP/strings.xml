@@ -26,10 +26,10 @@
     <string name="self_check_name_permission">Дозвола за %1$s:</string>
     <string name="self_check_name_permission_interact_across_profiles">Дозвола за интеракцију са радним профилом:</string>
     <string name="self_check_resolution_permission">Додирните овде да одобрите дозволу. Неодобравање дозволе може довести до неправилног рада апликација.</string>
-    <string name="about_root_title">УИ демон микроГ</string>
+    <string name="about_root_title">microG UI демо</string>
     <string name="about_root_summary">Резиме</string>
     <string name="about_root_version">Верзија v0.1.0</string>
-    <string name="about_root_libraries">Укључени библиотеке</string>
+    <string name="about_root_libraries">Укључене библиотеке</string>
     <!--Settings About-->
     <string name="about_morphe_description">Morphe је отворени изворни пројекат дизајниран да модификује Андроид апликације кроз патче</string>
     <string name="about_morphe_links">Званични линкови</string>
@@ -37,7 +37,7 @@
     <string name="about_morphe_website">Вебсајт</string>
     <string name="about_morphe_translations">Преводи</string>
     <string name="about_morphe_supporters">Подржавачи</string>
-    <string name="about_morphe_contributors">Доприносећи</string>
+    <string name="about_morphe_contributors">Доприносиоци</string>
     <string name="about_morphe_version">Верзија</string>
     <string name="about_morphe_prerelease">Пре-релиза</string>
     <string name="about_morphe_up_to_date">Ажурирано</string>

@@ -120,7 +120,7 @@ class ExposureNotificationsFragment : PreferenceFragmentCompat() {
             updateStatus()
             // Tell the NotifyService that it should update the notification
             // val intent = Intent(NOTIFICATION_UPDATE_ACTION)
-            // RE newer Android SDK fix:
+            // Morphe MicroG newer Android SDK fix:
             val intent = Intent(NOTIFICATION_UPDATE_ACTION).apply { `package` = requireContext().packageName }
             requireContext().sendBroadcast(intent)
         }

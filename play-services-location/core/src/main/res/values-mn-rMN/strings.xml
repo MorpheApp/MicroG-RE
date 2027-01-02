@@ -35,7 +35,7 @@
     <string name="location_settings_dialog_message_details_end_paragraph">Дэлгэрэнгүй мэдээллийг байршлын тохиргооноос харна уу.</string>
     <string name="location_settings_dialog_btn_cancel">Үгүй, баярлалаа</string>
     <string name="location_settings_dialog_btn_sure">ОК</string>
-    <string name="pref_location_custom_url_summary">Энэ нь үйлчилгээний URL-ийг өөрийн хүслээр тохируулах боломжийг олгоно. Буруу утга оруулбал байршлын үйлчилгээ хариу үйлдэл үзүүлэхгүй эсвэл бүрэн ажиллахгүй байх可能性があります.</string>
+    <string name="pref_location_custom_url_summary">Энэ нь үйлчилгээний URL-ийг өөрийн хүслээр тохируулах боломжийг олгоно. Буруу утга оруулбал байршлын үйлчилгээ хариу үйлдэл үзүүлэхгүй эсвэл огт боломжгүй болж магадгүй юм.</string>
     <string name="pref_location_custom_url_details">/v1/geolocate замын хаяг автоматаар нэмэгдэнэ. Хэрэв байршлын үйлчилгээ үзүүлэгч түлхүүр шаарддаг бол түүнийг үндсэн URL-ийн query параметр хэлбэрээр нэмж болно.</string>
     <string name="pref_location_custom_url_input_hint">Үйлчилгээний тусгайлсан URL</string>
     <string name="pref_location_custom_source_title">Тусгайлсан</string>
@@ -48,12 +48,13 @@
     <string name="location_data_export_wifi_title">Локал Wi-Fi байршлын өгөгдлийн санг экспортлох</string>
     <string name="location_data_export_cell_title">Локал гар утасны суурийн станцын байршлын өгөгдлийн санг экспортлох</string>
     <string name="location_data_import_title">Файлаас байршлын өгөгдлийг импортлох</string>
+    <string name="location_data_import_result_toast">%1$d бичлэгийг импортлолоо.</string>
     <string name="prefcat_location_timeline_title">Google Maps-ийн Цаг хугацааны шугам</string>
     <string name="pref_location_timeline_title">Байршлын түүхийг идэвхжүүлэх</string>
     <string name="pref_location_timeline_summary">"Байршлын мэдээллээ тогтмол бүртгэж, Google Maps-ийн Цаг хугацааны шугаманд боломжтой болгох."</string>
     <string name="pref_location_timeline_upload_title">Google хаягтай синхрончлох</string>
     <string name="pref_location_timeline_upload_summary">"Байршлын түүхийг Google-ийн серверт синхрончилж, бусад төхөөрөмж дээр харуулах боломжтой болгох."</string>
-    <!-- RE strings -->
+    <!-- Morphe MicroG strings -->
     <string name="prefcat_location_maps_title">Google Maps</string>
     <string name="pref_map_engine_title">Газрын зураг дүрслэгч</string>
     <!-- "Mapbox (MapLibre)" must be left untranslated .-->

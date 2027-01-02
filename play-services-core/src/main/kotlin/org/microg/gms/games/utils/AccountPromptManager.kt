@@ -62,7 +62,7 @@ class AccountPromptManager private constructor(context: Context) {
 
         ImageManager.create(context).loadImage(avatarUrl, avatar)
 
-        // RE changes start
+        // Morphe MicroG changes start
         // Upstream added the view to a system overlay window (TYPE_APPLICATION_OVERLAY).
         // That is removed because SYSTEM_ALERT_WINDOW is not declared.
         if (false) {
@@ -87,7 +87,7 @@ class AccountPromptManager private constructor(context: Context) {
                 Log.w(TAG, "windowManager addView failed ", e)
             }
         }
-        // RE changes end
+        // Morphe MicroG changes end
 
         fun prepare() {
             Log.d(TAG, "prepare")
@@ -129,7 +129,7 @@ class AccountPromptManager private constructor(context: Context) {
         Log.d(TAG, "remove")
         handler.removeCallbacksAndMessages(null)
 
-        // RE changes start
+        // Morphe MicroG changes start
         if (false) {
             promptViewRef?.get()?.let { view ->
                 try {
@@ -138,7 +138,7 @@ class AccountPromptManager private constructor(context: Context) {
                 }
             }
         }
-        // RE changes end
+        // Morphe MicroG changes end
 
         promptViewRef?.clear()
         promptViewRef = null

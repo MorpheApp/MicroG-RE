@@ -41,7 +41,7 @@
     <string name="pref_location_custom_source_title">কাস্টম</string>
     <string name="pref_location_source_title">অনলাইন লোকেচন চাৰ্ভিচ নিৰ্বাচন কৰক</string>
     <string name="pref_location_source_terms">চৰ্তসমূহ / গোপনীয়তা</string>
-    <string name="pref_location_source_suggested">পৰামৰ্শ কৰা</string>
+    <string name="pref_location_source_suggested">পৰামৰ্শিত</string>
     <string name="pref_location_import_export_title">লোকেচন ডেটা ইমপোর্ট বা এক্সপৰ্ট কৰক</string>
     <string name="notification_config_required_title">কনফিগাৰেশন প্ৰয়োজনীয়</string>
     <string name="notification_config_required_text_online_sources">অনলাইন লোকেচন সেৱাসমূহ ব্যৱহাৰ কৰি থাকিবলৈ, আপুনি এটা লোকেচন ডাটা সেৱা বাছি ল’ব লাগিব।</string>
@@ -54,7 +54,7 @@
     <string name="pref_location_timeline_summary">"পৰ্যায়িকভাৱে আপোনাৰ লোকেচন তথ্য ৰেকৰ্ড কৰক আৰু ইয়াক Google Maps Timeline-ত উপলব্ধ কৰক।"</string>
     <string name="pref_location_timeline_upload_title">Google একাউণ্টৰ সৈতে সংগত কৰক</string>
     <string name="pref_location_timeline_upload_summary">"লোকেচন ইতিহাস Google চাৰ্ভাৰৰ সৈতে সংগত কৰক, যাতে ইয়াক অন্যান্য ডিভাইচত প্ৰদৰ্শন কৰিব পৰা যায়।"</string>
-    <!-- RE strings -->
+    <!-- Morphe MicroG strings -->
     <string name="prefcat_location_maps_title">Google Maps</string>
     <string name="pref_map_engine_title">মেপ ৰেণ্ডাৰেৰ</string>
     <!-- "Mapbox (MapLibre)" must be left untranslated .-->

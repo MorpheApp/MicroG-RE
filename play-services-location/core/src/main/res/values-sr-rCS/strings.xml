@@ -54,7 +54,7 @@
     <string name="pref_location_timeline_summary">"Povremeno beležite informacije o vašoj lokaciji i učinite ih dostupnim za Google Maps Timeline."</string>
     <string name="pref_location_timeline_upload_title">Sinhronizuj sa Google nalogom</string>
     <string name="pref_location_timeline_upload_summary">"Sinhronizuj istoriju lokacija sa Google serverima, da bi mogla da se prikaže na drugim uređajima."</string>
-    <!-- RE strings -->
+    <!-- Morphe MicroG strings -->
     <string name="prefcat_location_maps_title">Google Maps</string>
     <string name="pref_map_engine_title">Prikazivač mapa</string>
     <!-- "Mapbox (MapLibre)" must be left untranslated .-->

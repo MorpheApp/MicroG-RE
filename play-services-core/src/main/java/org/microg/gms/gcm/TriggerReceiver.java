@@ -28,6 +28,7 @@ import androidx.legacy.content.WakefulBroadcastReceiver;
 import org.microg.gms.checkin.CheckinPreferences;
 import org.microg.gms.checkin.LastCheckinInfo;
 import org.microg.gms.common.ForegroundServiceContext;
+import org.microg.gms.settings.SettingsUnavailableException;
 
 import static android.os.Build.VERSION.SDK_INT;
 import static org.microg.gms.gcm.McsConstants.ACTION_CONNECT;
@@ -108,6 +109,12 @@ public class TriggerReceiver extends WakefulBroadcastReceiver {
                             .putExtra(EXTRA_REASON, intent));
                 }
             }
+        // Morphe MicroG changes start
+        } catch (SettingsUnavailableException e) {
+            // Without another attempt, push would stay disconnected until the network changes.
+            Log.w(TAG, "Settings are not available for " + intent, e);
+            McsService.scheduleReconnectWithoutSettings(context);
+        // Morphe MicroG changes end
         } catch (Exception e) {
             Log.w(TAG, e);
         }

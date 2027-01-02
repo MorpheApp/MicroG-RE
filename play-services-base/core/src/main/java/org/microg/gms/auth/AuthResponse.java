@@ -35,12 +35,12 @@ public class AuthResponse {
     public String token;
     @ResponseField("Email")
     public String email;
-    // RE changes start
+    // Morphe MicroG changes start
     @ResponseField("DmStatus")
     public String dmStatus;
     @ResponseField("DmReason")
     public String dmReason;
-    // RE changes end
+    // Morphe MicroG changes end
     @ResponseField("services")
     public String services;
     @ResponseField("GooglePlusUpgrade")
@@ -114,14 +114,14 @@ public class AuthResponse {
     @Override
     public String toString() {
         final StringBuilder sb = new StringBuilder("AuthResponse{");
-        // RE changes start
+        // Morphe MicroG changes start
         // This string ends up in the log, so it only tells which credentials are present.
         sb.append("auth=").append(auth != null ? "<redacted>" : "null");
         if (Sid != null) sb.append(", Sid=<redacted>");
         if (LSid != null) sb.append(", LSid=<redacted>");
         if (token != null) sb.append(", token=<redacted>");
         if (email != null) sb.append(", email=<redacted>");
-        // RE changes end
+        // Morphe MicroG changes end
         if (services != null) sb.append(", services='").append(services).append('\'');
         if (isGooglePlusUpgrade) sb.append(", isGooglePlusUpgrade=").append(isGooglePlusUpgrade);
         if (picasaUserName != null) sb.append(", picasaUserName='").append(picasaUserName).append('\'');
@@ -135,12 +135,12 @@ public class AuthResponse {
         if (!storeConsentRemotely) sb.append(", storeConsentRemotely=").append(storeConsentRemotely);
         if (permission != null) sb.append(", permission='").append(permission).append('\'');
         if (scopeConsentDetails != null) sb.append(", scopeConsentDetails='").append(scopeConsentDetails).append('\'');
-        // RE changes start
+        // Morphe MicroG changes start
         if (consentDataBase64 != null) sb.append(", consentDataBase64=<redacted>");
         if (auths != null) sb.append(", auths=<redacted>");
         if (itMetadata != null) sb.append(", itMetadata=<redacted>");
         if (resolutionDataBase64 != null) sb.append(", resolutionDataBase64=<redacted>");
-        // RE changes end
+        // Morphe MicroG changes end
         if (capabilities != null) sb.append(", capabilitites='").append(capabilities).append('\'');
         if (expiresInDurationSec != 0) sb.append(", expiresInDurationSec='").append(expiresInDurationSec).append('\'');
         sb.append('}');

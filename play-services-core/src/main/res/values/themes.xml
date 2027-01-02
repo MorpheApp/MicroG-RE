@@ -24,7 +24,7 @@
     <!-- Base application theme -->
     <style name="Theme.Base" parent="Theme.Base.SettingsColors">
         <item name="preferenceTheme">@style/Theme.Base.PreferenceThemeOverlay</item>
-        <!-- RE component themes -->
+        <!-- Morphe MicroG component themes -->
         <item name="android:colorAccent">?attr/colorPrimary</item>
         <item name="bottomSheetDialogTheme">@style/Theme.Component.Material.BottomSheet</item>
         <item name="alertDialogTheme">@style/Theme.Component.Material.AlertDialog</item>

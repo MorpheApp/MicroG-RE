@@ -38,23 +38,23 @@
     <string name="pref_location_custom_url_summary">ئەمە ڕێگە دەدات ناونیشانی خزمەتگوزارییەکی تایبەت دابنرێت. بەها نادروستەکان دەبنە هۆی ئەوەی خزمەتگوزارییەکانی شوێن وەڵام نەدەنەوە یان بە تەواوی بەردەست نەبن.</string>
     <string name="pref_location_custom_url_details">ڕێگەی /v1/geolocate بە شێوەیەکی ئۆتۆماتیکی زیاد دەکرێت. ئەگەر دابینکەری شوێن پێویستی بە کلیڵ بێت، دەکرێت وەک پارامەترێکی پرسینەو بە ناونیشانی سەرەکی زیاد بکرێت.</string>
     <string name="pref_location_custom_url_input_hint">ناونیشانی خزمەتگوزاری تایبەت</string>
-    <string name="pref_location_custom_source_title">باو</string>
+    <string name="pref_location_custom_source_title">تایبەت</string>
     <string name="pref_location_source_title">خزمەتگوزاری شوێنی ئۆنلاین هەڵبژێرە</string>
     <string name="pref_location_source_terms">مەرجەکان / تایبەتمەندی</string>
     <string name="pref_location_source_suggested">پێشنیارکراو</string>
-    <string name="pref_location_import_export_title">هاوێژاندن یان هەناردەکردنی داتای شوێن</string>
+    <string name="pref_location_import_export_title">هاوردەکردن یان هەناردەکردنی داتای شوێن</string>
     <string name="notification_config_required_title">ڕێکخستن پێویستە</string>
     <string name="notification_config_required_text_online_sources">بۆ بەردەوامبوون لە بەکارهێنانی خزمەتگوزارییەکانی شوێنی ئۆنلاین، پێویستە خزمەتگوزارییەکی داتای شوێن هەڵبژێریت.</string>
     <string name="location_data_export_wifi_title">هەناردەکردنی بنکەی داتای شوێنی Wi-Fi ی خۆماڵی</string>
     <string name="location_data_export_cell_title">هەناردەکردنی بنکەی داتای شوێنی تاوەری پەیوەندی خۆماڵی</string>
-    <string name="location_data_import_title">هاوێژاندنی داتای شوێن لە فایلێکەوە</string>
-    <string name="location_data_import_result_toast">%1$d تۆمار هاوێژکرا.</string>
+    <string name="location_data_import_title">هاوردەکردنی داتای شوێن لە فایلێکەوە</string>
+    <string name="location_data_import_result_toast">%1$d تۆمار هاوردەکرا.</string>
     <string name="prefcat_location_timeline_title">هێڵکاتی نەخشەی گووگڵ</string>
     <string name="pref_location_timeline_title">چالاککردنی مێژووی شوێن</string>
     <string name="pref_location_timeline_summary">"زانیارییەکانی شوێنت بە شێوەیەکی خولی تۆمار بکە و بۆ هێڵکاتی نەخشەی گووگڵ بەردەست بکە."</string>
     <string name="pref_location_timeline_upload_title">هەمگاتکردن لەگەڵ هەژماری گوگڵ</string>
     <string name="pref_location_timeline_upload_summary">"مێژووی شوێنەکە هەمگات بکە لەگەڵ سێرڤەرەکانی گوگڵ، بۆ ئەوەی بتوانرێت لەسەر ئامێرەکانی تریش پیشان بدرێت."</string>
-    <!-- RE strings -->
+    <!-- Morphe MicroG strings -->
     <string name="prefcat_location_maps_title">گووگڵ مپس</string>
     <string name="pref_map_engine_title">ڕێگەی نیشاندانی نەخشە</string>
     <!-- "Mapbox (MapLibre)" must be left untranslated .-->

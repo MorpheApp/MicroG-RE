@@ -51,17 +51,17 @@ class ChimeGmsRegistrationHelper(val context: Context) {
     private val chimeAccountsStore = context.getSharedPreferences("chime_gms_accounts", Context.MODE_PRIVATE)
 
     suspend fun handleRegistration(regId: String, reason: RegistrationReason = RegistrationReason.ACCOUNT_CHANGED): List<Account> {
-        // RE changes start
+        // Morphe MicroG changes start
         Log.d(TAG, "handle Account Registration, regId present: ${regId.isNotEmpty()}")
-        // RE changes end
+        // Morphe MicroG changes end
         clearDeletedAccountRegistration()
         val accounts = AccountManager.get(context).getAccountsByType(AuthConstants.DEFAULT_ACCOUNT_TYPE).filter {
             val accountRegistration = getAccountRegistration(it.name)
             accountRegistration == null || accountRegistration.registrationStatus != RegistrationStatus.STATUS_REGISTERED
         }
-        // RE changes start
+        // Morphe MicroG changes start
         Log.d(TAG, "handleRegistration: needRegistration: ${accounts.size} accounts")
-        // RE changes end
+        // Morphe MicroG changes end
         if (accounts.isEmpty()) return emptyList()
         val authTokens = withContext(Dispatchers.IO) {
             accounts.mapNotNull {
@@ -69,10 +69,10 @@ class ChimeGmsRegistrationHelper(val context: Context) {
                 if (authToken != null) Pair(it.name, authToken) else null
             }
         }
-        // RE changes start
+        // Morphe MicroG changes start
         // The tokens, and the request that carries them, are kept out of the log.
         Log.d(TAG, "authTokens: ${authTokens.size} of ${accounts.size} accounts")
-        // RE changes end
+        // Morphe MicroG changes end
         if (authTokens.isEmpty()) return emptyList()
         val response = withContext(Dispatchers.IO) {
             val request = buildRegistrationRequest(authTokens, reason, regId)
@@ -84,9 +84,9 @@ class ChimeGmsRegistrationHelper(val context: Context) {
                 Log.d(TAG, "handleRegistration: failed!", it)
             }.getOrNull()
         }
-        // RE changes start
+        // Morphe MicroG changes start
         Log.d(TAG, "Registration response received: ${response != null}")
-        // RE changes end
+        // Morphe MicroG changes end
         if (response == null) return emptyList()
         accounts.map {
             val accountId = it.name.hashCode().toString()
@@ -99,9 +99,9 @@ class ChimeGmsRegistrationHelper(val context: Context) {
                 obfuscatedGaiaId = result?.obfuscatedGaiaId
             )
         }.forEach { saveAccountRegistration(it) }
-        // RE changes start
+        // Morphe MicroG changes start
         Log.d(TAG, "Registration success: ${accounts.size} accounts")
-        // RE changes end
+        // Morphe MicroG changes end
         return accounts
     }
 

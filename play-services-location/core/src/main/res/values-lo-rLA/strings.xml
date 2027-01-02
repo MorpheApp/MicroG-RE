@@ -36,7 +36,7 @@
     <string name="location_settings_dialog_btn_cancel">ບໍ່, ຂອບໃຈ</string>
     <string name="location_settings_dialog_btn_sure">ຕົກລົງ</string>
     <string name="pref_location_custom_url_summary">ສິ່ງນີ້ອະນຸຍາດໃຫ້ກຳນົດ URL ຂອງບໍລິການທີ່ກຳໜົດເອງ. ຄ່າທີ່ບໍ່ຖືກຕ້ອງອາດເຮັດໃຫ້ບໍລິການສະຖານທີ່ບໍ່ຕອບສະໜອງ ຫຼື ບໍ່ສາມາດນຳໃຊ້ໄດ້ເລີຍ.</string>
-    <string name="pref_location_custom_url_details">ເສັ້ນທາງ /v1/geolocate ຈະຖືກເພີ່ມເຂົ້າໄປໂດຍອັດຕະໂນມັດ. ຖ້າຜູ້ໃຫ້ບໍລິການສະຖານທີ່ຕ້ອງການຄີ, ມັນສາມາດເພີ່ມເຂົ້າເປັນພារາມິເຕີຂອງຄຳສອບຖາມໃນ root URL.</string>
+    <string name="pref_location_custom_url_details">ເສັ້ນທາງ /v1/geolocate ຈະຖືກເພີ່ມເຂົ້າໄປໂດຍອັດຕະໂນມັດ. ຖ້າຜູ້ໃຫ້ບໍລິການສະຖານທີ່ຕ້ອງການຄີ, ມັນສາມາດເພີ່ມເຂົ້າເປັນພາຣາມິເຕີຂອງຄຳສອບຖາມໃນ root URL.</string>
     <string name="pref_location_custom_url_input_hint">URL ຂອງບໍລິການທີ່ກຳໜົດເອງ</string>
     <string name="pref_location_custom_source_title">ກຳໜົດເອງ</string>
     <string name="pref_location_source_title">ເລືອກບໍລິການສະຖານທີ່ອອນລາຍ</string>
@@ -54,7 +54,7 @@
     <string name="pref_location_timeline_summary">"ບັນທຶກຂໍ້ມູນຕຳແໜ່ງຂອງທ່ານເປັນໄລຍະ ແລະ ເຮັດໃຫ້ມັນສາມາດນຳໃຊ້ໄດ້ໃນ Timeline ຂອງ Google Maps."</string>
     <string name="pref_location_timeline_upload_title">ຊິງໂຄຣນຳບັນຊີ Google</string>
     <string name="pref_location_timeline_upload_summary">"ຊິງໂຄຣນ໌ປະຫວັດຕຳແໜ່ງໄປຍັງເຊີບເວີຂອງ Google, ເພື່ອໃຫ້ມັນສາມາດສະແດງຜົນໃນອຸປະກອນອື່ນໆໄດ້."</string>
-    <!-- RE strings -->
+    <!-- Morphe MicroG strings -->
     <string name="prefcat_location_maps_title">Google Maps</string>
     <string name="pref_map_engine_title">ຕົວແທນການສະແດງຜົນແຜນທີ່</string>
     <!-- "Mapbox (MapLibre)" must be left untranslated .-->

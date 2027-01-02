@@ -66,9 +66,9 @@ class AccountsFragment : PreferenceFragmentCompat() {
     private lateinit var exportAccountsLauncher: ActivityResultLauncher<String>
     private lateinit var importAccountsLauncher: ActivityResultLauncher<Array<String>>
     private var shownAccounts: List<String>? = null
-    // RE changes start
+    // Morphe MicroG changes start
     private var shownPendingAccounts: List<Account> = emptyList()
-    // RE changes end
+    // Morphe MicroG changes end
 
     private fun getDisplayName(account: Account): String? =
         PeopleManager.getDisplayName(requireContext(), account.name)?.takeIf { it.isNotBlank() }
@@ -205,11 +205,11 @@ class AccountsFragment : PreferenceFragmentCompat() {
         val category = findPreference<PreferenceCategory>(KEY_CURRENT_ACCOUNTS) ?: return
         // Rebuilt only when they changed: rebuilt the same, the list still faded the rows out and in
         val names = accounts.map { it.name }
-        // RE changes start
+        // Morphe MicroG changes start
         val pendingAccounts = accounts.filter { FamilyLink.isConfirmationPending(context, it) }
         if (names == shownAccounts && pendingAccounts == shownPendingAccounts) return
         shownPendingAccounts = pendingAccounts
-        // RE changes end
+        // Morphe MicroG changes end
         shownAccounts = names
         category.removeAll()
         // Without accounts, the settings head the page: right under the title, as the accounts
@@ -256,7 +256,7 @@ class AccountsFragment : PreferenceFragmentCompat() {
             }
         }
 
-        // RE changes start
+        // Morphe MicroG changes start
         // Users who turned off notifications can still confirm Family Link supervision here.
         pendingAccounts.forEachIndexed { index, account ->
             val preference = Preference(context).apply {
@@ -269,7 +269,7 @@ class AccountsFragment : PreferenceFragmentCompat() {
             }
             category.addPreference(preference)
         }
-        // RE changes end
+        // Morphe MicroG changes end
     }
 
     private fun showRemovalDialog(account: Account) {

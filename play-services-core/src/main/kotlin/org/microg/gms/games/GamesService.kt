@@ -131,7 +131,7 @@ class GamesService : BaseService(TAG, GmsService.GAMES) {
 
                 val player = JSONObject(GamesConfigurationService.getPlayer(this@GamesService, account)).toPlayer()
 
-                // RE changes start
+                // Morphe MicroG changes start
                 // The connecting popup used a system overlay window, which is not supported
                 // because SYSTEM_ALERT_WINDOW is not declared.
                 if (false) {
@@ -141,7 +141,7 @@ class GamesService : BaseService(TAG, GmsService.GAMES) {
                         AccountPromptManager.getInstance(this@GamesService).show(player.displayName, player.iconImageUrl)
                     }
                 }
-                // RE changes end
+                // Morphe MicroG changes end
 
                 callback.onPostInitCompleteWithConnectionInfo(
                     CommonStatusCodes.SUCCESS,

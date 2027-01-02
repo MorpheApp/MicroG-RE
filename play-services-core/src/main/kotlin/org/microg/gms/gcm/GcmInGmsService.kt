@@ -33,6 +33,7 @@ import org.microg.gms.common.Constants
 import org.microg.gms.common.ForegroundServiceContext
 import org.microg.gms.gcm.registeration.ChimeGmsRegistrationHelper
 import org.microg.gms.profile.ProfileManager
+import org.microg.gms.settings.SettingsUnavailableException
 
 private const val TAG = "GcmInGmsService"
 
@@ -79,10 +80,16 @@ class GcmInGmsService : LifecycleService() {
     }
 
     private fun checkGcmStatus(): Boolean {
-        if (McsService.isConnected(this)) {
-            Log.d(TAG, "checkGcmStatus: gcm isConnected")
-            return true
+        // Morphe MicroG changes start
+        try {
+            if (McsService.isConnected(this)) {
+                Log.d(TAG, "checkGcmStatus: gcm isConnected")
+                return true
+            }
+        } catch (e: SettingsUnavailableException) {
+            Log.w(TAG, "checkGcmStatus: settings are not available", e)
         }
+        // Morphe MicroG changes end
         Log.d(TAG, "checkGcmStatus: gcm need reconnect")
         return false
     }
@@ -133,9 +140,9 @@ class GcmInGmsService : LifecycleService() {
             putString(GcmConstants.EXTRA_SEND_FROM, GCM_GROUP_SENDER)
             putString(GcmConstants.EXTRA_MESSAGE_ID, "${System.currentTimeMillis() / 1000}-0")
         }
-        // RE changes start
+        // Morphe MicroG changes start
         Log.d(TAG, "updateGroupsWithAccount extras: ${extras.keySet()}")
-        // RE changes end
+        // Morphe MicroG changes end
         val intent = Intent(GcmConstants.ACTION_GCM_SEND_PACKAGE).apply {
             setPackage(Constants.GMS_PACKAGE_NAME)
             putExtras(extras)
@@ -198,9 +205,9 @@ class GcmInGmsService : LifecycleService() {
             ensureAppRegistrationAllowed(context, gcmDatabase, request.app)
             completeRegisterRequest(context, gcmDatabase, request).getString(GcmConstants.EXTRA_REGISTRATION_ID)
         }
-        // RE changes start
+        // Morphe MicroG changes start
         Log.d(TAG, "GCM IN GMS regId present: ${regId != null}")
-        // RE changes end
+        // Morphe MicroG changes end
         if (regId == null) {
             Log.w(TAG, "registerGcmInGms reg id is null")
             return

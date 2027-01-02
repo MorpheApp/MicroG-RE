@@ -17,9 +17,16 @@
     <string name="gms_settings_name">MicroG सेटिंग्ज</string>
     <string name="gms_settings_summary">MicroG सेवा सेटअप करा.</string>
     <string name="just_a_sec">फक्त थोडावेळ...</string>
+    <string name="ask_permission_tos">सुरू ठेवून, तुम्ही हे ॲप आणि Google यांना त्यांच्या संबंधित सेवा अटी आणि गोपनीयता धोरणांनुसार तुमची माहिती वापरण्याची परवानगी देता.</string>
+    <string name="ask_scope_permission_title"><xliff:g example="F-Droid">%1$s</xliff:g> ला खालील गोष्टी करायच्या आहेत:</string>
+    <string name="ask_service_permission_title"><xliff:g example="F-Droid">%1$s</xliff:g> ला खालील गोष्टी वापरायच्या आहेत:</string>
     <string name="account_manager_title">गुगल खाते व्यवस्थापक</string>
     <string name="sorry">माफ करा...</string>
     <string name="auth_before_connect">microG सह Google खाते कनेक्ट करा.\n\nचला Google खात्याशी कनेक्ट होऊया, <b>Sign in</b> बटण वापरा किंवा तुमच्याकडे या उत्पादकाचे डिव्हाइस असल्यास <b>Huawei</b> बटण वापरा. बटणांपैकी एक दाबून तुम्हाला तुमच्या खात्यात लॉग इन करण्याच्या पृष्ठावर निर्देशित केले जाईल.</string>
+    <string name="auth_sign_in">साइन इन करा</string>
+    <string name="auth_connecting">"तुम्हाला साइन इन करण्यासाठी तुमचे डिव्हाइस Google च्या सर्व्हरशी कनेक्शन स्थापित करत आहे.
+
+याला काही सेकंद लागू शकतात."</string>
     <string name="no_network_error_desc">"तुमच्याकडे नेटवर्क कनेक्शन नाही.
 
 ही एक तात्पुरती समस्या असू शकते किंवा तुमच्या Android डिव्हाइससाठी डेटा सेवांची तरतूद केलेली नसेल. मोबाईल नेटवर्कशी कनेक्ट झाल्यावर पुन्हा प्रयत्न करा, किंवा वाय-फाय नेटवर्कशी कनेक्ट करा."</string>
@@ -66,6 +73,12 @@
     <string name="signin_confirm_title">तुम्हाला <xliff:g example="F-Droid">%1$s</xliff:g> मध्ये साइन इन करण्याची परवानगी द्या</string>
     <string name="signin_confirm_button_text">मान्य आणि शेअर करा</string>
     <string name="signin_subtext_sharing">पुढे जाण्यासाठी, microG तुमच्या Google खात्याचे नाव, ईमेल पत्ता आणि प्रोफाइल फोटो <xliff:g example="F-Droid">%1$s</xliff:g> सोबत शेअर करेल.</string>
+    <string name="perm_status_broadcast_label">अंतर्गत स्थिती प्रसारणे ऐका</string>
+    <string name="perm_gsf_read_gservices_label">Google सेवा कॉन्फिगरेशन वाचा</string>
+    <string name="perm_c2dm_receive_label">C2DM संदेश ऐका</string>
+    <string name="perm_c2dm_send_label">इतर ॲप्सना C2DM संदेश पाठवा</string>
+    <string name="perm_gtalk_svc_label">Google सर्व्हरवरून संदेशांची देवाणघेवाण करा आणि सिंक सूचना मिळवा</string>
+    <string name="perm_extended_access_label">Google सेवांमध्ये विस्तारित प्रवेश</string>
     <string name="perm_provision_label">microG सेवा प्रोव्हिजन करा</string>
     <string name="perm_provision_description">वापरकर्त्याच्या हस्तक्षेपाशिवाय microG सेवा कॉन्फिगर करण्याची परवानगी ॲपला देते</string>
     <string name="perm_car_speed_label">कारचा वेग</string>
@@ -89,9 +102,12 @@
     <string name="pick_place_title">एक ठिकाण निवडा</string>
     <string name="place_picker_select_title">हे स्थान निवडा</string>
     <string name="place_picker_nearby_places">जवळची ठिकाणे</string>
+    <string name="network_type_mobile">मोबाइल नेटवर्क</string>
+    <string name="network_type_wifi">वाय-फाय</string>
     <string name="network_type_roaming">रोमिंग </string>
     <string name="network_type_other">अन्य नेटवर्क्स</string>
     <!-- Self check -->
+    <string name="self_check_cat_fake_sig">सिग्नेचर स्पूफिंग सपोर्ट</string>
     <string name="self_check_cat_gms_packages">इन्स्टॉल असलेले पेकेजेस</string>
     <string name="self_check_cat_system">सिस्टम</string>
     <string name="self_check_name_system_spoofs">सिस्टम स्वाक्षरीची नक्कल करते: </string>
@@ -100,22 +116,28 @@
     <string name="self_check_pkg_vending">microG Companion / Play Store</string>
     <string name="self_check_pkg_gsf">microG सर्व्हिसेस फ्रेमवर्क</string>
     <string name="self_check_name_app_installed"><xliff:g example="F-Droid">%1$s</xliff:g> स्थापित आहे: </string>
-    <string name="self_check_resolution_app_installed"><xliff:g example="F-Droid">%1$s</xliff:g> किंवा सुसंगत приложение स्थापित करा. कोणती अनुप्रयोगे सुसंगत आहेत याबद्दल कृपया दस्तऐवज तपासा.</string>
+    <string name="self_check_resolution_app_installed"><xliff:g example="F-Droid">%1$s</xliff:g> किंवा सुसंगत ॲप इन्स्टॉल करा. कोणते ॲप सुसंगत आहेत याबद्दल कृपया दस्तऐवज तपासा.</string>
     <string name="self_check_name_correct_sig"><xliff:g example="F-Droid">%1$s</xliff:g> कडे योग्य स्वाक्षरी आहे: </string>
     <string name="self_check_resolution_correct_sig">एकतर स्थापित <xliff:g example="F-Droid">%1$s</xliff:g> सुसंगत नाही किंवा त्यासाठी स्वाक्षरी स्पूफिंग सक्रिय नाही. कोणती अनुप्रयोगे आणि ROMs सुसंगत आहेत याबद्दल कृपया दस्तऐवज तपासा.</string>
     <string name="self_check_name_battery_optimizations">बॅटरी ऑप्टिमाइझेशनकडे दुर्लक्ष केले:</string>
     <string name="self_check_resolution_battery_optimizations">बॅटरी ऑप्टिमाइझेशन अक्षम करण्यासाठी येथे स्पर्श करा. असे न केल्यास अनुप्रयोगे चुकीच्या पद्धतीने कार्य करू शकतात.</string>
     <!-- Settings strings -->
     <string name="prefcat_about">बद्दल</string>
+    <string name="prefcat_details">तपशील</string>
+    <string name="cond_gcm_bat_title">बॅटरी ऑप्टिमायझेशन चालू आहे</string>
     <string name="cond_gcm_bat_summary">तुम्ही Cloud Messaging सक्षम केले आहे परंतु microG Services साठी बॅटरी ऑप्टिमायझेशन सक्रिय आहे. पुश नोटिफिकेशन्स मिळवण्यासाठी तुम्ही बॅटरी ऑप्टिमायझेशन दुर्लक्षित केले पाहिजे.</string>
+    <string name="cond_gcm_bat_action">ऑप्टिमायझेशन दुर्लक्षित करा</string>
     <string name="cond_perm_title">परवानगी अनुपलब्ध</string>
     <string name="prefs_account">खाते पसंती</string>
     <string name="prefs_account_privacy">वैयक्तिक माहिती &amp; गोपनीयता</string>
     <string name="prefs_account_security">साइन-इन &amp; सुरक्षा</string>
+    <string name="pref_auth_trust_google_title">ॲप परवानग्यांसाठी Google वर विश्वास ठेवा</string>
     <string name="pref_auth_trust_google_summary">जेव्हा हे अक्षम केले जाते, तेव्हा ॲपची ऑथोरायझेशन विनंती Google कडे पाठवण्यापूर्वी वापरकर्त्याला विचारले जाते. हे अक्षम केल्यास काही ॲप्लिकेशन्सना Google खाते वापरण्यात अडचण येऊ शकते.</string>
     <string name="pref_auth_visible_title">अॅप्सना खाती शोधायची मान्यता द्या</string>
     <string name="pref_auth_visible_summary">सक्षम केल्यावर, या डिव्हाइसवरील सर्व ॲप्लिकेशन्सना पूर्वपरवानगीशिवाय तुमच्या Google खात्यांचा ईमेल पत्ता पाहता येईल.</string>
+    <string name="pref_auth_include_android_id_title">डिव्हाइस नोंदणीद्वारे प्रमाणित करा</string>
     <string name="pref_auth_include_android_id_summary">जेव्हा हे अक्षम केले जाते, तेव्हा ऑथेंटिकेशन विनंत्या डिव्हाइस नोंदणीशी लिंक केल्या जाणार नाहीत, ज्यामुळे अनधिकृत डिव्हाइसेसना साइन इन करण्याची परवानगी मिळू शकते, परंतु याचे अनपेक्षित परिणाम होऊ शकतात.</string>
+    <string name="pref_auth_strip_device_name_title">प्रमाणीकरणासाठी डिव्हाइसचे नाव काढून टाका</string>
     <string name="pref_auth_strip_device_name_summary">जेव्हा हे सक्षम केले जाते, तेव्हा ऑथेंटिकेशन विनंत्यांमध्ये डिव्हाइसचे नाव समाविष्ट केले जाणार नाही, ज्यामुळे अनधिकृत डिव्हाइसेसना साइन इन करण्याची परवानगी मिळू शकते, परंतु याचे अनपेक्षित परिणाम होऊ शकतात.</string>
     <string name="pref_auth_two_step_verification_title">दोन-टप्प्यांची पडताळणी प्रॉम्प्ट्स प्राप्त करा</string>
     <string name="pref_auth_two_step_verification_summary">जेव्हा हे सक्षम केले जाते, तेव्हा डिव्हाइस Google कडून दोन-टप्प्यांची पडताळणी प्रॉम्प्ट्स प्राप्त करू शकते (Cloud Messaging आवश्यक आहे).</string>
@@ -124,6 +146,7 @@
     <string name="pref_auth_trust_package_override_request_title">सर्व ॲप्सकडून येणाऱ्या अधिकृती विनंत्यांना स्वयंचलितपणे परवानगी द्या</string>
     <string name="pref_auth_trust_package_override_request_summary">सुरू केल्यावर, MicroG कडे नोंदणी नसलेल्या ॲप्सकडून Google खाते ॲक्सेस टोकन्स विनंती करणारे डायलॉग्स हे आपोआप स्वीकारते.</string>
     <string name="pref_checkin_enable_summary">तुमचे डिव्हाइस Google सेवांमध्ये नोंदवते आणि एक अद्वितीय डिव्हाइस ओळखकर्ता तयार करते. microG नोंदणी डेटामधून तुमच्या Google खाते नावाशिवाय इतर ओळख पटवणारे बिट्स काढून टाकते.</string>
+    <string name="pref_device_registration_android_id">Android ID</string>
     <string name="checkin_not_registered">नोंदणीकृत नाही</string>
     <string name="checkin_last_registration">शेवटची नोंदणी: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>
     <string name="checkin_enable_switch">डिव्हाइसची नोंदणी करा</string>
@@ -132,8 +155,10 @@
     <string name="pref_game_accounts_title">Google गेम खाती</string>
     <string name="pref_accounts_summary">गुगल खाते जोडा आणि व्यवस्थापन करा</string>
     <string name="prefcat_accounts_settings_title">सेटिंग्ज</string>
+    <string name="prefcat_accounts_login_accounts_title">लॉग इन केलेले</string>
     <string name="prefcat_accounts_options_title">पर्याय</string>
     <string name="pref_accounts_manage_accounts_title">खाती व्यवस्थापित करा</string>
+    <string name="pref_accounts_manage_accounts_summary">डिव्हाइस खाते व्यवस्थापक उघडा</string>
     <string name="prefcat_accounts_backup_title">अकाउंट बॅकअप</string>
     <string name="pref_accounts_backup_title">अकाउंट्सचा बॅकअप घ्या</string>
     <string name="pref_accounts_backup_summary">गुगल अकाउंट्स फाईलमध्ये एक्सपोर्ट करा</string>
@@ -146,12 +171,19 @@
     <string name="snackbar_accounts_restored">%1$d खाते(स) पुनर्संचयित केले</string>
     <string name="snackbar_accounts_export_failed">बॅकअप अयशस्वी</string>
     <string name="snackbar_accounts_import_failed">रिस्टोअर अयशस्वी</string>
+    <string name="prefcat_youtube_activity">YouTube क्रियाकलाप</string>
+    <string name="pref_manage_all_history">सर्व इतिहास व्यवस्थापित करा</string>
+    <string name="pref_data_in_youtube">YouTube मधील तुमचा डेटा</string>
+    <string name="pref_accounts_login_accounts_summary">खाती फक्त या डिव्हाइसवरच सेव्ह आणि संग्रहित केली जातात. हे डिव्हाइसवरून कायमचे काढण्यासाठी खात्यावर टॅप करा</string>
     <string name="pref_privacy_title">गोपनीयता</string>
+    <string name="pref_privacy_summary">प्रमाणीकरण आणि ॲप्ससाठी गोपनीयता सेटिंग्ज</string>
     <string name="auth_add_account">खाते जोडा</string>
     <string name="prefcat_applications">ॲप्लिकेशन्स</string>
     <string name="prefcat_authentication">प्रमाणीकरण</string>
     <string name="pref_add_account_summary">Google खाते जोडा</string>
     <string name="pref_gcm_enable_mcs_summary">Cloud Messaging हा एक पुश नोटिफिकेशन प्रोव्हायडर आहे जो अनेक थर्ड-पार्टी ॲप्लिकेशन्सद्वारे वापरला जातो. याचा वापर करण्यासाठी तुम्ही डिव्हाइस नोंदणी सक्षम करणे आवश्यक आहे.</string>
+    <string name="pref_gcm_confirm_new_apps_title">नवीन ॲप्सची पुष्टी करा</string>
+    <string name="pref_gcm_confirm_new_apps_summary">पुश सूचना मिळवण्यासाठी नवीन ॲप नोंदणी करण्यापूर्वी विचारा</string>
     <string name="pref_gcm_background_notification_title">पार्श्वभूमी सूचना</string>
     <string name="pref_gcm_background_notification_summary">अपडेट सूचना बंद न करता कायमस्वरूपी सूचना लपवा</string>
     <string name="pref_about_title">MicroG बद्दल</string>
@@ -164,6 +196,7 @@
     <string name="hide_launcher_icon_updating_title">ॲप अपडेट होत असताना कृपया प्रतीक्षा करा</string>
     <string name="pref_language_title">भाषा</string>
     <string name="pref_language_system_default">सिस्टिम डीफॉल्ट</string>
+    <string name="pref_github_summary">स्रोत कोड रेपॉझिटरी</string>
     <string name="pref_update_title">अपडेट्स तपासा</string>
     <string name="pref_update_summary">नवीन आवृत्तीसाठी GitHub तपासा.</string>
     <string name="pref_app_settings_title">ॲप सेटिंग्ज</string>
@@ -232,15 +265,29 @@
     <string name="gcm_unregister_confirm_message">काही ॲप्स स्वयंचलितपणे पुन्हा नोंदणी करत नाहीत आणि/किंवा ते मॅन्युअली करण्याची पर्याय देत नाहीत. नोंदणी रद्द केल्यानंतर ही ॲप्स कदाचित योग्यरित्या काम करणार नाहीत.\nचालू ठेवायचे आहे का?</string>
     <string name="gcm_unregister_after_deny_message">तुम्ही आधीच नोंदणी केलेल्या ॲपला पुश नोटिफिकेशन्ससाठी नोंदणी करण्यास नकार दिला आहे.\nभविष्यात त्याला पुश संदेश मिळू नयेत यासाठी तुम्हाला आता त्याची नोंदणी रद्द करायची आहे का?</string>
     <string name="gcm_messages_counter">संदेश: <xliff:g example="123">%1$d</xliff:g> (<xliff:g example="12345">%2$d</xliff:g> bytes)</string>
+    <string name="gcm_network_state_disconnected">डिस्कनेक्ट झाले</string>
     <string name="gcm_network_state_connected"><xliff:g example="2 hours ago">%1$s</xliff:g> पासून कनेक्टेड आहे</string>
     <string name="gcm_enable_switch">पुश नोटिफिकेशन्स प्राप्त करा</string>
     <string name="gcm_allow_app_popup"><xliff:g example="F-Droid">%1$s</xliff:g> ला पुश नोटिफिकेशन्ससाठी नोंदणी करण्याची परवानगी द्यायची का?</string>
     <string name="pref_push_app_allow_register_title">नोंदणी मान्य करा</string>
     <string name="pref_push_app_allow_register_summary">ॲपला पुश नोटिफिकेशन्ससाठी नोंदणी करण्याची परवानगी द्या.</string>
+    <string name="pref_push_app_wake_for_delivery_title">पुश संदेशावर ॲप सुरू करा</string>
     <string name="pref_push_app_wake_for_delivery_summary">येणारे पुश संदेश प्राप्त करण्यासाठी बॅकग्राउंडमध्ये असताना ॲप सुरू करा.</string>
+    <string name="prefcat_push_apps_title">पुश सूचना वापरणारे ॲप्स</string>
     <string name="prefcat_push_apps_registered_title">नोंदणीकृत अॅप्स</string>
     <string name="prefcat_push_apps_unregistered_title">अनोंदणीकृत अॅप्स</string>
+    <string name="prefcat_gcm_registers">नोंदणी</string>
+    <string name="prefcat_advanced">प्रगत</string>
     <string name="pref_gcm_remove_registers">सर्व नोंदणीकृत अॅप्स काढुन टाका</string>
+    <string name="pref_gcm_remove_registers_summary">ॲप नोंदणी करताना किंवा सूचना मिळवताना अडचण येत असेल तरच हा पर्याय वापरा</string>
+    <string name="gcm_remove_registers_dialog_title">सर्व नोंदणी काढायच्या का?</string>
+    <string name="gcm_remove_registers_dialog_message">"यामुळे सर्व नोंदणीकृत ॲप्स एकाच वेळी पुश सूचना मिळवण्यापासून काढले जातील
+
+ॲप्स नोंदणी करण्यासाठी तुम्हाला नवीन securityToken आणि AndroidID लागेल. डिव्हाइस नोंदणीची स्थिती तपासा
+
+ही कृती केल्यानंतर काही ॲप्स पुन्हा नोंदणी करू शकणार नाहीत. नोंदणीची पुन्हा विनंती करण्यापूर्वी या ॲप्सचा डेटा साफ करावा लागू शकतो"</string>
+    <string name="gcm_remove_registers_toast_message">सर्व ॲप्स पुश सूचनांमधून काढले गेले</string>
+    <string name="prefcat_push_networks_title">पुश सूचनांसाठी वापरायची नेटवर्क</string>
     <string name="safetynet_intro">Google SafetyNet ही एक डिव्हाइस सर्टिफिकेशन सिस्टम आहे, जी डिव्हाइस योग्यरित्या सुरक्षित आणि Android CTS शी सुसंगत असल्याचे सुनिश्चित करते. काही ॲप्लिकेशन्स सुरक्षिततेच्या कारणांसाठी किंवा टेंपर-प्रोटेक्शनसाठी पूर्वअट म्हणून SafetyNet वापरतात.\n\nmicroG GmsCore मध्ये SafetyNet ची मोफत अंमलबजावणी आहे, परंतु अधिकृत सर्व्हरला SafetyNet विनंत्या प्रोप्रायटरी DroidGuard सिस्टम वापरून स्वाक्षरित असणे आवश्यक आहे.</string>
     <string name="safetynet_enable_switch">डिवाइस अटेस्टेशनला परवानगी द्या</string>
     <string name="pref_safetynet_test_title">SafetyNet अटेस्टेशनची चाचणी घ्या</string>
@@ -257,8 +304,12 @@
     <string name="pref_device_attestation_app_allow_requests_summary">अॅपला डिव्हाइस अटेस्टेशनची विनंती करण्याची परवानगी द्या</string>
     <string name="menu_clear_recent_requests">नुकत्याच केलेल्या विनंत्या पुसा</string>
     <string name="safetynet_last_run_at">शेवटचा वापर: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>
+    <string name="profile_name_native">नेटिव्ह</string>
+    <string name="profile_name_real">खरे</string>
+    <string name="profile_name_user">कस्टम: %s</string>
     <string name="profile_name_auto">स्वयंचलित: %s</string>
     <string name="profile_name_system">सिस्टम: %s</string>
+    <string name="pref_device_registration_import_custom_profile_title">कस्टम प्रोफाइल इंपोर्ट करा</string>
     <string name="pref_device_registration_serial_title">सीरियल</string>
     <string name="pref_device_registration_import_custom_profile_summary">फाईल मधून डिव्हाइस प्रोफाईल आयात करा</string>
     <string name="pref_device_registration_select_profile_title">प्रोफाईल निवडा</string>
@@ -287,6 +338,7 @@
     <string name="pref_safetynet_test_invalid_json">अवैध JSON</string>
     <string name="push_notifications_summary_off">बंद करा</string>
     <string name="push_notifications_summary_automatic">चालू/स्वयंचलित: %s</string>
+    <string name="push_notifications_summary_manual">चालू / मॅन्युअल: %s</string>
     <string name="push_notifications_summary_values_seconds">%s सेकंद</string>
     <string name="push_notifications_summary_values_minutes">%s मिनिटे</string>
     <string name="pref_vending_licensing_category">Google Play लायसन्सिंग</string>
@@ -462,6 +514,10 @@
     <string name="self_check_cat_patched_apps">पॅच केलेले अॅप्स</string>
     <string name="self_check_source_morphe">Morphe पॅचेस</string>
     <string name="self_check_source_alternative">पर्यायी पॅचेस</string>
+    <string name="self_check_resolution_patched_app_installed">%1$s वापरणारे ॲप्स आढळले नाहीत. कृपया बदललेले ॲप पॅच करून इन्स्टॉल करा</string>
+    <string name="self_check_name_notifications">सूचनांना परवानगी आहे</string>
+    <string name="self_check_resolution_notifications">सूचना सेटिंग्ज उघडण्यासाठी येथे टॅप करा. बॅटरी ऑप्टिमायझेशन चालू असताना किंवा इतर परिस्थितीत GcmService पार्श्वभूमीत चालू ठेवण्यासाठी सूचना वापरल्या जातात</string>
+    <string name="self_check_name_oem_restriction">पार्श्वभूमी प्रक्रिया निर्बंध</string>
     <string name="self_check_resolution_oem_restriction">तुमची सिस्टिम बॅकग्राउंड प्रक्रिया प्रतिबंधित करू शकते. \'Don\'t Kill My App!\' साइट उघडण्यासाठी आणि हे निर्बंध कसे काढायचे हे जाणून घेण्यासाठी येथे टॅप करा</string>
     <!-- Shown when MicroG 7 or older, which has another package name, is still installed. -->
     <string name="legacy_microg_title">जुने MicroG अजूनही इंस्टॉल आहे</string>
@@ -470,6 +526,7 @@
     <string name="legacy_microg_uninstall">अनइंस्टॉल करा</string>
     <string name="legacy_microg_notification_text">कोणतेही ॲप आता ते वापरत असल्याचे दिसत नाही. ते अनइंस्टॉल करण्यासाठी टॅप करा.</string>
     <string name="morphe_sign_in_with_google_microg_label">MicroG द्वारे Google सह साइन इन करा</string>
+    <string name="self_check_patched_app_installed">%1$s सह चालू आहे</string>
     <string name="self_check_action_download_morphe">Morphe डाउनलोड करा</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
     <string name="abi_mismatch_title">चुकीचे आर्किटेक्चर व्हेरिएंट इंस्टॉल केले आहे</string>

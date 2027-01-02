@@ -54,7 +54,7 @@
     <string name="pref_location_timeline_summary">"Registrér regelmæssigt dine placeringsoplysninger og gør dem tilgængelige for Google Maps Tidslinje."</string>
     <string name="pref_location_timeline_upload_title">Synkronisér til Google-konto</string>
     <string name="pref_location_timeline_upload_summary">"Synkronisér placeringshistorik til Google-servere, så den kan vises på andre enheder."</string>
-    <!-- RE strings -->
+    <!-- Morphe MicroG strings -->
     <string name="prefcat_location_maps_title">Google Maps</string>
     <string name="pref_map_engine_title">Kortrenderer</string>
     <!-- "Mapbox (MapLibre)" must be left untranslated .-->

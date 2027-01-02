@@ -530,9 +530,9 @@ Vissa appar kanske inte kan registrera sig igen efter denna åtgärd. Du kan beh
     <string name="self_check_action_download_morphe">Ladda ned Morphe</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
     <string name="abi_mismatch_title">Fel arkitekturvariant är installerad</string>
-    <string name="abi_mismatch_message">"Detta MicroG-bygge innehåller endast 64-bitars (arm64) bibliotek, men den här enheten kör ett 32-bitars användarmode.
+    <string name="abi_mismatch_message">"Detta MicroG-bygge innehåller endast 64-bitars (arm64) bibliotek, men den här enheten kör ett 32-bitars användarutrymme.
 
-Funktioner som kräver Conscrypt (kontologgning, streaming, BotGuard, spoofa videoströmmar, SponsorBlock, Return YouTube Dislike, etc.) kommer inte att fungera korrekt och kan orsaka uppspelningsproblem eller \"Kunde inte hitta en standard-SSL-leverantör\".
+Funktioner som kräver Conscrypt (kontoinloggning, streaming, BotGuard, spoofa videoströmmar, SponsorBlock, Return YouTube Dislike, etc.) kommer inte att fungera korrekt och kan orsaka uppspelningsproblem eller \"Kunde inte hitta en standard-SSL-leverantör\".
 
 Installera ARMv7 eller Universal APK istället."</string>
     <string name="abi_mismatch_download_armv7">Ladda ner ARMv7-APK</string>

@@ -5,7 +5,7 @@
 
 package org.microg.gms.phenotype
 
-// RE changes start
+// Morphe MicroG changes start
 import android.accounts.AccountManager
 import android.content.Context
 import android.content.pm.ApplicationInfo
@@ -39,11 +39,11 @@ import org.microg.gms.common.PackageUtils
 
 internal const val PHENOTYPE_LOG_TAG = "PhenotypeService"
 internal const val PHENOTYPE_CONTENT_AUTHORITY = "com.google.android.gms.phenotype"
-// RE changes start
+// Morphe MicroG changes start
 // Authority of our own ConfigurationProvider, as declared in the manifest. Change notifications
 // must use it: notifying the Google authority fails when no app provides it.
 internal const val PHENOTYPE_PROVIDER_AUTHORITY = "${BuildConfig.BASE_PACKAGE_NAME}.android.gms.phenotype"
-// RE changes end
+// Morphe MicroG changes end
 internal const val PHENOTYPE_INTERNAL_PACKAGE_PREFIX = "__internal."
 internal const val PHENOTYPE_WILDCARD_USER = "*"
 internal const val PHENOTYPE_CURRENT_TOKEN_PREFIX = "CURRENT:"
@@ -87,13 +87,13 @@ internal class PhenotypeException(
 internal fun Context.verifyPhenotypeCaller(callingPackage: String?) {
     if (Binder.getCallingUid() != Process.myUid()) {
         val uidPackages = packageManager.getPackagesForUid(Binder.getCallingUid()).orEmpty()
-        // RE changes start
+        // Morphe MicroG changes start
         if (uidPackages.any { isModdedGooglePackage(it, this) }) return
         if (callingPackage != null && isModdedGooglePackage(callingPackage, this)) return
         if (callingPackage != null && uidPackages.any {
             resolveTargetGooglePackage(it, this) == resolveTargetGooglePackage(callingPackage, this)
         }) return
-        // RE changes end
+        // Morphe MicroG changes end
         PackageUtils.getAndCheckCallingPackage(this, callingPackage)
     }
 }
@@ -101,14 +101,14 @@ internal fun Context.verifyPhenotypeCaller(callingPackage: String?) {
 internal fun Context.assertPhenotypeFirstParty() {
     if (Binder.getCallingUid() != Process.myUid()) {
         val uidPackages = packageManager.getPackagesForUid(Binder.getCallingUid()).orEmpty()
-        // RE changes start
+        // Morphe MicroG changes start
         if (uidPackages.any { isModdedGooglePackage(it, this) }) return
-        // RE changes end
+        // Morphe MicroG changes end
         PackageUtils.assertGooglePackagePermission(this, GooglePackagePermission.APP_CERT)
     }
 }
 
-// RE changes start
+// Morphe MicroG changes start
 internal fun isModdedGooglePackage(packageName: String, context: Context? = null): Boolean {
     if (packageName.startsWith("app.morphe.") ||
             packageName.startsWith("app.revanced.") ||
@@ -183,7 +183,7 @@ internal fun Context.installedGoogleClones(
     if (original == info.packageName || original == Constants.GOOGLE_GMS_PACKAGE_NAME) null
     else original to info.packageName
 }.groupBy({ it.first }, { it.second })
-// RE changes end
+// Morphe MicroG changes end
 
 internal fun Context.assertPhenotypeNamespaceAccess(
     database: PhenotypeDatabase,
@@ -193,7 +193,7 @@ internal fun Context.assertPhenotypeNamespaceAccess(
     Log.d(PHENOTYPE_LOG_TAG, "assertPhenotypeNamespaceAccess: targetPkg=$packageName, caller=$callingPackage, uid=${Binder.getCallingUid()}")
     if (Binder.getCallingUid() == Process.myUid()) return
     val uidPackages = packageManager.getPackagesForUid(Binder.getCallingUid()).orEmpty()
-    // RE changes start
+    // Morphe MicroG changes start
     if (uidPackages.any { isModdedGooglePackage(it, this) }) return
     if (callingPackage != null && isModdedGooglePackage(callingPackage, this)) return
     if (packageName.isNullOrEmpty()) return
@@ -204,7 +204,7 @@ internal fun Context.assertPhenotypeNamespaceAccess(
         targetCaller == targetPkg.substringBefore('#') ||
         targetCaller == targetPkg.substringAfter('#', "")
     )) return
-    // RE changes end
+    // Morphe MicroG changes end
     if (PackageUtils.callerHasGooglePackagePermission(this, GooglePackagePermission.APP_CERT)) return
     val namespace = packageName.substringBefore('#')
     val owner = packageName.substringAfter('#', "")
@@ -414,4 +414,4 @@ internal fun Context.notifyPhenotypeChange(packageName: String?) {
         Log.w(PHENOTYPE_LOG_TAG, "Failed to notify configuration change", e)
     }
 }
-// RE changes end
+// Morphe MicroG changes end

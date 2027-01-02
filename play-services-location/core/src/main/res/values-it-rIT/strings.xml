@@ -54,7 +54,7 @@
     <string name="pref_location_timeline_summary">"Registra periodicamente le informazioni sulla tua posizione e rendile disponibili alla cronologia di Google Maps."</string>
     <string name="pref_location_timeline_upload_title">Sincronizza con l\'account Google</string>
     <string name="pref_location_timeline_upload_summary">"Sincronizza la cronologia delle posizioni con i server Google, in modo che possa essere visualizzata su altri dispositivi."</string>
-    <!-- RE strings -->
+    <!-- Morphe MicroG strings -->
     <string name="prefcat_location_maps_title">Google Maps</string>
     <string name="pref_map_engine_title">Motore di rendering mappe</string>
     <!-- "Mapbox (MapLibre)" must be left untranslated .-->

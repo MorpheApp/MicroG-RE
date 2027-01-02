@@ -25,11 +25,11 @@ class DroidGuardHandleImpl(private val context: Context, private val packageName
     private var flow: String? = null
     private var handleProxy: HandleProxy? = null
     private var handleInitError: Throwable? = null
-    // RE changes start
+    // Morphe MicroG changes start
     private val initLock = Any()
     private var initDone = false
     private var closeRequested = false
-    // RE changes end
+    // Morphe MicroG changes end
 
     override fun init(flow: String?) {
         Log.d(TAG, "init($flow)")
@@ -65,7 +65,7 @@ class DroidGuardHandleImpl(private val context: Context, private val packageName
             Log.w(TAG, "Error during handle init", e)
             this.handleInitError = e
         }
-        // RE changes start
+        // Morphe MicroG changes start
         synchronized(initLock) {
             initDone = true
             if (closeRequested) {
@@ -81,7 +81,7 @@ class DroidGuardHandleImpl(private val context: Context, private val packageName
             }
             this.condition.open()
         }
-        // RE changes end
+        // Morphe MicroG changes end
         if (handleInitError == null) {
             try {
                 val `object` = handleProxy!!.handle.javaClass.getDeclaredMethod("rb").invoke(handleProxy.handle) as? Parcelable?
@@ -105,11 +105,11 @@ class DroidGuardHandleImpl(private val context: Context, private val packageName
 
     override fun snapshot(map: MutableMap<Any?, Any?>): ByteArray {
         Log.d(TAG, "snapshot($map)")
-        // RE changes start
+        // Morphe MicroG changes start
         if (!condition.block(INIT_TIMEOUT_MS)) {
             return FallbackCreator.create(flow, context, map, IllegalStateException("Handle init timed out"))
         }
-        // RE changes end
+        // Morphe MicroG changes end
         handleInitError?.let { return FallbackCreator.create(flow, context, map, it) }
         val handleProxy = this.handleProxy ?: return FallbackCreator.create(flow, context, map, IllegalStateException())
         return try {
@@ -125,7 +125,7 @@ class DroidGuardHandleImpl(private val context: Context, private val packageName
 
     override fun close() {
         Log.d(TAG, "close()")
-        // RE changes start
+        // Morphe MicroG changes start
         if (!condition.block(INIT_TIMEOUT_MS)) {
             synchronized(initLock) {
                 if (!initDone) {
@@ -135,7 +135,7 @@ class DroidGuardHandleImpl(private val context: Context, private val packageName
                 }
             }
         }
-        // RE changes end
+        // Morphe MicroG changes end
         try {
             handleProxy?.close()
         } catch (e: Exception) {
@@ -148,9 +148,9 @@ class DroidGuardHandleImpl(private val context: Context, private val packageName
     companion object {
         private const val TAG = "GmsGuardHandleImpl"
         private val LOW_LATENCY_ENABLED = false
-        // RE changes start
+        // Morphe MicroG changes start
         private const val INIT_TIMEOUT_MS = 60_000L
-        // RE changes end
+        // Morphe MicroG changes end
         private val NOT_LOW_LATENCY_FLOWS = setOf("ad_attest", "attest", "checkin", "federatedMachineLearningReduced", "msa-f", "ad-event-attest-token")
     }
 }
