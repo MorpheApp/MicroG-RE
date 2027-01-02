@@ -26,9 +26,12 @@
     <string name="self_check_name_permission">%1$s साठी परवानगी द्या</string>
     <string name="self_check_name_permission_interact_across_profiles">कार्य प्रोफाइलशी संवाद साधण्याची परवानगी:</string>
     <string name="self_check_resolution_permission">परवानगी देण्यासाठी येथे स्पर्श करा. परवानगी न दिल्यास, अनुप्रयोग गैरवर्तन करू शकतात.</string>
+    <string name="about_root_title">microG UI डेमो</string>
     <string name="about_root_summary">सारांश</string>
     <string name="about_root_version">आवृत्ती v0.1.0</string>
+    <string name="about_root_libraries">समाविष्ट लायब्ररी</string>
     <!--Settings About-->
+    <string name="about_morphe_description">Morphe हा ओपन-सोर्स प्रकल्प आहे, जो पॅचेसद्वारे Android ॲप्समध्ये बदल करण्यासाठी तयार केला आहे</string>
     <string name="about_morphe_links">अधिकृत लिंक्स</string>
     <string name="about_morphe_donate">देणगी द्या</string>
     <string name="about_morphe_website">वेबसाइट</string>

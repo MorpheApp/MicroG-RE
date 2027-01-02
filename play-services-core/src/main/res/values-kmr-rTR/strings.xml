@@ -4,6 +4,16 @@
   ~ SPDX-License-Identifier: Apache-2.0
   -->
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="dialog_title_remove_account">Hesabê rake</string>
+    <string name="dialog_message_remove_account">"Ma tu bi rastî dixwazî vê hesabê rakî?
+
+Hin karûbar û fonksiyon dê nebin peyda
+
+Daneyên te wenda nabin"</string>
+    <string name="dialog_confirm_button">Rake</string>
+    <string name="dialog_cancel_button">Betal bike</string>
+    <string name="snackbar_remove_account">Hesab %s hat rakirin</string>
+    <string name="snackbar_undo_button">Vegerîne</string>
     <string name="gms_settings_name">Mîhengên MicroG</string>
     <string name="gms_settings_summary">Karûbarên MicroG saz bikin.</string>
     <string name="just_a_sec">Tenê çirkekê…</string>
@@ -13,6 +23,7 @@
     <string name="account_manager_title">Rêveberê Hesabê Google</string>
     <string name="sorry">Bibore…</string>
     <string name="auth_before_connect">Hesaba Google bi microG ve girê bide.\n\nWerin em bi hesabekî Google ve girê bidin, tombola <b>Sign in</b> an jî tombola <b>Huawei</b> bikar bînin heke amûra we ya vê hilberînerê be. Bi tekanîna yek ji tombolan, hûn ê werin veguhastin rûpelê têketina hesabê xwe.</string>
+    <string name="auth_sign_in">Têkeve</string>
     <string name="auth_connecting">"Cîhaza we têkiliyek bi serverên Google re çêdike da ku hûn têkevin.
 
 Ev dikare çend çirkan bidome."</string>
@@ -25,13 +36,16 @@ Paşê carek din biceribînin."</string>
     <string name="auth_finalize">"Cîhaza we bi Google re têkilî daynin da ku agahdariyan li hesabê we tomar bike.
 
 Ev dikare çend deqîqan bidome."</string>
+    <string name="allow">Destûr bide</string>
+    <string name="deny">Red bike</string>
+    <string name="auth_notification_title">Pêdivî bi pejirandinê heye</string>
     <string name="auth_notification_content"><xliff:g example="F-Droid">%1$s</xliff:g> hewceyî desthilatdariya we ye ku bigihîje hesabê we yê Google.</string>
     <string name="auth_package_override_request_title">Rê bide <b><xliff:g example="F-Droid">%1$s</xliff:g></b> gihîştina îmtiyazdar ji bo <xliff:g example="account@example.com">%2$s</xliff:g>?</string>
     <string name="auth_package_override_request_message"><b><xliff:g example="F-Droid">%1$s</xliff:g></b> dixwaze gihîştina hesabê we bike wekî ku ew <b><xliff:g example="F-Droid">%2$s</xliff:g> ji aliyê <xliff:g example="F-Droid Inc.">%3$s</xliff:g></b> be. Ev dikare gihîştineke îmtiyazdar ji bo hesabê we bide.</string>
     <string name="auth_action_notification_channel_name">Hişyariyên hesabê Google</string>
     <string name="auth_action_notification_channel_description">Dema ku yek ji hesabên we yên Google hewceyî sazkirina zêde ye berî ku bê bikaranîn an jî dema ku hesabek bi microG re ne hevaheng e, agahdar dike.</string>
     <string name="auth_action_notification_title">Çalakiyek ji bo hesabê pêwîst e</string>
-    <string name="auth_action_notification_content">Hesaba Google a te pêdiviya bi mîsalkirina zêde heye.</string>
+    <string name="auth_action_notification_content">Hesaba Google a te pêdiviya bi sazkirina zêde heye.</string>
     <string name="auth_action_reauth_notification_title">Çalakiyên hesab pêwîst in</string>
     <string name="auth_action_activity_header">Sazkirina hesaba xwe ya Google bi dawî bike</string>
     <string name="auth_action_activity_explanation">Ji bo ku tu bikar bînî hesaba xwe ya Google %s li ser vê ampirê, gavên xwarê temam bike.</string>
@@ -53,11 +67,20 @@ Ji kerema xwe şîfreyek, PINek, an qulkirineke şablonê bicihkînin."</string>
     <string name="auth_family_link_title">Supervizyona Family Link pişkirîne</string>
     <string name="auth_family_link_message">%1$s hilbijêre da ku pişkirîne ku Family Link li ser Android vê hesabê supervize dike. Ger Google supervizyonê bixwaze, MicroG dikare daxwazên têketina appên rêyî bide dîsa bêyî ku ID-ya amûrê ya xwe bişîne. Family Link vemaye.</string>
     <string name="auth_family_link_mismatch">Supervizyona Family Link ji bo %1$s li ser vê amûrê nehat pişkirîn.</string>
+    <string name="signin_picker_title">Hesabekê hilbijêre</string>
     <string name="signin_picker_subtitle">ji bo berdewamkirinê ber bi <xliff:g example="F-Droid">%1$s</xliff:g></string>
+    <string name="signin_picker_add_account_label">Hesabekî din zêde bike</string>
     <string name="signin_confirm_title">Rê bide ku tu di <xliff:g example="F-Droid">%1$s</xliff:g> de têkevî</string>
+    <string name="signin_confirm_button_text">Destûr bide û parve bike</string>
     <string name="signin_subtext_sharing">Ji bo berdewamkirinê, microG dê nav, navnîşana e-mailê û wêneyê profîlê Hesaba Google a we bi <xliff:g example="F-Droid">%1$s</xliff:g> parve bike.</string>
+    <string name="perm_status_broadcast_label">guhdarîkirina weşanên rewşa navxweyî</string>
+    <string name="perm_gsf_read_gservices_label">xwendina mîhengên karûbarê Google</string>
+    <string name="perm_c2dm_receive_label">guhdarîkirina peyamên C2DM</string>
+    <string name="perm_c2dm_send_label">şandina peyamên C2DM ji appên din re</string>
+    <string name="perm_gtalk_svc_label">danûstendina peyaman û wergirtina agahdariyên hevdemkirinê ji serverên Google</string>
+    <string name="perm_extended_access_label">Gihîştina berfireh a karûbarên Google</string>
     <string name="perm_provision_label">xizmetên microG amade bike</string>
-    <string name="perm_provision_description">Rêwîyî dide aplikasyonê ku xizmetên microG bêyî destwerdana bikarhêner configure bike</string>
+    <string name="perm_provision_description">Destûrê dide appê ku xizmetên microG bêyî destwerdana bikarhêner mîheng bike</string>
     <string name="perm_car_speed_label">Leza erebeyê</string>
     <string name="perm_car_speed_description">"Gihîştina leza erebeya te"</string>
     <string name="perm_car_info_label">Agahiyên erebeyê</string>
@@ -79,7 +102,14 @@ Ji kerema xwe şîfreyek, PINek, an qulkirineke şablonê bicihkînin."</string>
     <string name="pick_place_title">Cihekî hilbijêre</string>
     <string name="place_picker_select_title">Vê cihî bijêre</string>
     <string name="place_picker_nearby_places">Cihên nêzîk</string>
+    <string name="network_type_mobile">Torê mobîl</string>
+    <string name="network_type_wifi">Wi-Fi</string>
+    <string name="network_type_roaming">Roaming</string>
+    <string name="network_type_other">Torên din</string>
     <!-- Self check -->
+    <string name="self_check_cat_fake_sig">Piştgiriya sexte kirina îmzeyê</string>
+    <string name="self_check_cat_gms_packages">Pakêtên sazkirî</string>
+    <string name="self_check_cat_system">Sîstem</string>
     <string name="self_check_name_system_spoofs">Sîstema spoof dike signature: </string>
     <string name="self_check_resolution_system_spoofs">Ji kerema xwe belgeyên derbasî kontrol bike ka kîjan gav pêwîst in.</string>
     <string name="self_check_pkg_gms">Xizmetên microG</string>
@@ -92,13 +122,22 @@ Ji kerema xwe şîfreyek, PINek, an qulkirineke şablonê bicihkînin."</string>
     <string name="self_check_name_battery_optimizations">Optimîzasyonên bateriyê yên hatine paşguhkirin:</string>
     <string name="self_check_resolution_battery_optimizations">Li vir bitikîne da ku optimîzasyonên bateriyê bêçalak bikî. Heke tu vê nekî, dibe ku aplikasyon ne rast bixebitin.</string>
     <!-- Settings strings -->
+    <string name="prefcat_about">Derbarê</string>
+    <string name="prefcat_details">Hûrgulî</string>
+    <string name="cond_gcm_bat_title">Optimîzasyonên bataryayê çalak in</string>
     <string name="cond_gcm_bat_summary">Te Cloud Messaging çalak kir lê optimîzasyonên bateriyê ji bo Servîsên microG çalak in. Ji bo ku agahdariyên push bigihîjin, divê tu optimîzasyonên bateriyê paşguh bikî.</string>
+    <string name="cond_gcm_bat_action">Optimîzasyonan paşguh bike</string>
+    <string name="cond_perm_title">Destûr tune ye</string>
     <string name="prefs_account">Mînasên hesabê</string>
-    <string name="prefs_account_privacy">Agahiyên kesane &amp; dîmenê taybet</string>
-    <string name="prefs_account_security">Temamkirina nasnameyê &amp; ewlehî</string>
+    <string name="prefs_account_privacy">Agahiyên kesane &amp; nepenî</string>
+    <string name="prefs_account_security">Têketin &amp; ewlehî</string>
+    <string name="pref_auth_trust_google_title">Ji bo destûrên appan Google bawer bike</string>
     <string name="pref_auth_trust_google_summary">Dema ku bêçalak be, berî ku daxwaza authorization-a aplikasyonekê ji Google re were şandin, ji bikarhêner re tê pirsîn. Heke ev bêçalak be, hinek aplikasyon dê li ser bikarhîstina hesabê Google bi ser nekevin.</string>
+    <string name="pref_auth_visible_title">Bihêle appan hesab bibînin</string>
     <string name="pref_auth_visible_summary">Gava tê aktîvkirin, hemû aplikasyonên li ser vê amûrê dê bikaribin navnîşana e-peyama Hesabên Google ên we bêyî destûra pêşîn bibînin.</string>
+    <string name="pref_auth_include_android_id_title">Bi qeydkirina amûrê bipejirîne</string>
     <string name="pref_auth_include_android_id_summary">Dema bêkar kirin, daxwazên pejirandinê nayên girêdan bi qeydkirina ampirî, ku dibe ku rê bide ampirên nayên pejirandî têkevin, lê dibe ku encamên nayên pêşbînî bikeve.</string>
+    <string name="pref_auth_strip_device_name_title">Ji bo pejirandinê navê amûrê paqij bike</string>
     <string name="pref_auth_strip_device_name_summary">Dema were aktive kirin, daxwazên pejirandinê navê ampirî nayên navda, ku dibe ku rê bide ampirên nayên pejirandî têkevin, lê dibe ku encamên nayên pêşbînî bikeve.</string>
     <string name="pref_auth_two_step_verification_title">Daxwazên pejirandina du-qalan werbigire</string>
     <string name="pref_auth_two_step_verification_summary">Dema were aktive kirin, ampir dikare daxwazên pejirandina du-qalan ji Google werbigire (Cloud Messaging pêwîst e).</string>
@@ -106,11 +145,20 @@ Ji kerema xwe şîfreyek, PINek, an qulkirineke şablonê bicihkînin."</string>
     <string name="pref_auth_allow_find_devices_summary">Dema were aktive kirin, ampir dikare bersiva agahdariyên \"Find My Device\" ji Google bide (Cloud Messaging pêwîst e).</string>
     <string name="pref_auth_trust_package_override_request_title">Reqariyên îzinê yên ji hemû sepanan bi awayekî otomatîk qebûl bike</string>
     <string name="pref_auth_trust_package_override_request_summary">Gava hatî çalakkirin, ew bi xwe ve dialogên daxwaza tokenên gihîştina hesabê Google ji aplikasyonên ku bi MicroG re nayên qederkirin, qebûl dike.</string>
-    <string name="pref_checkin_enable_summary">Ampirê we di xizmetên Google de qeydkirine û nasnameyeke taybet a ampirî çêdike. microG bîtên nasîner ji pêyên qeydkirinê j bibliographic navê hesabê we yê Google jê dibere.</string>
+    <string name="pref_checkin_enable_summary">Amûra we di xizmetên Google de qeyd dike û nasnameyeke taybet a amûrê çêdike. microG ji daneyên qeydkirinê, ji bilî navê hesabê we yê Google, hemû bîtên nasîner jê dibe.</string>
+    <string name="pref_device_registration_android_id">Android ID</string>
+    <string name="checkin_not_registered">Qeyd nebûye</string>
     <string name="checkin_last_registration">Qeydkirina dawî: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>
+    <string name="checkin_enable_switch">Amûrê qeyd bike</string>
+    <string name="pref_info_status">Rewş</string>
     <string name="pref_accounts_title">Hesab</string>
     <string name="pref_game_accounts_title">Hesabên Lîstikên Google</string>
+    <string name="pref_accounts_summary">Hesabên Google zêde bike û birêve bibe</string>
     <string name="prefcat_accounts_settings_title">Nastîn</string>
+    <string name="prefcat_accounts_login_accounts_title">Têketî</string>
+    <string name="prefcat_accounts_options_title">Vebijark</string>
+    <string name="pref_accounts_manage_accounts_title">Hesaban birêve bibe</string>
+    <string name="pref_accounts_manage_accounts_summary">Birêvebirina hesabên amûrê veke</string>
     <string name="prefcat_accounts_backup_title">Backupa hesabê</string>
     <string name="pref_accounts_backup_title">Hesaban backup bike</string>
     <string name="pref_accounts_backup_summary">Hesabên Google bişîne nav dosyeyekê</string>
@@ -123,9 +171,19 @@ Ji kerema xwe şîfreyek, PINek, an qulkirineke şablonê bicihkînin."</string>
     <string name="snackbar_accounts_restored">%1$d hesab(an) hatin vegerandin</string>
     <string name="snackbar_accounts_export_failed">Backup bi nevegerî</string>
     <string name="snackbar_accounts_import_failed">Geriandina bi nevegerî</string>
+    <string name="prefcat_youtube_activity">Çalakiya YouTube</string>
+    <string name="pref_manage_all_history">Hemû dîrokê birêve bibe</string>
+    <string name="pref_data_in_youtube">Daneyên te li YouTube</string>
+    <string name="pref_accounts_login_accounts_summary">Hesab tenê li ser vê amûrê tê tomarkirin û hilanîn. Ji bo rakirina hesabekê ji vê amûrê bi awayekî daîmî, li ser wê bitikîne</string>
+    <string name="pref_privacy_title">Nepenîtî</string>
+    <string name="pref_privacy_summary">Mîhengên nepenîtiyê ji bo pejirandin û appan</string>
     <string name="auth_add_account">Hesabê Zêde Bike</string>
+    <string name="prefcat_applications">Appan</string>
+    <string name="prefcat_authentication">Pejirandin</string>
     <string name="pref_add_account_summary">Hesaba Google zêde bike</string>
     <string name="pref_gcm_enable_mcs_summary">Cloud Messaging dabeşkerê agahdarkirinên push e ku ji hêla gelek sepanên third-party ve tê bikaranîn. Ji bo bikaranîna wê, divê hûn tomarkirina amûrê çalak bikin.</string>
+    <string name="pref_gcm_confirm_new_apps_title">Appên nû bipejirîne</string>
+    <string name="pref_gcm_confirm_new_apps_summary">Berî ku appek nû qeyd bike da ku agahdariyên push bistîne, bipirse</string>
     <string name="pref_gcm_background_notification_title">Agahdariya paşperdê</string>
     <string name="pref_gcm_background_notification_summary">Agahdariya mayî veşêre bêyî ku agahdariyên nûvekirinê bigire</string>
     <string name="pref_about_title">Derbarê MicroG de</string>
@@ -133,11 +191,12 @@ Ji kerema xwe şîfreyek, PINek, an qulkirineke şablonê bicihkînin."</string>
     <string name="hide_launcher_icon_dialog_message">Heke hatîn çalakkirin, MicroG dê di launcher-a appên te de veşartî be. MicroG dikare ji agahiyên appê yên di lîsteya appên sîstemê ya amûrê de bê vekirin.</string>
     <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
     <string name="hide_launcher_icon_switch_title">Biguhereye buildê bê-îkon?</string>
-    <string name="hide_launcher_icon_switch_message">Ev avahî nikare îkona xwe veşêre. Ji bo veşandina wê, MicroG dê avahiya bê-îkonê ji GitHub daxîne û li ser vê yekê instalação bike. Hesab û mîhengên we tên parastin.\n\nPiştre, MicroG ji rûpela agahiyên Aplikasyonê di mîhengên amûrê xwe de veke.</string>
-    <string name="hide_launcher_icon_switch_action">Daxîne û instalação bike</string>
+    <string name="hide_launcher_icon_switch_message">Ev avahî nikare îkona xwe veşêre. Ji bo veşandina wê, MicroG dê avahiya bê-îkonê ji GitHub daxîne û li ser vê yekê saz bike. Hesab û mîhengên we tên parastin.\n\nPiştre, MicroG ji rûpela agahiyên appê di mîhengên amûrê xwe de veke.</string>
+    <string name="hide_launcher_icon_switch_action">Daxîne û saz bike</string>
     <string name="hide_launcher_icon_updating_title">Ji kerema xwe li benda nûkirina appê bimîne</string>
     <string name="pref_language_title">Ziman</string>
     <string name="pref_language_system_default">Defaulta sîstemê</string>
+    <string name="pref_github_summary">Depoya kodê ya çavkaniyê</string>
     <string name="pref_update_title">Ji bo nûkariyeyan kontrol bike</string>
     <string name="pref_update_summary">Li GitHub lê bigere ka versiyoneke nû heye yan na.</string>
     <string name="pref_app_settings_title">Mîhenganên Appê</string>
@@ -197,17 +256,38 @@ Ji kerema xwe şîfreyek, PINek, an qulkirineke şablonê bicihkînin."</string>
     <string name="update_notification_permission_not_now">Ne niha</string>
     <string name="update_notification_permission_open_settings">Mîhengên veke</string>
     <string name="update_notification_permission_dont_show_again">Dîsa nîşan nede</string>
+    <string name="gcm_unregister_app">Qeydê betal bike</string>
+    <string name="gcm_no_message_yet">Heta niha tu peyam nehatine wergirtin</string>
     <string name="gcm_last_message_at">Nameya dawî: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>
+    <string name="gcm_registered">Qeydkirî</string>
     <string name="gcm_registered_since">Ji <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g> ve hatî tomarkirin</string>
     <string name="gcm_unregister_confirm_title"><xliff:g example="F-Droid">%1$s</xliff:g> ji tomarkirinê derxe?</string>
-    <string name="gcm_unregister_confirm_message">Hinek aplikasyon bi xwe neyên tekrar-têqeykirin û/an veguherîneke xwe ya destî naxînin. Ev aplikasyon dibe ku piştî jêhatineqeykirinê rast nekarin.\nBidomîne?</string>
+    <string name="gcm_unregister_confirm_message">Hinek app bi xwe ji nû ve qeyd nabin û/an vebijarkek destî ji bo wan pêşkêş nakin. Ev app dibe ku piştî betalkirina qeydkirinê rast nexebitin.\nBidomîne?</string>
     <string name="gcm_unregister_after_deny_message">Te destûr neda aplikasyonekî ku ji berê ve hatibû qeydkirin ji bo agahdariyên push.\nMa tu dixwazî niha wê jê bikişînî da ku di pêşerojê de peyamên push wernegrin?</string>
     <string name="gcm_messages_counter">Namey: <xliff:g example="123">%1$d</xliff:g> (<xliff:g example="12345">%2$d</xliff:g> bytes)</string>
+    <string name="gcm_network_state_disconnected">Girêdayî nîne</string>
     <string name="gcm_network_state_connected">Ji <xliff:g example="2 hours ago">%1$s</xliff:g> ve têkiliyê daye</string>
     <string name="gcm_enable_switch">Agahdarkirinên push werbike</string>
     <string name="gcm_allow_app_popup">Rê bide <xliff:g example="F-Droid">%1$s</xliff:g> ku ji bo agahdariyên push qeyd bibe?</string>
+    <string name="pref_push_app_allow_register_title">Qeydkirinê bide</string>
     <string name="pref_push_app_allow_register_summary">Destûr bide aplikasyonî ku ji bo agahdariyên push xwe qeydkirine.</string>
+    <string name="pref_push_app_wake_for_delivery_title">Dema peyamek push tê, appê bide destpêkirin</string>
     <string name="pref_push_app_wake_for_delivery_summary">Aplikasyonê di paşbingavê de destpê bike da ku peyamên push ên hatine werbigire.</string>
+    <string name="prefcat_push_apps_title">Appên ku agahdariyên push bikar tînin</string>
+    <string name="prefcat_push_apps_registered_title">Appên qeydkirî</string>
+    <string name="prefcat_push_apps_unregistered_title">Appên neqeydkirî</string>
+    <string name="prefcat_gcm_registers">Qeyd</string>
+    <string name="prefcat_advanced">Pêşketî</string>
+    <string name="pref_gcm_remove_registers">Hemû appên qeydkirî rake</string>
+    <string name="pref_gcm_remove_registers_summary">Tenê dema ku di qeydkirina appekê an wergirtina agahdariyan de pirsgirêk hebe, vê vebijêrkê bikar bîne</string>
+    <string name="gcm_remove_registers_dialog_title">Hemû qeydan rakin?</string>
+    <string name="gcm_remove_registers_dialog_message">"Ev ê hemû appên qeydkirî ji wergirtina agahdariyên push bi carekê rake
+
+Ji bo qeydkirina appan securityToken û AndroidID-yeke nû hewce ye. Rewşa qeydkirina amûrê kontrol bike
+
+Hin app piştî vê çalakiyê dibe ku nikaribin dîsa qeyd bibin. Dibe ku hewce be ku daneyên van appan paqij bikî berî ku ew dîsa daxwaza qeydkirinê bikin"</string>
+    <string name="gcm_remove_registers_toast_message">Hemû app ji agahdariyên push hatin rakirin</string>
+    <string name="prefcat_push_networks_title">Torên ku ji bo agahdariyên push bikar tên</string>
     <string name="safetynet_intro">Google SafetyNet pergaleke sertîfikasyona amîrê ye, ku piştrast dike ku amîr bi awayekî rast ewle ye û bi Android CTS re li hev tê. Hin sepan ji bo sedemên ewlehiyê an wekî şertekî pêşîn ji bo parastina li dijî destkarîyan SafetyNetê bikar tînin.\n\nmicroG GmsCore jimsaziyeke belaş a SafetyNetê dihewîne, lê servera fermî daxwaz dike ku daxwazên SafetyNet bi rêya pergala xwedî DroidGuard bên îmzekirin.</string>
     <string name="safetynet_enable_switch">Rê bide şahidiyên amîrê</string>
     <string name="pref_safetynet_test_title">Testkirina şahidiya SafetyNet</string>
@@ -224,13 +304,130 @@ Ji kerema xwe şîfreyek, PINek, an qulkirineke şablonê bicihkînin."</string>
     <string name="pref_device_attestation_app_allow_requests_summary">Rê bide ku app daxwaza device attestationê bike</string>
     <string name="menu_clear_recent_requests">Daxwazên dawî paqij bike</string>
     <string name="safetynet_last_run_at">Bikaranîna dawî: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>
+    <string name="profile_name_native">Xwerû</string>
+    <string name="profile_name_real">Rastî</string>
+    <string name="profile_name_user">Taybet: %s</string>
+    <string name="profile_name_auto">Otomatîk: %s</string>
+    <string name="profile_name_system">Sîstem: %s</string>
+    <string name="pref_device_registration_import_custom_profile_title">Profîla taybet import bike</string>
+    <string name="pref_device_registration_serial_title">Serial</string>
+    <string name="pref_device_registration_import_custom_profile_summary">Profîla amûrê ji pelê import bike</string>
+    <string name="pref_device_registration_select_profile_title">Profîlê hilbijêre</string>
+    <string name="pref_device_registration_device_profile_category">Profîla amûrê</string>
     <string name="pref_safetynet_recent_uses">Bikaranînên dawî</string>
     <string name="pref_safetynet_recent_attestation_summary">Piştekirandin: %s</string>
     <string name="pref_safetynet_recent_recaptcha_summary">ReCaptcha: %s</string>
     <string name="pref_safetynet_recent_recaptcha_enterprise_summary">ReCaptcha Enterprise: %s</string>
+    <string name="pref_safetynet_recent_copy_json">JSON JWS data kopî bike</string>
+    <string name="pref_safetynet_recent_advice">Şîret</string>
+    <string name="pref_safetynet_recent_eval_type">Cureyê nirxandinê</string>
+    <string name="pref_safetynet_recent_response_status">Rewşa bersivê</string>
+    <string name="pref_safetynet_recent_cat_response">Daneyên bersivê</string>
+    <string name="pref_safetynet_recent_cat_request">Daneyên daxwazê</string>
+    <string name="pref_safetynet_recent_nonce">Nonce (Hex)</string>
+    <string name="pref_safetynet_recent_request_time">Dema daxwazê</string>
+    <string name="pref_safetynet_recent_request_type">Cureyê daxwazê</string>
+    <string name="pref_safetynet_recent_cat_basic">Daneyên bingehîn</string>
+    <string name="pref_safetynet_recent_token">Token</string>
+    <string name="pref_safetynet_recent_copied">Li clipboardê hat kopîkirin!</string>
+    <string name="pref_safetynet_test_integrity_cts_passed">Integrity û CTS derbas bûn</string>
+    <string name="pref_safetynet_test_cts_failed">CTS têk çû</string>
+    <string name="pref_safetynet_test_integrity_failed">Integrity têk çû</string>
+    <string name="pref_safetynet_test_not_completed">Hê temam nebûye</string>
+    <string name="pref_safetynet_test_no_result">Encam tune</string>
+    <string name="pref_safetynet_test_invalid_json">JSON-a nederbasdar</string>
+    <string name="push_notifications_summary_off">NEÇALAK</string>
+    <string name="push_notifications_summary_automatic">ÇALAK / Otomatîk: %s</string>
+    <string name="push_notifications_summary_manual">ÇALAK / Bi destan: %s</string>
+    <string name="push_notifications_summary_values_seconds">%s çirke</string>
+    <string name="push_notifications_summary_values_minutes">%s deqîqe</string>
+    <string name="pref_vending_licensing_category">Google Play Licensing</string>
+    <string name="pref_vending_licensing_enable_switch">Bersivê daxwazên verastkirina lîsansê bide</string>
+    <string name="pref_vending_license_enable_summary">Hin app hewce ne ku verastkirina ku we ew li Google Play kirine bidin. Dema ku appek daxwaz bike, microG dikare belgeya kirînê ji Google daxe. Heke neçalak be, an heke hesabek Google zêde nebe, daxwazên verastkirina lîsansê tên paşguhkirin.</string>
+    <string name="pref_vending_licensing_purchase_free_apps_switch">Appên belaş bixweber li pirtûkxaneyê zêde bike</string>
+    <string name="pref_vending_licensing_purchase_free_apps_summary">Appên belaş dibe ku kontrol bikin ka ji Google Play hatine daxistin. Appên belaş bixweber li pirtûkxaneya hesaba xwe zêde bike da ku ji bo hemû appên belaş ên ku niha ji te re peyda ne, her dem kontrolê derbas bike.</string>
+    <string name="pref_vending_feature_delivery">Google Play Feature Delivery</string>
+    <string name="pref_vending_split_install_switch">Sazkirina pêkhateyan li ser daxwazê</string>
+    <string name="pref_vending_licensing_split_install_summary">Destûrê bide appan ku pêkhateyên zêdetir daxin û saz bikin</string>
+    <string name="feedback_disabled">Pêşniyar niha ne mimkun e</string>
+    <string name="backup_disabled">Hilanîna ehtiyatê niha ne mimkun e</string>
+    <string name="pref_vending_billing_category">Google Play Billing</string>
+    <string name="pref_vending_billing_enable_switch">Daxwazên billing birêve bibe</string>
+    <string name="pref_vending_billing_enable_summary">Dema çalak bibe, hin app dikarin kirînan temam bikin an abonetiyan bi karûbara Google Play Billing dest pê bikin.</string>
+    <string name="pref_vending_billing_note_experimental">Ev taybetmendî ezmûnî ye û dibe ku bibe sedema windabûna pereyan. Hûn hatine hişyarkirin.</string>
+    <string name="pref_vending_billing_note_licensing">Hin app dibe ku hewce bike ku hûn ji bo verastkirina kirînên xwe, verastkirina lîsansê jî çalak bikin.</string>
+    <string name="pref_vending_asset_delivery_category">Google Play Asset Delivery</string>
+    <string name="pref_vending_asset_delivery_switch">Radestkirina assetan li ser daxwazê çalak bike</string>
+    <string name="pref_vending_asset_delivery_summary">Dema ku appên ku Play Asset Delivery bikar tînin daxwaz bikin, assetên zêdetir daxe</string>
+    <string name="pref_vending_asset_device_sync_summary">Appên ku Play Asset Delivery bikar tînin, li gor agahiyên amûra ku niha tê bikaranîn, dê assetên zêdetir daxin.</string>
+    <string name="pref_vending_asset_device_sync_switch">Hevdemkirina agahiyên amûrê çalak bike</string>
+    <string name="pref_workprofile_create_account">Sazkirina hesabê karê bide</string>
+    <string name="pref_workprofile_intro">Dema ku profîleke karê ji bo cihê xebatê an saziya perwerdehiyê saz dikî,
+        saz dibe ku ji bo daxistina appan ji bo wê profîlê bi Google ve girêbide.</string>
+    <string name="pref_workprofile_disclaimer">Berpirsiyariya te ye ku piştrast bikî ku bikaranîna te ya microG li gorî polîtikayên pargîdaniyê ye.
+        microG li ser bingeha herî baş tê peydakirin û nikare garantî neke ku bi tevahî wek ku tê hêvîkirin tevbigere.</string>
+    <string name="pref_auto_create_player">Qeydkirina hesabê Play Games bide</string>
+    <string name="pref_auto_create_player_intro">Dema ku lîstikan dilîzî, hûn hewce ne ku hesabek Play Games bikar bînin da ku bikevin hundur û karên bi lîstikê ve girêdayî wek serkeftin, tabloyên serkeftinê, arşîv û hwd. tomar bikin. Piştî neçalakkirinê, hesabên Google yên ku bi hesabek Play Games ve nehatine girêdan dê bixweber neyên qeydkirin, û lîstik nikare têkeve û bilîze.</string>
+    <string name="pref_allow_upload_game_played">Barkirina lîstikên hatine lîstin bide</string>
+    <string name="pref_allow_upload_game_played_summary">Dema neçalak be, lîstik piştî ketina lîstikê rewşa lîstina lîstikê ragihîne nake, û hin lîstik dibe ku nikaribin bikevin hundur.</string>
+    <string name="pref_change_default_game_player">Hesabê lîstikan biguherîne</string>
+    <string name="pref_change_default_game_player_summary">Hesabê xwerû yê lîstikan biguherîne &amp; hesabê her lîstikê jê biguherîne.</string>
+    <string name="pref_delete_game_account_data">Daneyên Play Games jê bibe</string>
+    <string name="pref_delete_game_account_data_summary">Hesabê Play Games &amp; hemû daneyan jê bibe &amp; daneyên her lîstikê yek bi yek jê bibe.</string>
     <string name="credentials_assisted_cancel">Betal bike</string>
+    <string name="credentials_assisted_continue">Berdewam bike</string>
+    <string name="credentials_assisted_confirmation_header">Tu tê têketin</string>
+    <string name="credentials_assisted_continue_as_user_button_label">Wek %1$s berdewam bike</string>
+    <string name="credentials_assisted_sign_back_title">Bi Google dîsa wek %1$s têkeve</string>
+    <string name="credentials_assisted_signin_consent_header">Wekî %1$s tê têketin</string>
+    <string name="credentials_assisted_signin_consent">Bi domandinê, Google dê nav, navnîşana e-nameyê û wêneya profîlê bi %1$s re parve bike. Politikaya Nepenîtiyê û Mercên Karûbarê yên %1$s binêre.</string>
+    <string name="credentials_assisted_signin_description">Hûn dikarin Têkeve bi Google di Hesabên xwe yên Google de birêve bibin.</string>
+    <string name="credentials_assisted_choose_account_label">Hesab hilbijêre</string>
     <string name="credentials_assisted_choose_account_subtitle">bo domandina li %1$s</string>
+    <string name="credentials_assisted_choose_account_error_tips">Nenormaliya hesabê</string>
+    <string name="credentials_assisted_signin_button_text_long">Bi Google re têkeve</string>
+    <string name="credentials_assisted_signin_add_account">Hesabê Zêde Bike</string>
+    <string name="credentials_service_sign_in_with_google_label">Bi Google re têkeve</string>
+    <string name="credentials_service_remote_custom_subtitle">Kilîta ewlehiyê, telefona jîr an tablet</string>
+    <string name="limited_services_dialog_information">Tu karûbarên microG Limited bikar tînî. Berevajî karûbarên asayî yên microG, ev guhertoya taybet tenê bi appên ku pirtûkxaneyên microG bikar tînin dixebite, ne yên li ser Google Play. Ev tê wateya ku piranîya appan van karûbaran paşguh dikin.</string>
+    <string name="limited_services_dialog_information_ack">Ez fêhm dikim</string>
+    <string name="games_achievement_list_title">Serkeftin</string>
+    <string name="games_achievements_empty_text">Ji bo vê lîstikê serkeftin tune</string>
+    <string name="games_api_access_denied">Ti hesabên li ser vê amûrê nikarin bigihîjin APIyên Lîstikan</string>
+    <string name="games_achievement_locked_content_description">kilît</string>
+    <string name="games_achievement_unlocked_content_description">vekirî</string>
+    <string name="games_achievement_extra_text">%1$s XP</string>
+    <string name="games_leaderboard_empty_text">Ji bo vê lîstikê tabloyên serkeftinê tune</string>
+    <string name="games_leaderboard_list_title">Rêzbendî</string>
+    <string name="games_leaderboards_score_label">Puan: %1$s</string>
+    <string name="games_snapshot_empty_text">Hîn tu tomarên lîstikê nehatine tomar kirin</string>
+    <string name="games_snapshot_choose_btn_text">hilbijêre</string>
+    <string name="games_snapshot_delete_btn_text">jêbirin</string>
+    <string name="games_delete_snapshot_dialog_title">Tomara lîstikê jêbibe</string>
+    <string name="games_delete_snapshot_dialog_message">Ma tu bi rastî dixwazî vê tomara lîstikê jê bibî?</string>
     <string name="games_delete_snapshot_dialog_cancel">Betal bide</string>
+    <string name="games_delete_snapshot_dialog_ok">Baş e</string>
+    <string name="games_delete_snapshot_error">Jêbirin serneket, paşê dîsa biceribîne</string>
+    <string name="games_state_description_signed_out">Derketî</string>
+    <string name="games_state_description_delete">Jêbibe</string>
+    <string name="games_change_button_text">Biguherîne</string>
+    <string name="games_change_default_account_section_title">Hesabê xwerû yê lîstikan biguherîne</string>
+    <string name="games_change_default_account_description">Hesabê xwerû: %1$s</string>
+    <string name="games_change_default_account_explanation">Ev hesab ji bo têketina otomatîk a lîstikan, tomarkirina pêşveçûna lîstikan û tomarkirina mîhengan tê bikaranîn. Guhertina hesabê xwerû an derketinê dibe ku pêşveçûn û mîhengên lîstikên we yên ku we lîstine ji nû ve bike.</string>
+    <string name="games_change_per_game_title">Hesabê li gorî lîstikê biguherîne</string>
+    <string name="games_change_per_game_description">Guhertina hesabê ji bo lîstikeke hilbijartî an derketina ji wê dibe ku pêşveçûn û mîhengên lîstikê ji nû ve bike.</string>
+    <string name="games_change_default_account_for_all_games_dialog_title">Ji bo hesabê xwerû yê nû vebijarkekê hilbijêre</string>
+    <string name="games_change_default_account_for_all_games_dialog_description">Hesabê xwerû yê niha: %1$s</string>
+    <string name="games_change_default_account_for_all_games_dialog_option_only_for_new_games_title"> Hesabê xwerû tenê ji bo lîstikên nû biguherîne </string>
+    <string name="games_change_default_account_for_all_games_dialog_option_only_for_new_games_description">Gihîştina pêşveçûn û mîhengên lîstikên we yên ku we lîstine winda nakin. Lê pêşveçûna we di navbera hesaban de dê were parve kirin.</string>
+    <string name="games_change_default_account_for_all_games_dialog_option_for_all_games_title"> Hesabê xwerû ji bo hemû lîstikan biguherîne </string>
+    <string name="games_change_default_account_for_all_games_dialog_option_for_all_games_description">Dibe ku gihîştina pêşveçûn û mîhengên lîstikên we yên ku we lîstine winda bibe. Em ê lîstikê ji nû ve bidin destpêkirin da ku guhertinên we bicîh bibin.</string>
+    <string name="games_change_default_account_for_all_games_dialog_option_sign_out_of_all_games_title"> Ji hemû lîstikan derkeve </string>
+    <string name="games_change_default_account_for_all_games_dialog_option_sign_out_of_all_games_description">Dibe ku gihîştina pêşveçûn û mîhengên lîstikên we yên ku we lîstine winda bibe. Em ê lîstikê ji nû ve bidin destpêkirin da ku guhertinên we bicîh bibin.</string>
+    <string name="games_change_per_game_dialog_title">Ji bo vê lîstikê vebijarkekê hilbijêre</string>
+    <string name="games_change_per_game_dialog_description">Guhertina hesabê an derketinê dibe ku pêşveçûn û mîhengên lîstikê ji nû ve bike</string>
+    <string name="games_change_per_game_dialog_option_use_player">%1$s bikar bîne</string>
+    <string name="games_change_per_game_dialog_option_use_player_snackbar_success_message">Hûn ê bi %1$s ve vê lîstikê bikevin</string>
     <string name="games_change_per_game_dialog_option_sign_out">Derkeve</string>
     <string name="games_change_per_game_dialog_option_sign_out_snackbar_success_message">Tu êdî ji vê lîstikê derketî</string>
     <string name="games_change_sign_out_of_all_games_snackbar_success_message">Tu êdî ji hemû lîstikan derketî</string>
@@ -314,6 +511,13 @@ Ji kerema xwe şîfreyek, PINek, an qulkirineke şablonê bicihkînin."</string>
     <string name="pref_passkey_manager_transport_bluetooth">Bluetooth</string>
     <string name="pref_passkey_manager_transport_hybrid">Hîbrîd</string>
     <string name="pref_passkey_manager_credential_id_format_internal">ID: %1$s</string>
+    <string name="self_check_cat_patched_apps">Appên patchkirî</string>
+    <string name="self_check_source_morphe">Patchên Morphe</string>
+    <string name="self_check_source_alternative">patchên alternatîf</string>
+    <string name="self_check_resolution_patched_app_installed">Appên ku %1$s bikar tînin nehatin dîtin. Ji kerema xwe appa guhartî patch bike û saz bike</string>
+    <string name="self_check_name_notifications">Agahdarî destûr hene</string>
+    <string name="self_check_resolution_notifications">Ji bo vekirina mîhengên agahdariyan li vir bitikîne. Agahdarî ji bo ku GcmService di paşzemînê de bimîne tên bikaranîn dema optîmîzasyona bataryayê çalak be an di şertên din de</string>
+    <string name="self_check_name_oem_restriction">Sînorkirinên pêvajoya paşzemînê</string>
     <string name="self_check_resolution_oem_restriction">Sîstema we dibe ku pêvajoyên li piştperdeyê sînordar bike. Li vir bitikîne da ku malpera Don\'t Kill My App! vebikî û hîn bibî ka çawa van sînordan radigihîne</string>
     <!-- Shown when MicroG 7 or older, which has another package name, is still installed. -->
     <string name="legacy_microg_title">MicroG ê kevin hîn jî hatî sazkirin e</string>
@@ -322,8 +526,10 @@ Ji kerema xwe şîfreyek, PINek, an qulkirineke şablonê bicihkînin."</string>
     <string name="legacy_microg_uninstall">Jêbibe</string>
     <string name="legacy_microg_notification_text">Xuya dike ku êdî tu aplikasyon wêyî bikar nakin. Ji bo jêbikşandinê lê bitikînin.</string>
     <string name="morphe_sign_in_with_google_microg_label">Bi rêya MicroG bi Google têkeve</string>
+    <string name="self_check_patched_app_installed">Bi %1$s dixebite</string>
+    <string name="self_check_action_download_morphe">Morphe bidaxîne</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
-    <string name="abi_mismatch_title">Varyantaleleyaleya arkitektûrê ya şaş hatî sazkirin</string>
+    <string name="abi_mismatch_title">Varyanta arkitektûrê ya şaş hatî sazkirin</string>
     <string name="abi_mismatch_message">"Ev avahîya MicroG tenê pirtûkên 64-bit (arm64) dihewîne, lê ev ampirî userspace-a 32-bit bikar tîne.
 
 Taybetmendiyên ku hewceyî Conscrypt in (çûna hesabê, streaming, BotGuard, spoofkirina streamingên vîdyoyan, SponsorBlock, Return YouTube Dislike, hwd.) dê rast nekarin bixebitin û dibe ku bibe sedema pirsgirêkên lîstankirinê yan jî \"Unable to find a default SSL provider\".

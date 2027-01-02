@@ -19,6 +19,6 @@
     <string name="service_status_enabled">Çalak</string>
     <string name="service_status_automatic">Otomatîk</string>
     <string name="service_status_manual">Manuel</string>
-    <string name="service_status_enabled_short">Bo</string>
-    <string name="service_status_disabled_short">Dabe</string>
+    <string name="service_status_enabled_short">Vekirî</string>
+    <string name="service_status_disabled_short">Girtî</string>
 </resources>

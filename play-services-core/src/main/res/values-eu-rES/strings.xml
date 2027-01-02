@@ -5,9 +5,9 @@
   -->
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="dialog_title_remove_account">Kendu kontua</string>
-    <string name="dialog_message_remove_account">"Ziur Lanez kontu hau kendu nahi duzu?
+    <string name="dialog_message_remove_account">"Ziur zaude kontu hau kendu nahi duzula?
 
-Batzu alkali zerbitzu eta funtzioak ez egongo dira eskuragarri
+Zerbitzu eta funtzio batzuk ez egongo dira eskuragarri
 
 Zure datuak ez dira galduko"</string>
     <string name="dialog_confirm_button">Kendu</string>
@@ -18,13 +18,13 @@ Zure datuak ez dira galduko"</string>
     <string name="gms_settings_summary">Konfigura MicroG zerbitzuak.</string>
     <string name="just_a_sec">Segundu bat…</string>
     <string name="ask_permission_tos">Jarraituz, aplikazio honek eta Googlek zure informazioa erabili izateari baimena ematen diozuke, euren zerbitzuen baldintza eta pribatutasun politiken arabera.</string>
-    <string name="ask_scope_permission_title"><xliff:g example="F-Droid">%1$s</xliff:g>-k honi nahi luke:</string>
+    <string name="ask_scope_permission_title"><xliff:g example="F-Droid">%1$s</xliff:g>-k hau egin nahi luke:</string>
     <string name="ask_service_permission_title"><xliff:g example="F-Droid">%1$s</xliff:g>-k honi erabili nahi luke:</string>
     <string name="account_manager_title">Google Kontuen Kudeatzailea</string>
     <string name="sorry">Barkatu…</string>
     <string name="auth_before_connect">Konektatu Google kontua microG-rekin.\n\nKonektatu Google kontu batera; erabili <b>Hasi saioa</b> botoia, edo <b>Huawei</b> botoia erabili fabrikagailu honeko gailu bat baduzu. Botoi batetako baten gainean sakatuz, zure kontuan sartzeko orrialdean bideratuko zara.</string>
     <string name="auth_sign_in">Sartu</string>
-    <string name="auth_connecting">"Zure gailuak konexioa ezartzen ari da Googleren zerbitzuekin saioa hasi lekuko
+    <string name="auth_connecting">"Zure gailuak konexioa ezartzen ari da Googleren zerbitzuekin saioa hasteko
 
 Prozesu honek segundu batzuk hartu ditzake."</string>
     <string name="no_network_error_desc">"Ez duzu sare-konexioik.
@@ -36,14 +36,14 @@ Saiatu berriro geroago."</string>
     <string name="auth_finalize">"Zure gailari Googlerekin harremanetan jartzen ari da zure kontuan informazioa gordetzeko.
 
 Horrek irauten ditu minutu batzuk."</string>
-    <string name="allow">Baimenu</string>
+    <string name="allow">Baimendu</string>
     <string name="deny">Ukatu</string>
     <string name="auth_notification_title">Autentifikazioa beharrezkoa da</string>
     <string name="auth_notification_content"><xliff:g example="F-Droid">%1$s</xliff:g>-k zure baimena behar du zure Google kontuan sartzeko.</string>
     <string name="auth_package_override_request_title"><b><xliff:g example="F-Droid">%1$s</xliff:g></b>-ri sarbide pribilegioduna emango zaio <xliff:g example="account@example.com">%2$s</xliff:g>-ra?</string>
     <string name="auth_package_override_request_message"><b><xliff:g example="F-Droid">%1$s</xliff:g></b>-k zure kontuan sartu nahi du <b><xliff:g example="F-Droid">%2$s</xliff:g> <xliff:g example="F-Droid Inc.">%3$s</xliff:g></b>-aren izenean. Honek zure kontuan sarbide pribilegioduna eman diezion aukera izan dezake.</string>
     <string name="auth_action_notification_channel_name">Google kontuaren alertak</string>
-    <string name="auth_action_notification_channel_description">Zure Google kontuetako batek konfigurazio gehigarria behar duela erabili baino lehen, edo kontu bat microG-rekin sinestraritzeko ez dela egokia, jakinarazten du.</string>
+    <string name="auth_action_notification_channel_description">Zure Google kontuetako batek konfigurazio gehigarria behar duela erabili baino lehen, edo kontu bat microG-rekin bateragarria ez dela, jakinarazten du.</string>
     <string name="auth_action_notification_title">Kontuaren ekintza beharrezkoa da</string>
     <string name="auth_action_notification_content">Zure Google kontuak konfigurazio gehigarria behar du.</string>
     <string name="auth_action_reauth_notification_title">Kontuaren ekintza beharrezkoa da</string>
@@ -58,9 +58,9 @@ Kontuaren konfigurazioa amaitu ondoren, Google-en gailu-erregistroa desaktibaezu
     <string name="auth_action_step_allow_microg_gcm">Cloud Messaging baimendu microG-rentzat</string>
     <string name="auth_action_step_allow_microg_gcm_description">Zure lehentasunen arabera, microG-k zure baimena behar du Cloud Messaging-en erregistratu aurretik.</string>
     <string name="auth_action_step_enable_lockscreen">Pantaila blokeatzeko sistema segurua konfiguratu</string>
-    <string name="auth_action_step_enable_lockscreen_description">"Zure Google kontua zure lantegiak edo hezkuntza erakundeak kudeatzen du. Zure administratzaileak gaileruek pantaila-bloqueo seguru bat izan behar dutela kontuaren datuetan sartu aurretik. 
+    <string name="auth_action_step_enable_lockscreen_description">"Zure Google kontua zure lantokiak edo hezkuntza erakundeak kudeatzen du. Zure administratzaileak gailuek pantaila-blokeo seguru bat izan behar dutela kontuaren datuetan sartu aurretik.
 
- configureatu paswoorden, PIN edo patroi bat pantailako blokeoari."</string>
+Mesedez, ezarri pasahitza, PIN edo patroia pantaila-blokeorako."</string>
     <string name="auth_action_step_perform_content_description">Klik egin urratsa burutzeko</string>
     <string name="auth_action_step_completed_content_description">Urratsa osatuta</string>
     <string name="auth_action_activity_finish">Amaitu</string>
@@ -77,20 +77,20 @@ Kontuaren konfigurazioa amaitu ondoren, Google-en gailu-erregistroa desaktibaezu
     <string name="perm_gsf_read_gservices_label">Irakurri Google zerbitzuen konfigurazioa</string>
     <string name="perm_c2dm_receive_label">Entzun C2DM mezuak</string>
     <string name="perm_c2dm_send_label">Bidali C2DM mezuak beste aplikazioei</string>
-    <string name="perm_gtalk_svc_label">mezu exchangedu eta sinkronizazio jakinarazpenak jaso Google zerbitzaritzat</string>
+    <string name="perm_gtalk_svc_label">Google zerbitzarietatik mezuak trukatu eta sinkronizazio jakinarazpenak jaso</string>
     <string name="perm_extended_access_label">Google zerbitzuetarako sarbide luzatua</string>
     <string name="perm_provision_label">microG zerbitzuak hornitu</string>
     <string name="perm_provision_description">Aplikazioak microG zerbitzuek konfiguratzea ahalbidetzen du erabiltzailearen elkarrizunik gabe</string>
     <string name="perm_car_speed_label">Autoko abiadura</string>
-    <string name="perm_car_speed_description">"Sarrerantz zure autoaren abiadura"</string>
+    <string name="perm_car_speed_description">"Atzitu zure autoaren abiadura"</string>
     <string name="perm_car_info_label">Autoaren informazioa</string>
-    <string name="perm_car_info_description">"Sarrerantz zure autoaren informazioa"</string>
+    <string name="perm_car_info_description">"Atzitu zure autoaren informazioa"</string>
     <string name="perm_car_fuel_label">Autoko erregai maila</string>
-    <string name="perm_car_fuel_description">"Sarrerantz zure autoaren erregai mailako informazioa"</string>
+    <string name="perm_car_fuel_description">"Atzitu zure autoaren erregai mailako informazioa"</string>
     <string name="perm_car_mileage_label">Autoaren kilometrajea</string>
-    <string name="perm_car_mileage_description">"Sarrerantz zure autoaren kilometraje informazioa"</string>
+    <string name="perm_car_mileage_description">"Atzitu zure autoaren kilometraje informazioa"</string>
     <string name="perm_car_vendor_extension_label">Auto hornitzailearen kanala</string>
-    <string name="perm_car_vendor_extension_description">"Sarrerantz zure auto hornitzailearen kanalera autoari buruzko informazioa trukatzeko"</string>
+    <string name="perm_car_vendor_extension_description">"Atzitu zure auto hornitzailearen kanalera autoari buruzko informazioa trukatzeko"</string>
     <string name="service_name_checkin">Gailuaren Erregistratzea</string>
     <string name="service_name_mcs">Hodeiko Mezuak</string>
     <string name="service_name_device_attestation">Gailuaren Attestazioa</string>
@@ -116,17 +116,17 @@ Kontuaren konfigurazioa amaitu ondoren, Google-en gailu-erregistroa desaktibaezu
     <string name="self_check_pkg_vending">microG Companion / Play Store</string>
     <string name="self_check_pkg_gsf">microG Zerbitzuen Framework-a</string>
     <string name="self_check_name_app_installed"><xliff:g example="F-Droid">%1$s</xliff:g> instalatuta dago: </string>
-    <string name="self_check_resolution_app_installed">Instalatu <xliff:g example="F-Droid">%1$s</xliff:g> aplikazioa edo bat sinbiloa dena. Begiratu dokumentazioan zein aplikazioak diren sinbiloak.</string>
+    <string name="self_check_resolution_app_installed">Instalatu <xliff:g example="F-Droid">%1$s</xliff:g> aplikazioa edo bateragarri bat. Begiratu dokumentazioan zein aplikazioak diren bateragarriak.</string>
     <string name="self_check_name_correct_sig"><xliff:g example="F-Droid">%1$s</xliff:g>-ek sinpatura zuzena du: </string>
-    <string name="self_check_resolution_correct_sig">Instalatuen <xliff:g example="F-Droid">%1$s</xliff:g> ez da sinpatiblea edo sinpereztura faltsu egitea ez dago aktiboa horretarako. Mesedez, egiaztatu dokumentazioa zein aplikazioak eta ROMak diren sinpatibleak.</string>
-    <string name="self_check_name_battery_optimizations">Bateriako optimizazioak ezieratu dira:</string>
+    <string name="self_check_resolution_correct_sig">Instalatutako <xliff:g example="F-Droid">%1$s</xliff:g> ez da bateragarria edo sinadura faltsutzea ez dago aktibo horretarako. Mesedez, egiaztatu dokumentazioa zein aplikazio eta ROM diren bateragarriak.</string>
+    <string name="self_check_name_battery_optimizations">Bateriako optimizazioak ezikusi dira:</string>
     <string name="self_check_resolution_battery_optimizations">Sakatu hemen bateriako optimizazioak desaktibatzeko. Hau ez egiteak aplikazioak gaizki funtzionatu ditzakeen emaitza izan daiteke.</string>
     <!-- Settings strings -->
     <string name="prefcat_about">Gutera</string>
     <string name="prefcat_details">Xehetasunak</string>
     <string name="cond_gcm_bat_title">Bateria optimizazioak aktibatuta</string>
-    <string name="cond_gcm_bat_summary">Cloud Messaging aktibatu duzu baina microG Zerbitzuentzat bateriako optimizazioak aktibo dituzu. Push jakinarazpenak iristeko, bateriako optimizazioak ezieratu behar dituzu.</string>
-    <string name="cond_gcm_bat_action">Optimizazioak ezagutu</string>
+    <string name="cond_gcm_bat_summary">Cloud Messaging aktibatu duzu baina microG Zerbitzuentzat bateriako optimizazioak aktibo dituzu. Push jakinarazpenak iristeko, bateriako optimizazioak ezikusi behar dituzu.</string>
+    <string name="cond_gcm_bat_action">Optimizazioak ezikusi</string>
     <string name="cond_perm_title">Baimenik gabe</string>
     <string name="prefs_account">Kontuaren preferentziak</string>
     <string name="prefs_account_privacy">Informazio pertsonala &amp; pribatutasuna</string>
@@ -134,12 +134,12 @@ Kontuaren konfigurazioa amaitu ondoren, Google-en gailu-erregistroa desaktibaezu
     <string name="pref_auth_trust_google_title">Konfiatu Google aplikazioen baimenetan</string>
     <string name="pref_auth_trust_google_summary">Desaktibatuta dagoen bitartean, aplikazio bateko baimen eskaera Google-ra bidali aurretik erabiltzaileari galdatu egingo zaio. Hau desaktibatuta badago, zenbait aplikazioek ezingo dute Google kontua erabili.</string>
     <string name="pref_auth_visible_title">Aplikazioei kontuak bilatzeko baimena eman</string>
-    <string name="pref_auth_visible_summary">Gaitzituta dagoenean, gailu honetako aplikazio guztiek zure Google kontuen posta elektroniko helbideak ikusiko aukeratu izango dute, aurreko baimenik gabe.</string>
+    <string name="pref_auth_visible_summary">Gaituta dagoenean, gailu honetako aplikazio guztiek zure Google kontuen posta elektroniko helbideak ikusi ahal izango dute, aurreko baimenik gabe.</string>
     <string name="pref_auth_include_android_id_title">Autentifikatu gailuaren erregistroarekin</string>
     <string name="pref_auth_include_android_id_summary">Desgaitzituta dagoenean, autentifikazio eskaerak ez dira gailuaren erregistratzearekin lotuko, eta horrek gailu baimenik gabekoei sartzea ahalbide diezaioke, baina ondorio aurreikusizirik gabekoak izan ditzake.</string>
     <string name="pref_auth_strip_device_name_title">Kendu gailuaren izena autentifikaziorako</string>
     <string name="pref_auth_strip_device_name_summary">Gaitzituta dagoenean, autentifikazio eskaerei ez zaie gailuaren izena gehitu, eta horrek gailu baimenik gabekoei sartzea ahalbide diezaioke, baina ondorio aurreikusizirik gabekoak izan ditzake.</string>
-    <string name="pref_auth_two_step_verification_title">Jaso bi-urratsko berifizazioagoak</string>
+    <string name="pref_auth_two_step_verification_title">Jaso bi urratseko egiaztapenak</string>
     <string name="pref_auth_two_step_verification_summary">Gaitzituta dagoenean, gailuak Google-en bi-urratsko berifizazioagoak jaso ditzake (Cloud Messaging beharrezkoa da).</string>
     <string name="pref_auth_allow_find_devices_title">Google Gailuak Bilatzaileari erantzuteko baimena eman</string>
     <string name="pref_auth_allow_find_devices_summary">Gaitzituta dagoenean, gailuak Google-en Nire Gailua Bilatu jakinarazpenak jaso ditzake (Cloud Messaging beharrezkoa da).</string>
@@ -169,24 +169,24 @@ Kontuaren konfigurazioa amaitu ondoren, Google-en gailu-erregistroa desaktibaezu
     <string name="button_backup_accounts">Kopia segurua egin</string>
     <string name="snackbar_accounts_backed_up">Kontuak kopiatuta</string>
     <string name="snackbar_accounts_restored">%1$d kontu berreskuratu dira</string>
-    <string name="snackbar_accounts_export_failed">Backup egitea huts egin du</string>
+    <string name="snackbar_accounts_export_failed">Kopia segurua egitea huts egin du</string>
     <string name="snackbar_accounts_import_failed">Berreskuratzea huts egin du</string>
     <string name="prefcat_youtube_activity">YouTube Aktibitatea</string>
     <string name="pref_manage_all_history">Historia guztia kudeatu</string>
     <string name="pref_data_in_youtube">Zure datuak YouTube-en</string>
-    <string name="pref_accounts_login_accounts_summary">Kontuak gailu honetan bakarrik gordetzen eta stockpatzen dira. Sakatu kontu batean gailu honetatik betiko ezabatzeko</string>
+    <string name="pref_accounts_login_accounts_summary">Kontuak gailu honetan bakarrik gordetzen dira. Sakatu kontu bat gailu honetatik betiko kentzeko</string>
     <string name="pref_privacy_title">Pribatutasuna</string>
     <string name="pref_privacy_summary">Autentifikazio eta aplikazioen pribatutasun konfigurazioak</string>
-    <string name="auth_add_account">Kontoa gehitu</string>
+    <string name="auth_add_account">Kontua gehitu</string>
     <string name="prefcat_applications">Aplikazioak</string>
     <string name="prefcat_authentication">Autentifikazioa</string>
     <string name="pref_add_account_summary">Google kontua gehitu</string>
-    <string name="pref_gcm_enable_mcs_summary">Cloud Messaging aplikazio hirugarren parteko askok erabiltzen duten push jakinarazpen proveedor bat da. Hura erabiltzeko, gailu erregistroa aktibatu behar duzu.</string>
+    <string name="pref_gcm_enable_mcs_summary">Cloud Messaging aplikazio hirugarren parteko askok erabiltzen duten push jakinarazpen hornitzaile bat da. Hura erabiltzeko, gailu erregistroa aktibatu behar duzu.</string>
     <string name="pref_gcm_confirm_new_apps_title">Berrestatu aplikazio berriak</string>
     <string name="pref_gcm_confirm_new_apps_summary">Galdetu push jakinarazpenak jasotzeko aplikazio berri bat erregistratu aurretik</string>
     <string name="pref_gcm_background_notification_title">Atzeko planoko jakinarazpena</string>
-    <string name="pref_gcm_background_notification_summary">Ezagutapen-jakinarazpenak ezabatu gabe, ezagutapen iraunkorrak ezkututu</string>
-    <string name="pref_about_title">MicroG לגazkoa</string>
+    <string name="pref_gcm_background_notification_summary">Eguneratze-jakinarazpenak desaktibatu gabe, jakinarazpen iraunkorra ezkutatu</string>
+    <string name="pref_about_title">MicroG-ri buruz</string>
     <string name="pref_hide_launcher_icon">Ezkutatu ikona abiarazlean</string>
     <string name="hide_launcher_icon_dialog_message">Aktibatuta badago, MicroG ezkutuko da zure aplikazioen abiatzailean. MicroG zure gailuko sistema-aplikazioen zerrendan dagoen aplikazio-informazioatik ireki daiteke.</string>
     <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
@@ -225,7 +225,7 @@ Kontuaren konfigurazioa amaitu ondoren, Google-en gailu-erregistroa desaktibaezu
     <string name="update_available_message">v%1$s bertsio berria eskuragarri dago. v%2$s bertsioa instalatu duzu. Deskargatu eta instalatu eguneratzea?</string>
     <string name="update_now">Eguneratu</string>
     <string name="update_whats_new">Zer dago berria</string>
-    <string name="update_ignore">Ezaitz</string>
+    <string name="update_ignore">Ezikusi</string>
     <string name="update_later">Geroago</string>
     <string name="update_prerelease_badge">Aurrebertsioa</string>
     <string name="update_installed_label">Instalatuta</string>
@@ -236,14 +236,14 @@ Kontuaren konfigurazioa amaitu ondoren, Google-en gailu-erregistroa desaktibaezu
     <string name="update_download_speed">%s/s</string>
     <string name="update_download_speed_eta">%1$s/s · %2$s</string>
     <string name="update_downloading_title">Eguneratzea deskargatzen...</string>
-    <string name="update_download_failed">Deskarga huts egin du. Egite konexioa eta saiatu berriro.</string>
+    <string name="update_download_failed">Deskarga huts egin du. Egiaztatu konexioa eta saiatu berriro.</string>
     <string name="update_signature_mismatch">Aplikazioa ezin da eguneratu, sinatureak desberdinak dira.</string>
     <string name="update_failed_title">Eguneratzea huts egin du</string>
     <string name="update_download_from_website">Deskargatu eguneratzea Morphe webguneatik</string>
     <string name="update_permission_required_title">Baimena beharrezkoa da</string>
     <string name="update_permission_required_message">Eguneratzeak instalatzeko, MicroG-ri aplikazio ezezagunak instalatzeko baimena eman diezion sistema-konfigurazioan.</string>
     <string name="update_open_settings">Konfigurazioa</string>
-    <string name="update_check_failed">Eguneratzeak ezin dira egitazi. Egite konexioa eta saiatu berriro.</string>
+    <string name="update_check_failed">Ezin izan dira eguneratzeak egiaztatu. Egiaztatu konexioa eta saiatu berriro.</string>
     <string name="update_up_to_date_title">Eguneratuta zaude</string>
     <string name="update_up_to_date_message">MicroG v%s da azken bertsioa.</string>
     <string name="about_update_available">Eguneratzea eskuragarri: %s</string>
@@ -251,18 +251,18 @@ Kontuaren konfigurazioa amaitu ondoren, Google-en gailu-erregistroa desaktibaezu
     <string name="update_notification_text">v%s bertsio berria eskuragarri dago, ukitu eguneratzeko</string>
     <string name="update_notification_channel">Eguneratzeak</string>
     <string name="update_notification_permission_title">Jakinarazpenak</string>
-    <string name="update_notification_permission_message">Eguneratze berri bat eskuragarri denean jakinarazteko, MicroG-k jakinarazpenak bidaltzeko baimena behar du. Mesedez, onartu jakinarazpenak eguneratzeko alertak iritsan zaizkizun.</string>
+    <string name="update_notification_permission_message">Eguneratze berri bat eskuragarri denean jakinarazteko, MicroG-k jakinarazpenak bidaltzeko baimena behar du. Mesedez, onartu jakinarazpenak eguneratzeko alertak iristen zaizkizun.</string>
     <string name="update_notification_permission_allow">Baimendu</string>
-    <string name="update_notification_permission_not_now">Oraren ez</string>
+    <string name="update_notification_permission_not_now">Oraingoz ez</string>
     <string name="update_notification_permission_open_settings">Ireki konfigurazioa</string>
     <string name="update_notification_permission_dont_show_again">Ez erakutsi berriz</string>
     <string name="gcm_unregister_app">Ez erregistratu</string>
-    <string name="gcm_no_message_yet">Oraindik ez da mezuik jakingo</string>
+    <string name="gcm_no_message_yet">Oraindik ez da mezurik jaso</string>
     <string name="gcm_last_message_at">Azken mezua: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>
     <string name="gcm_registered">Erregistratuta</string>
     <string name="gcm_registered_since">Erregistratua: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>
     <string name="gcm_unregister_confirm_title"><xliff:g example="F-Droid">%1$s</xliff:g> ez-erregistratu?</string>
-    <string name="gcm_unregister_confirm_message">Batzuk apps ez dira automatikoki berregistratzen eta/edo ez dute hori eskuz egiteko aukerarik. Aplikazio hauek agian ez dira zuzen funtzionatuko erregistratzen utzita.\nJarraitu?</string>
+    <string name="gcm_unregister_confirm_message">Aplikazio batzuk ez dira automatikoki berregistratzen eta/edo ez dute hori eskuz egiteko aukerarik. Aplikazio hauek agian ez dira zuzen funtzionatuko erregistroa kendu ondoren.\nJarraitu?</string>
     <string name="gcm_unregister_after_deny_message">Push jakinarazpenetarako erregistratzea ukatzen dio jada erregistratuta dagoen aplikazio bati.\nOra erregistratzen utzi nahi duzu, etorkizunean push mezuak jasor ez ditzan?</string>
     <string name="gcm_messages_counter">Mezuak: <xliff:g example="123">%1$d</xliff:g> (<xliff:g example="12345">%2$d</xliff:g> byte)</string>
     <string name="gcm_network_state_disconnected">Deskonektatuta</string>
@@ -281,14 +281,14 @@ Kontuaren konfigurazioa amaitu ondoren, Google-en gailu-erregistroa desaktibaezu
     <string name="pref_gcm_remove_registers">Kendu erregistratutako aplikazio guztiak</string>
     <string name="pref_gcm_remove_registers_summary">Erabili aukera honek aplikazio bat erregistratzean edo jakinarazupenak jasotzean arazoak badituzu soilik</string>
     <string name="gcm_remove_registers_dialog_title">Erregistro guztiak kendu?</string>
-    <string name="gcm_remove_registers_dialog_message">"Honek roomy izen kaydedu diren aplikazio guztien push jakinarazpenak jasotzeko gaitasuna kenduko du behin batean
+    <string name="gcm_remove_registers_dialog_message">"Honek erregistratuta dauden aplikazio guztien push jakinarazpenak jasotzeko gaitasuna kenduko du behin batean
 
-Applikazioak izen kaydedu nahi badizuezu, securityToken eta AndroidID berriak behar izango dituzue. Egunaiztu gailuaren izen kaydedu egiteko egoera
+Aplikazioak erregistratu nahi badituzue, securityToken eta AndroidID berriak behar izango dituzue. Egunaiztu gailuaren erregistratzeko egoera
 
-Batzuetan, ekintza honen ondoren aplikazio batzuk ezin dute berriro izen kaydedu. Aplikazio hauek berriro izen kaydedu eskaatu baino lehen, datuak garbitu beharko dituzue"</string>
+Batzuetan, ekintza honen ondoren aplikazio batzuk ezin dute berriro erregistratu. Aplikazio hauek berriro erregistratzeko eskaera egin aurretik, datuak garbitu beharko dituzue"</string>
     <string name="gcm_remove_registers_toast_message">Aplikazio guztiak kenduta daude push jakinarazpenetatik</string>
     <string name="prefcat_push_networks_title">Push jakinarazupenetarako erabiliko diren sareak</string>
-    <string name="safetynet_intro">Google SafetyNet gailu-ziurtatze sistema bat da, gailua behar bezala seguru dagoela eta Android CTS-ekin kompatigarria dela ziurtatzen duena. Batzuk aplikazioek SafetyNet erabiltzen dute segurtasun arrazoietagatik edo manipulazio-babesaren baldintza হিসেবে.\n\nmicroG GmsCore-k SafetyNet-en implementazio doako bat dauka, baina zerbitzari ofizialak SafetyNet-en eskaerak DroidGuard sistema proprietarioa erabiliz sinatzea eskatzen du.</string>
+    <string name="safetynet_intro">Google SafetyNet gailu-ziurtatze sistema bat da, gailua behar bezala seguru dagoela eta Android CTS-ekin bateragarria dela ziurtatzen duena. Aplikazio batzuek SafetyNet erabiltzen dute segurtasun arrazoiengatik edo manipulazio-babesaren baldintza gisa.\n\nmicroG GmsCore-k SafetyNet-en implementazio doako bat dauka, baina zerbitzari ofizialak SafetyNet-en eskaerak DroidGuard sistema proprietarioa erabiliz sinatzea eskatzen du.</string>
     <string name="safetynet_enable_switch">Gailuaren attestazioa onartu</string>
     <string name="pref_safetynet_test_title">SafetyNet attestazioa probatu</string>
     <string name="pref_recaptcha_test_title">ReCAPTCHA probatu</string>
@@ -297,10 +297,10 @@ Batzuetan, ekintza honen ondoren aplikazio batzuk ezin dute berriro izen kaydedu
     <string name="pref_test_summary_failed">Huts egin du: %s</string>
     <string name="pref_test_summary_warn">Oharra: %s</string>
     <string name="pref_test_summary_running">Exekutatzen...</string>
-    <string name="pref_droidguard_unsupported_summary">DroidGuard-en betetzeapen ez dago supportoa gailu honetan. SafetyNet zerbitzuek modu okerrean funtzionatu dute.</string>
+    <string name="pref_droidguard_unsupported_summary">DroidGuard exekuzioa ez dago onartuta gailu honetan. SafetyNet zerbitzuek modu okerrean funtzionatu dezakete.</string>
     <string name="prefcat_safetynet_apps_title">SafetyNet erabiltzen duten aplikazioak</string>
     <string name="prefcat_device_attestation_apps_title">Gailu attestazioa erabiltzen duten aplikazioak</string>
-    <string name="pref_device_attestation_app_allow_requests_title">Eskamentuak onartu</string>
+    <string name="pref_device_attestation_app_allow_requests_title">Eskaerak onartu</string>
     <string name="pref_device_attestation_app_allow_requests_summary">Aplikazioari gailu attestazioa eskatzeko baimena eman</string>
     <string name="menu_clear_recent_requests">Garbitu azken eskaerak</string>
     <string name="safetynet_last_run_at">Azken erabilera: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>
@@ -319,7 +319,7 @@ Batzuetan, ekintza honen ondoren aplikazio batzuk ezin dute berriro izen kaydedu
     <string name="pref_safetynet_recent_recaptcha_summary">ReCaptcha: %s</string>
     <string name="pref_safetynet_recent_recaptcha_enterprise_summary">ReCaptcha Enterprise: %s</string>
     <string name="pref_safetynet_recent_copy_json">Kopiatu JSON JWS datuak</string>
-    <string name="pref_safetynet_recent_advice">A aholkua</string>
+    <string name="pref_safetynet_recent_advice">Aholkua</string>
     <string name="pref_safetynet_recent_eval_type">Ebaluazio mota</string>
     <string name="pref_safetynet_recent_response_status">Erantzunaren egoera</string>
     <string name="pref_safetynet_recent_cat_response">Erantzun datuak</string>
@@ -335,17 +335,17 @@ Batzuetan, ekintza honen ondoren aplikazio batzuk ezin dute berriro izen kaydedu
     <string name="pref_safetynet_test_integrity_failed">Integritatea huts egin du</string>
     <string name="pref_safetynet_test_not_completed">Oraindik ez da amaitu</string>
     <string name="pref_safetynet_test_no_result">Ez dago emaitzarik</string>
-    <string name="pref_safetynet_test_invalid_json">JSON ezaguna ez da</string>
+    <string name="pref_safetynet_test_invalid_json">JSON baliogabea</string>
     <string name="push_notifications_summary_off">TXE</string>
     <string name="push_notifications_summary_automatic">ON / Automatikoa: %s</string>
-    <string name="push_notifications_summary_manual">ON / Eskualda: %s</string>
-    <string name="push_notifications_summary_values_seconds">%s segundotik</string>
+    <string name="push_notifications_summary_manual">ON / Eskuz: %s</string>
+    <string name="push_notifications_summary_values_seconds">%s segundo</string>
     <string name="push_notifications_summary_values_minutes">%s minutu</string>
     <string name="pref_vending_licensing_category">Google Play-en Lizentzia</string>
-    <string name="pref_vending_licensing_enable_switch">Lizentzia egizteko eskaerei erantzun</string>
-    <string name="pref_vending_license_enable_summary">App batzuek Google Play-en erosi dituzun egiztea eskatzen dute. Aplikazio batek eskatu zuenean, microG-k erospen frogak deskargatu ditzake Google-tik. Desaktibatuta badago, edo Google konturik gehituta ez bada, lizentzia egizteko eskaerak ez dira kontuan hartzen.</string>
+    <string name="pref_vending_licensing_enable_switch">Lizentzia egiaztatzeko eskaerei erantzun</string>
+    <string name="pref_vending_license_enable_summary">Aplikazio batzuek Google Play-en erosi dituzula egiaztatzea eskatzen dute. Aplikazio batek eskatu zuenean, microG-k erospen frogak deskargatu ditzake Google-tik. Desaktibatuta badago, edo Google konturik gehituta ez bada, lizentzia egiaztatzeko eskaerak ez dira kontuan hartzen.</string>
     <string name="pref_vending_licensing_purchase_free_apps_switch">Gehitu automatikoki doako aplikazioak liburutegira</string>
-    <string name="pref_vending_licensing_purchase_free_apps_summary">Doapps doakoek Google Play-enથી deskargatu direnTen egiaztatu ditzakete. Doako aplikazioak zure kontuko librukuan automatikoki gehitu itezailez, gaur egun eskuragarri dituzun doako aplikazio guztien egiaztapena beti gainditzeko.</string>
+    <string name="pref_vending_licensing_purchase_free_apps_summary">Doako aplikazioek Google Play-tik deskargatu direla egiaztatu dezakete. Doako aplikazioak zure kontuko liburutegira automatikoki gehitu, gaur egun eskuragarri dituzun doako aplikazio guztien egiaztapena beti gainditzeko.</string>
     <string name="pref_vending_feature_delivery">Google Play Feature Delivery</string>
     <string name="pref_vending_split_install_switch">Komponenten instalazioa eskatuz</string>
     <string name="pref_vending_licensing_split_install_summary">Aplikazioei komponenteko gehigarriak deskargatzen eta instalatzen uzten</string>
@@ -362,19 +362,19 @@ Batzuetan, ekintza honen ondoren aplikazio batzuk ezin dute berriro izen kaydedu
     <string name="pref_vending_asset_device_sync_summary">Play Asset Delivery erabiltzen duten aplikazioek gailuaren informazioan oinarrituta deskargatuko dute asset gehigiz.</string>
     <string name="pref_vending_asset_device_sync_switch">Aktibatu gailuaren informazioaren sinkronizazioa</string>
     <string name="pref_workprofile_create_account">Baimenu lan-kontuaren konfigurazioa</string>
-    <string name="pref_workprofile_intro">Lan-profile bat konfiguratzean, zure lantokizari edo ikastegiari egokituta,
-        konfigurazioak Google-ekin konektatzeko saiak egin ditzake profile horretan aplikazioak deskargatzeko.</string>
+    <string name="pref_workprofile_intro">Zure lantokirako edo ikastegirako lan-profil bat konfiguratzean,
+        konfigurazioak Google-ekin konektatzeko saiatu daiteke profil horretan aplikazioak deskargatzeko.</string>
     <string name="pref_workprofile_disclaimer">Zure ardura da microG-ren erabilera korporazio-politikei bat egiten direla ziurtatzea.
-        microG ahalik eta ondoen eskaintzen da eta ez du bermatu nahi espero den moduan jokatuko dela.</string>
+        microG ahalik eta ondoen eskaintzen da eta ezin du bermatu espero den moduan jokatuko dela.</string>
     <string name="pref_auto_create_player">Baimenu Play Games kontuaren erregistratzea</string>
-    <string name="pref_auto_create_player_intro">Jokoak jokatzean, Play Games kontu bat erabili behar duzu saioa hasi eta jokoarekin lotutako funtzioak grabatzeko, adibidez, lurraldeak, lidertsxateak, fitxategiak, etab. Ezgaituta utzita, Play Games kontu batekin lotu gabeko Google kontuak automatikoki erregistratuko ez dira, eta jokoan saioa hasi eta jokatzea ezingo da.</string>
+    <string name="pref_auto_create_player_intro">Jokoak jokatzean, Play Games kontu bat erabili behar duzu saioa hasi eta jokoarekin lotutako funtzioak grabatzeko, adibidez, lorpenak, sailkapenak, fitxategiak, etab. Ezgaituta utzita, Play Games kontu batekin lotu gabeko Google kontuak automatikoki erregistratuko ez dira, eta jokoan saioa hasi eta jokatzea ezingo da.</string>
     <string name="pref_allow_upload_game_played">Baimenu jokatutako jokoen igotzea</string>
-    <string name="pref_allow_upload_game_played_summary">Ezgaituta dagoenean, jokoak ez du jokatutako jokoen egoera bilduko jokoan saioa hasi ondoren, eta joko batzietan agian ezingo da saioa hasi.</string>
+    <string name="pref_allow_upload_game_played_summary">Ezgaituta dagoenean, jokoak ez du jokatutako jokoen egoera bilduko jokoan saioa hasi ondoren, eta joko batzuetan agian ezingo da saioa hasi.</string>
     <string name="pref_change_default_game_player">Aldatu jokoen kontua</string>
     <string name="pref_change_default_game_player_summary">Aldatu jokoen kontu lehenetsua &amp; Aldatu kontua joko bakoitzeko.</string>
     <string name="pref_delete_game_account_data">Ezabatu Play Games-en datuak</string>
     <string name="pref_delete_game_account_data_summary">Ezabatu Play Games-en kontua &amp; datu guztiak &amp; Ezabatu joko bakoitzaren datuak.</string>
-    <string name="credentials_assisted_cancel"> 취소</string>
+    <string name="credentials_assisted_cancel">Utzi</string>
     <string name="credentials_assisted_continue">Jarraitu</string>
     <string name="credentials_assisted_confirmation_header">Sartzen ari zara</string>
     <string name="credentials_assisted_continue_as_user_button_label">Jarraitu %1$s gisa</string>
@@ -389,18 +389,18 @@ Batzuetan, ekintza honen ondoren aplikazio batzuk ezin dute berriro izen kaydedu
     <string name="credentials_assisted_signin_add_account">Kontua gehitu</string>
     <string name="credentials_service_sign_in_with_google_label">Saioa egitea Google-rekin</string>
     <string name="credentials_service_remote_custom_subtitle">Segurtasun giltza, smartphone edo tablet</string>
-    <string name="limited_services_dialog_information">microG Zerbitzu Mugatuak erabiltzen ari zara. Ohiko microG Zerbitzuak ez diren bezalako, bertsio hau microG liburutegunak erabiltzen dituzten aplikazioekin bakarrik funtzionatzen du, Google Play-ekoekin ez. Horrek esan nahi du aplikazio gehienek zerbitzu hauek ezpatches izango ditela.</string>
+    <string name="limited_services_dialog_information">microG Zerbitzu Mugatuak erabiltzen ari zara. Ohiko microG Zerbitzuak ez diren bezalako, bertsio hau microG liburutegiak erabiltzen dituzten aplikazioekin bakarrik funtzionatzen du, Google Play-ekoekin ez. Horrek esan nahi du aplikazio gehienek zerbitzu hauek ezikusiko dituztela.</string>
     <string name="limited_services_dialog_information_ack">Ulertu dut</string>
-    <string name="games_achievement_list_title">Lurraldeak</string>
-    <string name="games_achievements_empty_text">Ez daumen lurralderik joko honentzat</string>
+    <string name="games_achievement_list_title">Lorpenak</string>
+    <string name="games_achievements_empty_text">Joko honek ez dauka lorpenik</string>
     <string name="games_api_access_denied">Gailu honetako ez dagoen konturik Games API-etara sartzeko baimenik</string>
-    <string name="games_achievement_locked_content_description">txikleta</string>
+    <string name="games_achievement_locked_content_description">blokeatuta</string>
     <string name="games_achievement_unlocked_content_description">desblokeatuta</string>
     <string name="games_achievement_extra_text">%1$s XP</string>
-    <string name="games_leaderboard_empty_text">Ez dau jokomu honen sailkapenak</string>
+    <string name="games_leaderboard_empty_text">Joko honek ez dauka sailkapenik</string>
     <string name="games_leaderboard_list_title">Sailkapenak</string>
     <string name="games_leaderboards_score_label">Puntuak: %1$s</string>
-    <string name="games_snapshot_empty_text">Joko-保存enik ez da gordetuta</string>
+    <string name="games_snapshot_empty_text">Oraindik ez da joko-gordetzerik egin</string>
     <string name="games_snapshot_choose_btn_text">hautatu</string>
     <string name="games_snapshot_delete_btn_text">ezabatu</string>
     <string name="games_delete_snapshot_dialog_title">Ezabatu gorde dako jokoa</string>
@@ -413,38 +413,38 @@ Batzuetan, ekintza honen ondoren aplikazio batzuk ezin dute berriro izen kaydedu
     <string name="games_change_button_text">Aldatu</string>
     <string name="games_change_default_account_section_title">Aldatu jokoen kontu lehenetsua</string>
     <string name="games_change_default_account_description">Kontu lehenetsua: %1$s</string>
-    <string name="games_change_default_account_explanation">Kontu hau erabiltzen da jokoetan automatikoki saioa hasten dziatezan, jokoen progresua gordetzeko eta zure konfigurazioak gordetzeko. Kontu lehenetsua aldatzeak edo saioa itxilotenak jokoetan zure progresua eta konfigurazioak berreskuratu ditzakeen jokoetan.</string>
+    <string name="games_change_default_account_explanation">Kontu hau erabiltzen da jokoetan automatikoki saioa hasteko, jokoen progresua gordetzeko eta zure ezarpenak gordetzeko. Kontu lehenetsia aldatzeak edo saioa ixteak jokatu dituzun jokoen progresua eta konfigurazioak berrezarri ditzake.</string>
     <string name="games_change_per_game_title">Aldatu kontua joko bakoitzeko</string>
-    <string name="games_change_per_game_description">Hautatutako joko bateko kontua aldatzeak edo bertan saioa itxilotenak jokoaren progresua eta konfigurazioak berreskuratu ditzake.</string>
-    <string name="games_change_default_account_for_all_games_dialog_title">Hautatu aukera bat kontu lehenetsu berCiarentzat</string>
+    <string name="games_change_per_game_description">Hautatutako joko baterako kontua aldatzeak edo bertan saioa ixteak jokoaren progresua eta konfigurazioak berrezarri ditzake.</string>
+    <string name="games_change_default_account_for_all_games_dialog_title">Hautatu aukera bat kontu lehenetsu berriarentzat</string>
     <string name="games_change_default_account_for_all_games_dialog_description">Oraingo kontu lehenetsua: %1$s</string>
     <string name="games_change_default_account_for_all_games_dialog_option_only_for_new_games_title">Aldatu kontu lehenetsua joko berriak soilik </string>
     <string name="games_change_default_account_for_all_games_dialog_option_only_for_new_games_description">Ez duzu jokoetan zure progresua eta konfigurazioak galtzea. Hala ere, zure progresua kontuen artean banatuko da.</string>
     <string name="games_change_default_account_for_all_games_dialog_option_for_all_games_title"> Aldatu kontu lehenetsua joko guztirako </string>
-    <string name="games_change_default_account_for_all_games_dialog_option_for_all_games_description">Jokoa izan zenun progressuaren eta konfigurazioen sarbidea galdu dezakezu. Aldaketak aplikatzeko jokoa berrifizioko dugu.</string>
+    <string name="games_change_default_account_for_all_games_dialog_option_for_all_games_description">Jolastu dituzun jokoen progresuaren eta konfigurazioen sarbidea galdu dezakezu. Aldaketak aplikatzeko jokoa berrabiaraziko dugu.</string>
     <string name="games_change_default_account_for_all_games_dialog_option_sign_out_of_all_games_title"> Atera joko guztietatik </string>
-    <string name="games_change_default_account_for_all_games_dialog_option_sign_out_of_all_games_description">Jokoa izan zenun progressuaren eta konfigurazioen sarbidea galdu dezakezu. Aldaketak aplikatzeko jokoa berrifizioko dugu.</string>
+    <string name="games_change_default_account_for_all_games_dialog_option_sign_out_of_all_games_description">Jolastu dituzun jokoen progresuaren eta konfigurazioen sarbidea galdu dezakezu. Aldaketak aplikatzeko jokoa berrabiaraziko dugu.</string>
     <string name="games_change_per_game_dialog_title">Aukera bat hautatu joko honentzat</string>
-    <string name="games_change_per_game_dialog_description">Kontua aldatzeak edo saioa itxalteak jokoaren progressua eta konfigurazioak berreskuratu ditzake</string>
+    <string name="games_change_per_game_dialog_description">Kontua aldatzeak edo saioa ixteak jokoaren progresua eta konfigurazioak berrezarri ditzake</string>
     <string name="games_change_per_game_dialog_option_use_player">Erabili %1$s</string>
     <string name="games_change_per_game_dialog_option_use_player_snackbar_success_message">Joko honetan %1$s-rekin sartuko zara</string>
     <string name="games_change_per_game_dialog_option_sign_out">Sesioa itxi</string>
-    <string name="games_change_per_game_dialog_option_sign_out_snackbar_success_message">Oraindik saioa itxita duzu joko honetatik</string>
-    <string name="games_change_sign_out_of_all_games_snackbar_success_message">Oraindik saioa itxita duzu joko guztietatik</string>
+    <string name="games_change_per_game_dialog_option_sign_out_snackbar_success_message">Orain saioa itxita duzu joko honetatik</string>
+    <string name="games_change_sign_out_of_all_games_snackbar_success_message">Orain saioa itxita duzu joko guztietatik</string>
     <string name="games_change_default_account_for_all_games_snackbar_success_message">%1$s-rekin saioa hasiko zara joko guztietan</string>
     <string name="games_change_default_account_for_new_games_snackbar_success_message">%1$s-rekin saioa hasiko zara joko berrietan</string>
-    <string name="games_account_display_content">Kontu egungunea: %1$s</string>
+    <string name="games_account_display_content">Uneko kontua: %1$s</string>
     <string name="games_delete_profile_header">Play Games kontua &amp; datu guztiak ezabatu</string>
-    <string name="games_delete_profile_explanation">Ezabatu betirako zure Google Play Games kontua, XP eta profilaren datu guztiak. Ekintza honek zure puntuak, aurrera egitekoa (保存 jokoak) eta jolastu izan dituzun jokoen konfigurazioak ere ezabatu ditzake.</string>
+    <string name="games_delete_profile_explanation">Ezabatu betirako zure Google Play Games kontua, XP eta profilaren datu guztiak. Ekintza honek zure puntuak, progresua (gordetako jokoak) eta jolastu izan dituzun jokoen konfigurazioak ere ezabatu ditzake.</string>
     <string name="games_delete_profile_button">Ezabatu betirako</string>
     <string name="games_delete_game_data_header">Joko bakarkako datuak ezabatu</string>
-    <string name="games_delete_game_data_explanation">Google Play Games erabiliz jolastu izan dituzun jokoen datu bakarkoak betirako ezabatu ditzakezu. Ekintza honek aukeratu duzun jokoaren puntuak, aurrera egitekoa (保存 jokoak) eta konfigurazioak ezabatuko ditu.</string>
-    <string name="games_delete_profile_dialog_title">Ziur Gabon kontu hau ezabatu nahi duzula?</string>
-    <string name="games_delete_profile_explanation_with_gamer_name">Ezabatu betiko Google Play Games kontua &lt;b&gt;%1$s&lt;/b&gt; (&lt;b&gt;%2$s&lt;/b&gt;) joko-izenari, XP-ari eta profil datu guztiei. Ekintza honek zure puntuak, progresua (保存 eta jokoak) eta jolastu dituzun jokoen konfigurazioak ere ezabatu ditzake.</string>
+    <string name="games_delete_game_data_explanation">Google Play Games erabiliz jolastu izan dituzun jokoen datu bakarkoak betirako ezabatu ditzakezu. Ekintza honek aukeratu duzun jokoaren puntuak, progresua (gordetako jokoak) eta konfigurazioak ezabatuko ditu.</string>
+    <string name="games_delete_profile_dialog_title">Ziur zaude kontu hau ezabatu nahi duzula?</string>
+    <string name="games_delete_profile_explanation_with_gamer_name">Ezabatu betiko &lt;b&gt;%1$s&lt;/b&gt; (&lt;b&gt;%2$s&lt;/b&gt;) jokalari-izenaren Google Play Games kontua, XP eta profil datu guztiak. Ekintza honek zure puntuak, progresua (gordetako jokoak) eta jolastu dituzun jokoen konfigurazioak ere ezabatu ditzake.</string>
     <string name="games_delete_profile_dialog_message">Ekintza hau ezin da atzera utzi.</string>
     <string name="games_delete_profile_fail">Ezin izan da zure profila ezabatu. Saiatu berriro geroago.</string>
     <string name="games_delete_game_data_confirm_dialog_title">%1$s-en datuak ezabatu</string>
-    <string name="games_delete_game_data_confirm_dialog_message">%1$s-en datuak betiko ezabatzeak zure puntuak, progresua (保存 eta jokoak) eta joko konfigurazioak kenduko ditu Google Play Games-etik.</string>
+    <string name="games_delete_game_data_confirm_dialog_message">%1$s-en datuak betiko ezabatzeak zure puntuak, progresua (gordetako jokoak) eta joko konfigurazioak kenduko ditu Google Play Games-etik.</string>
     <string name="games_popup_signin_welcome">Kaixo, %1$s</string>
     <string name="family_management_title">Familia</string>
     <string name="family_management_retry">Saiatu berriro</string>
@@ -453,7 +453,7 @@ Batzuetan, ekintza honen ondoren aplikazio batzuk ezin dute berriro izen kaydedu
     <string name="family_management_toolbar_more">Gehiago</string>
     <string name="family_management_exit_family_group">Irten familia taldetik</string>
     <string name="family_management_delete_family_group">Ezabatu familia talde bat</string>
-    <string name="family_management_leave_family_password_title">Berrestu pasahitza familia taldetik atera ategin</string>
+    <string name="family_management_leave_family_password_title">Berrestu pasahitza familia taldetik ateratzeko</string>
     <string name="family_management_delete_family_password_title">Berrestu pasahitza familia talde bat ezabatzeko</string>
     <string name="family_management_remove_member_password_title">Berrestu pasahitza \"%s\" kendzeko</string>
     <string name="family_management_invite_family_member">Familiako kideak gonbidatu</string>
@@ -473,34 +473,34 @@ Batzuetan, ekintza honen ondoren aplikazio batzuk ezin dute berriro izen kaydedu
     <string name="family_management_input_pwd">Sartu zure pasahitza, mesedez</string>
     <string name="family_management_invite_sent_date_format">Gonbidapena %s egunekoan bidali da</string>
     <string name="family_management_invite_send">Gonbidapena bidalia da</string>
-    <string name="family_management_pwd_error">Pasworda okerra da, mesedez idatzi berriz</string>
-    <string name="barcode_scanner_brand">microG-k eskaneatu du %1$s-en izuetan</string>
+    <string name="family_management_pwd_error">Pasahitz okerra da, mesedez idatzi berriro</string>
+    <string name="barcode_scanner_brand">microG-k eskaneatu du %1$s-ren izenean</string>
     <string name="camera_permission_dialog_button">Ados</string>
-    <string name="camera_permission_dialog_message">microG zerbitzuek zure gailuaren kameraren sarbidea behar dute %1$s kodearbatzeko.\n\nAktibatzeko, eman kameraren baimena microG zerbitzuei Araumezkoetan.</string>
+    <string name="camera_permission_dialog_message">microG zerbitzuek zure gailuaren kameraren sarbidea behar dute %1$s kode bat eskaneatzeko.\n\nAktibatzeko, eman kameraren baimena microG zerbitzuei ezarpenetan.</string>
     <string name="camera_permission_dialog_title">Kameraren baimena beharrezkoa da</string>
-    <string name="pref_app_install_settings_title">App Instalatzailearen Araumeak</string>
+    <string name="pref_app_install_settings_title">App Instalatzailearen Ezarpenak</string>
     <string name="pref_app_install_switch_title">Baimetu App Instalazioa</string>
-    <string name="pref_app_install_other_apps_note">Baimenak beste iturki batzuetatik etorritako aplikazioak instalatzea ahalbidetzen du.</string>
-    <string name="pref_app_install_permission_instruction">Instalatu dituzun aplikazioak behar bezala funtzionatzen dutela ziurtatzeko, baimendu microG Companion-i beste iturki batzuetatik deskargatutako aplikazioak instalatzea.</string>
+    <string name="pref_app_install_other_apps_note">Baimenak beste iturri batzuetatik etorritako aplikazioak instalatzea ahalbidetzen du.</string>
+    <string name="pref_app_install_permission_instruction">Instalatu dituzun aplikazioak behar bezala funtzionatzen dutela ziurtatzeko, baimendu microG Companion-i beste iturri batzuetatik deskargatutako aplikazioak instalatzea.</string>
     <string name="prefcat_app_install_list_title">App Installer erabiltzen duten aplikazioak</string>
     <string name="service_name_google_location_sharing">Google Kokapen Partekatzea</string>
     <string name="location_sharing_description">Kudeatu zure kokapen real-time partekatzea Google aplikazioetan eta zerbitzuetan gailu honez</string>
     <string name="location_sharing_learn_more">Jakinarazi gehiago &quot;Kokapen Partekatzeari&quot; buruz</string>
     <string name="location_sharing_switch_text">Erabili Kokapen Partekatzea</string>
-    <string name="location_sharing_turn_off_notify_hint">Gailu honen Kokapen Partekatzea txukutu egiten baduzu, partekatzen ari zaren pertsonei ez zaie jakinaraziko.</string>
+    <string name="location_sharing_turn_off_notify_hint">Gailu honen Kokapen Partekatzea desaktibatzen baduzu, partekatzen ari zaren pertsonei ez zaie jakinaraziko.</string>
     <string name="location_sharing_off_previous_hint">Zure azken kokapen partekatua soilik egongo da eskuragarri berriz aktibatzen duten arte.</string>
     <string name="location_sharing_disabled">Ez da kokapenik partekatzen kontu honen bidez</string>
     <string name="location_sharing_turn_on_hint">Google aplikazio edo zerbitzu batetik zure kokapena partekatzen hasten zara bezain laster, Kokapen Partekatzea hemen kudeatu dezakezu.\n\nZure kokapena partekatzen hasteko, joan Google Maps-era edo Family Link-era.</string>
-    <string name="location_sharing_turn_off_title">Txukutu Kokapen Partekatzea</string>
+    <string name="location_sharing_turn_off_title">Desaktibatu Kokapen Partekatzea</string>
     <string name="location_sharing_turn_off_hint">Posible da zure kokapenik partekitzen ari zaren beste gailu batzuetatik, Google kontu berean saioa has duten, edo Google-aren aplikazio ez diren beste aplikazio batzuetatik. Egiaztatu kokapen partekitzearen konfigurazioa aplikagarria den edozein lekutan.\n\nZure kokapena partekitzen dion jendeari azken kokapen partekitua ikusten jarraituko zaio.</string>
     <string name="location_sharing_turn_off_cancel">Mantendu</string>
-    <string name="location_sharing_turn_off_confirm">Desaktibu</string>
+    <string name="location_sharing_turn_off_confirm">Desaktibatu</string>
     <string name="location_sharing_confirm_dialog_title">Aktibu Kokapen Partekitzea</string>
     <string name="location_sharing_confirm_dialog_text">Zure kokapena partekitzen dion jendeari beti ikusi ahal izio:\n·Zure izena eta argazkia\n·Zure gailuaren azken kokapena, Google zerbitzu bat erabili ez zuen arren\n·Zure gailuaren bateriaren maila eta kargatzen ari den ala ez\n·Zure iriste eta kanbateze orduak, Kokapen Partekitzearen jakinarazpena gehituta</string>
     <!-- Passkey management -->
     <string name="pref_passkey_manager_title">Kudeatu pasagabeak</string>
     <string name="pref_passkey_manager_empty_title">Ez daun pasagabeebarik gorduta</string>
-    <string name="pref_passkey_manager_description">Hirugarren aplikazioek pasagabeak erregistratzen dituztenean, microG-k erregistro lokal bat gordetzen du. Aplikazio batek pasagabe bat ezabatzen badu microG-ri jakinarazi gabe, erregistroa bertan geratu daiteke. Hemen kendu ditzakezu sARRU horiek.</string>
+    <string name="pref_passkey_manager_description">Hirugarren aplikazioek pasagabeak erregistratzen dituztenean, microG-k erregistro lokal bat gordetzen du. Aplikazio batek pasagabe bat ezabatzen badu microG-ri jakinarazi gabe, erregistroa bertan geratu daiteke. Hemen kendu ditzakezu sarrera horiek.</string>
     <string name="pref_passkey_manager_delete_dialog_title">Ezabatu gainexea</string>
     <string name="pref_passkey_manager_delete_dialog_message">\"%1$s\"-eko \"%2$s\"-ren gainexea ezabatu. Ezin da ekintza honek atzera itzuli; berriz sartzeko gainexe berri bat erregistratu beharko zara.</string>
     <string name="pref_passkey_manager_delete_dialog_confirm">Ezabatu</string>
@@ -511,19 +511,19 @@ Batzuetan, ekintza honen ondoren aplikazio batzuk ezin dute berriro izen kaydedu
     <string name="pref_passkey_manager_transport_bluetooth">Bluetooth</string>
     <string name="pref_passkey_manager_transport_hybrid">Hibridoa</string>
     <string name="pref_passkey_manager_credential_id_format_internal">ID: %1$s</string>
-    <string name="self_check_cat_patched_apps">Aplikazio patched</string>
+    <string name="self_check_cat_patched_apps">Patchatutako aplikazioak</string>
     <string name="self_check_source_morphe">Morphe patch-ak</string>
     <string name="self_check_source_alternative">patch alternatiboak</string>
     <string name="self_check_resolution_patched_app_installed">%1$s erabiltzen duten aplikazioak ez dira aurkitu. Mesedez, patchatu eta instalatu aplikazio aldatua</string>
     <string name="self_check_name_notifications">Jakinarazpenak baimenuta</string>
     <string name="self_check_resolution_notifications">Sakatu hemen jakinarazpenen konfigurazioa irekitzeko. Jakinarazpenak GcmService atzealdean funtzionatzen jarraitzea bermatzeko erabiltzen dira bateria optimizazioa aktibatuta dagoenean edo baldintza beste batzuetan</string>
-    <string name="self_check_name_oem_restriction">Atzealdeko prozesuen izakasoak</string>
+    <string name="self_check_name_oem_restriction">Atzealdeko prozesuen mugak</string>
     <string name="self_check_resolution_oem_restriction">Zure sistemak atzeko planoan egon aplikazioen prozesuak mugitu ditzake. Sakatu hemen Don\'t Kill My App! webgunea irekitzeko eta muga hauek nola desaktatu ikasteko</string>
     <!-- Shown when MicroG 7 or older, which has another package name, is still installed. -->
     <string name="legacy_microg_title">MicroG zaharra instalatuta dago oraindik</string>
     <string name="legacy_microg_uninstall_message">Zure kontuak MicroG v%1$s zaharretik kopiatu dira, eta badirudi instalatutako aplikaziorik ez dela erabiltzen.\n\nZaharko MicroG desinstalatu nahi duzu?</string>
     <string name="legacy_microg_in_use_message">Zure kontuak MicroG v%1$s zaharretik kopiatu dira, baina aplikazio hauek oraindik erabiltzen dute:\n\n%2$s\n\nPatchatu berriz azken bertsioekin MicroG berria erabiltzeko. Ondoren, MicroG zaharra desinstalatu daiteke.</string>
-    <string name="legacy_microg_uninstall">Desinstala</string>
+    <string name="legacy_microg_uninstall">Desinstalatu</string>
     <string name="legacy_microg_notification_text">Badirudi aplikaziorik ez dela erabiltzen. Sakatu desinstalatzeko.</string>
     <string name="morphe_sign_in_with_google_microg_label">Sartu Google-en MicroG bidez</string>
     <string name="self_check_patched_app_installed">%1$s-rekin exekutatzen</string>

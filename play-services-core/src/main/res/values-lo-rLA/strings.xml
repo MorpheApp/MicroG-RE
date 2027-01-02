@@ -4,6 +4,16 @@
   ~ SPDX-License-Identifier: Apache-2.0
   -->
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="dialog_title_remove_account">ລຶບບັນຊີ</string>
+    <string name="dialog_message_remove_account">"ທ່ານແນ່ໃຈບໍວ່າຕ້ອງການລຶບບັນຊີນີ້?
+
+ບາງບໍລິການ ແລະ ຟັງຊັນຈະໃຊ້ບໍ່ໄດ້
+
+ຂໍ້ມູນຂອງທ່ານຈະບໍ່ສູນຫາຍ"</string>
+    <string name="dialog_confirm_button">ລຶບ</string>
+    <string name="dialog_cancel_button">ຍົກເລີກ</string>
+    <string name="snackbar_remove_account">ລຶບບັນຊີ %s ແລ້ວ</string>
+    <string name="snackbar_undo_button">ຍົກເລີກການກະທຳ</string>
     <string name="gms_settings_name">ການຕັ້ງຄ່າ MicroG</string>
     <string name="gms_settings_summary">ຕັ້ງຄ່າບໍລິການ MicroG.</string>
     <string name="just_a_sec">ລໍຖ້າບຶດໜຶ່ງ...</string>
@@ -13,6 +23,7 @@
     <string name="account_manager_title">ຕົວຈັດການບັນຊີ Google</string>
     <string name="sorry">ຂໍອະໄພ...</string>
     <string name="auth_before_connect">ເຊື່ອມຕໍ່ບັນຊີ Google ກັບ microG.\n\nມາກວດສອບການເຊື່ອມຕໍ່ກັບບັນຊີ Google, ໃຊ້ປຸ່ມ <b>ເຂົ້າສູ່ລະບົບ</b> ຫຼື ໃຊ້ປຸ່ມ <b>Huawei</b> ຖ້າທ່ານມີອຸປະກອນຂອງຜູ້ຜະລິດລາຍນີ້. ເມື່ອທ່ານກົດປຸ່ມໃດໜຶ່ງ, ທ່ານຈະຖືກນຳທາງໄປຍັງໜ້າເຂົ້າສູ່ລະບົບບັນຊີຂອງທ່ານ.</string>
+    <string name="auth_sign_in">ເຂົ້າສູ່ລະບົບ</string>
     <string name="auth_connecting">"ອຸປະກອນຂອງທ່ານກໍາລັງສ້າງການເຊື່ອມຕໍ່ກັບເຊີບເວີຂອງ Google ເພື່ອລົງຊື່ເຂົ້າໃຊ້.
 
 ຂະບວນການນີ້ອາດໃຊ້ເວລາສອງສາມວິນາທີ."</string>
@@ -25,6 +36,9 @@
     <string name="auth_finalize">"ອຸປະກອນຂອງທ່ານກຳລັງຕິດຕໍ່ຫາ Google ເພື່ອບັນທຶກຂໍ້ມູນລົງໃນບັນຊີຂອງທ່ານ.
 
 ຂະບວນການນີ້ອາດໃຊ້ເວລາສອງສາມນາທີ."</string>
+    <string name="allow">ອະນຸຍາດ</string>
+    <string name="deny">ປະຕິເສດ</string>
+    <string name="auth_notification_title">ຕ້ອງການການຢັ້ງຢືນຕົວຕົນ</string>
     <string name="auth_notification_content"><xliff:g example="F-Droid">%1$s</xliff:g> ຕ້ອງການການອະນຸຍາດຈາກທ່ານ ເພື່ອເຂົ້າເຖິງບັນຊີ Google ຂອງທ່ານ.</string>
     <string name="auth_package_override_request_title">ອະນຸຍາດໃຫ້ <b><xliff:g example="F-Droid">%1$s</xliff:g></b> ເຂົ້າເຖິງສິດພິເສດຂອງ <xliff:g example="account@example.com">%2$s</xliff:g> ຫຼື ບໍ່?</string>
     <string name="auth_package_override_request_message"><b><xliff:g example="F-Droid">%1$s</xliff:g></b> ຕ້ອງການເຂົ້າເຖິງບັນຊີຂອງທ່ານ ຄືກັບວ່າເປັນ <b><xliff:g example="F-Droid">%2$s</xliff:g> ໂດຍ <xliff:g example="F-Droid Inc.">%3$s</xliff:g></b>. ສິ່ງນີ້ອາດຈະມອບສິດການເຂົ້າເຖິງພິເສດໃນບັນຊີຂອງທ່ານ.</string>
@@ -53,9 +67,18 @@
     <string name="auth_family_link_title">ຢືນຢັນການກຳກັບດູແລຂອງ Family Link</string>
     <string name="auth_family_link_message">ເລືອກ %1$s ເພື່ອຢືນຢັນວ່າ Family Link ກຳກັບດູແລບັນຊີນີ້ໃນ Android. ຖ້າ Google ຮຽກຮ້ອງການກຳກັບດູແລ, MicroG ສາມາດລອງສົ່ງຄຳຂໍເຂົ້າສູ່ລະບົບຄືນໃໝ່ສຳລັບແອັບທີ່ໄດ້ຮັບອະນຸຍາດ ໂດຍບໍ່ຕ້ອງສົ່ງ ID ຂອງອຸປະກອນຂອງມັນເອງ. Family Link ຈະຍັງຄົງເປີດໄວ້.</string>
     <string name="auth_family_link_mismatch">ບໍ່ສາມາດຢືນຢັນການກຳກັບດູແລຂອງ Family Link ສຳລັບ %1$s ໃນອຸປະກອນນີ້ໄດ້.</string>
+    <string name="signin_picker_title">ເລືອກບັນຊີ</string>
     <string name="signin_picker_subtitle">ເພື່ອດຳເນີນການຕໍ່ໄປທີ່ <xliff:g example="F-Droid">%1$s</xliff:g></string>
+    <string name="signin_picker_add_account_label">ເພີ່ມບັນຊີອື່ນ</string>
     <string name="signin_confirm_title">ອະນຸຍາດໃຫ້ລົງຊື່ເຂົ້າໃຊ້ໃນ <xliff:g example="F-Droid">%1$s</xliff:g></string>
+    <string name="signin_confirm_button_text">ອະນຸຍາດ ແລະ ແບ່ງປັນ</string>
     <string name="signin_subtext_sharing">ເພື່ອດຳເນີນການຕໍ່, microG ຈະແບ່ງປັນຊື່, ທີ່ຢູ່ອີເມລ ແລະ ຮູບໂປຣໄຟລ໌ຂອງບັນຊີ Google ຂອງທ່ານໃຫ້ກັບ <xliff:g example="F-Droid">%1$s</xliff:g>.</string>
+    <string name="perm_status_broadcast_label">ຟັງການແຈ້ງສະຖານະພາຍໃນ</string>
+    <string name="perm_gsf_read_gservices_label">ອ່ານການຕັ້ງຄ່າບໍລິການ Google</string>
+    <string name="perm_c2dm_receive_label">ຟັງຂໍ້ຄວາມ C2DM</string>
+    <string name="perm_c2dm_send_label">ສົ່ງຂໍ້ຄວາມ C2DM ໄປຫາແອັບອື່ນ</string>
+    <string name="perm_gtalk_svc_label">ແລກປ່ຽນຂໍ້ຄວາມ ແລະ ຮັບການແຈ້ງເຕືອນການຊິງຂໍ້ມູນຈາກເຊີບເວີ Google</string>
+    <string name="perm_extended_access_label">ການເຂົ້າເຖິງບໍລິການ Google ແບບຂະຫຍາຍ</string>
     <string name="perm_provision_label">ຈັດຕັ້ງຄ່າບໍລິການ microG</string>
     <string name="perm_provision_description">ອະນຸຍາດໃຫ້ແອັບກໍານົດຄ່າບໍລິການ microG ໂດຍບໍ່ຕ້ອງມີການໂຕ້ຕອບຈາກຜູ້ໃຊ້</string>
     <string name="perm_car_speed_label">ຄວາມໄວຂອງລົດ</string>
@@ -79,7 +102,14 @@
     <string name="pick_place_title">ເລືອກສະຖານທີ່</string>
     <string name="place_picker_select_title">ເລືອກຕຳແໜ່ງນີ້</string>
     <string name="place_picker_nearby_places">ສະຖານທີ່ໃກ້ຄຽງ</string>
+    <string name="network_type_mobile">ເຄືອຂ່າຍມືຖື</string>
+    <string name="network_type_wifi">Wi-Fi</string>
+    <string name="network_type_roaming">ໂຣມມິ່ງ</string>
+    <string name="network_type_other">ເຄືອຂ່າຍອື່ນ</string>
     <!-- Self check -->
+    <string name="self_check_cat_fake_sig">ການຮອງຮັບການປອມລາຍເຊັນ</string>
+    <string name="self_check_cat_gms_packages">ແພັກເກດທີ່ຕິດຕັ້ງແລ້ວ</string>
+    <string name="self_check_cat_system">ລະບົບ</string>
     <string name="self_check_name_system_spoofs">ລະບົບປອມແປງລາຍເຊັນ: </string>
     <string name="self_check_resolution_system_spoofs">ກະລຸນາກວດສອບເອກະສານກ່ຽວກັບຂັ້ນຕອນທີ່ອາດຈະຈຳເປັນ.</string>
     <string name="self_check_pkg_gms">ການບໍລິການຂອງ microG</string>
@@ -92,25 +122,43 @@
     <string name="self_check_name_battery_optimizations">ການປັບແຕ່ງແບັດເຕີຣີຖືກລະເວັ້ນ:</string>
     <string name="self_check_resolution_battery_optimizations">ແຕະທີ່ນີ້ເພື່ອປິດການປັບແຕ່ງແບັດເຕີຣີ. ຖ້າບໍ່ເຮັດແບບນີ້ ອາດຈະເຮັດໃຫ້ແອັບພລິເຄຊັນເຮັດວຽກຜິດພາດ.</string>
     <!-- Settings strings -->
+    <string name="prefcat_about">ກ່ຽວກັບ</string>
+    <string name="prefcat_details">ລາຍລະອຽດ</string>
+    <string name="cond_gcm_bat_title">ເປີດການປັບປຸງປະສິດທິພາບແບັດເຕີຣີແລ້ວ</string>
     <string name="cond_gcm_bat_summary">ທ່ານໄດ້ເປີດໃຊ້ງານ Cloud Messaging ແຕ່ໄດ້ເປີດການປັບປຸງແບັດເຕີຣີສຳລັບ microG Services. ເພື່ອໃຫ້ການແຈ້ງເຕືອນ push ສົ່ງມາເຖິງ ທ່ານຄວນເລືອກບໍ່ໃຫ້ປັບປຸງແບັດເຕີຣີ.</string>
+    <string name="cond_gcm_bat_action">ບໍ່ສົນໃຈການປັບປຸງປະສິດທິພາບ</string>
+    <string name="cond_perm_title">ຂາດສິດອະນຸຍາດ</string>
     <string name="prefs_account">ການຕັ້ງຄ່າບັນຊີ</string>
     <string name="prefs_account_privacy">ຂໍ້ມູນສ່ວນຕົວ &amp; ຄວາມເປັນສ່ວນຕົວ</string>
     <string name="prefs_account_security">ການລົງຊື່ເຂົ້າໃຊ້ &amp; ຄວາມປອດໄພ</string>
+    <string name="pref_auth_trust_google_title">ເຊື່ອຖື Google ສຳລັບສິດອະນຸຍາດຂອງແອັບ</string>
     <string name="pref_auth_trust_google_summary">ເມື່ອປິດໃຊ້ງານ, ຜູ້ໃຊ້ຈະຖືກຖາມກ່ອນທີ່ຄຳຮ້ອງຂໍການອະນຸຍາດຂອງແອັບຈະຖືກສົ່ງໄປຍັງ Google. ບາງແອັບພລິເຄຊັນຈະບໍ່ສາມາດໃຊ້ບັນຊີ Google ໄດ້ ຫາກປິດໃຊ້ງານສ່ວນນີ້.</string>
+    <string name="pref_auth_visible_title">ອະນຸຍາດໃຫ້ແອັບຄົ້ນຫາບັນຊີ</string>
     <string name="pref_auth_visible_summary">ເມື່ອເປີດໃຊ້ງານ, ທຸກແອັບພລິເຄຊັນໃນອຸປະກອນນີ້ຈະສາມາດເຫັນທີ່ຢູ່ອີເມວຂອງບັນຊີ Google ຂອງທ່ານໄດ້ໂດຍບໍ່ຕ້ອງໄດ້ຮັບການອະນຸຍາດກ່ອນ.</string>
+    <string name="pref_auth_include_android_id_title">ຢັ້ງຢືນດ້ວຍການລົງທະບຽນອຸປະກອນ</string>
     <string name="pref_auth_include_android_id_summary">ເມື່ອປິດໃຊ້ງານ, ຄຳຮ້ອງຂໍການຢືນຢັນຕົວຕົນຈະບໍ່ຖືກເຊື່ອມໂຍງກັບການລົງທະບຽນອຸປະກອນ, ເຊິ່ງອາດເຮັດໃຫ້ອຸປະກອນທີ່ບໍ່ໄດ້ຮັບອະນຸຍາດສາມາດລົງຊື່ເຂົ້າໃຊ້ໄດ້, ແຕ່ອາດມີຜົນກະທົບທີ່ບໍ່ຄາດຄິດ.</string>
+    <string name="pref_auth_strip_device_name_title">ລຶບຊື່ອຸປະກອນອອກເພື່ອການຢັ້ງຢືນຕົວຕົນ</string>
     <string name="pref_auth_strip_device_name_summary">ເມື່ອເປີດໃຊ້ງານ, ຄຳຮ້ອງຂໍການຢືນຢັນຕົວຕົນຈະບໍ່ລວມເອົາຊື່ຂອງອຸປະກອນ, ເຊິ່ງອາດເຮັດໃຫ້ອຸປະກອນທີ່ບໍ່ໄດ້ຮັບອະນຸຍາດສາມາດລົງຊື່ເຂົ້າໃຊ້ໄດ້, ແຕ່ອາດມີຜົນກະທົບທີ່ບໍ່ຄາດຄິດ.</string>
     <string name="pref_auth_two_step_verification_title">ຮັບການແຈ້ງເຕືອນການຢືນຢັນຕົວຕົນສອງຂັ້ນຕອນ</string>
     <string name="pref_auth_two_step_verification_summary">ເມື່ອເປີດໃຊ້ງານ, ອຸປະກອນສາມາດຮັບການແຈ້ງເຕືອນການຢືນຢັນຕົວຕົນສອງຂັ້ນຕອນຈາກ Google (ຈຳເປັນຕ້ອງມີ Cloud Messaging).</string>
     <string name="pref_auth_allow_find_devices_title">ອະນຸຍາດໃຫ້ຕອບສະໜອງຕໍ່ Google Device Finder</string>
     <string name="pref_auth_allow_find_devices_summary">ເມື່ອເປີດໃຊ້ງານ, ອຸປະກອນສາມາດຕອບສະໜອງຕໍ່ການແຈ້ງເຕືອນ Find My Device ຈາກ Google (ຕ້ອງໃຊ້ Cloud Messaging).</string>
     <string name="pref_auth_trust_package_override_request_title">ອະນຸຍາດຄຳຮ້ອງຂໍການຢືນຢັນຕົວຕົນຈາກທຸກແອັບໂດຍອັດຕະໂນມັດ</string>
-    <string name="pref_auth_trust_package_override_request_summary">ເມື່ອເປີດໃຊ້ງານ, ມັນຈະຍອມຮັບບ່ອນໂต้ຕອບທີ່ຮ້ອງຂໍ access tokens ຂອງບັນຊີ Google ຈາກແອັບທີ່ບໍ່ໄດ້ລົງທະບຽນກັບ MicroG ໂດຍອັດຕະໂນມັດ.</string>
+    <string name="pref_auth_trust_package_override_request_summary">ເມື່ອເປີດໃຊ້ງານ, ມັນຈະຍອມຮັບບ່ອນໂຕ້ຕອບທີ່ຮ້ອງຂໍ access tokens ຂອງບັນຊີ Google ຈາກແອັບທີ່ບໍ່ໄດ້ລົງທະບຽນກັບ MicroG ໂດຍອັດຕະໂນມັດ.</string>
     <string name="pref_checkin_enable_summary">ລົງທະບຽນອຸປະກອນຂອງທ່ານກັບບໍລິການຂອງ Google ແລະ ສ້າງລະຫັດລະບຸຕົວຕົນຂອງອຸປະກອນທີ່ບໍ່ຊ້ຳກັນ. microG ຈະຕັດບິດທີ່ລະບຸຕົວຕົນອື່ນໆ ອອກຈາກຂໍ້ມູນການລົງທະບຽນ ຍົກເວັ້ນຊື່ບັນຊີ Google ຂອງທ່ານ.</string>
+    <string name="pref_device_registration_android_id">Android ID</string>
+    <string name="checkin_not_registered">ຍັງບໍ່ໄດ້ລົງທະບຽນ</string>
     <string name="checkin_last_registration">ການລົງທະບຽນຄັ້ງຫຼ້າສຸດ: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>
+    <string name="checkin_enable_switch">ລົງທະບຽນອຸປະກອນ</string>
+    <string name="pref_info_status">ສະຖານະ</string>
     <string name="pref_accounts_title">ບັນຊີ</string>
     <string name="pref_game_accounts_title">ບັນຊີເກມ Google</string>
+    <string name="pref_accounts_summary">ເພີ່ມ ແລະ ຈັດການບັນຊີ Google</string>
     <string name="prefcat_accounts_settings_title">ການຕັ້ງຄ່າ</string>
+    <string name="prefcat_accounts_login_accounts_title">ເຂົ້າສູ່ລະບົບແລ້ວ</string>
+    <string name="prefcat_accounts_options_title">ຕົວເລືອກ</string>
+    <string name="pref_accounts_manage_accounts_title">ຈັດການບັນຊີ</string>
+    <string name="pref_accounts_manage_accounts_summary">ເປີດຕົວຈັດການບັນຊີຂອງອຸປະກອນ</string>
     <string name="prefcat_accounts_backup_title">ການສຳຮອງຂໍ້ມູນບັນຊີ</string>
     <string name="pref_accounts_backup_title">ສຳຮອງຂໍ້ມູນບັນຊີ</string>
     <string name="pref_accounts_backup_summary">ສົ່ງອອກບັນຊີ Google ໄປຍັງໄຟລ໌</string>
@@ -123,9 +171,19 @@
     <string name="snackbar_accounts_restored">ກູ້ຄືນ %1$d ບັນຊີ</string>
     <string name="snackbar_accounts_export_failed">ການສຳຮອງຂໍ້ມູນລົ້ມເຫຼວ</string>
     <string name="snackbar_accounts_import_failed">ການກູ້ຄືນລົ້ມເຫຼວ</string>
+    <string name="prefcat_youtube_activity">ກິດຈະກຳ YouTube</string>
+    <string name="pref_manage_all_history">ຈັດການປະຫວັດທັງໝົດ</string>
+    <string name="pref_data_in_youtube">ຂໍ້ມູນຂອງທ່ານໃນ YouTube</string>
+    <string name="pref_accounts_login_accounts_summary">ບັນຊີຖືກບັນທຶກ ແລະ ເກັບໄວ້ໃນອຸປະກອນນີ້ເທົ່ານັ້ນ. ແຕະບັນຊີເພື່ອລຶບອອກຈາກອຸປະກອນນີ້ຢ່າງຖາວອນ</string>
+    <string name="pref_privacy_title">ຄວາມເປັນສ່ວນຕົວ</string>
+    <string name="pref_privacy_summary">ການຕັ້ງຄ່າຄວາມເປັນສ່ວນຕົວສຳລັບການຢັ້ງຢືນຕົວຕົນ ແລະ ແອັບ</string>
     <string name="auth_add_account">ເພີ່ມບັນຊີ</string>
+    <string name="prefcat_applications">ແອັບ</string>
+    <string name="prefcat_authentication">ການຢັ້ງຢືນຕົວຕົນ</string>
     <string name="pref_add_account_summary">ເພີ່ມບັນຊີ Google</string>
     <string name="pref_gcm_enable_mcs_summary">Cloud Messaging ແມ່ນຜູ້ໃຫ້ບໍລິການການແຈ້ງເຕືອນແບບ push ທີ່ຖືກນຳໃຊ້ໂດຍແອັບພລິເຄຊັນພາຍນອກຫຼາຍຢ່າງ. ເພື່ອໃຊ້ງານມັນ ທ່ານຕ້ອງເປີດໃຊ້ການລົງທະບຽນອຸປະກອນ.</string>
+    <string name="pref_gcm_confirm_new_apps_title">ຢືນຢັນແອັບໃໝ່</string>
+    <string name="pref_gcm_confirm_new_apps_summary">ຖາມກ່ອນລົງທະບຽນແອັບໃໝ່ເພື່ອຮັບການແຈ້ງເຕືອນ push</string>
     <string name="pref_gcm_background_notification_title">ການແຈ້ງເຕືອນພື້ນຫຼັງ</string>
     <string name="pref_gcm_background_notification_summary">ເຊື່ອງການແຈ້ງເຕືອນທີ່ຄົງຢູ່ໂດຍບໍ່ປິດການແຈ້ງເຕືອນການອັບເດດ</string>
     <string name="pref_about_title">ກ່ຽວກັບ MicroG</string>
@@ -138,6 +196,7 @@
     <string name="hide_launcher_icon_updating_title">ກະລຸນາລໍຖ້າໃນຂະນະທີ່ແອັບກຳລັງອັບເດດ</string>
     <string name="pref_language_title">ພາສາ</string>
     <string name="pref_language_system_default">ຄ່າເລີ່ມຕົ້ນຂອງລະບົບ</string>
+    <string name="pref_github_summary">ບ່ອນເກັບໂຄ້ດຕົ້ນສະບັບ</string>
     <string name="pref_update_title">ກວດສອບການອັບເດດ</string>
     <string name="pref_update_summary">ກວດສອບ GitHub ສຳລັບເວີຊັນໃໝ່ກວ່າ.</string>
     <string name="pref_app_settings_title">ການຕັ້ງຄ່າແອັບ</string>
@@ -147,7 +206,7 @@
     <string name="pref_pure_black_title">ສີດຳທຽບ</string>
     <string name="pref_pure_black_summary">ໃຊ້ພື້ນຫຼັງສີດຳແທ້ໃນໂໝດມືດ</string>
     <string name="pref_blur_effect_title">ເອັບເຟັກເບລີ</string>
-    <string name="pref_blur_effect_summary">ເຮັດໃຫ້ເນື້ອໃນທີ່ຢູ່ຫຼັງເມນູ, ບ່ອນໂต้ຕອບ ແລະ ປຸ່ມລອຍ ເບລີ</string>
+    <string name="pref_blur_effect_summary">ເຮັດໃຫ້ເນື້ອໃນທີ່ຢູ່ຫຼັງເມນູ, ບ່ອນໂຕ້ຕອບ ແລະ ປຸ່ມລອຍ ເບລີ</string>
     <!-- Contributors and supporters sheets (opened from About), as in Morphe Manager -->
     <string name="people_all_time">ທັງໝົດ</string>
     <string name="people_6_months">6 ເດືອນ</string>
@@ -197,17 +256,38 @@
     <string name="update_notification_permission_not_now">ຍັງບໍ່ທັນແມ່ນຕອນນີ້</string>
     <string name="update_notification_permission_open_settings">ເປີດການຕັ້ງຄ່າ</string>
     <string name="update_notification_permission_dont_show_again">ຢ່າສະແດງອີກ</string>
+    <string name="gcm_unregister_app">ຍົກເລີກການລົງທະບຽນ</string>
+    <string name="gcm_no_message_yet">ຍັງບໍ່ມີຂໍ້ຄວາມທີ່ໄດ້ຮັບ</string>
     <string name="gcm_last_message_at">ຂໍ້ຄວາມຫຼ້າສຸດ: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>
+    <string name="gcm_registered">ລົງທະບຽນແລ້ວ</string>
     <string name="gcm_registered_since">ລົງທະບຽນຕັ້ງແຕ່: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>
     <string name="gcm_unregister_confirm_title">ຍົກເລີກການລົງທະບຽນ <xliff:g example="F-Droid">%1$s</xliff:g>?</string>
     <string name="gcm_unregister_confirm_message">ບາງແອັບບໍ່ໄດ້ລົງທະບຽນຄືນໂດຍອັດຕະໂນມັດ ແລະ/ຫຼື ບໍ່ມີຕົວເລືອກໃຫ້ເຮັດແບບນັ້ນດ້ວຍຕົນເອງ. ແອັບເຫຼົ່ານີ້ອາດຈະເຮັດວຽກບໍ່ຖືກຕ້ອງຫຼັງຈາກຍົກເລີກການລົງທະບຽນ.\nຕ້ອງການດຳເນີນການຕໍ່ບໍ?</string>
     <string name="gcm_unregister_after_deny_message">ທ່ານໄດ້ປະຕິເສດບໍ່ໃຫ້ແອັບລົງທະບຽນເພື່ອຮັບການແຈ້ງເຕືອນ push ທີ່ໄດ້ລົງທະບຽນໄວ້ແລ້ວ.\nທ່ານຕ້ອງການຍົກເລີກການລົງທະບຽນຕອນນີ້ ເພື່ອບໍ່ໃຫ້ມັນໄດ້ຮັບຂໍ້ຄວາມ push ໃນອະນາຄົດບໍ?</string>
-    <string name="gcm_messages_counter">ຂໍ້ຄວາມ: <xliff:g example="123">%1$d</xliff:g> (<xliff:g example="12345">%2$d</xliff:g> ບೈຕ໌)</string>
+    <string name="gcm_messages_counter">ຂໍ້ຄວາມ: <xliff:g example="123">%1$d</xliff:g> (<xliff:g example="12345">%2$d</xliff:g> ໄບຕ໌)</string>
+    <string name="gcm_network_state_disconnected">ຕັດການເຊື່ອມຕໍ່ແລ້ວ</string>
     <string name="gcm_network_state_connected">ເຊື່ອມຕໍ່ຕັ້ງແຕ່ <xliff:g example="2 hours ago">%1$s</xliff:g></string>
     <string name="gcm_enable_switch">ຮັບການແຈ້ງເຕືອນແບບພຸຊ</string>
     <string name="gcm_allow_app_popup">ອະນຸຍາດໃຫ້ <xliff:g example="F-Droid">%1$s</xliff:g> ລົງທະບຽນເພື່ອຮັບການແຈ້ງເຕືອນແບບພຸຊບໍ?</string>
+    <string name="pref_push_app_allow_register_title">ອະນຸຍາດການລົງທະບຽນ</string>
     <string name="pref_push_app_allow_register_summary">ອະນຸຍາດໃຫ້ແອັບລົງທະບຽນເພື່ອຮັບການແຈ້ງເຕືອນ push.</string>
-    <string name="pref_push_app_wake_for_delivery_summary">ເລີ່ມໃຊ້ງານແອັບໃນຂະນະທີ່ຢູ່ເບื้องຫຼັງ ເພື່ອຮັບຂໍ້ຄວາມ push ທີ່ເຂົ້າມາ.</string>
+    <string name="pref_push_app_wake_for_delivery_title">ເປີດແອັບເມື່ອມີຂໍ້ຄວາມ push</string>
+    <string name="pref_push_app_wake_for_delivery_summary">ເລີ່ມໃຊ້ງານແອັບໃນຂະນະທີ່ຢູ່ເບື້ອງຫຼັງ ເພື່ອຮັບຂໍ້ຄວາມ push ທີ່ເຂົ້າມາ.</string>
+    <string name="prefcat_push_apps_title">ແອັບທີ່ໃຊ້ການແຈ້ງເຕືອນ push</string>
+    <string name="prefcat_push_apps_registered_title">ແອັບທີ່ລົງທະບຽນແລ້ວ</string>
+    <string name="prefcat_push_apps_unregistered_title">ແອັບທີ່ຍັງບໍ່ໄດ້ລົງທະບຽນ</string>
+    <string name="prefcat_gcm_registers">ການລົງທະບຽນ</string>
+    <string name="prefcat_advanced">ຂັ້ນສູງ</string>
+    <string name="pref_gcm_remove_registers">ລຶບແອັບທີ່ລົງທະບຽນທັງໝົດ</string>
+    <string name="pref_gcm_remove_registers_summary">ໃຊ້ຕົວເລືອກນີ້ສະເພາະເມື່ອມີບັນຫາໃນການລົງທະບຽນແອັບ ຫຼື ການຮັບການແຈ້ງເຕືອນ</string>
+    <string name="gcm_remove_registers_dialog_title">ລຶບການລົງທະບຽນທັງໝົດບໍ?</string>
+    <string name="gcm_remove_registers_dialog_message">"ການລຶບນີ້ຈະເຮັດໃຫ້ແອັບທີ່ລົງທະບຽນທັງໝົດຢຸດຮັບການແຈ້ງເຕືອນ push ພ້ອມກັນ
+
+ທ່ານຈະຕ້ອງການ securityToken ແລະ AndroidID ໃໝ່ເພື່ອລົງທະບຽນແອັບ. ກວດສອບສະຖານະການລົງທະບຽນອຸປະກອນ
+
+ບາງແອັບອາດບໍ່ສາມາດລົງທະບຽນຄືນໄດ້ຫຼັງຈາກນີ້. ທ່ານອາດຕ້ອງລຶບຂໍ້ມູນຂອງແອັບເຫຼົ່ານີ້ກ່ອນທີ່ມັນຈະຂໍລົງທະບຽນໄດ້ອີກ"</string>
+    <string name="gcm_remove_registers_toast_message">ລຶບແອັບທັງໝົດອອກຈາກການແຈ້ງເຕືອນ push ແລ້ວ</string>
+    <string name="prefcat_push_networks_title">ເຄືອຂ່າຍທີ່ໃຊ້ສຳລັບການແຈ້ງເຕືອນ push</string>
     <string name="safetynet_intro">Google SafetyNet ແມ່ນລະບົບການຢັ້ງຢືນອຸປະກອນ, ເພື່ອຮັບປະກັນວ່າອຸປະກອນນັ້ນມີຄວາມປອດໄພຢ່າງຖືກຕ້ອງ ແລະ ສາມາດໃຊ້ງານຮ່ວມກັບ Android CTS ໄດ້. ບາງແອັບພລິເຄຊັນໃຊ້ SafetyNet ເພື່ອເຫດຜົນທາງດ້ານຄວາມປອດໄພ ຫຼື ເປັນເງື່ອນໄຂເບື້ອງຕົ້ນສຳລັບການປ້ອງກັນການດັດແກ້.\n\nmicroG GmsCore ມີການນຳໃຊ້ SafetyNet ແບບຟຣີ, ແຕ່ເຊີບເວີທາງການຮຽກຮ້ອງໃຫ້ການຮ້ອງຂໍ SafetyNet ຕ້ອງໄດ້ຮັບການເຊັນໂດຍໃຊ້ລະບົບ DroidGuard ທີ່ມີລິຂະສິດ.</string>
     <string name="safetynet_enable_switch">ອະນຸຍາດການຢັ້ງຢືນອຸປະກອນ</string>
     <string name="pref_safetynet_test_title">ທົດສອບການຢັ້ງຢືນ SafetyNet</string>
@@ -224,6 +304,16 @@
     <string name="pref_device_attestation_app_allow_requests_summary">ອະນຸຍາດໃຫ້ແອັບຮ້ອງຂໍການຢືນຢັນອຸປະກອນ</string>
     <string name="menu_clear_recent_requests">ລຶບການຮ້ອງຂໍຫຼ້າສຸດ</string>
     <string name="safetynet_last_run_at">ໃຊ້ງານຫຼ້າສຸດ: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>
+    <string name="profile_name_native">ຕົ້ນສະບັບ</string>
+    <string name="profile_name_real">ຕົວຈິງ</string>
+    <string name="profile_name_user">ກຳນົດເອງ: %s</string>
+    <string name="profile_name_auto">ອັດຕະໂນມັດ: %s</string>
+    <string name="profile_name_system">ລະບົບ: %s</string>
+    <string name="pref_device_registration_import_custom_profile_title">ນຳເຂົ້າໂປຣໄຟລ໌ກຳນົດເອງ</string>
+    <string name="pref_device_registration_serial_title">ເລກຊີຣີ</string>
+    <string name="pref_device_registration_import_custom_profile_summary">ນຳເຂົ້າໂປຣໄຟລ໌ອຸປະກອນຈາກໄຟລ໌</string>
+    <string name="pref_device_registration_select_profile_title">ເລືອກໂປຣໄຟລ໌</string>
+    <string name="pref_device_registration_device_profile_category">ໂປຣໄຟລ໌ອຸປະກອນ</string>
     <string name="pref_safetynet_recent_uses">ການໃຊ້ງານຫຼ້າສຸດ</string>
     <string name="pref_safetynet_recent_attestation_summary">ການຢືນຢັນ: %s</string>
     <string name="pref_safetynet_recent_recaptcha_summary">ReCaptcha: %s</string>
@@ -239,13 +329,18 @@
     <string name="pref_safetynet_recent_request_type">ປະເພດການຮ້ອງຂໍ</string>
     <string name="pref_safetynet_recent_cat_basic">ຂໍ້ມູນພື້ນຖານ</string>
     <string name="pref_safetynet_recent_token">ໂທເຄັນ</string>
-    <string name="pref_safetynet_recent_copied">ຄັດລອກໄປยังຄລິບບອດແລ້ວ!</string>
+    <string name="pref_safetynet_recent_copied">ຄັດລອກໄປຍັງຄລິບບອດແລ້ວ!</string>
     <string name="pref_safetynet_test_integrity_cts_passed">Integrity ແລະ CTS ຜ່ານການທົດສອບ</string>
     <string name="pref_safetynet_test_cts_failed">CTS ບໍ່ຜ່ານ</string>
     <string name="pref_safetynet_test_integrity_failed">Integrity ບໍ່ຜ່ານ</string>
     <string name="pref_safetynet_test_not_completed">ຍັງບໍ່ທັນສຳເລັດ</string>
     <string name="pref_safetynet_test_no_result">ບໍ່ມີຜົນລັບ</string>
     <string name="pref_safetynet_test_invalid_json">JSON ບໍ່ຖືກຕ້ອງ</string>
+    <string name="push_notifications_summary_off">ປິດ</string>
+    <string name="push_notifications_summary_automatic">ເປີດ / ອັດຕະໂນມັດ: %s</string>
+    <string name="push_notifications_summary_manual">ເປີດ / ດ້ວຍຕົນເອງ: %s</string>
+    <string name="push_notifications_summary_values_seconds">%s ວິນາທີ</string>
+    <string name="push_notifications_summary_values_minutes">%s ນາທີ</string>
     <string name="pref_vending_licensing_category">ການໃຫ້ອະນຸຍາດຂອງ Google Play</string>
     <string name="pref_vending_licensing_enable_switch">ຕອບສະໜອງຄຳຂໍການຢືນຢັນໃບອະນຸຍາດ</string>
     <string name="pref_vending_license_enable_summary">ບາງແອັບຕ້ອງການການຢືນຢັນວ່າທ່ານໄດ້ຊື້ແອັບເຫຼົ່ານັ້ນໃນ Google Play. ເມື່ອແອັບຮ້ອງຂໍ, microG ສາມາດດາວໂຫຼດຫຼັກຖານການຊື້ຈາກ Google ໄດ້. ຖ້າປິດການໃຊ້ງານ, ຫຼື ຖ້າບໍ່ມີການເພີ່ມບັນຊີ Google, ຄຳຮ້ອງຂໍການຢືນຢັນໃບອະນຸຍາດຈະຖືກລະເລີຍ.</string>
@@ -372,7 +467,7 @@
     <string name="family_management_leave_family_error_message">ເກີດຂໍ້ຜິດພາດໃນການອອກຈາກກຸ່ມຄອບຄົວ. ກະລຸນາລອງໃໝ່ອີກຄັ້ງ.</string>
     <string name="family_management_exist_group_success">ທ່ານໄດ້ອອກຈາກກຸ່ມຄອບຄົວຂອງທ່ານແລ້ວ…</string>
     <string name="family_management_delete_group_success">ກຸ່ມຄອບຄົວຖືກລຶບແລ້ວ</string>
-    <string name="family_management_delete_group_failure">ລຶບກຸ່ມບ້ານບໍ່ສຳເລັດ</string>
+    <string name="family_management_delete_group_failure">ລຶບກຸ່ມຄອບຄົວບໍ່ສຳເລັດ</string>
     <string name="family_management_delete_group_cancel">ຍົກເລີກ</string>
     <string name="family_management_delete_group_confirm">ຕົກລົງ</string>
     <string name="family_management_input_pwd">ກະລຸນາປ້ອນລະຫັດຜ່ານຂອງທ່ານ</string>
@@ -416,7 +511,14 @@
     <string name="pref_passkey_manager_transport_bluetooth">ບລູທູດ (Bluetooth)</string>
     <string name="pref_passkey_manager_transport_hybrid">ແບບປະສົມ (Hybrid)</string>
     <string name="pref_passkey_manager_credential_id_format_internal">ໄອດີ (ID): %1$s</string>
-    <string name="self_check_resolution_oem_restriction">ລະບົບຂອງທ່ານອາດຈະຈຳກັດຂະບວນການເບื้องຫຼັງ. ແຕະທີ່ນີ້ເພື່ອເປີດໄຊທ໌ Don\'t Kill My App! ແລະ ຮຽນຮູ້ວິທີປິດການຈຳກັດເຫຼົ່ານີ້</string>
+    <string name="self_check_cat_patched_apps">ແອັບທີ່ປັບປຸງແລ້ວ</string>
+    <string name="self_check_source_morphe">Patch ຂອງ Morphe</string>
+    <string name="self_check_source_alternative">patch ທາງເລືອກ</string>
+    <string name="self_check_resolution_patched_app_installed">ບໍ່ພົບແອັບທີ່ໃຊ້ %1$s. ກະລຸນາ patch ແລະ ຕິດຕັ້ງແອັບທີ່ດັດແປງແລ້ວ</string>
+    <string name="self_check_name_notifications">ອະນຸຍາດການແຈ້ງເຕືອນແລ້ວ</string>
+    <string name="self_check_resolution_notifications">ແຕະບ່ອນນີ້ເພື່ອເປີດການຕັ້ງຄ່າການແຈ້ງເຕືອນ. ການແຈ້ງເຕືອນຖືກໃຊ້ເພື່ອໃຫ້ GcmService ເຮັດວຽກຢູ່ເບື້ອງຫຼັງ ເມື່ອເປີດການປັບປຸງປະສິດທິພາບແບັດເຕີຣີ ຫຼື ໃນເງື່ອນໄຂອື່ນ</string>
+    <string name="self_check_name_oem_restriction">ການຈຳກັດໂປຣເຊສເບື້ອງຫຼັງ</string>
+    <string name="self_check_resolution_oem_restriction">ລະບົບຂອງທ່ານອາດຈະຈຳກັດຂະບວນການເບື້ອງຫຼັງ. ແຕະທີ່ນີ້ເພື່ອເປີດໄຊທ໌ Don\'t Kill My App! ແລະ ຮຽນຮູ້ວິທີປິດການຈຳກັດເຫຼົ່ານີ້</string>
     <!-- Shown when MicroG 7 or older, which has another package name, is still installed. -->
     <string name="legacy_microg_title">MicroG ເວີຊັນເກົ່າ ຍັງຖືກຕິດຕັ້ງຢູ່</string>
     <string name="legacy_microg_uninstall_message">ບັນຊີຂອງທ່ານຖືກຄັດລອກມາຈາກ MicroG ເວີຊັນເກົ່າ v%1$s, ແລະ ບໍ່ມີແອັບທີ່ຕິດຕັ້ງໄວ້ທີ່ໃຊ້ງານມັນອີກຕໍ່ໄປ.\n\nທ່ານຕ້ອງການຖອນການຕິດຕັ້ງ MicroG ເວີຊັນເກົ່າບໍ?</string>
@@ -424,6 +526,8 @@
     <string name="legacy_microg_uninstall">ຖອນການຕິດຕັ້ງ</string>
     <string name="legacy_microg_notification_text">ບໍ່ມີແອັບທີ່ໃຊ້ງານມັນອີກຕໍ່ໄປ. ແຕະເພື່ອຖອນການຕິດຕັ້ງ.</string>
     <string name="morphe_sign_in_with_google_microg_label">ເຂົ້າສູ່ລະບົບດ້ວຍ Google ຜ່ານ MicroG</string>
+    <string name="self_check_patched_app_installed">ກຳລັງເຮັດວຽກດ້ວຍ %1$s</string>
+    <string name="self_check_action_download_morphe">ດາວໂຫຼດ Morphe</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
     <string name="abi_mismatch_title">ຕິດຕັ້ງເວີຊັນສະຖາປັດຕະຍະກຳທີ່ບໍ່ຖືກຕ້ອງ</string>
     <string name="abi_mismatch_message">"MicroG build ນີ້ມີພຽງແຕ່ library 64-bit (arm64), ແຕ່ອຸປະກອນນີ້ກຳລັງໃຊ້ userspace 32-bit.

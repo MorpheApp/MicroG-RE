@@ -70,7 +70,7 @@
     <string name="auth_family_link_message">Ընտրեք %1$s՝ հաստատելու համար, որ Family Link-ը վերահսկում է այս հաշիվը Android-ում։ Եթե Google-ը պահանջում է վերահսկողություն, MicroG-ն կարող է կրկին փորձել մուտքի հարցումները թույլատրված հավելվածների համար՝ առանց սեփական սարքի ID-ն ուղարկելու։ Family Link-ը մնում է միացված։</string>
     <string name="auth_family_link_mismatch">Այս սարքում չհաջողվեց հաստատել Family Link-ի հսկողությունը %1$s-ի համար։</string>
     <string name="signin_picker_title">Ընտրեք հաշիվ</string>
-    <string name="signin_picker_subtitle">շարունակել <xliff:g example="F-Droid">%1$s</xliff:g> կայքում</string>
+    <string name="signin_picker_subtitle">շարունակել <xliff:g example="F-Droid">%1$s</xliff:g> հավելվածում</string>
     <string name="signin_picker_add_account_label">Ավելացնել մեկ այլ հաշիվ</string>
     <string name="signin_confirm_title">Թույլ տվեք մուտք գործել <xliff:g example="F-Droid">%1$s</xliff:g></string>
     <string name="signin_confirm_button_text">Թույլ տրել և կիսվել</string>
@@ -183,7 +183,7 @@
     <string name="prefcat_applications">Հավելվածներ</string>
     <string name="prefcat_authentication">Ավտորիզացիա</string>
     <string name="pref_add_account_summary">Ավելացնել Google հաշիվ</string>
-    <string name="pref_gcm_enable_mcs_summary">Cloud Messaging-ը push ծանուցումների մատակարար է, որն օգտագործվում է բազմ sayıda երրորդ կողմի հավելվածների կողմից: Այն օգտագործելու համար դուք պետք է միացնեք սարքի գրանցումը:</string>
+    <string name="pref_gcm_enable_mcs_summary">Cloud Messaging-ը push ծանուցումների մատակարար է, որն օգտագործվում է բազմաթիվ երրորդ կողմի հավելվածների կողմից: Այն օգտագործելու համար դուք պետք է միացնեք սարքի գրանցումը:</string>
     <string name="pref_gcm_confirm_new_apps_title">Հաստատել նոր հավելվածները</string>
     <string name="pref_gcm_confirm_new_apps_summary">Հարցնել նախքան push ծանուցումներ ստանալու համար նոր հավելված գրանցելը</string>
     <string name="pref_gcm_background_notification_title">Ֆոնային ծանուցում</string>
@@ -202,7 +202,7 @@
     <string name="pref_update_title">Ստուգել թարմացումները</string>
     <string name="pref_update_summary">Ստուգեք GitHub-ը ավելի նոր տարբերակի համար:</string>
     <string name="pref_app_settings_title">Հավելվածի կարգավորումներ</string>
-    <string name="pref_app_settings_summary">Լեզու, արտաքին տեսք, լիարկիչի սիկոն և թարմացումներ</string>
+    <string name="pref_app_settings_summary">Լեզու, արտաքին տեսք, գործարկիչի սիկոն և թարմացումներ</string>
     <string name="prefcat_app_settings_general">Ընդհանուր</string>
     <string name="prefcat_app_settings_updates">Թարմացումներ</string>
     <string name="pref_pure_black_title">Բացարձակ սև</string>
@@ -221,7 +221,7 @@
     <string name="people_prior_development">Նախնական մշակում</string>
     <string name="contributor_profile">GitHub-ի պրոֆիլ</string>
     <string name="contributor_commits_search">Փնտրել նրանց կոմիտները GitHub-ում</string>
-    <string name="update_include_prerelease">Ներառել մշակembangan տարբերակները</string>
+    <string name="update_include_prerelease">Ներառել մշակման տարբերակները</string>
     <string name="update_available_title">Թարմացում հասանելի է</string>
     <string name="update_available_prerelease_title">Թարմացում հասանելի է (նախնական տարբերակ)</string>
     <string name="update_available_message">Հասանելի է նոր v%1$s տարբերակը: Ձեր մոտ տեղադրված է v%2$s տարբերակը: Ներբեռնե՞լ և տեղադրել թարմացումը:</string>
@@ -285,7 +285,7 @@
     <string name="gcm_remove_registers_dialog_title">Հեռացնել բոլոր գրանցումները:</string>
     <string name="gcm_remove_registers_dialog_message">"Սա կհեռացնի բոլոր գրանցված հավելվածները push ծանուցումների ստացման ցուցակից միանգամից
 
-Հավելվածները գրանցելու համար Ձեզនឹង պահանջվել է նոր securityToken և AndroidID: Ստուգեք սարքի գրանցման կարգավիճակը
+Հավելվածները գրանցելու համար Ձեզ կպահանջվի նոր securityToken և AndroidID: Ստուգեք սարքի գրանցման կարգավիճակը
 
 Որոշ հավելվածներ գուցե չկարողանան կրկին գրանցվել այս գործողությունից հետո: Հնարավոր է՝ անհրաժեշտ լինի մաքրել այդ հավելվածների տվյալները, նախքան դրանք կրկին գրանցման հարցում կուղարկեն"</string>
     <string name="gcm_remove_registers_toast_message">Բոլոր հավելվածները հեռացվեցին push ծանուցումներից</string>
@@ -308,7 +308,7 @@
     <string name="safetynet_last_run_at">Վերջին օգտագործումը՝ <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>
     <string name="profile_name_native">Բնիկ</string>
     <string name="profile_name_real">Իրական</string>
-    <string name="profile_name_user">Պատ춤ային: %s</string>
+    <string name="profile_name_user">Հատուկ: %s</string>
     <string name="profile_name_auto">Ավտոմատ: %s</string>
     <string name="profile_name_system">Համակարգային: %s</string>
     <string name="pref_device_registration_import_custom_profile_title">Ներմուծել հատուկ պրոֆիլ</string>
@@ -415,9 +415,9 @@
     <string name="games_change_button_text">Փոխել</string>
     <string name="games_change_default_account_section_title">Փոխեք խաղերի համար սահմանված լռելյայն հաշիվը</string>
     <string name="games_change_default_account_description">Լռելյայն հաշիվ՝ %1$s</string>
-    <string name="games_change_default_account_explanation">Այս հաշիվն օգտագործվում է խաղերի մեջ ավտոմատ մուտք գործելու, խաղի առաջընթացը և կարգավորումները պահպանելու համար: Լռելյայն հաշվի փոփոխությունը կամ դուրս գալը կարող է վերակնեռել ձեր առաջընթացը և կարգավորումները այն խաղերի համար, որոնք դուք խաղացել եք:</string>
+    <string name="games_change_default_account_explanation">Այս հաշիվն օգտագործվում է խաղերի մեջ ավտոմատ մուտք գործելու, խաղի առաջընթացը և կարգավորումները պահպանելու համար: Լռելյայն հաշվի փոփոխությունը կամ դուրս գալը կարող է վերակայել ձեր առաջընթացը և կարգավորումները այն խաղերի համար, որոնք դուք խաղացել եք:</string>
     <string name="games_change_per_game_title">Փոխել հաշիվը ըստ խաղի</string>
-    <string name="games_change_per_game_description">Ընտրված խաղի համար հաշվի փոփոխությունը կամ դրանից դուրս գալը կարող է վերակնտուրել խաղի ձեր առաջընթացը և կարգավորումները:</string>
+    <string name="games_change_per_game_description">Ընտրված խաղի համար հաշվի փոփոխությունը կամ դրանից դուրս գալը կարող է վերակայել խաղի ձեր առաջընթացը և կարգավորումները:</string>
     <string name="games_change_default_account_for_all_games_dialog_title">Ընտրեք տարբերակ նոր լռելյայն հաշվի համար</string>
     <string name="games_change_default_account_for_all_games_dialog_description">Ընթացիկ լռելյայն հաշիվը՝ %1$s</string>
     <string name="games_change_default_account_for_all_games_dialog_option_only_for_new_games_title">Փոխել լռելյայն հաշիվը միայն նոր խաղերի համար </string>
@@ -427,7 +427,7 @@
     <string name="games_change_default_account_for_all_games_dialog_option_sign_out_of_all_games_title"> Ելքել բոլոր խաղերից </string>
     <string name="games_change_default_account_for_all_games_dialog_option_sign_out_of_all_games_description">Դուք կարող եք կորցնել հասանելիությունը ձեր խաղացած խաղերի առաջընթացին և կարգավորումներին: Մենք կվերագործարկենք խաղը՝ փոփոխությունները կիրառելու համար:</string>
     <string name="games_change_per_game_dialog_title">Ընտրեք տարբերակ այս խաղի համար</string>
-    <string name="games_change_per_game_dialog_description">Հաշվի փոփոխությունը կամ դուրս գալը կարող է վերակնեռել խաղի առաջընթացը և կարգավորումները</string>
+    <string name="games_change_per_game_dialog_description">Հաշվի փոփոխությունը կամ դուրս գալը կարող է վերակայել խաղի առաջընթացը և կարգավորումները</string>
     <string name="games_change_per_game_dialog_option_use_player">Օգտագործել %1$s-ը</string>
     <string name="games_change_per_game_dialog_option_use_player_snackbar_success_message">Դուք կմուտք գործեք այս խաղ և %1$s հաշվով</string>
     <string name="games_change_per_game_dialog_option_sign_out">Ելք</string>
@@ -437,10 +437,10 @@
     <string name="games_change_default_account_for_new_games_snackbar_success_message">Դուք կմուտք գործեք նոր խաղեր %1$s հաշվով</string>
     <string name="games_account_display_content">Ընթացիկ հաշիվը՝ %1$s</string>
     <string name="games_delete_profile_header">Ջնջել Play Games հաշիվը &amp; ամբողջ տվյալները</string>
-    <string name="games_delete_profile_explanation">Միշտ համարով ջնջեք ձեր Google Play Games հաշիվը, XP-ն և պրոֆիլի բոլոր տվյալները: Այս գործողությունը կարող է նաև ջնջել ձեր միավորները, առաջընթացը (պահպանված խաղերը) և կարգավորումները ձեր խաղած խաղերում:</string>
-    <string name="games_delete_profile_button">Ջնջել միշտ համարով</string>
+    <string name="games_delete_profile_explanation">Ընդմիշտ ջնջեք ձեր Google Play Games հաշիվը, XP-ն և պրոֆիլի բոլոր տվյալները: Այս գործողությունը կարող է նաև ջնջել ձեր միավորները, առաջընթացը (պահպանված խաղերը) և կարգավորումները ձեր խաղած խաղերում:</string>
+    <string name="games_delete_profile_button">Ջնջել ընդմիշտ</string>
     <string name="games_delete_game_data_header">Ջնջել առանձին խաղի տվյալները</string>
-    <string name="games_delete_game_data_explanation">Դուք կարող եք միշտ համարով ջնջել Google Play Games-ի միջոցով խաղած ձեր խաղերի առանձին տվյալները: Այս գործողությունը ջնջում է ձեր միավորները, առաջընթացը (պահպանված խաղերը) և կարգավորումները ընտրված խաղի համար:</string>
+    <string name="games_delete_game_data_explanation">Դուք կարող եք ընդմիշտ ջնջել Google Play Games-ի միջոցով խաղած ձեր խաղերի առանձին տվյալները: Այս գործողությունը ջնջում է ձեր միավորները, առաջընթացը (պահպանված խաղերը) և կարգավորումները ընտրված խաղի համար:</string>
     <string name="games_delete_profile_dialog_title">Վստա՞հ եք, որ ցանկանում եք ջնջել այս հաշիվը:</string>
     <string name="games_delete_profile_explanation_with_gamer_name">Միշտ հեռացրեք Google Play Games հաշիվը &lt;b&gt;%1$s&lt;/b&gt; (&lt;b&gt;%2$s&lt;/b&gt;) խաղացողի անվան, XP-ի և պրոֆիլի բոլոր տվյալների համար: Այս գործողությունը կարող է նաև հեռացնել ձեր միավորները, առաջընթացը (պահպանված խաղերը) և կարգավորումները ձեր խաղած խաղերում:</string>
     <string name="games_delete_profile_dialog_message">Այս գործողությունը հնարավոր չէ չեղարկել:</string>
@@ -453,10 +453,10 @@
     <string name="family_management_load_error">Բովանդակության բեռնումը ձախողվեց</string>
     <string name="family_management_toolbar_back">Հետ</string>
     <string name="family_management_toolbar_more">Ավելին</string>
-    <string name="family_management_exit_family_group">Լքել ընտանಿಕական խումբը</string>
-    <string name="family_management_delete_family_group">Ջնջել ընտանիկական խումբը</string>
-    <string name="family_management_leave_family_password_title">Հաստատեք գաղտնաբառը՝ ընտանիկական խումբը լքելու համար</string>
-    <string name="family_management_delete_family_password_title">Հաստատեք գաղտնաբառը՝ ընտանիկական խումբը ջնջելու համար</string>
+    <string name="family_management_exit_family_group">Լքել ընտանեկան խումբը</string>
+    <string name="family_management_delete_family_group">Ջնջել ընտանեկան խումբը</string>
+    <string name="family_management_leave_family_password_title">Հաստատեք գաղտնաբառը՝ ընտանեկան խումբը լքելու համար</string>
+    <string name="family_management_delete_family_password_title">Հաստատեք գաղտնաբառը՝ ընտանեկան խումբը ջնջելու համար</string>
     <string name="family_management_remove_member_password_title">Հաստատեք գաղտնաբառը՝ \"%s\"-ին հեռացնելու համար</string>
     <string name="family_management_invite_family_member">Հրավիրել ընտանիքի անդամներին</string>
     <string name="family_management_invite_slots_left">%1$d հրավեր է մնացել</string>
@@ -508,7 +508,7 @@
     <string name="pref_passkey_manager_empty_title">Պահպանված անցնաբանալիքներ չկան</string>
     <string name="pref_passkey_manager_description">Երբ երրորդ կողմի հավելվածները գրանցում են անցնաբանալիքներ, microG-ն պահպանում է տեղական գրառում: Եթե հավելվածը ջնջում է անցնաբանալիքը՝ առանց տեղեկացնելու microG-ին, գրառումը կարող է մնալ որպես մնացորդ: Դուք կարող եք հեռացնել նման մնացորդային գրառումները այստեղ:</string>
     <string name="pref_passkey_manager_delete_dialog_title">Ջնջել անցնաբանային բանալին</string>
-    <string name="pref_passkey_manager_delete_dialog_message">Ջնջել անցնաբանային բանալինը «%2$s»-ի համար «%1$s»-ում: Սա հնարավոր չէ չեղարկել. նորից մուտք գործելու համար Ձեզនឹង պետք լինի գրանցել նոր անցնաբանային բանալի:</string>
+    <string name="pref_passkey_manager_delete_dialog_message">Ջնջել անցնաբանային բանալինը «%2$s»-ի համար «%1$s»-ում: Սա հնարավոր չէ չեղարկել. նորից մուտք գործելու համար Ձեզ պետք կլինի գրանցել նոր անցնաբանային բանալի:</string>
     <string name="pref_passkey_manager_delete_dialog_confirm">Ջնջել</string>
     <string name="pref_passkey_manager_unknown_user">Անհայտ օգտատեր</string>
     <string name="pref_passkey_manager_transport_screen_lock">Էկրանի կողպում</string>
@@ -528,15 +528,15 @@
     <!-- Shown when MicroG 7 or older, which has another package name, is still installed. -->
     <string name="legacy_microg_title">Հին MicroG-ն դեռ տեղադրված է</string>
     <string name="legacy_microg_uninstall_message">Ձեր հաշիվները պատճենվել են հին MicroG v%1$s-ից, և թվում է, թե տեղադրված ոչ մի հավելված այլևս չի օգտագործում այն.\n\nՑանկանո՞ւմ եք հեռացնել հին MicroG-ն:</string>
-    <string name="legacy_microg_in_use_message">Ձեր հաշիվները պատճենվել են հին MicroG v%1$s-ից, բայց այս հավելվածները դեռ օգտագործում են այն.\n\n%2$s\n\nՎերապատչ edin դրանք նորագույն պատչերով՝ նոր MicroG-ն օգտագործելու համար: Դրանից հետո հին MicroG-ն կարելի է հեռացնել:</string>
+    <string name="legacy_microg_in_use_message">Ձեր հաշիվները պատճենվել են հին MicroG v%1$s-ից, բայց այս հավելվածները դեռ օգտագործում են այն.\n\n%2$s\n\nՆորից պատչավորեք դրանք նորագույն պատչերով՝ նոր MicroG-ն օգտագործելու համար: Դրանից հետո հին MicroG-ն կարելի է հեռացնել:</string>
     <string name="legacy_microg_uninstall">Հեռացնել</string>
-    <string name="legacy_microg_notification_text">Թվում է, թե տեղադրված ոչ մի հավելված այլևս չի օգտագործում այն: Հպրեք՝ հեռացնելու համար:</string>
+    <string name="legacy_microg_notification_text">Թվում է, թե տեղադրված ոչ մի հավելված այլևս չի օգտագործում այն: Հպեք՝ հեռացնելու համար:</string>
     <string name="morphe_sign_in_with_google_microg_label">Մուտք գործեք Google հաշիվով MicroG-ի միջոցով</string>
     <string name="self_check_patched_app_installed">Աշխատում է %1$s-ով</string>
     <string name="self_check_action_download_morphe">Ներբեռնել Morphe</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
     <string name="abi_mismatch_title">Տեղադրված է սխալ ճարտարապետական տարբերակ</string>
-    <string name="abi_mismatch_message">"MicroG-ի այս տարբերակը պարունակում է միայն 64-բիթանոց arm64 գրադարաններ, սակայն այս սարքը աշխատում է 32-բիթանոց පරිශխնակով (userspace)։
+    <string name="abi_mismatch_message">"MicroG-ի այս տարբերակը պարունակում է միայն 64-բիթանոց arm64 գրադարաններ, սակայն այս սարքը աշխատում է 32-բիթանոց միջավայրով (userspace)։
 
 Այն ֆունկցիոնալները, որոնք պահանջում են Conscrypt (հաշվի մուտք, սթրիմինգ, BotGuard, տեսանյութերի հոսքերի կեղծում, SponsorBlock, Return YouTube Dislike և այլն), չեն աշխատի ճիշտ և կարող են առաջացնել կատարման խնդիրներ կամ \"Unable to find a default SSL provider\" սխալը։
 

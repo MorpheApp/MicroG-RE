@@ -52,7 +52,7 @@
     <string name="auth_action_step_enable_checkin">تۆمارکردنی ئامێرەکان چالاک بکە</string>
     <string name="auth_action_step_enable_checkin_description">"پێویستە ئامێرەکەت لانی کەم جارێک لە گووگڵ تۆماربێت.
 
-دەتوانیت تۆمارکردنی ئامێری گووگڵ ببەستیتەوە دوای ئەوەی ڕێکخستنی هەژمارەکە تەواو بێت."</string>
+دەتوانیت تۆمارکردنی ئامێری گووگڵ ناچالاک بکەیت دوای ئەوەی ڕێکخستنی هەژمارەکە تەواو بێت."</string>
     <string name="auth_action_step_enable_gcm">پەیام ناردنی هەور چالاک بکە</string>
     <string name="auth_action_step_enable_gcm_description">دەتوانیت پەیام ناردنی هەور لادەیت دوای ئەوەی ڕێکخستنی هەژمار تەواو دەبێت.</string>
     <string name="auth_action_step_allow_microg_gcm">ڕێگە بدە بە پەیام ناردنی هەور بۆ microG</string>
@@ -195,7 +195,7 @@
     <string name="hide_launcher_icon_switch_action">دابەزاندن و دامەزراندن</string>
     <string name="hide_launcher_icon_updating_title">تکایە چاوەڕوان بە تا ئەپەکە نوێ دەکریتەوە</string>
     <string name="pref_language_title">زمان</string>
-    <string name="pref_language_system_default">کەلتووری سیستەم</string>
+    <string name="pref_language_system_default">بنەڕەتی سیستەم</string>
     <string name="pref_github_summary">کۆگای سەرچاوە کۆد</string>
     <string name="pref_update_title">بپشکنە بۆ نوێکردنەوەکان</string>
     <string name="pref_update_summary">سەیری GitHub بکە بۆ وەشانێکی نوێتر.</string>
@@ -206,7 +206,7 @@
     <string name="pref_pure_black_title">ڕەشی بێگەرد</string>
     <string name="pref_pure_black_summary">پاشخانی ڕەشی ڕاستەقینە لە شێوازی تاریکدا بەکاربێنێت</string>
     <string name="pref_blur_effect_title">کاریگەری لێڵبوون</string>
-    <string name="pref_blur_effect_summary">لێڵکردنی ناوەڕۆکی پشت مینیوکان، دیالۆگکان و دوگمە گ up-floating-ەکان</string>
+    <string name="pref_blur_effect_summary">لێڵکردنی ناوەڕۆکی پشت مینیوکان، دیالۆگکان و دوگمە شەناورەکان</string>
     <!-- Contributors and supporters sheets (opened from About), as in Morphe Manager -->
     <string name="people_all_time">هەموو کاتەکان</string>
     <string name="people_6_months">٦ مانگ</string>
@@ -219,7 +219,7 @@
     <string name="people_prior_development">پەرەپێدانی پێشوو</string>
     <string name="contributor_profile">پڕۆفایلی GitHub</string>
     <string name="contributor_commits_search">گەڕان بۆ کۆمیتەکانیان لە GitHub</string>
-    <string name="update_include_prerelease">پێوەگذاشتنی وەشانە گەشەپێدەرەکان</string>
+    <string name="update_include_prerelease">لەخۆگرتنی وەشانە گەشەپێدەرەکان</string>
     <string name="update_available_title">نوێکردنەوە بەردەستە</string>
     <string name="update_available_prerelease_title">نوێکردنەوە بەردەستە (وەشانی پێشوەختە)</string>
     <string name="update_available_message">وەشانی نوێ v%1$s بەردەستە. تۆ وەشانی v%2$sت دامەزراوە. دەتەوێت نوێکارییەکە دابەزێنیت و دامەزرێنیت؟</string>
@@ -236,9 +236,9 @@
     <string name="update_download_speed">%s/چرکە</string>
     <string name="update_download_speed_eta">%1$s/چرکە · %2$s</string>
     <string name="update_downloading_title">داگرتنی نوێکردنەوە...</string>
-    <string name="update_download_failed">داگرتنەکە شکستی هەتا. پەیوەندییەکەت بپشکنە و دووبارە هەوڵ بدەوە.</string>
+    <string name="update_download_failed">داگرتنەکە شکستی هێنا. پەیوەندییەکەت بپشکنە و دووبارە هەوڵ بدەوە.</string>
     <string name="update_signature_mismatch">ئەپەکە ناتوانرێت نوێ بکرێتەوە، واژۆکان جیاوازن.</string>
-    <string name="update_failed_title">نوێکردنەوە شکستس هێنا</string>
+    <string name="update_failed_title">نوێکردنەوە شکستی هێنا</string>
     <string name="update_download_from_website">داگرۆیدانی نوێکاری لە وێب سایتی Morphe</string>
     <string name="update_permission_required_title">مۆڵەت پێویستە</string>
     <string name="update_permission_required_message">بۆ دامەزراندنی نوێکارییەکان، تکایە ڕێگە بدە بە MicroG بۆ دامەزراندنی ئەپڵیکەیشنە نەناسراوەکان لە ڕێکخستنەکانی سیستەمدا.</string>
@@ -349,8 +349,8 @@
     <string name="pref_vending_feature_delivery">گەیاندنی تایبەتمەندییەکانی Google Play</string>
     <string name="pref_vending_split_install_switch">دامەزراندنی پێکهاتەکان بەپێی داواکاری</string>
     <string name="pref_vending_licensing_split_install_summary">ڕێگەدان بە ئەپەکان بۆ دابەزاندن و دامەزراندنی پێکهاتەی زیادە</string>
-    <string name="feedback_disabled">لە ئێستادا ناردنی فیدباک possibly نییە</string>
-    <string name="backup_disabled">لە ئێستادا پشتپشتی ئەنجام نادات</string>
+    <string name="feedback_disabled">لە ئێستادا ناردنی فیدباک ناکرێت</string>
+    <string name="backup_disabled">لە ئێستادا پاشەکەوتکردن ئەنجام نادات</string>
     <string name="pref_vending_billing_category">ژمێریاری Google Play</string>
     <string name="pref_vending_billing_enable_switch">بەڕێوەبردنی داواکارییەکانی ژمارەدانان</string>
     <string name="pref_vending_billing_enable_summary">کاتێک چالاک دەکرێت، هەندێک ئەپ دەتوانن کڕینەکان تەواو بکەن یان بەشدارکردنەکان دەستپێبکەن لە ڕێگەی خزمەتگوزاری ژمارەدانانی Google Play-ەوە.</string>
@@ -419,7 +419,7 @@
     <string name="games_change_default_account_for_all_games_dialog_title">بژاردەیەک بۆ هەژمارە سەرەکییە نوێیەکە هەڵبژێرە</string>
     <string name="games_change_default_account_for_all_games_dialog_description">هەژماری سەرەکی ئێستا: %1$s</string>
     <string name="games_change_default_account_for_all_games_dialog_option_only_for_new_games_title">گۆڕینی هەژماری سەرەکی تەنها بۆ یارییە نوێیەکان </string>
-    <string name="games_change_default_account_for_all_games_dialog_option_only_for_new_games_description">دەسڕێتەوە دەستگەیشتنت بە پێشکەوت و ڕێکخستینەکانی ئەو یارییانەی کە یاریت پێ کردووە. بەڵام پێشکەوتەکانت دابەش دەبن لە نێوان هەژمارەکاندا.</string>
+    <string name="games_change_default_account_for_all_games_dialog_option_only_for_new_games_description">دەستگەیشتنت بە پێشکەوت و ڕێکخستنەکانی ئەو یارییانەی کە یاریت پێ کردووە لەدەست ناچێت. بەڵام پێشکەوتەکانت دابەش دەبن لە نێوان هەژمارەکاندا.</string>
     <string name="games_change_default_account_for_all_games_dialog_option_for_all_games_title"> گۆڕینی هەژماری سەرەکی بۆ هەموو یارییەکان </string>
     <string name="games_change_default_account_for_all_games_dialog_option_for_all_games_description">ڕەنگە دەستگەیشتنت بە پێشکەوتن و ڕێکخستنەکانی ئەو یاریانەی کەت لێیان یاریکردووە لەدەست بدەیت. ئێمە یارییەکە دووبارە دەستپێدەکەینەوە بۆ جێبەجێکردنی گۆڕانکارییەکانت.</string>
     <string name="games_change_default_account_for_all_games_dialog_option_sign_out_of_all_games_title"> چوونەدەر لە هەموو یارییەکان </string>
@@ -469,7 +469,7 @@
     <string name="family_management_delete_group_success">گرووپی خێزانەکە سڕایەوە</string>
     <string name="family_management_delete_group_failure">سڕینەوەی گرووپی ماڵەوە سەرکەوتوو نەبوو</string>
     <string name="family_management_delete_group_cancel">پاشگەز</string>
-    <string name="family_management_delete_group_confirm">تکایە</string>
+    <string name="family_management_delete_group_confirm">باشە</string>
     <string name="family_management_input_pwd">تکایە وشەی نهێنییەکەت بنووسە</string>
     <string name="family_management_invite_sent_date_format">بانگهێشتەکە لە %s ناردراوە</string>
     <string name="family_management_invite_send">بانگهێشتەکە ناردرا</string>
@@ -496,11 +496,11 @@
     <string name="location_sharing_turn_off_cancel">بەردەوام بە</string>
     <string name="location_sharing_turn_off_confirm">داخستن</string>
     <string name="location_sharing_confirm_dialog_title">چالاککردنی هاوبەشکردنی شوێن</string>
-    <string name="location_sharing_confirm_dialog_text">ئەو کەسانەی شوێنەکەت لەگەڵیان هاوبەش دەکەیت دەتوانن هەمیشە ئەمانە ببینن:\n· ناو و وێنەکەت\n· دوایین شوێنی ئامێرەکەت، تەنانەت کاتێک خزمەتگوزارییەکی گووگڵ بەکار ناهێنیت\n· کاروبای باتری ئامێرەکەت، و ئەوەی ئایا لە شەحنە یان نا\n· کاتی گەیشتن و ڕۆیشتنت، ئەگەر ئاگادارکردنەوەی هاوبەشکردنی شوێنیان زیاد کردبێت</string>
+    <string name="location_sharing_confirm_dialog_text">ئەو کەسانەی شوێنەکەت لەگەڵیان هاوبەش دەکەیت دەتوانن هەمیشە ئەمانە ببینن:\n· ناو و وێنەکەت\n· دوایین شوێنی ئامێرەکەت، تەنانەت کاتێک خزمەتگوزارییەکی گووگڵ بەکار ناهێنیت\n· وزەی باتری ئامێرەکەت، و ئەوەی ئایا لە شەحندایە یان نا\n· کاتی گەیشتن و ڕۆیشتنت، ئەگەر ئاگادارکردنەوەی هاوبەشکردنی شوێنیان زیاد کردبێت</string>
     <!-- Passkey management -->
     <string name="pref_passkey_manager_title">بەڕێوەبردنی پاسکـییەکان</string>
     <string name="pref_passkey_manager_empty_title">هیچ پاسکییەک پاشکەوت نەکراوە</string>
-    <string name="pref_passkey_manager_description">کاتێک ئەپەکانی لایەنی سێیەم پاسکێ تۆمار دەکەن، microG تۆمارێکی ناوخۆیی دەهێڵێتەوە. ئەگەر ئەپێک پاسکێیەکی بسڕێتەوە بەبێ ئەوەی microG ئاگادار بکاتەوە، ئەو تۆمارە دەکرێت بمێنێتەوە. دەتوانیت ئەو تۆمارە ماوەیەانە لێرە بسڕیتەوە.</string>
+    <string name="pref_passkey_manager_description">کاتێک ئەپەکانی لایەنی سێیەم پاسکێ تۆمار دەکەن، microG تۆمارێکی ناوخۆیی دەهێڵێتەوە. ئەگەر ئەپێک پاسکێیەکی بسڕێتەوە بەبێ ئەوەی microG ئاگادار بکاتەوە، ئەو تۆمارە دەکرێت بمێنێتەوە. دەتوانیت ئەو تۆمارە ماوەکان لێرە بسڕیتەوە.</string>
     <string name="pref_passkey_manager_delete_dialog_title">سڕینەوەی پاسکێ</string>
     <string name="pref_passkey_manager_delete_dialog_message">سڕینەوەی پاسکێ بۆ \"%2$s\" لە \"%1$s\". ئەمە ناگەڕێتەوە؛ پێویستە پاسکێیەکی نوێ تۆمار بکەیت بۆ ئەوەی دووبارە بچیتە ناو هەژمارەکەتەوە.</string>
     <string name="pref_passkey_manager_delete_dialog_confirm">سڕینەوە</string>
@@ -521,7 +521,7 @@
     <string name="self_check_resolution_oem_restriction">لەوانەیە سیستەمەکەت پرۆسەکانی پاشخان سنووردار بکات. لێرە پەنجە بنێ بۆ کردنەوەی Don’t Kill My App! سایتەکە و فێربە چۆن ئەم سنووردارکردنانە لەکاربخەیت</string>
     <!-- Shown when MicroG 7 or older, which has another package name, is still installed. -->
     <string name="legacy_microg_title">وەرژانی کۆنی MicroG هێشتا دامەزراندراوە</string>
-    <string name="legacy_microg_uninstall_message">ئەکاونتەکانت لە وەرژانی کۆنی MicroG v%1$s کۆپی کراوە، و وا دیارە هیچ ئەپڵیکەیشنێکی دامەزراندراو چیتر بەکارهێنەر نییە.\n\nئایا دەتەوێت MicroG کۆنەکە بسڕیتەوە؟</string>
+    <string name="legacy_microg_uninstall_message">هەژمارەکانت لە وەشانی کۆنی MicroG v%1$s کۆپی کراوە، و وا دیارە هیچ ئەپڵیکەیشنێکی دامەزراو چیتر بەکاری ناهێنێت.\n\nئایا دەتەوێت MicroG کۆنەکە بسڕیتەوە؟</string>
     <string name="legacy_microg_in_use_message">ئەکاونتەکانت لە وەرژانی کۆنی MicroG v%1$s کۆپی کراوە، بەڵام ئەم ئەپڵیکەیشنانە هێشتا بەکاری دەهێنن:\n\n%2$s\n\nدوبارە پاتچیان بکەرەوە بە نوێترین پاتچەکان بۆ ئەوەی MicroG نوێ بەکاربهێنیت. دواتر دەتوانیت MicroG کۆنەکە بسڕیتەوە.</string>
     <string name="legacy_microg_uninstall">سڕینەوە</string>
     <string name="legacy_microg_notification_text">وا دیارە هیچ ئەپێک ئیتر بەکاری ناهێنێت. بۆ سڕینەوە کلیکی لێ بکە.</string>

@@ -20,7 +20,7 @@
         <item quantity="other"><xliff:g example="123">%1$d</xliff:g> регистрирани приложения</item>
     </plurals>
     <plurals name="cond_perm_summary">
-        <item quantity="one">Не е предоставена разрешителна за правилното функциониране на услугите microG.</item>
+        <item quantity="one">Не е предоставено разрешение за правилното функциониране на услугите microG.</item>
         <item quantity="other">Не са предоставени разрешителни за правилното функциониране на услугите microG.</item>
     </plurals>
     <plurals name="cond_perm_action">
@@ -42,7 +42,7 @@
     </plurals>
     <!-- Beside the name on the card a tapped contributor opens, how many commits they made in the period picked. %s is the number. -->
     <plurals name="contributor_commits">
-        <item quantity="one">+%s коммит</item>
+        <item quantity="one">+%s комит</item>
         <item quantity="other">+%s коммита</item>
     </plurals>
 </resources>

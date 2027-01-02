@@ -18,7 +18,7 @@
     <string name="pref_location_cell_online_enabled_title">Zahtjev od online usluge</string>
     <string name="pref_location_cell_online_enabled_summary">Dohvati lokacije tornjeva mobilne mreže s online usluge lokacije.</string>
     <string name="pref_location_cell_learning_enabled_title">Zapamti iz GPS-a</string>
-    <string name="pref_location_cell_learning_enabled_summary">Pohrani Wi-Fi lokacije lokalno kada se koristi GPS.</string>
+    <string name="pref_location_cell_learning_enabled_summary">Pohranjuje lokacije mobilnih mreža lokalno kada se koristi GPS.</string>
     <string name="pref_geocoder_nominatim_enabled_title">Koristi Nominatim</string>
     <string name="pref_geocoder_nominatim_enabled_summary">Razrješi adrese pomoću OpenStreetMap Nominatim-a.</string>
     <string name="fragment_location_apps_title">Aplikacije s pristupom lokaciji</string>

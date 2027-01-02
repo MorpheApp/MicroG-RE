@@ -4,6 +4,16 @@
   ~ SPDX-License-Identifier: Apache-2.0
   -->
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="dialog_title_remove_account">Аккаунтту алып салуу</string>
+    <string name="dialog_message_remove_account">"Бул аккаунтту алып салгыңыз келеби?
+
+Кээ бир кызматтар жана функциялар жеткиликсиз болот
+
+Маалыматтарыңыз жоголбойт"</string>
+    <string name="dialog_confirm_button">Өчүрүү</string>
+    <string name="dialog_cancel_button">Жокко чыгаруу</string>
+    <string name="snackbar_remove_account">Аккаунт %s алынып салынды</string>
+    <string name="snackbar_undo_button">Артка кайтаруу</string>
     <string name="gms_settings_name">MicroG жөндөөлөрү</string>
     <string name="gms_settings_summary">MicroG кызматтарын орнотуңуз.</string>
     <string name="just_a_sec">Бир аз күтө туруңуз...</string>
@@ -12,7 +22,8 @@
     <string name="ask_service_permission_title"><xliff:g example="F-Droid">%1$s</xliff:g> төмөнкүлөрдү колдонууну каалайт:</string>
     <string name="account_manager_title">Google аккаунттарын башкаруучу</string>
     <string name="sorry">Кечириңиз...</string>
-    <string name="auth_before_connect">Google аккаунтун microG менен байланыштырыңыз.\n\nGoogle аккаунтуна bağlanыңыз, ал үчүн <b>Кирүү</b> баскычын же эгерде сизде ушул өндүрүүчүнүн түзүлүшү болсо, <b>Huawei</b> баскычын колдонуңуз. Баскычтардын бирин басуу менен сиз аккаунтуңузга кирүү баракчасына багытталасыз.</string>
+    <string name="auth_before_connect">Google аккаунтун microG менен байланыштырыңыз.\n\nGoogle аккаунтуна туташыңыз, ал үчүн <b>Кирүү</b> баскычын же эгерде сизде ушул өндүрүүчүнүн түзүлүшү болсо, <b>Huawei</b> баскычын колдонуңуз. Баскычтардын бирин басуу менен сиз аккаунтуңузга кирүү баракчасына багытталасыз.</string>
+    <string name="auth_sign_in">Кирүү</string>
     <string name="auth_connecting">"Сизди киргизүү үчүн түзмөгүңүз Google серверлери менен байланыш түзүүдө.
 
 Бул бир нече секундду алышы мүмкүн."</string>
@@ -25,6 +36,9 @@
     <string name="auth_finalize">"Сиздин түзмөгүңүз маалыматты аккаунтуңузга сактоо үчүн Google компаниясы менен байланышууда.
 
 Бул бир нече мүнөт убакытты алышы мүмкүн."</string>
+    <string name="allow">Уруксат берүү</string>
+    <string name="deny">Тыю салуу</string>
+    <string name="auth_notification_title">Аутентификация талап кылынат</string>
     <string name="auth_notification_content"><xliff:g example="F-Droid">%1$s</xliff:g> Google аккаунтуңузга кирүү үчүн сиздин уруксатыңызды талап кылат.</string>
     <string name="auth_package_override_request_title"><b><xliff:g example="F-Droid">%1$s</xliff:g></b> колдонмосуна <xliff:g example="account@example.com">%2$s</xliff:g> үчүн артыкчылыктуу мүмкүнчүлүк берилеби?</string>
     <string name="auth_package_override_request_message"><b><xliff:g example="F-Droid">%1$s</xliff:g></b> сиздин аккаунтуңузга <b><xliff:g example="F-Droid">%2$s</xliff:g></b> катары <xliff:g example="F-Droid Inc.">%3$s</xliff:g> аркылуу киргиси келет. Бул ага сиздин аккаунтуңузга артыкчылыктуу мүмкүнчүлүк бериши мүмкүн.</string>
@@ -38,7 +52,7 @@
     <string name="auth_action_step_enable_checkin">Түзмөктү каттоону күйгүзүү</string>
     <string name="auth_action_step_enable_checkin_description">"Түзүлүшүңүз жок дегенде бир жолу Google'га катталышы керек.
 
-Аккаунтту жөндөө tamamдалгандан кийин Google түзүлүшүн каттоону өчүрө аласыз."</string>
+Аккаунтту жөндөө аякталгандан кийин Google түзүлүшүн каттоону өчүрө аласыз."</string>
     <string name="auth_action_step_enable_gcm">Cloud Messagingди күйгүзүү</string>
     <string name="auth_action_step_enable_gcm_description">Аккаунтту жөндөө аяктагандан кийин Cloud Messagingди өчүрө аласыз.</string>
     <string name="auth_action_step_allow_microg_gcm">microG үчүн Cloud Messagingге уруксат берүү</string>
@@ -53,17 +67,26 @@
     <string name="auth_family_link_title">Family Link көзөмөлдөөсүн ырастаңыз</string>
     <string name="auth_family_link_message">Android\'де Family Link бул аккаунтту көзөмөлдөөрүн ырастоо үчүн %1$s тандаңыз. Эгер Google көзөмөлдөөнү талап кылса, MicroG өзүнүн түзүлүш IDсин жөнөтпөй, уруксат берилген тиркемелер үчүн кирүү суроо-талаптарын кайра аткара алат. Family Link күчүндө калат.</string>
     <string name="auth_family_link_mismatch">Бул түзүлүштө %1$s үчүн Family Link көзөмөлдөөсүн ырастоо мүмкүн болгон жок.</string>
+    <string name="signin_picker_title">Аккаунтту тандаңыз</string>
     <string name="signin_picker_subtitle"><xliff:g example="F-Droid">%1$s</xliff:g> кызматына өтүү үчүн</string>
+    <string name="signin_picker_add_account_label">Дагы бир аккаунт кошуу</string>
     <string name="signin_confirm_title"><xliff:g example="F-Droid">%1$s</xliff:g> кызматына кирүүгө уруксат бериңиз</string>
+    <string name="signin_confirm_button_text">Уруксат берүү жана бөлүшүү</string>
     <string name="signin_subtext_sharing">Улантуу үчүн, microG сиздин Google аккаунтуңуздун атын, электрондук почта дарегин жана профиль сүрөтүн <xliff:g example="F-Droid">%1$s</xliff:g> менен бөлүшөт.</string>
+    <string name="perm_status_broadcast_label">ички абал билдирүүлөрүн угуу</string>
+    <string name="perm_gsf_read_gservices_label">Google кызматынын конфигурациясын окуу</string>
+    <string name="perm_c2dm_receive_label">C2DM билдирүүлөрүн угуу</string>
+    <string name="perm_c2dm_send_label">башка тиркемелерге C2DM билдирүүлөрүн жөнөтүү</string>
+    <string name="perm_gtalk_svc_label">Google серверлери менен билдирүү алмашуу жана синхрондоштуруу билдирмелерин алуу</string>
+    <string name="perm_extended_access_label">Google кызматтарына кеңейтилген мүмкүнчүлүк</string>
     <string name="perm_provision_label">microG кызматтарын камсыз кылуу</string>
     <string name="perm_provision_description">Тиркемеге колдонуучунун катышуусуз microG кызматтарын конфигурациялоого мүмкүндүк берет</string>
     <string name="perm_car_speed_label">Унаанын ылдамдыгы</string>
     <string name="perm_car_speed_description">"Автоунааңыздын ылдамдыгына кирүү"</string>
     <string name="perm_car_info_label">Автоунаа жөнүндө маалымат</string>
     <string name="perm_car_info_description">"Автоунааңыздын маалыматына кирүү"</string>
-    <string name="perm_car_fuel_label">Автоунаанын күйتكө маалыматы</string>
-    <string name="perm_car_fuel_description">"Автоунааңыздын күйتكө деңгээли жөнүндө маалыматка кирүү"</string>
+    <string name="perm_car_fuel_label">Автоунаанын күйүүчү май деңгээли</string>
+    <string name="perm_car_fuel_description">"Автоунааңыздын күйүүчү май деңгээли жөнүндө маалыматка кирүү"</string>
     <string name="perm_car_mileage_label">Автоунаанын жүрүш жолу</string>
     <string name="perm_car_mileage_description">"Автоунааңыздын жүрүш жолу жөнүндө маалыматка кирүү"</string>
     <string name="perm_car_vendor_extension_label">Автоунаа өндүрүүчүнүн каналы</string>
@@ -79,7 +102,14 @@
     <string name="pick_place_title">Жерди тандаңыз</string>
     <string name="place_picker_select_title">Бул жайганы тандаңыз</string>
     <string name="place_picker_nearby_places">Жакынкы жерлер</string>
+    <string name="network_type_mobile">Мобилдик тармак</string>
+    <string name="network_type_wifi">Wi-Fi</string>
+    <string name="network_type_roaming">Роуминг</string>
+    <string name="network_type_other">Башка тармактар</string>
     <!-- Self check -->
+    <string name="self_check_cat_fake_sig">Кол коюуну жасалмалоого колдоо</string>
+    <string name="self_check_cat_gms_packages">Орнотулган пакеттер</string>
+    <string name="self_check_cat_system">Система</string>
     <string name="self_check_name_system_spoofs">Системалык кол тамганы жасалмалоо: </string>
     <string name="self_check_resolution_system_spoofs">Сураныч, кайсы кадамдар талап кылынарын документациядан текшериңиз.</string>
     <string name="self_check_pkg_gms">microG кызматтары</string>
@@ -93,25 +123,42 @@
     <string name="self_check_resolution_battery_optimizations">Батареяны оптималдаштырууну өчүрүү үчүн бул жерди басыңыз. Бул аракетти аткарбасаңыз, тиркемелер туура эмес иштеши мүмкүн.</string>
     <!-- Settings strings -->
     <string name="prefcat_about">Маалымат</string>
+    <string name="prefcat_details">Толук маалымат</string>
+    <string name="cond_gcm_bat_title">Батареяны оптималдаштыруу иштетилген</string>
     <string name="cond_gcm_bat_summary">Сиз Cloud Messaging кызматын иштеткенсиз, бирок microG Services үчүн батареяны оптималдаштыруу активдүү. Түрткү билдирүүлөрү келиши үчүн батареяны оптималдаштырууну четке кагуу керек.</string>
+    <string name="cond_gcm_bat_action">Оптималдаштырууларды эске албоо</string>
+    <string name="cond_perm_title">Уруксат жок</string>
     <string name="prefs_account">Аккаунттун жөндөөлөрү</string>
     <string name="prefs_account_privacy">Жеке маалымат &amp; купуялуулук</string>
     <string name="prefs_account_security">Кирүү &amp; коопсуздук</string>
+    <string name="pref_auth_trust_google_title">Тиркемелердин уруксаттары үчүн Google\'га ишенүү</string>
     <string name="pref_auth_trust_google_summary">Бул өчүрүлгөндө, колдонмонун авторизация суроо-талабы Google\'га жөнөтүлүү алдында колдонуучудан суралат. Бул өчүрүлсө, айрым колдонмолор Google аккаунтун колдоно албай калышы мүмкүн.</string>
+    <string name="pref_auth_visible_title">Тиркемелерге аккаунттарды табууга уруксат берүү</string>
     <string name="pref_auth_visible_summary">Иштетилгенде, бул түзмөктөгү бардык тиркемелер алдын ала уруксатсыз сиздин Google аккаунттарыңыздын электрондук почта дарегин көрө алышат.</string>
+    <string name="pref_auth_include_android_id_title">Түзмөктү катталтыруу менен аутентификациялоо</string>
     <string name="pref_auth_include_android_id_summary">Бул өчүрүлгөндө, аутентификация суроо-талаптары түзүлүштүн каттоосуна байланыштырылбайт, бул авторизацияланбаган түзүлүштөргө кирүүгө мүмкүнчүлүк бериши мүмкүн, бирок күтүлбөгөн кесепеттери болушу ыктымал.</string>
+    <string name="pref_auth_strip_device_name_title">Аутентификация үчүн түзмөктүн атын жашыруу</string>
     <string name="pref_auth_strip_device_name_summary">Бул иштетилгенде, аутентификация суроо-талаптарына түзүлүштүн аталышы кошулбайт, бул авторизацияланбаган түзүлүштөргө кирүүгө мүмкүнчүлүк бериши мүмкүн, бирок күтүлбөгөн кесепеттери болушу ыктымал.</string>
     <string name="pref_auth_two_step_verification_title">Эки этаптуу верификация суроо-талаптарын алуу</string>
     <string name="pref_auth_two_step_verification_summary">Иштетилгенде, түзүлүш Google\'дан эки этаптуу верификация суроо-талаптарын ала алат (Cloud Messaging талап кылынат).</string>
     <string name="pref_auth_allow_find_devices_title">Google Device Finder\'га жооп берүүгө уруксат берүү</string>
     <string name="pref_auth_allow_find_devices_summary">Күйгүзүлгөндө, түзүлүш Google\'дан келген «Түзүлүшүмдү тап» билдирүүлөрүнө жооп бере алат (Cloud Messaging талап кылынат).</string>
-    <string name="pref_auth_trust_package_override_request_title">Бардык колдонмолордон авторизация суроо-талаптарын автоматтык түрдө бериүү</string>
+    <string name="pref_auth_trust_package_override_request_title">Бардык колдонмолордон авторизация суроо-талаптарын автоматтык түрдө берүү</string>
     <string name="pref_auth_trust_package_override_request_summary">Иштетилгенде, MicroG\'ге катталбаган колдонмолордон Google аккаунтунун жеткиликтүүлүк токендерин сураган диалогдорду автоматтуу түрдө кабыл алат.</string>
     <string name="pref_checkin_enable_summary">Түзүлүшүңүздү Google кызматтарына каттайт жана уникалдуу түзүлүш идентификаторун түзөт. microG каттоо маалыматтарынан Google аккаунтуңуздун атынан башка идентификациялоочу биттерди алып салат.</string>
+    <string name="pref_device_registration_android_id">Android ID</string>
+    <string name="checkin_not_registered">Катталган эмес</string>
     <string name="checkin_last_registration">Акыркы каттоо: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>
+    <string name="checkin_enable_switch">Түзмөктү каттоо</string>
+    <string name="pref_info_status">Статусу</string>
     <string name="pref_accounts_title">Аккаунттар</string>
     <string name="pref_game_accounts_title">Google оюн аккаунттары</string>
+    <string name="pref_accounts_summary">Google аккаунттарын кошуу жана башкаруу</string>
     <string name="prefcat_accounts_settings_title">Оңдоолор </string>
+    <string name="prefcat_accounts_login_accounts_title">Кирилген</string>
+    <string name="prefcat_accounts_options_title">Опциялар</string>
+    <string name="pref_accounts_manage_accounts_title">Аккаунттарды башкаруу</string>
+    <string name="pref_accounts_manage_accounts_summary">Түзмөктүн аккаунттарды башкаруучусун ачуу</string>
     <string name="prefcat_accounts_backup_title">Аккаунттардын резервдик көчүрмөсү</string>
     <string name="pref_accounts_backup_title">Аккаунттарды резервдөө</string>
     <string name="pref_accounts_backup_summary">Google аккаунттарын файлга экспорттоо</string>
@@ -121,11 +168,22 @@
     <string name="pref_accounts_backup_warning_message">Бул сиздин аккаунттарыңызды жана кирүү токендерин (SID/LSID) файлга жазат. Бул файлды алган каалаган адам сиздин аккаунттарыңызга кире алат, ошондуктан аны коопсуз сактаңыз жана эч кимге бербеңиз.</string>
     <string name="button_backup_accounts">Резервдик көчүрмө жасоо</string>
     <string name="snackbar_accounts_backed_up">Аккаунттардын резервдик көчүрмөсү жасалды</string>
+    <string name="snackbar_accounts_restored">%1$d аккаунт калыбына келтирилди</string>
     <string name="snackbar_accounts_export_failed">Резервдик көчүрмө жасоо катасы</string>
     <string name="snackbar_accounts_import_failed">Калыбына келтирүү катасы</string>
+    <string name="prefcat_youtube_activity">YouTube аракети</string>
+    <string name="pref_manage_all_history">Бардык таржымалды башкаруу</string>
+    <string name="pref_data_in_youtube">YouTube\'тагы маалыматтарыңыз</string>
+    <string name="pref_accounts_login_accounts_summary">Аккаунттар ушул түзмөктө гана сакталат. Түзмөктөн биротоло алып салуу үчүн аккаунтту басыңыз</string>
+    <string name="pref_privacy_title">Купуялык</string>
+    <string name="pref_privacy_summary">Аутентификация жана тиркемелер үчүн купуялык жөндөөлөрү</string>
     <string name="auth_add_account">Аккаунтту кошуу</string>
+    <string name="prefcat_applications">Тиркемелер</string>
+    <string name="prefcat_authentication">Аутентификация</string>
     <string name="pref_add_account_summary">Google аккаунтун кошуу</string>
-    <string name="pref_gcm_enable_mcs_summary">Cloud Messaging — бул көптөгөн үчүнчү тараптын тиркемелери тарабынан колдонулган push-билдирүүлөрдүн sağlayичиси. Аны колдонуу үчүн түзүлүштү каттоону күйгүзүшүңүз керек.</string>
+    <string name="pref_gcm_enable_mcs_summary">Cloud Messaging — бул көптөгөн үчүнчү тараптын тиркемелери тарабынан колдонулган push-билдирүүлөрдүн камсыздоочусу. Аны колдонуу үчүн түзүлүштү каттоону күйгүзүшүңүз керек.</string>
+    <string name="pref_gcm_confirm_new_apps_title">Жаңы тиркемелерди ырастоо</string>
+    <string name="pref_gcm_confirm_new_apps_summary">Push-билдирмелерди алуу үчүн жаңы тиркемени каттоодон мурун суроо</string>
     <string name="pref_gcm_background_notification_title">Фондук билдирүү</string>
     <string name="pref_gcm_background_notification_summary">Жаңыртуу билдирүүлөрүн өчүрбөстөн, туруктуу билдирүүнү жашыруу</string>
     <string name="pref_about_title">MicroG жөнүндө</string>
@@ -138,6 +196,7 @@
     <string name="hide_launcher_icon_updating_title">Колдонмо жаңыртылып жатканда күтө туруңуз</string>
     <string name="pref_language_title">Тил</string>
     <string name="pref_language_system_default">Системанын стандарттуу жөндөөсү</string>
+    <string name="pref_github_summary">Булак кодунун репозиторийи</string>
     <string name="pref_update_title">Жаңыртууларды текшерүү</string>
     <string name="pref_update_summary">Жаңы версиясы үчүн GitHub\'ды текшериңиз.</string>
     <string name="pref_app_settings_title">Тиркеменин жөндөөлөрү</string>
@@ -160,7 +219,7 @@
     <string name="people_prior_development">Мурдагы иштеп чыгуу</string>
     <string name="contributor_profile">GitHub профили</string>
     <string name="contributor_commits_search">GitHub\'дан алардын коммиттерин издөө</string>
-    <string name="update_include_prerelease">Разработчик версияларын кошуу</string>
+    <string name="update_include_prerelease">Иштеп чыгуучу версияларын кошуу</string>
     <string name="update_available_title">Жаңыртуу бар</string>
     <string name="update_available_prerelease_title">Жаңыртуу бар (алдын ала версия)</string>
     <string name="update_available_message">Жаңы v%1$s версиясы жеткиликтүү. Сизде v%2$s версиясы орнотулган. Жаңыртууну жүктөп алып, орнотобусуз?</string>
@@ -178,7 +237,7 @@
     <string name="update_download_speed_eta">%1$s/с · %2$s</string>
     <string name="update_downloading_title">Жаңыртуу жүктөлүүдө…</string>
     <string name="update_download_failed">Жүктөө катасы. Байланышты текшерип, кайра аракет кылыңыз.</string>
-    <string name="update_signature_mismatch">Тиркемени жаңырто올бойт, кол тамгалар беткей келет.</string>
+    <string name="update_signature_mismatch">Тиркемени жаңыртууга болбойт, кол тамгалар дал келбейт.</string>
     <string name="update_failed_title">Жаңыртуу катасы</string>
     <string name="update_download_from_website">Жаңыртууну Morphe веб-сайтынан жүктөп алыңыз</string>
     <string name="update_permission_required_title">Уруксат талап кылынат</string>
@@ -197,17 +256,38 @@
     <string name="update_notification_permission_not_now">Азырынча жок</string>
     <string name="update_notification_permission_open_settings">Ырастоолорду ачуу</string>
     <string name="update_notification_permission_dont_show_again">Кайра көрсөтпө</string>
+    <string name="gcm_unregister_app">Каттоосун алып салуу</string>
+    <string name="gcm_no_message_yet">Азырынча эч кандай билдирүү алынган жок</string>
     <string name="gcm_last_message_at">Акыркы билдирүү: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>
+    <string name="gcm_registered">Катталган</string>
     <string name="gcm_registered_since">Катталган күнү: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>
     <string name="gcm_unregister_confirm_title"><xliff:g example="F-Droid">%1$s</xliff:g> каттоодон чыгаруу?</string>
     <string name="gcm_unregister_confirm_message">Кээ бир тиркемелер автоматтык түрдө кайра катталбайт жана/же аны кол менен жасоо мүмкүнчүлүгүн бербейт. Бул тиркемелер каттоодон чыгарылгандан кийин туура иштебеши мүмкүн.\nУлантуу?</string>
     <string name="gcm_unregister_after_deny_message">Сиз буга чейин катталган тиркемеге push-билдирүүлөргө катталууга уруксат берген жоксуз.\nКелечекте push-билдирүүлөрдү албашы үчүн аны азыр каттоодон чыгарууну каалайсызбы?</string>
     <string name="gcm_messages_counter">Билдирүүлөр: <xliff:g example="123">%1$d</xliff:g> (<xliff:g example="12345">%2$d</xliff:g> байт)</string>
+    <string name="gcm_network_state_disconnected">Ажыратылган</string>
     <string name="gcm_network_state_connected">Туташтырылган убактысы: <xliff:g example="2 hours ago">%1$s</xliff:g></string>
     <string name="gcm_enable_switch">Push-билдирүүлөрдү алуу</string>
     <string name="gcm_allow_app_popup"><xliff:g example="F-Droid">%1$s</xliff:g> тиркемесине push-билдирүүлөргө катталууга уруксат берүү?</string>
+    <string name="pref_push_app_allow_register_title">Каттоого уруксат берүү</string>
     <string name="pref_push_app_allow_register_summary">Тиркемеге push-билдирүүлөргө катталууга уруксат бериңиз.</string>
+    <string name="pref_push_app_wake_for_delivery_title">Push-билдирме келгенде тиркемени иштетүү</string>
     <string name="pref_push_app_wake_for_delivery_summary">Кириш push-билдирүүлөрүн алуу үчүн колдонмону фондук режиминде иштетиңиз.</string>
+    <string name="prefcat_push_apps_title">Push-билдирмелерди колдонгон тиркемелер</string>
+    <string name="prefcat_push_apps_registered_title">Катталган тиркемелер</string>
+    <string name="prefcat_push_apps_unregistered_title">Катталбаган тиркемелер</string>
+    <string name="prefcat_gcm_registers">Каттоолор</string>
+    <string name="prefcat_advanced">Кеңейтилген</string>
+    <string name="pref_gcm_remove_registers">Бардык катталган тиркемелерди алып салуу</string>
+    <string name="pref_gcm_remove_registers_summary">Тиркемени катталтырууда же билдирмелерди алууда көйгөй болсо гана бул опцияны колдонуңуз</string>
+    <string name="gcm_remove_registers_dialog_title">Бардык каттоолорду алып саласызбы?</string>
+    <string name="gcm_remove_registers_dialog_message">"Бул аракет бардык катталган тиркемелерди push-билдирмелерди алуудан бир жола чыгарат
+
+Тиркемелерди катталтыруу үчүн жаңы securityToken жана AndroidID керек болот. Түзмөктү каттоо абалын текшериңиз
+
+Бул аракеттен кийин кээ бир тиркемелер кайра катталалбай калышы мүмкүн. Кайра катталууну суроо үчүн алардын маалыматын тазалоо керек болушу мүмкүн"</string>
+    <string name="gcm_remove_registers_toast_message">Бардык тиркемелер push-билдирмелерден алынып салынды</string>
+    <string name="prefcat_push_networks_title">Push-билдирмелер үчүн колдонулуучу тармактар</string>
     <string name="safetynet_intro">Google SafetyNet — бул түзүлүштүн тийиштүү түрдө коопсуз экенин жана Android CTS менен шайкеш экенин камсыздаган түзүлүштү сертификациялоо системасы. Кээ бир тиркемелер SafetyNetти коопсуздук максатында же кол салуулардан коргоонун алдын ала шарты катары колдонушат.\n\nmicroG GmsCore SafetyNetтин акысыз ишке ашырылышын камтыйт, бирок расмий сервер SafetyNet суроо-талаптары proprietary DroidGuard системасынын жардамы менен кол коюлушун талап кылат.</string>
     <string name="safetynet_enable_switch">Түзүлүштү аттестациялоого уруксат берүү</string>
     <string name="pref_safetynet_test_title">SafetyNet аттестациясын текшерүү</string>
@@ -224,6 +304,16 @@
     <string name="pref_device_attestation_app_allow_requests_summary">Колдонмого түзүлүштү аттестациялоону суроого уруксат берүү</string>
     <string name="menu_clear_recent_requests">Акыркы суроо-талаптарды тазалоо</string>
     <string name="safetynet_last_run_at">Акыркы жолу колдонулган убактысы: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>
+    <string name="profile_name_native">Жергиликтүү</string>
+    <string name="profile_name_real">Чыныгы</string>
+    <string name="profile_name_user">Ыңгайлаштырылган: %s</string>
+    <string name="profile_name_auto">Автоматтык: %s</string>
+    <string name="profile_name_system">Система: %s</string>
+    <string name="pref_device_registration_import_custom_profile_title">Ыңгайлаштырылган профилди импорттоо</string>
+    <string name="pref_device_registration_serial_title">Сериялык номер</string>
+    <string name="pref_device_registration_import_custom_profile_summary">Түзмөктүн профилин файлдан импорттоо</string>
+    <string name="pref_device_registration_select_profile_title">Профилди тандоо</string>
+    <string name="pref_device_registration_device_profile_category">Түзмөктүн профили</string>
     <string name="pref_safetynet_recent_uses">Акыркы колдонуулар</string>
     <string name="pref_safetynet_recent_attestation_summary">Аттестация: %s</string>
     <string name="pref_safetynet_recent_recaptcha_summary">ReCaptcha: %s</string>
@@ -239,13 +329,18 @@
     <string name="pref_safetynet_recent_request_type">Суроо-талаптын түрү</string>
     <string name="pref_safetynet_recent_cat_basic">Негизги маалыматтар</string>
     <string name="pref_safetynet_recent_token">Токен</string>
-    <string name="pref_safetynet_recent_copied">Жалпы алмаштыруучу буферге көчүрүлдү!</string>
+    <string name="pref_safetynet_recent_copied">Алмашуу буферине көчүрүлдү!</string>
     <string name="pref_safetynet_test_integrity_cts_passed">Integrity жана CTS өткөн</string>
     <string name="pref_safetynet_test_cts_failed">CTS өткөн жок</string>
     <string name="pref_safetynet_test_integrity_failed">Integrity өткөн жок</string>
     <string name="pref_safetynet_test_not_completed">Азырынча аягына чыккан жок</string>
     <string name="pref_safetynet_test_no_result">Жыйынтык жок</string>
     <string name="pref_safetynet_test_invalid_json">Жарамсыз JSON</string>
+    <string name="push_notifications_summary_off">ӨЧҮК</string>
+    <string name="push_notifications_summary_automatic">ИШТЕТИЛГЕН / Автоматтык: %s</string>
+    <string name="push_notifications_summary_manual">ИШТЕТИЛГЕН / Кол менен: %s</string>
+    <string name="push_notifications_summary_values_seconds">%s секунд</string>
+    <string name="push_notifications_summary_values_minutes">%s мүнөт</string>
     <string name="pref_vending_licensing_category">Google Play лицензиялоо</string>
     <string name="pref_vending_licensing_enable_switch">Лицензияны текшерүү суроо-талаптарына жооп берүү</string>
     <string name="pref_vending_license_enable_summary">Кээ бир колдонмолор сиз аларды Google Play\'ден сатып алганыңызды тастыктоону талап кылат. Колдонмо сураганда, microG Google\'дан сатып алууну тастыктоочу документти жүктөп ала алат. Эгер бул функция өчүрүлгөн болсо же Google аккаунту кошулбаган болсо, лицензияны тастыктоо боюнча суроо-талаптар каралбайт.</string>
@@ -346,7 +441,7 @@
     <string name="games_delete_game_data_explanation">Google Play Games аркылуу ойногон оюндарыңыздын жеке маалыматтарын биротоло өчүрө аласыз. Бул аракет сиз тандаган оюн үчүн упайларыңызды, прогрессиңизди (сакталган оюндарды) жана жөндөөлөрүнү өчүрөт.</string>
     <string name="games_delete_profile_dialog_title">Бул аккаунтту өчүрүүнү каалайсызбы?</string>
     <string name="games_delete_profile_explanation_with_gamer_name">&lt;b&gt;%1$s&lt;/b&gt; (&lt;b&gt;%2$s&lt;/b&gt;) оюнчунун атындагы Google Play Games аккаунтуңузду, XP жана бардык профиль маалыматтарын биротоло өчүрүңүз. Бул аракет сиз ойногон оюндардагы упайларыңызды, прогрессиңизди (сакталган оюндарды) жана жөндөөлөрүн да өчүрүшү мүмкүн.</string>
-    <string name="games_delete_profile_dialog_message">Бул аракетти кайра артка алган нельзя.</string>
+    <string name="games_delete_profile_dialog_message">Бул аракетти кайтаруу мүмкүн эмес.</string>
     <string name="games_delete_profile_fail">Профилиңизди өчүрүү мүмкүн болбоду. Кийинчерээк кайра аракет кылып көрүңүз.</string>
     <string name="games_delete_game_data_confirm_dialog_title">%1$s үчүн маалыматтарды өчүрүү</string>
     <string name="games_delete_game_data_confirm_dialog_message">%1$s үчүн маалыматтарыңызды биротоло өчүрүү сиздин Google Play Games\'теги упайларыңызды, прогрессиңизди (сакталган оюндарды) жана оюн жөндөөлөрүн алып салат.</string>
@@ -362,6 +457,7 @@
     <string name="family_management_delete_family_password_title">Үй-бүлө тобун өчүрүү үчүн сырсөздү ырастаңыз</string>
     <string name="family_management_remove_member_password_title">\"%s\" колдонуучусун алып салуу үчүн сырсөздү ырастаңыз</string>
     <string name="family_management_invite_family_member">Үй-бүлө мүчөлөрүн чакыруу</string>
+    <string name="family_management_invite_slots_left">Калган чакыруулар: %1$d</string>
     <string name="family_management_cancel_invite">Чакырууну жокко чыгаруу</string>
     <string name="family_management_cancel_invite_success">Чакыруу ийгиликтүү жокко чыгарылды</string>
     <string name="family_management_cancel_invite_error">Чакырууну жокко чыгарууда ката кетти. Кайра аракет кылыңыз.</string>
@@ -415,6 +511,13 @@
     <string name="pref_passkey_manager_transport_bluetooth">Bluetooth</string>
     <string name="pref_passkey_manager_transport_hybrid">Гибрид</string>
     <string name="pref_passkey_manager_credential_id_format_internal">ID: %1$s</string>
+    <string name="self_check_cat_patched_apps">Патчталган тиркемелер</string>
+    <string name="self_check_source_morphe">Morphe патчтары</string>
+    <string name="self_check_source_alternative">балама патчтар</string>
+    <string name="self_check_resolution_patched_app_installed">%1$s колдонгон тиркемелер табылган жок. Өзгөртүлгөн тиркемени патчтап, орнотуңуз</string>
+    <string name="self_check_name_notifications">Билдирмелерге уруксат берилген</string>
+    <string name="self_check_resolution_notifications">Билдирме жөндөөлөрүн ачуу үчүн бул жерди басыңыз. Батареяны оптималдаштыруу иштеп турганда же башка шарттарда GcmService фонда иштеп тургандыгын камсыз кылуу үчүн билдирмелер колдонулат</string>
+    <string name="self_check_name_oem_restriction">Фон процесстерине чектөөлөр</string>
     <string name="self_check_resolution_oem_restriction">Сиздин системаңыз фондук процесстерди чектеши мүмкүн. Бул чектөөлөрдү кантип өчүрүүнү билүү үчүн бул жерди басып, Don\'t Kill My App! сайтына өтүңүз</string>
     <!-- Shown when MicroG 7 or older, which has another package name, is still installed. -->
     <string name="legacy_microg_title">Эски MicroG дагы деле орнотулган</string>
@@ -423,16 +526,18 @@
     <string name="legacy_microg_uninstall">Өчүрүү</string>
     <string name="legacy_microg_notification_text">Эч бир колдонмо аны колдонбой жаткандай көрүнөт. Өчүрүү үчүн басыңыз.</string>
     <string name="morphe_sign_in_with_google_microg_label">MicroG аркылуу Google менен кирүү</string>
+    <string name="self_check_patched_app_installed">%1$s менен иштеп турат</string>
+    <string name="self_check_action_download_morphe">Morphe жүктөө</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
     <string name="abi_mismatch_title">Туура эмес архитектуралык вариант орнотулган</string>
     <string name="abi_mismatch_message">"Бул MicroG версиясында 64-биттик (arm64) китепканалар гана бар, бирок бул түзүлүштө 32-биттик колдонуучу мейкиндиги иштейт.
 
-Conscrypt талап кылынган функциялар (аккаунтка кирүү, стриминг, BotGuard, видео стримдерин жасалгалоо, SponsorBlock, Return YouTube Dislike ж.б.) туура иштебейт жана ойнотууда көйгөйлөрдү же \"Unable to find a default SSL provider\" катасын алып келиши мүмкүн.
+Conscrypt талап кылынган функциялар (аккаунтка кирүү, стриминг, BotGuard, видео стримдерин жасалмалоо, SponsorBlock, Return YouTube Dislike ж.б.) туура иштебейт жана ойнотууда көйгөйлөрдү же \"Unable to find a default SSL provider\" катасын алып келиши мүмкүн.
 
 Анын ордуна ARMv7 же Universal APK орнотуңуз."</string>
     <string name="abi_mismatch_download_armv7">ARMv7 APK жүктөө</string>
     <string name="abi_mismatch_downloading_title">Туура вариант жүктөлүүдө…</string>
     <!-- Toast shown after a crash log file is written -->
-    <string name="crash_log_saved_documents">MicroG катаасынын логи колдонуучунун документтерине сакталды: %s</string>
+    <string name="crash_log_saved_documents">MicroG катасынын логи колдонуучунун документтерине сакталды: %s</string>
     <string name="crash_log_saved">MicroG катасынын логи сакталды: %s</string>
 </resources>

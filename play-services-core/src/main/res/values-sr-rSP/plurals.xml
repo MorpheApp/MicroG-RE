@@ -21,14 +21,14 @@
         <item quantity="other"><xliff:g example="123">%1$d</xliff:g> регистрованих апликација</item>
     </plurals>
     <plurals name="cond_perm_summary">
-        <item quantity="one">Нужен је дозвола за исправно функционисање сервиса микроГ.</item>
-        <item quantity="few">Нуже су дозволе за исправно функционисање сервиса микроГ.</item>
-        <item quantity="other">Нуже су дозволе за исправно функционисање сервиса микроГ.</item>
+        <item quantity="one">Потребна је дозвола за исправно функционисање сервиса микроГ.</item>
+        <item quantity="few">Потребне су дозволе за исправно функционисање сервиса микроГ.</item>
+        <item quantity="other">Потребне су дозволе за исправно функционисање сервиса микроГ.</item>
     </plurals>
     <plurals name="cond_perm_action">
-        <item quantity="one">Zatraži nedostajuću dozvolu</item>
-        <item quantity="few">Zatraži nedostajuće dozvole</item>
-        <item quantity="other">Zatraži nedostajuće dozvole</item>
+        <item quantity="one">Затражи недостајућу дозволу</item>
+        <item quantity="few">Затражи недостајуће дозволе</item>
+        <item quantity="other">Затражи недостајуће дозволе</item>
     </plurals>
     <plurals name="update_download_seconds_left">
         <item quantity="one">%d секунда је преостало</item>

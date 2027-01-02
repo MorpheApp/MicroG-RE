@@ -168,7 +168,7 @@ Configure uma senha, PIN ou padrão de bloqueio de tela."</string>
     <string name="pref_accounts_backup_warning_message">Isso grava suas contas e tokens de login (SID/LSID) em um arquivo. Qualquer pessoa que obtiver este arquivo pode acessar suas contas, então mantenha-o seguro e nunca o compartilhe.</string>
     <string name="button_backup_accounts">Fazer backup</string>
     <string name="snackbar_accounts_backed_up">Backup das contas realizado</string>
-    <string name="snackbar_accounts_restored">Restored %1$d account(s)</string>
+    <string name="snackbar_accounts_restored">%1$d conta(s) restaurada(s)</string>
     <string name="snackbar_accounts_export_failed">Falha no backup</string>
     <string name="snackbar_accounts_import_failed">Falha ao restaurar</string>
     <string name="prefcat_youtube_activity">Atividades no YouTube</string>
@@ -216,7 +216,7 @@ Configure uma senha, PIN ou padrão de bloqueio de tela."</string>
     <string name="people_become_supporter">Torne-se um apoiador</string>
     <string name="people_more">E mais %s</string>
     <string name="people_unavailable">Não foi possível carregar a lista</string>
-    <string name="people_prior_development">Desenvolvimento posterior</string>
+    <string name="people_prior_development">Desenvolvimento anterior</string>
     <string name="contributor_profile">Perfil do GitHub</string>
     <string name="contributor_commits_search">Pesquisar os commits deles no GitHub</string>
     <string name="update_include_prerelease">Incluir builds de desenvolvimento</string>
@@ -476,9 +476,7 @@ Alguns aplicativos podem não ser capazes de se registrar novamente após esta a
     <string name="family_management_pwd_error">Senha incorreta, digite novamente</string>
     <string name="barcode_scanner_brand">Escaneado por microG em nome de %1$s</string>
     <string name="camera_permission_dialog_button">OK</string>
-    <string name="camera_permission_dialog_message">Os serviços do microG precisam acessar a câmera do seu dispositivo para escanear um código para %1$s.
-
-Para ativar, conceda permissão de câmera aos serviços do microG nas Configurações.</string>
+    <string name="camera_permission_dialog_message">Os serviços do microG precisam acessar a câmera do seu dispositivo para escanear um código para %1$s.\n\nPara ativar, conceda permissão de câmera aos serviços do microG nas Configurações.</string>
     <string name="camera_permission_dialog_title">Permissão de câmera necessária</string>
     <string name="pref_app_install_settings_title">Configurações do instalador de aplicativos</string>
     <string name="pref_app_install_switch_title">Permitir instalação de aplicativos</string>
@@ -492,21 +490,13 @@ Para ativar, conceda permissão de câmera aos serviços do microG nas Configura
     <string name="location_sharing_turn_off_notify_hint">Se você desativar o compartilhamento de localização para este dispositivo, as pessoas com quem você compartilha não serão notificadas.</string>
     <string name="location_sharing_off_previous_hint">Apenas sua última localização compartilhada estará disponível até que você o reative.</string>
     <string name="location_sharing_disabled">Nenhum compartilhamento de localização ativo para esta conta</string>
-    <string name="location_sharing_turn_on_hint">Quando você começar a compartilhar sua localização por meio de um aplicativo ou serviço do Google, poderá gerenciar o compartilhamento de localização aqui.
-
-Para começar a compartilhar sua localização, vá para o Google Maps ou Family Link.</string>
+    <string name="location_sharing_turn_on_hint">Quando você começar a compartilhar sua localização por meio de um aplicativo ou serviço do Google, poderá gerenciar o compartilhamento de localização aqui.\n\nPara começar a compartilhar sua localização, vá para o Google Maps ou Family Link.</string>
     <string name="location_sharing_turn_off_title">Desativar o compartilhamento de localização</string>
-    <string name="location_sharing_turn_off_hint">Você ainda pode estar compartilhando sua localização de outros dispositivos conectados à mesma conta do Google ou de aplicativos não Google. Verifique suas configurações de compartilhamento de localização em qualquer lugar em que isso possa se aplicar.
-
-As pessoas com quem você compartilha continuarão vendo sua última localização compartilhada.</string>
+    <string name="location_sharing_turn_off_hint">Você ainda pode estar compartilhando sua localização de outros dispositivos conectados à mesma conta do Google ou de aplicativos não Google. Verifique suas configurações de compartilhamento de localização em qualquer lugar em que isso possa se aplicar.\n\nAs pessoas com quem você compartilha continuarão vendo sua última localização compartilhada.</string>
     <string name="location_sharing_turn_off_cancel">Manter</string>
     <string name="location_sharing_turn_off_confirm">Desativar</string>
     <string name="location_sharing_confirm_dialog_title">Ativar o compartilhamento de localização</string>
-    <string name="location_sharing_confirm_dialog_text">As pessoas com quem você compartilha sua localização podem sempre ver:
-·Seu nome e foto
-·A localização recente do seu dispositivo, mesmo quando você não está usando um serviço do Google
-·A energia da bateria do seu dispositivo e se está carregando
-·Seu horário de chegada e partida, se adicionarem uma notificação de compartilhamento de localização</string>
+    <string name="location_sharing_confirm_dialog_text">As pessoas com quem você compartilha sua localização podem sempre ver:\n·Seu nome e foto\n·A localização recente do seu dispositivo, mesmo quando você não está usando um serviço do Google\n·O nível da bateria do seu dispositivo e se ele está carregando\n·Seu horário de chegada e partida, se adicionarem uma notificação de compartilhamento de localização</string>
     <!-- Passkey management -->
     <string name="pref_passkey_manager_title">Gerenciar chaves de acesso</string>
     <string name="pref_passkey_manager_empty_title">Nenhuma chave de acesso salva</string>

@@ -5,7 +5,7 @@
   -->
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="dialog_title_remove_account">Выдаліць ўліковы запіс</string>
-    <string name="dialog_message_remove_account">"Вы ўпэўнены, што хочаце выдаліць гэты ўлічовы запіс?
+    <string name="dialog_message_remove_account">"Вы ўпэўнены, што хочаце выдаліць гэты ўліковы запіс?
 
 Некаторыя сэрвісы і функцыі будуць недаступныя
 
@@ -29,7 +29,7 @@
 Гэта можа заняць некалькі секунд."</string>
     <string name="no_network_error_desc">"У вас няма падключэння да сеткі.
 
-Гэта можа быць часовай праблемай, альбо ваша прылада Android можа быць не наладжаная для паслуг перадачы даных. Паспрабуйце яшчэ раз, калі падключачыцеся да мабільнай сеткі, або падключыцеся да сеткі Wi-Fi."</string>
+Гэта можа быць часовай праблемай, альбо ваша прылада Android можа быць не наладжаная для паслуг перадачы даных. Паспрабуйце яшчэ раз, калі падключыцеся да мабільнай сеткі, або падключыцеся да сеткі Wi-Fi."</string>
     <string name="auth_general_error_desc">"Вынікла праблема пры ўзаемадзеянні з серверамі Google.
 
 Паспрабуйце пазней."</string>
@@ -48,11 +48,11 @@
     <string name="auth_action_notification_content">Ваш уліковы запіс Google патрабуе дадатковай налады.</string>
     <string name="auth_action_reauth_notification_title">Патрабуюцца дзеянні з уліковым запісам</string>
     <string name="auth_action_activity_header">Завяршыце наладку вашага ўліковага запісу Google</string>
-    <string name="auth_action_activity_explanation">Выканайце наступныя крокі, каб móc выкарыстоўваць свой уліковы запіс Google %s на гэтай прыладзе.</string>
+    <string name="auth_action_activity_explanation">Выканайце наступныя крокі, каб мець магчымасць выкарыстоўваць свой уліковы запіс Google %s на гэтай прыладзе.</string>
     <string name="auth_action_step_enable_checkin">Уключыць рэгістрацыю прылады</string>
     <string name="auth_action_step_enable_checkin_description">"Ваша прылада павінна зарэгістравацца ў Google хаця б адзін раз.
 
-Вы можаце адключыць рэгістрацыю прылады ў Google пасля завяршэння налады ўліхоўку."</string>
+Вы можаце адключыць рэгістрацыю прылады ў Google пасля завяршэння налады ўліковага запісу."</string>
     <string name="auth_action_step_enable_gcm">Уключыць Cloud Messaging</string>
     <string name="auth_action_step_enable_gcm_description">Вы можаце выключыць Cloud Messaging пасля завяршэння наладкі ўліковага запісу.</string>
     <string name="auth_action_step_allow_microg_gcm">Дазволіць Cloud Messaging для microG</string>
@@ -81,7 +81,7 @@
     <string name="perm_extended_access_label">Пашырэны доступ да сэрвісаў Google</string>
     <string name="perm_provision_label">наладваць службы microG</string>
     <string name="perm_provision_description">Дазваляе праграме наладваць службы microG без удзелу карыстальніка</string>
-    <string name="perm_car_speed_label">Шкорасць аўтамабіля</string>
+    <string name="perm_car_speed_label">Хуткасць аўтамабіля</string>
     <string name="perm_car_speed_description">"Доступ да хуткасці вашага аўтамабіля"</string>
     <string name="perm_car_info_label">Інфармацыя пра аўтамабіль</string>
     <string name="perm_car_info_description">"Доступ да інфармацыі пра ваш аўтамабіль"</string>
@@ -125,7 +125,7 @@
     <string name="prefcat_about">Пра праграму</string>
     <string name="prefcat_details">Падрабязнасці</string>
     <string name="cond_gcm_bat_title">Аптымізацыя акумулятара ўключана</string>
-    <string name="cond_gcm_bat_summary">Вы ўключаны Cloud Messaging, але для сэрвісаў microG актывавана аптымізацыя акумулятара. Каб атрымліваць push-апавяшчэнні, вам трэба ігнараваць аптымізацыю акумулятара.</string>
+    <string name="cond_gcm_bat_summary">Вы ўключылі Cloud Messaging, але для сэрвісаў microG уключана аптымізацыя акумулятара. Каб атрымліваць push-апавяшчэнні, вам трэба адключыць аптымізацыю акумулятара</string>
     <string name="cond_gcm_bat_action">Ігнараваць аптымізацыю</string>
     <string name="cond_perm_title">Адсутнічае дазвол</string>
     <string name="prefs_account">Налады ўліковага запісу</string>
@@ -133,19 +133,19 @@
     <string name="prefs_account_security">Уваход &amp; бяспека</string>
     <string name="pref_auth_trust_google_title">Давяраць Google у пытаннях дазвораў праграм</string>
     <string name="pref_auth_trust_google_summary">Калі гэтая функцыя выключана, карыстальніка будуць пытаць перад адпраўкай запыту праграмы на аўтарызацыю ў Google. Некаторыя праграмы не змогуць выкарыстоўваць уліковы запіс Google, калі гэтая функцыя выключана.</string>
-    <string name="pref_auth_visible_title">Дазволіць праграмам знаходзіць уліхоўкі</string>
-    <string name="pref_auth_visible_summary">Калі гэтая функцыя ўключана, усе праграмы на гэтай прыладнасці змогуць бачыць адрас 전자пошты вашых уліковых запісаў Google без папярэдняй аўтарызацыі.</string>
+    <string name="pref_auth_visible_title">Дазволіць праграмам знаходзіць уліковыя запісы</string>
+    <string name="pref_auth_visible_summary">Калі гэтая функцыя ўключана, усе праграмы на гэтай прыладзе змогуць бачыць адрас электроннай пошты вашых уліковых запісаў Google без папярэдняй аўтарызацыі.</string>
     <string name="pref_auth_include_android_id_title">Аўтэнтыфікацыя праз рэгістрацыю прылады</string>
-    <string name="pref_auth_include_android_id_summary">Калі гэтая функцыя выключана, запыты на аўтэнтыфікацыю не будуць звязаны з рэгістрацыяй прыладнасці, што можа дазволіць увайсці з недазволеных прылад, але можа мець непрадзіменыя наступствы.</string>
+    <string name="pref_auth_include_android_id_summary">Калі гэтая функцыя выключана, запыты на аўтэнтыфікацыю не будуць звязаны з рэгістрацыяй прылады, што можа дазволіць увайсці з недазволеных прылад, але можа мець непрадбачаныя наступствы.</string>
     <string name="pref_auth_strip_device_name_title">Выдаліць назву прылады для аўтэнтыфікацыі</string>
-    <string name="pref_auth_strip_device_name_summary">Калі гэтая функцыя ўключана, запыты на аўтэнтыфікацыю не будуць уключаць назву прыладнасці, што можа дазволіць увайсці з недазволеных прылад, але можа мець непрадзіменыя наступствы.</string>
-    <string name="pref_auth_two_step_verification_title">Атрымліваць паведамленні для двухэтапнай пацверкі</string>
-    <string name="pref_auth_two_step_verification_summary">Калі гэтая функцыя ўключана, прыладнасць можа атрымліваць паведамленні для двухэтапнай пацверкі ад Google (патрабуецца Cloud Messaging).</string>
+    <string name="pref_auth_strip_device_name_summary">Калі гэтая функцыя ўключана, запыты на аўтэнтыфікацыю не будуць уключаць назву прылады, што можа дазволіць увайсці з недазволеных прылад, але можа мець непрадбачаныя наступствы.</string>
+    <string name="pref_auth_two_step_verification_title">Атрымліваць паведамленні для двухэтапнага пацверджання</string>
+    <string name="pref_auth_two_step_verification_summary">Калі гэтая функцыя ўключана, прылада можа атрымліваць паведамленні для двухэтапнага пацверджання ад Google (патрабуецца Cloud Messaging).</string>
     <string name="pref_auth_allow_find_devices_title">Дазволіць адказваць на запыты Google Device Finder</string>
     <string name="pref_auth_allow_find_devices_summary">Калі гэтая функцыя ўключана, прыладнасць можа адказваць на паведамленні «Знайсці маю прыладу» ад Google (патрабуецца Cloud Messaging).</string>
     <string name="pref_auth_trust_package_override_request_title">Аўтаматычна прызначаць пацверджанне запытаў на аўтарызацыю ад усіх праграм</string>
     <string name="pref_auth_trust_package_override_request_summary">Калі гэтая функцыя ўключана, яна аўтаматычна прымае дыялогавыя акны з запытамі на атрыманне токенаў доступу да ўліковага запісу Google ад праграм, якія не зарэгістраваны ў MicroG.</string>
-    <string name="pref_checkin_enable_summary">Рэгіструе вашу прыладу ў сэрвісах Google і стварае ўнікальны ідэнтыфікатар прылады. microG выдаляе ідэнтыфікацыйныя біты з даных рэгістрацыі, за выключэння назвы вашага ўліковага запісу Google.</string>
+    <string name="pref_checkin_enable_summary">Рэгіструе вашу прыладу ў сэрвісах Google і стварае ўнікальны ідэнтыфікатар прылады. microG выдаляе ідэнтыфікацыйныя біты з даных рэгістрацыі, за выключэннем назвы вашага ўліковага запісу Google.</string>
     <string name="pref_device_registration_android_id">Android ID</string>
     <string name="checkin_not_registered">Не зарэгістравана</string>
     <string name="checkin_last_registration">Апошняя рэгістрацыя: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>
@@ -165,12 +165,12 @@
     <string name="pref_accounts_restore_title">Віднавіць уліковыя запісы</string>
     <string name="pref_accounts_restore_summary">Імпартаваць уліковыя запісы Google з файла</string>
     <string name="pref_accounts_backup_warning_title">Зрабіць рэзервовую копію ўліковых запісаў?</string>
-    <string name="pref_accounts_backup_warning_message">Гэта запісвае вашы ўліковыя запісы і токены ўваходу (SID/LSID) ў файл. Любы, хто атрымае гэты файл, зможа атрымаць доступ да вашых уліковых запісаў, таму захоўвайце яго ў бяспекі і ніколі не перадавайце іншым.</string>
+    <string name="pref_accounts_backup_warning_message">Гэта запісвае вашы ўліковыя запісы і токены ўваходу (SID/LSID) ў файл. Любы, хто атрымае гэты файл, зможа атрымаць доступ да вашых уліковых запісаў, таму захоўвайце яго ў бяспецы і ніколі не перадавайце іншым.</string>
     <string name="button_backup_accounts">Рэзерваваць</string>
     <string name="snackbar_accounts_backed_up">Уліковыя запісы зарэзерваваны</string>
     <string name="snackbar_accounts_restored">Віднаўлена %1$d уліковая запіс(ы)</string>
     <string name="snackbar_accounts_export_failed">Рэзервованае капіраванне не ўдалося</string>
-    <string name="snackbar_accounts_import_failed">Аднаўленне памылкавы</string>
+    <string name="snackbar_accounts_import_failed">Аднаўленне не ўдалося</string>
     <string name="prefcat_youtube_activity">Актыўнасць YouTube</string>
     <string name="pref_manage_all_history">Кіраваць усёй гісторыяй</string>
     <string name="pref_data_in_youtube">Вашы даныя ў YouTube</string>
@@ -181,14 +181,14 @@
     <string name="prefcat_applications">Праграмы</string>
     <string name="prefcat_authentication">Аўтэнтыфікацыя</string>
     <string name="pref_add_account_summary">Дадаць уліковы запіс Google</string>
-    <string name="pref_gcm_enable_mcs_summary">Cloud Messaging — гэта пастаўшчык push-апавешчанняў, які выкарыстоўваецца многімі староннімі праграмамі. Каб карыстацца ім, вы павінны ўключаць рэгістрацыю прылады.</string>
+    <string name="pref_gcm_enable_mcs_summary">Cloud Messaging — гэта пастаўшчык push-апавяшчэнняў, які выкарыстоўваецца многімі староннімі праграмамі. Каб карыстацца ім, вы павінны ўключыць рэгістрацыю прылады.</string>
     <string name="pref_gcm_confirm_new_apps_title">Падтверджаць новыя прыкладанні</string>
-    <string name="pref_gcm_confirm_new_apps_summary">Запытваць паданне перад рэгістрацыяй новага прыкладання для атрымання push-апавешчэнняў</string>
+    <string name="pref_gcm_confirm_new_apps_summary">Запытваць перад рэгістрацыяй новай праграмы для атрымання push-апавяшчэнняў</string>
     <string name="pref_gcm_background_notification_title">Фонавае паведамленне</string>
     <string name="pref_gcm_background_notification_summary">Схаваць пастаяннае паведамленне, не адключаючы паведамленні аб абнаўленні</string>
     <string name="pref_about_title">Пра MicroG</string>
     <string name="pref_hide_launcher_icon">Схаваць значок у ланчары</string>
-    <string name="hide_launcher_icon_dialog_message">Калі гэтую функцыю ўключаць, MicroG будзе схаваны ў запусціль праграм. MicroG можна адкрыць праз інфармацыю пра праграму ў спісе сістэмных праграм вашай прылады.</string>
+    <string name="hide_launcher_icon_dialog_message">Калі гэтая функцыя ўключана, MicroG будзе схаваны ў запускальніку праграм. MicroG можна адкрыць праз інфармацыю пра праграму ў спісе сістэмных праграм вашай прылады.</string>
     <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
     <string name="hide_launcher_icon_switch_title">Пераключацца на зборку без іконкі?</string>
     <string name="hide_launcher_icon_switch_message">Гэтая зборка не можа схаваць свой значок. Каб схаваць яго, MicroG спампоўвае зборку без значка з GitHub і ўсталёўвае яе паверх гэтай. Вашы ўліковыя запісы і налады застануцца.\n\nПасля гэтага адкрыйце MicroG са старонкі інфармацыі пра праграму ў наладках вашай прылады.</string>
@@ -213,15 +213,15 @@
     <string name="people_3_months">3 месяцы</string>
     <string name="people_period">Перыяд</string>
     <string name="people_supporters_description">Спонсары на Open Collective</string>
-    <string name="people_become_supporter">Стаць папярэльнікам</string>
+    <string name="people_become_supporter">Стаць прыхільнікам</string>
     <string name="people_more">І яшчэ %s</string>
     <string name="people_unavailable">Не ўдалося загрузіць спіс</string>
     <string name="people_prior_development">Папярэдняя распрацоўка</string>
     <string name="contributor_profile">Профіль GitHub</string>
     <string name="contributor_commits_search">Пошук іх камітаў на GitHub</string>
-    <string name="update_include_prerelease">Уключаць распрацоўчыя зборкі</string>
+    <string name="update_include_prerelease">Уключыць распрацоўчыя зборкі</string>
     <string name="update_available_title">Даступна абнаўленне</string>
-    <string name="update_available_prerelease_title">Даступна абнаўленне (прадыпускная версія)</string>
+    <string name="update_available_prerelease_title">Даступна абнаўленне (перадрэлізная версія)</string>
     <string name="update_available_message">Даступна новая версія v%1$s. У вас усталявана версія v%2$s. Спампаваць і ўсталяваць абнаўленне?</string>
     <string name="update_now">Абнавіць</string>
     <string name="update_whats_new">Што новага</string>
@@ -245,7 +245,7 @@
     <string name="update_open_settings">Налады</string>
     <string name="update_check_failed">Не ўдалося праверыць наяўнасць абнаўленняў. Праверце злучэнне і паспрабуйце зноў.</string>
     <string name="update_up_to_date_title">У вас усталявана апошняя версія</string>
-    <string name="update_up_to_date_message">MicroG v%s — найсвежае версія.</string>
+    <string name="update_up_to_date_message">MicroG v%s — найсвежая версія.</string>
     <string name="about_update_available">Даступна абнаўленне: %s</string>
     <string name="update_notification_title">Даступна абнаўленне</string>
     <string name="update_notification_text">Даступна новая версія v%s, націсніце, каб абнавіць</string>
@@ -258,7 +258,7 @@
     <string name="update_notification_permission_dont_show_again">Больш не паказваць</string>
     <string name="gcm_unregister_app">Адмена рэгістрацыі</string>
     <string name="gcm_no_message_yet">Паведамленняў пакуль не атрымана</string>
-    <string name="gcm_last_message_at">Апошня паведамленне: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>
+    <string name="gcm_last_message_at">Апошняе паведамленне: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>
     <string name="gcm_registered">Зарэгістравана</string>
     <string name="gcm_registered_since">Зарэгістраваны з: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>
     <string name="gcm_unregister_confirm_title">Адрэгістраваць <xliff:g example="F-Droid">%1$s</xliff:g>?</string>
@@ -288,7 +288,7 @@
 Некаторыя праграмы, магчыма, не змогуць зарэгістравацца зноў пасля гэтага дзеяння. Вам можа спатрэбіцца ачысціць даныя гэтых праграм, перш чым яны змогуць зноў запытаць рэгістрацыю"</string>
     <string name="gcm_remove_registers_toast_message">Усе праграмы выдалены з push-апавешчань</string>
     <string name="prefcat_push_networks_title">Сеці для выкарыстання push-паведамленняў</string>
-    <string name="safetynet_intro">Google SafetyNet — гэта сістэма сертыфікацыі прылад, якая гарантуе, што прылада надлежачым чынам засэкурана і сумяшчальна з Android CTS. Некаторыя праграмы выкарыстоўваюць SafetyNet з міркункаў бяспекі або як папярэднюю ўмову для абароны ад умяшательства.\n\nmicroG GmsCore змяшчае бясплатную рэалізацыю SafetyNet, але афіцыйны сервер патрабуе, каб запыты SafetyNet былі падпісаны з выкарыстаннем закрытай сістэмы DroidGuard.</string>
+    <string name="safetynet_intro">Google SafetyNet — гэта сістэма сертыфікацыі прылад, якая гарантуе, што прылада належным чынам абаронена і сумяшчальна з Android CTS. Некаторыя праграмы выкарыстоўваюць SafetyNet з міркункаў бяспекі або як папярэднюю ўмову для абароны ад умяшання.\n\nmicroG GmsCore змяшчае бясплатную рэалізацыю SafetyNet, але афіцыйны сервер патрабуе, каб запыты SafetyNet былі падпісаны з выкарыстаннем закрытай сістэмы DroidGuard.</string>
     <string name="safetynet_enable_switch">Дазволіць атэстацыю прылады</string>
     <string name="pref_safetynet_test_title">Праверыць атэстацыю SafetyNet</string>
     <string name="pref_recaptcha_test_title">Праверыць ReCAPTCHA</string>
@@ -298,10 +298,10 @@
     <string name="pref_test_summary_warn">Папярэджанне: %s</string>
     <string name="pref_test_summary_running">Выкананне…</string>
     <string name="pref_droidguard_unsupported_summary">Выкананне DroidGuard не падтрымліваецца на гэтай прыладзе. Службы SafetyNet могуць працаваць няправільна.</string>
-    <string name="prefcat_safetynet_apps_title">Прылады, якія выкарыстоўваюць SafetyNet</string>
-    <string name="prefcat_device_attestation_apps_title">Прылады, якія выкарыстоўваюць атэстацыю прылады</string>
+    <string name="prefcat_safetynet_apps_title">Праграмы, якія выкарыстоўваюць SafetyNet</string>
+    <string name="prefcat_device_attestation_apps_title">Праграмы, якія выкарыстоўваюць атэстацыю прылады</string>
     <string name="pref_device_attestation_app_allow_requests_title">Дазволіць запыты</string>
-    <string name="pref_device_attestation_app_allow_requests_summary">Дазволіць прыладзе запытваць атэстацыю прылады</string>
+    <string name="pref_device_attestation_app_allow_requests_summary">Дазволіць праграме запытваць атэстацыю прылады</string>
     <string name="menu_clear_recent_requests">Ачысціць нядаўнія запыты</string>
     <string name="safetynet_last_run_at">Апошні раз: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>
     <string name="profile_name_native">Натыўны</string>
@@ -345,17 +345,17 @@
     <string name="pref_vending_licensing_enable_switch">Адказваць на запыты праверкі ліцэнзіі</string>
     <string name="pref_vending_license_enable_summary">Некаторыя праграмы патрабуюць пацвярджэння таго, што вы набылі іх у Google Play. Калі праграма запытае, microG можа спампаваць пацвярджэнне куплі з Google. Калі гэтая функцыя выключана або не дададзены ніякі ўліковы запіс Google, запыты на пацвярджэнне ліцэнзіі ігнаруюцца.</string>
     <string name="pref_vending_licensing_purchase_free_apps_switch">Аўтаматычна дадаваць бясплатныя праграмы ў бібліятэку</string>
-    <string name="pref_vending_licensing_purchase_free_apps_summary">Бясплатныя праграмы могуць правяраць, ці былі яны спампоўлены з Google Play. Аўтаматычна дадавайце бясплатныя праграмы ў бібліятэку вашага ўліковага запісу, каб заўсёды праходзіць праверку для ўсіх бясплатнаў патраўных праграм, даступных вам у дадзены момант.</string>
+    <string name="pref_vending_licensing_purchase_free_apps_summary">Бясплатныя праграмы могуць правяраць, ці былі яны спампаваны з Google Play. Аўтаматычна дадавайце бясплатныя праграмы ў бібліятэку вашага ўліковага запісу, каб заўсёды праходзіць праверку для ўсіх бясплатных праграм, даступных вам у дадзены момант.</string>
     <string name="pref_vending_feature_delivery">Дастаўка функцый Google Play</string>
     <string name="pref_vending_split_install_switch">Усталёўка кампанентаў па патрабаванню</string>
     <string name="pref_vending_licensing_split_install_summary">Дазволіць праграмам спампоўваць і ўсталёўваць дадатковыя кампаненты</string>
-    <string name="feedback_disabled">Адпраўка водгукаў цярунь недаступная</string>
+    <string name="feedback_disabled">Адпраўка водгукаў цяпер недаступная</string>
     <string name="backup_disabled">Рэзервоўнае капіраванне зараз недаступна</string>
     <string name="pref_vending_billing_category">Google Play Billing</string>
     <string name="pref_vending_billing_enable_switch">Апрацоўка запытаў на аплату</string>
-    <string name="pref_vending_billing_enable_summary">Пасля ўключаэння некаторыя праграмы змогуць здзяйсняць пакупкі або аформляць падпіскі праз службу Google Play Billing.</string>
-    <string name="pref_vending_billing_note_experimental">Гэтая функцыя з\'яўляецца эксперыментальнай і можа прывесці да страты грошай. Вас папярэдзяна.</string>
-    <string name="pref_vending_billing_note_licensing">Некаторым праграмам можа пацябавацца ўключэнне праверкі ліцэнзіі для пацверджання вашых пакупак.</string>
+    <string name="pref_vending_billing_enable_summary">Пасля ўключэння некаторыя праграмы змогуць здзяйсняць пакупкі або аформляць падпіскі праз службу Google Play Billing.</string>
+    <string name="pref_vending_billing_note_experimental">Гэтая функцыя з\'яўляецца эксперыментальнай і можа прывесці да страты грошай. Вас папярэдзілі.</string>
+    <string name="pref_vending_billing_note_licensing">Некаторым праграмам можа спатрэбіцца ўключэнне праверкі ліцэнзіі для пацверджання вашых пакупак.</string>
     <string name="pref_vending_asset_delivery_category">Google Play Asset Delivery</string>
     <string name="pref_vending_asset_delivery_switch">Уключыць дастаўку рэсурсаў па запыце</string>
     <string name="pref_vending_asset_delivery_summary">Спампаваць дадатковыя рэсурсы па запыце праграм, якія выкарыстоўваюць Play Asset Delivery</string>
@@ -366,8 +366,8 @@
         наладжванне можа паспрабаваць падключачыся да Google, каб дазволіць спампаваць праграмы ў гэты профіль.</string>
     <string name="pref_workprofile_disclaimer">Вы нясеце адказнасць за тое, каб ваша выкарыстанне microG адпавядала карпаратыўным палітыкам.
         microG прадастаўляецца прынаіменшымі намаганнямі і не можа гарантаваць паводзіны дакладна так, як чакаецца.</string>
-    <string name="pref_auto_create_player">Дазволіць рэгістрацыю ўлікову запис Play Games</string>
-    <string name="pref_auto_create_player_intro">Пры гульні ў гульні вам трэба выкарыстоўваць уліковы запис Play Games для ўваходу і запісу функцый, звязаных з гульнёй, такіх як дасягнення, табліцы лідараў, архівы і г.д. Пасля адключаэння ўліковыя записи Google, якія не прывязаны да ўліковага запису Play Games, не будуць рэгістравацца аўтаматычна, і ў гульню не будзе магчыма ўвойсці і гуляць.</string>
+    <string name="pref_auto_create_player">Дазволіць рэгістрацыю ўліковага запісу Play Games</string>
+    <string name="pref_auto_create_player_intro">Пры гульні вам трэба выкарыстоўваць уліковы запіс Play Games для ўваходу і запісу функцый, звязаных з гульнёй, такіх як дасягнення, табліцы лідараў, архівы і г.д. Пасля адключэння ўліковыя запісы Google, якія не прывязаны да ўліковага запісу Play Games, не будуць рэгістравацца аўтаматычна, і ў гульню не будзе магчыма ўвойсці і гуляць.</string>
     <string name="pref_allow_upload_game_played">Дазволіць загрузку інфармацыі пра прайграныя гульні</string>
     <string name="pref_allow_upload_game_played_summary">Калі гэтая функцыя адключана, гульня не будзе паведамляць пра статус прайгранай гульні пасля ўваходу ў яе, і ў некаторыя гульні можа быць немагчыма ўвойсці.</string>
     <string name="pref_change_default_game_player">Змяніць уліковы запіс для гульняў</string>
@@ -400,7 +400,7 @@
     <string name="games_leaderboard_empty_text">Для гэтай гульні няма табліц лідараў</string>
     <string name="games_leaderboard_list_title">Рэйтынгі</string>
     <string name="games_leaderboards_score_label">Вынік: %1$s</string>
-    <string name="games_snapshot_empty_text">Захаванаў гэты гульні пакуль няма</string>
+    <string name="games_snapshot_empty_text">Захаваных гульняў пакуль няма</string>
     <string name="games_snapshot_choose_btn_text">выбраць</string>
     <string name="games_snapshot_delete_btn_text">выдаліць</string>
     <string name="games_delete_snapshot_dialog_title">Выдаліць захаваную гульню</string>
@@ -417,10 +417,10 @@
     <string name="games_change_per_game_title">Змяніць акаўнт для канкрэтнай гульні</string>
     <string name="games_change_per_game_description">Змена акаўнта для выбранай гульні або выхад з яго можа прывесці да скідавання вашага прагрэсу і налад у гэтай гульні.</string>
     <string name="games_change_default_account_for_all_games_dialog_title">Выберыце варыянт для новага акаўнта па замаўчанні</string>
-    <string name="games_change_default_account_for_all_games_dialog_description">Паতрэбны ўзлепаваны ўліковы запіс: %1$s</string>
-    <string name="games_change_default_account_for_all_games_dialog_option_only_for_new_games_title">Змяніць уліхоўны запіс па змаўчанні толькі для новых гульняў </string>
-    <string name="games_change_default_account_for_all_games_dialog_option_only_for_new_games_description">Вы не страціце доступ да прагрэсу і налад гульняў, у якія вы ўжо гулялі. Але ваш прагрэс будзе падзелены паміж уліхоўнымі запісамі.</string>
-    <string name="games_change_default_account_for_all_games_dialog_option_for_all_games_title"> Змяніць уліхоўны запіс па змаўчанні для ўсіх гульняў </string>
+    <string name="games_change_default_account_for_all_games_dialog_description">Цяперашні ўліковы запіс па змаўчанні: %1$s</string>
+    <string name="games_change_default_account_for_all_games_dialog_option_only_for_new_games_title">Змяніць уліковы запіс па змаўчанні толькі для новых гульняў </string>
+    <string name="games_change_default_account_for_all_games_dialog_option_only_for_new_games_description">Вы не страціце доступ да прагрэсу і налад гульняў, у якія вы ўжо гулялі. Але ваш прагрэс будзе падзелены паміж уліковымі запісамі.</string>
+    <string name="games_change_default_account_for_all_games_dialog_option_for_all_games_title"> Змяніць уліковы запіс па змаўчанні для ўсіх гульняў </string>
     <string name="games_change_default_account_for_all_games_dialog_option_for_all_games_description">Вы можаце страціць доступ да прагрэсу і налад гульняў, у якія вы гулялі. Мы перазагрузім гульню, каб прымяніць змены.</string>
     <string name="games_change_default_account_for_all_games_dialog_option_sign_out_of_all_games_title"> Выйсці з усіх гульняў </string>
     <string name="games_change_default_account_for_all_games_dialog_option_sign_out_of_all_games_description">Вы можаце страціць доступ да прагрэсу і налад гульняў, у якія вы гулялі. Мы перазагрузім гульню, каб прымяніць змены.</string>
@@ -433,14 +433,14 @@
     <string name="games_change_sign_out_of_all_games_snackbar_success_message">Цяпер вы выйшлі з усіх гульняў</string>
     <string name="games_change_default_account_for_all_games_snackbar_success_message">Вы ўвайдзеце ў ўсе гульні з %1$s</string>
     <string name="games_change_default_account_for_new_games_snackbar_success_message">Вы ўвайдзеце ў новыя гульні з %1$s</string>
-    <string name="games_account_display_content">Потэчны ўліковы запіс: %1$s</string>
-    <string name="games_delete_profile_header">Выдаліць уліхоўны запіс Play Games &amp; усе даныя</string>
-    <string name="games_delete_profile_explanation">Назаўсёды выдаліце свой улікоўны запіс Google Play Games, XP і ўсе даныя профілю. Гэта дзеянне таксама можа выдаліць вашы вынікі, прагрэс (захаваныя гульні) і налады ў гульнях, у якія вы гулялі.</string>
+    <string name="games_account_display_content">Бягучы ўліковы запіс: %1$s</string>
+    <string name="games_delete_profile_header">Выдаліць уліковы запіс Play Games &amp; усе даныя</string>
+    <string name="games_delete_profile_explanation">Назаўсёды выдаліце свой ўліковы запіс Google Play Games, XP і ўсе даныя профілю. Гэта дзеянне таксама можа выдаліць вашы вынікі, прагрэс (захаваныя гульні) і налады ў гульнях, у якія вы гулялі.</string>
     <string name="games_delete_profile_button">Выдаліць назаўсёды</string>
     <string name="games_delete_game_data_header">Выдаліць даныя асобных гульняў</string>
     <string name="games_delete_game_data_explanation">Вы можаце назаўсёды выдаліць асобныя даныя для гульняў, у якія вы гулялі з дапамогой Google Play Games. Гэта дзеянне выдаляе вашы вынікі, прагрэс (захаваныя гульні) і налады для выбранай гульні.</string>
-    <string name="games_delete_profile_dialog_title">Вы ўпэўнены, што хочаце выдаліць гэты ўлікоўны запіс?</string>
-    <string name="games_delete_profile_explanation_with_gamer_name">Назаўсёды выдаліце свой улікоўны запіс Google Play Games для імя гульца &lt;b&gt;%1$s&lt;/b&gt; (&lt;b&gt;%2$s&lt;/b&gt;), XP і ўсе даныя профілю. Гэта дзеянне таксама можа выдаліць вашы вынікі, прагрэс (захаваныя гульні) і налады ў гульнях, у якія вы гулялі.</string>
+    <string name="games_delete_profile_dialog_title">Вы ўпэўнены, што хочаце выдаліць гэты ўліковы запіс?</string>
+    <string name="games_delete_profile_explanation_with_gamer_name">Назаўсёды выдаліце свой ўліковы запіс Google Play Games для імя гульца &lt;b&gt;%1$s&lt;/b&gt; (&lt;b&gt;%2$s&lt;/b&gt;), XP і ўсе даныя профілю. Гэта дзеянне таксама можа выдаліць вашы вынікі, прагрэс (захаваныя гульні) і налады ў гульнях, у якія вы гулялі.</string>
     <string name="games_delete_profile_dialog_message">Гэта дзеянне нельга скасаваць.</string>
     <string name="games_delete_profile_fail">Не ўдалося выдаліць ваш профіль. Паспрабуйце пазней.</string>
     <string name="games_delete_game_data_confirm_dialog_title">Выдаліць даныя для %1$s</string>
@@ -485,22 +485,22 @@
     <string name="prefcat_app_install_list_title">Праграмы, якія выкарыстоўваюць App Installer</string>
     <string name="service_name_google_location_sharing">Google Location Sharing</string>
     <string name="location_sharing_description">Кіруйце перадачай вашага месцазнаходжання ў рэальным часе ў праграмах і сэрвісах Google з гэтай прылады</string>
-    <string name="location_sharing_learn_more">Даведацься больш пра &quot;Передачу месцазнаходжання&quot;</string>
+    <string name="location_sharing_learn_more">Даведацца больш пра &quot;Перадачу месцазнаходжання&quot;</string>
     <string name="location_sharing_switch_text">Выкарыстоўваць перадачу месцазнаходжання</string>
-    <string name="location_sharing_turn_off_notify_hint">Калі вы выключаеце перадачу месцазнаходжання для гэтай прылады, людзі, з якімі вы дзеліцеся, не будуць паведомленыя.</string>
+    <string name="location_sharing_turn_off_notify_hint">Калі вы выключаеце перадачу месцазнаходжання для гэтай прылады, людзі, з якімі вы дзеліцеся, не атрымаюць апавяшчэння.</string>
     <string name="location_sharing_off_previous_hint">Да таго часу, пакуль вы не ўключыце гэтую функцыю зноў, будзе даступна толькі ваша апошняя падзеленая лакацыя.</string>
     <string name="location_sharing_disabled">Для гэтага акаўнта няма актыўных сесій перадачы месцазнаходжання</string>
     <string name="location_sharing_turn_on_hint">Як толькі вы пачнеце перадаваць сваё меснасць з праграмы або сэрвіса Google, вы зможаце кіраваць функцыяй «Перадача меснасці» тут.\n\nКаб пачаць перадаваць сваё меснасць, перайдзіце ў Google Maps або Family Link.</string>
-    <string name="location_sharing_turn_off_title">Выключаць перадачу меснасці</string>
+    <string name="location_sharing_turn_off_title">Выключыць перадачу месцазнаходжання</string>
     <string name="location_sharing_turn_off_hint">Вы ўсё яшчэ можаце перадаваць сваё меснасць з іншых прылад, увайшоўшых у той жа ўлічовы запіс Google, або з праграм не ад Google. Абавязкова праверце налады перадачы меснасці ў усіх адпаведных месцах.\n\nЛюдзі, з якімі вы дзеліцеся, будуць і надалей бачыць вашае апошняе перададзенае меснасць.</string>
-    <string name="location_sharing_turn_off_cancel">Закахаць</string>
-    <string name="location_sharing_turn_off_confirm">Выключаць</string>
-    <string name="location_sharing_confirm_dialog_title">Уключаць перадачу меснасці</string>
-    <string name="location_sharing_confirm_dialog_text">Людзі, з якімі вы дзеліцеся сваім меснасцю, заўсёды могуць бачыць:\n·Ваша імя і фота\n·Нядаўняе меснасць вашай прылады, нават калі вы не карыстаецеся сэрвісам Google\n·Зарадзаванасць акумулятара вашай прылады і тое, ці зараджаецца яна\n·Час вашага прыбыцця і ад\'езду, калі яны дададуць паведамленне аб перадачы меснасці</string>
+    <string name="location_sharing_turn_off_cancel">Працягнуць</string>
+    <string name="location_sharing_turn_off_confirm">Выключыць</string>
+    <string name="location_sharing_confirm_dialog_title">Уключыць перадачу месцазнаходжання</string>
+    <string name="location_sharing_confirm_dialog_text">Людзі, з якімі вы дзеліцеся сваім месцазнаходжаннем, заўсёды могуць бачыць:\n·Ваша імя і фота\n·Нядаўняе месцазнаходжанне вашай прылады, нават калі вы не карыстаецеся сэрвісам Google\n·Узровень зараду акумулятара вашай прылады і тое, ці зараджаецца яна\n·Час вашага прыбыцця і ад\'езду, калі яны дададуць паведамленне аб перадачы месцазнаходжання</string>
     <!-- Passkey management -->
     <string name="pref_passkey_manager_title">Кіраваць ключамі доступа</string>
     <string name="pref_passkey_manager_empty_title">Захаваных паскіёў няма</string>
-    <string name="pref_passkey_manager_description">Калі стороннія праграмы рэгіструюць паскіё, microG вядзе мясцовы ўлік. Калі праграма выдаляе паскій без паведамлення microG, запіс можа застацца безнадзейным. Вы можаце выдаліць такія рэштыквыя запісы тут.</string>
+    <string name="pref_passkey_manager_description">Калі староннія праграмы рэгіструюць ключы доступу, microG вядзе мясцовы ўлік. Калі праграма выдаляе ключ доступу без паведамлення microG, запіс можа застацца, нават калі ключа ўжо няма. Вы можаце выдаліць такія рэшткавыя запісы тут.</string>
     <string name="pref_passkey_manager_delete_dialog_title">Выдаліць паскій</string>
     <string name="pref_passkey_manager_delete_dialog_message">Выдаліць паскій для \"%2$s\" на \"%1$s\". Гэтае дзеянне нельга скасаваць; вам спатрэбіцца зарэгістраваць новы паскій, каб зноў увайсці ў сістэму.</string>
     <string name="pref_passkey_manager_delete_dialog_confirm">Выдаліць</string>
@@ -513,10 +513,10 @@
     <string name="pref_passkey_manager_credential_id_format_internal">ID: %1$s</string>
     <string name="self_check_cat_patched_apps">Патчаныя праграмы</string>
     <string name="self_check_source_morphe">Патчы Morphe</string>
-    <string name="self_check_source_alternative">аль턴натыўныя патчы</string>
+    <string name="self_check_source_alternative">альтэрнатыўныя патчы</string>
     <string name="self_check_resolution_patched_app_installed">Праграмы, якія выкарыстоўваюць %1$s, не знойдзены. Калі ласка, патэчце і ўсталюйце змадыфікаваную праграму</string>
     <string name="self_check_name_notifications">Апавяшчэнні дазволеныя</string>
-    <string name="self_check_resolution_notifications">Націсніце тут, каб адкрыць налады паведамленняў. Паведамленні выкарыстоўваюцца для таго, каб GcmService працягваў працаць у фоне, калі ўключана аптымізацыя зарада або за іншых умоваў</string>
+    <string name="self_check_resolution_notifications">Націсніце тут, каб адкрыць налады паведамленняў. Паведамленні выкарыстоўваюцца для таго, каб GcmService працягваў працаць у фоне, калі ўключана аптымізацыя акумулятара або пры іншых умовах</string>
     <string name="self_check_name_oem_restriction">Абмежаванні фонавых працэсаў</string>
     <string name="self_check_resolution_oem_restriction">Ваша сістэма можа абмяжоўваць фоновыя працэсы. Націсніце тут, каб адкрыць сайт Don\'t Kill My App! і даведацца, як адхіліць гэтыя абмежаванні</string>
     <!-- Shown when MicroG 7 or older, which has another package name, is still installed. -->
@@ -538,6 +538,6 @@
     <string name="abi_mismatch_download_armv7">Спампаваць APK ARMv7</string>
     <string name="abi_mismatch_downloading_title">Загрузка правільнага варыянта…</string>
     <!-- Toast shown after a crash log file is written -->
-    <string name="crash_log_saved_documents">Журнал збою MicroG захаваны ў дакументы карыстальніка: %s</string>
+    <string name="crash_log_saved_documents">Журнал збою MicroG захаваны ў дакументах карыстальніка: %s</string>
     <string name="crash_log_saved">Журнал збою MicroG захаваны: %s</string>
 </resources>

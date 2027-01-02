@@ -37,7 +37,7 @@
         <item quantity="one">liko %d sekundė</item>
         <item quantity="few">liko %d sekundės</item>
         <item quantity="many">liko %d sekundžių</item>
-        <item quantity="other">liko %d sekundės</item>
+        <item quantity="other">liko %d sekundžių</item>
     </plurals>
     <plurals name="update_download_minutes_left">
         <item quantity="one">liko %d minutė</item>

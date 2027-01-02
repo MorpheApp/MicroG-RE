@@ -57,7 +57,7 @@ Možete onemogućiti registraciju Google uređaja nakon što se završi postavka
     <string name="auth_action_step_enable_gcm_description">Možete onemogućiti Cloud Messaging nakon što konfiguracija računa bude završena.</string>
     <string name="auth_action_step_allow_microg_gcm">Dozvolite Cloud Messaging za microG</string>
     <string name="auth_action_step_allow_microg_gcm_description">Prema vašim preferencijama, microG-u je potrebna vaša dozvola prije nego što se može registrovati za Cloud Messaging.</string>
-    <string name="auth_action_step_enable_lockscreen">Konfigurišite sigurnu zaključavanje ekrana</string>
+    <string name="auth_action_step_enable_lockscreen">Konfigurišite sigurno zaključavanje ekrana</string>
     <string name="auth_action_step_enable_lockscreen_description">"Vaš Google račun upravlja vaše radno mjesto ili obrazovna ustanova. Vaš administrator je odlučio da uređaji moraju imati sigurnu zaključanu sliku ekrana prije nego što im bude omogućen pristup podacima računa.
 
 Postavite lozinku, PIN ili obrazac za zaključavanje ekrana."</string>
@@ -166,8 +166,8 @@ Postavite lozinku, PIN ili obrazac za zaključavanje ekrana."</string>
     <string name="pref_accounts_restore_summary">Uvezi Google račune iz datoteke</string>
     <string name="pref_accounts_backup_warning_title">Rezervna kopija računa?</string>
     <string name="pref_accounts_backup_warning_message">Ovo zapisuje vaše račune i tokene za prijavu (SID/LSID) u datoteku. Svako ko dođe do ove datoteke može pristupiti vašim računima, stoga je čuvajte na sigurnom i nikada je ne dijelite.</string>
-    <string name="button_backup_accounts">Rezerviraj</string>
-    <string name="snackbar_accounts_backed_up">Računi su rezervirani</string>
+    <string name="button_backup_accounts">Napravi rezervnu kopiju</string>
+    <string name="snackbar_accounts_backed_up">Napravljena je rezervna kopija računa</string>
     <string name="snackbar_accounts_restored">Vraćeno računa: %1$d</string>
     <string name="snackbar_accounts_export_failed">Rezervna kopija nije uspjela</string>
     <string name="snackbar_accounts_import_failed">Vraćanje nije uspjelo</string>
@@ -212,7 +212,7 @@ Postavite lozinku, PIN ili obrazac za zaključavanje ekrana."</string>
     <string name="people_6_months">6 mjeseci</string>
     <string name="people_3_months">3 mjeseca</string>
     <string name="people_period">Period</string>
-    <string name="people_supporters_description">Prisutni na Open Collective</string>
+    <string name="people_supporters_description">Podržavatelji na Open Collective</string>
     <string name="people_become_supporter">Postanite podržavač</string>
     <string name="people_more">I još %s</string>
     <string name="people_unavailable">Lista nije mogla biti učitana</string>
@@ -411,9 +411,9 @@ Neke aplikacije možda neće moći ponovo biti registrovane nakon ove radnje. Mo
     <string name="games_state_description_signed_out">Odjavljen</string>
     <string name="games_state_description_delete">Obriši</string>
     <string name="games_change_button_text">Promijeni</string>
-    <string name="games_change_default_account_section_title">Promijenite zadrŽani račun za igre</string>
-    <string name="games_change_default_account_description">ZadrŽani račun: %1$s</string>
-    <string name="games_change_default_account_explanation">Ovaj račun se koristi za automatsku prijavu u igre, čuvanje napretka u igrama i čuvanje vaših postavki. Promjena zadrŽanog računa ili odjava može resetovati vaš napredak i postavke za igre koje ste igrali.</string>
+    <string name="games_change_default_account_section_title">Promijenite zadržani račun za igre</string>
+    <string name="games_change_default_account_description">Zadržani račun: %1$s</string>
+    <string name="games_change_default_account_explanation">Ovaj račun se koristi za automatsku prijavu u igre, čuvanje napretka u igrama i čuvanje vaših postavki. Promjena zadržanog računa ili odjava može resetovati vaš napredak i postavke za igre koje ste igrali.</string>
     <string name="games_change_per_game_title">Promijenite račun po igri</string>
     <string name="games_change_per_game_description">Promjena računa za odabranu igru ili odjava s nje može resetirati vaš napredak i postavke za tu igru.</string>
     <string name="games_change_default_account_for_all_games_dialog_title">Odaberite opciju za novi zadani račun</string>
@@ -496,11 +496,11 @@ Neke aplikacije možda neće moći ponovo biti registrovane nakon ove radnje. Mo
     <string name="location_sharing_turn_off_cancel">Zadrži</string>
     <string name="location_sharing_turn_off_confirm">Isključi</string>
     <string name="location_sharing_confirm_dialog_title">Omogući dijeljenje lokacije</string>
-    <string name="location_sharing_confirm_dialog_text">Osobe s kojima dijelite lokaciju uvijek mogu vidjeti:\n·Vaše ime i fotografiju\n·Nedavnu lokaciju vašeg uređaja, čak i kada ne koristite Google uslugu\n·Stanje baterije vašeg uređaja iWhether se puni\n·Vrijeme vašeg dolaska i odlaska, ako dodaju obavijest o dijeljenju lokacije</string>
+    <string name="location_sharing_confirm_dialog_text">Osobe s kojima dijelite lokaciju uvijek mogu vidjeti:\n·Vaše ime i fotografiju\n·Nedavnu lokaciju vašeg uređaja, čak i kada ne koristite Google uslugu\n·Stanje baterije vašeg uređaja i da li se puni\n·Vrijeme vašeg dolaska i odlaska, ako dodaju obavijest o dijeljenju lokacije</string>
     <!-- Passkey management -->
-    <string name="pref_passkey_manager_title">Upravljanje prolaznim ključevima</string>
-    <string name="pref_passkey_manager_empty_title">Nema spremljenih prolaznih ključeva</string>
-    <string name="pref_passkey_manager_description">Kada aplikacije trećih strana registriraju prolazne ključeve, microG čuva lokalni zapis. Ako aplikacija izbriše prolazni ključ bez obavještavanja microG-a, zapis može ostati zapostavljen. Takve preostale stavke možete ukloniti ovdje.</string>
+    <string name="pref_passkey_manager_title">Upravljanje pristupnim ključevima</string>
+    <string name="pref_passkey_manager_empty_title">Nema spremljenih pristupnih ključeva</string>
+    <string name="pref_passkey_manager_description">Kada aplikacije trećih strana registriraju pristupne ključeve, microG čuva lokalni zapis. Ako aplikacija izbriše pristupni ključ bez obavještavanja microG-a, zapis može ostati zaostao. Takve preostale stavke možete ukloniti ovdje.</string>
     <string name="pref_passkey_manager_delete_dialog_title">Obriši passkey</string>
     <string name="pref_passkey_manager_delete_dialog_message">Obriši passkey za \"%2$s\" na \"%1$s\". Ova radnja se ne može poništiti; morat ćete registrovati novi passkey da biste se ponovo prijavili.</string>
     <string name="pref_passkey_manager_delete_dialog_confirm">Obriši</string>

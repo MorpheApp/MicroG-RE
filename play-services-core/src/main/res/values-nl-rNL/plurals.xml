@@ -20,11 +20,11 @@
         <item quantity="other"><xliff:g example="123">%1$d</xliff:g> geregistreerde apps</item>
     </plurals>
     <plurals name="cond_perm_summary">
-        <item quantity="one">Een vereiste omstandigheid voor de correcte werking van microG Services is niet voldaan.</item>
+        <item quantity="one">Een vereiste machtiging voor de correcte werking van microG Services is niet verleend.</item>
         <item quantity="other">De benodigde machtigingen voor een goede werking van de microG-services zijn niet verleend</item>
     </plurals>
     <plurals name="cond_perm_action">
-        <item quantity="one">Mislende toestemming aanvragen</item>
+        <item quantity="one">Ontbrekende toestemming aanvragen</item>
         <item quantity="other">Verzoek om ontbrekende machtigingen</item>
     </plurals>
     <plurals name="update_download_seconds_left">

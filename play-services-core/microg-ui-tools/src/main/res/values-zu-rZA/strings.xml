@@ -19,7 +19,7 @@
     <string name="lib_license">Apache License 2.0, i-microG Team</string>
     <string name="about_version_str">Inguqulo %1$s</string>
     <string name="about_default_license">Yonke imalume igcinwe.</string>
-    <string name="prefcat_setup">Ususa</string>
+    <string name="prefcat_setup">Ukusetha</string>
     <string name="self_check_title">Ukuzihlola</string>
     <string name="self_check_desc">Hlola ukuthi uhlelo lolu lungiswe ngendlela efanele ukuze lusebenzise i-microG.</string>
     <string name="self_check_cat_permissions">Imvume inikeziwe</string>

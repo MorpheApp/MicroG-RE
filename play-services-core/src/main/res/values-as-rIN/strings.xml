@@ -131,8 +131,8 @@
     <string name="cond_gcm_bat_action">অপ্টিমাইজেশ্বন অৱহেলা কৰক</string>
     <string name="cond_perm_title">অনুমতিৰ অভাৱ</string>
     <string name="prefs_account">পেৰ্ছনাল একাউণ্টৰ পছন্দসমূহ</string>
-    <string name="prefs_account_privacy">ব্যক্তিগত তথ্য ওamp; গোপনীয়তা</string>
-    <string name="prefs_account_security">ছাইন-ইন ওamp; সুৰক্ষা</string>
+    <string name="prefs_account_privacy">ব্যক্তিগত তথ্য আৰু গোপনীয়তা</string>
+    <string name="prefs_account_security">ছাইন-ইন আৰু সুৰক্ষা</string>
     <string name="pref_auth_trust_google_title">এপৰ অনুমতিৰ বাবে Google-ক বিশ্বাস কৰক</string>
     <string name="pref_auth_trust_google_summary">নিষ্ক্ৰিয় কৰিলে, এটা এপৰ অনুমোদনেৰ অনুৰোধ গুগললৈ পঠোৱাৰ আগতে ব্যৱহাৰকক সোধা হয়। এইটো নিষ্ক্ৰিয় কৰিলে কিছুমান এপ্লিকেচনে গুগল একাউণ্ট ব্যৱহাৰ কৰাত ব্যৰ্থ হ\'ব।</string>
     <string name="pref_auth_visible_title">এপক একাউণ্ট বিচাৰিবলৈ অনুমতি দিয়ক</string>
@@ -179,10 +179,10 @@
     <string name="pref_accounts_login_accounts_summary">একাউণ্টসমূহ কেৱল এই ডিভাইচত সংৰক্ষিত আৰু জমা কৰা হৈছে। এই ডিভাইচৰ পৰা স্থায়ীভাৱে আঁতৰ কৰিবলৈ এটা একাউণ্টত টেপ কৰক</string>
     <string name="pref_privacy_title">গোপনীয়তা</string>
     <string name="pref_privacy_summary">প্ৰমাণীকৰণ আৰু এপৰ বাবে গোপনীয়তা ছেটিংছ</string>
-    <string name="auth_add_account">পেৰা যোগ কৰক</string>
+    <string name="auth_add_account">একাউণ্ট যোগ কৰক</string>
     <string name="prefcat_applications">প্ৰয়োগসমূহ</string>
     <string name="prefcat_authentication">প্ৰমাণীকৰণ</string>
-    <string name="pref_add_account_summary">Google পেৰা যোগ কৰক</string>
+    <string name="pref_add_account_summary">Google একাউণ্ট যোগ কৰক</string>
     <string name="pref_gcm_enable_mcs_summary">Cloud Messaging হৈছে এটা পুছ নোটিফিকেচন প্ৰদানকাৰী যিটো বহুতো তৃতীয় পক্ষৰ এপ্লিকেচনৰ দ্বাৰা ব্যৱহাৰ কৰা হয়। ইয়াক ব্যৱহাৰ কৰিবলৈ আপুনি ডিভাইচ ৰেজিষ্ট্ৰেচন সক্ৰিয় কৰিব লাগিব।</string>
     <string name="pref_gcm_confirm_new_apps_title">নতুন এপসমূহ নিশ্চিত কৰক</string>
     <string name="pref_gcm_confirm_new_apps_summary">পুছ নোটিফিকেচন লাভ কৰিবলৈ নতুন এপ ৰিজীষ্ট্ৰ কৰাৰ আগতে সুধক</string>
@@ -190,7 +190,7 @@
     <string name="pref_gcm_background_notification_summary">আপডেট নটিফিকেচনসমূহ বন্ধ নকৰাকৈ স্থায়ী নটিফিকেচনটো লুকুৱাই ৰাখক</string>
     <string name="pref_about_title">MicroGৰ বিষয়ে</string>
     <string name="pref_hide_launcher_icon">লনচৰত আইকনটো লুকুৱাই ৰাখক</string>
-    <string name="hide_launcher_icon_dialog_message">সক্ৰিয় কৰিলে, আপোনাৰ এপ লঞ্চাৰত MicroG লুকাই থাকিব। আপোনাৰ ডিভাইচৰ চিষ্টেম এপ তালিকাৰ এপ ইনফোৰ পৰা MicroG খোলাৰ পৰিবৰ্তে।</string>
+    <string name="hide_launcher_icon_dialog_message">সক্ৰিয় কৰিলে, আপোনাৰ এপ লঞ্চাৰত MicroG লুকাই থাকিব। আপোনাৰ ডিভাইচৰ চিষ্টেম এপ তালিকাৰ এপ ইনফোৰ পৰা MicroG খুলিব পাৰি।</string>
     <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
     <string name="hide_launcher_icon_switch_title">নন-আইকন বিল্ডলৈ পৰিৱৰ্তন কৰিবনে?</string>
     <string name="hide_launcher_icon_switch_message">এই বিল্ডটোৱে ইয়াৰ আইকনটো লুকুৱাব নোৱাৰে। ইয়াক লুকুৱাবলৈ, MicroG-য়ে GitHub-ৰ পৰা নো-আইকন বিল্ডটো ডাউনলোড কৰিব আৰু ইয়াক এইটোৰ ওপৰত ইনষ্টল কৰিব। আপোনাৰ একাউণ্ট আৰু ছেটিংছবোৰ ৰখা হ\'ব।\n\nতাৰ পিছত, আপোনাৰ ডিভাইচ ছেটিংছৰ এপ ইনফো পেজৰ পৰা MicroG খোলক।</string>
@@ -264,7 +264,7 @@
     <string name="gcm_registered">পঞ্জীয়ন কৰা হৈছে</string>
     <string name="gcm_registered_since">ৰেজিষ্ট্ৰেড হৈছে: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>
     <string name="gcm_unregister_confirm_title"><xliff:g example="F-Droid">%1$s</xliff:g> আন-ৰেজিষ্টাৰ কৰিবনে?</string>
-    <string name="gcm_unregister_confirm_message">কিছুমান এপে স্বয়ংক্ৰিয়ভাৱে পুনৰ-ৰেজিষ্টাৰ নকৰে আৰু/বা হাতেৰে কৰিবলৈ কোনো বিকল্প প্ৰদান নকৰে। আন-ৰেজিষ্টাৰ কৰাৰ পিছত এই এপবোৰ সঠিকভাৱে কাম নকৰিব পাৰে।\nচালু কৰিবনে?</string>
+    <string name="gcm_unregister_confirm_message">কিছুমান এপে স্বয়ংক্ৰিয়ভাৱে পুনৰ-ৰেজিষ্টাৰ নকৰে আৰু/বা হাতেৰে কৰিবলৈ কোনো বিকল্প প্ৰদান নকৰে। আন-ৰেজিষ্টাৰ কৰাৰ পিছত এই এপবোৰ সঠিকভাৱে কাম নকৰিব পাৰে।\nঅব্যাহত ৰাখিবনে?</string>
     <string name="gcm_unregister_after_deny_message">আপুনি ইতিমধ্যে ৰেজিষ্টাৰ হোৱা এটা এপক পুছ নোটিফিকেচনৰ বাবে ৰেজিষ্টাৰ কৰিবলৈ অস্বীকাৰ কৰিছে।\nআপুনি ইয়াক এতিয়া আন-ৰেজিষ্টাৰ কৰিব বিচাৰে নেকি যাতে ই ভৱিষ্যতে পুছ বাৰ্তা লাভ নকৰে?</string>
     <string name="gcm_messages_counter">বাৰ্তাসমূহ: <xliff:g example="123">%1$d</xliff:g> (<xliff:g example="12345">%2$d</xliff:g> bytes)</string>
     <string name="gcm_network_state_disconnected">বিচ্ছিন্ন</string>
@@ -354,7 +354,7 @@
     <string name="feedback_disabled">ফিডবেক বৰ্তমান সম্ভৱ নহয়</string>
     <string name="backup_disabled">বেকআপ বৰ্তমান সম্ভৱ নহয়</string>
     <string name="pref_vending_billing_category">Google Play Billing</string>
-    <string name="pref_vending_billing_enable_switch">বিলিং অনুৰোধসমূহ চম্ভালাক</string>
+    <string name="pref_vending_billing_enable_switch">বিলিং অনুৰোধসমূহ সম্ভালক</string>
     <string name="pref_vending_billing_enable_summary">একবাৰ সক্ৰিয় কৰিলে, কিছুমান এপে Google-ৰ Play Billing সেৱাৰ জৰিয়তে ক্ৰয় সম্পূৰ্ণ কৰিব পাৰিব বা চাবস্ক্ৰিপচন আৰম্ভ কৰিব পাৰিব।</string>
     <string name="pref_vending_billing_note_experimental">এই বৈশিষ্ট্যটো পৰীক্ষামূলক আৰু ইয়াৰ ফলত ধনৰ লোকচান হ\'ব পাৰে। আপোনাক সতৰ্ক কৰা হৈছে।</string>
     <string name="pref_vending_billing_note_licensing">আপোনাৰ ক্ৰয়সমূহ পৰীক্ষা কৰিবলৈ কিছুমান এপে আপোনাক লাইচেন্স ভেরিফিকেচনো সক্ৰিয় কৰিবলৈ অনুৰোধ কৰিব পাৰে।</string>
@@ -516,7 +516,7 @@
     <string name="self_check_cat_patched_apps">পেচড এপ্স</string>
     <string name="self_check_source_morphe">Morphe পেচ</string>
     <string name="self_check_source_alternative">বিকল্প পেচসমূহ</string>
-    <string name="self_check_resolution_patched_app_installed">%1$s ব্যৱহাৰ কৰা এপবোৰ বিচাৰি পোৱা নগ\'ল। অনুগ্ৰহ কৰি সৰোজিত এপটো পেচ কৰক আৰু ইন্সটল কৰক</string>
+    <string name="self_check_resolution_patched_app_installed">%1$s ব্যৱহাৰ কৰা এপবোৰ বিচাৰি পোৱা নগ\'ল। অনুগ্ৰহ কৰি সংশোধিত এপটো পেচ কৰক আৰু ইনষ্টল কৰক</string>
     <string name="self_check_name_notifications">নটিফিকেচনৰ অনুমতি দিয়া হৈছে</string>
     <string name="self_check_resolution_notifications">নটিফিকেচন ছেটিংছ খুলিবলৈ ইয়াত টেপ কৰক। যেতিয়া বেটাৰী অপ্টিমাইজেশ্যন সক্ৰিয় থাকে বা অন্যান্য পৰিস্থিতিত GcmService ব্যাকগ্ৰাউণ্ডত চলি থাকিবলৈ নটিফিকেচন ব্যৱহাৰ কৰা হয়</string>
     <string name="self_check_name_oem_restriction">ব্যাকগ্ৰাউণ্ড প্ৰক্ৰিয়াৰ সীমাবদ্ধতা</string>
@@ -524,7 +524,7 @@
     <!-- Shown when MicroG 7 or older, which has another package name, is still installed. -->
     <string name="legacy_microg_title">পুৰণি MicroG এতিয়াও সংস্থাপিত হৈ আছে</string>
     <string name="legacy_microg_uninstall_message">আপোনাৰ একাউণ্টসমূহ পুৰণি MicroG v%1$s ৰ পৰা নকল কৰা হৈছে, আৰু সংস্থাপিত কোনো এপ্লিকেচনে ইয়াক আৰু ব্যৱহাৰ কৰা যেন দেখা নাযায়।\n\nআপুনি পুৰণি MicroG-টো আন-ইনষ্টল কৰিব বিচাৰে নেকি?</string>
-    <string name="legacy_microg_in_use_message">আপোনাৰ একাউণ্টসমূহ পুৰণি MicroG v%1$s ৰ পৰা নকল কৰা হৈছে, কিন্তু এই এপ্লিকেচনসমূহে এতিয়াও ইয়াক ব্যৱহাৰ কৰিছে:\n\n%2$s\n\nনতুন MicroG ব্যৱহাৰ কৰিবলৈ সেইবোৰক শেৰলতাৰ শেৰ পেচৰ (patches) দ্বাৰা পুনৰ পেচ কৰক। তাৰ পিছত পুৰণি MicroG-টো আন-ইনষ্টল কৰিব পৰা যাব।</string>
+    <string name="legacy_microg_in_use_message">আপোনাৰ একাউণ্টসমূহ পুৰণি MicroG v%1$s ৰ পৰা নকল কৰা হৈছে, কিন্তু এই এপ্লিকেচনসমূহে এতিয়াও ইয়াক ব্যৱহাৰ কৰিছে:\n\n%2$s\n\nনতুন MicroG ব্যৱহাৰ কৰিবলৈ সেইবোৰক সৰ্বশেষ পেচ দ্বাৰা পুনৰ পেচ কৰক। তাৰ পিছত পুৰণি MicroG-টো আন-ইনষ্টল কৰিব পৰা যাব।</string>
     <string name="legacy_microg_uninstall">আন-ইনষ্টল কৰক</string>
     <string name="legacy_microg_notification_text">কোনো এপ্লিকেচনে ইয়াক আৰু ব্যৱহাৰ কৰা যেন দেখা নাযায়। ইয়াক আন-ইনষ্টল কৰিবলৈ টেপ কৰক।</string>
     <string name="morphe_sign_in_with_google_microg_label">MicroG ৰ জৰিয়তে Google ৰ সৈতে ছাইন ইন কৰক</string>

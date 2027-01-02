@@ -238,7 +238,7 @@ Bitte richten Sie eine Bildschirmsperre mit Passwort, PIN oder Muster ein."</str
     <string name="update_download_speed_eta">%1$s/s · %2$s</string>
     <string name="update_downloading_title">Update wird heruntergeladen…</string>
     <string name="update_download_failed">Download fehlgeschlagen. Prüfe deine Verbindung und versuche es erneut.</string>
-    <string name="update_signature_mismatch">Die App kann nicht aktualisiert werden, wei die Signaturen unterschiedlich sind.</string>
+    <string name="update_signature_mismatch">Die App kann nicht aktualisiert werden, weil die Signaturen unterschiedlich sind.</string>
     <string name="update_failed_title">Update fehlgeschlagen</string>
     <string name="update_download_from_website">Update von der Morphe-Website herunterladen</string>
     <string name="update_permission_required_title">Berechtigung erforderlich</string>

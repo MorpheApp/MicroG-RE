@@ -17,20 +17,27 @@
 <resources>
     <string name="lib_name">microG UI хэрэгслүүд</string>
     <string name="lib_license">Apache License 2.0, microG баг</string>
+    <string name="about_version_str">Хувилбар %1$s</string>
     <string name="about_default_license">Бүх эрх хуулиар хамгаалагдсан.</string>
     <string name="prefcat_setup">Тохиргоо</string>
+    <string name="self_check_title">Өөрийгөө шалгах</string>
     <string name="self_check_desc">Систем microG ашиглахад зөв тохируулагдсан эсэхийг шалгах.</string>
     <string name="self_check_cat_permissions">Олгосон зөвшөөрлүүд</string>
+    <string name="self_check_name_permission">%1$s-д хандах зөвшөөрөл:</string>
     <string name="self_check_name_permission_interact_across_profiles">Ажлын профайлтай харилцах зөвшөөрөл:</string>
     <string name="self_check_resolution_permission">Зөвшөөрөл олгохын тулд энд дарна уу. Зөвшөөрөл олгохгүй бол аппликейшнүүд буруу ажиллах магадлалтай.</string>
+    <string name="about_root_title">microG UI демо</string>
     <string name="about_root_summary">Хураангуй</string>
+    <string name="about_root_version">Хувилбар v0.1.0</string>
+    <string name="about_root_libraries">Багтсан сангууд</string>
     <!--Settings About-->
+    <string name="about_morphe_description">Morphe нь патчуудаар Android апп-уудыг өөрчлөхөд зориулсан нээлттэй эхийн төсөл юм</string>
     <string name="about_morphe_links">Албан ёсны холбоосууд</string>
     <string name="about_morphe_donate">Хандивлах</string>
     <string name="about_morphe_website">Вэбсайт</string>
     <string name="about_morphe_translations">Орчуулга</string>
     <string name="about_morphe_supporters">Дэмжигчид</string>
-    <string name="about_morphe_contributors">Зу contribu-tor-ууд</string>
+    <string name="about_morphe_contributors">Хувь нэмэр оруулагчид</string>
     <string name="about_morphe_version">Хувилбар</string>
     <string name="about_morphe_prerelease">Урьдчилсан хувилбар</string>
     <string name="about_morphe_up_to_date">Шинэчлэгдсэн</string>

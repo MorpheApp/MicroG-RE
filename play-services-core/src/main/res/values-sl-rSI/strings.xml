@@ -20,7 +20,7 @@ Vaši podatki ne bodo izgubljeni"</string>
     <string name="ask_permission_tos">Z nadaljevanjem dovolite tej aplikaciji in Googlu uporabljati vaše podatke v skladu z njunimi pogoji uporabe in pravili zasebnosti.</string>
     <string name="ask_scope_permission_title"><xliff:g example="F-Droid">%1$s</xliff:g> bi želi:</string>
     <string name="ask_service_permission_title"><xliff:g example="F-Droid">%1$s</xliff:g> bi rad uporabil:</string>
-    <string name="account_manager_title">Google Računovodski manager</string>
+    <string name="account_manager_title">Upravitelj Google računov</string>
     <string name="sorry">Se opravičujemo…</string>
     <string name="auth_before_connect">Povežite Google račun z microG.\n\nPovežimo se z Google računom, uporabite gumb <b>Prijava</b> ali gumb <b>Huawei</b>, če imate napravo tega proizvajalca. S pritiskom na enega od gumbov boste preusmerjeni na stran za prijavo v svoj račun.</string>
     <string name="auth_sign_in">Prijava</string>
@@ -29,7 +29,7 @@ Vaši podatki ne bodo izgubljeni"</string>
 To lahko traja nekaj sekund."</string>
     <string name="no_network_error_desc">"Nimate povezave z omrežjem.
 
-To je lahko začasna težava ali pa vaša naprava Android ni usposobljena za pretočne storitve. Poskusite znova, ko ste povezani z mobilnim omrežjem ali se povežite z Wi-Fi omrežjem."</string>
+To je lahko začasna težava ali pa vaša naprava Android ni usposobljena za podatkovne storitve. Poskusite znova, ko ste povezani z mobilnim omrežjem ali se povežite z Wi-Fi omrežjem."</string>
     <string name="auth_general_error_desc">"Pri komunikaciji s Googlovimi strežniki je prišlo do težave.
 
 Poskusite pozneje."</string>
@@ -93,7 +93,7 @@ Nastavite geslo, PIN ali vzorec za zaklepanje zaslona."</string>
     <string name="perm_car_vendor_extension_description">"Dostop do kanala ponudnika vašega avta za izmenjavo avto-specifičnih informacij"</string>
     <string name="service_name_checkin">Registracija naprave</string>
     <string name="service_name_mcs">Cloud Messaging</string>
-    <string name="service_name_device_attestation">Naprava Attestacija</string>
+    <string name="service_name_device_attestation">Attestacija naprave</string>
     <string name="service_name_vending">Google Play storitve</string>
     <string name="service_name_work_profile">Delovni profil</string>
     <string name="games_title">Google Play Games</string>
@@ -134,7 +134,7 @@ Nastavite geslo, PIN ali vzorec za zaklepanje zaslona."</string>
     <string name="pref_auth_trust_google_title">Zaupajte Googlu za dovoljenja aplikacij</string>
     <string name="pref_auth_trust_google_summary">Ko je onemogočeno, se uporabnika vpraša, preden se zahteva avtorizacija aplikacije za Google. Nekatere aplikacije ne bodo mogle uporabiti Googlovega računa, če je to onemogočeno.</string>
     <string name="pref_auth_visible_title">Dovoli aplikacijam iskanje računov</string>
-    <string name="pref_auth_visible_summary">Ko je omogočeno, bodo vse aplikacije na tej napravi lahko vidne e-poštne naslove vaših Google računov brez predhodne avtorizacije.</string>
+    <string name="pref_auth_visible_summary">Ko je omogočeno, bodo vse aplikacije na tej napravi lahko videle e-poštne naslove vaših Google računov brez predhodne avtorizacije.</string>
     <string name="pref_auth_include_android_id_title">Avtentikacija z registracijo naprave</string>
     <string name="pref_auth_include_android_id_summary">Ko je onemogočeno, zahteve za avtentikacijo ne bodo povezane z registracijo naprave, kar omogoča prijavo nepooblaščenih naprav, vendar lahko ima nepredvidene posledice.</string>
     <string name="pref_auth_strip_device_name_title">Odstranite ime naprave za avtentikacijo</string>
@@ -184,14 +184,14 @@ Nastavite geslo, PIN ali vzorec za zaklepanje zaslona."</string>
     <string name="pref_gcm_enable_mcs_summary">Cloud Messaging je ponudnik potisnih obvestil, ki ga uporabljajo številne tretje aplikacije. Za njegovo uporabo morate omogočiti registracijo naprave.</string>
     <string name="pref_gcm_confirm_new_apps_title">Potrdite nove aplikacije</string>
     <string name="pref_gcm_confirm_new_apps_summary">Vprašaj pred registracijo nove aplikacije za prejem potisnih obvestil</string>
-    <string name="pref_gcm_background_notification_title">Ozadnje obvestilo</string>
+    <string name="pref_gcm_background_notification_title">Obvestilo v ozadju</string>
     <string name="pref_gcm_background_notification_summary">Skrij trajno obvestilo, ne da bi izklopili obvestila o posodobitvah</string>
     <string name="pref_about_title">O MicroG</string>
     <string name="pref_hide_launcher_icon">Skrij ikono v lanserju</string>
     <string name="hide_launcher_icon_dialog_message">Če je omogočeno, bo MicroG skrit v zaganjalniku aplikacij. MicroG lahko odprete iz podatkov o aplikaciji, ki jih najdete na seznamu sistemskih aplikacij v vaši napravi.</string>
     <!-- Normal (icon) build: turning on "Hide icon in launcher" switches to the no-icon build. -->
     <string name="hide_launcher_icon_switch_title">Preklopite na različico brez ikone?</string>
-    <string name="hide_launcher_icon_switch_message">Ta različica ne more skriti svoje ikone. Da jo skrije, bo MicroG s strani GitHub prenزل različico brez ikone in jo namestil čez trenutno. Vaši računi in nastavitve bodo ohranjeni.\n\nNato MicroG odprite na strani z informacijami o aplikaciji v nastavitvah naprave.</string>
+    <string name="hide_launcher_icon_switch_message">Ta različica ne more skriti svoje ikone. Da jo skrije, bo MicroG prenesel različico brez ikone z GitHuba in jo namestil čez to različico. Vaši računi in nastavitve bodo ohranjeni.\n\nNato MicroG odprite na strani z informacijami o aplikaciji v nastavitvah naprave.</string>
     <string name="hide_launcher_icon_switch_action">Prenesi in namesti</string>
     <string name="hide_launcher_icon_updating_title">Počakajte, da se aplikacija posodobi</string>
     <string name="pref_language_title">Jezik</string>
@@ -208,7 +208,7 @@ Nastavite geslo, PIN ali vzorec za zaklepanje zaslona."</string>
     <string name="pref_blur_effect_title">Efekt zamegljivanja</string>
     <string name="pref_blur_effect_summary">Zamegli vsebino za meniji, dialogi in plutajoči gumbi</string>
     <!-- Contributors and supporters sheets (opened from About), as in Morphe Manager -->
-    <string name="people_all_time">Vse čas</string>
+    <string name="people_all_time">Ves čas</string>
     <string name="people_6_months">6 mesecev</string>
     <string name="people_3_months">3 mesece</string>
     <string name="people_period">Obdobje</string>
@@ -267,12 +267,12 @@ Nastavite geslo, PIN ali vzorec za zaklepanje zaslona."</string>
     <string name="gcm_messages_counter">Sporočila: <xliff:g example="123">%1$d</xliff:g> (<xliff:g example="12345">%2$d</xliff:g> bajtov)</string>
     <string name="gcm_network_state_disconnected">Prekinjena povezava</string>
     <string name="gcm_network_state_connected">Povezan od <xliff:g example="2 hours ago">%1$s</xliff:g></string>
-    <string name="gcm_enable_switch">Omogočite napravo za registracijo za potisna obvestila.</string>
-    <string name="gcm_allow_app_popup">Dovoliti <xliff:g example="F-Droid">%1$s</xliff:g> deliti vaše ime, e-poštni naslov in sliko profila Googlovega računa?</string>
+    <string name="gcm_enable_switch">Prejemanje potisnih obvestil</string>
+    <string name="gcm_allow_app_popup">Dovoliti <xliff:g example="F-Droid">%1$s</xliff:g> registracijo za potisna obvestila?</string>
     <string name="pref_push_app_allow_register_title">Dovoli registracijo</string>
-    <string name="pref_push_app_allow_register_summary">Poskusite omogočiti napravo za prikaz zahtev</string>
+    <string name="pref_push_app_allow_register_summary">Dovolite aplikaciji registracijo za potisna obvestila.</string>
     <string name="pref_push_app_wake_for_delivery_title">Zaženi aplikacijo ob potisnem sporočilu</string>
-    <string name="pref_push_app_wake_for_delivery_summary">Poskusite omogočiti Cloud Messaging</string>
+    <string name="pref_push_app_wake_for_delivery_summary">Zaženite aplikacijo v ozadju, da prejmete dohodna potisna sporočila.</string>
     <string name="prefcat_push_apps_title">Aplikacije, ki uporabljajo potisna obvestila</string>
     <string name="prefcat_push_apps_registered_title">Registrirane aplikacije</string>
     <string name="prefcat_push_apps_unregistered_title">Neregistrirane aplikacije</string>
@@ -289,7 +289,7 @@ Nekatere aplikacije se morda ne bodo mogle ponovno registrirati po tej akciji. P
     <string name="gcm_remove_registers_toast_message">Vse aplikacije so odstranjene iz potisnih obvestil</string>
     <string name="prefcat_push_networks_title">Omrežja za potisna obvestila</string>
     <string name="safetynet_intro">Google SafetyNet je sistem certificiranja naprav, ki zagotavlja pravilno zaščito in združljivost naprave z Android CTS. Nekatere aplikacije uporabljajo SafetyNet zaradi varnostnih razlogov ali kot predpogoj za zaščito pred spremembami. microG GmsCore vsebuje prosto implementacijo SafetyNet, vendar uradni strežnik zahteva, da so zahteve SafetyNet podpisane s sistemom DroidGuard.</string>
-    <string name="safetynet_enable_switch">Omogoči napravo Attestacijo</string>
+    <string name="safetynet_enable_switch">Omogoči attestacijo naprave</string>
     <string name="pref_safetynet_test_title">Testiraj SafetyNet Attestacijo</string>
     <string name="pref_recaptcha_test_title">Testiraj ReCAPTCHA</string>
     <string name="pref_recaptcha_enterprise_test_title">Testiraj ReCAPTCHA Enterprise</string>
@@ -297,11 +297,11 @@ Nekatere aplikacije se morda ne bodo mogle ponovno registrirati po tej akciji. P
     <string name="pref_test_summary_failed">Zaznan napaka: %s</string>
     <string name="pref_test_summary_warn">Opozorilo: %s</string>
     <string name="pref_test_summary_running">Teče…</string>
-    <string name="pref_droidguard_unsupported_summary">Aplikacije, ki uporabljajo SafetyNet</string>
-    <string name="prefcat_safetynet_apps_title">Aplikacije, ki uporabljajo Device Attestacijo</string>
-    <string name="prefcat_device_attestation_apps_title">Dovolite zahteve</string>
-    <string name="pref_device_attestation_app_allow_requests_title">Dovolite aplikaciji zahtevati napravo Attestacijo</string>
-    <string name="pref_device_attestation_app_allow_requests_summary">Počistite nedavne zahteve</string>
+    <string name="pref_droidguard_unsupported_summary">Izvajanje DroidGuard ni podprto na tej napravi. Storitve SafetyNet morda ne bodo delovale pravilno.</string>
+    <string name="prefcat_safetynet_apps_title">Aplikacije, ki uporabljajo SafetyNet</string>
+    <string name="prefcat_device_attestation_apps_title">Aplikacije, ki uporabljajo attestacijo naprave</string>
+    <string name="pref_device_attestation_app_allow_requests_title">Dovoli zahteve</string>
+    <string name="pref_device_attestation_app_allow_requests_summary">Aplikaciji dovolite zahtevanje attestacije naprave</string>
     <string name="menu_clear_recent_requests">Počisti nedavne zahteve</string>
     <string name="safetynet_last_run_at">Nazadnje uporabljeno: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g></string>
     <string name="profile_name_native">Nativno</string>
@@ -314,48 +314,48 @@ Nekatere aplikacije se morda ne bodo mogle ponovno registrirati po tej akciji. P
     <string name="pref_device_registration_import_custom_profile_summary">Uvozi profil naprave iz datoteke</string>
     <string name="pref_device_registration_select_profile_title">Izberite profil</string>
     <string name="pref_device_registration_device_profile_category">Profil naprave</string>
-    <string name="pref_safetynet_recent_uses">ReCAPTCHA: %s</string>
-    <string name="pref_safetynet_recent_attestation_summary">ReCAPTCHA Enterprise: %s</string>
+    <string name="pref_safetynet_recent_uses">Nedavne uporabe</string>
+    <string name="pref_safetynet_recent_attestation_summary">Attestacija: %s</string>
     <string name="pref_safetynet_recent_recaptcha_summary">ReCaptcha: %s</string>
     <string name="pref_safetynet_recent_recaptcha_enterprise_summary">ReCaptcha Enterprise: %s</string>
-    <string name="pref_safetynet_recent_copy_json">Nasvet</string>
-    <string name="pref_safetynet_recent_advice">Vrsta ocene</string>
-    <string name="pref_safetynet_recent_eval_type">Status odgovora</string>
-    <string name="pref_safetynet_recent_response_status">Podatki odgovora</string>
-    <string name="pref_safetynet_recent_cat_response">Podatki zahteve</string>
-    <string name="pref_safetynet_recent_cat_request">Nonce (Hex)</string>
-    <string name="pref_safetynet_recent_nonce">Čas zahteve</string>
-    <string name="pref_safetynet_recent_request_time">Vrsta zahteve</string>
-    <string name="pref_safetynet_recent_request_type">Osnovni podatki</string>
-    <string name="pref_safetynet_recent_cat_basic">Token</string>
-    <string name="pref_safetynet_recent_token">Kopirano v odložišče!</string>
-    <string name="pref_safetynet_recent_copied">Prešlo testi integritete in CTS</string>
-    <string name="pref_safetynet_test_integrity_cts_passed">CTS je spodledel</string>
-    <string name="pref_safetynet_test_cts_failed">Integriteta je spodledel</string>
-    <string name="pref_safetynet_test_integrity_failed">Ni dokončano</string>
-    <string name="pref_safetynet_test_not_completed">Ni rezultat</string>
-    <string name="pref_safetynet_test_no_result">Neveljavni JSON</string>
-    <string name="pref_safetynet_test_invalid_json">Google Play Licensing</string>
+    <string name="pref_safetynet_recent_copy_json">Kopiraj podatke JSON JWS</string>
+    <string name="pref_safetynet_recent_advice">Nasvet</string>
+    <string name="pref_safetynet_recent_eval_type">Vrsta ocene</string>
+    <string name="pref_safetynet_recent_response_status">Stanje odgovora</string>
+    <string name="pref_safetynet_recent_cat_response">Podatki odgovora</string>
+    <string name="pref_safetynet_recent_cat_request">Podatki zahteve</string>
+    <string name="pref_safetynet_recent_nonce">Nonce (Hex)</string>
+    <string name="pref_safetynet_recent_request_time">Čas zahteve</string>
+    <string name="pref_safetynet_recent_request_type">Vrsta zahteve</string>
+    <string name="pref_safetynet_recent_cat_basic">Osnovni podatki</string>
+    <string name="pref_safetynet_recent_token">Žeton</string>
+    <string name="pref_safetynet_recent_copied">Kopirano v odložišče!</string>
+    <string name="pref_safetynet_test_integrity_cts_passed">Integriteta in CTS sta uspešna</string>
+    <string name="pref_safetynet_test_cts_failed">CTS je spodletel</string>
+    <string name="pref_safetynet_test_integrity_failed">Integriteta je spodletela</string>
+    <string name="pref_safetynet_test_not_completed">Še ni dokončano</string>
+    <string name="pref_safetynet_test_no_result">Ni rezultata</string>
+    <string name="pref_safetynet_test_invalid_json">Neveljaven JSON</string>
     <string name="push_notifications_summary_off">IZKL</string>
     <string name="push_notifications_summary_automatic">VKL / Avtomatsko: %s</string>
     <string name="push_notifications_summary_manual">VKL / Ročno: %s</string>
     <string name="push_notifications_summary_values_seconds">%s sekund</string>
     <string name="push_notifications_summary_values_minutes">%s minut</string>
-    <string name="pref_vending_licensing_category">Ta funkcija je eksperimentalna in lahko povzroči izgubo denarja. Opozorjeni ste.</string>
-    <string name="pref_vending_licensing_enable_switch">Aplikacije, ki uporabljajo Play Asset Delivery</string>
-    <string name="pref_vending_license_enable_summary">Omogoči on-demand dostavo sredstev</string>
-    <string name="pref_vending_licensing_purchase_free_apps_switch">Prenesite dodatna sredstva, ko to zahtevajo aplikacije, ki uporabljajo Play Asset Delivery</string>
-    <string name="pref_vending_licensing_purchase_free_apps_summary">Aplikacije, ki uporabljajo Play Asset Delivery, bodo prenesle dodatna sredstva glede na informacije o napravi, ki je trenutno v uporabi.</string>
+    <string name="pref_vending_licensing_category">Google Play Licensing</string>
+    <string name="pref_vending_licensing_enable_switch">Odgovori na zahteve za preverjanje licence</string>
+    <string name="pref_vending_license_enable_summary">Nekatere aplikacije zahtevajo preverjanje, da ste jih kupili v Google Play. Ko aplikacija to zahteva, lahko microG pridobi dokazilo o nakupu od Googla. Če je to onemogočeno ali če ni dodan Google račun, se zahteve za preverjanje licence prezrejo.</string>
+    <string name="pref_vending_licensing_purchase_free_apps_switch">Samodejno dodaj brezplačne aplikacije v knjižnico</string>
+    <string name="pref_vending_licensing_purchase_free_apps_summary">Brezplačne aplikacije lahko preverijo, ali so bile prenesene iz Google Play. Samodejno dodajanje brezplačnih aplikacij v vašo knjižnico zagotovi, da vsako preverjanje uspe za vse brezplačne aplikacije, ki so vam na voljo.</string>
     <string name="pref_vending_feature_delivery">Google Play Feature Delivery</string>
-    <string name="pref_vending_split_install_switch">Omogoči sinhronizacijo podatkov naprave</string>
-    <string name="pref_vending_licensing_split_install_summary">Dovolite aplikacijam, da zahtevajo podatke o napravi</string>
-    <string name="feedback_disabled">Računi</string>
-    <string name="backup_disabled">Google Game Računi</string>
-    <string name="pref_vending_billing_category">Nastavitve</string>
-    <string name="pref_vending_billing_enable_switch">Dodaj Račun</string>
-    <string name="pref_vending_billing_enable_summary">Dodaj Google račun</string>
-    <string name="pref_vending_billing_note_experimental">Google Play Billing</string>
-    <string name="pref_vending_billing_note_licensing">Popravi zahteve za plačila</string>
+    <string name="pref_vending_split_install_switch">Namestitev komponent na zahtevo</string>
+    <string name="pref_vending_licensing_split_install_summary">Dovoli aplikacijam prenos in namestitev dodatnih komponent</string>
+    <string name="feedback_disabled">Povratne informacije trenutno niso mogoče</string>
+    <string name="backup_disabled">Varnostno kopiranje trenutno ni mogoče</string>
+    <string name="pref_vending_billing_category">Google Play Billing</string>
+    <string name="pref_vending_billing_enable_switch">Obravnavaj zahteve za plačilo</string>
+    <string name="pref_vending_billing_enable_summary">Ko je omogočeno, lahko nekatere aplikacije dokončajo nakupe ali začnejo naročnine prek storitve Google Play Billing.</string>
+    <string name="pref_vending_billing_note_experimental">Ta funkcija je eksperimentalna in lahko povzroči izgubo denarja. Opozorjeni ste.</string>
+    <string name="pref_vending_billing_note_licensing">Nekatere aplikacije lahko zahtevajo, da omogočite tudi preverjanje licence za potrditev vaših nakupov.</string>
     <string name="pref_vending_asset_delivery_category">Google Play Asset Delivery</string>
     <string name="pref_vending_asset_delivery_switch">Omogočite on-demand dostavo sredstev</string>
     <string name="pref_vending_asset_delivery_summary">Prenesite dodatna sredstva, ko to zahtevajo aplikacije, ki uporabljajo Play Asset Delivery</string>
@@ -365,12 +365,12 @@ Nekatere aplikacije se morda ne bodo mogle ponovno registrirati po tej akciji. P
     <string name="pref_workprofile_intro">Pri nastavitvi delovnega profila za vaše delovno mesto ali izobraževalno ustanovo bo nastavitev morda poskušala se povezati z Googlom, da omogoči prenos aplikacij v ta profil.</string>
     <string name="pref_workprofile_disclaimer">Vaša odgovornost je, da zagotovite, da je vaša uporaba microG v skladu s korporativnimi politikami.
         microG je zagotovljen na najboljši možni način in ne more zagotoviti, da bo deloval natančno, kot bi moral.</string>
-    <string name="pref_auto_create_player">Dovolite registracijo igre</string>
+    <string name="pref_auto_create_player">Dovolite registracijo računa Play Games</string>
     <string name="pref_auto_create_player_intro">Ko igrate igre, potrebujete račun Google Play Games za prijavo in shranjevanje povezanih funkcij igre, kot so dosežki, lestvice in arhiv. Po onemogočanju ne bodo samodejno registrirani Google računi, ki niso povezani z računom Play Games, in igra se ne bo mogla prijaviti in igrati.</string>
     <string name="pref_allow_upload_game_played">Dovoliti naložitev igre</string>
     <string name="pref_allow_upload_game_played_summary">Ko je onemogočeno, igra ne bo sporočila stanja igre po prijavi, in nekaterim igram morda ne bo omogočeno prijave.</string>
     <string name="pref_change_default_game_player">Spremeni račun</string>
-    <string name="pref_change_default_game_player_summary">Spremeni privzetni račun za igre</string>
+    <string name="pref_change_default_game_player_summary">Spremenite privzeti račun za igre &amp; spremenite račun po igri.</string>
     <string name="pref_delete_game_account_data">Izbriši podatke o igri</string>
     <string name="pref_delete_game_account_data_summary">Izbriši račun Play Games in vse podatke ter izbriši posamezne podatke o igri.</string>
     <string name="credentials_assisted_cancel">Prekliči</string>
@@ -387,10 +387,10 @@ Nekatere aplikacije se morda ne bodo mogle ponovno registrirati po tej akciji. P
     <string name="credentials_assisted_signin_button_text_long">Prijavite se z Google</string>
     <string name="credentials_assisted_signin_add_account">Dodaj Račun</string>
     <string name="credentials_service_sign_in_with_google_label">Prijavite se z Google</string>
-    <string name="credentials_service_remote_custom_subtitle">Klic za pomoč, tablica ali telefon</string>
-    <string name="limited_services_dialog_information">Storitev microG Limited</string>
+    <string name="credentials_service_remote_custom_subtitle">Varnostni ključ, pametni telefon ali tablica</string>
+    <string name="limited_services_dialog_information">Uporabljate omejene storitve microG. Za razliko od običajnih storitev microG ta različica deluje samo z aplikacijami, ki uporabljajo knjižnice microG, ne tistimi iz Google Play. To pomeni, da bo večina aplikacij te storitve prezrla.</string>
     <string name="limited_services_dialog_information_ack">Razumem</string>
-    <string name="games_achievement_list_title">Podatki o Dosežkih</string>
+    <string name="games_achievement_list_title">Dosežki</string>
     <string name="games_achievements_empty_text">Ni dosežkov za to igro</string>
     <string name="games_api_access_denied">Za to napravo ni Google računa, ki bi lahko dostopoval do API-jev za igre</string>
     <string name="games_achievement_locked_content_description">zaklenjeno</string>
@@ -519,13 +519,13 @@ Nekatere aplikacije se morda ne bodo mogle ponovno registrirati po tej akciji. P
     <string name="self_check_name_notifications">Obvestila dovoljena</string>
     <string name="self_check_resolution_notifications">Kliknite tukaj, da odprete nastavitve obvestil. Obvestila se uporabljajo za ohranjanje GcmService v ozadju, ko je vključena optimizacija baterije ali v drugih pogojih</string>
     <string name="self_check_name_oem_restriction">Omejitve procesov v ozadju</string>
-    <string name="self_check_resolution_oem_restriction">Vaš sistem lahko omejuje ozadnje procese. Tapnite tukaj, da odprete spletno mesto Don\'t Kill My App! in se naučite, kako onemogočiti te omejitve</string>
+    <string name="self_check_resolution_oem_restriction">Vaš sistem lahko omejuje procese v ozadju. Tapnite tukaj, da odprete spletno mesto Don\'t Kill My App! in se naučite, kako onemogočiti te omejitve</string>
     <!-- Shown when MicroG 7 or older, which has another package name, is still installed. -->
     <string name="legacy_microg_title">Stari MicroG je še vedno nameščen</string>
     <string name="legacy_microg_uninstall_message">Vaši računi so bili kopirani iz starega MicroG v%1$s in se zdi, da ga nobena nameščena aplikacija več ne uporablja.\n\nŽelite odmeščiti stari MicroG?</string>
     <string name="legacy_microg_in_use_message">Vaši računi so bili kopirani iz starega MicroG v%1$s, vendar ga te aplikacije še vedno uporabljajo:\n\n%2$s\n\nPonovite njihovo zakrpo z najnovejšimi zakrpami, da boste lahko uporabili novi MicroG. Potem bo mogoče odmeščiti stari MicroG.</string>
     <string name="legacy_microg_uninstall">Odmešči</string>
-    <string name="legacy_microg_notification_text">Zdi se, da aplikacija več ne uporablja. Tapnite za odnamev.</string>
+    <string name="legacy_microg_notification_text">Zdi se, da je ne uporablja več nobena aplikacija. Tapnite za odstranitev.</string>
     <string name="morphe_sign_in_with_google_microg_label">Prijava z Googlom preko MicroG</string>
     <string name="self_check_patched_app_installed">Deluje z %1$s</string>
     <string name="self_check_action_download_morphe">Prenesi Morphe</string>
@@ -540,5 +540,5 @@ Namesto tega namestite ARMv7 ali Universal APK."</string>
     <string name="abi_mismatch_downloading_title">Prenašanje pravilne različice…</string>
     <!-- Toast shown after a crash log file is written -->
     <string name="crash_log_saved_documents">Zapisnik o sesuvu MicroG je shranjen v uporabniške dokumente: %s</string>
-    <string name="crash_log_saved">Pršeževni zapisnik MicroG je shranjen: %s</string>
+    <string name="crash_log_saved">Zapisnik o sesuvu MicroG je shranjen: %s</string>
 </resources>

@@ -17,7 +17,7 @@
 <resources>
     <string name="lib_name">የmicroG UI መሣሪያዎች</string>
     <string name="lib_license">Apache License 2.0, የmicroG ቡድን</string>
-    <string name="about_version_str">ትግበራ %1$s</string>
+    <string name="about_version_str">ስሪት %1$s</string>
     <string name="about_default_license">መብቱ በሙሉ የተጠበቀ ነው።</string>
     <string name="prefcat_setup">ቅንጅት</string>
     <string name="self_check_title">ራስን መፈተሻ</string>
@@ -28,7 +28,7 @@
     <string name="self_check_resolution_permission">ፈቃድ ለመስጠት እዚህ ይጫኑ። ፈቃድ አለመስጠት መተግበሪያዎች በትክክል እንዳይሰሩ ሊያደርግ ይችላል።</string>
     <string name="about_root_title">የmicroG UI ማሳያ</string>
     <string name="about_root_summary">ማጠቃለያ</string>
-    <string name="about_root_version">ትግበራ v0.1.0</string>
+    <string name="about_root_version">ስሪት v0.1.0</string>
     <string name="about_root_libraries">የተካተቱ ላይብረሪዎች</string>
     <!--Settings About-->
     <string name="about_morphe_description">Morphe የአንድሮይድ መተግበሪያዎችን በፓቾች አማካኝነት ለመለወጥ የተነደፈ ክፍት የሶፍትዌር ፕሮጀክት ነው</string>

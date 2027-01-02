@@ -17,14 +17,21 @@
 <resources>
     <string name="lib_name">ເຄື່ອງມື UI ຂອງ microG</string>
     <string name="lib_license">Apache License 2.0, ທີມງານ microG</string>
+    <string name="about_version_str">ເວີຊັນ %1$s</string>
     <string name="about_default_license">ສະຫງວນສິດທິທັງໝົດ.</string>
     <string name="prefcat_setup">ການຕັ້ງຄ່າ</string>
+    <string name="self_check_title">ກວດສອບຕົນເອງ</string>
     <string name="self_check_desc">ກວດສອບວ່າລະບົບໄດ້ຖືກຕັ້ງຄ່າຢ່າງຖືກຕ້ອງເພື່ອໃຊ້ microG ຫຼື ບໍ່.</string>
     <string name="self_check_cat_permissions">ອະນຸຍາດແລ້ວ</string>
+    <string name="self_check_name_permission">ສິດອະນຸຍາດໃນການ %1$s:</string>
     <string name="self_check_name_permission_interact_across_profiles">ການອະນຸຍາດເພື່ອໂຕ້ຕອບກັບໂປຣໄຟລ໌ການເຮັດວຽກ:</string>
     <string name="self_check_resolution_permission">ແຕະບ່ອນນີ້ເພື່ອໃຫ້ການອະນຸຍາດ. ການບໍ່ໃຫ້ການອະນຸຍາດອາດເຮັດໃຫ້ແອັບພລິເຄຊັນເຮັດວຽກຜິດພາດ.</string>
+    <string name="about_root_title">ຕົວຢ່າງ UI ຂອງ microG</string>
     <string name="about_root_summary">ບົດສະຫຼຸບ</string>
+    <string name="about_root_version">ເວີຊັນ v0.1.0</string>
+    <string name="about_root_libraries">ໄລບຣາຣີທີ່ລວມຢູ່</string>
     <!--Settings About-->
+    <string name="about_morphe_description">Morphe ເປັນໂປຣເຈັກໂອເພນຊອດທີ່ອອກແບບມາເພື່ອດັດແປງແອັບ Android ດ້ວຍ patch</string>
     <string name="about_morphe_links">ລິງຢ່າງເປັນທາງການ</string>
     <string name="about_morphe_donate">ບໍລິຈາກ</string>
     <string name="about_morphe_website">ເວັບໄຊ</string>

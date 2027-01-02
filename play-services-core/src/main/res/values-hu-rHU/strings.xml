@@ -139,13 +139,13 @@ A Google-eszközregisztrációt a fiókbeállítás befejezése után letilthatj
     <string name="pref_auth_include_android_id_title">Hitelesítés eszközregisztrációval</string>
     <string name="pref_auth_include_android_id_summary">Ha le van tiltva, a hitelesítési kérések nem lesznek hozzákapcsolva az eszközregisztrációhoz, ami lehetővé teheti, hogy nem engedélyezett eszközök jelentkezzenek be, de előre nem látható következményekkel járhat.</string>
     <string name="pref_auth_strip_device_name_title">Eszköznév eltávolítása hitelesítéshez</string>
-    <string name="pref_auth_strip_device_name_summary">Ha bekapcsolja, az authentikációs kérések nem fogják tartalmazni a eszköz nevét, ami lehetővé teszi, hogy nem engedélyezett eszközök jelentkezzenek be, de lehetnek váratlan következményei is.</string>
+    <string name="pref_auth_strip_device_name_summary">Ha bekapcsolja, az authentikációs kérések nem fogják tartalmazni az eszköz nevét, ami lehetővé teszi, hogy nem engedélyezett eszközök jelentkezzenek be, de lehetnek váratlan következményei is.</string>
     <string name="pref_auth_two_step_verification_title">Kétlépéses ellenőrzési kérések fogadása</string>
     <string name="pref_auth_two_step_verification_summary">Ha engedélyezve van, az eszköz fogadhat kétlépéses ellenőrzési kéréseket a Google-tól (Cloud Messaging szükséges).</string>
     <string name="pref_auth_allow_find_devices_title">Válaszadás a Google Eszközkeresőnek</string>
     <string name="pref_auth_allow_find_devices_summary">Ha engedélyezve van, az eszköz válaszolhat a Google Find My Device értesítéseire (Cloud Messaging szükséges).</string>
     <string name="pref_auth_trust_package_override_request_title">Automatikus jogosultság megadása minden alkalmazás számára</string>
-    <string name="pref_auth_trust_package_override_request_summary">Ha engedélyezve van, automatikusan elfogadja azon pálogokat, amelyek Google-fiók hozzáférési tokeneket kérnek olyan alkalmazásoktól, amelyek nincsenek regisztrálva a MicroG-nél.</string>
+    <string name="pref_auth_trust_package_override_request_summary">Ha engedélyezve van, automatikusan elfogadja azon párbeszédablakokat, amelyek Google-fiók hozzáférési tokeneket kérnek olyan alkalmazásoktól, amelyek nincsenek regisztrálva a MicroG-nél.</string>
     <string name="pref_checkin_enable_summary">Regisztrálja eszközét a Google-szolgáltatásokhoz és létrehoz egy egyedi eszközazonosítót. A microG lecseréli a regisztrációs adatokból az azonosítókat, kivéve a Google-fiók nevét.</string>
     <string name="pref_device_registration_android_id">Android ID</string>
     <string name="checkin_not_registered">Nem regisztrált</string>
@@ -207,7 +207,7 @@ A Google-eszközregisztrációt a fiókbeállítás befejezése után letilthatj
     <string name="pref_pure_black_title">Tiszta fekete</string>
     <string name="pref_pure_black_summary">Valódi fekete háttereket használ a sötét módban</string>
     <string name="pref_blur_effect_title">Blur effekt</string>
-    <string name="pref_blur_effect_summary">Elmosódás a menük, pálogok és lebegő gombok mögötti tartalomnál</string>
+    <string name="pref_blur_effect_summary">Elmosódás a menük, párbeszédablakok és lebegő gombok mögötti tartalomnál</string>
     <!-- Contributors and supporters sheets (opened from About), as in Morphe Manager -->
     <string name="people_all_time">Összes időszak</string>
     <string name="people_6_months">6 hónap</string>
@@ -252,7 +252,7 @@ A Google-eszközregisztrációt a fiókbeállítás befejezése után letilthatj
     <string name="update_notification_text">Új v%s verzió érhető el. Érintse meg a frissítéshez.</string>
     <string name="update_notification_channel">Frissítések</string>
     <string name="update_notification_permission_title">Értesítések</string>
-    <string name="update_notification_permission_message">Ahhoz, hogy értesítsük Önt, amikor új frissítés érhető el, a MicroG-nek jogosultságra van szüksége az értesítések küldéséhez. Kérjük, engedélyezze az értesítéseket, hogy a frissítési rippiók elérjék Önt.</string>
+    <string name="update_notification_permission_message">Ahhoz, hogy értesítsük Önt, amikor új frissítés érhető el, a MicroG-nek jogosultságra van szüksége az értesítések küldéséhez. Kérjük, engedélyezze az értesítéseket, hogy a frissítési értesítések elérjék Önt.</string>
     <string name="update_notification_permission_allow">Engedélyezés</string>
     <string name="update_notification_permission_not_now">Most nem</string>
     <string name="update_notification_permission_open_settings">Beállítások megnyitása</string>
@@ -263,8 +263,7 @@ A Google-eszközregisztrációt a fiókbeállítás befejezése után letilthatj
     <string name="gcm_registered">Regisztrált</string>
     <string name="gcm_registered_since">Regisztrálva: <xliff:g example="Yesterday, 02:20 PM">%1$s</xliff:g> óta</string>
     <string name="gcm_unregister_confirm_title">Regisztráció törlése: <xliff:g example="F-Droid">%1$s</xliff:g>?</string>
-    <string name="gcm_unregister_confirm_message">Néhány alkalmazás nem regisztrálja magát automatikusan és/vagy nem biztosít lehetőséget a kézi regisztrációra. Ezek az alkalmazások nem működhetnek megfelelően ez az akciót követően.\nFolytatja?
-</string>
+    <string name="gcm_unregister_confirm_message">Néhány alkalmazás nem regisztrálja magát automatikusan és/vagy nem biztosít lehetőséget a kézi regisztrációra. Ezek az alkalmazások nem működhetnek megfelelően ezt az akciót követően.\nFolytatja?</string>
     <string name="gcm_unregister_after_deny_message">Megtagadta egy olyan alkalmazás regisztrációját a push értesítésekre, amely már regisztrálva van.\nSzeretné most törölni a regisztrációt, hogy ne kapjon push üzeneteket a jövőben?
 </string>
     <string name="gcm_messages_counter">Üzenetek: <xliff:g example="123">%1$d</xliff:g> (<xliff:g example="12345">%2$d</xliff:g> bájt)</string>
@@ -479,14 +478,14 @@ Egyes alkalmazások nem tudnak újraregisztrálni a műveletet követően. Ezekn
     <string name="family_management_pwd_error">Helytelen jelszó, kérlek próbáld újra</string>
     <string name="barcode_scanner_brand">A microG szkennelte a %1$s nevében</string>
     <string name="camera_permission_dialog_button">Rendben</string>
-    <string name="camera_permission_dialog_message">A microG Companion kamerához való hozzáférés szükséges a kód szkenneléséhez a %1$s számára.\n\nA kamera engedélyezéséhez engedélyezd a kamera hozzáférést a microG Companion számára a Beállításokban.</string>
+    <string name="camera_permission_dialog_message">A microG Services kamerához való hozzáférés szükséges a kód szkenneléséhez a %1$s számára.\n\nA kamera engedélyezéséhez adjon kamera-hozzáférési jogosultságot a microG Services számára a Beállításokban.</string>
     <string name="camera_permission_dialog_title">Kamera engedély szükséges</string>
     <string name="pref_app_install_settings_title">Alkalmazás telepítő beállításai</string>
     <string name="pref_app_install_switch_title">Engedélyezd az alkalmazás telepítését</string>
     <string name="pref_app_install_other_apps_note">Az engedély lehetővé teszi a más forrásból származó alkalmazások telepítését.</string>
     <string name="pref_app_install_permission_instruction">A telepített alkalmazások megfelelő működésének biztosítása érdekében engedélyezd a microG Companion alkalmazás telepítését más forrásból származó alkalmazások számára.</string>
     <string name="prefcat_app_install_list_title">Alkalmazás telepítő alkalmazások</string>
-    <string name="service_name_google_location_sharing">Google Helyezőkönyvtár megosztása</string>
+    <string name="service_name_google_location_sharing">Google Helyzetmegosztás</string>
     <string name="location_sharing_description">Kezeld a valós idejű helyzetmegosztást a Google alkalmazások és szolgáltatások között ebből a készülékről</string>
     <string name="location_sharing_learn_more">Tudj meg többet a „Helyzetmegosztás” lehetőségről</string>
     <string name="location_sharing_switch_text">Helyzet megosztása</string>
@@ -524,8 +523,8 @@ Egyes alkalmazások nem tudnak újraregisztrálni a műveletet követően. Ezekn
     <string name="self_check_resolution_oem_restriction">A rendszer korlátozhatja a háttérfolyamatokat. Koppintson ide a Don\'t Kill My App! webhely megnyitásához, és a korlátozások letiltásának megismeréséhez.</string>
     <!-- Shown when MicroG 7 or older, which has another package name, is still installed. -->
     <string name="legacy_microg_title">A régi MicroG még mindig telepítve van</string>
-    <string name="legacy_microg_uninstall_message">A fiókjai másoltak lettek a régi MicroG v%1$s verziójából, és úgy tűnik, egyetlen telepített alkalmazás sem használja már azt.\n\nSzeretné eltávolítani a régi MicroG-t?</string>
-    <string name="legacy_microg_in_use_message">A fiókjai másoltak lettek a régi MicroG v%1$s verziójából, de ezek az alkalmazások még mindig használják azt:\n\n%2$s\n\nKérjük, futsa le rajtuk újra a legújabb patchokat az új MicroG használatához. Ezután a régi MicroG eltávolítható.</string>
+    <string name="legacy_microg_uninstall_message">A fiókjai át lettek másolva a régi MicroG v%1$s verziójából, és úgy tűnik, egyetlen telepített alkalmazás sem használja már azt.\n\nSzeretné eltávolítani a régi MicroG-t?</string>
+    <string name="legacy_microg_in_use_message">A fiókjai át lettek másolva a régi MicroG v%1$s verziójából, de ezek az alkalmazások még mindig használják azt:\n\n%2$s\n\nAz új MicroG használatához módosítsa őket újra a legújabb módosításokkal. Ezután a régi MicroG eltávolítható.</string>
     <string name="legacy_microg_uninstall">Eltávolítás</string>
     <string name="legacy_microg_notification_text">Úgy tűnik, egyetlen alkalmazás sem használja már. Koppintson az eltávolításhoz.</string>
     <string name="morphe_sign_in_with_google_microg_label">Jelentkezés Googlevel MicroG-n keresztül</string>
@@ -533,9 +532,9 @@ Egyes alkalmazások nem tudnak újraregisztrálni a műveletet követően. Ezekn
     <string name="self_check_action_download_morphe">Morphe letöltése</string>
     <!-- ABI mismatch: arm64 APK on 32-bit userspace -->
     <string name="abi_mismatch_title">Nem megfelelő architektúraváltozat van telepítve</string>
-    <string name="abi_mismatch_message">"Ez a MicroG build csak 64 bites (arm64) könyvtárakat tartalmaz, de ez a eszköz egy 32 bites felhasználói környezetet futtat.
+    <string name="abi_mismatch_message">"Ez a MicroG build csak 64 bites (arm64) könyvtárakat tartalmaz, de ez az eszköz egy 32 bites felhasználói környezetet futtat.
 
-Azok a funkciók, amelyekhez Conscrypt szükséges (fiókba jelentkezés, streaming, BotGuard, videóstreamek spoofolása, SponsorBlock, Return YouTube Dislike stb.), nem lesznek megfelelően működők, és lejátszási problémákat vagy az \"Unable to find a default SSL provider\" hibaüzenetet okozhatnak.
+Azok a funkciók, amelyekhez Conscrypt szükséges (fiókba való bejelentkezés, streaming, BotGuard, videóstreamek spoofolása, SponsorBlock, Return YouTube Dislike stb.), nem fognak megfelelően működni, és lejátszási problémákat vagy az \"Unable to find a default SSL provider\" hibaüzenetet okozhatnak.
 
 Telepítse helyette az ARMv7 vagy az Universal APK-t."</string>
     <string name="abi_mismatch_download_armv7">ARMv7 APK letöltése</string>

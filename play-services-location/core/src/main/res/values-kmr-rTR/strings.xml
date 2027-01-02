@@ -35,7 +35,7 @@
     <string name="location_settings_dialog_message_details_end_paragraph">Ji bo hûrguliyan, biçe mîhengên cih.</string>
     <string name="location_settings_dialog_btn_cancel">Na spas</string>
     <string name="location_settings_dialog_btn_sure">OK</string>
-    <string name="pref_location_custom_url_summary">Ev dihêle ku URL-ya karûbarê xwerû were danîn. Nirxên nerast dikarin bibin sedem ku karûbarên cih bersiv nedin an bi tevahî nehengbê.</string>
+    <string name="pref_location_custom_url_summary">Ev dihêle ku URL-ya karûbarê xwerû were danîn. Nirxên nerast dikarin bibin sedem ku karûbarên cih bersiv nedin an bi tevahî ne berdest bin.</string>
     <string name="pref_location_custom_url_details">Rêya /v1/geolocate bixwe tê zêdekirin. Ger peydekarê cih pêwîst bi mifteyê hebe, ew dikare wekî parametreya lêpirsînê li URL-ya rehê bê zêdekirin.</string>
     <string name="pref_location_custom_url_input_hint">URL-ya karûbarê xwerû</string>
     <string name="pref_location_custom_source_title">Xwerû</string>
